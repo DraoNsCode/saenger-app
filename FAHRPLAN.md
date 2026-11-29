@@ -42,7 +42,7 @@ Die Ansichten dieser Phase sind schlicht. Ihr endgültiges Aussehen kommt aus Ph
 
 Ergebnis ist eine Beschreibung in einer eigenen Datei, als Vorschlag gekennzeichnet, bis Daniel sie bestätigt. Was er bestätigt, kommt in ENTSCHEIDUNGEN.md.
 
-**Stand 29.11.2026:** Begonnen auf Daniels Auftrag, die Optik weiterzuentwickeln. Die Methode ist neu bewertet: „Worte mit Bildprobe“, jede Beschreibung bekommt gleich ein Probebild, und Schritt 2 (der Garten als Ganzes) kommt zuerst. Die Datei ist [OPTIK.md](OPTIK.md). Schritt 2 liegt als Vorschlag vor, mit Probebildern in `geruest/garten-gesamtbild.html`. Daniel: „Leitidee passt.“ Die Steckbriefe (Schritt 3) sind für die Bereiche 1 bis 3 da (`geruest/garten-steckbriefe.html`).
+**Stand 29.11.2026:** Begonnen auf Daniels Auftrag, die Optik weiterzuentwickeln. Die Methode ist neu bewertet: „Worte mit Bildprobe“, jede Beschreibung bekommt gleich ein Probebild, und Schritt 2 (der Garten als Ganzes) kommt zuerst. Die Datei ist [OPTIK.md](OPTIK.md). Schritt 2 liegt als Vorschlag vor, mit Probebildern in `geruest/garten-gesamtbild.html`. Daniel: „Leitidee passt.“ Die Steckbriefe (Schritt 3) liegen für alle elf Bereiche vor (`geruest/garten-steckbriefe.html`), die Form hat Daniel bestätigt. Es fehlt die Kapelle.
 
 1. **Die ganze App:** Liste aller Ansichten und Zustände (aus Phase 1 und 2). Wie stark der Garten die Optik der App prägt. Farben, Schrift, Knöpfe, Rückmeldungen.
 2. **Der Garten als Ganzes:** wie sich der Weg von unten bis zur Kapelle entwickelt, damit sich die Bereiche deutlich unterscheiden (Daniels Rückmeldung vom 26.11.2026). Kapelle, Übergänge, Gartenplan, gesperrte Bereiche, Ansicht nach dem Antippen, Pflege-Zeichen.

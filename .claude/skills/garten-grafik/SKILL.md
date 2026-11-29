@@ -72,7 +72,8 @@ Methode „Worte mit Bildprobe“ (OPTIK.md): Jede Beschreibung bekommt gleich e
 - Ein Bereich mit nur Kies als Boden wird leer und groß (erster Kräutergarten). Ein Raster vieler kleiner Beete mit fünf größeren am Weg wirkt voller.
 - „no text, no letters“ und „blank white wooden label, with nothing written on it“ halten Schilder leer.
 - Steckbriefe (Schritt 2): Beete in der Eingabe in Wegrichtung aufzählen („alternating right and left of the path from bottom to top: at the bottom right …“). Die KI hält die Reihenfolge meist, zählt aber nicht genau (Gemüsegarten: acht statt sieben Parzellen). Überzählige Beete werden Kulisse.
-- Ein ganzes Bild auf einmal in „frisch“ zu bearbeiten (Qwen-Image-Edit, Seed 42) klappt als Probe gut: Lage und Stil bleiben. Ein Beet bleibt dabei manchmal voll (Obstwiese: Margeriten). Für Phase 4 deshalb weiter Beet für Beet.
+- Ein ganzes Bild auf einmal in „frisch“ zu bearbeiten (Qwen-Image-Edit, Seed 42) klappt als Probe gut: Lage und Stil bleiben. Ein Beet bleibt dabei manchmal voll (Obstwiese: Margeriten). Für Phase 4 deshalb weiter Beet für Beet. Bei den Bereichen 4 bis 11 blieb das in drei von acht Bildern so (Heidelbeere, Formschnittkugeln, Hortensien). Bauten und Holz (Bögen, Lauben, Spaliere) wurden immer zuverlässig kahl.
+- Bearbeiten erfindet manchmal Neues: aus Formschnittkugeln wurde ein Zifferblatt, im Weinberg wuchs oben ein Turm. Dann mit anderem Seed und mit „stay in the same places“ wiederholen.
 
 ## Erfahrungen (Stand 26.11.2026)
 

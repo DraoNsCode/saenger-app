@@ -94,7 +94,7 @@ Vorarbeit für die Optik (Baustein B, nicht in der App):
 - Technik „ein KI-Bild je Bereich, die Beete wachsen Station für Station“: Claudes Wahl, Daniel: „Richtung passt vorerst.“ Zeichner `garten/buehne.js`, Bilder in `garten/buehne/`.
 - Bereich 1 und 2 als Bildlauf wie in der App: `geruest/garten-lauf.html`. Daniel: „Optik passt grundsätzlich“, die beiden Bereiche sind ihm aber zu ähnlich. Die Bilder sind nicht endgültig. Ob sie bleiben, ergibt sich aus Phase 3.
 - Werkzeuge, bewährte Eingaben und Fallen stehen im Skill `garten-grafik`.
-- Phase 3 begonnen (29.11.2026, auf Daniels Auftrag, die Optik weiterzuentwickeln): Methode neu bewertet, jetzt „Worte mit Bildprobe“. Schritt 1 „Der Garten als Ganzes“ mit zwölf Probebildern liegt als Vorschlag in [OPTIK.md](OPTIK.md) und `geruest/garten-gesamtbild.html` (Bilder in `garten/entwurf/`). Daniel: „Leitidee passt“ (ENTSCHEIDUNGEN.md). Schritt 2, die Steckbriefe, ist für die Bereiche 1 bis 3 als Vorschlag da, mit Probebildern frisch und voll (`geruest/garten-steckbriefe.html`). Nächster Schritt: Daniels Rückmeldung dazu, dann die Bereiche 4 bis 11 und die Kapelle.
+- Phase 3 begonnen (29.11.2026, auf Daniels Auftrag, die Optik weiterzuentwickeln): Methode neu bewertet, jetzt „Worte mit Bildprobe“. Schritt 1 „Der Garten als Ganzes“ mit zwölf Probebildern liegt als Vorschlag in [OPTIK.md](OPTIK.md) und `geruest/garten-gesamtbild.html` (Bilder in `garten/entwurf/`). Daniel: „Leitidee passt“ (ENTSCHEIDUNGEN.md). Schritt 2, die Steckbriefe: Die Form hat Daniel an den Bereichen 1 bis 3 bestätigt, jetzt liegen alle elf Bereiche als Vorschlag vor, mit Probebildern frisch und voll (`geruest/garten-steckbriefe.html`). Nächster Schritt: Daniels Rückmeldung zu 4 bis 11, dann die Kapelle.
 
 ## Technik
 
@@ -136,7 +136,7 @@ Vorarbeit für die Optik (Baustein B, nicht in der App):
 | `supabase/` | Quelltexte der Supabase-Funktionen (`saenger/` im Projekt der Sänger-App, `dirigenten/` im Projekt der Dirigenten-App) |
 | `geruest/garten-lauf.html` | Vorarbeit zu Baustein B: Bereich 1 und 2 als Bildlauf wie in der App, nicht Teil der App |
 | `geruest/garten-gesamtbild.html`, `garten/entwurf/` | Phase 3, Schritt 1: alle Bereiche und die Kapelle als Probebilder, nebeneinander und als Bildlauf, nicht Teil der App |
-| `geruest/garten-steckbriefe.html`, `garten/entwurf/steckbrief/` | Phase 3, Schritt 2: Steckbriefe der Bereiche 1 bis 3 mit Probebildern frisch und voll, nicht Teil der App |
+| `geruest/garten-steckbriefe.html`, `garten/entwurf/steckbrief/` | Phase 3, Schritt 2: Steckbriefe der Bereiche 1 bis 11 mit Probebildern frisch und voll, nicht Teil der App |
 | `garten/` | Vorarbeit zu Baustein B: Zeichner `buehne.js`, Bereiche mit Grundbild und Beet-Ebenen (`buehne/`), Wiese (`flaechen/`), Trittsteine (`teile/`), kleiner Server zum Ablegen von Bildern (`werkstatt/server.py`). Noch nicht Teil der App |
 | `.claude/skills/garten-grafik/` | Stand, Werkzeuge und Erfahrungen zur Gartengrafik, später die gewählten Stilregeln |
 

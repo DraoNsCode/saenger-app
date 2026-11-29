@@ -81,6 +81,72 @@
   "03-frisch": {
    "aus": "03-voll",
    "eingabe": "Turn the five larger raised beds right of the gravel path into freshly laid out beds that are not yet planted: they show bare brown soil with only a few tiny green seedlings, no sage, no lemon balm, no chamomile, no lavender, and the round stone herb spiral at the top right shows bare soil too. The small white labels stay. The beds on the left side of the path keep their herbs. Keep everything else exactly the same: the gravel path, the grey wooden bed frames, the boxwood hedge, the same bed shapes and positions, the same camera angle and the same gouache painting style."
+  },
+  "04-voll": {
+   "seed": 11,
+   "eingabe": "seen from far away, looking down onto one whole terrace of a cherry orchard and berry garden on a monastery slope in early summer; the ground fills the whole picture edge to edge, no sky, no horizon. One continuous footpath of trodden reddish brown earth starts exactly at the center of the bottom edge, winds in wide S-curves upward and leaves at the center of the top edge through an open wooden gate in a low white wooden picket fence that runs straight across the top of the picture. In the green grass five different planted spots, clearly apart from each other, alternating right and left of the path from bottom to top: at the bottom right red currant bushes with hanging strings of red berries; at the lower left a strawberry bed; on the middle right a row of tall raspberry canes tied to a wooden frame; on the middle left a low round blueberry bush with dark blue berries; at the upper right beside the path one big old cherry tree heavy with ripe deep red cherries hanging in pairs, a wooden ladder leaning against it. A woven basket of cherries in the grass. Dark green leaves, deep cherry red, bright red berries, white fence. Calm, uncluttered, no people, no animals, no text."
+  },
+  "04-frisch": {
+   "aus": "04-voll",
+   "eingabe": "Turn this berry garden into a freshly laid out garden in early spring that has not grown yet: the strawberry beds show bare brown soil with tiny seedlings; the currant bush, the two blueberry bushes and the raspberry canes on their wooden frame are small bare twigs without leaves and without berries; the big cherry tree stays in the same place but is completely bare, with brown branches and no leaves and no cherries. Remove the basket of cherries. Keep everything else exactly the same: the same path, the white picket fence and gate, the ladder, the grass, the same positions, the same camera angle and the same gouache painting style."
+  },
+  "05-voll": {
+   "seed": 42,
+   "eingabe": "seen from far away, looking down onto one whole steep terraced garden on a monastery hill; the ground fills the whole picture edge to edge, no sky, no horizon. A wide stairway of warm ochre sandstone steps starts exactly at the center of the bottom edge and climbs straight upward to the center of the top edge; it has five flat landings at regular intervals. Beside each landing lies one narrow level flower terrace held by a low dry-stone wall of warm sandstone, alternating right and left of the stairway from bottom to top, each terrace planted with flowers of only one color, the colors getting lighter from bottom to top: at the bottom right deep orange marigolds; on the lower left orange nasturtiums; on the middle right golden calendula; on the upper left yellow yarrow; at the top right pale lemon yellow sunflowers. The rest of the slope is terraces of green grass with terracotta pots on the walls. Warm ochre stone, terracotta, orange and yellow. Calm, uncluttered, no people, no animals, no text."
+  },
+  "05-frisch": {
+   "aus": "05-voll",
+   "eingabe": "Turn this terraced garden into freshly laid out terraces that are not yet planted: every flower terrace shows bare brown soil with only a few tiny green seedlings, no marigolds, no nasturtiums, no calendula, no yarrow, no sunflowers, no flowers at all. Keep everything else exactly the same: the same sandstone stairway and walls, the terracotta pots, the grass, the same positions, the same camera angle and the same gouache painting style."
+  },
+  "06-voll": {
+   "seed": 42,
+   "eingabe": "seen from far away, looking down onto one whole formal hedge maze garden of a monastery; the ground fills the whole picture edge to edge, no sky, no horizon. Tall dark green clipped yew hedges form a simple maze. One continuous path of bright white gravel starts exactly at the center of the bottom edge, winds back and forth through the maze in clear turns and leaves at the center of the top edge through an arched opening cut into a tall yew hedge that runs straight across the top of the picture. Along the path four small open courts inside the maze, alternating right and left from bottom to top: at the bottom right a court with a stone sundial surrounded by white roses; on the lower left a court with a row of three clipped round topiary balls; on the upper right a court with a white rose arch over a stone bench; at the top left a round court with a small stone fountain surrounded by white flowers. Very dark green hedges, bright white gravel, white roses, a little grey stone. Calm, uncluttered, no people, no animals, no text."
+  },
+  "06-frisch": {
+   "aus": "06-voll",
+   "seed": 7,
+   "hinweis": "Seed 42 machte aus den Formschnittkugeln ein Zifferblatt.",
+   "eingabe": "Make every plant inside the four small courts of this hedge maze young and small, as in early spring: the white roses around the stone sundial are gone, only bare brown soil with tiny seedlings around the sundial; the three round topiary balls on the lower left stay in the same places but are only knee-high young green shrubs; the white rose arch over the stone bench is bare brown wood without leaves and without roses; the white flowers around the small stone fountain are gone and the basin is dry. Keep everything else exactly the same: the stone sundial, the stone bench, the stone fountain, the tall hedges, the white gravel path, the arched opening, the same positions, the same camera angle and the same gouache painting style."
+  },
+  "07-voll": {
+   "seed": 11,
+   "eingabe": "looking down onto a garden pond on one terrace of a monastery hill; the ground fills the whole picture edge to edge, no sky, no horizon. A long calm pond of clear blue water fills the whole middle of the picture from left to right. A single line of round flat grey stepping stones leads straight across the water of the pond from the bottom bank to the top bank, with small and large gaps of different widths between the stones; the line of stones starts exactly at the center of the bottom edge on the grass and continues on the grass to the center of the top edge, where it leaves through a gap in a row of tall reeds and grasses. Three planted spots: on the left half of the pond a large group of white water lilies with round green pads; on the right bank a long bed of yellow iris and blue iris; on the upper bank at the left one big weeping willow. Clear blue water, fresh green, white and yellow. Calm, uncluttered, no people, no animals, no text."
+  },
+  "07-frisch": {
+   "aus": "07-voll",
+   "eingabe": "Turn this pond into a freshly laid out pond in early spring: no water lilies on the water, only a few tiny young lily leaves; the bank bed on the upper right shows bare brown soil with only small green shoots, no iris flowers; the big weeping willow on the upper left is replaced by a thin young willow sapling tied to a wooden stake. Keep everything else exactly the same: the clear blue water, the stepping stones, the grass, the same positions, the same camera angle and the same gouache painting style."
+  },
+  "08-voll": {
+   "seed": 11,
+   "eingabe": "seen from far away, looking down onto one whole terrace of a monastery rose garden on a gentle slope; the ground fills the whole picture edge to edge, no sky, no horizon. A path of old red bricks starts exactly at the center of the bottom edge, winds in wide S-curves upward and leaves at the center of the top edge. Four planted spots along the path from bottom to top: at the bottom a single open wooden arch standing over the path, covered with pink climbing roses; on the lower left beside the path a round bed of tall purple foxgloves; on the upper right beside the path a round bed of pink and lilac peonies; at the top an open wooden pergola pavilion over the path, covered with hanging purple wisteria, with two benches inside. Soft green lawn all around. Lilac purple, pink, warm wood brown, brick red, soft green. Calm, uncluttered, no people, no animals, no text."
+  },
+  "08-frisch": {
+   "aus": "08-voll",
+   "eingabe": "Turn this rose garden into a freshly laid out garden in early spring: the wooden rose arch at the bottom is bare wood without leaves and without roses; the round bed on the left shows bare brown soil with tiny seedlings, no foxgloves; the round bed on the right shows bare brown soil with tiny seedlings, no peonies; the wooden pergola pavilion at the top is bare wood without wisteria and without leaves, and the small flowers beside it are gone. Keep everything else exactly the same: the red brick path, the benches, the lawn, the same positions, the same camera angle and the same gouache painting style."
+  },
+  "09-voll": {
+   "seed": 42,
+   "eingabe": "looking down into the square cloister garden of a monastery; the picture is filled edge to edge, no sky, no horizon. The garden is enclosed on the left and right sides by pale limestone arcades with round arches and red tiled roofs. A path of pale stone flags starts exactly at the center of the bottom edge, leads straight up to a round stone well with a small fountain in the center of the garden, goes around it and continues straight up to the center of the top edge, where it leaves through a round archway in the arcade that runs across the top. The paths divide the square into four equal lawns, each edged with a low clipped boxwood hedge: the lower left lawn densely planted with tall white Madonna lilies, the lower right lawn densely planted with white roses, the upper left lawn densely planted with tall blue delphiniums, the upper right lawn planted with white lilies, white roses and blue delphiniums mixed together. Pale cream limestone, white flowers, blue, soft green, terracotta roof. Calm, peaceful, uncluttered, no people, no animals, no text."
+  },
+  "09-frisch": {
+   "aus": "09-voll",
+   "eingabe": "Turn the four lawns of this cloister garden into freshly laid out beds that are not yet planted: inside the low boxwood hedges all four fields show bare brown soil with only a few tiny green seedlings, no lilies, no roses, no delphiniums, no flowers. Keep everything else exactly the same: the limestone arcades, the red roofs, the stone paths, the round well with the fountain, the boxwood hedges, the same positions, the same camera angle and the same gouache painting style."
+  },
+  "10-voll": {
+   "seed": 11,
+   "eingabe": "seen from far away, looking down onto one whole terrace of a shady woodland garden on a monastery hill; the ground fills the whole picture edge to edge, no sky, no horizon. Large crowns of old beech trees at the left and right edges cast deep cool blue-green shade over the left half of the garden, while the right half lies in warm dappled golden sunlight. One continuous path of round flat stepping stones set in soft green moss starts exactly at the center of the bottom edge, winds upward in gentle curves and leaves at the center of the top edge between two big smooth grey beech trunks. Three planted spots beside the path from bottom to top: at the lower left in the shade a large patch of big green ferns and blue-green hostas; on the middle right in the sun a clearing full of golden yellow flowers; at the upper left beside the path a big group of blue hydrangeas. Cool blue-green, deep shady green, soft blue, patches of warm golden light on the moss. Calm, uncluttered, no people, no animals, no text."
+  },
+  "10-frisch": {
+   "aus": "10-voll",
+   "eingabe": "Turn this woodland garden into a freshly laid out garden in early spring: the big ferns on the lower left are only a few small curled young fern shoots in bare brown soil; the golden yellow flowers on the right in the sun are gone, only bare brown soil with tiny seedlings; all blue hydrangeas are small bare shrubs without leaves and without flowers. Keep everything else exactly the same: the beech trees, the shade and the sunlight, the stepping stones in the moss, the same positions, the same camera angle and the same gouache painting style."
+  },
+  "11-voll": {
+   "seed": 11,
+   "eingabe": "seen from far away, looking down onto one whole terrace of a steep vineyard on a monastery hill in early autumn; the vineyard ground fills the whole picture edge to edge, no sky, no horizon, no buildings. One continuous footpath of trodden earth starts exactly at the center of the bottom edge and climbs straight up the slope over a few stone steps to the center of the top edge, through a gap in the highest dry-stone wall. Three wide terraces held by low dry-stone walls, one above the other; on each terrace rows of grapevines on wooden stakes run horizontally across the slope on both sides of the path: on the lowest terrace vines with dark purple grapes, on the middle terrace vines with golden green grapes, on the highest terrace vines heavy with dark purple grapes and two woven baskets full of grapes beside the path. The vine leaves are golden yellow, orange and wine red. Golden yellow, wine red, deep purple, warm late afternoon light. Calm, uncluttered, no people, no animals, no text."
+  },
+  "11-frisch": {
+   "aus": "11-voll",
+   "eingabe": "Turn this vineyard into a vineyard in early spring before the leaves come out: all grapevines are bare dark brown woody vines on their wooden stakes, without leaves and without grapes; the ground between the rows is bare brown soil with a little green grass. Remove the baskets. Keep everything else exactly the same: the dry-stone walls, the stone steps, the path, the same positions, the same camera angle and the same gouache painting style."
   }
  }
 }

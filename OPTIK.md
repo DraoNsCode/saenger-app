@@ -89,7 +89,7 @@ Die Zahlen sind die nötigen Stationen von heute (`js/lernweg.js`). Die Etappen 
 
 ## Steckbriefe (Schritt 2)
 
-Begonnen am 29.11.2026 mit den Bereichen 1 bis 3, weil nur deren Etappen spielbar und vorläufig angenommen sind. Die Stationen der Etappen 4 bis 11 sind noch Vorschläge und können sich ändern. Zum Ansehen: [geruest/garten-steckbriefe.html](geruest/garten-steckbriefe.html), je Bereich das Probebild „voll“ und „frisch“ zum Umschalten. Die Bilder liegen in `garten/entwurf/steckbrief/`.
+Am 29.11.2026 für die Bereiche 1 bis 11. Daniel hat die Form an den Bereichen 1 bis 3 bestätigt („Passt, weiter mit 4–11“). Die Stationen der Etappen 4 bis 11 sind noch Vorschläge und können sich ändern, dann ändern sich auch Zahl und Namen der Beete. Zum Ansehen: [geruest/garten-steckbriefe.html](geruest/garten-steckbriefe.html), je Bereich das Probebild „voll“ und „frisch“ zum Umschalten. Die Bilder liegen in `garten/entwurf/steckbrief/`.
 
 **Für alle Bereiche gleich (aus ENTSCHEIDUNGEN.md):** Je nötige Station ein Beet am Weg, in der Reihenfolge der Stationen von unten nach oben. Ein Beet ist **frisch**, solange seine Station offen ist, **jung**, wenn die nötige Station geschafft ist, und **voll**, wenn auch alle freiwilligen geschafft sind. Ein Beet ohne freiwillige Stationen springt von frisch auf voll. Was kein Beet ist (Bäume am Rand, Hecken, Bienenstöcke), steht immer gleich da.
 
@@ -158,6 +158,153 @@ Das achte Beet oben links ist ein Anzuchtbeet und gehört zur Kulisse.
 - **Eigene Prüfpunkte:** Die Schilder sind auf dem Handy als Schilder zu erkennen. Die Kräuter unterscheiden sich in Farbe und Wuchs, nicht nur im Namen.
 - **Bildprobe:** Die Beete der Stationen liegen alle rechts vom Weg. Das ist ruhig, aber anders als in den übrigen Bereichen. Abwechselnd wäre auch möglich, die linke Seite ist dann keine reine Kulisse mehr.
 
+### Bereich 4: Kirsch- und Beerengarten (Etappe 4, Achtel und Auftakt)
+
+- **Ambiente:** Frühsommer am Hang: Beerensträucher und ein alter Kirschbaum in der Wiese, Leiter und Korb zur Ernte.
+- **Farben:** Kirschrot, tiefes Grün, helles Wiesengrün, das Weiß des Lattenzauns, Heidelbeerblau.
+- **Weg und Grenzen:** Rotbraune Erde in weichen Kurven. Oben ein Holztor im weißen Lattenzaun.
+- **Beete:**
+
+| Station | Beet | frisch | jung | voll |
+| --- | --- | --- | --- | --- |
+| Mitzählen mit „und“ (1) | unten rechts: Johannisbeerstrauch, die Beeren hängen in langen Reihen wie zum Zählen | kahler Strauch | Blätter und grüne Rispen | rote Johannisbeeren |
+| Der Auftakt (1) | unten links: zwei Erdbeerbeete | Erde mit Keimlingen | Blätter und weiße Blüten | rote Erdbeeren |
+| Achtel hören (1) | Mitte rechts: Himbeeren am Holzspalier | kahle Ruten | grüne Ranken | rote Himbeeren |
+| Achtel klopfen (1) | Mitte links: Heidelbeersträucher | kahle Zweige | grüne Büsche | dunkelblaue Beeren |
+| Abschluss (keine) | oben rechts: der alte Kirschbaum mit Leiter, die Kirschen hängen paarweise wie Achtel | kahler Baum | – | voller Kirschen, ein Korb im Gras |
+
+- **Anders als die Nachbarn:** Die rote Farbwelt. Wiese wie in Bereich 1, aber mit Sträuchern, Spalier und Zaun statt Blumenbeeten. Darunter der silbrige Kräutergarten, darüber die ockerfarbenen Terrassen.
+- **Eigene Prüfpunkte:** Die Kirschpaare sind auf dem Handy zu erkennen. Die Pflanzungen unterscheiden sich in der Form (Strauch, Spalier, Busch, Beet), nicht nur in der Farbe der Beeren.
+- **Bildprobe:** Frisch ist deutlich: kahler Kirschbaum, kahle Sträucher, der Korb ist weg. Ein Heidelbeerstrauch blieb voll. Die Erdbeeren sind zwei Beete, sie gehören zusammen zu einer Station.
+
+### Bereich 5: Terrassen mit Steintreppe (Etappe 5, Tonleiter und Ziffern)
+
+- **Ambiente:** Steiler Südhang aus warmem Sandstein. Blumenterrassen steigen wie eine große Treppe.
+- **Farben:** Ocker, Sandstein, Terrakotta, von Tieforange unten bis Zitronengelb oben.
+- **Weg und Grenzen:** Eine breite Sandsteintreppe gerade hinauf. Die Stationen liegen auf den Absätzen. Oben endet sie an der obersten Terrasse.
+- **Beete:**
+
+| Station | Beet | frisch | jung | voll |
+| --- | --- | --- | --- | --- |
+| Ganzton oder Halbton (1) | unterste Terrasse: Tagetes | Erde mit Keimlingen | grüne Pflanzen ohne Blüten | tieforange Tagetes |
+| Die Dur-Tonleiter (keine) | zweite Terrasse: Kapuzinerkresse | Erde mit Keimlingen | – | orange Kapuzinerkresse |
+| Welche Ziffer? (1) | dritte Terrasse: Ringelblumen | Erde mit Keimlingen | grüne Pflanzen ohne Blüten | goldorange Ringelblumen |
+| Ziffern hören (2) | vierte Terrasse: Schafgarbe | Erde mit Keimlingen | grüne Pflanzen ohne Blüten | gelbe Schafgarbe |
+| Abschluss (keine) | oberste Terrasse: Sonnenblumen | Erde mit Keimlingen | – | zitronengelbe Sonnenblumen |
+
+Die Farbe wird von Terrasse zu Terrasse heller, so wie die Tonleiter Stufe für Stufe steigt.
+
+- **Anders als die Nachbarn:** Einziger Bereich ganz aus Stein, ohne Wiese, mit den wärmsten Farben. Darunter der rote Kirschgarten, darüber das dunkelgrüne Labyrinth.
+- **Eigene Prüfpunkte:** Die Treppe ist als Weg zu lesen, die Absätze als Stellen der Stationen. Der Farbverlauf von unten nach oben ist zu sehen.
+- **Bildprobe:** Frisch ist sehr deutlich, nur Erde und Keimlinge zwischen den Mauern. Die Probe hat acht Blumenterrassen statt fünf. In Phase 4 bekommt das Bild genau fünf, die übrigen Absätze tragen Gras und Töpfe.
+
+### Bereich 6: Heckenlabyrinth (Etappe 6, Zeichen im Notenbild)
+
+- **Ambiente:** Ein formaler Garten aus hohen Eibenhecken, still und ein wenig geheimnisvoll, mit kleinen Höfen.
+- **Farben:** sehr dunkles Grün, helles Heckengrün, weißer Kies, Steingrau, das Weiß der Rosen.
+- **Weg und Grenzen:** Weißer Kies, der sich durch die Hecken schlängelt. Oben ein Bogen in der hohen Hecke.
+- **Beete:**
+
+| Station | Beet | frisch | jung | voll |
+| --- | --- | --- | --- | --- |
+| Was bedeutet das Zeichen? (1) | unten rechts: Hof mit Sonnenuhr und weißen Rosen, eine Uhr voller Zeichen | Erde um die Sonnenuhr | junge Rosenbüsche | weiße Rosen |
+| Welche Reihenfolge? (1) | unten links: drei Formschnittkugeln in einer Reihe, wie eine Wiederholung | kleine Sträucher in Erde | halbe Kugeln | drei runde Kugeln |
+| Welche Strophe? (1) | oben rechts: Rosenbogen über einer Bank | kahler Bogen | grüne Ranken | weiße Kletterrosen |
+| Abschluss (keine) | oben links: Hof mit kleinem Brunnen und weißen Blumen | trockenes Becken, Erde | – | Wasser und weiße Blumen |
+
+- **Anders als die Nachbarn:** Einziger Bereich, in dem der Weg zwischen hohen Wänden läuft, fast nur Grün und Weiß. Darunter die bunten Terrassen, darüber der blaue Teich.
+- **Eigene Prüfpunkte:** Die Höfe sind trotz der Hecken als Flächen zu erkennen. Der Weg bleibt trotz der Kurven als ein Weg lesbar.
+- **Bildprobe:** Frisch: Rosen weg, Bogen kahl, Erde um Brunnen und Sonnenuhr. Die Formschnittkugeln blieben groß, im ersten Versuch machte die KI daraus sogar ein Zifferblatt. Der Unterschied ist hier kleiner als anderswo, weil die Hecken immer gleich bleiben.
+
+### Bereich 7: Teich mit Trittsteinen (Etappe 7, Intervalle)
+
+- **Ambiente:** Ein ruhiger Teich über die ganze Breite einer Terrasse, man geht über Trittsteine.
+- **Farben:** klares Blau, Hellgrün, das Weiß der Seerosen, Gelb und Blau der Iris.
+- **Weg und Grenzen:** Runde graue Trittsteine über das Wasser. Oben durch eine Lücke im Schilf.
+- **Beete:**
+
+| Station | Beet | frisch | jung | voll |
+| --- | --- | --- | --- | --- |
+| Intervalle lesen (1) | links auf dem Wasser: Seerosen | nur Wasser, ein paar kleine Blätter | Blätter ohne Blüten | weiße Seerosen |
+| Intervalle hören (2) | oben rechts am Ufer: Iris | Erde mit Trieben | Blätter ohne Blüten | gelbe und blaue Iris |
+| Abschluss (keine) | oben links: die Trauerweide | junger Weidenstock am Pfahl | – | große Trauerweide |
+
+- **Anders als die Nachbarn:** Einziger Bereich mit viel Wasser, Blau als Hauptfarbe. Darunter das dunkle Labyrinth, darüber der lila Laubengang.
+- **Eigene Prüfpunkte:** Die Trittsteine sind als Weg zu erkennen und tragen die Stationen. Die Abstände zwischen den Steinen sind verschieden, wie Intervalle.
+- **Bildprobe:** Frisch ist sehr deutlich: offenes Wasser, kahles Ufer, eine junge Weide. Die Steine liegen in der Probe fast gleich weit auseinander. Verschiedene Abstände müssen in Phase 4 eigens gemalt werden.
+
+### Bereich 8: Laubengang mit Rosen (Etappe 8, Punktierung und Haltebogen)
+
+- **Ambiente:** Rosengarten im Frühsommer: Bögen über dem Weg, oben eine Laube zum Sitzen.
+- **Farben:** Lila, Rosa, Ziegelrot, Holzbraun, weiches Grün.
+- **Weg und Grenzen:** Alte rote Ziegel in weiten Kurven, oben durch die Laube.
+- **Beete:**
+
+| Station | Beet | frisch | jung | voll |
+| --- | --- | --- | --- | --- |
+| Punkt und Haltebogen (1) | unten: ein Rosenbogen über dem Weg, wie ein Haltebogen | kahles Holz | grüne Ranken | rosa Kletterrosen |
+| Wie viele Schläge? (1) | links: Fingerhut | Erde mit Keimlingen | Blätter ohne Blüten | lila Fingerhut |
+| Punktiert hören (1) | rechts: Pfingstrosen | Erde mit Keimlingen | Blätter mit Knospen | rosa und lila Pfingstrosen |
+| Abschluss (keine) | oben: die Laube mit zwei Bänken | kahles Holz | – | lila Glyzinie |
+
+- **Anders als die Nachbarn:** Lila und Rosa als Hauptfarben, Ziegel statt Sand. Darunter der blaue Teich, darüber der helle Kreuzgang.
+- **Eigene Prüfpunkte:** Bogen und Laube verdecken die Stationen auf dem Weg nicht.
+- **Bildprobe:** Frisch ist ganz deutlich: nur Holz, Ziegel und Erde. Der Weg endet in der Laube. Für den Anschluss nach oben braucht die Laube einen Ausgang.
+
+### Bereich 9: Kreuzgang (Etappe 9, Zusammenklang)
+
+- **Ambiente:** Der stille Innenhof des Klosters: Arkaden aus hellem Kalkstein, ein Brunnen in der Mitte.
+- **Farben:** heller Kalkstein, Terrakotta der Dächer, Weiß, Blau, weiches Grün.
+- **Weg und Grenzen:** Steinplatten gerade hinauf, um den Brunnen herum, oben durch den Bogen der Arkade.
+- **Beete:**
+
+| Station | Beet | frisch | jung | voll |
+| --- | --- | --- | --- | --- |
+| Der Dreiklang (1) | unten links: Madonnenlilien | Erde mit Keimlingen | Blätter ohne Blüten | weiße Lilien |
+| Dur oder Moll? (1) | unten rechts: weiße Rosen | Erde mit Keimlingen | Blätter ohne Blüten | weiße Rosen |
+| Der Einsatzton (2) | oben links: Rittersporn | Erde mit Keimlingen | Blätter ohne Blüten | blauer Rittersporn |
+| Abschluss (keine) | oben rechts: alle drei zusammen, ein Zusammenklang | Erde mit Keimlingen | – | Lilien, Rosen und Rittersporn gemischt |
+
+- **Anders als die Nachbarn:** Einziger Bereich mit Gebäuden ringsum, hell und still. Darunter der Laubengang, darüber der dunkle Schattengarten.
+- **Eigene Prüfpunkte:** Die vier Felder sind gleich groß und klar getrennt. Das gemischte Feld ist als Mischung der drei anderen zu erkennen.
+- **Bildprobe:** Frisch ist ganz deutlich. Oben sieht man ein Stück Dach und Himmel. Beim Anschluss nach oben muss der Bogen der Arkade in den Schattengarten führen.
+
+### Bereich 10: Schattengarten unter Buchen (Etappe 10, Vorzeichen und Tonarten)
+
+- **Ambiente:** Kühler Waldgarten unter alten Buchen: links Schatten, rechts Sonne.
+- **Farben:** kühles Blaugrün, tiefes Grün, das Blau der Hortensien, Goldgelb im Sonnenfleck.
+- **Weg und Grenzen:** Runde Trittsteine im Moos, oben zwischen zwei Buchenstämmen.
+- **Beete:**
+
+| Station | Beet | frisch | jung | voll |
+| --- | --- | --- | --- | --- |
+| Kreuz und Be (1) | unten links im Schatten: Farne | Erde mit eingerollten jungen Farnen | halbhohe Farne | große Farne und Funkien |
+| Die 1 finden (1) | Mitte rechts in der Sonne: gelbe Blumen | Erde mit Keimlingen | Blätter ohne Blüten | goldgelbe Blumen |
+| Abschluss (keine) | oben links: blaue Hortensien | kahle Sträucher | – | große blaue Hortensien |
+
+Schatten und Sonne stehen für Moll und Dur.
+
+- **Anders als die Nachbarn:** Der dunkelste und kühlste Bereich, der einzige unter Bäumen. Darunter der helle Kreuzgang, darüber der goldene Weinberg.
+- **Eigene Prüfpunkte:** Im Schatten sind Beete und Stationen auf dem Handy noch gut zu erkennen. Schatten und Sonne sind klar getrennt.
+- **Bildprobe:** Der Blickwinkel ist flacher als in den anderen Bereichen, hinten steht Wald. Beim Umwandeln in frisch blieben die Hortensien voll.
+
+### Bereich 11: Weinberg (Etappe 11, Feinheiten im Rhythmus)
+
+- **Ambiente:** Steiler Weinberg im Frühherbst kurz vor der Lese: Trockenmauern, warmes Nachmittagslicht.
+- **Farben:** Gold, Orange, Weinrot, das Dunkellila der Trauben, ockerfarbene Erde.
+- **Weg und Grenzen:** Erde, dann eine Steintreppe gerade hinauf durch die Terrassen. Oben eine Lücke in der obersten Mauer.
+- **Beete:**
+
+| Station | Beet | frisch | jung | voll |
+| --- | --- | --- | --- | --- |
+| Synkopen (1) | unten: die untersten Rebzeilen | kahle Reben | grünes Laub | goldenes Laub mit Trauben |
+| Triolen und Sechzehntel (1) | Mitte: die mittleren Terrassen, links helle, rechts dunkle Trauben | kahle Reben | grünes Laub | volle Trauben |
+| Abschluss (keine) | oben: die obersten Terrassen mit Lesekörben | kahle Reben | – | reife Trauben, volle Körbe |
+
+- **Anders als die Nachbarn:** Die goldenste Farbwelt, der Herbst. Nur Reben und Stein. Darunter der Schattengarten, darüber die Kapelle.
+- **Eigene Prüfpunkte:** Die drei Höhen sind als drei Stellen zu erkennen, obwohl alle Reben ähnlich aussehen.
+- **Bildprobe:** Frisch ist deutlich: kahle Reben auf brauner Erde. Oben malt die KI ein Gebäude und Himmel, im frischen Bild sogar einen Turm. Das muss in Phase 4 weg, oben folgt die Kapelle.
+
 ## Wie es weitergeht (Vorschlag)
 
-Nach Daniels Rückmeldung zu den Steckbriefen 1 bis 3: dieselbe Form für die Bereiche 4 bis 11 und die Kapelle, dann die Ansichten der App und die Abzeichen (Schritt 3). Danach beginnt Phase 4 mit einem fertigen Bereich.
+Nach Daniels Rückmeldung zu den Steckbriefen 4 bis 11: die Kapelle (mit der Wahl A oder B), dann die Ansichten der App und die Abzeichen (Schritt 3). Danach beginnt Phase 4 mit einem fertigen Bereich.
