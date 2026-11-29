@@ -240,6 +240,8 @@ Zur Verbindung mit dem Lernweg: Übertragene Lieder können auch die Merklieder 
 
 ### Die Noten: vom PDF zum Klang
 
+**Umgesetzt am 29.11.2026** (Daniels Auftrag vom 28.11.2026): Stufe 2 nach dem Weg „MusicXML, Klang aus der App“, ohne neue Bibliothek und vorerst ohne mitlaufendes Notenbild. Die vier Arten unten heißen in der App „Alle Stimmen“, „Meine Stimme laut“, „Ohne meine Stimme“ und, mit „Einsatzton“ und „Nur meine Stimme“ zum Vergleich, „Ohne Hilfe“. Klavier, Solo und geteilte Stimmen behandelt die App wie hier vorgeschlagen (Frage 10 bleibt offen). Einzelheiten und Annahmen: README.md, „Stand“.
+
 Ansehen geht sofort, Anhören erst nach dem Übertragen. Deshalb zwei Stufen:
 
 - **Stufe 1, alle Lieder:** Die App zeigt das vorhandene PDF. Es muss nichts übertragen werden. Kommt ein Lied in der Dirigenten-App dazu, ist es auch hier da.

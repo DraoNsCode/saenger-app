@@ -316,3 +316,9 @@ Konten und Lieder (27.11.2026, mittags):
 
 - **Liederliste:** Zu Claudes Frage, ob die Liste über eine Lesefunktion im Projekt der Dirigenten-App (Weg A der Frage) oder über einen Schlüssel im Sänger-Projekt (Weg B) kommt: „Baue es so, wie es am sinnvollsten ist.“ Claude hat die Lesefunktion gewählt (Annahme, README.md „Stand“).
 - **Die App läuft über Konten:** Daniel: „Wenn die Lieder nicht öffentlich liegen, ist das schon gut. Die App an sich soll ja über Konten laufen, auf denen man sich anmelden muss. Deswegen braucht die Liedfunktion kein extra Login.“ Damit ist die offene Frage aus „Plan und Aufräumen“ beantwortet: Die App ist nicht ohne Konto nutzbar, man meldet sich an, bevor man sie nutzt. Die Chorlieder haben keine eigene Anmeldung.
+
+Chorlieder anhören und Zettel-Lieder (28.11.2026, abends):
+
+- Daniels Auftrag: „In der Sänger App gibt es die Funktion Chorlieder üben. Aktuell kann man nur die Noten lesen. Man soll aber auch die Lieder insgesamt und seine eigene Stimme anhören können. Außerdem fehlen die Zettel Lieder, die über die Dirigenten App hinzugefügt werden. Setze das um.“
+- Wie umgesetzt wird, steht als Claudes Annahme in README.md unter „Stand“ (wie am 27.11.2026: Daniel korrigiert, falls nötig).
+- Werkzeuge, die für die Arbeit nötig sind (etwa Node.js), installiert Claude ohne eigene Rückfrage. Tests laufen nur, wenn sie wirklich nötig und sinnvoll sind (Daniel, 29.11.2026: „Das ist übervorsichtig und verschwenderisch. Wenn du es für nötig hältst, installiere, aber führe den Test nur durch, wenn wirklich nötig und sinnvoll“).

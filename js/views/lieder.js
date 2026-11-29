@@ -1,11 +1,32 @@
 // Chorlieder üben (Baustein D): Lieder aus dem Repertoire. Die Noten sind nicht öffentlich (ENTSCHEIDUNGEN.md, 26.11.2026),
-// man sieht sie nur angemeldet. Eine eigene Anmeldung gibt es hier nicht, die App läuft als Ganzes über Konten (27.11.2026). Stufe 1: Liste und PDF ansehen. Anhören und die eigene Stimme kommen Lied für Lied,
-// sobald ein Lied übertragen ist (UEBEN.md, „Die Noten: vom PDF zum Klang“). Lieder der Woche: vorerst nicht (27.11.2026).
+// man sieht sie nur angemeldet. Eine eigene Anmeldung gibt es hier nicht, die App läuft als Ganzes über Konten (27.11.2026).
+// Stufe 1: Liste und PDF ansehen, mit den Zettel-Liedern aus der Dirigenten-App (28.11.2026).
+// Stufe 2 (28.11.2026): Anhören, das ganze Lied und die eigene Stimme, Lied für Lied, sobald es übertragen ist
+// (UEBEN.md, „Die Noten: vom PDF zum Klang“). Lieder der Woche: vorerst nicht (27.11.2026).
+// Aufbau der Lied-Seite, Arten des Anhörens und Klang: Claudes Wahl, Daniel prüft (README.md, „Stand“).
 import { h, icon } from '../ui.js';
-import { abmelden, lieder, filtere, meldung } from '../konto.js';
+import { zustand } from '../speicher.js';
+import { stopAlles, audio, ton, akkord } from '../klang.js';
+import { abmelden, lieder, filtere, meldung, klang, HERKUNFT } from '../konto.js';
+import { plane, stellen, einsatz, einzaehlen, tempoBei } from '../lieder/plan.js';
+import { spieleLied } from '../lieder/abspielen.js';
 
 let suche = '';
-let sprache = null;
+let herkunft = null;
+let nurAnhoeren = false;
+
+const zurueckZurListe = () => h('a', { class: 'zurueck-link', href: '#/ueben/lieder' }, icon('zurueck', 20), 'Chorlieder');
+
+function fehlerBehandeln(e, wiederholen, zeile, liste) {
+  // Anmeldung abgelaufen: zurück zur Anmeldung der App
+  if (e.art === 'anmelden') {
+    abmelden();
+    location.hash = '#/weg';
+    return;
+  }
+  zeile.textContent = meldung(e);
+  liste.replaceChildren(h('li', {}, h('button', { class: 'knopf zweit', type: 'button', onclick: wiederholen }, 'Noch einmal versuchen')));
+}
 
 export function zeigeLieder(wurzel) {
   const kopf = [
@@ -21,24 +42,41 @@ function zeigeListe(wurzel, kopf) {
   const eingabe = h('input', { class: 'eingabe', type: 'search', placeholder: 'Nummer (z. B. 47) oder Titel', value: suche, 'aria-label': 'Lied suchen' });
   let alle = [];
 
-  const sprachKnopf = (wert, text) =>
-    h('button', { type: 'button', class: 'chip' + (sprache === wert ? ' an' : ''), 'aria-pressed': sprache === wert ? 'true' : 'false', onclick: () => { sprache = wert; zeigeListe(wurzel, kopf); } }, text);
+  const neu = () => zeigeListe(wurzel, kopf);
+  const herkunftKnopf = ([wert, text]) =>
+    h('button', { type: 'button', class: 'chip' + (herkunft === wert ? ' an' : ''), 'aria-pressed': herkunft === wert ? 'true' : 'false', onclick: () => { herkunft = wert; neu(); } }, text);
+  const anhoerenKnopf = h(
+    'button',
+    { type: 'button', class: 'chip' + (nurAnhoeren ? ' an' : ''), 'aria-pressed': nurAnhoeren ? 'true' : 'false', onclick: () => { nurAnhoeren = !nurAnhoeren; neu(); } },
+    icon('anhoeren', 18),
+    ' Zum Anhören'
+  );
 
   const fuelle = () => {
-    const treffer = filtere(alle, suche, sprache);
+    const treffer = filtere(alle, suche, herkunft).filter((l) => !nurAnhoeren || l.anhoeren);
     liste.replaceChildren(
       ...treffer.map((l) =>
         h(
           'li',
           { class: 'lied' },
-          h('div', { class: 'lied-text' }, h('span', { class: 'lied-kennung' }, l.kennung), h('span', { class: 'lied-titel' }, l.titel), l.kategorie ? h('span', { class: 'lied-kategorie' }, l.kategorie) : null),
-          l.noten
-            ? h('a', { class: 'knopf zweit klein', href: l.noten, target: '_blank', rel: 'noopener' }, 'Noten')
-            : h('span', { class: 'lied-ohne' }, 'keine Noten')
+          h(
+            'div',
+            { class: 'lied-text' },
+            h('span', { class: 'lied-kennung' }, l.kennung, l.zettel ? h('span', { class: 'lied-marke' }, 'Zettel') : null),
+            h('span', { class: 'lied-titel' }, l.titel),
+            l.kategorie ? h('span', { class: 'lied-kategorie' }, l.kategorie) : null
+          ),
+          h(
+            'div',
+            { class: 'lied-knoepfe' },
+            l.anhoeren ? h('a', { class: 'knopf haupt klein', href: `#/ueben/lied/${l.id}`, 'aria-label': `${l.titel} anhören` }, icon('anhoeren', 18), 'Anhören') : null,
+            l.noten ? h('a', { class: 'knopf zweit klein', href: l.noten, target: '_blank', rel: 'noopener' }, 'Noten') : h('span', { class: 'lied-ohne' }, 'keine Noten')
+          )
         )
       )
     );
-    zustandZeile.textContent = !alle.length ? '' : treffer.length === alle.length ? `${alle.length} Lieder` : `${treffer.length} ${treffer.length === 1 ? 'Lied' : 'Lieder'} gefunden`;
+    const zahl = (n) => `${n} ${n === 1 ? 'Lied' : 'Lieder'}`;
+    zustandZeile.textContent = !alle.length ? '' : treffer.length === alle.length ? zahl(alle.length) : `${zahl(treffer.length)} gefunden`;
   };
   eingabe.addEventListener('input', () => {
     suche = eingabe.value;
@@ -50,8 +88,12 @@ function zeigeListe(wurzel, kopf) {
       'section',
       { class: 'seite' },
       ...kopf,
-      h('div', { class: 'sb-box' }, 'Tippe auf „Noten“, dann öffnet sich das Lied. D steht für deutsche, R für russische Lieder. Zum Anhören muss jedes Lied erst in die App eingegeben werden. Das kommt nach und nach dazu.'),
-      h('div', { class: 'lieder-filter' }, eingabe, h('div', { class: 'sb-varianten' }, sprachKnopf(null, 'Alle'), sprachKnopf('D', 'Deutsch'), sprachKnopf('R', 'Russisch'))),
+      h(
+        'div',
+        { class: 'sb-box' },
+        'Tippe auf „Noten“, um die Noten zu sehen. Mit „Anhören“ hörst du das Lied, mit allen Stimmen oder deine Stimme allein. Vor dem Titel steht die Nummer: D für deutsche, R für russische Lieder aus dem Chorliederbuch, ZD für Zettel-Lieder. Zum Anhören kommen nach und nach weitere Lieder dazu.'
+      ),
+      h('div', { class: 'lieder-filter' }, eingabe, h('div', { class: 'sb-varianten' }, ...HERKUNFT.map(herkunftKnopf), anhoerenKnopf)),
       zustandZeile,
       liste
     )
@@ -62,14 +104,290 @@ function zeigeListe(wurzel, kopf) {
       alle = d.lieder;
       fuelle();
     })
-    .catch((e) => {
-      // Anmeldung abgelaufen: zurück zur Anmeldung der App
-      if (e.art === 'anmelden') {
-        abmelden();
-        location.hash = '#/weg';
+    .catch((e) => fehlerBehandeln(e, neu, zustandZeile, liste));
+}
+
+// ---------- Ein Lied: Noten und Anhören ----------
+
+// Namen und Erklärungen nennen die gewählte Stimme: „Meine Stimme laut“ bei der eigenen, sonst etwa „Alt laut“
+const ARTEN = [
+  { id: 'alle', name: () => 'Alle Stimmen', text: () => 'Alle Stimmen gleich laut. So lernst du das Lied kennen.' },
+  { id: 'laut', name: (n) => (n ? `${n} laut` : 'Meine Stimme laut'), text: (n) => (n ? `Der ${n} laut, die anderen leise.` : 'Deine Stimme laut, die anderen leise. So lernst du deine Stimme.') },
+  { id: 'nur', name: (n) => (n ? `Nur ${n}` : 'Nur meine Stimme'), text: (n) => (n ? `Nur der ${n}, ohne die anderen.` : 'Nur deine Stimme, ohne die anderen.') },
+  { id: 'ohne', name: (n) => (n ? `Ohne ${n}` : 'Ohne meine Stimme'), text: (n) => (n ? `Die anderen Stimmen spielen, der ${n} nicht.` : 'Die anderen Stimmen spielen, deine nicht. Du singst deine Stimme dazu.') },
+];
+const ROLLEN = ['S', 'A', 'T', 'B'];
+const ROLLEN_NAME = { S: 'Sopran', A: 'Alt', T: 'Tenor', B: 'Bass' };
+let art = 'laut';
+let tempoFaktor = 1;
+let mitEinzaehlen = true;
+
+export function zeigeLied(wurzel, id) {
+  const status = h('p', { class: 'sb-status' }, 'Lied wird geladen …');
+  const platz = h('ul', { class: 'lieder-liste' });
+  wurzel.replaceChildren(h('section', { class: 'seite' }, zurueckZurListe(), status, platz));
+  let aufraeumen = null;
+  let weg = false;
+  lieder()
+    .then(async (d) => {
+      const lied = d.lieder.find((l) => String(l.id) === String(id));
+      if (!lied) {
+        status.textContent = 'Dieses Lied gibt es nicht (mehr).';
         return;
       }
-      zustandZeile.textContent = meldung(e);
-      liste.replaceChildren(h('li', {}, h('button', { class: 'knopf zweit', type: 'button', onclick: () => zeigeListe(wurzel, kopf) }, 'Noch einmal versuchen')));
+      const k = lied.anhoeren ? await klang(lied.kennung) : null;
+      if (weg) return;
+      aufraeumen = liedSeite(wurzel, lied, k);
+    })
+    .catch((e) => fehlerBehandeln(e, () => zeigeLied(wurzel, id), status, platz));
+  return () => {
+    weg = true;
+    if (aufraeumen) aufraeumen();
+  };
+}
+
+function liedSeite(wurzel, lied, k) {
+  const kopfZeile = [lied.kennung, lied.zettel ? 'Zettel-Lied' : null, lied.kategorie].filter(Boolean).join(' · ');
+  const teile = [
+    zurueckZurListe(),
+    h('header', { class: 'seiten-kopf mit-zurueck' }, h('div', {}, h('h1', {}, lied.titel), h('p', { class: 'unterzeile' }, kopfZeile))),
+    lied.noten ? h('a', { class: 'knopf zweit', href: lied.noten, target: '_blank', rel: 'noopener' }, 'Noten ansehen') : h('p', { class: 'lied-ohne' }, 'Zu diesem Lied gibt es keine Noten.'),
+  ];
+  if (!k?.daten?.linien?.length) {
+    teile.push(h('div', { class: 'sb-box' }, 'Dieses Lied gibt es noch nicht zum Anhören. Es kommt nach und nach dazu.', lied.noten ? ' Die Noten kannst du schon ansehen.' : ''));
+    wurzel.replaceChildren(h('section', { class: 'seite' }, ...teile));
+    return null;
+  }
+  const kf = k.daten;
+  const anhoeren = anhoerTeil(kf, k.geprueft);
+  teile.push(anhoeren.el);
+  wurzel.replaceChildren(h('section', { class: 'seite lied-seite' }, ...teile));
+  return anhoeren.aufraeumen;
+}
+
+function anhoerTeil(kf, geprueft) {
+  const linien = kf.linien;
+  const chor = linien.map((l, i) => (l.rolle !== 'klavier' ? i : -1)).filter((i) => i >= 0);
+  const vorhanden = ROLLEN.filter((r) => linien.some((l) => l.rolle === r));
+  const eigeneStimme = zustand().stimme;
+  let rolle = vorhanden.includes(eigeneStimme) ? eigeneStimme : vorhanden[0] || null;
+  let teilLinie = null; // bei geteilter Stimme: Index der Linie oder null für beide
+  let mitKlavier = true;
+  const stellenListe = stellen(kf);
+  let von = 0;
+  let bis = stellenListe.length - 1;
+  let schleife = false;
+  let spieler = null;
+  let plan = null;
+
+  const eigene = () => {
+    const l = linien.map((x, i) => (x.rolle === rolle ? i : -1)).filter((i) => i >= 0);
+    return teilLinie != null && l.includes(teilLinie) ? [teilLinie] : l;
+  };
+  const mischung = (i) => {
+    const l = linien[i];
+    if (l.rolle === 'klavier') return { laut: mitKlavier && art !== 'nur' ? 0.55 : 0, art: 'klavier' };
+    const meine = eigene().includes(i);
+    if (art === 'alle' || !rolle) return { laut: 0.8, art: 'orgel' };
+    if (art === 'laut') return meine ? { laut: 1, art: 'klavier' } : { laut: 0.22, art: 'orgel' };
+    if (art === 'nur') return meine ? { laut: 1, art: 'klavier' } : { laut: 0, art: 'orgel' };
+    return meine ? { laut: 0, art: 'orgel' } : { laut: 0.8, art: 'orgel' };
+  };
+
+  // Bedienelemente
+  const artText = h('p', { class: 'lied-art-text' });
+  const artWahl = h('div', { class: 'sb-varianten', role: 'radiogroup', 'aria-label': 'Was du hörst' });
+  const rollenWahl = h('div', { class: 'sb-varianten', role: 'radiogroup', 'aria-label': 'Welche Stimme' });
+  const teilWahl = h('div', { class: 'sb-varianten', role: 'radiogroup', 'aria-label': 'Welche Linie', hidden: true });
+  const startKnopf = h('button', { class: 'knopf haupt', type: 'button' }, 'Start');
+  const einsatzKnopf = h('button', { class: 'knopf zweit', type: 'button' }, 'Einsatzton');
+  const tempoAnzeige = h('span', { class: 'sb-tempo-wert' });
+  const langsamer = h('button', { class: 'knopf zweit klein', type: 'button', 'aria-label': 'Langsamer' }, '−');
+  const schneller = h('button', { class: 'knopf zweit klein', type: 'button', 'aria-label': 'Schneller' }, '+');
+  const status = h('p', { class: 'sb-status', 'aria-live': 'polite' });
+  const balken = h('div', { class: 'lied-fortschritt-balken' });
+  const fortschritt = h('div', { class: 'lied-fortschritt', 'aria-hidden': 'true' }, balken);
+  const vonWahl = h('select', { class: 'eingabe', 'aria-label': 'Ab' }, ...stellenListe.map((s) => h('option', { value: s.pos }, s.text)));
+  const bisWahl = h('select', { class: 'eingabe', 'aria-label': 'Bis' }, ...stellenListe.map((s) => h('option', { value: s.pos }, s.text)));
+  bisWahl.value = String(bis);
+  const schleifeFeld = h('input', { type: 'checkbox', id: 'lied-schleife' });
+  const einzaehlFeld = h('input', { type: 'checkbox', id: 'lied-einzaehlen' });
+  einzaehlFeld.checked = mitEinzaehlen;
+  const klavierFeld = h('input', { type: 'checkbox', id: 'lied-klavier' });
+  klavierFeld.checked = mitKlavier;
+
+  const zeit = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const neuPlanen = () => {
+    plan = plane(kf, { von, bis });
+    return plan;
+  };
+  neuPlanen();
+  const ruhe = () => {
+    status.textContent = `${stellenListe[von].text} bis ${stellenListe[bis].text} · ${zeit(plan.ende / tempoFaktor)}`;
+    balken.style.width = '0%';
+  };
+  ruhe();
+
+  const zeigeTempo = () => (tempoAnzeige.textContent = tempoFaktor === 1 ? 'Normales Tempo' : `Tempo ${Math.round(tempoFaktor * 100)} %`);
+  zeigeTempo();
+
+  const aufhoeren = (text) => {
+    if (spieler) spieler.stopp();
+    spieler = null;
+    stopAlles();
+    startKnopf.textContent = 'Start';
+    startKnopf.classList.replace('zweit', 'haupt');
+    einsatzKnopf.disabled = false;
+    if (text) status.textContent = text;
+    else ruhe();
+  };
+
+  const starten = (abPos = von) => {
+    if (spieler) spieler.stopp();
+    stopAlles();
+    const p = abPos === von ? neuPlanen() : plane(kf, { von: abPos, bis });
+    const zaehl = einzaehlFeld.checked && abPos === von ? { ...einzaehlen(kf, abPos), tempo: tempoBei(kf, abPos) } : null;
+    startKnopf.textContent = 'Stopp';
+    startKnopf.classList.replace('haupt', 'zweit');
+    einsatzKnopf.disabled = true;
+    status.textContent = zaehl ? 'Einzählen …' : 'Läuft.';
+    const gesamt = plan.ende;
+    const versatz = plan.ende - p.ende;
+    spieler = spieleLied(p, {
+      linien,
+      mischung,
+      tempoFaktor,
+      einzaehlen: zaehl,
+      schleife: schleife && abPos === von,
+      melde: (e) => {
+        if (e.art === 'takt') {
+          const s = stellenListe[e.takt.pos];
+          status.textContent = `${s.text} · ${zeit((versatz + e.takt.zeit) / tempoFaktor)} von ${zeit(gesamt / tempoFaktor)}`;
+          balken.style.width = `${Math.min(100, ((versatz + e.takt.ende) / gesamt) * 100)}%`;
+          aktuell = e.takt.pos;
+        } else if (e.art === 'ende') {
+          spieler = null;
+          aufhoeren('Fertig. Mit „Start“ hörst du es noch einmal.');
+        }
+      },
     });
+  };
+  let aktuell = von;
+
+  // Während des Spielens umstellen: Mischung sofort, Tempo und Stelle durch neuen Start an der aktuellen Stelle
+  const mischen = () => spieler && spieler.mische();
+  const neuAnStelle = () => {
+    if (spieler) starten(Math.max(von, Math.min(aktuell, bis)));
+    else ruhe();
+  };
+
+  startKnopf.onclick = () => (spieler ? aufhoeren('Gestoppt. „Start“ beginnt wieder vorn.') : starten());
+  einsatzKnopf.onclick = () => {
+    const e = einsatz(neuPlanen(), eigene(), chor);
+    const c = audio();
+    const t = c.currentTime + 0.1;
+    if (e.akkord.length) akkord(e.akkord, t, 1.4, { art: 'orgel', staerke: 0.35 });
+    if (e.eigener != null) ton(e.eigener, t + 1.6, 1.4, { art: 'klavier', staerke: 0.6 });
+    status.textContent = rolle ? `Du hörst den Akkord vom Anfang, dann den ersten Ton für ${ROLLEN_NAME[rolle]}.` : 'Du hörst den Akkord vom Anfang.';
+  };
+  langsamer.onclick = () => {
+    tempoFaktor = Math.max(0.5, +(tempoFaktor - 0.1).toFixed(2));
+    zeigeTempo();
+    neuAnStelle();
+  };
+  schneller.onclick = () => {
+    tempoFaktor = Math.min(1.5, +(tempoFaktor + 0.1).toFixed(2));
+    zeigeTempo();
+    neuAnStelle();
+  };
+  vonWahl.onchange = () => {
+    von = Number(vonWahl.value);
+    if (bis < von) {
+      bis = von;
+      bisWahl.value = String(bis);
+    }
+    if (spieler) starten();
+    else {
+      neuPlanen();
+      ruhe();
+    }
+  };
+  bisWahl.onchange = () => {
+    bis = Number(bisWahl.value);
+    if (bis < von) {
+      von = bis;
+      vonWahl.value = String(von);
+    }
+    neuPlanen();
+    if (spieler) starten();
+    else ruhe();
+  };
+  schleifeFeld.onchange = () => {
+    schleife = schleifeFeld.checked;
+    if (spieler) starten();
+  };
+  einzaehlFeld.onchange = () => (mitEinzaehlen = einzaehlFeld.checked);
+  klavierFeld.onchange = () => {
+    mitKlavier = klavierFeld.checked;
+    mischen();
+  };
+
+  const chip = (an, text, beiKlick) => h('button', { type: 'button', role: 'radio', class: 'chip' + (an ? ' an' : ''), 'aria-checked': an ? 'true' : 'false', onclick: beiKlick }, text);
+  const zeichneWahl = () => {
+    const andere = rolle && rolle !== eigeneStimme ? ROLLEN_NAME[rolle] : null;
+    artWahl.replaceChildren(...ARTEN.map((a) => chip(art === a.id, a.name(andere), () => { art = a.id; zeichneWahl(); mischen(); })));
+    artText.textContent = ARTEN.find((a) => a.id === art).text(andere);
+    rollenWahl.replaceChildren(
+      ...vorhanden.map((r) => chip(rolle === r, r === eigeneStimme ? `${ROLLEN_NAME[r]} (deine Stimme)` : ROLLEN_NAME[r], () => { rolle = r; teilLinie = null; zeichneWahl(); mischen(); }))
+    );
+    const geteilt = linien.map((l, i) => ({ l, i })).filter(({ l }) => l.rolle === rolle);
+    teilWahl.hidden = geteilt.length < 2;
+    if (geteilt.length > 1) {
+      teilWahl.replaceChildren(
+        h('p', { class: 'lied-art-text' }, 'Hier teilt sich die Stimme. Wenn du nicht weißt, welche du singst, frag die Chorleitung.'),
+        chip(teilLinie == null, `${ROLLEN_NAME[rolle]} 1 und 2`, () => { teilLinie = null; zeichneWahl(); mischen(); }),
+        ...geteilt.map(({ l, i }) => chip(teilLinie === i, l.name, () => { teilLinie = i; zeichneWahl(); mischen(); }))
+      );
+    }
+  };
+  zeichneWahl();
+
+  const schalter = (feld, text) => h('label', { class: 'schalter-zeile', for: feld.id }, feld, h('span', {}, text));
+  const hatKlavier = linien.some((l) => l.rolle === 'klavier');
+  const el = h(
+    'div',
+    { class: 'lied-anhoeren' },
+    h('h2', { class: 'sb-abschnitt' }, 'Anhören'),
+    geprueft ? null : h('div', { class: 'sb-box achtung' }, 'Die Töne zum Anhören sind neu eingegeben und noch nicht geprüft. Wenn etwas anders klingt als in den Noten oder in der Probe, frag die Chorleitung.'),
+    vorhanden.length ? h('p', { class: 'lied-frage' }, 'Welche Stimme?') : null,
+    vorhanden.length ? rollenWahl : null,
+    teilWahl,
+    h('p', { class: 'lied-frage' }, 'Was möchtest du hören?'),
+    artWahl,
+    artText,
+    h(
+      'div',
+      { class: 'sb-steuerung' },
+      h('div', { class: 'sb-knoepfe' }, startKnopf, einsatzKnopf),
+      h('div', { class: 'sb-tempo' }, langsamer, tempoAnzeige, schneller),
+      fortschritt,
+      status
+    ),
+    h(
+      'details',
+      { class: 'lied-stelle' },
+      h('summary', {}, 'Eine Stelle üben'),
+      h('div', { class: 'lied-stelle-felder' }, h('label', { class: 'feld' }, 'Von', vonWahl), h('label', { class: 'feld' }, 'Bis', bisWahl)),
+      schalter(schleifeFeld, 'Diese Stelle immer wieder spielen')
+    ),
+    schalter(einzaehlFeld, 'Vor dem Start einen Takt lang Klicks zum Einzählen'),
+    hatKlavier ? schalter(klavierFeld, 'Mit Klavierbegleitung') : null,
+    h(
+      'div',
+      { class: 'sb-box tipp' },
+      h('strong', {}, 'So übst du ein Lied: '),
+      'Hör es zuerst mit „Alle Stimmen“. Lerne dann deine Stimme mit „Meine Stimme laut“, wenn nötig langsamer und Stelle für Stelle. Sing danach mit „Ohne meine Stimme“ zu den anderen. Zum Schluss hol dir den „Einsatzton“, sing allein und hör dann mit „Nur meine Stimme“, ob es gestimmt hat.'
+    )
+  );
+  return { el, aufraeumen: () => aufhoeren() };
 }

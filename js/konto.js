@@ -117,6 +117,7 @@ export function abmelden() {
   const s = lese();
   schreibe(null);
   liederZwischenspeicher = null;
+  klangSpeicher.clear();
   if (s) {
     fetch(`${SAENGER_URL}/auth/v1/logout`, { method: 'POST', headers: { apikey: SAENGER_SCHLUESSEL, Authorization: `Bearer ${s.token}` } }).catch(() => {});
   }
@@ -134,17 +135,63 @@ export async function lieder({ neu = false } = {}) {
     throw new KontoFehler('anmelden', 401);
   }
   if (!r.ok || !Array.isArray(daten.lieder)) throw new KontoFehler('nicht-erreichbar', r.status);
+  // Welche Lieder es zum Anhören gibt (Tabelle lieder_klang im Sänger-Projekt). Fehlt sie, bleibt die Liste trotzdem.
+  const klang = await klangListe().catch(() => new Map());
+  for (const l of daten.lieder) {
+    // Zettel-Lieder: in der Dirigenten-App ohne Platz im Chorliederbuch (im_buch = false), Kürzel wie „ZD“
+    l.zettel = l.zettel ?? /^Z/.test(l.kennung);
+    l.anhoeren = klang.has(l.kennung);
+  }
+  daten.lieder.sort((a, b) => Number(a.zettel) - Number(b.zettel));
   liederZwischenspeicher = daten;
   return daten;
 }
 
-// Suche in der Liste: Nummer („47“, „D 47“) oder Teile des Titels; sprache: 'D', 'R' oder null
-export function filtere(liste, suche = '', sprache = null) {
+async function rest(pfad) {
+  const t = await token();
+  const { r, daten } = await anfrage(`${SAENGER_URL}/rest/v1/${pfad}`, { headers: { apikey: SAENGER_SCHLUESSEL, Authorization: `Bearer ${t}` } });
+  if (r.status === 401) {
+    schreibe(null);
+    throw new KontoFehler('anmelden', 401);
+  }
+  if (!r.ok || !Array.isArray(daten)) throw new KontoFehler('nicht-erreichbar', r.status);
+  return daten;
+}
+
+// Kennungen der Lieder, die es zum Anhören gibt: Map Kennung -> geprüft
+export async function klangListe() {
+  const zeilen = await rest('lieder_klang?select=kennung,geprueft');
+  return new Map(zeilen.map((z) => [z.kennung, z.geprueft]));
+}
+
+const klangSpeicher = new Map();
+// Klangfassung eines Liedes (js/lieder/musicxml.js): { daten, geprueft } oder null
+export async function klang(kennung) {
+  if (klangSpeicher.has(kennung)) return klangSpeicher.get(kennung);
+  const [z] = await rest(`lieder_klang?select=daten,geprueft&kennung=eq.${encodeURIComponent(kennung)}`);
+  const ergebnis = z ? { daten: z.daten, geprueft: z.geprueft } : null;
+  klangSpeicher.set(kennung, ergebnis);
+  return ergebnis;
+}
+
+// Herkunft wie in der Dirigenten-App: 'D' und 'R' sind die Lieder im Chorliederbuch, 'zettel' die Zettel-Lieder
+export const HERKUNFT = [
+  [null, 'Alle'],
+  ['D', 'Deutsch'],
+  ['R', 'Russisch'],
+  ['zettel', 'Zettel'],
+];
+
+// Suche in der Liste: Nummer („47“, „D 47“, „ZD 2“), „Zettel“ oder Teile des Titels; herkunft: 'D', 'R', 'zettel' oder null
+export function filtere(liste, suche = '', herkunft = null) {
   const s = suche.trim().toLowerCase().replace(/\s+/g, ' ');
   return liste.filter((l) => {
-    if (sprache && l.sprache !== sprache) return false;
+    const zettel = l.zettel ?? /^Z/.test(l.kennung);
+    if (herkunft === 'zettel' && !zettel) return false;
+    if (herkunft && herkunft !== 'zettel' && (zettel || l.sprache !== herkunft)) return false;
     if (!s) return true;
     if (/^\d+$/.test(s)) return String(l.nummer) === s;
-    return l.titel.toLowerCase().includes(s) || l.kennung.toLowerCase() === s;
+    if (s === 'zettel') return zettel;
+    return l.titel.toLowerCase().includes(s) || l.kennung.toLowerCase() === s || l.kennung.toLowerCase().replace(' ', '') === s.replace(' ', '');
   });
 }

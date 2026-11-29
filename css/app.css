@@ -1614,6 +1614,80 @@ a {
 .lied .knopf {
   flex: none;
 }
+/* Zettel-Lieder und Anhören (28.11.2026), Optik vorläufig */
+.lied-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  flex: none;
+  max-width: 55%;
+}
+.lied-knoepfe .knopf {
+  gap: 4px;
+}
+.lied-marke {
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--papier);
+  border: 1px solid var(--linie);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--tinte-2);
+}
+.lied-seite > .knopf {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+.lied-frage {
+  margin: 14px 0 6px;
+  font-weight: 700;
+}
+.lied-anhoeren .sb-varianten {
+  margin-bottom: 6px;
+}
+.lied-art-text {
+  margin: 0 0 6px;
+  color: var(--tinte-2);
+}
+.lied-fortschritt {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--linie);
+  overflow: hidden;
+}
+.lied-fortschritt-balken {
+  height: 100%;
+  width: 0;
+  background: var(--tinte);
+  transition: width 0.25s linear;
+}
+.lied-stelle {
+  margin: 14px 0 10px;
+  padding: 10px 14px;
+  border-radius: var(--rad);
+  background: var(--blatt);
+}
+.lied-stelle summary {
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
+.lied-stelle-felder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 8px 0 10px;
+}
+.lied-stelle-felder .feld {
+  flex: 1 1 140px;
+}
+.lied-anhoeren .schalter-zeile {
+  margin-top: 8px;
+}
 
 /* Selbst singen im Lernweg (27.11.2026) */
 .singen-knoepfe {

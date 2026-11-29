@@ -83,12 +83,21 @@ const TEILTOENE = {
   orgel: [1, 0.32, 0.16, 0.07],
 };
 
+// Eigener Regler, z. B. je Stimme beim Anhören der Chorlieder. Töne mit { ziel } laufen darüber.
+export function kanal(wert = 1) {
+  const c = audio();
+  const g = c.createGain();
+  g.gain.value = wert;
+  g.connect(ausgang);
+  return g;
+}
+
 // Ein Ton. m = MIDI-Nummer, start in Sekunden (Audio-Zeit), dauer in Sekunden.
-export function ton(m, start, dauer, { art = 'klavier', staerke = 0.55 } = {}) {
+export function ton(m, start, dauer, { art = 'klavier', staerke = 0.55, ziel = null } = {}) {
   const c = audio();
   const f = 440 * 2 ** ((m - 69) / 12);
   const huelle = c.createGain();
-  huelle.connect(ausgang);
+  huelle.connect(ziel || ausgang);
   const spitze = staerke * 0.3;
   const anschlag = art === 'orgel' ? 0.012 : 0.004;
   huelle.gain.setValueAtTime(0, start);

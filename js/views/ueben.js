@@ -7,7 +7,7 @@ import { zeichne, notenElemente, entmarkiere } from '../noten.js';
 import { sichtbarAb, stopAlles } from '../klang.js';
 import { THEMEN, UEBUNGEN, ERKLAERUNGEN, ABLAEUFE } from '../ueben/stimmbildung.js';
 import { starte, abcFuerStimme, visuelleVerschiebung } from '../ueben/spieler.js';
-import { zeigeLieder } from './lieder.js';
+import { zeigeLieder, zeigeLied } from './lieder.js';
 
 const TONARTEN = ['C', 'Des', 'D', 'Es', 'E', 'F', 'Fis', 'G', 'As', 'A', 'B', 'H'];
 const uebung = (id) => UEBUNGEN.find((u) => u.id === id);
@@ -18,6 +18,7 @@ export function zeigeUeben(wurzel, teil, id) {
   if (teil === 'erklaerung' && ERKLAERUNGEN.find((e) => e.id === id)) return zeigeErklaerung(wurzel, ERKLAERUNGEN.find((e) => e.id === id));
   if (teil === 'ablauf' && ABLAEUFE.find((a) => a.id === id)) return zeigeAblauf(wurzel, ABLAEUFE.find((a) => a.id === id));
   if (teil === 'lieder') return zeigeLieder(wurzel, id);
+  if (teil === 'lied' && id) return zeigeLied(wurzel, id);
   return zeigeUebersicht(wurzel);
 }
 
@@ -27,6 +28,7 @@ export function seitenTitel(teil, id) {
   if (teil === 'erklaerung') return ERKLAERUNGEN.find((e) => e.id === id)?.titel;
   if (teil === 'ablauf') return ABLAEUFE.find((a) => a.id === id)?.titel;
   if (teil === 'lieder') return 'Chorlieder üben';
+  if (teil === 'lied') return 'Chorlied';
   return 'Üben';
 }
 
@@ -63,7 +65,7 @@ function zeigeUebersicht(wurzel) {
             'a',
             { class: 'ueben-karte karte-link', href: '#/ueben/lieder' },
             h('h2', {}, 'Chorlieder üben'),
-            h('p', {}, 'Die Noten der Lieder aus unserem Repertoire ansehen. Dafür brauchst du ein Konto.')
+            h('p', {}, 'Die Noten der Lieder aus unserem Repertoire ansehen, das ganze Lied und deine Stimme anhören.')
           )
         )
       )

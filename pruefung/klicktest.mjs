@@ -29,6 +29,21 @@ const PC = { name: 'pc', viewport: { width: 1280, height: 800 }, stimme: 'Tenor'
 const GERAETE = SCHNELL ? [{ ...HANDY, ganzeRunden: false }] : [HANDY, PC];
 const ANSICHTEN = ['weg', 'themen', ...THEMEN.filter((t) => t.stationen).map((t) => `thema/${t.id}`), 'abzeichen', 'ueben', 'einstellungen'];
 
+// Ausgedachte Klangfassung für „Anhören“ (Format: js/lieder/musicxml.js): vier Takte 3/4, Takt 1 und 2 werden wiederholt
+const DREIKLANG = (ti, s, a, t, b) => [[ti, 0, 3, s, 0], [ti, 0, 3, a, 0], [ti, 0, 3, t, 0], [ti, 0, 3, b, 0]];
+const PROBE_KLANG = {
+  v: 1,
+  titel: 'Probe',
+  takte: [1, 2, 3, 4].map((n) => ({ n: String(n), l: 3, z: 3, t: 4 })),
+  ablauf: [0, 1, 0, 1, 2, 3],
+  tempo: [[0, 0, 120]],
+  linien: ['S', 'A', 'T', 'B'].map((rolle, i) => ({
+    rolle,
+    name: { S: 'Sopran', A: 'Alt', T: 'Tenor', B: 'Bass' }[rolle],
+    noten: [DREIKLANG(0, 72, 67, 64, 48), DREIKLANG(1, 74, 67, 59, 55), DREIKLANG(2, 76, 72, 67, 48), DREIKLANG(3, 72, 64, 55, 48)].map((d) => d[i]),
+  })),
+};
+
 // ---------- kleiner Server für die App ----------
 
 const TYPEN = {
@@ -159,6 +174,14 @@ async function pruefeGeraet(browser, basis, geraet) {
       : r.fulfill({ status: 201, headers: { 'Access-Control-Allow-Origin': '*' }, body: '' })
   );
   await seite.route('**/auth/v1/**', (r) => r.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{}' }));
+  // Klangfassungen: ausgedachte Noten (Dreiklänge in vier Stimmen mit Wiederholung), keine echten Lieder
+  await seite.route('**/rest/v1/lieder_klang**', (r) =>
+    r.fulfill({
+      contentType: 'application/json',
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      body: JSON.stringify(r.request().url().includes('select=kennung') ? [{ kennung: 'D 1', geprueft: false }, { kennung: 'ZD 2', geprueft: true }] : [{ daten: PROBE_KLANG, geprueft: false }]),
+    })
+  );
   await seite.route('**/functions/v1/saenger-lieder', (r) =>
     r.fulfill({
       contentType: 'application/json',
@@ -169,6 +192,7 @@ async function pruefeGeraet(browser, basis, geraet) {
           { id: 1, sprache: 'D', kennung: 'D 1', nummer: 1, titel: 'Vater unser', kategorie: 'Gebet', noten: 'about:blank' },
           { id: 2, sprache: 'D', kennung: 'D 47', nummer: 47, titel: 'Ein Lied mit einem sehr langen Titel, der umbrechen muss', kategorie: 'Trost', noten: 'about:blank' },
           { id: 3, sprache: 'R', kennung: 'R 3', nummer: 3, titel: 'Отче наш', kategorie: 'Gebet', noten: null },
+          { id: 4, sprache: 'D', kennung: 'ZD 2', nummer: 2, titel: 'Ein Zettel-Lied', kategorie: null, noten: 'about:blank', zettel: true },
         ],
       }),
     })
@@ -245,6 +269,25 @@ async function pruefeGeraet(browser, basis, geraet) {
     await geheZu('#/ueben/lieder');
     await seite.waitForSelector('.lied');
     await bild('ueben-lieder');
+    await seite.locator('.lieder-filter .chip', { hasText: 'Zettel' }).click();
+    await seite.waitForSelector('.lied-marke');
+    await bild('ueben-lieder-zettel');
+    await seite.locator('.lieder-filter .chip', { hasText: 'Alle' }).click();
+  });
+  // Ein Lied anhören (Stufe 2): Seite, Start, umschalten, Stelle, Stopp
+  await schritt('ueben-lied', async () => {
+    await geheZu('#/ueben/lied/1');
+    await seite.waitForSelector('.lied-anhoeren');
+    await bild('ueben-lied');
+    await seite.locator('.lied-anhoeren .sb-knoepfe .knopf', { hasText: 'Start' }).click();
+    await seite.waitForTimeout(1500);
+    await seite.locator('.lied-anhoeren .chip', { hasText: 'Ohne meine Stimme' }).click();
+    await seite.waitForTimeout(600);
+    await bild('ueben-lied-laeuft');
+    await seite.locator('.lied-anhoeren .sb-knoepfe .knopf', { hasText: 'Stopp' }).click();
+    await seite.locator('.lied-stelle summary').click();
+    await seite.locator('.lied-stelle select').first().selectOption({ index: 2 });
+    await bild('ueben-lied-stelle');
   });
 
   const erste = alleStationen()[0];

@@ -12,7 +12,8 @@ Dieses Repository enthält die Choristen-App (Sänger-App) für Daniels Gemeinde
 
 ## Prüfen
 
-- Nach jeder Änderung am Code: `npm test` (ohne Installation, unter einer Sekunde).
+- Tests nur, wenn sie wirklich nötig und sinnvoll sind. Nötige Werkzeuge (etwa Node.js) ohne Rückfrage installieren (Daniel, 29.11.2026, ENTSCHEIDUNGEN.md).
+- Vor einem Push mit Codeänderung: `npm test` (ohne Installation, unter einer Sekunde).
 - Der Klick-Test läuft nur selten (einmal vorher `npm install`):
   - `npm run klicktest:schnell` (unter einer Minute) nur, wenn sich Ansichten oder Abläufe sichtbar ändern. Bei Texten, Zahlen und Übungsinhalten reicht `npm test`.
   - `npm run klicktest` (voll, etwa 11 Minuten, länger als die Standardzeit eines Befehls, also im Hintergrund starten) nur vor dem Abschluss eines Bausteins oder nach größeren Umbauten.

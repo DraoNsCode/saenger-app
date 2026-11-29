@@ -1,5 +1,5 @@
 // Edge Function „saenger-lieder“ im Supabase-Projekt der Dirigenten-App (ogajbvuvehudedkdhadx).
-// Gibt angemeldeten Sängern der Sänger-App die Liedliste und befristete Links auf die Noten-PDFs, nur lesend.
+// Gibt angemeldeten Sängern der Sänger-App die Liedliste (mit den Zettel-Liedern) und befristete Links auf die Noten-PDFs, nur lesend.
 // Angemeldet heißt: ein gültiges Zugangstoken aus dem Projekt der Sänger-App (riykqydzhrdgkweesrze),
 // geprüft mit dessen öffentlichen Schlüsseln (JWKS). Konten und Regeln der Dirigenten-App bleiben unberührt.
 // Bereitgestellt mit verify_jwt = false, weil das Token aus einem anderen Projekt stammt und hier selbst geprüft wird.
@@ -48,7 +48,7 @@ Deno.serve(async (req) => {
   const db = createClient(Deno.env.get('SUPABASE_URL')!, geheimerSchluessel(), { auth: { persistSession: false, autoRefreshToken: false } });
   const { data: lieder, error } = await db
     .from('lieder')
-    .select('id, sprache, kuerzel, nummer, titel, noten_pfad, kategorien(name)')
+    .select('id, sprache, kuerzel, nummer, titel, im_buch, noten_pfad, kategorien(name)')
     .order('sprache')
     .order('kuerzel')
     .order('nummer');
@@ -69,6 +69,8 @@ Deno.serve(async (req) => {
       kennung: `${l.kuerzel} ${l.nummer}`,
       nummer: l.nummer,
       titel: l.titel,
+      // Zettel-Lieder: in der Dirigenten-App ohne Platz im Chorliederbuch (28.11.2026)
+      zettel: !l.im_buch,
       // deno-lint-ignore no-explicit-any
       kategorie: (l as any).kategorien?.name ?? null,
       noten: l.noten_pfad ? links.get(l.noten_pfad) ?? null : null,

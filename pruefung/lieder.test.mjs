@@ -1,0 +1,146 @@
+// Prüft „Chorlieder anhören“ ohne Browser: MusicXML lesen, Stimmen zuordnen, Wiederholungen auflösen, Zeitplan.
+// Die Noten hier sind ausgedacht. Echte Lieder gehören nicht ins öffentliche Repository (ENTSCHEIDUNGEN.md, 26.11.2026).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { klangfassung, xmlBaum, ablauf } from '../js/lieder/musicxml.js';
+import { plane, stellen, einsatz, einzaehlen, tempoBei } from '../js/lieder/plan.js';
+
+// Bausteine für MusicXML. Teilung: 2 je Viertel.
+const note = (ton, dauer, stimme, { akkord = false, bogen = null, system = null } = {}) => {
+  if (ton === 'r') return `<note><rest/><duration>${dauer}</duration><voice>${stimme}</voice></note>`;
+  const [, step, alter, oct] = /^([A-G])([#b]?)(\d)$/.exec(ton);
+  return (
+    `<note>${akkord ? '<chord/>' : ''}<pitch><step>${step}</step>${alter ? `<alter>${alter === '#' ? 1 : -1}</alter>` : ''}<octave>${oct}</octave></pitch>` +
+    `<duration>${dauer}</duration>${bogen ? `<tie type="${bogen}"/>` : ''}<voice>${stimme}</voice>${system ? `<staff>${system}</staff>` : ''}</note>`
+  );
+};
+const zurueck = (d) => `<backup><duration>${d}</duration></backup>`;
+const takt = (nr, inhalt, { auftakt = false, links = '', rechts = '', attribute = '' } = {}) =>
+  `<measure number="${nr}"${auftakt ? ' implicit="yes"' : ''}>${attribute}${links ? `<barline location="left">${links}</barline>` : ''}${inhalt}${rechts ? `<barline location="right">${rechts}</barline>` : ''}</measure>`;
+const partitur = (teile, takteJeTeil) =>
+  `<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "x">` +
+  `<score-partwise version="4.0"><work><work-title>Probe &amp; Lied</work-title></work><part-list>` +
+  teile.map((n, i) => `<score-part id="P${i + 1}"><part-name>${n}</part-name></score-part>`).join('') +
+  `</part-list>` +
+  takteJeTeil.map((t, i) => `<part id="P${i + 1}">${t.join('')}</part>`).join('') +
+  `</score-partwise>`;
+
+const att = (schluessel) => `<attributes><divisions>2</divisions><time><beats>3</beats><beat-type>4</beat-type></time><clef><sign>${schluessel}</sign></clef></attributes>`;
+
+// Lied 1: 3/4, Auftakt, Wiederholung mit zwei Klammern. Frauen und Männer je in einem System.
+// Takt 2: Sopran und Alt als Akkord in Stimme 1 (keine Stimme 2), Takt 3: Haltebogen über den Taktstrich.
+const SA = [
+  takt('0', att('G') + `<direction><sound tempo="60"/></direction>` + note('G4', 2, 1) + zurueck(2) + note('E4', 2, 2), { auftakt: true }),
+  takt('1', note('C5', 6, 1) + zurueck(6) + note('E4', 6, 2), { links: '<repeat direction="forward"/>' }),
+  takt('2', note('D5', 6, 1) + note('F4', 6, 1, { akkord: true })),
+  takt('3', note('E5', 6, 1, { bogen: 'start' }) + zurueck(6) + note('G4', 6, 2), { links: '<ending number="1" type="start"/>', rechts: '<ending number="1" type="stop"/><repeat direction="backward"/>' }),
+  takt('4', note('E5', 6, 1, { bogen: 'stop' }) + zurueck(6) + note('C4', 6, 2), { links: '<ending number="2" type="start"/>', rechts: '<ending number="2" type="discontinue"/>' }),
+  takt('5', `<direction><sound tempo="120"/></direction>` + note('C5', 4, 1) + note('r', 2, 1) + zurueck(6) + note('E4', 6, 2)),
+];
+const TB = [
+  takt('0', att('F') + note('C4', 2, 1) + zurueck(2) + note('C3', 2, 2), { auftakt: true }),
+  takt('1', note('G3', 6, 1) + zurueck(6) + note('C3', 6, 2)),
+  takt('2', note('G3', 6, 1) + zurueck(6) + note('B2', 6, 2)),
+  takt('3', note('C4', 6, 1) + zurueck(6) + note('C3', 6, 2)),
+  takt('4', note('G3', 6, 1) + zurueck(6) + note('C3', 6, 2)),
+  takt('5', note('G3', 6, 1) + zurueck(6) + note('C3', 6, 2)),
+];
+const LIED1 = partitur(['MusicXML Part', 'MusicXML Part'], [SA, TB]);
+
+test('XML-Leser: Zeichen, Attribute, leere Elemente', () => {
+  const b = xmlBaum('<?xml version="1.0"?><!-- Kommentar --><a x="1 &amp; 2"><b/>Text &lt;c&gt;<c y=\'z\'>ö</c></a>');
+  const a = b.kinder[0];
+  assert.equal(a.name, 'a');
+  assert.equal(a.attr.x, '1 & 2');
+  assert.deepEqual(a.kinder.map((k) => k.name), ['b', 'c']);
+  assert.equal(a.text.trim(), 'Text <c>');
+  assert.equal(a.kinder[1].attr.y, 'z');
+  assert.equal(a.kinder[1].text, 'ö');
+});
+
+test('Stimmen nach dem Schlüssel: Violinschlüssel Sopran und Alt, Bassschlüssel Tenor und Bass', () => {
+  const kf = klangfassung(LIED1);
+  assert.equal(kf.titel, 'Probe & Lied');
+  assert.deepEqual(kf.linien.map((l) => l.rolle), ['S', 'A', 'T', 'B']);
+  const S = kf.linien[0].noten;
+  const A = kf.linien[1].noten;
+  // Takt 2 (Index 2): Akkord in Stimme 1 wird geteilt, oben Sopran (D5 = 74), unten Alt (F4 = 65)
+  assert.deepEqual(S.filter((n) => n[0] === 2).map((n) => n[3]), [74]);
+  assert.deepEqual(A.filter((n) => n[0] === 2).map((n) => n[3]), [65]);
+  // Bassschlüssel
+  assert.deepEqual(kf.linien[3].noten.filter((n) => n[0] === 2).map((n) => n[3]), [47]);
+});
+
+test('Stimmen nach dem Namen des Teils', () => {
+  const kf = klangfassung(partitur(['S. A.', 'Tenor', 'Bass', 'Klavier'], [SA, TB.map((t) => t.replace(/<backup>.*?<\/backup>.*?(?=<barline|<\/measure)/, '')), TB, TB]));
+  // Tenor mit einer Linie, Bass mit zwei Linien (geteilte Stimme), Klavier mit zwei
+  assert.deepEqual(kf.linien.map((l) => l.rolle), ['S', 'A', 'T', 'B', 'B', 'klavier', 'klavier']);
+  assert.deepEqual(kf.linien.map((l) => l.name), ['Sopran', 'Alt', 'Tenor', 'Bass 1', 'Bass 2', 'Klavier', 'Klavier']);
+});
+
+test('Ablauf: Wiederholung mit erster und zweiter Klammer', () => {
+  const kf = klangfassung(LIED1);
+  assert.deepEqual(kf.ablauf, [0, 1, 2, 3, 1, 2, 4, 5]);
+  assert.deepEqual(
+    stellen(kf).map((s) => s.text),
+    ['Auftakt', 'Takt 1', 'Takt 2', 'Takt 3', 'Takt 1, beim 2. Mal', 'Takt 2, beim 2. Mal', 'Takt 4', 'Takt 5']
+  );
+});
+
+test('Ablauf: D.C. al Fine und D.S. al Coda', () => {
+  const t = (sprung = {}, extra = {}) => ({ n: '1', laenge: 3, z: 3, t: 4, vorwaerts: false, rueckwaerts: 0, volta: null, voltaEnde: false, sprung, ...extra });
+  // A B(Fine) C(D.C.) -> A B C A B
+  assert.deepEqual(ablauf([t(), t({ fine: 'yes' }), t({ dacapo: 'yes' })]), [0, 1, 2, 0, 1]);
+  // Wiederholung wird nach D.C. nicht noch einmal genommen; ohne Fine bis zum Ende
+  assert.deepEqual(ablauf([t({}, { vorwaerts: true }), t({}, { rueckwaerts: 2 }), t({ dacapo: 'yes' })]), [0, 1, 0, 1, 2, 0, 1, 2]);
+  // A(Segno) B(To Coda) C(D.S.) D(Coda) -> A B C A B D
+  assert.deepEqual(ablauf([t({ segno: 's' }), t({ tocoda: 'c' }), t({ dalsegno: 's' }), t({ coda: 'c' })]), [0, 1, 2, 0, 1, 3]);
+});
+
+test('Zeitplan: Tempo, Haltebogen über die Wiederholung, Ausschnitt', () => {
+  const kf = klangfassung(LIED1);
+  const p = plane(kf);
+  // Tempo 60 bis Takt 5, dort 120: Auftakt 1 s, sechs Takte zu 3 s, Takt 5 mit 1,5 s
+  assert.equal(p.takte.length, 8);
+  assert.ok(Math.abs(p.ende - (1 + 6 * 3 + 1.5)) < 1e-6, `Ende ${p.ende}`);
+  // Sopran in der zweiten Klammer: E5 aus Takt 3 ist beim ersten Mal nicht gebunden weitergeführt (Sprung zurück),
+  // in Takt 4 beginnt E5 neu, denn davor steht Takt 2
+  const S = p.noten.filter((n) => n.linie === 0);
+  assert.deepEqual(S.map((n) => n.midi), [67, 72, 74, 76, 72, 74, 76, 72]);
+  // Ausschnitt Takt 1 bis Takt 2 (erstes Mal)
+  const a = plane(kf, { von: 1, bis: 2 });
+  assert.equal(a.takte[0].zeit, 0);
+  assert.ok(Math.abs(a.ende - 6) < 1e-6);
+  assert.equal(tempoBei(kf, 1), 60);
+  assert.equal(tempoBei(kf, 7), 120);
+});
+
+test('Haltebogen innerhalb des Ablaufs wird ein Ton', () => {
+  const zwei = [
+    takt('1', att('G') + note('C5', 6, 1, { bogen: 'start' })),
+    takt('2', note('C5', 2, 1, { bogen: 'stop' }) + note('D5', 4, 1)),
+  ];
+  const p = plane(klangfassung(partitur(['Sopran'], [zwei])));
+  assert.equal(p.noten.length, 2);
+  // Standardtempo 90: 4 Viertel = 4 * 60 / 90 s
+  assert.ok(Math.abs(p.noten[0].dauer - (4 * 60) / 90) < 1e-6);
+});
+
+test('Einsatzton und Einzählen', () => {
+  const kf = klangfassung(LIED1);
+  const p = plane(kf);
+  const e = einsatz(p, [1], [0, 1, 2, 3]);
+  assert.deepEqual(e.akkord, [48, 60, 64, 67]);
+  assert.equal(e.eigener, 64);
+  assert.deepEqual(einzaehlen(kf, 1), { anzahl: 3, schlag: 1 });
+  assert.deepEqual(einzaehlen({ takte: [{ z: 6, t: 8 }], ablauf: [0] }, 0), { anzahl: 2, schlag: 1.5 });
+});
+
+test('Ein Taktstrich im MusicXML ohne Noten in Stimme 2: Stimme 1 gilt für beide', () => {
+  const einstimmig = [takt('1', att('G') + note('G4', 6, 1)), takt('2', note('A4', 6, 1) + zurueck(6) + note('F4', 6, 2))];
+  const kf = klangfassung(partitur(['Frauen'], [einstimmig]));
+  assert.deepEqual(kf.linien.map((l) => [l.rolle, l.noten.map((n) => n[3])]), [
+    ['S', [67, 69]],
+    ['A', [67, 65]],
+  ]);
+});

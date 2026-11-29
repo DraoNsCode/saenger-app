@@ -16,14 +16,16 @@ Eine Lern-App für die Sängerinnen und Sänger des Gemeindechors: Noten lesen, 
 
 Der Stand steht nur hier. CLAUDE.md verweist darauf.
 
-**Nächster Schritt:** Daniel legt sein Konto an und testet (27.11.2026): Anmeldung, Fortschritt im Konto, „Besser singen“ mit Klang je Stimme, „Selbst singen“ im Lernweg, die Liederliste. Für die Chorlieder danach das erste Lied übertragen und das Anhören bauen (Stufe 2). Daneben Phase 1 des Plans in FAHRPLAN.md: Etappe 3 testet Daniel, Etappen 4 bis 11 sind als Vorschläge spielbar und warten auf seine Entscheidungen, dazu die Reihenfolge der Etappen, die Merklieder (Etappe 7) und die eigene Stimme im Satz (Etappe 9). Danach Phase 2 (Funktionen).
+**Nächster Schritt:** Daniel hört die ersten beiden Lieder an (29.11.2026): „Блажен человек“ (R 28) und „Wir stehen an der Krippe“ (ZD 2). Er prüft, ob die Noten zu den PDFs in der App passen und ob Klang und die Arten des Anhörens taugen. Passt ein Lied, wird es in `lieder_klang` auf `geprueft = true` gesetzt, dann verschwindet der Hinweis. Danach weitere Lieder übertragen, zuerst die „in Arbeit“ (ENTSCHEIDUNGEN.md, 27.11.2026). Außerdem testet Daniel weiter (27.11.2026): Anmeldung, Fortschritt im Konto, „Besser singen“ mit Klang je Stimme, „Selbst singen“ im Lernweg. Daneben Phase 1 des Plans in FAHRPLAN.md: Etappe 3 testet Daniel, Etappen 4 bis 11 sind als Vorschläge spielbar und warten auf seine Entscheidungen, dazu die Reihenfolge der Etappen, die Merklieder (Etappe 7) und die eigene Stimme im Satz (Etappe 9). Danach Phase 2 (Funktionen).
 
 Umgesetzt:
 
 - Startseite mit Stimmwahl, Leitfaden, Themen, Abzeichen, Übe-Teil und Einstellungen
 - Konten (27.11.2026): Die App beginnt mit Anmelden oder Konto anlegen (mit Chor-Code), ohne Anmeldung keine App (Daniel, 27.11.2026). Eigenes Supabase-Projekt, FAHRPLAN.md „Konten: Umsetzung“. Code: `js/konto.js`, `js/views/anmeldung.js`.
 - Fortschritt im Konto (27.11.2026): Der Browser bleibt der erste Speicher. Nach dem Anmelden, beim Start und kurz nach jeder Änderung gleicht die App mit dem Konto ab, zusammengeführt ohne Verlust (`js/abgleich.js`, Tabelle `fortschritt`). Abmelden in den Einstellungen löscht den Stand auf dem Gerät, im Konto bleibt er.
-- Übe-Teil „Chorlieder üben“, Stufe 1 (27.11.2026): Liste aller Lieder mit Suche und Link auf das PDF (`js/views/lieder.js`), ohne eigene Anmeldung. Die Liste kommt von der Funktion `saenger-lieder` im Projekt der Dirigenten-App (bereitgestellt am 27.11.2026). Anhören (Stufe 2) noch nicht. Lieder der Woche vorerst nicht (Daniel, 27.11.2026).
+- Übe-Teil „Chorlieder üben“, Stufe 1 (27.11.2026): Liste aller Lieder mit Suche und Link auf das PDF (`js/views/lieder.js`), ohne eigene Anmeldung. Die Liste kommt von der Funktion `saenger-lieder` im Projekt der Dirigenten-App (bereitgestellt am 27.11.2026). Lieder der Woche vorerst nicht (Daniel, 27.11.2026).
+- Zettel-Lieder (Auftrag 28.11.2026, umgesetzt 29.11.2026): Lieder, die in der Dirigenten-App als Zettel dazukommen (`im_buch = false`, Kürzel ZD), haben in der Liste wie in der Dirigenten-App eine eigene Herkunft „Zettel“ und eine Marke. Sie stehen nach den Liedern aus dem Chorliederbuch. Die Funktion `saenger-lieder` gibt dafür `zettel` mit (Version 2). Vorher standen sie ohne Kennzeichen am Ende der deutschen Lieder.
+- Übe-Teil „Chorlieder üben“, Stufe 2 (Auftrag 28.11.2026, umgesetzt 29.11.2026): Lieder anhören, das ganze Lied und die eigene Stimme. In der Liste haben Lieder mit Klangfassung einen Knopf „Anhören“ und einen Filter „Zum Anhören“. Die Lied-Seite (`#/ueben/lied/<id>`) bietet die Stimme (vorgewählt die eigene), vier Arten („Alle Stimmen“, „Meine Stimme laut“, „Nur meine Stimme“, „Ohne meine Stimme“), Tempo von 50 bis 150 Prozent, „Einsatzton“, eine Stelle von–bis, auch in Schleife, Einzählen, Taktanzeige. Umschalten geht während des Spielens. Code: `js/lieder/musicxml.js` (MusicXML lesen, Stimmen zuordnen, Wiederholungen, Klammern, D.C., D.S. auflösen), `js/lieder/plan.js` (Zeitplan), `js/lieder/abspielen.js` (Klang), `js/views/lieder.js`. Klangfassungen liegen privat in der Tabelle `lieder_klang` im Sänger-Projekt, nur für Angemeldete lesbar. Eintragen mit `werkzeug/klangfassung.mjs`. Da sind (29.11.2026, beide **noch nicht geprüft**): R 28 „Блажен человек“ aus Daniels Noten-Tool (Abschrift vom 21.10.2026, damals „alles gut“) und ZD 2 „Wir stehen an der Krippe“ aus der alten MuseScore-Datei von 2023.
 - „Selbst singen“ im Lernweg (27.11.2026): freiwillige Stationen „Ziffern singen“, „Intervalle singen“ und „Einsatzton singen“ als Stufe „mittel“ der Hör-Übungen, mit Selbsteinschätzung (LERNWEG.md, `js/uebungen/singen.js`).
 - Übe-Teil „Besser singen“ (27.11.2026): 18 Übungen mit Varianten, 7 Erklärungen, die Abläufe „Einsingen zu Hause“ und „Nach dem Singen“, Begleitung je Stimme, Einstellung „Ich habe einen Strohhalm“. Daten in `js/ueben/stimmbildung.js` (daraus wird `inhalt/stimmbildung.md` erzeugt), Begleitung in `js/ueben/spieler.js`, Ansichten in `js/views/ueben.js`. Die Texte sind Vorschlag, Daniel prüft sie und den Klang.
 - Etappen 1 (Das Notenbild) und 2 (Schlag und Takt) mit elf Übungsarten
@@ -61,6 +63,16 @@ Annahmen bei der Umsetzung des Übe-Teils (Daniel, 27.11.2026: „Setze jetzt al
 - Lieder: Statt einer Kopie liest eine Funktion im Projekt der Dirigenten-App die Liste nur für angemeldete Sänger (UEBEN.md, „Privat“). Zuerst sind alle PDFs zum Ansehen da, Anhören kommt Lied für Lied.
 - Selbst singen: freiwillige Stufe „mittel“ der Hör-Übungen, Selbsteinschätzung, 6 von 8 (LERNWEG.md).
 
+Annahmen beim Anhören der Chorlieder (Auftrag 28.11.2026: „Setze das um“). Claudes Wahl, Daniel korrigiert, falls nötig:
+
+- Technik: Weg „MusicXML, Klang aus der App“ aus UEBEN.md, ohne neue Bibliothek. Ein eigener kleiner MusicXML-Leser macht beim Eintragen eine kompakte Klangfassung (etwa 5 KB je Lied). Die App spielt sie mit Web Audio wie die Begleitung in „Besser singen“. Noch ohne mitlaufendes Notenbild, dafür bleibt das PDF.
+- Stimmen erkennt der Leser am Namen des Systems („S. A.“, „Tenor“, „Klavier“, „Solo“), sonst am Schlüssel: Violinschlüssel Sopran und Alt, Bassschlüssel Tenor und Bass. Stehen zwei Stimmen als Akkord in einer Stimme, ist der obere Ton die erste. Gibt es in einem Takt nur eine Stimme im System, singen beide sie (einstimmig).
+- Wiederholungen mit Klammern, D.C. und D.S. mit Fine und Coda werden aufgelöst. Nach D.C. oder D.S. wird nicht mehr wiederholt, von Klammern gilt die letzte. Strophen werden nicht mehrmals gespielt.
+- Klang: alle Stimmen als Orgelton. Bei „Meine Stimme laut“ und „Nur meine Stimme“ klingt die eigene Stimme als Klavier, damit sie sich abhebt. „Laut“: die anderen auf etwa ein Viertel.
+- Ohne Tempoangabe in den Noten: 90 Viertel in der Minute. Tempo von 50 bis 150 Prozent in Zehnerschritten, auch während des Spielens.
+- Neue Klangfassungen sind „nicht geprüft“, die Seite sagt das. Daniel setzt `geprueft`, wenn ein Lied stimmt.
+- „Jesus meiner Seele Licht“ aus dem Noten-Tool ist nur bis Seite 48 übertragen, deshalb nicht eingetragen. ZD 2 kommt aus der alten MuseScore-Datei, weil das Lied „in Arbeit“ ist (Reihenfolge vom 27.11.2026). Ob sie genau dem Zettel entspricht, prüft Daniel.
+
 Vorläufig:
 
 - Die Gestaltung in `css/app.css`. Die Optik wird in Phase 3 in Worten festgelegt.
@@ -73,7 +85,7 @@ Entschieden, aber noch nicht umgesetzt:
 - Ein Thema lässt sich erst gezielt üben, wenn seine nötigen Stationen geschafft sind (Claudes Wahl, ENTSCHEIDUNGEN.md). Der Reiter „Themen“ zeigt alle Themen, gesperrte sichtbar. Heute sind dort alle fertigen Themen sofort frei.
 - Üben außerhalb des Weges zählt für den Garten. Heute zählen Runden im Reiter „Themen“ nicht für die Stationen.
 - Gezielt üben nach Richtung 3: Ausbau (der Fortschritt eines Themas steigt nur) und Pflege (die App stößt Wiederholungen an, mit kleinen Zeichen im Garten). Heute gibt es weder Fortschritt je Thema noch Pflege.
-- Übe-Teil (Baustein D): Anhören der Chorlieder und die eigene Stimme (Stufe 2), sobald das erste Lied übertragen ist. Übertragen wird zuerst, was „in Arbeit“ ist und bald dran ist (27.11.2026). Lieder der Woche vorerst nicht (27.11.2026).
+- Übe-Teil (Baustein D): die übrigen Chorlieder zum Anhören übertragen, zuerst was „in Arbeit“ ist und bald dran ist (27.11.2026). Lieder der Woche vorerst nicht (27.11.2026).
 
 Vorarbeit für die Optik (Baustein B, nicht in der App):
 
@@ -86,8 +98,15 @@ Vorarbeit für die Optik (Baustein B, nicht in der App):
 
 - Reine statische Web-App: HTML, CSS und JavaScript-Module, ohne Build-Schritt. Konten, Fortschritt und Zugang zu den Liedern über ein eigenes Supabase-Projekt (siehe FAHRPLAN.md, „Konten: Umsetzung“).
 - Notenbild mit [abcjs](https://github.com/paulrosen/abcjs) (MIT-Lizenz, liegt in `vendor/`).
-- Klang wird im Browser erzeugt (Web Audio), ohne Klangdateien.
+- Klang wird im Browser erzeugt (Web Audio), ohne Klangdateien. Auch die Chorlieder: Ihre Klangfassung (Tonhöhen und Dauern je Stimme) kommt aus der Tabelle `lieder_klang` im Sänger-Projekt.
 - Schriften liegen im Repository: Atkinson Hyperlegible, EB Garamond und die Ziffern aus Figtree (alle SIL Open Font License, siehe `fonts/`). Daten gehen nur an Supabase: Anmeldung, Fortschritt und die Chorlieder.
+
+### Ein Lied zum Anhören eintragen
+
+1. Das Lied als MusicXML haben: aus Daniels Noten-Tool (Skill „noten-uebertragen“) oder aus MuseScore exportieren (`MuseScore4.exe -o lied.musicxml lied.mscz`). Nicht ins Repository legen, die Noten sind privat.
+2. Übersicht ansehen: `node werkzeug/klangfassung.mjs lied.musicxml`. Stimmen, Ablauf, Tempo und Tonumfang prüfen.
+3. SQL erzeugen: `node werkzeug/klangfassung.mjs lied.musicxml --sql "R 28" --quelle "…"` und im SQL-Editor des Sänger-Projekts ausführen (oder über Claudes Supabase-Zugang). Die Kennung muss genau wie in der Dirigenten-App sein.
+4. Nach Daniels Prüfung: `update lieder_klang set geprueft = true where kennung = 'R 28';`
 - Adressen mit `#/…`, damit GitHub Pages ohne Server-Regeln reicht.
 - `package.json` und `pruefung/` dienen nur der Prüfung während der Entwicklung. Die App selbst braucht weder npm noch einen Build-Schritt.
 
@@ -107,7 +126,9 @@ Vorarbeit für die Optik (Baustein B, nicht in der App):
 | `js/views/` | die Ansichten (Weg, Themen, Abzeichen, Üben, Einstellungen) |
 | `pruefung/` | Tests und Klick-Test |
 | `js/ueben/` | Übe-Teil: Inhalte der Stimmbildung (`stimmbildung.js`) und Begleitung (`spieler.js`) |
-| `js/konto.js` | Anmeldung, Konto anlegen, Liedliste |
+| `js/konto.js` | Anmeldung, Konto anlegen, Liedliste, Klangfassungen laden |
+| `js/lieder/` | Chorlieder anhören: MusicXML lesen (`musicxml.js`), Zeitplan (`plan.js`), Abspielen (`abspielen.js`) |
+| `werkzeug/klangfassung.mjs` | macht aus MusicXML die Klangfassung und das SQL zum Eintragen |
 | `js/abgleich.js` | Fortschritt mit dem Konto abgleichen und zusammenführen |
 | `inhalt/stimmbildung.md` | Texte der Stimmbildung zum Lesen, erzeugt aus `js/ueben/stimmbildung.js` |
 | `supabase/` | Quelltexte der Supabase-Funktionen (`saenger/` im Projekt der Sänger-App, `dirigenten/` im Projekt der Dirigenten-App) |
