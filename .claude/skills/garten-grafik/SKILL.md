@@ -71,6 +71,8 @@ Methode „Worte mit Bildprobe“ (OPTIK.md): Jede Beschreibung bekommt gleich e
 - Trittsteine über Wasser: „a single line of … stepping stones leads straight across the water of the pond from the bottom bank to the top bank“. Sonst enden die Steine am Ufer.
 - Ein Bereich mit nur Kies als Boden wird leer und groß (erster Kräutergarten). Ein Raster vieler kleiner Beete mit fünf größeren am Weg wirkt voller.
 - „no text, no letters“ und „blank white wooden label, with nothing written on it“ halten Schilder leer.
+- Steckbriefe (Schritt 2): Beete in der Eingabe in Wegrichtung aufzählen („alternating right and left of the path from bottom to top: at the bottom right …“). Die KI hält die Reihenfolge meist, zählt aber nicht genau (Gemüsegarten: acht statt sieben Parzellen). Überzählige Beete werden Kulisse.
+- Ein ganzes Bild auf einmal in „frisch“ zu bearbeiten (Qwen-Image-Edit, Seed 42) klappt als Probe gut: Lage und Stil bleiben. Ein Beet bleibt dabei manchmal voll (Obstwiese: Margeriten). Für Phase 4 deshalb weiter Beet für Beet.
 
 ## Erfahrungen (Stand 26.11.2026)
 

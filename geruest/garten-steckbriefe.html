@@ -1,0 +1,221 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Steckbriefe der Gartenbereiche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=EB+Garamond:wght@500;600&display=swap">
+<style>
+/* Probeseite (Vorschlag von Claude, 29.11.2026, nicht entschieden): Phase 3, Schritt 2 „Steckbriefe“, Bereiche 1 bis 3.
+   Beschreibung in OPTIK.md, Bilder in garten/entwurf/steckbrief/, Eingaben in garten/entwurf/entwurf.json.
+   Aufbau: je Bereich links das Bild in Handybreite mit Umschalter frisch/voll, rechts Steckbrief und Beete,
+   unten das Antwortfeld. Gleiche Gestaltung wie geruest/garten-gesamtbild.html. */
+:root {
+  --papier: #eef0ea; --blatt: #fbfcf8; --tinte: #1d2219; --leise: #5b6353; --linie: #c9cfc0;
+  --moos: #3f5a2a; --moos-text: #fbfcf8;
+  --titel: "EB Garamond", Garamond, "Times New Roman", serif;
+  --text: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --papier: #171b15; --blatt: #20251d; --tinte: #e7eae1; --leise: #a5ad9b; --linie: #3a4234;
+  --moos: #a9c48a; --moos-text: #171b15; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --papier: #171b15; --blatt: #20251d; --tinte: #e7eae1; --leise: #a5ad9b; --linie: #3a4234;
+  --moos: #a9c48a; --moos-text: #171b15; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papier); color: var(--tinte); font: 16px/1.5 var(--text); }
+.rand { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; max-width: 1180px; margin: 0 auto; display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--titel); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(30px, 5vw, 44px); }
+h2 { font-size: 30px; }
+h3 { font-size: 19px; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--leise); font-weight: 700; }
+.kopf { display: grid; gap: 10px; }
+button, textarea { font: inherit; color: var(--tinte); }
+button { min-height: 44px; padding: 0 14px; border: 1px solid var(--linie); background: var(--blatt); border-radius: 22px; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--moos); color: var(--moos-text); border-color: var(--moos); }
+button:focus-visible, textarea:focus-visible { outline: 3px solid var(--moos); outline-offset: 2px; }
+
+.bereich { display: grid; grid-template-columns: 390px minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 860px) { .bereich { grid-template-columns: minmax(0, 1fr); } }
+.bild { display: grid; gap: 8px; justify-items: start; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
+@media (max-width: 860px) { .bild { position: static; } }
+.bild .rahmen { position: relative; width: min(390px, 100%); aspect-ratio: 2 / 3; border-radius: 12px; overflow: hidden; background: var(--linie); }
+.bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.35s ease; }
+.bild img.aus { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .bild img { transition: none; } }
+.umschalter { display: flex; gap: 6px; }
+.bild .notiz { font-size: 14px; color: var(--leise); max-width: 390px; }
+
+.text { display: grid; gap: 14px; min-width: 0; }
+.eckdaten { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; }
+.eckdaten dt { color: var(--leise); }
+.eckdaten dd { margin: 0; }
+.beete { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--linie); }
+.beete li { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--linie); }
+.beete .station { font-weight: 700; }
+.beete .frei { font-weight: 400; color: var(--leise); font-size: 14px; }
+.beete .stufen { font-size: 14px; color: var(--leise); }
+.beete .stufen b { color: var(--tinte); font-weight: 700; }
+.liste { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.urteil { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+.antwort { display: grid; gap: 14px; max-width: 760px; }
+.frage { display: grid; gap: 6px; }
+textarea { width: 100%; min-height: 96px; padding: 10px 12px; border: 1px solid var(--linie); border-radius: 8px; background: var(--blatt); resize: vertical; }
+.kopieren { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.kopieren .primaer { background: var(--moos); color: var(--moos-text); border-color: var(--moos); font-weight: 700; }
+#gemeldet { color: var(--leise); font-size: 14px; }
+</style>
+
+<div class="rand">
+  <header class="kopf">
+    <span class="eyebrow">Phase 3, Schritt 2 · Vorschlag, nichts entschieden</span>
+    <h1>Steckbriefe der ersten drei Bereiche</h1>
+    <p>Je nötige Station ein Beet am Weg, in der Reihenfolge der Stationen von unten nach oben. Ein Beet ist frisch, solange seine Station offen ist, jung nach der nötigen Station und voll, wenn auch die freiwilligen geschafft sind. Die Bilder zeigen frisch und voll als schnelle Probe. Jung kommt in Phase 4 dazu, wenn jedes Beet einzeln gemalt wird.</p>
+    <p>Prüfpunkte für jeden Bereich, in Handybreite: Der Weg ist von unten bis oben zu sehen. Jedes Beet ist eine eigene Fläche an einer Stelle des Wegs. Frisch und voll unterscheidet man auf einen Blick. Der Bereich unterscheidet sich von seinen Nachbarn.</p>
+  </header>
+  <div id="bereiche" style="display:grid;gap:56px"></div>
+
+  <section class="antwort" aria-labelledby="t-antwort">
+    <h2 id="t-antwort">Deine Antwort</h2>
+    <p>Je Bereich oben „passt“ oder „anders“. Was anders sein soll, hier hinein:</p>
+    <label class="frage" for="notiz">Anmerkungen
+      <textarea id="notiz" placeholder="z. B. 2: lieber Rhythmus klopfen bei den Bohnenstangen"></textarea>
+    </label>
+    <label class="frage" for="ergebnis">Zum Einfügen in den Chat
+      <textarea id="ergebnis" readonly></textarea>
+    </label>
+    <div class="kopieren">
+      <button type="button" class="primaer" id="kopiere">Antwort kopieren</button>
+      <span id="gemeldet" role="status"></span>
+    </div>
+  </section>
+</div>
+
+<script>
+const BEREICHE = [
+  { nr: 1, etappe: 'Das Notenbild', name: 'Obstwiese am Bach',
+    ambiente: 'Frühlingsmorgen am Fuß des Klosterhügels. Lange Wiese, blühende Obstbäume, zwei Bienenstöcke. Der Eingang des ganzen Gartens.',
+    farben: 'frisches Hellgrün, Weiß, Blassrosa, Gelb, das Blau des Bachs',
+    weg: 'Unten kommt der Weg über einen Holzsteg über den Bach. Sand in weichen Kurven. Oben eine Lücke in der blühenden Weißdornhecke.',
+    beete: [
+      ['Linie oder Zwischenraum', 2, 'unten rechts: fünf Reihen Tulpen, wie fünf Notenlinien', 'Erde mit Keimlingen', 'fünf Reihen Blätter', 'Tulpen in Rot, Gelb und Weiß'],
+      ['Höher oder tiefer', 1, 'unten links: Osterglocken', 'Erde mit Keimlingen', 'Blätter ohne Blüten', 'gelbe Osterglocken'],
+      ['Schritt oder Sprung', 1, 'Mitte rechts: Margeriten', 'Erde mit Keimlingen', 'Blätter ohne Blüten', 'weiße Margeriten'],
+      ['Hören und sehen', 2, 'Mitte links: Glockenblumen', 'Erde mit Keimlingen', 'Blätter ohne Blüten', 'lila Glockenblumen'],
+      ['Die Stimmen im Chorsatz', 0, 'oben rechts: rundes Beet in vier Farben, eine je Stimme', 'Erde mit Keimlingen', null, 'Weiß, Gelb, Blau und Rosa'],
+      ['Abschluss', 0, 'oben links: der alte Apfelbaum', 'kahler Baum', null, 'in voller Blüte'],
+    ],
+    nachbarn: 'Einziger Bereich mit Wasser und mit Beeten ohne Rand in der Wiese, die hellsten Farben im Garten. Darüber folgt der Gemüsegarten mit brauner Erde und geraden Linien.',
+    pruef: ['Die fünf Tulpenreihen sind als fünf zu zählen.', 'Der kahle Apfelbaum unterscheidet sich deutlich vom blühenden.'],
+    probe: 'Beim Umwandeln in frisch ließ die KI das Margeritenbeet voll. In Phase 4 wird jedes Beet einzeln bearbeitet, dann fällt so etwas auf und wird wiederholt. Oben am Hang ist ein Stück Wiese ohne Garten zu sehen, beim Anschluss an den Gemüsegarten verschwindet es.' },
+  { nr: 2, etappe: 'Schlag und Takt', name: 'Gemüsegarten',
+    ambiente: 'Der Nutzgarten des Klosters im Frühsommer: ordentliche Parzellen, alles in Reihen.',
+    farben: 'dunkle Erde, sattes Grün, Rotkohl-Lila, Möhren- und Kürbis-Orange, Weidenbraun',
+    weg: 'Gestampfte helle Erde, gerade nach oben. Rechts und links ein Flechtzaun aus Weiden, oben eine Lücke darin.',
+    beete: [
+      ['Im Schlag tippen', 1, 'unten links: Bohnenstangen in gleichen Abständen, wie Schläge', 'kahle Stangen', 'Ranken bis zur Hälfte', 'Bohnen bis oben'],
+      ['Notenwerte', 1, 'unten rechts: Erbsen', 'Erde mit Keimlingen', 'niedrige Ranken', 'volle Erbsen'],
+      ['Auf welchem Schlag?', 1, 'zweite Reihe links: Kohl und Salat', 'Erde mit Keimlingen', 'kleine Köpfe', 'große Köpfe'],
+      ['Takt ergänzen', 1, 'zweite Reihe rechts: Möhren', 'Erde mit Keimlingen', 'Kraut ohne Rüben', 'Möhren mit Kraut'],
+      ['Rhythmus erkennen', 2, 'dritte Reihe rechts: Rotkohl und Weißkohl im Wechsel, ein Muster', 'Erde mit Keimlingen', 'kleine Köpfe', 'volle Köpfe im Wechsel'],
+      ['Rhythmus klopfen', 2, 'dritte Reihe links: Lauch und Zwiebeln', 'Erde mit Keimlingen', 'dünne Halme', 'Lauch und rote Zwiebeln'],
+      ['Abschluss', 0, 'oben rechts: Kürbisse mit Schubkarre', 'Erde', null, 'große orange Kürbisse'],
+    ],
+    extra: 'Das achte Beet oben links ist ein Anzuchtbeet und gehört zur Kulisse.',
+    nachbarn: 'Einziger Bereich ohne Wiese im Inneren, mit geraden Linien und rechten Winkeln. Braun und Orange statt Weiß und Hellgrün.',
+    pruef: ['Die Kürbisse und der Rot-Weiß-Wechsel sind auf dem Handy die auffälligsten Stellen. Sie liegen deshalb oben bei den späten Stationen.'],
+    probe: 'Frisch ist hier am deutlichsten: nur braune Erde, Keimlinge und kahle Stangen. Der Weg läuft im Bild gerade, die rechtwinkligen Knicke aus dem Gesamtbild fehlen. Für die Stationen ist das einfacher.' },
+  { nr: 3, etappe: 'Notennamen', name: 'Kräutergarten',
+    ambiente: 'Der Kräutergarten der Mönche: viele kleine Hochbeete aus grauem Holz auf hellem Kies, gepflegt und ruhig.',
+    farben: 'Silbergrün, Salbeigrün, Blasslila, Weiß, heller Kies, graues Holz',
+    weg: 'Heller Kies, gerade nach oben. Oben eine Lücke in der niedrigen Buchshecke.',
+    beete: [
+      ['Wie heißt die Note?', 2, 'unten: Salbei', 'Erde mit Keimlingen', 'kleine Büsche', 'silbriger Salbei'],
+      ['Finde die Note', 2, 'zweites Beet: Zitronenmelisse', 'Erde mit Keimlingen', 'kleine Büsche', 'dichte Melisse'],
+      ['Weiterzählen', 1, 'drittes Beet: Kamille', 'Erde mit Keimlingen', 'Kraut ohne Blüten', 'weiße Kamillenblüten'],
+      ['Taste am Klavier', 1, 'viertes Beet: Lavendel', 'Erde mit Keimlingen', 'Kraut ohne Blüten', 'lila Lavendel'],
+      ['Abschluss', 0, 'oben: die Kräuterspirale aus Stein', 'leere Steinringe', null, 'bepflanzt'],
+    ],
+    extra: 'Die fünf Beete der Stationen liegen rechts am Weg, jedes mit Namensschild. Links steht ein Raster kleiner Kräuterbeete als Kulisse. Die Schilder bleiben im Bild leer. Die App könnte den Namen als Text darüberlegen, etwa den Notennamen der Station. Das ist ein Gedanke, nicht entschieden.',
+    nachbarn: 'Einziger Bereich mit hellem Kies als Boden und silbrigen Farben, ruhiger als der bunte Gemüsegarten darunter und der rote Kirschgarten darüber.',
+    pruef: ['Die Schilder sind auf dem Handy als Schilder zu erkennen.', 'Die Kräuter unterscheiden sich in Farbe und Wuchs, nicht nur im Namen.'],
+    probe: 'Die Beete der Stationen liegen alle rechts vom Weg. Das ist ruhig, aber anders als in den übrigen Bereichen. Abwechselnd wäre auch möglich, dann ist die linke Seite keine reine Kulisse mehr.' },
+];
+// Im Repository liegt die Seite in geruest/, als veröffentlichte Seite liegen die Bilder neben ihr.
+const ORDNER = (location.pathname.includes('/geruest/') ? '../' : '') + 'garten/entwurf/steckbrief/';
+const nn = (n) => String(n).padStart(2, '0');
+const stand = { urteil: {}, notiz: '' };
+try { Object.assign(stand, JSON.parse(localStorage.getItem('steckbriefe') || '{}')); } catch (e) { /* ohne Speicher weiter */ }
+const merke = () => { try { localStorage.setItem('steckbriefe', JSON.stringify(stand)); } catch (e) { /* egal */ } };
+
+const ziel = document.getElementById('bereiche');
+for (const b of BEREICHE) {
+  const s = document.createElement('section');
+  s.className = 'bereich';
+  s.setAttribute('aria-labelledby', 't-' + b.nr);
+  const beete = b.beete.map(([station, frei, wo, frisch, jung, voll]) => `
+    <li><span class="station">${station} <span class="frei">· ${frei ? frei + ' freiwillige' : 'keine freiwilligen'}</span></span>
+      <span>${wo}</span>
+      <span class="stufen"><b>frisch</b> ${frisch}${jung ? ` · <b>jung</b> ${jung}` : ''} · <b>voll</b> ${voll}</span></li>`).join('');
+  s.innerHTML = `
+    <div class="bild">
+      <div class="rahmen">
+        <img src="${ORDNER + nn(b.nr)}-voll.webp" alt="Bereich ${b.nr}, voll bepflanzt" width="1024" height="1536" data-stufe="voll">
+        <img src="${ORDNER + nn(b.nr)}-frisch.webp" alt="Bereich ${b.nr}, frisch angelegt" width="1024" height="1536" data-stufe="frisch" class="aus">
+      </div>
+      <div class="umschalter" role="group" aria-label="Zustand von Bereich ${b.nr}">
+        <button type="button" id="z-${b.nr}-frisch" data-nr="${b.nr}" data-z="frisch">frisch</button>
+        <button type="button" id="z-${b.nr}-voll" data-nr="${b.nr}" data-z="voll" aria-pressed="true">voll</button>
+      </div>
+      <p class="notiz">390 Pixel breit wie ein Handy. Schnelle Probe, nicht das fertige Bild.</p>
+    </div>
+    <div class="text">
+      <span class="eyebrow">Bereich ${b.nr} · Etappe ${b.nr}, ${b.etappe}</span>
+      <h2 id="t-${b.nr}">${b.name}</h2>
+      <dl class="eckdaten"><dt>Ambiente</dt><dd>${b.ambiente}</dd><dt>Farben</dt><dd>${b.farben}</dd><dt>Weg</dt><dd>${b.weg}</dd></dl>
+      <h3>Beete, von unten nach oben</h3>
+      <ol class="beete">${beete}</ol>
+      ${b.extra ? `<p>${b.extra}</p>` : ''}
+      <h3>Anders als die Nachbarn</h3><p>${b.nachbarn}</p>
+      <h3>Eigene Prüfpunkte</h3><ul class="liste">${b.pruef.map((x) => `<li>${x}</li>`).join('')}</ul>
+      <h3>Was die Probe gezeigt hat</h3><p>${b.probe}</p>
+      <div class="urteil" role="group" aria-label="Urteil zu Bereich ${b.nr}">
+        <button type="button" id="u-${b.nr}-passt" data-nr="${b.nr}" data-u="passt">passt</button>
+        <button type="button" id="u-${b.nr}-anders" data-nr="${b.nr}" data-u="anders">anders</button>
+      </div>
+    </div>`;
+  ziel.append(s);
+}
+
+function zeigeStand() {
+  for (const k of document.querySelectorAll('[data-u]')) k.setAttribute('aria-pressed', String(stand.urteil[k.dataset.nr] === k.dataset.u));
+  document.getElementById('notiz').value = stand.notiz || '';
+  const liste = (u) => BEREICHE.filter((b) => stand.urteil[b.nr] === u).map((b) => b.nr).join(', ') || '–';
+  const zeilen = ['Steckbriefe 1 bis 3:', `passt: ${liste('passt')} · anders: ${liste('anders')}`];
+  if (stand.notiz.trim()) zeilen.push('Anmerkungen: ' + stand.notiz.trim());
+  document.getElementById('ergebnis').value = zeilen.join('\n');
+}
+
+document.addEventListener('click', (e) => {
+  const k = e.target.closest('button');
+  if (!k) return;
+  if (k.dataset.z) {
+    const s = k.closest('.bereich');
+    for (const img of s.querySelectorAll('img')) img.classList.toggle('aus', img.dataset.stufe !== k.dataset.z);
+    for (const b of s.querySelectorAll('[data-z]')) b.setAttribute('aria-pressed', String(b === k));
+    return;
+  }
+  if (k.dataset.u) { stand.urteil[k.dataset.nr] = stand.urteil[k.dataset.nr] === k.dataset.u ? undefined : k.dataset.u; merke(); zeigeStand(); return; }
+  if (k.id === 'kopiere') kopiere();
+});
+document.getElementById('notiz').addEventListener('input', (e) => { stand.notiz = e.target.value; merke(); zeigeStand(); });
+
+async function kopiere() {
+  const feld = document.getElementById('ergebnis'), meldung = document.getElementById('gemeldet');
+  try { await navigator.clipboard.writeText(feld.value); meldung.textContent = 'Kopiert. Jetzt im Chat einfügen.'; }
+  catch (e) { feld.focus(); feld.select(); meldung.textContent = 'Markiert. Mit Strg+C oder lange tippen kopieren.'; }
+}
+zeigeStand();
+</script>

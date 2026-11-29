@@ -82,11 +82,82 @@ Die Zahlen sind die nötigen Stationen von heute (`js/lernweg.js`). Die Etappen 
 
 ## Fragen an Daniel zu Schritt 1
 
-1. Passt die Leitidee: je Bereich eine andere Gartenart, unten Frühling, oben Weinlese, die Kapelle im Abendlicht?
-2. Je Bereich: passt, passt nicht oder anders? Am einfachsten mit Nummern, etwa „passt: 1, 3, 7; anders: 5, weil …“.
-3. Kapelle: A (von oben) oder B (vor dem Abendhimmel)?
-4. Einverstanden mit „Worte mit Bildprobe“ für die übrigen Schritte?
+1. ~~Passt die Leitidee: je Bereich eine andere Gartenart, unten Frühling, oben Weinlese, die Kapelle im Abendlicht?~~ Daniel, 29.11.2026: „Leitidee passt.“ (ENTSCHEIDUNGEN.md)
+2. Je Bereich: passt, passt nicht oder anders? Am einfachsten mit Nummern, etwa „passt: 1, 3, 7; anders: 5, weil …“. Noch offen, die Steckbriefe gehen bis dahin vom Vorschlag aus.
+3. Kapelle: A (von oben) oder B (vor dem Abendhimmel)? Noch offen.
+4. ~~Einverstanden mit „Worte mit Bildprobe“?~~ Die Wahl der Methode hat Daniel Claude überlassen (Auftrag vom 29.11.2026).
+
+## Steckbriefe (Schritt 2)
+
+Begonnen am 29.11.2026 mit den Bereichen 1 bis 3, weil nur deren Etappen spielbar und vorläufig angenommen sind. Die Stationen der Etappen 4 bis 11 sind noch Vorschläge und können sich ändern. Zum Ansehen: [geruest/garten-steckbriefe.html](geruest/garten-steckbriefe.html), je Bereich das Probebild „voll“ und „frisch“ zum Umschalten. Die Bilder liegen in `garten/entwurf/steckbrief/`.
+
+**Für alle Bereiche gleich (aus ENTSCHEIDUNGEN.md):** Je nötige Station ein Beet am Weg, in der Reihenfolge der Stationen von unten nach oben. Ein Beet ist **frisch**, solange seine Station offen ist, **jung**, wenn die nötige Station geschafft ist, und **voll**, wenn auch alle freiwilligen geschafft sind. Ein Beet ohne freiwillige Stationen springt von frisch auf voll. Was kein Beet ist (Bäume am Rand, Hecken, Bienenstöcke), steht immer gleich da.
+
+**Prüfpunkte für jeden Bereich** (in echter Größe, 390 Pixel breit): Der Weg ist von unten bis oben ohne Lücke zu sehen. Jedes Beet ist als eigene Fläche zu erkennen und gehört erkennbar zu einer Stelle am Weg. Frisch und voll unterscheidet man auf einen Blick, auch ohne Farbe. Der Bereich ist an Farbe und Ambiente von seinen Nachbarn zu unterscheiden.
+
+### Bereich 1: Obstwiese am Bach (Etappe 1, Das Notenbild)
+
+- **Ambiente:** Frühlingsmorgen am Fuß des Klosterhügels. Lange Wiese, blühende Obstbäume, zwei Bienenstöcke. Der Eingang des ganzen Gartens.
+- **Farben:** frisches Hellgrün, Weiß, Blassrosa, Gelb, das Blau des Bachs.
+- **Weg und Grenzen:** Unten fließt der Bach, der Weg kommt über einen Holzsteg herein. Sand in weichen Kurven. Oben tritt er durch eine Lücke in der blühenden Weißdornhecke aus.
+- **Beete**, abwechselnd rechts und links:
+
+| Station | Beet | frisch | jung | voll |
+| --- | --- | --- | --- | --- |
+| Linie oder Zwischenraum (2 freiwillige) | unten rechts: fünf Reihen Tulpen, wie fünf Notenlinien | Erde mit Keimlingen | fünf Reihen Blätter | fünf Reihen Tulpen in Rot, Gelb und Weiß |
+| Höher oder tiefer (1) | unten links: Osterglocken | Erde mit Keimlingen | Blätter ohne Blüten | gelbe Osterglocken |
+| Schritt oder Sprung (1) | Mitte rechts: Margeriten | Erde mit Keimlingen | Blätter ohne Blüten | weiße Margeriten |
+| Hören und sehen (2) | Mitte links: Glockenblumen | Erde mit Keimlingen | Blätter ohne Blüten | lila Glockenblumen |
+| Die Stimmen im Chorsatz (keine) | oben rechts: rundes Beet in vier Farben, eine je Stimme | Erde mit Keimlingen | – | Weiß, Gelb, Blau und Rosa |
+| Abschluss | oben links: der alte Apfelbaum | kahler Baum | – | in voller Blüte |
+
+- **Anders als der Nachbar:** einziger Bereich mit Wasser und mit Beeten ohne Rand in der Wiese, die hellsten Farben im Garten. Darüber folgt der Gemüsegarten mit brauner Erde und geraden Linien.
+- **Eigene Prüfpunkte:** Die fünf Tulpenreihen sind als fünf zu zählen. Der kahle Apfelbaum unterscheidet sich deutlich vom blühenden.
+- **Bildprobe:** Frisch und voll unterscheiden sich deutlich. Beim Umwandeln in frisch ließ die KI das Margeritenbeet voll. In Phase 4 wird jedes Beet einzeln bearbeitet, dann fällt das auf und wird wiederholt. Oben am Hang ist ein Stück Wiese ohne Garten zu sehen, beim Anschluss an den Gemüsegarten verschwindet das.
+
+### Bereich 2: Gemüsegarten (Etappe 2, Schlag und Takt)
+
+- **Ambiente:** Der Nutzgarten des Klosters im Frühsommer: ordentliche Parzellen, alles in Reihen.
+- **Farben:** dunkle Erde, sattes Grün, Rotkohl-Lila, Möhren- und Kürbis-Orange, Weidenbraun.
+- **Weg und Grenzen:** gestampfte helle Erde, gerade nach oben. Rechts und links ein Flechtzaun aus Weiden, oben eine Lücke darin.
+- **Beete:** Parzellen mit Weidenrand, je zwei auf gleicher Höhe:
+
+| Station | Beet | frisch | jung | voll |
+| --- | --- | --- | --- | --- |
+| Im Schlag tippen (1 freiwillige) | unten links: Bohnenstangen in gleichen Abständen, wie Schläge | kahle Stangen | Ranken bis zur Hälfte | Bohnen bis oben |
+| Notenwerte (1) | unten rechts: Erbsen | Erde mit Keimlingen | niedrige Ranken | volle Erbsen |
+| Auf welchem Schlag? (1) | zweite Reihe links: Kohl und Salat | Erde mit Keimlingen | kleine Köpfe | große Köpfe |
+| Takt ergänzen (1) | zweite Reihe rechts: Möhren | Erde mit Keimlingen | Kraut ohne Rüben | Möhren mit Kraut |
+| Rhythmus erkennen (2) | dritte Reihe rechts: Rotkohl und Weißkohl im Wechsel, ein Muster | Erde mit Keimlingen | kleine Köpfe | volle Köpfe im Wechsel |
+| Rhythmus klopfen (2) | dritte Reihe links: Lauch und Zwiebeln | Erde mit Keimlingen | dünne Halme | Lauch und rote Zwiebeln |
+| Abschluss | oben rechts: Kürbisse mit Schubkarre | Erde | – | große orange Kürbisse |
+
+Das achte Beet oben links ist ein Anzuchtbeet und gehört zur Kulisse.
+
+- **Anders als die Nachbarn:** einziger Bereich ohne Wiese im Inneren, mit geraden Linien und rechten Winkeln. Braun und Orange statt Weiß und Hellgrün.
+- **Eigene Prüfpunkte:** Die Kürbisse und der Rot-Weiß-Wechsel sind auf dem Handy die auffälligsten Stellen, sie liegen deshalb oben bei den späten Stationen.
+- **Bildprobe:** Frisch ist hier am deutlichsten: nur braune Erde, Keimlinge und kahle Stangen. Der Weg läuft im Bild gerade, die rechtwinkligen Knicke aus dem Gesamtbild fehlen. Für die Stationen ist das einfacher.
+
+### Bereich 3: Kräutergarten (Etappe 3, Notennamen)
+
+- **Ambiente:** Der Kräutergarten der Mönche: viele kleine Hochbeete aus grauem Holz auf hellem Kies, gepflegt und ruhig.
+- **Farben:** Silbergrün, Salbeigrün, Blasslila, Weiß, heller Kies, graues Holz.
+- **Weg und Grenzen:** heller Kies, gerade nach oben. Oben eine Lücke in der niedrigen Buchshecke.
+- **Beete:** Die fünf Beete der Stationen liegen rechts am Weg und haben je ein Namensschild. Links steht ein Raster kleiner Kräuterbeete als Kulisse.
+
+| Station | Beet | frisch | jung | voll |
+| --- | --- | --- | --- | --- |
+| Wie heißt die Note? (2 freiwillige) | unten: Salbei | Erde mit Keimlingen | kleine Büsche | silbriger Salbei |
+| Finde die Note (2) | zweites Beet: Zitronenmelisse | Erde mit Keimlingen | kleine Büsche | dichte Melisse |
+| Weiterzählen (1) | drittes Beet: Kamille | Erde mit Keimlingen | Kraut ohne Blüten | weiße Kamillenblüten |
+| Taste am Klavier (1) | viertes Beet: Lavendel | Erde mit Keimlingen | Kraut ohne Blüten | lila Lavendel |
+| Abschluss | oben: die Kräuterspirale aus Stein | leere Steinringe | – | bepflanzt |
+
+- **Namensschilder:** Im Bild bleiben sie leer. Die App könnte den Namen als Text darüberlegen, etwa den Notennamen, den man an dieser Station lernt. Das ist ein Gedanke, nicht entschieden.
+- **Anders als die Nachbarn:** einziger Bereich mit hellem Kies als Boden und silbrigen Farben, ruhiger als der bunte Gemüsegarten darunter und der rote Kirschgarten darüber.
+- **Eigene Prüfpunkte:** Die Schilder sind auf dem Handy als Schilder zu erkennen. Die Kräuter unterscheiden sich in Farbe und Wuchs, nicht nur im Namen.
+- **Bildprobe:** Die Beete der Stationen liegen alle rechts vom Weg. Das ist ruhig, aber anders als in den übrigen Bereichen. Abwechselnd wäre auch möglich, die linke Seite ist dann keine reine Kulisse mehr.
 
 ## Wie es weitergeht (Vorschlag)
 
-Nach Daniels Antworten: je Bereich ein Steckbrief mit Probebild (Schritt 2), dann die Ansichten der App und die Abzeichen (Schritt 3). Danach beginnt Phase 4 mit einem fertigen Bereich.
+Nach Daniels Rückmeldung zu den Steckbriefen 1 bis 3: dieselbe Form für die Bereiche 4 bis 11 und die Kapelle, dann die Ansichten der App und die Abzeichen (Schritt 3). Danach beginnt Phase 4 mit einem fertigen Bereich.
