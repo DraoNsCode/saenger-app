@@ -1,0 +1,240 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Klostergarten als Ganzes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=EB+Garamond:wght@500;600&display=swap">
+<style>
+/* Probeseite (Vorschlag von Claude, 29.11.2026, nicht entschieden): Phase 3, Schritt 1 „Der Garten als Ganzes“.
+   Beschreibung in OPTIK.md, Bilder und Eingaben in garten/entwurf/. Nur Bildproben, nicht Teil der App.
+   Aufbau: oben alle Bereiche als Raster zum Vergleichen, daneben bzw. darunter der Bildlauf in Handybreite,
+   unten das Antwortfeld. Schriften wie in der App: EB Garamond für Überschriften, Atkinson Hyperlegible für Text. */
+:root {
+  --papier: #eef0ea; --blatt: #fbfcf8; --tinte: #1d2219; --leise: #5b6353; --linie: #c9cfc0;
+  --moos: #3f5a2a; --moos-text: #fbfcf8; --wahl: #dfe8d2;
+  --titel: "EB Garamond", Garamond, "Times New Roman", serif;
+  --text: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --papier: #171b15; --blatt: #20251d; --tinte: #e7eae1; --leise: #a5ad9b; --linie: #3a4234;
+  --moos: #a9c48a; --moos-text: #171b15; --wahl: #2f3a27; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --papier: #171b15; --blatt: #20251d; --tinte: #e7eae1; --leise: #a5ad9b; --linie: #3a4234;
+  --moos: #a9c48a; --moos-text: #171b15; --wahl: #2f3a27; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papier); color: var(--tinte); font: 16px/1.5 var(--text); }
+.rand { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; max-width: 1280px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--titel); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(30px, 5vw, 44px); }
+h2 { font-size: 26px; margin-bottom: 8px; }
+h3 { font-size: 21px; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--leise); }
+.kopf { display: grid; gap: 10px; margin-bottom: 28px; }
+.kopf .eyebrow { font-weight: 700; }
+button, textarea { font: inherit; color: var(--tinte); }
+button { min-height: 44px; padding: 0 14px; border: 1px solid var(--linie); background: var(--blatt); border-radius: 22px; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--moos); color: var(--moos-text); border-color: var(--moos); }
+button:focus-visible, textarea:focus-visible, .lauf:focus-visible { outline: 3px solid var(--moos); outline-offset: 2px; }
+
+.haupt { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 32px; align-items: start; }
+@media (max-width: 980px) { .haupt { grid-template-columns: minmax(0, 1fr); } }
+
+.raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px 16px; list-style: none; margin: 0; padding: 0; }
+.bereich { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.bereich img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 4px; background: var(--linie); }
+.bereich .farben { display: flex; gap: 4px; }
+.bereich .farben span { flex: 1; height: 14px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
+.bereich dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px; font-size: 14px; }
+.bereich dt { color: var(--leise); }
+.bereich dd { margin: 0; }
+.urteil { display: flex; flex-wrap: wrap; gap: 6px; }
+.urteil button { font-size: 14px; padding: 0 12px; }
+.kapelle-wahl { display: flex; gap: 6px; }
+
+.handy-spalte { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); display: grid; gap: 10px; justify-items: start; }
+@media (max-width: 980px) { .handy-spalte { position: static; order: -1; } }
+.handy { width: min(390px, 100%); height: min(760px, 82svh); border: 1px solid var(--linie); border-radius: 14px; overflow: hidden; background: var(--blatt); }
+.lauf { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+.lauf figure { position: relative; margin: 0; }
+.lauf figure + figure { margin-top: -64px; }
+.lauf img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; }
+.lauf figure:not(:first-child) img { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 64px); mask-image: linear-gradient(to bottom, transparent 0, #000 64px); }
+.lauf figcaption { position: absolute; left: 10px; bottom: 82px; padding: 5px 12px; border-radius: 16px; background: rgba(251, 252, 248, 0.92); color: #1d2219; font-size: 14px; font-weight: 700; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); }
+.lauf figcaption span { font-weight: 400; color: #4d5546; }
+.handy-hinweis { font-size: 14px; color: var(--leise); max-width: 390px; }
+
+.antwort { margin-top: 40px; display: grid; gap: 14px; max-width: 760px; }
+.frage { display: grid; gap: 6px; }
+.frage .knoepfe { display: flex; flex-wrap: wrap; gap: 6px; }
+textarea { width: 100%; min-height: 96px; padding: 10px 12px; border: 1px solid var(--linie); border-radius: 8px; background: var(--blatt); resize: vertical; }
+#ergebnis { min-height: 120px; font-size: 15px; }
+.kopieren { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.kopieren .primaer { background: var(--moos); color: var(--moos-text); border-color: var(--moos); font-weight: 700; }
+#gemeldet { color: var(--leise); font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) { .lauf { scroll-behavior: smooth; } }
+</style>
+
+<div class="rand">
+  <header class="kopf">
+    <span class="eyebrow">Phase 3, Schritt 1 · Vorschlag, nichts entschieden</span>
+    <h1>Der Klostergarten als Ganzes</h1>
+    <p>Der Weg steigt vom Bach im Tal bis zur Kapelle auf der Kuppe. Jeder Bereich ist eine andere Gartenart des Klosters, mit eigener Farbwelt, eigenem Weg und eigener Grenze zum nächsten. Nebenbei geht man grob durch das Gartenjahr: unten blühen die Obstbäume, oben ist Weinlese, an der Kapelle Abendlicht.</p>
+    <p>Die Bilder sind schnelle Proben für das Ambiente. Beete, Stationen und Übergänge sind noch nicht eingeteilt, Blickwinkel und Maßstab schwanken. Die Beschreibung dazu steht in <code>OPTIK.md</code>.</p>
+  </header>
+
+  <div class="haupt">
+    <section aria-labelledby="t-raster">
+      <h2 id="t-raster">Alle Bereiche nebeneinander</h2>
+      <p style="margin-bottom:16px">Von unten (1) nach oben (12). Unter jedem Bild kannst du sagen, ob es passt.</p>
+      <ol class="raster" id="raster"></ol>
+    </section>
+
+    <aside class="handy-spalte" aria-labelledby="t-lauf">
+      <h2 id="t-lauf">Als Bildlauf</h2>
+      <div class="handy"><div class="lauf" id="lauf" tabindex="0" aria-label="Garten von unten nach oben, zum Scrollen"></div></div>
+      <p class="handy-hinweis">390 Pixel breit wie ein Handy. Er beginnt unten am Bach, nach oben scrollen. Die Bereiche sind nur weich übereinandergeblendet.</p>
+    </aside>
+  </div>
+
+  <section class="antwort" aria-labelledby="t-antwort">
+    <h2 id="t-antwort">Deine Antwort</h2>
+    <div class="frage">
+      <span>1. Passt die Leitidee: je Bereich eine andere Gartenart, unten Frühling, oben Weinlese, die Kapelle im Abendlicht?</span>
+      <div class="knoepfe" data-frage="leitidee">
+        <button type="button" id="li-ja" data-wert="passt">passt</button>
+        <button type="button" id="li-teils" data-wert="teils">teils</button>
+        <button type="button" id="li-nein" data-wert="passt nicht">passt nicht</button>
+      </div>
+    </div>
+    <div class="frage">
+      <span>2. Je Bereich: oben unter den Bildern.</span>
+    </div>
+    <div class="frage">
+      <span>3. Kapelle: A von oben wie der übrige Garten, oder B von der Seite vor dem Abendhimmel?</span>
+      <div class="knoepfe" data-frage="kapelle">
+        <button type="button" id="ka-a" data-wert="A">A von oben</button>
+        <button type="button" id="ka-b" data-wert="B">B vor dem Himmel</button>
+      </div>
+    </div>
+    <div class="frage">
+      <span>4. Weiter mit „Worte mit Bildprobe“: je Bereich ein Steckbrief mit Probebild?</span>
+      <div class="knoepfe" data-frage="methode">
+        <button type="button" id="me-ja" data-wert="ja">ja</button>
+        <button type="button" id="me-nein" data-wert="nein">nein</button>
+      </div>
+    </div>
+    <label class="frage" for="notiz">Anmerkungen, etwa was bei „anders“ anders sein soll
+      <textarea id="notiz" placeholder="z. B. 5: lieber Wiese mit Treppe statt nur Stein"></textarea>
+    </label>
+    <label class="frage" for="ergebnis">Zum Einfügen in den Chat
+      <textarea id="ergebnis" readonly></textarea>
+    </label>
+    <div class="kopieren">
+      <button type="button" class="primaer" id="kopiere">Antwort kopieren</button>
+      <span id="gemeldet" role="status"></span>
+    </div>
+  </section>
+</div>
+
+<script>
+const BEREICHE = [
+  { nr: 1, etappe: 'Das Notenbild', name: 'Obstwiese am Bach', bild: '01-obstwiese', weg: 'Sand, Holzsteg über den Bach', grenze: 'blühende Weißdornhecke', bezug: 'Eingang, kein Bezug', farben: ['#8fbf4d', '#f6f3ec', '#f2c9cf', '#6f9fd0'] },
+  { nr: 2, etappe: 'Schlag und Takt', name: 'Gemüsegarten', bild: '02-gemuesegarten', weg: 'gestampfte Erde, rechtwinklig', grenze: 'Flechtzaun', bezug: 'Reihen und Bohnenstangen im gleichmäßigen Takt', farben: ['#5b3a24', '#6e8f3a', '#6b2d5c', '#e8892a'] },
+  { nr: 3, etappe: 'Notennamen', name: 'Kräutergarten', bild: '03-kraeutergarten', weg: 'heller Kies', grenze: 'niedrige Buchshecke', bezug: 'jedes Kraut hat ein Namensschild', farben: ['#b9c4b0', '#8aa57a', '#a58fc9', '#e9dfc6'] },
+  { nr: 4, etappe: 'Achtel und Auftakt', name: 'Kirsch- und Beerengarten', bild: '04-kirschgarten', weg: 'rotbraune Erde', grenze: 'weißer Lattenzaun mit Tor', bezug: 'Kirschen hängen paarweise wie Achtel', farben: ['#9b1b25', '#2f5b33', '#c9693f', '#f3f1ec'] },
+  { nr: 5, etappe: 'Tonleiter und Ziffern', name: 'Terrassen mit Steintreppe', bild: '05-terrassen', weg: 'Sandsteintreppe', grenze: 'oberste Terrasse', bezug: 'die Tonleiter als Treppe aus Stufen', farben: ['#d9a35a', '#c0623a', '#ee8a1f', '#f2d43b'] },
+  { nr: 6, etappe: 'Zeichen im Notenbild', name: 'Heckenlabyrinth', bild: '06-labyrinth', weg: 'weißer Kies', grenze: 'hohe Eibenhecke mit Bogen', bezug: 'Wege, die zurückführen und springen wie Wiederholung und Coda', farben: ['#2f4f24', '#6f9a3e', '#f2f0e8', '#9a9a92'] },
+  { nr: 7, etappe: 'Intervalle', name: 'Teich mit Trittsteinen', bild: '07-teich', weg: 'Trittsteine über das Wasser', grenze: 'Schilf', bezug: 'Abstände zwischen Steinen wie zwischen Tönen', farben: ['#5a95b5', '#f7f5ee', '#f0c531', '#8cbf55'] },
+  { nr: 8, etappe: 'Punktierung und Haltebogen', name: 'Laubengang mit Rosen', bild: '08-laubengang', weg: 'Ziegel', grenze: 'Laube', bezug: 'Bögen über dem Weg wie Haltebögen', farben: ['#9a6bc4', '#e89ab0', '#b8553b', '#8a5a32'] },
+  { nr: 9, etappe: 'Zusammenklang', name: 'Kreuzgang', bild: '09-kreuzgang', weg: 'Steinplatten', grenze: 'Bogen im Kreuzgang', bezug: 'vier Felder um einen Brunnen, die zusammen klingen', farben: ['#e6d6b5', '#c8643c', '#f7f4ea', '#7fa04c'] },
+  { nr: 10, etappe: 'Vorzeichen und Tonarten', name: 'Schattengarten unter Buchen', bild: '10-schattengarten', weg: 'Trittsteine im Moos', grenze: 'zwei Buchenstämme', bezug: 'Schatten und Sonne wie Moll und Dur', farben: ['#2c4a48', '#4f7f6a', '#6f95d6', '#e8c84a'] },
+  { nr: 11, etappe: 'Feinheiten im Rhythmus', name: 'Weinberg', bild: '11-weinberg', weg: 'Erde und Treppe', grenze: 'oberste Mauer', bezug: 'schwach: versetzte Rebzeilen', farben: ['#e3a72c', '#8a2b3a', '#3b2a4f', '#c98a52'] },
+  { nr: 12, etappe: 'Ziel', name: 'Kapelle mit Linde', bild: '12-kapelle', weg: 'Sand bis zum Vorplatz', grenze: '–', bezug: 'das Ziel', farben: ['#f5efe2', '#c8452d', '#e8c07a', '#e9a3a5'] },
+];
+// Im Repository liegt die Seite in geruest/, als veröffentlichte Seite liegen die Bilder neben ihr.
+const ORDNER = location.pathname.includes('/geruest/') ? '../garten/entwurf/' : 'garten/entwurf/';
+const URTEILE = [['passt', 'passt'], ['nein', 'passt nicht'], ['anders', 'anders']];
+const stand = { urteil: {}, leitidee: null, kapelle: 'A', methode: null, notiz: '' };
+try { Object.assign(stand, JSON.parse(localStorage.getItem('gesamtbild') || '{}')); } catch (e) { /* ohne Speicher weiter */ }
+const merke = () => { try { localStorage.setItem('gesamtbild', JSON.stringify(stand)); } catch (e) { /* egal */ } };
+const kapellenBild = () => (stand.kapelle === 'B' ? '12-kapelle-horizont' : '12-kapelle');
+const bildVon = (b) => ORDNER + (b.nr === 12 ? kapellenBild() : b.bild) + '.webp';
+
+const raster = document.getElementById('raster');
+for (const b of BEREICHE) {
+  const li = document.createElement('li');
+  li.className = 'bereich';
+  li.innerHTML = `
+    <img alt="Probebild ${b.nr}: ${b.name}" loading="lazy" width="1024" height="1536">
+    <span class="eyebrow">${b.nr} · ${b.etappe}</span>
+    <h3>${b.name}</h3>
+    <div class="farben" aria-hidden="true">${b.farben.map((f) => `<span style="background:${f}"></span>`).join('')}</div>
+    <dl><dt>Weg</dt><dd>${b.weg}</dd><dt>Oben</dt><dd>${b.grenze}</dd><dt>Bezug</dt><dd>${b.bezug}</dd></dl>
+    ${b.nr === 12 ? '<div class="kapelle-wahl" role="group" aria-label="Fassung der Kapelle"><button type="button" id="kw-a" data-k="A">A von oben</button><button type="button" id="kw-b" data-k="B">B vor dem Himmel</button></div>' : ''}
+    <div class="urteil" role="group" aria-label="Urteil zu ${b.name}">${URTEILE.map(([w, t]) => `<button type="button" id="u-${b.nr}-${w}" data-nr="${b.nr}" data-u="${w}">${t}</button>`).join('')}</div>`;
+  raster.append(li);
+}
+
+const lauf = document.getElementById('lauf');
+for (const b of [...BEREICHE].reverse()) {
+  const f = document.createElement('figure');
+  f.style.zIndex = String(20 - b.nr);
+  f.innerHTML = `<img alt="" width="1024" height="1536"><figcaption>${b.nr} ${b.name} <span>· ${b.etappe}</span></figcaption>`;
+  f.dataset.nr = b.nr;
+  lauf.append(f);
+}
+
+function zeigeBilder() {
+  for (const img of raster.querySelectorAll('img')) {
+    const b = BEREICHE[[...raster.children].indexOf(img.closest('li'))];
+    img.src = bildVon(b);
+  }
+  for (const f of lauf.children) f.querySelector('img').src = bildVon(BEREICHE[f.dataset.nr - 1]);
+}
+
+function zeigeStand() {
+  for (const k of document.querySelectorAll('[data-u]')) k.setAttribute('aria-pressed', String(stand.urteil[k.dataset.nr] === k.dataset.u));
+  for (const k of document.querySelectorAll('[data-k]')) k.setAttribute('aria-pressed', String(stand.kapelle === k.dataset.k));
+  for (const g of document.querySelectorAll('[data-frage]')) for (const k of g.querySelectorAll('button')) k.setAttribute('aria-pressed', String(stand[g.dataset.frage] === k.dataset.wert));
+  document.getElementById('notiz').value = stand.notiz || '';
+  const liste = (u) => BEREICHE.filter((b) => stand.urteil[b.nr] === u).map((b) => b.nr).join(', ') || '–';
+  const zeilen = [
+    'Gesamtbild des Gartens:',
+    `1. Leitidee: ${stand.leitidee || 'offen'}`,
+    `2. passt: ${liste('passt')} · passt nicht: ${liste('nein')} · anders: ${liste('anders')}`,
+    `3. Kapelle: ${stand.kapelle || 'offen'}`,
+    `4. Worte mit Bildprobe: ${stand.methode || 'offen'}`,
+  ];
+  if (stand.notiz.trim()) zeilen.push('Anmerkungen: ' + stand.notiz.trim());
+  document.getElementById('ergebnis').value = zeilen.join('\n');
+}
+
+document.addEventListener('click', (e) => {
+  const k = e.target.closest('button');
+  if (!k) return;
+  if (k.dataset.u) { const nr = k.dataset.nr; stand.urteil[nr] = stand.urteil[nr] === k.dataset.u ? undefined : k.dataset.u; }
+  else if (k.dataset.k || k.closest('[data-frage="kapelle"]')) { stand.kapelle = k.dataset.k || k.dataset.wert; zeigeBilder(); }
+  else if (k.closest('[data-frage]')) { const f = k.closest('[data-frage]').dataset.frage; stand[f] = stand[f] === k.dataset.wert ? null : k.dataset.wert; }
+  else if (k.id === 'kopiere') { kopiere(); return; }
+  else return;
+  merke(); zeigeStand();
+});
+document.getElementById('notiz').addEventListener('input', (e) => { stand.notiz = e.target.value; merke(); zeigeStand(); });
+
+async function kopiere() {
+  const feld = document.getElementById('ergebnis'), meldung = document.getElementById('gemeldet');
+  try { await navigator.clipboard.writeText(feld.value); meldung.textContent = 'Kopiert. Jetzt im Chat einfügen.'; }
+  catch (e) { feld.focus(); feld.select(); meldung.textContent = 'Markiert. Mit Strg+C oder lange tippen kopieren.'; }
+}
+
+zeigeBilder();
+zeigeStand();
+// Der Bildlauf beginnt unten am Bach.
+let selbstGescrollt = false;
+const nachUnten = () => { if (selbstGescrollt) return; lauf.style.scrollBehavior = 'auto'; lauf.scrollTop = lauf.scrollHeight; lauf.style.scrollBehavior = ''; };
+for (const art of ['wheel', 'touchstart', 'keydown']) lauf.addEventListener(art, () => { selbstGescrollt = true; }, { passive: true });
+nachUnten();
+new ResizeObserver(nachUnten).observe(lauf);
+window.addEventListener('load', nachUnten);
+</script>

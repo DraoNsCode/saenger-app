@@ -42,6 +42,8 @@ Die Ansichten dieser Phase sind schlicht. Ihr endgültiges Aussehen kommt aus Ph
 
 Ergebnis ist eine Beschreibung in einer eigenen Datei, als Vorschlag gekennzeichnet, bis Daniel sie bestätigt. Was er bestätigt, kommt in ENTSCHEIDUNGEN.md.
 
+**Stand 29.11.2026:** Begonnen auf Daniels Auftrag, die Optik weiterzuentwickeln. Die Methode ist neu bewertet: „Worte mit Bildprobe“, jede Beschreibung bekommt gleich ein Probebild, und Schritt 2 (der Garten als Ganzes) kommt zuerst. Die Datei ist [OPTIK.md](OPTIK.md). Schritt 2 liegt als Vorschlag vor, mit Probebildern in `geruest/garten-gesamtbild.html`.
+
 1. **Die ganze App:** Liste aller Ansichten und Zustände (aus Phase 1 und 2). Wie stark der Garten die Optik der App prägt. Farben, Schrift, Knöpfe, Rückmeldungen.
 2. **Der Garten als Ganzes:** wie sich der Weg von unten bis zur Kapelle entwickelt, damit sich die Bereiche deutlich unterscheiden (Daniels Rückmeldung vom 26.11.2026). Kapelle, Übergänge, Gartenplan, gesperrte Bereiche, Ansicht nach dem Antippen, Pflege-Zeichen.
 3. **Je Bereich ein Steckbrief:** Ambiente, Farben, Anordnung, je nötige Station ein Beet mit „frisch“, „jung“ und „voll“, worin er sich von seinen Nachbarn unterscheidet.
@@ -67,7 +69,7 @@ Mikrofon als Zusatz (G), wenn Daniel es dann noch will. Lieder im Übe-Teil verv
 | Baustein | Stand | Phase |
 | --- | --- | --- |
 | A. Stationen: nötig, freiwillig, Spätblüher | umgesetzt am 19.11.2026; Aufteilung vorläufig angenommen, Daniel testet sie | – |
-| B. Weg als Klostergarten: Bild und Optik | Klostergarten mit Kapelle als Ziel entschieden. Stil gewählt: gemaltes Bilderbuch. Technik „ein KI-Bild je Bereich“ als Vorarbeit, Bereich 1 und 2 als Bildlauf (`geruest/garten-lauf.html`), „Optik passt grundsätzlich“, aber zu ähnlich. Noch nicht in der App | 3, 4 |
+| B. Weg als Klostergarten: Bild und Optik | Klostergarten mit Kapelle als Ziel entschieden. Stil gewählt: gemaltes Bilderbuch. Technik „ein KI-Bild je Bereich“ als Vorarbeit, Bereich 1 und 2 als Bildlauf (`geruest/garten-lauf.html`), „Optik passt grundsätzlich“, aber zu ähnlich. Gesamtbild aller Bereiche als Vorschlag mit Probebildern (OPTIK.md, 29.11.2026). Noch nicht in der App | 3, 4 |
 | C. Etappen 3 bis 11 | Themen vorläufig bestätigt. Etappe 3 spielbar (26.11.2026), Daniel testet; Etappen 4 bis 11 als Vorschläge spielbar, nicht entschieden. Offen: Merklieder, Singen, die eigene Stimme im Satz | 1 |
 | D. Übe-Teil: Stimmbildung, Lieder aus dem Repertoire | „Besser singen“ umgesetzt (27.11.2026, Texte Vorschlag); „Chorlieder üben“ Stufe 1 mit Zettel-Liedern und Stufe 2 (Anhören) umgesetzt (29.11.2026), zwei Lieder zum Anhören, noch ungeprüft; weitere Lieder übertragen; Lieder der Woche vorerst nicht | 2, 5 |
 | E. Konten | umgesetzt am 27.11.2026: eigenes Supabase-Projekt, Anmeldung am Anfang der App (Daniel: „Die App an sich soll ja über Konten laufen“), E-Mail und Passwort mit Chor-Code, Fortschritt im Konto (Claudes Wahl); Daniel testet | 2 |

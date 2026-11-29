@@ -5,7 +5,7 @@ description: Stand, Werkzeuge und Erfahrungen für die Grafik des Klostergartens
 
 # Garten-Grafik
 
-**Stand (26.11.2026):** Stil gewählt: gemaltes Bilderbuch (ENTSCHEIDUNGEN.md, „Stilrunde 2“, Bild `geruest/stil2/b-geruest.webp`). Technik als Vorarbeit: ein KI-Bild je Bereich, die Beete wachsen Station für Station (ENTSCHEIDUNGEN.md, „Ein Bild je Bereich“, Daniel: „Richtung passt vorerst“). Bereich 1 und 2 liegen als Bildlauf vor (`geruest/garten-lauf.html`), Daniel: „Optik passt grundsätzlich“, aber zu ähnlich. Laut Plan (FAHRPLAN.md, Vorschlag) wird das Aussehen in Phase 3 zuerst in Worten festgelegt, gemalt wird in Phase 4. Festgelegt ist nur, was in `ENTSCHEIDUNGEN.md` steht. Alles andere auf dieser Seite ist Vorschlag und Erfahrung von Claude.
+**Stand (26.11.2026):** Stil gewählt: gemaltes Bilderbuch (ENTSCHEIDUNGEN.md, „Stilrunde 2“, Bild `geruest/stil2/b-geruest.webp`). Technik als Vorarbeit: ein KI-Bild je Bereich, die Beete wachsen Station für Station (ENTSCHEIDUNGEN.md, „Ein Bild je Bereich“, Daniel: „Richtung passt vorerst“). Bereich 1 und 2 liegen als Bildlauf vor (`geruest/garten-lauf.html`), Daniel: „Optik passt grundsätzlich“, aber zu ähnlich. Laut Plan (FAHRPLAN.md, Vorschlag) wird das Aussehen in Phase 3 zuerst in Worten festgelegt, gemalt wird in Phase 4. Seit dem 29.11.2026 läuft Phase 3 als „Worte mit Bildprobe“ (OPTIK.md): Das Gesamtbild aller Bereiche liegt als Vorschlag mit Probebildern vor und wartet auf Daniels Antworten. Festgelegt ist nur, was in `ENTSCHEIDUNGEN.md` steht. Alles andere auf dieser Seite ist Vorschlag und Erfahrung von Claude.
 
 ## So arbeiten
 
@@ -60,6 +60,17 @@ Bewährt an Bereich 1 und 2 (`garten/buehne/`, Seite `geruest/garten-lauf.html`)
 - Was trotzdem ins Nachbarbeet geht, schneidet die Zone ab. Hohe Pflanzen werfen Schatten auf den Weg: Zone an der Wegkante enden lassen.
 
 **Zusammensetzen:** `garten/buehne.js`. `zeichneBuehne` blendet die Beete eines Bereichs ein, `zeichneGarten` setzt Bereiche mit Wiesenstreifen zu einem Bildlauf zusammen. Je Bereich in `bereich.json`: `mauer` (Oberkante der Mauer über dem Bogen), `tor` (Bogenöffnung), `wieseUnten`.
+
+## Probebilder für Phase 3 (29.11.2026, Vorschlag von Claude)
+
+Methode „Worte mit Bildprobe“ (OPTIK.md): Jede Beschreibung bekommt gleich ein schnelles Probebild, nur „voll“, ohne Beete einzuteilen. Gesamtbild in `garten/entwurf/`, Eingaben und Seeds in `entwurf.json`, Seite `geruest/garten-gesamtbild.html`. Mit PRO dauert ein Bild etwa zehn Sekunden, mehrere Aufrufe gleichzeitig gehen.
+
+- „seen from far away, looking down onto one whole terrace of …“ hält Maßstab und Blickwinkel am besten. Ohne „seen from far away“ malt die KI Gemüse und Kräuter riesig und nah.
+- Laubengang, Schattengarten, Weinberg und Kapelle rutschen leicht in Augenhöhe mit Himmel. „no buildings“ verhindert, dass im Weinberg eine Kapelle auftaucht.
+- Die Kapelle von oben gelang nur mit „Aerial view from high above, looking steeply down …, like a bird flying over it“ statt der üblichen Vorlage.
+- Trittsteine über Wasser: „a single line of … stepping stones leads straight across the water of the pond from the bottom bank to the top bank“. Sonst enden die Steine am Ufer.
+- Ein Bereich mit nur Kies als Boden wird leer und groß (erster Kräutergarten). Ein Raster vieler kleiner Beete mit fünf größeren am Weg wirkt voller.
+- „no text, no letters“ und „blank white wooden label, with nothing written on it“ halten Schilder leer.
 
 ## Erfahrungen (Stand 26.11.2026)
 
