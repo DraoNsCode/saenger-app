@@ -6,6 +6,15 @@
 // weich ein. Den Weg findet er an der Sandfarbe im Grundbild und setzt die Stationen darauf; Steine kommen aus
 // garten/teile/. Stationen, Namen und Knöpfe gehören als HTML darüber (stationsOrte liefert die Lage).
 
+// Sandfarbe des Wegs. Vorgabe passt zu Bereich 1 und 2 von 26.11.2026. Ein Bereich mit anderem Licht gibt in
+// bereich.json weg.sand an: Bereiche für r, g, b und r - g (01.12.2026, Obstwiese: heller Weg, sehr helles Gras).
+function sandTest(b) {
+  const s = b && b.weg && b.weg.sand;
+  if (!s) return (r, g, bl) => r > 195 && g > 160 && bl > 105 && bl < 190 && r - bl > 40 && Math.abs(r - g) < 48;
+  const in_ = (v, [u, o]) => v >= u && v <= o;
+  return (r, g, bl) => in_(r, s.r) && in_(g, s.g) && in_(bl, s.b) && in_(r - g, s.rg);
+}
+
 const lade = (src) => new Promise((ok, nein) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => nein(new Error(src)); i.src = src; });
 
 // Lädt Daten und alle Bilder eines Bereichs. ordner endet mit „/“, teile ist der Ordner garten/teile/.
@@ -25,8 +34,8 @@ export function wegFinden(img, b) {
   const [B, H] = b.groesse;
   const c = document.createElement('canvas'); c.width = B; c.height = H;
   const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, B, H);
-  const d = x.getImageData(0, 0, B, H).data;
-  const sand = (i, j) => { const k = (j * B + i) * 4, r = d[k], g = d[k + 1], bl = d[k + 2]; return r > 195 && g > 160 && bl > 105 && bl < 190 && r - bl > 40 && Math.abs(r - g) < 48; };
+  const d = x.getImageData(0, 0, B, H).data, farbe = sandTest(b);
+  const sand = (i, j) => { const k = (j * B + i) * 4; return farbe(d[k], d[k + 1], d[k + 2]); };
   const roh = [];
   let mitte = B / 2;
   for (let j = H - 6; j > (b.weg.suchenAb || 0); j -= 4) {
@@ -97,11 +106,11 @@ function grasFarbe(img, y0, y1, B, H) {
 }
 
 // Linker und rechter Rand des Wegs in Zeile y (Sandfläche, die der Mitte am nächsten liegt), über neun Zeilen gemittelt
-function wegRand(img, y, mitte, B) {
+function wegRand(img, y, mitte, B, b) {
   const c = document.createElement('canvas'); c.width = B; c.height = 9;
   const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, y - 4, B, 9, 0, 0, B, 9);
-  const d = x.getImageData(0, 0, B, 9).data;
-  const sand = (i, j) => { const k = (j * B + i) * 4, r = d[k], g = d[k + 1], bl = d[k + 2]; return r > 195 && g > 160 && bl > 105 && bl < 190 && r - bl > 40 && Math.abs(r - g) < 48; };
+  const d = x.getImageData(0, 0, B, 9).data, farbe = sandTest(b);
+  const sand = (i, j) => { const k = (j * B + i) * 4; return farbe(d[k], d[k + 1], d[k + 2]); };
   const l = [], r = [];
   for (let j = 0; j < 9; j++) {
     let beste = null;
@@ -165,7 +174,7 @@ export function zeichneGarten(buehnen, geschafft, { breite = 390, dpr = 2, wiese
     x.drawImage(w, 0, von);
     // Weg: vom Beginn der Blende im oberen Bereich bis in den Bogen des unteren
     const mitte = (u.weg.find((q) => q.y <= H - aus) || { x: B / 2 }).x;
-    const [uL, uR] = wegRand(grund, H - aus, mitte, B);
+    const [uL, uR] = wegRand(grund, H - aus, mitte, B, u.daten);
     const [aL, aR] = [t.x - t.r - 4, t.x + t.r + 4];
     const pfad = new Path2D();
     pfad.moveTo(uL, yA);
@@ -176,7 +185,7 @@ export function zeichneGarten(buehnen, geschafft, { breite = 390, dpr = 2, wiese
     pfad.closePath();
     x.save(); x.filter = 'blur(6px)'; x.strokeStyle = 'rgba(70,95,30,0.35)'; x.lineWidth = 12; x.stroke(pfad); x.restore();
     // Belag: ein Stück Sand aus dem Weg des oberen Grundbilds, ohne Steine, als Muster
-    const [pL, pR] = wegRand(grund, H - aus - 120, mitte, B);
+    const [pL, pR] = wegRand(grund, H - aus - 120, mitte, B, u.daten);
     const pw = Math.max(40, Math.round((pR - pL) * 0.5));
     const [s, sx] = ebene(140); s.width = pw;
     sx.drawImage(grund, (pL + pR) / 2 - pw / 2, H - aus - 190, pw, 140, 0, 0, pw, 140);

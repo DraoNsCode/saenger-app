@@ -259,5 +259,87 @@
    "04-kirschen-silber": "Change only the rim of the medal and the small ring at the top to cool polished silver metal, light grey with white highlights. Keep the two painted red cherries with the green leaf in the middle and the pale cream inner field exactly the same, same size, same position, the same gouache painting style and the same plain cream background.",
    "04-kirschen-gold": "Change only the rim of the medal and the small ring at the top to shining warm gold metal with bright highlights. Keep the two painted red cherries with the green leaf in the middle and the pale cream inner field exactly the same, same size, same position, the same gouache painting style and the same plain cream background."
   }
+ },
+ "stichprobe": {
+  "obstwiese": {
+   "_hinweis": "Stichprobe der Phase 4 (01.12.2026, Vorschlag): Bereich 1 nach Steckbrief, Ergebnis in garten/buehne/obstwiese/. Qwen-Image-Edit über kulkas2pintu/QWEN_EDIT_IMAGE, 8 Schritte, guidance_scale 1, output_size 1536. frisch-1 aus steckbrief/01-voll, frisch-2 aus frisch-1, frisch-3 aus frisch-2; alle Beet-Ebenen aus frisch-3. Jede Bearbeitung verschiebt das Bild leicht (Ebenen mit Seed 42 untereinander deckungsgleich, zu frisch-3 nicht). Deshalb ist frisch.webp zusammengesetzt: osterglocken-voll, darin das Osterglockenbeet aus tulpen-jung.",
+   "frisch-1": {
+    "seed": 42,
+    "eingabe": "Turn this garden into a freshly laid out garden in early spring that is not yet planted. All six flower beds show bare brown soil with only a few tiny green seedlings and no flowers at all: the rectangular tulip bed at the bottom right, the round daffodil bed at the lower left, the round bed of white daisies on the middle right, the bluebell bed on the middle left and the round four-colour bed on the upper right. The big old apple tree on the upper left stays in the same place but is completely bare, with brown branches and no leaves and no blossoms. Keep everything else exactly the same: the sandy path, the brook and the wooden footbridge, the hawthorn hedge, the small fruit trees, the beehives, the same bed shapes and positions, the same camera angle and the same gouache painting style."
+   },
+   "frisch-2": {
+    "seed": 42,
+    "eingabe": "Only change two beds: the round bed of purple bluebells on the middle left, left of the path, and the round bed of white daisies on the middle right, right of the path. Both become freshly laid out: bare brown soil with only a few tiny green seedlings, no flowers, exactly like the other bare beds. Keep everything else in the picture exactly the same: the other beds, the path, the brook, the footbridge, the hedge, the trees, the beehives, the camera angle and the gouache painting style.",
+    "hinweis": "Glockenblumen und Margeriten blieben in frisch-1 stehen."
+   },
+   "frisch-3": {
+    "seed": 7,
+    "eingabe": "Remove all the white daisy flowers and their green plants from the round bed on the middle right, right of the path, between the bare round bed above it and the bare rectangular bed below it. This bed now shows only bare brown soil with a few tiny green seedlings, exactly like the bare round bed above it. Keep everything else in the picture exactly the same.",
+    "hinweis": "Die Margeriten blieben auch in frisch-2 stehen."
+   },
+   "tulpen-jung": {
+    "seed": 42,
+    "eingabe": "Only change the rectangular soil bed at the bottom right: plant exactly five straight vertical rows of young green tulip leaves in it, five rows only, with brown soil visible between the rows, all green, no flowers, the leaves stay inside the bed. All other beds keep their bare brown soil with tiny seedlings, and the big tree on the upper left stays bare. Keep everything else in the picture exactly the same: the path, the grass, the brook, the footbridge, the hedge, the small trees, the beehives, the camera angle and the gouache painting style.",
+    "hinweis": "Erster Versuch zeigte sechs Reihen, mit Seed 7 fünf Reihen, aber nicht deckungsgleich."
+   },
+   "tulpen-voll": {
+    "seed": 42,
+    "eingabe": "There are three soil beds on the right side of the path. Only change the rectangular one at the bottom right, just above the brook: fill it with exactly five straight parallel rows of blooming tulips in red, yellow and white, the plants so full that they almost touch. All other beds keep their bare brown soil with tiny seedlings, and the big tree on the upper left stays bare. Keep everything else in the picture exactly the same: the path, the grass, the brook, the footbridge, the hedge, the small trees, the beehives, the camera angle and the gouache painting style."
+   },
+   "osterglocken-jung": {
+    "seed": 42,
+    "eingabe": "There are two round soil beds on the left side of the path. Only change the lower one, just above the brook: cover it with dense tufts of long, narrow, upright green leaves, like clumps of young green grass, all green, knee high. All other beds keep their bare brown soil with tiny seedlings, and the big tree on the upper left stays bare. Keep everything else in the picture exactly the same: the path, the grass, the brook, the footbridge, the hedge, the small trees, the beehives, the camera angle and the gouache painting style.",
+    "hinweis": "Mit „young daffodil leaves … no flowers“ malte die KI Blüten. Geholfen hat, nur das Sichtbare zu beschreiben."
+   },
+   "osterglocken-voll": {
+    "seed": 42,
+    "eingabe": "There are two round soil beds on the left side of the path. Only change the lower one, just above the brook: fill it with a lush dense bed of blooming yellow daffodils. All other beds keep their bare brown soil with tiny seedlings, and the big tree on the upper left stays bare. Keep everything else in the picture exactly the same: the path, the grass, the brook, the footbridge, the hedge, the small trees, the beehives, the camera angle and the gouache painting style."
+   },
+   "margeriten-jung": {
+    "seed": 42,
+    "eingabe": "There are three soil beds on the right side of the path. Only change the middle one, the round bed between the round bed above it and the rectangular bed below it: cover it with low bushy round green leafy plants, all green, like young herbs, covering most of the soil. All other beds keep their bare brown soil with tiny seedlings, and the big tree on the upper left stays bare. Keep everything else in the picture exactly the same: the path, the grass, the brook, the footbridge, the hedge, the small trees, the beehives, the camera angle and the gouache painting style.",
+    "hinweis": "Hat auch das Tulpenbeet begrünt, die Zone schneidet das ab."
+   },
+   "margeriten-voll": {
+    "seed": 42,
+    "eingabe": "There are three soil beds on the right side of the path. Only change the middle one, the round bed between the round bed above it and the rectangular bed below it: fill it with a lush dense bed of blooming white daisies with yellow centers. All other beds keep their bare brown soil with tiny seedlings, and the big tree on the upper left stays bare. Keep everything else in the picture exactly the same: the path, the grass, the brook, the footbridge, the hedge, the small trees, the beehives, the camera angle and the gouache painting style."
+   },
+   "glockenblumen-jung": {
+    "seed": 42,
+    "eingabe": "There are two round soil beds on the left side of the path. Only change the upper one of these two round beds, the one in the middle of the left side, between the big bare tree above it and the lower round bed: cover the whole bed with dense tufts of long narrow dark green leaves, like clumps of chives, all green. Nothing changes under the big tree. All other beds keep their bare brown soil with tiny seedlings, and the big tree stays bare. Keep everything else in the picture exactly the same: the path, the grass, the brook, the footbridge, the hedge, the small trees, the beehives, the camera angle and the gouache painting style.",
+    "hinweis": "Hat auch das Osterglockenbeet begrünt, die Zone schneidet das ab."
+   },
+   "glockenblumen-voll": {
+    "seed": 42,
+    "eingabe": "There are two round soil beds on the left side of the path. Only change the upper one of these two round beds, the one in the middle of the left side, between the big bare tree above it and the lower round bed: fill the whole bed completely with a lush dense carpet of blooming purple bluebells, no soil visible. Nothing changes under the big tree. All other beds keep their bare brown soil with tiny seedlings, and the big tree stays bare. Keep everything else in the picture exactly the same: the path, the grass, the brook, the footbridge, the hedge, the small trees, the beehives, the camera angle and the gouache painting style."
+   },
+   "vierfarben-voll": {
+    "seed": 42,
+    "eingabe": "Only change the highest round soil bed on the right side of the path, at the top right, directly below the small white blossoming tree and the beehives. Keep its round shape and fill it with flowers in four quarters, one kind in each quarter: white daisies, golden yellow buttercups, blue cornflowers and pink carnations. The round bed below it and the rectangular bed at the bottom right keep their bare brown soil with tiny seedlings, as do the beds on the left, and the big tree stays bare. Keep everything else in the picture exactly the same: the path, the grass, the brook, the footbridge, the hedge, the small trees, the beehives, the camera angle and the gouache painting style.",
+    "hinweis": "Der erste Versuch („the upper round one“) landete im Margeritenbeet. Geholfen hat „the highest … directly below the small white blossoming tree and the beehives“."
+   },
+   "apfelbaum-voll": {
+    "seed": 42,
+    "eingabe": "Only change the big bare tree on the upper left, left of the path: it is now an old apple tree in full bloom, its crown dense with white and pale pink blossoms and fresh green leaves, same trunk and same position. All flower beds keep their bare brown soil with tiny seedlings. Keep everything else in the picture exactly the same: the path, the grass, the brook, the footbridge, the hedge, the small trees, the beehives, the camera angle and the gouache painting style."
+   }
+  },
+  "fundstuecke": {
+   "_hinweis": "Fundstücke in endgültiger Güte (01.12.2026): Z-Image-Turbo wie unter abzeichen.scheune, dann Maske von SAM 3 (Space prithivMLmods/SAM3-Demo, conf_thresh wie angegeben) und python garten/werkstatt/freistellen.py <bild> <name>.webp 360 --maske <masken>. Der Space not-lain/background-removal antwortete nicht (Not Found).",
+   "honig": {
+    "stichwort": "honey jar",
+    "conf_thresh": 0.45
+   },
+   "kristall": {
+    "stichwort": [
+     "crystal on a stone",
+     "rock"
+    ],
+    "conf_thresh": [
+     0.4,
+     0.3
+    ],
+    "hinweis": "Masken vereinigt: die große Maske für die Kristalle (0,76) und „rock“ für den Stein."
+   }
+  }
  }
 }

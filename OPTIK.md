@@ -440,6 +440,26 @@ Daniel hat die Gartenscheune gewählt (ENTSCHEIDUNGEN.md, 01.12.2026). Hier steh
 - **Prüfpunkte:** Jedes Fundstück ist im Regal auf dem Handy (etwa 70 Pixel) zu erkennen und hebt sich vom Holz ab. Leere Plätze sind zu sehen, ohne zu stören. Das Regal sitzt ohne hellen Kasten auf dem Papier (in der Probe mit `background-blend-mode: multiply`).
 - **Dateigröße:** Regal etwa 100 KB, ein Fundstück 10 bis 25 KB.
 
+## Stichprobe (Phase 4, Vorschlag, 01.12.2026)
+
+Nach Daniels „Passt, weiter“ zu „Abzeichen in Worten“ beginnt Phase 4 mit einem Muster von jedem Teil. Probeseite: [geruest/garten-stichprobe.html](geruest/garten-stichprobe.html).
+
+- **Bereich 1, Obstwiese am Bach,** nach seinem Steckbrief, mit allen Beeten in frisch, jung und voll (`garten/buehne/obstwiese/`, gezeichnet mit `garten/buehne.js`). Auf der Probeseite stellt ein Regler den Fortschritt ein, Antippen eines Trittsteins sagt, welches Beet dazugehört.
+- **Ein Fundstück in endgültiger Güte:** Honigglas und Bergkristall, neu freigestellt. Auf dem Holz des Regals zeigten die ersten Fundstücke Löcher (helles Tuch, helle Kristallflächen) und einen bläulichen Schattenfleck. Jetzt schneidet eine Maske von SAM 3 den Gegenstand aus, der Schatten fällt weg (`freistellen.py --maske`).
+- **„Station geschafft“ in B** mit dem echten Beet (`geruest/richtungen/bilder/b-geschafft.webp`, aufgenommen mit `aufnahme.html?r=b&v=geschafft`). Neu gegenüber der Bildprobe: Der runde Ausschnitt zeigt das Beet in seinem jetzigen Stand und kommt aus der Zone in `bereich.json`. Darunter ein Satz zum Garten: „Dein Tulpenbeet im Garten treibt aus. Es blüht, wenn du diese Übung auch schwerer schaffst.“ Statt „Neues Abzeichen“ steht „Neues Fundstück: Bergkristall. Für deine erste Runde ganz ohne Fehler. Du findest es unter ‚Abzeichen‘.“ Beide Texte hat ein frischer Leser ohne Notenkenntnis geprüft. Danach ist „mit den freiwilligen Stationen“ durch „wenn du diese Übung auch schwerer schaffst“ ersetzt, und die Karte sagt, wo das Fundstück liegt und dass es das nur einmal gibt.
+
+**Was die Stichprobe gezeigt hat:**
+
+- Jede Bildbearbeitung verschiebt das Bild leicht. Das Grundbild „frisch“ passte deshalb nicht genau zu den Beet-Ebenen, die daraus entstanden. Ebenen mit gleichem Seed sind untereinander deckungsgleich. Das Grundbild ist deshalb aus zwei Ebenen zusammengesetzt. Für jeden weiteren Bereich: erst alle Ebenen malen, dann das Grundbild daraus bauen und die Deckung messen.
+- Ein anderer Seed gibt ein anderes Bild, das nicht mehr passt. Verbessert wird über genauere Worte.
+- Junge Beete: „Blätter ohne Blüten“ malt die KI mit Blüten. Es hilft, nur das Sichtbare zu beschreiben („dense tufts of long, narrow, upright green leaves“).
+- Gleich aussehende Beete verwechselt die KI. Es hilft, das Beet über feste Nachbarn zu benennen („directly below the small white blossoming tree and the beehives“). Was trotzdem ins Nachbarbeet geht, schneidet die Zone ab.
+- Der Weg der Obstwiese ist sehr hell, das Gras auch. Die Wegsuche nahm deshalb Gras für Sand. Jetzt kann ein Bereich die Sandfarbe in `bereich.json` angeben (`weg.sand`).
+- Je zwei Beete liegen auf gleicher Höhe, die Stationen stehen in gleichen Abständen am Weg. Jede Station liegt neben ihrem Beet, die von „Hören und sehen“ knapp am oberen Rand der Glockenblumen.
+- Ein Bereich hat elf Bilder mit zusammen etwa 2,6 MB. Vor dem Einbau werden die Ebenen auf ihre Zonen zugeschnitten.
+
+Offen: Daniels Vergleich mit den Worten. Weicht etwas ab, wird zuerst die Beschreibung angepasst.
+
 ## Wie es weitergeht (Vorschlag)
 
-Für die ganze App ist B gewählt und beschrieben, Daniel: „Passt, weiter.“ Die Abzeichen sind als Gartenscheune gewählt und in Worten beschrieben. Damit ist Phase 3 bis auf Daniels Rückmeldung zu „Abzeichen in Worten“ beschrieben. Danach beginnt Phase 4 mit der Stichprobe: ein Gartenbereich mit frisch, jung und voll, ein Fundstück und eine Ansicht der App in B.
+Für die ganze App ist B gewählt und beschrieben, Daniel: „Passt, weiter.“ Die Abzeichen sind als Gartenscheune gewählt und in Worten beschrieben. Daniel zu „Abzeichen in Worten“: „Passt, weiter.“ Damit ist Phase 3 beschrieben. Phase 4 hat mit der Stichprobe begonnen (oben). Nach Daniels Rückmeldung: die übrigen Bereiche nach demselben Muster, dann Kapelle, Übergänge, Fundstücke und die Ansichten der App.

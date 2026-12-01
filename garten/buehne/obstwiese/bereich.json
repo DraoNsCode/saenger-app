@@ -1,0 +1,26 @@
+{
+ "_hinweis": "Bereich 1 nach der Leitidee (OPTIK.md, Steckbrief „Obstwiese am Bach“), Stichprobe der Phase 4. Vorschlag von Claude, 01.12.2026. Ausgangsbild garten/entwurf/steckbrief/01-voll (Z-Image-Turbo, Seed 11), frisch und alle Beet-Ebenen mit Qwen-Image-Edit (kulkas2pintu/QWEN_EDIT_IMAGE, Seed 42, 8 Schritte), jedes Beet einzeln. Die Bearbeitung verschiebt das Bild leicht, deshalb ist frisch.webp aus zwei Ebenen zusammengesetzt, die untereinander deckungsgleich sind. Zonen aus dem Vergleich jeder Ebene mit frisch gemessen. Vierfarbenbeet und Apfelbaum haben nur „voll“, weil ihre Stationen keine freiwilligen haben. mauer und tor fehlen noch: Den Übergang zum Gemüsegarten bildet hier die Hecke, das kommt mit Bereich 2.",
+ "id": "obstwiese",
+ "nr": 1,
+ "titel": "Das Notenbild",
+ "ort": "Obstwiese am Bach",
+ "groesse": [1024, 1536],
+ "grund": "frisch.webp",
+ "weg": { "stationenZwischen": [1210, 400], "suchenAb": 230, "sand": { "r": [235, 255], "g": [215, 250], "b": [160, 220], "rg": [-4, 40] } },
+ "stationen": ["nb-linie", "nb-hoeher", "nb-schritt", "nb-hoeren", "nb-chorsatz", "nb-abschluss"],
+ "steine": ["trittstein-1", "trittstein-2", "trittstein-3"],
+ "beete": [
+  { "station": "nb-linie", "freiwillig": ["nb-linie-aussen", "nb-linie-hilfslinien"], "name": "Fünf Reihen Tulpen", "jung": "tulpen-jung.webp", "voll": "tulpen-voll.webp",
+    "zone": [[640, 1045], [990, 1045], [990, 1275], [640, 1275]] },
+  { "station": "nb-hoeher", "freiwillig": ["nb-hoeher-hilfslinien"], "name": "Osterglocken", "jung": "osterglocken-jung.webp", "voll": "osterglocken-voll.webp",
+    "zone": [[55, 1000], [405, 1000], [405, 1280], [55, 1280]] },
+  { "station": "nb-schritt", "freiwillig": ["nb-schritt-hilfslinien"], "name": "Margeriten", "jung": "margeriten-jung.webp", "voll": "margeriten-voll.webp",
+    "zone": [[635, 710], [975, 710], [975, 965], [635, 965]] },
+  { "station": "nb-hoeren", "freiwillig": ["nb-hoeren-drei", "nb-hoeren-vier"], "name": "Glockenblumen", "jung": "glockenblumen-jung.webp", "voll": "glockenblumen-voll.webp",
+    "zone": [[60, 695], [425, 695], [425, 960], [60, 960]] },
+  { "station": "nb-chorsatz", "freiwillig": [], "name": "Rundes Beet in vier Farben", "voll": "vierfarben-voll.webp",
+    "zone": [[630, 430], [975, 430], [975, 665], [630, 665]] },
+  { "station": "nb-abschluss", "freiwillig": [], "name": "Der alte Apfelbaum", "voll": "apfelbaum-voll.webp",
+    "zone": [[20, 140], [455, 140], [455, 520], [330, 520], [330, 620], [20, 620]] }
+ ]
+}

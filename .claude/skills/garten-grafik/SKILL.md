@@ -86,11 +86,25 @@ Eingabe-Vorlage (bewährt an acht Fundstücken, `garten/entwurf/entwurf.json`, �
 
 > Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. One single small <Gegenstand, Haltung, Blickrichtung>, centered on a plain flat pure white background, nothing else, no shadow on the background, plenty of empty white space around it, no text, no letters.
 
-Z-Image-Turbo, 1024 x 1024, Seed 42. Danach `python garten/werkstatt/freistellen.py <bild> <name>.webp` (Pillow). Die KI malt trotz „no shadow“ meist einen bläulichen Schatten, der bleibt stehen.
+Z-Image-Turbo, 1024 x 1024, Seed 42. Die KI malt trotz „no shadow“ meist einen bläulichen Schatten.
+
+Freistellen (Stand 01.12.2026): mit Maske, sonst werden helle Stellen im Gegenstand durchsichtig (Tuch, Kristall). Das fällt erst auf dem dunklen Holz des Regals auf, deshalb immer auf dunklem Grund prüfen. Maske von SAM 3: `dynamic_space`, Space `prithivMLmods/SAM3-Demo`, Werkzeug `SAM3_Demo_run_image_segmentation`, `{source_img: <Bild-URL>, text_query: "honey jar", conf_thresh: 0.45}`. Die Antwort nennt je Fund eine PNG-Adresse, die Maske steckt im Alphakanal. Mehrere Funde oder Stichworte (Kristall und „rock“ für den Stein) vereinigt das Werkzeug: `python garten/werkstatt/freistellen.py <bild> <name>.webp 360 --maske a.png,b.png`. Der gemalte Schatten liegt außerhalb der Maske und fällt weg. Ohne Maske arbeitet das Werkzeug wie bisher nach Helligkeit. Der Space `not-lain/background-removal` antwortete am 01.12.2026 nicht.
 
 - Vierblättrigen Klee malt sie nicht, immer drei Blätter. Ein Ding wählen, das sie sicher kann.
 - „empty shelves“ an einer Scheunenwand sperrte der Schutzfilter des Spaces zweimal (Bild „maybe not safe“). Ein freistehendes Regal („bookcase-style wall shelf … boards are bare and clean“) ging. Dasselbe passierte bei leeren Medaillen-Rändern.
 - Bei Siegeln: Rand per Bildbearbeitung tauschen (Holz → Silber, Gold) hält das Motiv genau gleich.
+
+## Ein Bereich nach Steckbrief (Stichprobe Obstwiese, 01.12.2026)
+
+Ergebnis in `garten/buehne/obstwiese/`, alle Eingaben in `garten/entwurf/entwurf.json` unter „stichprobe“.
+
+1. Ausgangsbild ist das Probebild „voll“ des Steckbriefs. Daraus „frisch“ per Qwen-Image-Edit, so oft, bis jedes Beet leer ist (bei der Obstwiese drei Durchgänge, die Margeriten blieben zweimal stehen). Danach jedes Beet einzeln, jung und voll, immer aus demselben frischen Bild und immer mit Seed 42.
+2. Jede Bearbeitung verschiebt das Bild leicht. Ebenen mit gleichem Seed aus demselben Ausgangsbild sind untereinander deckungsgleich (mittlere Abweichung unter 3 von 255 in Flächen ohne Änderung), zum Ausgangsbild nicht (über 25). Deshalb das Grundbild „frisch“ aus zwei Ebenen zusammensetzen: in eine Ebene wird ihr verändertes Beet aus einer anderen Ebene eingesetzt. Ein anderer Seed gibt ein Bild, das nicht deckungsgleich ist.
+3. Eingabe für ein Beet: zuerst sagen, wie viele Beete auf welcher Seite liegen, dann das eine Beet über feste Nachbarn benennen („the highest round soil bed on the right side of the path, directly below the small white blossoming tree and the beehives“), dann ausdrücklich: „All other beds keep their bare brown soil with tiny seedlings, and the big tree stays bare. Keep everything else in the picture exactly the same: …“
+4. Junge Stufe nur über das Sichtbare beschreiben („dense tufts of long, narrow, upright green leaves, like clumps of young green grass, all green“). „no flowers“ allein bringt Blüten. Zählbares wiederholen („exactly five straight vertical rows … five rows only, with brown soil visible between the rows“).
+5. Zonen messen: jede Ebene gegen das Grundbild, verkleinert auf ein Viertel, Median 5, Unterschied über 40. Die Zone ist ein Rechteck um die Erdfläche mit etwa 20 Pixeln Rand. Was die KI ins Nachbarbeet malt, liegt außerhalb und fällt weg.
+6. Weg: Ist der Weg sehr hell oder das Gras sehr gelbgrün, die Sandfarbe in `bereich.json` angeben (`weg.sand`, Bereiche für r, g, b und r - g; bei der Obstwiese ist das Gras grüner als rot, der Sand nicht). Prüfen, ob alle Stationen auf dem Weg liegen.
+7. Prüfen in echter Größe auf der Probeseite: frisch, nur die nötigen Stationen, alles.
 
 ## Erfahrungen (Stand 26.11.2026)
 

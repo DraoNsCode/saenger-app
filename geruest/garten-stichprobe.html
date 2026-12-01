@@ -1,0 +1,243 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Stichprobe Obstwiese</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=EB+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
+<style>
+/* Probeseite (Vorschlag von Claude, 01.12.2026, nicht entschieden): Phase 4, Stichprobe.
+   Ein Gartenbereich fertig gemalt (Bereich 1, Obstwiese am Bach, garten/buehne/obstwiese/), ein Fundstück in
+   endgültiger Güte und eine Ansicht der App in der Farbwelt B. Zeichner: garten/buehne.js (zeichneBuehne).
+   Beschreibung in OPTIK.md, „Stichprobe (Phase 4)“. */
+:root {
+  --papier: #eef0e5; --blatt: #fbfbf5; --tinte: #262b1e; --leise: #545c45; --linie: #d6dbc6;
+  --moos: #3f5a2a; --moos-text: #fbfbf5; --gold: #97701f; --holz: #6e4a26;
+  --titel: "EB Garamond", Garamond, "Times New Roman", serif;
+  --text: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --papier: #171b15; --blatt: #20251d; --tinte: #e7eae1; --leise: #a5ad9b; --linie: #3a4234;
+  --moos: #a9c48a; --moos-text: #171b15; --gold: #d9b25a; --holz: #4a3219; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --papier: #171b15; --blatt: #20251d; --tinte: #e7eae1; --leise: #a5ad9b; --linie: #3a4234;
+  --moos: #a9c48a; --moos-text: #171b15; --gold: #d9b25a; --holz: #4a3219; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papier); color: var(--tinte); font: 16px/1.5 var(--text); }
+.rand { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 22px 48px; max-width: 1120px; margin: 0 auto; display: grid; gap: 52px; }
+h1, h2, h3 { font-family: var(--titel); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(32px, 5vw, 46px); }
+h2 { font-size: 29px; }
+h3 { font-size: 19px; }
+p { margin: 0; max-width: 66ch; }
+.eyebrow { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--leise); font-weight: 700; }
+.kopf { display: grid; gap: 12px; }
+button { font: inherit; color: var(--tinte); min-height: 44px; padding: 0 14px; border: 1px solid var(--linie); background: var(--blatt); border-radius: 22px; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--moos); color: var(--moos-text); border-color: var(--moos); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.teil { display: grid; grid-template-columns: 390px minmax(0, 1fr); gap: 30px; align-items: start; }
+@media (max-width: 860px) { .teil { grid-template-columns: minmax(0, 1fr); } }
+.text { display: grid; gap: 14px; min-width: 0; align-content: start; }
+.liste { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 66ch; }
+
+/* Bereich im Handyformat */
+.handy { position: relative; width: min(390px, 100%); border-radius: 14px; overflow: hidden; background: var(--linie); box-shadow: 0 1px 2px rgba(38, 43, 30, 0.1), 0 6px 20px rgba(38, 43, 30, 0.12); }
+.garten { position: relative; aspect-ratio: 2 / 3; }
+.garten canvas { display: block; width: 100%; height: 100%; }
+.station { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; min-height: 0; border: 0; border-radius: 50%; background: transparent; }
+.station.aktuell { box-shadow: 0 0 0 3px #fbfbf5, 0 0 0 6px #3f5a2a; }
+.station.geschafft::after { content: ""; position: absolute; right: -2px; top: -2px; width: 18px; height: 18px; border-radius: 50%; background: #fbfbf5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9.5l3 3 6-7' fill='none' stroke='%233f5a2a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+.station.gewaehlt { outline: 3px solid var(--gold); outline-offset: 2px; }
+.laden { position: absolute; inset: 0; display: grid; place-items: center; color: var(--leise); }
+.steuer { display: grid; gap: 10px; }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 6px; }
+.regler { display: grid; gap: 4px; max-width: 420px; }
+.regler input { width: 100%; min-height: 32px; accent-color: var(--moos); }
+.auskunft { min-height: 3em; padding: 10px 14px; border-left: 3px solid var(--moos); background: var(--blatt); border-radius: 0 8px 8px 0; max-width: 66ch; }
+.beete { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linie); max-width: 66ch; }
+.beete li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 9px 0; border-bottom: 1px solid var(--linie); }
+.beete .station-name { grid-column: 1; color: var(--leise); font-size: 14px; }
+.beete .stufe { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 14px; font-weight: 700; padding: 3px 10px; border-radius: 12px; border: 1px solid var(--linie); }
+.beete .stufe.s1 { background: color-mix(in srgb, var(--moos) 16%, var(--blatt)); }
+.beete .stufe.s2 { background: var(--moos); color: var(--moos-text); border-color: var(--moos); }
+
+/* Bildschirmfoto der App */
+.foto { width: min(390px, 100%); height: auto; display: block; border-radius: 14px; border: 1px solid var(--linie); }
+
+/* Fundstücke im Regal */
+.regal { position: relative; width: min(390px, 100%); aspect-ratio: 832 / 1248; background-size: 100% 100%; background-color: var(--blatt); background-blend-mode: multiply; border-radius: 14px; overflow: hidden; }
+.platz { position: absolute; width: 20%; height: 13%; transform: translateX(-50%); display: flex; align-items: flex-end; justify-content: center; }
+.platz img { max-width: 100%; max-height: 100%; display: block; filter: drop-shadow(0 2px 2px rgba(40, 20, 0, 0.35)); }
+.platz.leer::after { content: ''; width: 60%; height: 60%; border: 2px dashed rgba(255, 240, 210, 0.55); border-radius: 50%; }
+.paar { display: flex; gap: 14px; align-items: flex-end; padding: 16px; border-radius: 14px; background: var(--holz); width: fit-content; max-width: 100%; }
+.paar img { height: 120px; width: auto; display: block; }
+
+details { max-width: 70ch; }
+summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+details p { margin-top: 8px; font-size: 15px; }
+code { font-size: 0.92em; }
+.frage { padding: 18px 20px; border-radius: 14px; background: var(--blatt); border: 1px solid var(--linie); display: grid; gap: 8px; }
+</style>
+
+<div class="rand">
+  <header class="kopf">
+    <span class="eyebrow">Optik · Phase 4 · Stichprobe</span>
+    <h1>Die Obstwiese, fertig gemalt</h1>
+    <p>Bevor alle elf Bereiche entstehen, ein Muster von jedem Teil: Bereich 1 nach seinem Steckbrief mit allen Beeten in frisch, jung und voll, ein Fundstück für die Gartenscheune in endgültiger Güte und die Ansicht „Station geschafft“ in der Farbwelt B mit dem echten Beet. Alles ist Vorschlag und noch nicht in der App.</p>
+  </header>
+
+  <section class="teil" aria-labelledby="t1">
+    <div class="handy">
+      <div class="garten" id="garten"><div class="laden">Garten wird gemalt …</div></div>
+    </div>
+    <div class="text">
+      <h2 id="t1">Bereich 1: Obstwiese am Bach</h2>
+      <p>Der Weg kommt unten über den Steg und führt durch die Lücke in der Hecke hinaus. Je nötige Station treibt ein Beet aus, mit allen freiwilligen Stationen dieser Übung blüht es. Vierfarbenbeet und Apfelbaum haben keine freiwilligen, sie blühen gleich.</p>
+      <div class="steuer">
+        <div class="knoepfe" id="staende" role="group" aria-label="Stand wählen"></div>
+        <label class="regler"><span id="regler-text"></span><input id="regler" type="range" min="0" value="0"></label>
+      </div>
+      <p class="auskunft" id="auskunft" role="status">Tippe auf einen Trittstein, dann steht hier, welches Beet dazu gehört.</p>
+      <ul class="beete" id="beete"></ul>
+    </div>
+  </section>
+
+  <section class="teil" aria-labelledby="t2">
+    <img class="foto" src="richtungen/bilder/b-geschafft.webp" width="780" height="1688" alt="Ansicht nach der Runde: oben rund ausgeschnitten das Tulpenbeet mit fünf Reihen junger Blätter, darunter der Satz zum Beet, 8 von 8 und eine Karte „Neues Fundstück: Bergkristall“.">
+    <div class="text">
+      <h2 id="t2">„Station geschafft“ in der Farbwelt B</h2>
+      <p>Die echte App nach der ersten Station, mit gespielter Anmeldung aufgenommen. Darüber gelegt sind nur drei Dinge:</p>
+      <ul class="liste">
+        <li><b>Das Beet, wie es jetzt im Garten steht.</b> Nach „Linie oder Zwischenraum“ treiben die Tulpen aus, fünf Reihen Blätter. Der runde Ausschnitt kommt aus der Zone des Beets in <code>bereich.json</code>, für jedes Beet ohne eigenes Bild.</li>
+        <li><b>Ein Satz zum Garten:</b> „Dein Tulpenbeet im Garten treibt aus. Es blüht, wenn du diese Übung auch schwerer schaffst.“ Er verbindet die freiwilligen Stationen mit der Blüte, ohne das Wort zu brauchen.</li>
+        <li><b>„Neues Fundstück“ statt „Neues Abzeichen“.</b> Die Runde war die erste ganz ohne Fehler, dafür gibt es den Bergkristall (Vorschlag in OPTIK.md). Die Karte sagt, wo er liegt. Der Streifen oben zeigt dieselbe Obstwiese im selben Stand.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="teil" aria-labelledby="t3">
+    <div class="regal" id="regal" role="img" aria-label="Regal der Gartenscheune mit Honigglas und Bergkristall im obersten Fach, die übrigen Plätze leer und gestrichelt."></div>
+    <div class="text">
+      <h2 id="t3">Ein Fundstück in endgültiger Güte</h2>
+      <p>Auf dem Holz des Regals zeigten die ersten Fundstücke Löcher: Das helle Tuch am Honigglas und die hellen Flächen im Kristall waren durchsichtig geworden, darunter lag ein bläulicher Schattenfleck. Jetzt schneidet eine Maske den Gegenstand aus (SAM 3, ein Modell, das Dinge nach einem Stichwort umreißt). Tuch und Kristall bleiben ganz, der gemalte Schatten fällt weg.</p>
+      <div class="paar" aria-label="Honigglas und Bergkristall, neu freigestellt, auf dunklem Holz">
+        <img id="honig" alt="Honigglas mit Tuchdeckel">
+        <img id="kristall" alt="Bergkristall auf einem Stein">
+      </div>
+      <p>Das Werkzeug <code>garten/werkstatt/freistellen.py</code> kann beides: wie bisher nach Helligkeit oder mit <code>--maske</code>. Die übrigen sechs Fundstücke der Probe werden beim Ausarbeiten genauso neu geschnitten.</p>
+    </div>
+  </section>
+
+  <section class="text" aria-labelledby="t4">
+    <h2 id="t4">Was noch roh ist</h2>
+    <ul class="liste">
+      <li><b>Die Bildbearbeitung verschiebt das Bild leicht.</b> Das erste Grundbild passte deshalb nicht genau zu den Beeten. Jetzt ist es aus zwei Beet-Ebenen zusammengesetzt, die untereinander deckungsgleich sind. Für die übrigen Bereiche heißt das: erst alle Ebenen malen, dann das Grundbild daraus bauen.</li>
+      <li><b>Nur mit gleichem Seed bleiben die Ebenen deckungsgleich.</b> Ein zweiter Versuch mit anderem Seed hatte ein leicht anderes Bild. Bessere Ergebnisse kommen deshalb über genauere Worte, nicht über einen neuen Zufall.</li>
+      <li><b>Junge Beete:</b> „Blätter ohne Blüten“ malte die KI mit Blüten. Geholfen hat, nur zu sagen, was zu sehen ist („nur grüne Büschel aus langen schmalen Blättern“).</li>
+      <li><b>Zwei Beete liegen auf gleicher Höhe.</b> Die Stationen stehen in gleichen Abständen am Weg, die Beete paarweise. Jede Station liegt neben ihrem Beet, die von „Hören und sehen“ knapp am oberen Rand der Glockenblumen.</li>
+      <li><b>Übergang zum Gemüsegarten:</b> Oben endet die Obstwiese an der Hecke. Wie sie in Bereich 2 übergeht, kommt mit Bereich 2.</li>
+    </ul>
+    <details>
+      <summary>So ist es entstanden</summary>
+      <p>Ausgangsbild: der Steckbrief „Obstwiese am Bach“ (Z-Image-Turbo, Lizenz Apache 2.0, über den Hugging-Face-Space mcp-tools/Z-Image-Turbo, Seed 11). Frisch und jedes Beet einzeln mit Qwen-Image-Edit (Lizenz Apache 2.0, Space kulkas2pintu/QWEN_EDIT_IMAGE, 8 Schritte, Seed 42). Zonen der Beete aus dem Vergleich jeder Ebene mit dem Grundbild gemessen. Eingaben in <code>garten/entwurf/entwurf.json</code>, Daten in <code>garten/buehne/obstwiese/bereich.json</code>.</p>
+      <p>Fundstücke: Z-Image-Turbo, Seed 42, auf weißem Grund. Masken von SAM 3 (Space prithivMLmods/SAM3-Demo, Stichwort „honey jar“, beim Kristall „crystal on a stone“ und „rock“ vereinigt). Ein Space nur zum Entfernen des Hintergrunds (not-lain/background-removal) antwortete nicht.</p>
+    </details>
+  </section>
+
+  <section class="frage" aria-labelledby="t5">
+    <h2 id="t5">Deine Rückmeldung</h2>
+    <p>Trägt dieses Muster für die übrigen zehn Bereiche, die Fundstücke und die Ansichten der App? Am meisten hilft, was dir an der Obstwiese im Vergleich zu ihrem Steckbrief fehlt oder zu viel ist.</p>
+  </section>
+</div>
+
+<script type="module">
+// Pfade: im Repository liegt die Seite in geruest/, als veröffentlichte Seite liegen garten/ und richtungen/ neben ihr
+const BASIS = location.pathname.includes('/geruest/') ? '../' : './';
+const S = BASIS + 'garten/entwurf/abzeichen/scheune/';
+document.getElementById('honig').src = S + 'honig.webp';
+document.getElementById('kristall').src = S + 'kristall.webp';
+
+// Regal mit zwei Fundstücken im obersten Fach (Lage der Bretter wie in geruest/abzeichen-scheune.html)
+const regal = document.getElementById('regal');
+regal.style.backgroundImage = `url("${S}regal.webp")`;
+const BODEN = [33.2, 51.5, 70, 88.6], SPALTE = [29, 50, 71];
+['honig', 'kristall'].concat(Array(10).fill(null)).forEach((f, i) => {
+  const p = document.createElement('div');
+  p.className = 'platz' + (f ? '' : ' leer');
+  p.style.left = SPALTE[i % 3] + '%';
+  p.style.bottom = (100 - BODEN[Math.floor(i / 3)]) + '%';
+  if (f) { const img = new Image(); img.src = S + f + '.webp'; img.alt = ''; p.append(img); }
+  regal.append(p);
+});
+
+const { ladeBuehne, zeichneBuehne, stufe } = await import(BASIS + 'garten/buehne.js');
+const bu = await ladeBuehne(BASIS + 'garten/buehne/obstwiese/', BASIS + 'garten/teile/');
+const d = bu.daten;
+const TITEL = {
+  'nb-linie': 'Linie oder Zwischenraum', 'nb-linie-aussen': 'Linie oder Zwischenraum, Mittel', 'nb-linie-hilfslinien': 'Linie oder Zwischenraum, Schwer',
+  'nb-hoeher': 'Höher oder tiefer', 'nb-hoeher-hilfslinien': 'Höher oder tiefer, Schwer',
+  'nb-schritt': 'Schritt oder Sprung', 'nb-schritt-hilfslinien': 'Schritt oder Sprung, Schwer',
+  'nb-hoeren': 'Hören und sehen', 'nb-hoeren-drei': 'Hören und sehen, Mittel', 'nb-hoeren-vier': 'Hören und sehen, Schwer',
+  'nb-chorsatz': 'Die Stimmen im Chorsatz', 'nb-abschluss': 'Abschluss: Das Notenbild',
+};
+const STUFE = ['frisch', 'jung', 'voll'];
+// Reihenfolge zum Durchspielen: je Beet die nötige Station, dann ihre freiwilligen
+const REIHE = d.beete.flatMap((x) => [x.station, ...x.freiwillig]);
+const STAENDE = [
+  ['Anfang', []],
+  ['Erste Station', ['nb-linie']],
+  ['Alle nötigen', d.stationen],
+  ['Alles geschafft', REIHE],
+];
+const $ = (id) => document.getElementById(id);
+const garten = $('garten'), regler = $('regler');
+let geschafft = new Set(), gewaehlt = null;
+
+function zeichne() {
+  const breite = Math.round(garten.clientWidth) || 390;
+  const bild = zeichneBuehne(bu, geschafft, { breite, dpr: Math.min(3, Math.max(2, Math.round(devicePixelRatio || 1))) });
+  garten.replaceChildren(bild);
+  const f = breite / d.groesse[0];
+  const jetzt = d.stationen.find((id) => !geschafft.has(id));
+  for (const o of bu.orte) {
+    const b = document.createElement('button');
+    const z = geschafft.has(o.id) ? 'geschafft' : o.id === jetzt ? 'aktuell' : 'offen';
+    b.className = `station ${z}${o.id === gewaehlt ? ' gewaehlt' : ''}`;
+    b.style.left = o.x * f + 'px'; b.style.top = o.y * f + 'px';
+    b.setAttribute('aria-label', `${TITEL[o.id]}, ${{ geschafft: 'geschafft', aktuell: 'als Nächstes', offen: 'noch offen' }[z]}`);
+    b.onclick = () => { gewaehlt = o.id; auskunft(o.id); zeichne(); };
+    garten.append(b);
+  }
+  $('beete').innerHTML = d.beete.map((x) => {
+    const s = stufe(x, geschafft);
+    const frei = x.freiwillig.length ? `, ${x.freiwillig.filter((id) => geschafft.has(id)).length} von ${x.freiwillig.length} freiwilligen` : ', keine freiwilligen';
+    return `<li><span>${x.name}</span><span class="station-name">${TITEL[x.station]}${frei}</span><span class="stufe s${s}">${STUFE[s]}</span></li>`;
+  }).join('');
+}
+function auskunft(id) {
+  const x = d.beete.find((q) => q.station === id), s = stufe(x, geschafft);
+  const rest = x.freiwillig.filter((f) => !geschafft.has(f)).length;
+  const weiter = s === 0 ? 'Nach dieser Station treibt es aus.' : s === 2 ? 'Es blüht.' : `Es blüht, wenn noch ${rest === 1 ? 'eine freiwillige Station' : rest + ' freiwillige Stationen'} dazukommen.`;
+  $('auskunft').textContent = `${TITEL[id]}: ${x.name}, jetzt ${STUFE[s]}. ${weiter}`;
+}
+function setze(ids, knopf) {
+  geschafft = new Set(ids);
+  regler.value = ids.length;
+  document.querySelectorAll('#staende button').forEach((b) => b.setAttribute('aria-pressed', String(b === knopf)));
+  $('regler-text').textContent = `${ids.length} von ${REIHE.length} Stationen geschafft (6 nötige, 6 freiwillige)`;
+  zeichne();
+  if (gewaehlt) auskunft(gewaehlt);
+}
+regler.max = REIHE.length;
+STAENDE.forEach(([name, ids]) => {
+  const b = document.createElement('button');
+  b.textContent = name; b.setAttribute('aria-pressed', 'false');
+  b.onclick = () => setze(ids, b);
+  $('staende').append(b);
+});
+let warte;
+regler.oninput = () => { clearTimeout(warte); warte = setTimeout(() => setze(REIHE.slice(0, +regler.value), null), 80); };
+new ResizeObserver(() => zeichne()).observe(garten);
+setze(STAENDE[2][1], $('staende').children[2]);
+window.stichprobe = { bu };
+</script>
