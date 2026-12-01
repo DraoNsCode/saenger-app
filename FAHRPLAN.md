@@ -55,7 +55,7 @@ Grenze: Worte schließen nicht alles aus. KI-Bilder weichen ab, und manches sieh
 ### Phase 4: Optik entwickeln
 
 1. **Stichprobe:** ein Gartenbereich, ein Abzeichen und eine Ansicht der App nach der Beschreibung. Daniel vergleicht mit den Worten. Weicht etwas ab, wird zuerst die Beschreibung angepasst, dann weitergemacht.
-   **Stand 01.12.2026:** Die Stichprobe liegt vor (`geruest/garten-stichprobe.html`, OPTIK.md, „Stichprobe“): Bereich 1 nach Steckbrief mit allen Beeten, Honigglas und Bergkristall neu freigestellt, „Station geschafft“ in B. Es fehlt Daniels Vergleich.
+   **Stand 01.12.2026:** Die Stichprobe liegt vor (`geruest/garten-stichprobe.html`, OPTIK.md, „Stichprobe“): Bereich 1 mit allen Beeten, Honigglas und Bergkristall neu freigestellt, „Station geschafft“ in B. Die erste Fassung fand Daniel „viel schlechter als die Idealbeispiel“. In der zweiten bleibt das Probebild des Steckbriefs der volle Garten, nur die Beete sind für frisch und jung eingepasst. Es fehlt Daniels Vergleich.
 2. **Alles Weitere:** übrige Bereiche, Kapelle, Übergänge, Abzeichen, Optik aller Ansichten. Bereich 1 ist in der Stichprobe nach der Leitidee neu gemalt, Bereich 2 folgt nach demselben Muster.
 3. **Einbau:** Der Garten ersetzt die Notenzeile in `js/views/weg.js`. Bilder auf ihre Zonen zuschneiden (heute etwa 4 bis 5 MB je Bereich). Tests, Klicktest, Test auf Daniels Handy und auf einem iPhone.
 

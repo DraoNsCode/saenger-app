@@ -444,21 +444,22 @@ Daniel hat die Gartenscheune gewählt (ENTSCHEIDUNGEN.md, 01.12.2026). Hier steh
 
 Nach Daniels „Passt, weiter“ zu „Abzeichen in Worten“ beginnt Phase 4 mit einem Muster von jedem Teil. Probeseite: [geruest/garten-stichprobe.html](geruest/garten-stichprobe.html).
 
-- **Bereich 1, Obstwiese am Bach,** nach seinem Steckbrief, mit allen Beeten in frisch, jung und voll (`garten/buehne/obstwiese/`, gezeichnet mit `garten/buehne.js`). Auf der Probeseite stellt ein Regler den Fortschritt ein, Antippen eines Trittsteins sagt, welches Beet dazugehört.
+- **Bereich 1, Obstwiese am Bach:** das Probebild des Steckbriefs als voller Garten, dazu alle Beete in frisch und jung (`garten/buehne/obstwiese/`, gezeichnet mit `garten/buehne.js`). Auf der Probeseite stellt ein Regler den Fortschritt ein, Antippen eines Trittsteins sagt, welches Beet dazugehört.
 - **Ein Fundstück in endgültiger Güte:** Honigglas und Bergkristall, neu freigestellt. Auf dem Holz des Regals zeigten die ersten Fundstücke Löcher (helles Tuch, helle Kristallflächen) und einen bläulichen Schattenfleck. Jetzt schneidet eine Maske von SAM 3 den Gegenstand aus, der Schatten fällt weg (`freistellen.py --maske`).
 - **„Station geschafft“ in B** mit dem echten Beet (`geruest/richtungen/bilder/b-geschafft.webp`, aufgenommen mit `aufnahme.html?r=b&v=geschafft`). Neu gegenüber der Bildprobe: Der runde Ausschnitt zeigt das Beet in seinem jetzigen Stand und kommt aus der Zone in `bereich.json`. Darunter ein Satz zum Garten: „Dein Tulpenbeet im Garten treibt aus. Es blüht, wenn du diese Übung auch schwerer schaffst.“ Statt „Neues Abzeichen“ steht „Neues Fundstück: Bergkristall. Für deine erste Runde ganz ohne Fehler. Du findest es unter ‚Abzeichen‘.“ Beide Texte hat ein frischer Leser ohne Notenkenntnis geprüft. Danach ist „mit den freiwilligen Stationen“ durch „wenn du diese Übung auch schwerer schaffst“ ersetzt, und die Karte sagt, wo das Fundstück liegt und dass es das nur einmal gibt.
 
-**Was die Stichprobe gezeigt hat:**
+**Erste Fassung (01.12.2026):** Daniel: „nein, sieht viel schlechter aus als die Idealbeispiel.“ Neben dem Probebild aus dem Steckbrief war es deutlich: grelles gelbgrünes Gras statt ruhigem Salbeigrün, die Hecke mit roten Früchten statt weißer Blüte, die Glockenblumen ein lila Fleck. Ursache: eine Kette von Bildbearbeitungen (frisch in drei Durchgängen, daraus die Beete). Jede Bearbeitung malt das ganze Bild neu, etwas heller, greller und leicht verschoben, und das summiert sich.
 
-- Jede Bildbearbeitung verschiebt das Bild leicht. Das Grundbild „frisch“ passte deshalb nicht genau zu den Beet-Ebenen, die daraus entstanden. Ebenen mit gleichem Seed sind untereinander deckungsgleich. Das Grundbild ist deshalb aus zwei Ebenen zusammengesetzt. Für jeden weiteren Bereich: erst alle Ebenen malen, dann das Grundbild daraus bauen und die Deckung messen.
-- Ein anderer Seed gibt ein anderes Bild, das nicht mehr passt. Verbessert wird über genauere Worte.
-- Junge Beete: „Blätter ohne Blüten“ malt die KI mit Blüten. Es hilft, nur das Sichtbare zu beschreiben („dense tufts of long, narrow, upright green leaves“).
-- Gleich aussehende Beete verwechselt die KI. Es hilft, das Beet über feste Nachbarn zu benennen („directly below the small white blossoming tree and the beehives“). Was trotzdem ins Nachbarbeet geht, schneidet die Zone ab.
-- Der Weg der Obstwiese ist sehr hell, das Gras auch. Die Wegsuche nahm deshalb Gras für Sand. Jetzt kann ein Bereich die Sandfarbe in `bereich.json` angeben (`weg.sand`).
-- Je zwei Beete liegen auf gleicher Höhe, die Stationen stehen in gleichen Abständen am Weg. Jede Station liegt neben ihrem Beet, die von „Hören und sehen“ knapp am oberen Rand der Glockenblumen.
-- Ein Bereich hat elf Bilder mit zusammen etwa 2,6 MB. Vor dem Einbau werden die Ebenen auf ihre Zonen zugeschnitten.
+**Zweite Fassung (Vorschlag):** Das Idealbild bleibt unverändert der volle Garten (`voll.webp`, für alle Beete). Jedes Beet bekommt für „frisch“ und „jung“ je eine einzige Bearbeitung des Idealbilds. Davon übernimmt `garten/werkstatt/einpassen.py` nur die Zone des Beets: am Rasen rundherum ausgerichtet (Versatz bis 10 Pixel), Farben dort an das Idealbild angeglichen (Mittel und Streuung je Farbkanal), weich eingesetzt. Die Abweichung am Rand der Zone sinkt dabei etwa auf die Hälfte. `frisch.webp` ist das Idealbild mit allen frischen Zonen. Sechs Bilder, zusammen 1,1 MB (vorher elf mit 2,6 MB).
 
-Offen: Daniels Vergleich mit den Worten. Weicht etwas ab, wird zuerst die Beschreibung angepasst.
+**Was die Stichprobe sonst gezeigt hat:**
+
+- Junge Beete: „Blätter ohne Blüten“ malt die KI mit Blüten. Es hilft, nur das Sichtbare zu beschreiben („only clumps of long narrow upright green daffodil leaves, all green“).
+- Was die KI außerhalb des Beets ändert (beim Vierfarbenbeet malte sie einen Baum ins Margeritenbeet), fällt weg, weil nur die Zone zählt.
+- Je zwei Beete liegen auf gleicher Höhe, die Stationen stehen in gleichen Abständen am Weg. Jede Station liegt neben ihrem Beet.
+- `buehne.js` kann die Sandfarbe des Wegs je Bereich nehmen (`weg.sand`). Die erste, grelle Fassung brauchte das, das Idealbild nicht.
+
+Offen: Daniels Vergleich der zweiten Fassung mit dem Idealbild und den Worten.
 
 ## Wie es weitergeht (Vorschlag)
 

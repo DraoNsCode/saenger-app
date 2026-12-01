@@ -83,7 +83,7 @@ code { font-size: 0.92em; }
   <header class="kopf">
     <span class="eyebrow">Optik · Phase 4 · Stichprobe</span>
     <h1>Die Obstwiese, fertig gemalt</h1>
-    <p>Bevor alle elf Bereiche entstehen, ein Muster von jedem Teil: Bereich 1 nach seinem Steckbrief mit allen Beeten in frisch, jung und voll, ein Fundstück für die Gartenscheune in endgültiger Güte und die Ansicht „Station geschafft“ in der Farbwelt B mit dem echten Beet. Alles ist Vorschlag und noch nicht in der App.</p>
+    <p>Bevor alle elf Bereiche entstehen, ein Muster von jedem Teil: Bereich 1 mit dem Probebild aus seinem Steckbrief als vollem Garten und allen Beeten in frisch und jung, ein Fundstück für die Gartenscheune in endgültiger Güte und die Ansicht „Station geschafft“ in der Farbwelt B mit dem echten Beet. Alles ist Vorschlag und noch nicht in der App.</p>
   </header>
 
   <section class="teil" aria-labelledby="t1">
@@ -129,24 +129,24 @@ code { font-size: 0.92em; }
   </section>
 
   <section class="text" aria-labelledby="t4">
-    <h2 id="t4">Was noch roh ist</h2>
+    <h2 id="t4">Zweite Fassung: das Idealbild bleibt</h2>
+    <p>Die erste Fassung sah neben dem Probebild aus dem Steckbrief deutlich schlechter aus (Daniel: „sieht viel schlechter aus als die Idealbeispiel“): grelles gelbgrünes Gras, eine Hecke mit roten Früchten, die Glockenblumen ein lila Fleck. Ursache war eine Kette von Bildbearbeitungen. Jede malt das ganze Bild neu, etwas heller und greller, und die Fehler summieren sich.</p>
     <ul class="liste">
-      <li><b>Die Bildbearbeitung verschiebt das Bild leicht.</b> Das erste Grundbild passte deshalb nicht genau zu den Beeten. Jetzt ist es aus zwei Beet-Ebenen zusammengesetzt, die untereinander deckungsgleich sind. Für die übrigen Bereiche heißt das: erst alle Ebenen malen, dann das Grundbild daraus bauen.</li>
-      <li><b>Nur mit gleichem Seed bleiben die Ebenen deckungsgleich.</b> Ein zweiter Versuch mit anderem Seed hatte ein leicht anderes Bild. Bessere Ergebnisse kommen deshalb über genauere Worte, nicht über einen neuen Zufall.</li>
-      <li><b>Junge Beete:</b> „Blätter ohne Blüten“ malte die KI mit Blüten. Geholfen hat, nur zu sagen, was zu sehen ist („nur grüne Büschel aus langen schmalen Blättern“).</li>
-      <li><b>Zwei Beete liegen auf gleicher Höhe.</b> Die Stationen stehen in gleichen Abständen am Weg, die Beete paarweise. Jede Station liegt neben ihrem Beet, die von „Hören und sehen“ knapp am oberen Rand der Glockenblumen.</li>
-      <li><b>Übergang zum Gemüsegarten:</b> Oben endet die Obstwiese an der Hecke. Wie sie in Bereich 2 übergeht, kommt mit Bereich 2.</li>
+      <li><b>Jetzt bleibt das Idealbild unverändert der volle Garten.</b> Jedes Beet bekommt für „frisch“ und „jung“ je eine einzige Bearbeitung des Idealbilds.</li>
+      <li><b>Nur die Zone des Beets wird übernommen.</b> Das Werkzeug <code>garten/werkstatt/einpassen.py</code> richtet sie am Rasen rundherum aus und gleicht ihre Farben an das Idealbild an. Die Abweichung am Rand sinkt dabei auf die Hälfte.</li>
+      <li><b>Kleiner:</b> Ein Bild „voll“ gilt für alle Beete. Der Bereich hat sechs Bilder mit zusammen 1,1 MB statt elf mit 2,6 MB.</li>
+      <li><b>Noch offen:</b> Je zwei Beete liegen auf gleicher Höhe, die Stationen stehen in gleichen Abständen am Weg. Jede Station liegt neben ihrem Beet. Oben endet die Obstwiese an der Hecke. Wie sie in den Gemüsegarten übergeht, kommt mit Bereich 2.</li>
     </ul>
     <details>
       <summary>So ist es entstanden</summary>
-      <p>Ausgangsbild: der Steckbrief „Obstwiese am Bach“ (Z-Image-Turbo, Lizenz Apache 2.0, über den Hugging-Face-Space mcp-tools/Z-Image-Turbo, Seed 11). Frisch und jedes Beet einzeln mit Qwen-Image-Edit (Lizenz Apache 2.0, Space kulkas2pintu/QWEN_EDIT_IMAGE, 8 Schritte, Seed 42). Zonen der Beete aus dem Vergleich jeder Ebene mit dem Grundbild gemessen. Eingaben in <code>garten/entwurf/entwurf.json</code>, Daten in <code>garten/buehne/obstwiese/bereich.json</code>.</p>
+      <p>Idealbild: das Probebild „voll“ aus dem Steckbrief „Obstwiese am Bach“ (Z-Image-Turbo, Lizenz Apache 2.0, über den Hugging-Face-Space mcp-tools/Z-Image-Turbo, Seed 11). Je Beet „frisch“ und „jung“ mit Qwen-Image-Edit (Lizenz Apache 2.0, Space kulkas2pintu/QWEN_EDIT_IMAGE, 8 Schritte, Seed 42), jede Ebene direkt aus dem Idealbild. Eingaben in <code>garten/entwurf/entwurf.json</code>, Daten in <code>garten/buehne/obstwiese/bereich.json</code>.</p>
       <p>Fundstücke: Z-Image-Turbo, Seed 42, auf weißem Grund. Masken von SAM 3 (Space prithivMLmods/SAM3-Demo, Stichwort „honey jar“, beim Kristall „crystal on a stone“ und „rock“ vereinigt). Ein Space nur zum Entfernen des Hintergrunds (not-lain/background-removal) antwortete nicht.</p>
     </details>
   </section>
 
   <section class="frage" aria-labelledby="t5">
     <h2 id="t5">Deine Rückmeldung</h2>
-    <p>Trägt dieses Muster für die übrigen zehn Bereiche, die Fundstücke und die Ansichten der App? Am meisten hilft, was dir an der Obstwiese im Vergleich zu ihrem Steckbrief fehlt oder zu viel ist.</p>
+    <p>Trägt dieses Muster für die übrigen zehn Bereiche, die Fundstücke und die Ansichten der App? Am meisten hilft, was dir an der Obstwiese in frisch und jung im Vergleich zum Probebild aus dem Steckbrief fehlt oder stört.</p>
   </section>
 </div>
 

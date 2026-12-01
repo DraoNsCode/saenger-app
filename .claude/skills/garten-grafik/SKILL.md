@@ -96,15 +96,15 @@ Freistellen (Stand 01.12.2026): mit Maske, sonst werden helle Stellen im Gegenst
 
 ## Ein Bereich nach Steckbrief (Stichprobe Obstwiese, 01.12.2026)
 
-Ergebnis in `garten/buehne/obstwiese/`, alle Eingaben in `garten/entwurf/entwurf.json` unter „stichprobe“.
+Ergebnis in `garten/buehne/obstwiese/`, Eingaben in `garten/entwurf/entwurf.json` unter „stichprobe“.
 
-1. Ausgangsbild ist das Probebild „voll“ des Steckbriefs. Daraus „frisch“ per Qwen-Image-Edit, so oft, bis jedes Beet leer ist (bei der Obstwiese drei Durchgänge, die Margeriten blieben zweimal stehen). Danach jedes Beet einzeln, jung und voll, immer aus demselben frischen Bild und immer mit Seed 42.
-2. Jede Bearbeitung verschiebt das Bild leicht. Ebenen mit gleichem Seed aus demselben Ausgangsbild sind untereinander deckungsgleich (mittlere Abweichung unter 3 von 255 in Flächen ohne Änderung), zum Ausgangsbild nicht (über 25). Deshalb das Grundbild „frisch“ aus zwei Ebenen zusammensetzen: in eine Ebene wird ihr verändertes Beet aus einer anderen Ebene eingesetzt. Ein anderer Seed gibt ein Bild, das nicht deckungsgleich ist.
-3. Eingabe für ein Beet: zuerst sagen, wie viele Beete auf welcher Seite liegen, dann das eine Beet über feste Nachbarn benennen („the highest round soil bed on the right side of the path, directly below the small white blossoming tree and the beehives“), dann ausdrücklich: „All other beds keep their bare brown soil with tiny seedlings, and the big tree stays bare. Keep everything else in the picture exactly the same: …“
-4. Junge Stufe nur über das Sichtbare beschreiben („dense tufts of long, narrow, upright green leaves, like clumps of young green grass, all green“). „no flowers“ allein bringt Blüten. Zählbares wiederholen („exactly five straight vertical rows … five rows only, with brown soil visible between the rows“).
-5. Zonen messen: jede Ebene gegen das Grundbild, verkleinert auf ein Viertel, Median 5, Unterschied über 40. Die Zone ist ein Rechteck um die Erdfläche mit etwa 20 Pixeln Rand. Was die KI ins Nachbarbeet malt, liegt außerhalb und fällt weg.
-6. Weg: Ist der Weg sehr hell oder das Gras sehr gelbgrün, die Sandfarbe in `bereich.json` angeben (`weg.sand`, Bereiche für r, g, b und r - g; bei der Obstwiese ist das Gras grüner als rot, der Sand nicht). Prüfen, ob alle Stationen auf dem Weg liegen.
-7. Prüfen in echter Größe auf der Probeseite: frisch, nur die nötigen Stationen, alles.
+**Maßstab ist das Probebild des Steckbriefs.** Die erste Fassung entstand als Kette (frisch in drei Bearbeitungen, daraus die Beete). Daniel: „sieht viel schlechter aus als die Idealbeispiel.“ Jede Bearbeitung malt das ganze Bild neu, heller, greller, leicht verschoben, und das summiert sich. Nie eine Bearbeitung aus einer Bearbeitung machen.
+
+1. Das Probebild „voll“ bleibt unverändert `voll.webp` und gilt für alle Beete.
+2. Je Beet „frisch“ und „jung“ als einzelne Bearbeitung des Probebilds (Qwen-Image-Edit, Seed 42, Bild-URL von raw.githubusercontent.com). Eingabe: „Only change the round bed of … on the middle right, right of the path: …. Keep everything else in the picture exactly the same, including the other flower beds, the trees, the path, the brook, the footbridge, the soft muted colors and the gouache painting style.“
+3. Junge Stufe nur über das Sichtbare: „the daffodils have no flowers yet, the bed shows only clumps of long narrow upright green daffodil leaves, all green, with brown soil between the clumps“. Zählbares nennen („exactly five straight rows“).
+4. Einpassen mit `python garten/werkstatt/einpassen.py <auftrag.json>`: nimmt nur die Zone, richtet sie am Rasen rundherum aus, gleicht die Farben an und baut `frisch.webp`. Die Zone ist ein Rechteck um das Beet mit etwa 20 Pixeln Rand, Blüten über dem Beet eingeschlossen, ohne Weg und ohne Nachbarbäume. Was die KI außerhalb der Zone ändert, fällt weg.
+5. Prüfen in echter Größe neben dem Probebild: frisch, nur die nötigen Stationen, alles. Liegen alle Stationen auf dem Weg? Wenn nicht, `weg.sand` in `bereich.json` setzen.
 
 ## Erfahrungen (Stand 26.11.2026)
 
