@@ -23,6 +23,7 @@ Frei, je Stil passend: Verlauf und Breite des Weges, Form der Bereiche, Lage von
 
 - **Leitidee (29.11.2026, ENTSCHEIDUNGEN.md, „Optik in Worten“):** je Bereich eine andere Gartenart des Klosters mit eigener Farbwelt, eigenem Weg und eigener Grenze, grob durch das Gartenjahr. Steckbriefe aller Bereiche in OPTIK.md, vorläufig angenommen.
 - **Kapelle (01.12.2026):** Fassung B, von der Seite vor dem Abendhimmel. Für die Kapelle gilt „schräg von oben“ nicht.
+- **Übrige App (01.12.2026):** Richtung B, „Garten als Farbwelt“. Gemalte Bilder in der App nur als Streifen oben und als runder Ausschnitt eines Beets beim Ergebnis, nie hinter Noten oder Text. Regeln in OPTIK.md, „Richtung B in Worten“ (Vorschlag).
 
 Noch keine eigenen. Gewählt ist der Stil B (ENTSCHEIDUNGEN.md, „Stilrunde 2“, 26.11.2026). Jede Regel hier mit Datum und Verweis auf den Eintrag in `ENTSCHEIDUNGEN.md`.
 

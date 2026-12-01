@@ -355,6 +355,49 @@ chrome --headless=new --hide-scrollbars --force-device-scale-factor=2 --window-s
 
 Beobachtungen: A wirkt neben dem bunten Garten wie eine zweite App. B unterscheidet sich von A vor allem in Wärme, Schrift und dem gemalten Streifen, die Aufgaben bleiben gleich ruhig. C wirkt am stärksten, braucht aber für jeden Text ein Papierblatt, sonst ist er auf dem Bild nicht lesbar (beim ersten Versuch stand der Titel der Runde ungeschützt auf den Blüten). Jede Ansicht lädt in C ein großes Bild.
 
+### Richtung B in Worten (Vorschlag, 01.12.2026)
+
+Daniel hat B gewählt (ENTSCHEIDUNGEN.md, 01.12.2026). Hier steht, was B genau heißt. Die Bildprobe dazu zeigt zehn echte Ansichten: [geruest/app-farbwelt.html](geruest/app-farbwelt.html), Stylesheet `geruest/richtungen/b.css`.
+
+**Farben.** Gemessen ist der Kontrast nach WCAG. Für Text gilt mindestens 4,5 : 1, für den Fokusrahmen 3 : 1.
+
+| Rolle | Farbe | wo | Kontrast |
+| --- | --- | --- | --- |
+| Papier | `#eef0e5` | Grund jeder Ansicht | – |
+| Blatt | `#fbfbf5` | Karten, Antwortknöpfe, Eingabefelder, Reiterleiste, Fuß der Runde | – |
+| Tinte | `#262b1e` | Text | 12,6 : 1 auf Papier |
+| Tinte 2 | `#545c45` | Unterzeilen, Erklärungen | 6,1 : 1 |
+| Tinte 3 | `#666d58` | leise Hinweise, nicht gewählte Reiter | 4,7 : 1 (in der ersten Probe 3,0, deshalb dunkler) |
+| Linie | `#d6dbc6` | Ränder | – |
+| Moos | `#3f5a2a` | Hauptknöpfe, gefüllte Flächen, gewählter Reiter, geschaffte Punkte | Weiß darauf 7,8 : 1 |
+| Grün | `#4a7a2e` | „Richtig“, richtige Antwort | 4,6 : 1 auf dem Fuß |
+| Rot | `#a3472f` | „Nicht ganz“, falsche Antwort | 5,3 : 1 auf dem Fuß (vorher 4,5) |
+| Ocker | `#97701f` | Fokusrahmen beim Bedienen mit der Tastatur | 3,9 : 1 (vorher 2,8) |
+
+**Schrift.** Überschriften, Kartentitel, der Titel der Runde und die Ergebniszahl in EB Garamond, der Schrift des Bilderbuchs. Alles andere bleibt in Atkinson Hyperlegible, die für Leseschwache gemacht ist. Größen wie heute.
+
+**Knöpfe und Flächen.** Der Hauptknopf ist moosgrün mit weißer Schrift, der Zweitknopf hell mit Rand. Karten liegen hell mit leichtem Schatten auf dem Papier. Was heute mit der Textfarbe gefüllt ist (Ablauf-Karten, gewählte Umschalter, die gedrückte Tippfläche, Fortschrittsbalken), wird moosgrün.
+
+**Gemalte Bilder.** Wenige, immer aus dem Garten:
+
+| Ansicht | Bild | Form |
+| --- | --- | --- |
+| Anmelden, Start | Obstwiese, der Eingang des Gartens | Streifen oben, etwa 170 Pixel hoch, läuft nach unten ins Papier aus |
+| Themen | Bereich der Etappe, an der man gerade ist | Streifen oben, etwa 130 Pixel |
+| Abzeichen | Kapelle, das Ziel | Streifen oben |
+| Üben und seine Unterseiten | Kräutergarten | Streifen oben |
+| Runde einer Station | Bereich der Etappe der Station | schmaler Streifen oben, etwa 45 Pixel. Hinter Noten und Antworten bleibt das Papier ruhig |
+| Ergebnis, Station geschafft | das Beet der Station in voller Blüte | runder Ausschnitt über der Zahl, etwa 150 Pixel |
+| Einstellungen | keines | – |
+
+**Reiterleiste.** Hell wie die Karten, der gewählte Reiter moosgrün mit einem Strich oben. Die Symbole bleiben.
+
+**Noch nicht Teil von B:** die Abzeichen (eigener Schritt, Baustein F, heute noch blaue Medaillen) und der Weg, der in Phase 4 der Garten wird.
+
+**Prüfpunkte.** Alle Texte erreichen mindestens 4,5 : 1. Kein Streifen liegt unter Text. In der Runde steht hinter Noten und Antworten kein Bild. Gefüllte Flächen sind nie fast schwarz.
+
+**Dateigröße.** Die Probe nimmt für die Streifen das ganze Bild des Bereichs (100 bis 270 KB). In Phase 4 bekommt jeder Streifen einen eigenen kleinen Ausschnitt, etwa 30 KB.
+
 ## Wie es weitergeht (Vorschlag)
 
-Für die ganze App zeige ich als Nächstes die Richtungen A, B und C an echten Ansichten in Handygröße. Danach die Abzeichen, dann beginnt Phase 4 mit einem fertigen Bereich.
+Für die ganze App ist B gewählt und in Worten beschrieben, es fehlt Daniels Rückmeldung zu den Regeln. Danach die Abzeichen, dann beginnt Phase 4 mit einem fertigen Bereich.

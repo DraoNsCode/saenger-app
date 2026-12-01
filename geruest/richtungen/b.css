@@ -7,14 +7,14 @@
   --blatt: #fbfbf5;
   --tinte: #262b1e;
   --tinte-2: #545c45;
-  --tinte-3: #868d76;
+  --tinte-3: #666d58; /* 4,7 : 1 auf Papier, vorher 3,0 */
   --linie: #d6dbc6;
   --zeile: #9fa78c;
-  --gold: #b5862a;
+  --gold: #97701f; /* Fokusrahmen, 3,9 : 1 auf Papier */
   --gold-tief: #8a6416;
   --gruen: #4a7a2e;
   --gruen-hell: #e5eed8;
-  --rot: #b0533a;
+  --rot: #a3472f; /* „Nicht ganz“, 5,3 : 1 auf dem Fuß */
   --rot-hell: #f5e2d8;
   --moos: #3f5a2a;
   --schatten: 0 1px 2px rgba(38, 43, 30, 0.08), 0 4px 14px rgba(38, 43, 30, 0.07);
@@ -29,8 +29,9 @@ h2, .abschnitt-titel, .runde-titel, .blatt-titel, .ueben-karte h2, .stimm-knopf 
 .blatt-titel, .ueben-karte h2 { font-size: 1.45rem; }
 .stimm-knopf strong { font-size: 1.35rem; }
 
-/* Hauptknöpfe in Moosgrün, wie das Grün der Gartenbilder */
-.knopf.haupt { background: var(--moos); }
+/* Hauptknöpfe und alle gefüllten Flächen in Moosgrün, wie das Grün der Gartenbilder (in A war das die Textfarbe) */
+.knopf.haupt, .ablauf-karte, .chip.an, .tipp-flaeche.gedrueckt, .lied-fortschritt-balken { background: var(--moos); }
+.chip.an { border-color: var(--moos); }
 .knopf.haupt:hover { background: #33491f; }
 
 /* Ein gemalter Streifen aus dem Bereich der Etappe über den Seiten */
@@ -47,6 +48,10 @@ h2, .abschnitt-titel, .runde-titel, .blatt-titel, .ueben-karte h2, .stimm-knopf 
 .seite-start { padding-top: 0; }
 .seite-start::before { height: 170px; }
 
+/* Ansichten ohne gemalten Streifen (etwa Einstellungen) */
+html[data-streifen="aus"] .seite::before { display: none; }
+html[data-streifen="aus"] .seite .seiten-kopf { padding-top: 28px; }
+
 /* In der Runde nur ein schmaler gemalter Streifen oben, die Aufgabe bleibt ruhig */
 .runde::before {
   content: '';
@@ -58,6 +63,20 @@ h2, .abschnitt-titel, .runde-titel, .blatt-titel, .ueben-karte h2, .stimm-knopf 
   mask-image: linear-gradient(to bottom, #000 40%, transparent);
 }
 .runde-kopf { background: var(--papier); }
+
+/* Station geschafft: das Beet der Station in voller Blüte, gemalt, als runder Ausschnitt.
+   In der Probe die Tulpenreihen aus Bereich 1 (Station „Linie oder Zwischenraum“); in der App käme der Ausschnitt aus bereich.json. */
+.ergebnis.geschafft::before {
+  content: '';
+  display: block;
+  width: 150px;
+  height: 150px;
+  margin: 4px auto 6px;
+  border-radius: 50%;
+  border: 4px solid var(--blatt);
+  box-shadow: var(--schatten);
+  background: var(--grund) -330px -520px / 512px auto no-repeat;
+}
 .fp.gut { background: var(--moos); border-color: var(--moos); }
 
 /* Karten wie leicht getöntes Zeichenpapier */

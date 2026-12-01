@@ -4,17 +4,20 @@
 <title>Aufnahme einer Richtung</title>
 <!-- Hilfsseite für die Bildprobe (Phase 3, Schritt 3, Vorschlag von Claude, 01.12.2026). Lädt die echte App in einem Rahmen,
      mit gespielter Anmeldung wie im Klick-Test, legt b.css oder c.css darüber und bringt die Ansicht in den gewünschten Zustand.
-     Aufruf: aufnahme.html?r=a|b|c&v=start|erklaerung|antwort|ueben. Die Bilder macht Chrome ohne Fenster (siehe OPTIK.md). -->
+     Aufruf: aufnahme.html?r=a|b|c&v=anmeldung|start|erklaerung|antwort|ergebnis|themen|abzeichen|ueben|singen|einstellungen. Die Bilder macht Chrome ohne Fenster (siehe OPTIK.md). -->
 <!-- Fest 390 x 844 (Handy): Chrome ohne Fenster wird nicht schmaler als etwa 500 Pixel -->
 <style>html, body { margin: 0; } iframe { border: 0; width: 390px; height: 844px; display: block; }</style>
 <iframe id="f" title="App"></iframe>
 <script>
 const p = new URLSearchParams(location.search), r = p.get('r') || 'a', v = p.get('v') || 'ueben';
 const basis = new URL('../../', location.href).href;
-localStorage.setItem('choristen-app/konto', JSON.stringify({ token: 'probe', erneuern: 'probe', bis: Date.now() + 864e5, email: 'probe@example.org' }));
-localStorage.setItem('choristen-app/v1', JSON.stringify(v === 'start' ? { version: 1 } : { version: 1, stimme: 'S' }));
-const ziel = { start: '#/weg', erklaerung: '#/station/nb-linie', antwort: '#/station/nb-linie', ueben: '#/ueben' }[v];
-const bild = { start: '01', erklaerung: '01', antwort: '01', ueben: '03' }[v];
+if (v === 'anmeldung') localStorage.removeItem('choristen-app/konto');
+else localStorage.setItem('choristen-app/konto', JSON.stringify({ token: 'probe', erneuern: 'probe', bis: Date.now() + 864e5, email: 'probe@example.org' }));
+localStorage.setItem('choristen-app/v1', JSON.stringify(v === 'start' || v === 'anmeldung' ? { version: 1 } : { version: 1, stimme: 'S' }));
+const ziel = { anmeldung: '#/weg', start: '#/weg', erklaerung: '#/station/nb-linie', antwort: '#/station/nb-linie', ergebnis: '#/station/nb-linie',
+  themen: '#/themen', abzeichen: '#/abzeichen', ueben: '#/ueben', singen: '#/ueben/singen', einstellungen: '#/einstellungen' }[v];
+// Gemalter Streifen je Ansicht (Vorschlag in OPTIK.md): Eingang = Obstwiese, Runde und Themen = Bereich der Etappe, Üben = Kräutergarten, Abzeichen = Kapelle
+const bild = { anmeldung: '01', start: '01', erklaerung: '01', antwort: '01', ergebnis: '01', themen: '01', abzeichen: '12b', ueben: '03', singen: '03', einstellungen: null }[v];
 const warte = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const f = document.getElementById('f');
 f.onload = async () => {
@@ -24,13 +27,35 @@ f.onload = async () => {
   ruhe.textContent = '*, *::before, *::after { animation: none !important; transition: none !important; }';
   d.head.append(ruhe);
   if (r !== 'a') {
-    d.documentElement.style.setProperty('--grund', `url("${basis}garten/entwurf/steckbrief/${bild}-voll.webp")`);
+    if (bild) d.documentElement.style.setProperty('--grund', `url("${basis}garten/entwurf/steckbrief/${bild}-voll.webp")`);
+    else d.documentElement.dataset.streifen = 'aus';
     const l = d.createElement('link');
     l.rel = 'stylesheet';
     l.href = new URL(r + '.css', location.href).href;
     d.head.append(l);
   }
   await warte(900);
+  if (v === 'ergebnis') {
+    // „Linie oder Zwischenraum“ richtig beantworten: liegt die Mitte des Notenkopfs auf einer der fünf Linien?
+    const loesung = () => {
+      const svg = d.querySelector('.noten-karte svg');
+      const kopf = svg?.querySelector('.abcjs-notehead');
+      if (!kopf) return null;
+      const k = kopf.getBBox(), mitte = k.y + k.height / 2;
+      const linien = [...svg.querySelectorAll('.abcjs-staff path')].map((p) => p.getBBox().y + p.getBBox().height / 2);
+      const abstand = Math.min(...linien.map((y) => Math.abs(y - mitte)));
+      return abstand < (linien[1] - linien[0]) / 4 ? 'Linie' : 'Zwischenraum';
+    };
+    [...d.querySelectorAll('button')].find((b) => /Los geht/.test(b.textContent))?.click();
+    for (let i = 0; i < 8; i++) {
+      await warte(600);
+      const l = loesung();
+      ([...d.querySelectorAll('.option')].find((o) => o.textContent.trim() === l) || d.querySelector('.option'))?.click();
+      await warte(600);
+      [...d.querySelectorAll('.runde-fuss button')].find((b) => /Weiter|Ergebnis/.test(b.textContent))?.click();
+    }
+    await warte(1200);
+  }
   if (v === 'antwort') {
     [...d.querySelectorAll('button')].find((b) => /Los geht/.test(b.textContent))?.click();
     await warte(700);
