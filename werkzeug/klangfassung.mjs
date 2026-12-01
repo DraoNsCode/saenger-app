@@ -6,12 +6,17 @@
 //   node werkzeug/klangfassung.mjs LIED.musicxml --json          Klangfassung als JSON
 //   node werkzeug/klangfassung.mjs LIED.musicxml --sql "R 28" [--quelle "…"] [--geprueft]
 //                                                                SQL zum Eintragen (z. B. im SQL-Editor von Supabase)
+// Zusätzlich bei allen Aufrufen:
+//   --tempo "1:66,15:84"     Tempo (Viertel pro Minute) ab Takt, wenn die Noten nur Worte wie „Adagio“ haben
+//   --ablauf "2-23,24-40,50-75"   Reihenfolge beim Singen von Hand (z. B. bei D.S. al Coda, das die MusicXML
+//                            nicht enthält, oder um Vorspiel-Pausen wegzulassen). Takte gezählt ab 1 in der Reihenfolge
+//                            der Noten (ein Auftakt ist Takt 1).
 import { readFileSync } from 'node:fs';
 import { klangfassung } from '../js/lieder/musicxml.js';
 
 const [datei, ...rest] = process.argv.slice(2);
 if (!datei) {
-  console.error('Aufruf: node werkzeug/klangfassung.mjs LIED.musicxml [--json | --sql "KENNUNG" [--quelle TEXT] [--geprueft]]');
+  console.error('Aufruf: node werkzeug/klangfassung.mjs LIED.musicxml [--tempo T:BPM,…] [--ablauf VON-BIS,…] [--json | --sql "KENNUNG" [--quelle TEXT] [--geprueft]]');
   process.exit(1);
 }
 const option = (name) => {
@@ -20,6 +25,34 @@ const option = (name) => {
 };
 
 const kf = klangfassung(readFileSync(datei, 'utf8'));
+if (option('--tempo')) {
+  kf.tempo = String(option('--tempo'))
+    .split(',')
+    .map((t) => t.split(':').map(Number))
+    .map(([takt, bpm]) => {
+      if (!(takt >= 1 && takt <= kf.takte.length && bpm > 20 && bpm < 300)) throw new Error(`Tempoangabe „${takt}:${bpm}“ passt nicht`);
+      return [takt - 1, 0, bpm];
+    });
+}
+// Taktnummern wie im Buch, z. B. wenn Mehrtaktpausen als ein Takt gelesen wurden: --nummern "2=6,46=56"
+// (Takt 2 heißt 6, die folgenden zählen weiter bis zur nächsten Angabe)
+if (option('--nummern')) {
+  const marken = new Map(String(option('--nummern')).split(',').map((p) => p.split('=').map(Number)));
+  let n = null;
+  kf.takte.forEach((t, i) => {
+    if (marken.has(i + 1)) n = marken.get(i + 1);
+    if (n != null) t.n = String(n++);
+  });
+}
+if (option('--ablauf')) {
+  kf.ablauf = String(option('--ablauf'))
+    .split(',')
+    .flatMap((teil) => {
+      const [von, bis = von] = teil.split('-').map(Number);
+      if (!(von >= 1 && bis >= von && bis <= kf.takte.length)) throw new Error(`Ablauf „${teil}“ passt nicht zu ${kf.takte.length} Takten`);
+      return Array.from({ length: bis - von + 1 }, (_, i) => von - 1 + i);
+    });
+}
 
 if (rest.includes('--json')) {
   console.log(JSON.stringify(kf));
