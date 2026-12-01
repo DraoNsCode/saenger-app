@@ -412,7 +412,7 @@ Welche Abzeichen es gibt und wofür, fasst Baustein F neu (heute: Themen mit Bro
 
 **Bildprobe:** Die Siegel und die Herbariumseiten gelangen gleich im ersten Versuch. Bei der Scheune malte die KI zwei Kürbisse. Die Etiketten im Herbarium sind im Bild leer, die Schrift legt die App darüber.
 
-**Stand 01.12.2026:** Daniel hat zuerst B (Siegel) gewählt und kurz danach geschrieben: „Evtl. doch A. Es wäre sinnvoll, die Abzeichen nicht nur stumpf an den Leveln auszurichten, sondern auch an interessanteren Errungenschaften. Dazu würde sich A besser eignen.“ Offen ist damit A oder B. Die Siegel-Probe (14 Motive in Holz, Tulpe und Kirschen auch in Silber und Gold, per Bildbearbeitung mit gleichem Motiv) liegt in `garten/entwurf/abzeichen/siegel/`.
+**Stand 01.12.2026:** Daniel hat zuerst B (Siegel) gewählt, dann A (Gartenscheune, siehe „Abzeichen in Worten“). Dazwischen schrieb er: „Evtl. doch A. Es wäre sinnvoll, die Abzeichen nicht nur stumpf an den Leveln auszurichten, sondern auch an interessanteren Errungenschaften. Dazu würde sich A besser eignen.“ Die Siegel-Probe (14 Motive in Holz, Tulpe und Kirschen auch in Silber und Gold, per Bildbearbeitung mit gleichem Motiv) liegt in `garten/entwurf/abzeichen/siegel/`.
 
 ### A genauer: Gartenscheune mit Fundstücken
 
@@ -426,6 +426,20 @@ Bildprobe: [geruest/abzeichen-scheune.html](geruest/abzeichen-scheune.html), Bil
 - **Bildprobe:** Einzelne Fundstücke auf weißem Grund lassen sich sauber freistellen, auch eingeschlossene Flächen in Henkeln. Vierblättrigen Klee malt die KI nicht (immer drei Blätter), deshalb der Bergkristall. Ein leeres Regal an der Scheunenwand hat der Schutzfilter des Bilddienstes zweimal grundlos gesperrt, ein freistehendes Regal ging. Schatten der Fundstücke sind noch bläulich, am Honigglas fehlen zwei Stückchen Tuch.
 
 
+### Abzeichen in Worten (Vorschlag, 01.12.2026)
+
+Daniel hat die Gartenscheune gewählt (ENTSCHEIDUNGEN.md, 01.12.2026). Hier steht, wie sie genau aussieht und funktioniert. Welche Errungenschaften es gibt, legt Baustein F fest, die Liste oben ist Vorschlag.
+
+- **Ort:** Der Reiter „Abzeichen“ zeigt die Gartenscheune. Oben der gemalte Streifen der Kapelle (Regel aus B), darunter der Titel und die Zahl der Fundstücke, dann die Regale.
+- **Regale:** Ein gemaltes Regal hat vier Fächer mit je drei Plätzen. Das erste Regal gehört dem Weg: elf Etappen und die Glocke am Ziel, das sind genau zwölf Plätze, in der Reihenfolge der Etappen. Darunter folgen weitere Regale für die besonderen Errungenschaften, so viele wie nötig. Man scrollt nach unten.
+- **Plätze:** Jedes Abzeichen hat einen festen Platz. Ein noch nicht gefundenes ist ein gestrichelter leerer Platz. So sieht man, wie viel es noch zu entdecken gibt, ohne dass es verraten wird.
+- **Fundstücke:** gemalt wie der Garten (Gouache, kräftige Farben, keine Umrisse), einzeln auf weißem Grund erzeugt und freigestellt (`garten/werkstatt/freistellen.py`), etwa 360 Pixel groß, im Regal etwa 70 Pixel. Ein Fundstück der Etappe kommt aus ihrem Bereich (Steckbrief).
+- **Antippen:** Eine Karte unter dem Regal zeigt das Fundstück, seinen Namen, einen Satz, wofür es steht, und das Datum.
+- **Nach einer Runde:** Statt „Neues Abzeichen“ erscheint „Neues Fundstück“ mit Bild und Satz.
+- **Stufen:** nur, wo sie sinnvoll bleiben. Dann steht dasselbe Fundstück mehrmals auf seinem Platz, höchstens drei (eine, zwei, drei Gießkannen).
+- **Prüfpunkte:** Jedes Fundstück ist im Regal auf dem Handy (etwa 70 Pixel) zu erkennen und hebt sich vom Holz ab. Leere Plätze sind zu sehen, ohne zu stören. Das Regal sitzt ohne hellen Kasten auf dem Papier (in der Probe mit `background-blend-mode: multiply`).
+- **Dateigröße:** Regal etwa 100 KB, ein Fundstück 10 bis 25 KB.
+
 ## Wie es weitergeht (Vorschlag)
 
-Für die ganze App ist B gewählt und beschrieben, Daniel: „Passt, weiter.“ Für die Abzeichen ist offen, ob Gartenscheune (A) oder Siegel (B), A ist genauer ausgearbeitet. Nach Daniels Wahl: die Abzeichen in Worten, dann beginnt Phase 4 mit einem fertigen Bereich.
+Für die ganze App ist B gewählt und beschrieben, Daniel: „Passt, weiter.“ Die Abzeichen sind als Gartenscheune gewählt und in Worten beschrieben. Damit ist Phase 3 bis auf Daniels Rückmeldung zu „Abzeichen in Worten“ beschrieben. Danach beginnt Phase 4 mit der Stichprobe: ein Gartenbereich mit frisch, jung und voll, ein Fundstück und eine Ansicht der App in B.

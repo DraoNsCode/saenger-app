@@ -23,6 +23,7 @@ Frei, je Stil passend: Verlauf und Breite des Weges, Form der Bereiche, Lage von
 
 - **Leitidee (29.11.2026, ENTSCHEIDUNGEN.md, „Optik in Worten“):** je Bereich eine andere Gartenart des Klosters mit eigener Farbwelt, eigenem Weg und eigener Grenze, grob durch das Gartenjahr. Steckbriefe aller Bereiche in OPTIK.md, vorläufig angenommen.
 - **Kapelle (01.12.2026):** Fassung B, von der Seite vor dem Abendhimmel. Für die Kapelle gilt „schräg von oben“ nicht.
+- **Abzeichen (01.12.2026):** Gartenscheune mit Fundstücken, nicht Siegel. Regal und Fundstücke als einzelne Bilder, die App stellt sie auf Plätze. Einzelheiten in OPTIK.md, „Abzeichen in Worten“ (Vorschlag).
 - **Übrige App (01.12.2026):** Richtung B, „Garten als Farbwelt“. Gemalte Bilder in der App nur als Streifen oben und als runder Ausschnitt eines Beets beim Ergebnis, nie hinter Noten oder Text. Regeln in OPTIK.md, „Richtung B in Worten“ (Vorschlag).
 
 Noch keine eigenen. Gewählt ist der Stil B (ENTSCHEIDUNGEN.md, „Stilrunde 2“, 26.11.2026). Jede Regel hier mit Datum und Verweis auf den Eintrag in `ENTSCHEIDUNGEN.md`.
@@ -78,6 +79,18 @@ Methode „Worte mit Bildprobe“ (OPTIK.md): Jede Beschreibung bekommt gleich e
 - Steckbriefe (Schritt 2): Beete in der Eingabe in Wegrichtung aufzählen („alternating right and left of the path from bottom to top: at the bottom right …“). Die KI hält die Reihenfolge meist, zählt aber nicht genau (Gemüsegarten: acht statt sieben Parzellen). Überzählige Beete werden Kulisse.
 - Ein ganzes Bild auf einmal in „frisch“ zu bearbeiten (Qwen-Image-Edit, Seed 42) klappt als Probe gut: Lage und Stil bleiben. Ein Beet bleibt dabei manchmal voll (Obstwiese: Margeriten). Für Phase 4 deshalb weiter Beet für Beet. Bei den Bereichen 4 bis 11 blieb das in drei von acht Bildern so (Heidelbeere, Formschnittkugeln, Hortensien). Bauten und Holz (Bögen, Lauben, Spaliere) wurden immer zuverlässig kahl.
 - Bearbeiten erfindet manchmal Neues: aus Formschnittkugeln wurde ein Zifferblatt, im Weinberg wuchs oben ein Turm. Dann mit anderem Seed und mit „stay in the same places“ wiederholen.
+
+## Fundstücke für die Gartenscheune (Abzeichen)
+
+Eingabe-Vorlage (bewährt an acht Fundstücken, `garten/entwurf/entwurf.json`, „abzeichen“ → „scheune“):
+
+> Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. One single small <Gegenstand, Haltung, Blickrichtung>, centered on a plain flat pure white background, nothing else, no shadow on the background, plenty of empty white space around it, no text, no letters.
+
+Z-Image-Turbo, 1024 x 1024, Seed 42. Danach `python garten/werkstatt/freistellen.py <bild> <name>.webp` (Pillow). Die KI malt trotz „no shadow“ meist einen bläulichen Schatten, der bleibt stehen.
+
+- Vierblättrigen Klee malt sie nicht, immer drei Blätter. Ein Ding wählen, das sie sicher kann.
+- „empty shelves“ an einer Scheunenwand sperrte der Schutzfilter des Spaces zweimal (Bild „maybe not safe“). Ein freistehendes Regal („bookcase-style wall shelf … boards are bare and clean“) ging. Dasselbe passierte bei leeren Medaillen-Rändern.
+- Bei Siegeln: Rand per Bildbearbeitung tauschen (Holz → Silber, Gold) hält das Motiv genau gleich.
 
 ## Erfahrungen (Stand 26.11.2026)
 
