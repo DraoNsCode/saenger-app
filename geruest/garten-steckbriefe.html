@@ -75,7 +75,7 @@ textarea { width: 100%; min-height: 96px; padding: 10px 12px; border: 1px solid 
 <div class="rand">
   <header class="kopf">
     <span class="eyebrow">Phase 3, Schritt 2 · Vorschlag, die Form ist bestätigt</span>
-    <h1>Steckbriefe der elf Gartenbereiche</h1>
+    <h1>Steckbriefe der Gartenbereiche und der Kapelle</h1>
     <p>Je nötige Station ein Beet am Weg, in der Reihenfolge der Stationen von unten nach oben. Ein Beet ist frisch, solange seine Station offen ist, jung nach der nötigen Station und voll, wenn auch die freiwilligen geschafft sind. Die Bilder zeigen frisch und voll als schnelle Probe. Jung kommt in Phase 4 dazu, wenn jedes Beet einzeln gemalt wird.</p>
     <p>Prüfpunkte für jeden Bereich, in Handybreite: Der Weg ist von unten bis oben zu sehen. Jedes Beet ist eine eigene Fläche an einer Stelle des Wegs. Frisch und voll unterscheidet man auf einen Blick. Der Bereich unterscheidet sich von seinen Nachbarn.</p>
     <p>Die Form hast du an den Bereichen 1 bis 3 bestätigt. Die Stationen der Etappen 4 bis 11 sind noch Vorschläge. Ändern sie sich, ändern sich auch Zahl und Namen der Beete.</p>
@@ -156,6 +156,7 @@ const BEREICHE = [
   {"nr": 9, "etappe": "Zusammenklang", "name": "Kreuzgang", "ambiente": "Der stille Innenhof des Klosters: Arkaden aus hellem Kalkstein, ein Brunnen in der Mitte.", "farben": "heller Kalkstein, Terrakotta der Dächer, Weiß, Blau, weiches Grün", "weg": "Steinplatten gerade hinauf, um den Brunnen herum, oben durch den Bogen der Arkade.", "beete": [["Der Dreiklang", 1, "unten links: Madonnenlilien", "Erde mit Keimlingen", "Blätter ohne Blüten", "weiße Lilien"], ["Dur oder Moll?", 1, "unten rechts: weiße Rosen", "Erde mit Keimlingen", "Blätter ohne Blüten", "weiße Rosen"], ["Der Einsatzton", 2, "oben links: Rittersporn", "Erde mit Keimlingen", "Blätter ohne Blüten", "blauer Rittersporn"], ["Abschluss", 0, "oben rechts: alle drei zusammen, ein Zusammenklang", "Erde mit Keimlingen", null, "Lilien, Rosen und Rittersporn gemischt"]], "nachbarn": "Einziger Bereich mit Gebäuden ringsum, hell und still. Darunter der Laubengang, darüber der dunkle Schattengarten.", "pruef": ["Die vier Felder sind gleich groß und klar getrennt.", "Das gemischte Feld ist als Mischung der drei anderen zu erkennen."], "probe": "Frisch ist ganz deutlich. Oben sieht man ein Stück Dach und Himmel. Beim Anschluss nach oben muss der Bogen der Arkade in den Schattengarten führen."},
   {"nr": 10, "etappe": "Vorzeichen und Tonarten", "name": "Schattengarten unter Buchen", "ambiente": "Kühler Waldgarten unter alten Buchen: links Schatten, rechts Sonne.", "farben": "kühles Blaugrün, tiefes Grün, das Blau der Hortensien, Goldgelb im Sonnenfleck", "weg": "Runde Trittsteine im Moos, oben zwischen zwei Buchenstämmen.", "beete": [["Kreuz und Be", 1, "unten links im Schatten: Farne", "Erde mit eingerollten jungen Farnen", "halbhohe Farne", "große Farne und Funkien"], ["Die 1 finden", 1, "Mitte rechts in der Sonne: gelbe Blumen", "Erde mit Keimlingen", "Blätter ohne Blüten", "goldgelbe Blumen"], ["Abschluss", 0, "oben links: blaue Hortensien", "kahle Sträucher", null, "große blaue Hortensien"]], "extra": "Schatten und Sonne stehen für Moll und Dur.", "nachbarn": "Der dunkelste und kühlste Bereich, der einzige unter Bäumen. Darunter der helle Kreuzgang, darüber der goldene Weinberg.", "pruef": ["Im Schatten sind Beete und Stationen auf dem Handy noch gut zu erkennen.", "Schatten und Sonne sind klar getrennt."], "probe": "Der Blickwinkel ist flacher als in den anderen Bereichen, hinten steht Wald. Beim Umwandeln in frisch blieben die Hortensien voll."},
   {"nr": 11, "etappe": "Feinheiten im Rhythmus", "name": "Weinberg", "ambiente": "Steiler Weinberg im Frühherbst kurz vor der Lese: Trockenmauern, warmes Nachmittagslicht.", "farben": "Gold, Orange, Weinrot, das Dunkellila der Trauben, ockerfarbene Erde", "weg": "Erde, dann eine Steintreppe gerade hinauf durch die Terrassen. Oben eine Lücke in der obersten Mauer.", "beete": [["Synkopen", 1, "unten: die untersten Rebzeilen", "kahle Reben", "grünes Laub", "goldenes Laub mit Trauben"], ["Triolen und Sechzehntel", 1, "Mitte: die mittleren Terrassen, links helle, rechts dunkle Trauben", "kahle Reben", "grünes Laub", "volle Trauben"], ["Abschluss", 0, "oben: die obersten Terrassen mit Lesekörben", "kahle Reben", null, "reife Trauben, volle Körbe"]], "nachbarn": "Die goldenste Farbwelt, der Herbst. Nur Reben und Stein. Darunter der Schattengarten, darüber die Kapelle.", "pruef": ["Die drei Höhen sind als drei Stellen zu erkennen, obwohl alle Reben ähnlich aussehen."], "probe": "Frisch ist deutlich: kahle Reben auf brauner Erde. Oben malt die KI ein Gebäude und Himmel, im frischen Bild sogar einen Turm. Das muss in Phase 4 weg, oben folgt die Kapelle."},
+  {"nr": 12, "etappe": "Ziel", "name": "Die Kapelle mit Linde", "ambiente": "Die Kuppe des Klosterhügels am Abend: eine kleine weiße Kapelle mit Glockenturm, eine alte Linde mit Rundbank, eine Wiese.", "farben": "Abendgold, weiße Wände, rotes Dach, Lindengrün, später die bunte Blumenwiese", "weg": "Sand in weichen Kurven bis zum steinernen Vorplatz vor der Tür. Hier endet der Weg.", "zustaende": [["vor dem Ziel", "solange eine nötige Station offen ist", "Tür geschlossen, schlichte Wiese, Linde grün ohne Blüten, etwas kühleres Licht"], ["Ziel erreicht", "wenn alle nötigen Stationen aller Etappen geschafft sind", "Tür offen, Kerzenlicht in der Kapelle und in den Fenstern, Blumenwiese am Weg, Linde in Blüte"]], "extra": "Zwei Fassungen, noch offen: A von oben wie der übrige Garten. B von der Seite vor dem Abendhimmel. B bricht die Regel „schräg von oben“, ist aber ein deutlicher Abschluss: Oben im Bildlauf ist Himmel, der Garten hört sichtbar auf. Gedanke, nicht entschieden: Beim Erreichen des Ziels könnte die Glocke einmal klingen.", "nachbarn": "Darunter der goldene Weinberg. Der einzige Bereich ohne Beete, das Ende des Weges.", "pruef": ["Auf dem Handy erkennt man, ob die Tür offen oder zu ist.", "Vorher und nachher unterscheiden sich auch ohne Farbe, durch Blumenwiese und Licht."], "probe": "Beide Fassungen ließen sich sauber in beide Zustände bringen. Kapelle, Linde und Weg blieben an ihrem Platz."},
 ];
 // Im Repository liegt die Seite in geruest/, als veröffentlichte Seite liegen die Bilder neben ihr.
 const ORDNER = (location.pathname.includes('/geruest/') ? '../' : '') + 'garten/entwurf/steckbrief/';
@@ -171,35 +172,45 @@ for (const b of BEREICHE) {
   s.id = 'b' + b.nr;
   s.setAttribute('aria-labelledby', 't-' + b.nr);
   document.getElementById('sprung').insertAdjacentHTML('beforeend', `<a href="#b${b.nr}">${b.nr} ${b.name}</a>`);
-  const beete = b.beete.map(([station, frei, wo, frisch, jung, voll]) => `
-    <li><span class="station">${station} <span class="frei">· ${frei ? frei + ' freiwillige' : 'keine freiwilligen'}</span></span>
-      <span>${wo}</span>
-      <span class="stufen"><b>frisch</b> ${frisch}${jung ? ` · <b>jung</b> ${jung}` : ''} · <b>voll</b> ${voll}</span></li>`).join('');
+  // Die Kapelle hat keine Beete, sondern zwei Zustände und zwei Fassungen (A von oben, B vor dem Himmel).
+  const kapelle = !!b.zustaende;
+  const n = kapelle ? { frisch: 'vor dem Ziel', voll: 'Ziel erreicht' } : { frisch: 'frisch', voll: 'voll' };
+  const datei = (z) => ORDNER + nn(b.nr) + (kapelle ? 'a' : '') + '-' + z + '.webp';
+  const liste = kapelle
+    ? `<h3>Zwei Zustände</h3><ol class="beete">${b.zustaende.map(([name, wann, wie]) => `
+      <li><span class="station">${name}</span><span>${wann}</span><span class="stufen">${wie}</span></li>`).join('')}</ol>`
+    : `<h3>Beete, von unten nach oben</h3><ol class="beete">${b.beete.map(([station, frei, wo, frisch, jung, voll]) => `
+      <li><span class="station">${station} <span class="frei">· ${frei ? frei + ' freiwillige' : 'keine freiwilligen'}</span></span>
+        <span>${wo}</span>
+        <span class="stufen"><b>frisch</b> ${frisch}${jung ? ` · <b>jung</b> ${jung}` : ''} · <b>voll</b> ${voll}</span></li>`).join('')}</ol>`;
+  const urteile = kapelle ? [['A', 'A nehmen'], ['B', 'B nehmen'], ['anders', 'anders']] : [['passt', 'passt'], ['anders', 'anders']];
   s.innerHTML = `
     <div class="bild">
       <div class="rahmen">
-        <img src="${ORDNER + nn(b.nr)}-voll.webp" alt="Bereich ${b.nr}, voll bepflanzt" width="1024" height="1536" data-stufe="voll">
-        <img src="${ORDNER + nn(b.nr)}-frisch.webp" alt="Bereich ${b.nr}, frisch angelegt" width="1024" height="1536" data-stufe="frisch" class="aus">
+        <img src="${datei('voll')}" alt="${b.name}, ${n.voll}" width="1024" height="1536" data-stufe="voll">
+        <img src="${datei('frisch')}" alt="${b.name}, ${n.frisch}" width="1024" height="1536" data-stufe="frisch" class="aus">
       </div>
-      <div class="umschalter" role="group" aria-label="Zustand von Bereich ${b.nr}">
-        <button type="button" id="z-${b.nr}-frisch" data-nr="${b.nr}" data-z="frisch">frisch</button>
-        <button type="button" id="z-${b.nr}-voll" data-nr="${b.nr}" data-z="voll" aria-pressed="true">voll</button>
+      <div class="umschalter" role="group" aria-label="Zustand von ${b.name}">
+        <button type="button" id="z-${b.nr}-frisch" data-nr="${b.nr}" data-z="frisch">${n.frisch}</button>
+        <button type="button" id="z-${b.nr}-voll" data-nr="${b.nr}" data-z="voll" aria-pressed="true">${n.voll}</button>
       </div>
+      ${kapelle ? `<div class="umschalter" role="group" aria-label="Fassung der Kapelle">
+        <button type="button" id="f-a" data-f="a" aria-pressed="true">A von oben</button>
+        <button type="button" id="f-b" data-f="b">B vor dem Himmel</button>
+      </div>` : ''}
       <p class="notiz">390 Pixel breit wie ein Handy. Schnelle Probe, nicht das fertige Bild.</p>
     </div>
     <div class="text">
-      <span class="eyebrow">Bereich ${b.nr} · Etappe ${b.nr}, ${b.etappe}</span>
+      <span class="eyebrow">${kapelle ? 'Ziel · über Bereich 11' : `Bereich ${b.nr} · Etappe ${b.nr}, ${b.etappe}`}</span>
       <h2 id="t-${b.nr}">${b.name}</h2>
       <dl class="eckdaten"><dt>Ambiente</dt><dd>${b.ambiente}</dd><dt>Farben</dt><dd>${b.farben}</dd><dt>Weg</dt><dd>${b.weg}</dd></dl>
-      <h3>Beete, von unten nach oben</h3>
-      <ol class="beete">${beete}</ol>
+      ${liste}
       ${b.extra ? `<p>${b.extra}</p>` : ''}
       <h3>Anders als die Nachbarn</h3><p>${b.nachbarn}</p>
       <h3>Eigene Prüfpunkte</h3><ul class="liste">${b.pruef.map((x) => `<li>${x}</li>`).join('')}</ul>
       <h3>Was die Probe gezeigt hat</h3><p>${b.probe}</p>
-      <div class="urteil" role="group" aria-label="Urteil zu Bereich ${b.nr}">
-        <button type="button" id="u-${b.nr}-passt" data-nr="${b.nr}" data-u="passt">passt</button>
-        <button type="button" id="u-${b.nr}-anders" data-nr="${b.nr}" data-u="anders">anders</button>
+      <div class="urteil" role="group" aria-label="Urteil zu ${b.name}">
+        ${urteile.map(([w, t]) => `<button type="button" id="u-${b.nr}-${w}" data-nr="${b.nr}" data-u="${w}">${t}</button>`).join('')}
       </div>
     </div>`;
   ziel.append(s);
@@ -209,7 +220,8 @@ function zeigeStand() {
   for (const k of document.querySelectorAll('[data-u]')) k.setAttribute('aria-pressed', String(stand.urteil[k.dataset.nr] === k.dataset.u));
   document.getElementById('notiz').value = stand.notiz || '';
   const liste = (u) => BEREICHE.filter((b) => stand.urteil[b.nr] === u).map((b) => b.nr).join(', ') || '–';
-  const zeilen = ['Steckbriefe:', `passt: ${liste('passt')} · anders: ${liste('anders')}`];
+  const wahl = stand.urteil[12] === 'A' || stand.urteil[12] === 'B' ? stand.urteil[12] : 'offen';
+  const zeilen = ['Steckbriefe:', `passt: ${liste('passt')} · anders: ${liste('anders')}`, `Kapelle: ${wahl}`];
   if (stand.notiz.trim()) zeilen.push('Anmerkungen: ' + stand.notiz.trim());
   document.getElementById('ergebnis').value = zeilen.join('\n');
 }
@@ -221,6 +233,12 @@ document.addEventListener('click', (e) => {
     const s = k.closest('.bereich');
     for (const img of s.querySelectorAll('img')) img.classList.toggle('aus', img.dataset.stufe !== k.dataset.z);
     for (const b of s.querySelectorAll('[data-z]')) b.setAttribute('aria-pressed', String(b === k));
+    return;
+  }
+  if (k.dataset.f) {
+    const s = k.closest('.bereich');
+    for (const img of s.querySelectorAll('img')) img.src = ORDNER + '12' + k.dataset.f + '-' + img.dataset.stufe + '.webp';
+    for (const b of s.querySelectorAll('[data-f]')) b.setAttribute('aria-pressed', String(b === k));
     return;
   }
   if (k.dataset.u) { stand.urteil[k.dataset.nr] = stand.urteil[k.dataset.nr] === k.dataset.u ? undefined : k.dataset.u; merke(); zeigeStand(); return; }

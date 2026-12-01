@@ -305,6 +305,48 @@ Schatten und Sonne stehen für Moll und Dur.
 - **Eigene Prüfpunkte:** Die drei Höhen sind als drei Stellen zu erkennen, obwohl alle Reben ähnlich aussehen.
 - **Bildprobe:** Frisch ist deutlich: kahle Reben auf brauner Erde. Oben malt die KI ein Gebäude und Himmel, im frischen Bild sogar einen Turm. Das muss in Phase 4 weg, oben folgt die Kapelle.
 
+### Die Kapelle (Ziel)
+
+- **Ambiente:** die Kuppe des Klosterhügels am Abend: eine kleine weiße Kapelle mit Glockenturm, eine alte Linde mit Rundbank, eine Wiese.
+- **Farben:** Abendgold, weiße Wände, rotes Dach, Lindengrün, später die bunte Blumenwiese.
+- **Weg:** Sand in weichen Kurven bis zum steinernen Vorplatz vor der Tür. Hier endet der Weg.
+- **Keine Beete, zwei Zustände:**
+
+| Zustand | wann | wie es aussieht |
+| --- | --- | --- |
+| vor dem Ziel | solange eine nötige Station offen ist | Tür geschlossen, schlichte Wiese, Linde grün ohne Blüten, etwas kühleres Licht |
+| Ziel erreicht | wenn alle nötigen Stationen aller Etappen geschafft sind (ENTSCHEIDUNGEN.md, 19.11.2026) | Tür offen, Kerzenlicht in der Kapelle und in den Fenstern, Blumenwiese am Weg, Linde in Blüte |
+
+- **Zwei Fassungen, noch offen:** **A** von oben wie der übrige Garten. **B** von der Seite vor dem Abendhimmel: Das bricht die Regel „schräg von oben“, ist aber ein deutlicher Abschluss. Oben im Bildlauf ist dann Himmel, der Garten hört sichtbar auf.
+- **Gedanken, nicht entschieden:** Beim Erreichen des Ziels könnte die Glocke einmal klingen. Daniels Gedanke vom 19.11.2026, die Abzeichen in einem Schrank oder einer Gartenscheune zu zeigen, gehört zum Schritt „Abzeichen“. Die Kapelle oder die Bank unter der Linde wären dafür auch ein Ort.
+- **Anders als der Nachbar:** darunter der goldene Weinberg. Der einzige Bereich ohne Beete, das Ende des Weges.
+- **Eigene Prüfpunkte:** Auf dem Handy erkennt man, ob die Tür offen oder zu ist. Vorher und nachher unterscheiden sich auch ohne Farbe deutlich, durch Blumenwiese und Licht.
+- **Bildprobe:** Beide Fassungen ließen sich sauber in beide Zustände bringen, Kapelle, Linde und Weg blieben an ihrem Platz.
+
+## Die ganze App (Schritt 3, Bestandsaufnahme)
+
+Stand des Codes am 01.12.2026. Diese Ansichten und Zustände braucht die Optik, nicht nur der Garten:
+
+| Ansicht | Zustände und Teile | heute in |
+| --- | --- | --- |
+| Anmelden | anmelden, Konto anlegen mit Chor-Code, Fehler | `js/views/anmeldung.js` |
+| Start | Stimme wählen beim ersten Öffnen | `js/views/einstellungen.js` |
+| Weg | wird der Garten: Bildlauf, Stationen, Plan, „Zu mir“, „Weiter“, Blatt nach Antippen eines Bereichs, Kapelle | `js/views/weg.js` |
+| Runde einer Station | Frage mit Notenbild und Antwortknöpfen; eigene Ansichten (im Takt tippen, klopfen, Klaviatur, selbst singen mit Selbsteinschätzung); Rückmeldung richtig oder falsch; Erklärung als Blatt; Ergebnis mit „x von 8“, Punkten und Satz, geschafft oder nicht | `js/runde.js`, `js/uebungen/` |
+| Themen | Liste der Themen, ein Thema mit seinen Übungen (wird mit Baustein J neu gefasst) | `js/views/themen.js` |
+| Abzeichen | Liste mit Stand (wird mit Baustein F neu gefasst) | `js/views/abzeichen.js` |
+| Üben | Übersicht; „Besser singen“ mit Übungen, Varianten, Erklärungen, Abläufen und Begleitung; „Chorlieder üben“ mit Liste, Suche, Lied mit PDF und Anhören | `js/views/ueben.js`, `js/views/lieder.js` |
+| Einstellungen | Stimme, Lautstärke, Strohhalm, Abmelden | `js/views/einstellungen.js` |
+| Rahmen | Reiterleiste unten (Weg, Themen, Abzeichen, Üben), Seitentitel, Hinweise und Fehler | `index.html`, `css/app.css` |
+
+**Die erste Frage für Schritt 3:** Wie stark prägt der Garten die übrige App? Drei deutlich verschiedene Richtungen, die ich als Nächstes an echten Ansichten in Handygröße zeige:
+
+- **A, Garten nur im Weg:** Alles andere bleibt ruhig und schlicht wie heute. Übungen und Noten sind am besten lesbar, der Aufwand ist klein. Garten und App wirken aber wie zwei Welten.
+- **B, Garten als Farbwelt:** Die App übernimmt Papier, Farben und Schrift aus dem Bilderbuch, dazu wenige kleine gemalte Bilder, etwa beim Ergebnis eine Pflanze aus dem Beet der Station. Übungen bleiben auf hellem, ruhigem Grund.
+- **C, ganz im Bilderbuch:** Jede Ansicht steht auf einem gemalten Grund aus dem Bereich ihrer Etappe, Knöpfe sehen aus wie bemalte Holzschilder. Am stärksten, aber Noten und Text sind schwerer zu lesen, und es braucht viele Bilder.
+
+**Meine Einschätzung:** B. Garten und App gehören sichtbar zusammen, und die Übungen bleiben so klar wie heute.
+
 ## Wie es weitergeht (Vorschlag)
 
-Nach Daniels Rückmeldung zu den Steckbriefen 4 bis 11: die Kapelle (mit der Wahl A oder B), dann die Ansichten der App und die Abzeichen (Schritt 3). Danach beginnt Phase 4 mit einem fertigen Bereich.
+Die Kapelle wartet auf die Wahl A oder B. Für die ganze App zeige ich als Nächstes die Richtungen A, B und C an echten Ansichten in Handygröße. Danach die Abzeichen, dann beginnt Phase 4 mit einem fertigen Bereich.

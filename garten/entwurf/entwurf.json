@@ -57,7 +57,7 @@
   }
  },
  "steckbrief": {
-  "_hinweis": "Probebilder für die Steckbriefe (Phase 3, Schritt 2, 29.11.2026, Vorschlag). voll: Z-Image-Turbo wie oben, Eingabe = vorlage + eingabe. frisch: Bearbeitung des voll-Bildes mit Qwen-Image-Edit-2511 im Space kulkas2pintu/QWEN_EDIT_IMAGE (seed 42, steps 8, guidance_scale 1, output_size 1536, übrige Schalter aus), mit Pillow nach WebP (Qualität 82).",
+  "_hinweis": "Probebilder für die Steckbriefe (Phase 3, Schritt 2, 29.11.2026, Vorschlag). voll: Z-Image-Turbo wie oben, Eingabe = vorlage + eingabe. frisch: Bearbeitung des voll-Bildes mit Qwen-Image-Edit-2511 im Space kulkas2pintu/QWEN_EDIT_IMAGE (seed 42, steps 8, guidance_scale 1, output_size 1536, übrige Schalter aus), mit Pillow nach WebP (Qualität 82). Kapelle: Bearbeitung der Gesamtbild-Kapelle, Vorlage über raw.githubusercontent.com geladen.",
   "01-voll": {
    "seed": 11,
    "eingabe": "seen from far away, looking down onto one whole terrace of an orchard meadow in spring at the foot of a monastery hill; the ground fills the whole picture edge to edge, no sky, no horizon. Along the bottom edge a small clear blue brook runs straight across the whole picture, and the path crosses it on a little wooden footbridge in the center. One continuous sandy footpath starts exactly at the center of the bottom edge, crosses the footbridge, winds in gentle S-curves upward and leaves at the center of the top edge through a gap in a low hedge of white flowering hawthorn that runs straight across the top of the picture. In the fresh green meadow six separate flower beds of brown soil, clearly apart from each other, alternating right and left of the path from bottom to top: at the bottom right a rectangular bed with exactly five straight parallel rows of red, yellow and white tulips; at the lower left a round bed of yellow daffodils; on the middle right a round bed of white daisies and yellow buttercups; on the middle left a bed of purple bluebells; on the upper right a round bed divided into four quarters of white, yellow, pink and blue flowers; at the upper left beside the path one big old apple tree in full white and pale pink blossom. Between the beds a few small blossoming fruit trees and two wooden beehives. Fresh light spring greens, white and pale pink blossoms, soft yellow, clear blue water. Calm, uncluttered, no people, no animals, no text."
@@ -147,6 +147,22 @@
   "11-frisch": {
    "aus": "11-voll",
    "eingabe": "Turn this vineyard into a vineyard in early spring before the leaves come out: all grapevines are bare dark brown woody vines on their wooden stakes, without leaves and without grapes; the ground between the rows is bare brown soil with a little green grass. Remove the baskets. Keep everything else exactly the same: the dry-stone walls, the stone steps, the path, the same positions, the same camera angle and the same gouache painting style."
+  },
+  "12a-frisch": {
+   "aus": "12-kapelle (Gesamtbild)",
+   "eingabe": "Make this hilltop look as it does before the goal is reached: the arched chapel door is closed, the meadow on both sides of the path is plain short green grass without any flowers, the old linden tree has green leaves but no blossoms, the light is calm and a little cooler. Keep everything else exactly the same: the chapel, the bell tower, the bench, the stone forecourt, the sandy path, the same positions, the same camera angle and the same gouache painting style."
+  },
+  "12a-voll": {
+   "aus": "12-kapelle (Gesamtbild)",
+   "eingabe": "Make this hilltop festive, as when the goal is reached: the arched chapel door stands wide open and warm golden candle light glows inside the chapel and through its windows, the meadow beside the path is full of wildflowers in many colors, the old linden tree is in full bloom with pale yellow blossoms. Keep everything else exactly the same: the chapel, the bell tower, the bench, the stone forecourt, the sandy path, the same positions, the same camera angle, the warm evening light and the same gouache painting style."
+  },
+  "12b-frisch": {
+   "aus": "12-kapelle-horizont (Gesamtbild)",
+   "eingabe": "Make this hilltop look as it does before the goal is reached: the arched chapel door is closed, the meadow on both sides of the path is plain short green grass without any flowers, the old linden tree has green leaves but no blossoms, the sky is a calm pale evening sky. Keep everything else exactly the same: the chapel, the bell tower, the bench, the sandy path, the same positions, the same camera angle and the same gouache painting style."
+  },
+  "12b-voll": {
+   "aus": "12-kapelle-horizont (Gesamtbild)",
+   "eingabe": "Make this hilltop festive, as when the goal is reached: the arched chapel door stands wide open and warm golden candle light glows inside the chapel and through its windows, the meadow beside the path is full of wildflowers in many colors, the old linden tree is in full bloom with pale yellow blossoms, the evening sky glows golden and rose. Keep everything else exactly the same: the chapel, the bell tower, the bench, the sandy path, the same positions, the same camera angle and the same gouache painting style."
   }
  }
 }
