@@ -1,0 +1,233 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Gartenscheune mit Fundstücken</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=EB+Garamond:wght@500;600&display=swap">
+<style>
+/* Bildprobe (Vorschlag von Claude, 01.12.2026, nicht entschieden): Abzeichen als Fundstücke in der Gartenscheune (Idee A),
+   nach Daniels Einwand „Evtl. doch A ... interessantere Errungenschaften“. Bauweise: ein leeres Regal als Bild, jedes Fundstück
+   ein eigenes freigestelltes Bild, das der Code auf einen Platz stellt. Bilder in garten/entwurf/abzeichen/scheune/.
+   Welche Errungenschaften es gibt, ist Inhalt von Baustein F und hier nur Vorschlag. */
+:root {
+  --papier: #eef0ea; --blatt: #fbfcf8; --tinte: #1d2219; --leise: #5b6353; --linie: #c9cfc0;
+  --moos: #3f5a2a; --moos-text: #fbfcf8;
+  --titel: "EB Garamond", Garamond, "Times New Roman", serif;
+  --text: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --b-papier: #eef0e5; --b-blatt: #fbfbf5; --b-tinte: #262b1e; --b-tinte2: #545c45; --b-tinte3: #666d58; --b-linie: #d6dbc6; --b-moos: #3f5a2a;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --papier: #171b15; --blatt: #20251d; --tinte: #e7eae1; --leise: #a5ad9b; --linie: #3a4234;
+  --moos: #a9c48a; --moos-text: #171b15; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --papier: #171b15; --blatt: #20251d; --tinte: #e7eae1; --leise: #a5ad9b; --linie: #3a4234;
+  --moos: #a9c48a; --moos-text: #171b15; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papier); color: var(--tinte); font: 16px/1.5 var(--text); }
+.rand { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; max-width: 1180px; margin: 0 auto; display: grid; gap: 32px; }
+h1, h2, h3 { font-family: var(--titel); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(30px, 5vw, 44px); }
+h2 { font-size: 26px; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--leise); font-weight: 700; }
+.kopf { display: grid; gap: 10px; }
+button, textarea { font: inherit; color: var(--tinte); }
+button { min-height: 44px; padding: 0 16px; border: 1px solid var(--linie); background: var(--blatt); border-radius: 22px; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--moos); color: var(--moos-text); border-color: var(--moos); }
+button:focus-visible, textarea:focus-visible { outline: 3px solid var(--moos); outline-offset: 2px; }
+
+.zwei { display: grid; grid-template-columns: 390px minmax(0, 1fr); gap: 32px; align-items: start; }
+@media (max-width: 860px) { .zwei { grid-template-columns: minmax(0, 1fr); } }
+.text { display: grid; gap: 14px; min-width: 0; }
+.text ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+
+/* Nachgebautes Handy in der Farbwelt B */
+.handy { width: 100%; max-width: 390px; border-radius: 18px; overflow: hidden; border: 1px solid var(--linie); background: var(--b-papier); color: var(--b-tinte); font-size: 15px; display: flex; flex-direction: column; }
+.handy .streifen { height: 110px; background-position: center 40%; background-size: cover; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
+.handy .innen { padding: 0 16px 18px; display: grid; gap: 12px; margin-top: -10px; }
+.handy h3 { font-size: 30px; color: var(--b-tinte); }
+.handy .unter { color: var(--b-tinte2); font-size: 14px; margin-top: -8px; }
+.handy .reiter { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--b-linie); background: var(--b-blatt); font-size: 12px; color: var(--b-tinte3); text-align: center; }
+.handy .reiter span { padding: 14px 0 12px; }
+.handy .reiter .an { color: var(--b-moos); font-weight: 700; box-shadow: inset 0 3px 0 var(--b-moos); }
+.regal { position: relative; width: 100%; aspect-ratio: 832 / 1248; background-size: 100% 100%; background-color: var(--b-papier); background-blend-mode: multiply; }
+.platz { position: absolute; width: 20%; height: 13%; transform: translateX(-50%); display: flex; align-items: flex-end; justify-content: center; padding: 0; border: 0; background: none; min-height: 0; border-radius: 6px; cursor: pointer; }
+.platz img { max-width: 100%; max-height: 100%; display: block; filter: drop-shadow(0 2px 2px rgba(40, 20, 0, 0.35)); }
+.platz.leer { cursor: default; }
+.platz.leer::after { content: ''; width: 60%; height: 60%; border: 2px dashed rgba(255, 240, 210, 0.55); border-radius: 50%; }
+.platz.gewaehlt { box-shadow: 0 0 0 3px #f1c45a; }
+.karte { background: var(--b-blatt); border-radius: 12px; padding: 12px; box-shadow: 0 1px 2px rgba(38, 43, 30, 0.08), 0 4px 14px rgba(38, 43, 30, 0.07); display: flex; gap: 12px; align-items: center; }
+.karte img { width: 56px; height: 56px; object-fit: contain; flex: 0 0 56px; }
+.karte b { display: block; font-family: var(--titel); font-size: 18px; font-weight: 600; }
+.karte small { color: var(--b-tinte3); display: block; }
+
+.liste { width: 100%; border-collapse: collapse; font-size: 15px; }
+.liste th, .liste td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--linie); vertical-align: top; }
+.liste th { font-weight: 700; color: var(--leise); font-size: 14px; }
+.liste td:first-child { white-space: nowrap; }
+.tabelle { overflow-x: auto; }
+
+.antwort { display: grid; gap: 14px; max-width: 760px; }
+.frage { display: grid; gap: 6px; }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 6px; }
+textarea { width: 100%; min-height: 96px; padding: 10px 12px; border: 1px solid var(--linie); border-radius: 8px; background: var(--blatt); resize: vertical; }
+.kopieren { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.kopieren .primaer { background: var(--moos); color: var(--moos-text); border-color: var(--moos); font-weight: 700; }
+#gemeldet { color: var(--leise); font-size: 14px; }
+</style>
+
+<div class="rand">
+  <header class="kopf">
+    <span class="eyebrow">Abzeichen · Idee A genauer · Vorschlag, nichts entschieden</span>
+    <h1>Die Gartenscheune mit Fundstücken</h1>
+    <p>Dein Einwand war: Abzeichen sollen nicht nur Stufen belohnen, sondern auch interessante Errungenschaften. Ein Fundstück kann eine kleine Geschichte erzählen, eine Amsel fürs erste Mal Selbstsingen, eine Laterne fürs Üben am Abend. Ein Siegel mit Holz-, Silber- oder Goldrand kann das kaum.</p>
+    <p>Neu ist die Bauweise: Das Regal ist ein eigenes Bild, jedes Fundstück auch. Der Code stellt die Fundstücke auf ihre Plätze. Ein neues Abzeichen braucht damit nur ein neues kleines Bild, das Regal bleibt.</p>
+  </header>
+
+  <div class="zwei">
+    <div class="handy" aria-label="Nachgebaute Abzeichen-Ansicht in der Farbwelt B">
+      <div class="streifen" id="streifen"></div>
+      <div class="innen">
+        <h3>Abzeichen</h3>
+        <p class="unter">8 Fundstücke · tippe eines an</p>
+        <div class="regal" id="regal"></div>
+        <div class="karte" id="geschichte"></div>
+      </div>
+      <div class="reiter"><span>Weg</span><span>Themen</span><span class="an">Abzeichen</span><span>Üben</span></div>
+    </div>
+    <div class="text">
+      <h2>So funktioniert es</h2>
+      <ul>
+        <li>Jedes Fundstück hat einen festen Platz im Regal. Noch nicht Gefundenes ist ein leerer Platz.</li>
+        <li>Antippen zeigt die Geschichte dazu: was es ist, wofür man es bekommen hat, wann.</li>
+        <li>Nach einer Runde erscheint das neue Fundstück auf der Karte „Neues Fundstück“.</li>
+        <li>Wird das Regal voll, kommt ein zweites dazu, etwa eine Kiste am Boden.</li>
+        <li>Wo Stufen sinnvoll bleiben (Übungstage), steht dasselbe Fundstück mehrmals da: eine Gießkanne, später zwei, dann drei.</li>
+      </ul>
+      <div class="karte" style="max-width:390px"><img id="neu-bild" alt="" width="56" height="56"><span><b>Neues Fundstück</b>Ein Glas Honig aus der Obstwiese. Du hast Etappe 1 geschafft.</span></div>
+      <h2>Was die Bildprobe gezeigt hat</h2>
+      <ul>
+        <li>Einzelne Fundstücke auf weißem Grund lassen sich sauber freistellen, auch Henkel und Bügel.</li>
+        <li>Vierblättrigen Klee malt die KI nicht, sie macht immer drei Blätter. Für „ohne Fehler“ steht deshalb ein lupenreiner Bergkristall da.</li>
+        <li>Ein leeres Regal an der Scheunenwand hat der Schutzfilter des Bilddienstes zweimal grundlos gesperrt. Ein freistehendes Regal ging.</li>
+        <li>Die Schatten der Fundstücke sind noch bläulich, am Honigglas fehlen zwei Stückchen Tuch. Das wird in Phase 4 nachgebessert.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section aria-labelledby="t-liste">
+    <h2 id="t-liste" style="margin-bottom:6px">Vorschlag: Fundstücke und wofür es sie gibt</h2>
+    <p style="margin-bottom:12px">Das ist Inhalt von Baustein F und nur ein Vorschlag. Die Etappen geben je ein Fundstück aus ihrem Bereich. Dazu kommen Errungenschaften, die etwas Besonderes belohnen. In der Probe gemalt sind die mit ✓.</p>
+    <div class="tabelle"><table class="liste" id="liste"></table></div>
+  </section>
+
+  <section class="antwort" aria-labelledby="t-antwort">
+    <h2 id="t-antwort">Deine Antwort</h2>
+    <div class="frage">
+      <span>Gartenscheune (A) oder Siegel (B)?</span>
+      <div class="knoepfe" data-frage="wahl">
+        <button type="button" id="w-a" data-wert="A, Gartenscheune">A, Gartenscheune</button>
+        <button type="button" id="w-b" data-wert="B, Siegel">B, Siegel</button>
+      </div>
+    </div>
+    <div class="frage">
+      <span>Die Liste der Errungenschaften</span>
+      <div class="knoepfe" data-frage="liste">
+        <button type="button" id="l-passt" data-wert="passt als Anfang">passt als Anfang</button>
+        <button type="button" id="l-anders" data-wert="anders">anders</button>
+      </div>
+    </div>
+    <label class="frage" for="notiz">Anmerkungen, eigene Ideen für Errungenschaften
+      <textarea id="notiz" placeholder="z. B. ein Fundstück, wenn man ein Chorlied ganz angehört hat"></textarea>
+    </label>
+    <label class="frage" for="ergebnis">Zum Einfügen in den Chat
+      <textarea id="ergebnis" readonly></textarea>
+    </label>
+    <div class="kopieren">
+      <button type="button" class="primaer" id="kopiere">Antwort kopieren</button>
+      <span id="gemeldet" role="status"></span>
+    </div>
+  </section>
+</div>
+
+<script>
+// Im Repository liegt die Seite in geruest/, als veröffentlichte Seite liegen die Bilder neben ihr.
+const W = location.pathname.includes('/geruest/') ? '../' : '';
+const S = W + 'garten/entwurf/abzeichen/scheune/';
+document.getElementById('streifen').style.backgroundImage = `url("${W}garten/entwurf/steckbrief/12b-voll.webp")`;
+document.getElementById('regal').style.backgroundImage = `url("${S}regal.webp")`;
+document.getElementById('neu-bild').src = S + 'honig.webp';
+
+// Fächer des Regalbilds: Oberkante der Bretter in Prozent der Bildhöhe, drei Plätze je Fach
+const BODEN = [33.2, 51.5, 70, 88.6];
+const SPALTE = [29, 50, 71];
+const FUNDE = [
+  ['honig', 'Ein Glas Honig', 'aus der Obstwiese. Du hast Etappe 1 geschafft.', '27. Nov.'],
+  ['kuerbis', 'Ein Kürbis', 'aus dem Gemüsegarten. Du hast Etappe 2 geschafft.', '28. Nov.'],
+  ['kirschkorb', 'Ein Korb Kirschen', 'aus dem Kirschgarten. Du hast Etappe 4 geschafft.', '30. Nov.'],
+  ['amsel', 'Die Amsel', 'Du hast zum ersten Mal selbst gesungen.', '1. Dez.'],
+  ['kristall', 'Ein Bergkristall', 'lupenrein: eine Runde ganz ohne Fehler.', '26. Nov.'],
+  ['giesskanne', 'Die Gießkanne', 'An 7 verschiedenen Tagen geübt. Wer regelmäßig gießt, hat einen Garten.', '1. Dez.'],
+  ['laterne', 'Die Laterne', 'Abends nach 21 Uhr noch geübt.', '29. Nov.'],
+  null, null,
+  ['glocke', 'Die Glocke', 'Am Ziel: alle Etappen geschafft. (In der Probe nur zum Zeigen.)', '–'],
+  null, null,
+];
+const regal = document.getElementById('regal');
+FUNDE.forEach((f, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'platz' + (f ? '' : ' leer');
+  b.style.left = SPALTE[i % 3] + '%';
+  b.style.bottom = (100 - BODEN[Math.floor(i / 3)]) + '%';
+  if (f) { b.dataset.i = i; b.setAttribute('aria-label', f[1]); b.innerHTML = `<img src="${S}${f[0]}.webp" alt="">`; }
+  else { b.setAttribute('aria-label', 'noch leer'); b.disabled = true; }
+  regal.append(b);
+});
+function erzaehle(i) {
+  const [bild, titel, text, wann] = FUNDE[i];
+  document.getElementById('geschichte').innerHTML = `<img src="${S}${bild}.webp" alt="" width="56" height="56"><span><b>${titel}</b>${text}<small>${wann}</small></span>`;
+  regal.querySelectorAll('.platz').forEach((p) => p.classList.toggle('gewaehlt', p.dataset.i === String(i)));
+}
+erzaehle(3);
+
+const LISTE = [
+  ['Weg', 'Obstwiese, Etappe 1', 'Glas Honig', true], ['Weg', 'Gemüsegarten, Etappe 2', 'Kürbis', true], ['Weg', 'Kräutergarten, Etappe 3', 'Kräuterbund', false],
+  ['Weg', 'Kirschgarten, Etappe 4', 'Korb Kirschen', true], ['Weg', 'Terrassen, Etappe 5', 'Sonnenblume im Topf', false], ['Weg', 'Labyrinth, Etappe 6', 'kleine Sonnenuhr', false],
+  ['Weg', 'Teich, Etappe 7', 'Seerose in einer Schale', false], ['Weg', 'Laubengang, Etappe 8', 'Rosenstrauß', false], ['Weg', 'Kreuzgang, Etappe 9', 'Lilie in einer Vase', false],
+  ['Weg', 'Schattengarten, Etappe 10', 'Farnwedel', false], ['Weg', 'Weinberg, Etappe 11', 'Krug Traubensaft', false], ['Weg', 'Am Ziel', 'Glocke', true],
+  ['Besonderes', 'zum ersten Mal selbst gesungen', 'Amsel', true], ['Besonderes', 'eine Runde ohne Fehler', 'Bergkristall, lupenrein', true],
+  ['Besonderes', 'an 7, 30, 100 Tagen geübt', 'Gießkanne, später mehrere', true], ['Besonderes', 'abends nach 21 Uhr geübt', 'Laterne', true],
+  ['Besonderes', 'morgens vor 7 Uhr geübt', 'Tautropfen auf einem Blatt', false], ['Besonderes', 'einen Spätblüher geschafft', 'Herbstzeitlose', false],
+  ['Besonderes', 'alle freiwilligen Stationen eines Bereichs', 'Schubkarre voller Blumen', false], ['Besonderes', 'eine alte Übung nach langer Pause aufgefrischt', 'Gartenschere', false],
+  ['Besonderes', 'einen Abschluss beim ersten Versuch', 'Schlüssel zum Gartentor', false], ['Besonderes', 'das erste Chorlied angehört', 'Gesangbuch', false],
+  ['Besonderes', '„Einsingen zu Hause“ fünfmal gemacht', 'Teekanne mit Kräutertee', false], ['Besonderes', 'nach dem Ziel weitergeübt', 'Bienenkorb', false],
+];
+document.getElementById('liste').innerHTML = '<tr><th>Gruppe</th><th>wofür</th><th>Fundstück</th><th>gemalt</th></tr>' +
+  LISTE.map(([g, w, f, ok]) => `<tr><td>${g}</td><td>${w}</td><td>${f}</td><td>${ok ? '✓' : ''}</td></tr>`).join('');
+
+const stand = { wahl: null, liste: null, notiz: '' };
+try { Object.assign(stand, JSON.parse(localStorage.getItem('abzeichen-scheune') || '{}')); } catch (e) { /* ohne Speicher weiter */ }
+const merke = () => { try { localStorage.setItem('abzeichen-scheune', JSON.stringify(stand)); } catch (e) { /* egal */ } };
+function zeigeStand() {
+  for (const g of document.querySelectorAll('[data-frage]')) for (const k of g.querySelectorAll('button')) k.setAttribute('aria-pressed', String(stand[g.dataset.frage] === k.dataset.wert));
+  document.getElementById('notiz').value = stand.notiz || '';
+  const zeilen = ['Abzeichen:', `Idee: ${stand.wahl || 'offen'}`, `Errungenschaften: ${stand.liste || 'offen'}`];
+  if (stand.notiz.trim()) zeilen.push('Anmerkungen: ' + stand.notiz.trim());
+  document.getElementById('ergebnis').value = zeilen.join('\n');
+}
+document.addEventListener('click', (e) => {
+  const k = e.target.closest('button');
+  if (!k) return;
+  if (k.classList.contains('platz') && k.dataset.i) { erzaehle(Number(k.dataset.i)); return; }
+  if (k.closest('[data-frage]')) { const f = k.closest('[data-frage]').dataset.frage; stand[f] = stand[f] === k.dataset.wert ? null : k.dataset.wert; merke(); zeigeStand(); return; }
+  if (k.id === 'kopiere') kopiere();
+});
+document.getElementById('notiz').addEventListener('input', (e) => { stand.notiz = e.target.value; merke(); zeigeStand(); });
+async function kopiere() {
+  const feld = document.getElementById('ergebnis'), meldung = document.getElementById('gemeldet');
+  try { await navigator.clipboard.writeText(feld.value); meldung.textContent = 'Kopiert. Jetzt im Chat einfügen.'; }
+  catch (e) { feld.focus(); feld.select(); meldung.textContent = 'Markiert. Mit Strg+C oder lange tippen kopieren.'; }
+}
+zeigeStand();
+</script>

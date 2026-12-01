@@ -412,6 +412,20 @@ Welche Abzeichen es gibt und wofür, fasst Baustein F neu (heute: Themen mit Bro
 
 **Bildprobe:** Die Siegel und die Herbariumseiten gelangen gleich im ersten Versuch. Bei der Scheune malte die KI zwei Kürbisse. Die Etiketten im Herbarium sind im Bild leer, die Schrift legt die App darüber.
 
+**Stand 01.12.2026:** Daniel hat zuerst B (Siegel) gewählt und kurz danach geschrieben: „Evtl. doch A. Es wäre sinnvoll, die Abzeichen nicht nur stumpf an den Leveln auszurichten, sondern auch an interessanteren Errungenschaften. Dazu würde sich A besser eignen.“ Offen ist damit A oder B. Die Siegel-Probe (14 Motive in Holz, Tulpe und Kirschen auch in Silber und Gold, per Bildbearbeitung mit gleichem Motiv) liegt in `garten/entwurf/abzeichen/siegel/`.
+
+### A genauer: Gartenscheune mit Fundstücken
+
+Bildprobe: [geruest/abzeichen-scheune.html](geruest/abzeichen-scheune.html), Bilder in `garten/entwurf/abzeichen/scheune/`.
+
+- **Bauweise:** Das Regal ist ein eigenes Bild, jedes Fundstück auch, freigestellt auf durchsichtigem Grund. Der Code stellt die Fundstücke in die Fächer (Lage der Bretter in Prozent der Bildhöhe). Ein neues Abzeichen braucht nur ein neues kleines Bild. Damit fällt der Nachteil von A weg.
+- **Leere Plätze:** Noch nicht Gefundenes ist ein gestrichelter leerer Platz.
+- **Geschichte:** Antippen zeigt, was es ist, wofür man es bekommen hat und wann. Nach einer Runde erscheint „Neues Fundstück“.
+- **Stufen** nur, wo sie sinnvoll bleiben: Übungstage geben mehrere Gießkannen.
+- **Errungenschaften:** Vorschlag, Inhalt von Baustein F. Je Etappe ein Fundstück aus ihrem Bereich (Honig, Kürbis, Kräuterbund, Kirschen, Sonnenblume, Sonnenuhr, Seerose, Rosenstrauß, Lilie, Farnwedel, Traubensaft, am Ziel die Glocke). Dazu Besonderes: zum ersten Mal selbst gesungen (Amsel), eine Runde ohne Fehler (Bergkristall, lupenrein), an 7, 30, 100 Tagen geübt (Gießkannen), abends geübt (Laterne), morgens geübt (Tautropfen), Spätblüher geschafft (Herbstzeitlose), alle freiwilligen Stationen eines Bereichs (Schubkarre voller Blumen), alte Übung aufgefrischt (Gartenschere), Abschluss beim ersten Versuch (Schlüssel zum Gartentor), erstes Chorlied angehört (Gesangbuch), „Einsingen zu Hause“ fünfmal (Teekanne), nach dem Ziel weitergeübt (Bienenkorb).
+- **Bildprobe:** Einzelne Fundstücke auf weißem Grund lassen sich sauber freistellen, auch eingeschlossene Flächen in Henkeln. Vierblättrigen Klee malt die KI nicht (immer drei Blätter), deshalb der Bergkristall. Ein leeres Regal an der Scheunenwand hat der Schutzfilter des Bilddienstes zweimal grundlos gesperrt, ein freistehendes Regal ging. Schatten der Fundstücke sind noch bläulich, am Honigglas fehlen zwei Stückchen Tuch.
+
+
 ## Wie es weitergeht (Vorschlag)
 
-Für die ganze App ist B gewählt und beschrieben, Daniel: „Passt, weiter.“ Für die Abzeichen liegen drei Ideen als Bildprobe vor. Nach Daniels Wahl: die Abzeichen in Worten, dann beginnt Phase 4 mit einem fertigen Bereich.
+Für die ganze App ist B gewählt und beschrieben, Daniel: „Passt, weiter.“ Für die Abzeichen ist offen, ob Gartenscheune (A) oder Siegel (B), A ist genauer ausgearbeitet. Nach Daniels Wahl: die Abzeichen in Worten, dann beginnt Phase 4 mit einem fertigen Bereich.
