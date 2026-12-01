@@ -383,6 +383,64 @@
     ],
     "hinweis": "Masken vereinigt: die große Maske für die Kristalle (0,76) und „rock“ für den Stein."
    }
+  },
+  "gemuesegarten": {
+   "_hinweis": "Bereich 2, Phase 4 (01.12.2026, Vorschlag): voll ist unverändert steckbrief/02-voll. Je Beet eine einzelne Bearbeitung davon (Qwen-Image-Edit, kulkas2pintu/QWEN_EDIT_IMAGE, Seed 42, 8 Schritte, output_size 1536), eingepasst mit garten/werkstatt/einpassen.py (rand 40, farbrand 120, erde). Zonen in garten/buehne/gemuesegarten/bereich.json.",
+   "bohnen-frisch": {
+    "seed": 42,
+    "eingabe": "Only change the bed with bean poles at the bottom left, left of the path: remove all bean plants, only the bare wooden poles stand in bare dark brown soil, no leaves and no beans. Keep everything else in the picture exactly the same, including the other vegetable beds, the wicker fences, the path, the soft muted colors and the gouache painting style."
+   },
+   "bohnen-jung": {
+    "seed": 42,
+    "eingabe": "Only change the bed with bean poles at the bottom left, left of the path: the bean plants are young, thin green vines with small leaves reach only halfway up the wooden poles, no bean pods. Keep everything else in the picture exactly the same, including the other vegetable beds, the wicker fences, the path, the soft muted colors and the gouache painting style."
+   },
+   "erbsen-frisch": {
+    "seed": 42,
+    "eingabe": "Only change the bed of peas at the bottom right, right of the path: remove all pea plants, the bed now shows bare dark brown soil with only a few tiny green seedlings in rows. Keep everything else in the picture exactly the same, including the other vegetable beds, the wicker fences, the path, the soft muted colors and the gouache painting style."
+   },
+   "erbsen-jung": {
+    "seed": 42,
+    "eingabe": "Only change the bed of peas at the bottom right, right of the path: the pea plants are young, only low small green pea vines close to the soil in rows, no pea pods, with dark brown soil between them. Keep everything else in the picture exactly the same, including the other vegetable beds, the wicker fences, the path, the soft muted colors and the gouache painting style."
+   },
+   "kohl-frisch": {
+    "seed": 42,
+    "eingabe": "Only change the bed of green cabbages and lettuces in the second row from the bottom on the left, left of the path: remove all cabbages and lettuces, the bed now shows bare dark brown soil with only a few tiny green seedlings in rows. Keep everything else in the picture exactly the same, including the other vegetable beds, the wicker fences, the path, the soft muted colors and the gouache painting style.",
+    "hinweis": "Änderte auch das Bohnenbeet, liegt außerhalb der Zone. Ebenso bei anderen Ebenen."
+   },
+   "kohl-jung": {
+    "seed": 42,
+    "eingabe": "Only change the bed of green cabbages and lettuces in the second row from the bottom on the left, left of the path: the cabbages and lettuces are young, only small young green heads, half the size, with dark brown soil between them. Keep everything else in the picture exactly the same, including the other vegetable beds, the wicker fences, the path, the soft muted colors and the gouache painting style."
+   },
+   "moehren-frisch": {
+    "seed": 42,
+    "eingabe": "Only change the bed of carrots in the second row from the bottom on the right, right of the path: remove all carrots, the bed now shows bare dark brown soil with only a few tiny green seedlings in rows. Keep everything else in the picture exactly the same, including the other vegetable beds, the wicker fences, the path, the soft muted colors and the gouache painting style."
+   },
+   "moehren-jung": {
+    "seed": 42,
+    "eingabe": "Only change the bed of carrots in the second row from the bottom on the right, right of the path: the carrots are young, the bed shows only rows of small feathery green carrot leaves, all green, no orange carrots visible, with dark brown soil between the rows. Keep everything else in the picture exactly the same, including the other vegetable beds, the wicker fences, the path, the soft muted colors and the gouache painting style."
+   },
+   "rotkohl-frisch": {
+    "seed": 42,
+    "eingabe": "Only change the bed of purple and pale green cabbages in the third row from the bottom on the right, right of the path, between the carrots below and the pumpkins above: remove all cabbages, the bed now shows bare dark brown soil with only a few tiny green seedlings in rows. Keep everything else in the picture exactly the same, including the other vegetable beds, the wicker fences, the path, the soft muted colors and the gouache painting style."
+   },
+   "rotkohl-jung": {
+    "seed": 42,
+    "eingabe": "Replace all six big cabbage heads in this wicker-framed bed with six small young cabbage plants of equal size, each only a small loose rosette of a few leaves, about a third of the current size, standing in two rows of three: in the back row pale green, purple, pale green, in the front row purple, pale green, purple. Lots of dark brown soil visible between them. Keep the wicker frame, the grass, the path, the soft muted colors and the gouache painting style exactly the same.",
+    "quelle": "Ausschnitt garten/entwurf/ausschnitt/02-rotkohl.webp (x 560 bis 960, y 395 bis 660 aus steckbrief/02-voll), output_size 1024, Ergebnis auf 400 x 265 verkleinert und an seine Stelle gesetzt, ohne Farbabgleich (nur Erde).",
+    "hinweis": "Aus dem ganzen Bild landeten die jungen Köpfe dreimal im falschen Beet (zweimal im Erbsenbeet, einmal mit den Möhren vertauscht), auch mit Nachbarn benannt und aus dem frischen Bild heraus."
+   },
+   "lauch-frisch": {
+    "seed": 42,
+    "eingabe": "Only change the bed of leeks and red onions in the third row from the bottom on the left, left of the path: remove all leeks and onions, the bed now shows bare dark brown soil with only a few tiny green seedlings in rows. Keep everything else in the picture exactly the same, including the other vegetable beds, the wicker fences, the path, the soft muted colors and the gouache painting style."
+   },
+   "lauch-jung": {
+    "seed": 42,
+    "eingabe": "Only change the bed of leeks and red onions in the third row from the bottom on the left, left of the path: the leeks and onions are young, the bed shows only rows of thin green stalks, all green, no white leek stems and no red onions, with dark brown soil between them. Keep everything else in the picture exactly the same, including the other vegetable beds, the wicker fences, the path, the soft muted colors and the gouache painting style."
+   },
+   "kuerbis-frisch": {
+    "seed": 42,
+    "eingabe": "Only change the bed of orange pumpkins at the top right, right of the path, next to the wooden wheelbarrow: remove all pumpkins, the bed now shows bare dark brown soil with only a few tiny green seedlings. The wheelbarrow stays. Keep everything else in the picture exactly the same, including the other vegetable beds, the wicker fences, the path, the soft muted colors and the gouache painting style."
+   }
   }
  }
 }

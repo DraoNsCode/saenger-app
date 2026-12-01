@@ -1,0 +1,244 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Garten Bereich für Bereich</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=EB+Garamond:wght@500;600&display=swap">
+<style>
+/* Probeseite (Vorschlag von Claude, 01.12.2026, nicht entschieden): Phase 4, „Alles Weitere“.
+   Die fertigen Bereiche nach dem Muster der Stichprobe (garten/buehne/<bereich>/, garten/buehne.js), übereinander als Weg.
+   Der Übergang zwischen zwei Bereichen ist hier in der Seite gebaut (stapeln), noch nicht in buehne.js.
+   Beschreibung in OPTIK.md, „Bereich für Bereich“. Wächst mit jedem fertigen Bereich: nur BEREICHE ergänzen. */
+:root {
+  --papier: #eef0e5; --blatt: #fbfbf5; --tinte: #262b1e; --leise: #545c45; --linie: #d6dbc6;
+  --moos: #3f5a2a; --moos-text: #fbfbf5; --gold: #97701f;
+  --titel: "EB Garamond", Garamond, "Times New Roman", serif;
+  --text: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --papier: #171b15; --blatt: #20251d; --tinte: #e7eae1; --leise: #a5ad9b; --linie: #3a4234;
+  --moos: #a9c48a; --moos-text: #171b15; --gold: #d9b25a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --papier: #171b15; --blatt: #20251d; --tinte: #e7eae1; --leise: #a5ad9b; --linie: #3a4234;
+  --moos: #a9c48a; --moos-text: #171b15; --gold: #d9b25a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papier); color: var(--tinte); font: 16px/1.5 var(--text); }
+.rand { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 22px 48px; max-width: 1120px; margin: 0 auto; display: grid; gap: 48px; }
+h1, h2 { font-family: var(--titel); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(32px, 5vw, 46px); }
+h2 { font-size: 29px; }
+p { margin: 0; max-width: 66ch; }
+.eyebrow { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--leise); font-weight: 700; }
+.kopf { display: grid; gap: 12px; }
+button { font: inherit; color: var(--tinte); min-height: 44px; padding: 0 14px; border: 1px solid var(--linie); background: var(--blatt); border-radius: 22px; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--moos); color: var(--moos-text); border-color: var(--moos); }
+button:focus-visible, input:focus-visible, .rahmen:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.teil { display: grid; grid-template-columns: 390px minmax(0, 1fr); gap: 30px; align-items: start; }
+@media (max-width: 860px) { .teil { grid-template-columns: minmax(0, 1fr); } }
+.text { display: grid; gap: 14px; min-width: 0; align-content: start; }
+.liste { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 66ch; }
+
+.handy { position: relative; width: min(390px, 100%); height: min(760px, 84svh); border-radius: 14px; overflow: hidden; background: var(--linie); box-shadow: 0 1px 2px rgba(38, 43, 30, 0.1), 0 6px 20px rgba(38, 43, 30, 0.12); }
+.rahmen { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+.garten { position: relative; }
+.garten canvas { display: block; width: 100%; }
+.laden { padding: 40px 16px; color: var(--leise); text-align: center; }
+.schild { position: absolute; left: 10px; padding: 4px 12px; background: rgba(251, 251, 245, 0.94); border-radius: 14px; font: 600 15px/1.3 var(--titel); color: #262b1e; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); pointer-events: none; }
+.station { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; min-height: 0; border: 0; border-radius: 50%; background: transparent; }
+.station.aktuell { box-shadow: 0 0 0 3px #fbfbf5, 0 0 0 6px #3f5a2a; }
+.station.geschafft::after { content: ""; position: absolute; right: -2px; top: -2px; width: 18px; height: 18px; border-radius: 50%; background: #fbfbf5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9.5l3 3 6-7' fill='none' stroke='%233f5a2a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+.station.gewaehlt { outline: 3px solid var(--gold); outline-offset: 2px; }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 6px; }
+.regler { display: grid; gap: 4px; max-width: 420px; }
+.regler input { width: 100%; min-height: 32px; accent-color: var(--moos); }
+.auskunft { min-height: 3em; padding: 10px 14px; border-left: 3px solid var(--moos); background: var(--blatt); border-radius: 0 8px 8px 0; max-width: 66ch; }
+.beete { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linie); max-width: 66ch; }
+.beete li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 8px 0; border-bottom: 1px solid var(--linie); }
+.beete li.kopfzeile { display: block; padding-top: 14px; font: 600 18px/1.3 var(--titel); border-bottom: 0; }
+.beete .station-name { grid-column: 1; color: var(--leise); font-size: 14px; }
+.beete .stufe { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 14px; font-weight: 700; padding: 3px 10px; border-radius: 12px; border: 1px solid var(--linie); }
+.beete .stufe.s1 { background: color-mix(in srgb, var(--moos) 16%, var(--blatt)); }
+.beete .stufe.s2 { background: var(--moos); color: var(--moos-text); border-color: var(--moos); }
+code { font-size: 0.92em; }
+details { max-width: 70ch; }
+summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+details p { margin-top: 8px; font-size: 15px; }
+.frage { padding: 18px 20px; border-radius: 14px; background: var(--blatt); border: 1px solid var(--linie); display: grid; gap: 8px; }
+</style>
+
+<div class="rand">
+  <header class="kopf">
+    <span class="eyebrow">Optik · Phase 4 · Bereich für Bereich</span>
+    <h1>Der Garten wächst zusammen</h1>
+    <p>Jeder Bereich nach dem Muster der Obstwiese: Das Probebild aus dem Steckbrief bleibt der volle Garten, jedes Beet bekommt frisch und jung. Hier stehen die fertigen Bereiche als ein Weg übereinander, wie später in der App. Unten beginnt die Obstwiese am Bach, darüber liegt der Gemüsegarten. Scroll im Rahmen nach oben.</p>
+  </header>
+
+  <section class="teil" aria-labelledby="t1">
+    <div class="handy">
+      <div class="rahmen" id="rahmen" tabindex="0" role="region" aria-label="Garten, zum Scrollen">
+        <div class="garten" id="garten"><div class="laden">Garten wird gemalt …</div></div>
+      </div>
+    </div>
+    <div class="text">
+      <h2 id="t1">Obstwiese und Gemüsegarten</h2>
+      <p>Je nötige Station treibt ein Beet aus, mit allen freiwilligen Stationen dieser Übung ist es voll. Beete ohne freiwillige springen gleich auf voll.</p>
+      <div class="knoepfe" id="staende" role="group" aria-label="Stand wählen"></div>
+      <label class="regler"><span id="regler-text"></span><input id="regler" type="range" min="0" value="0"></label>
+      <p class="auskunft" id="auskunft" role="status">Tippe auf einen Trittstein, dann steht hier, welches Beet dazu gehört.</p>
+      <ul class="beete" id="beete"></ul>
+    </div>
+  </section>
+
+  <section class="text" aria-labelledby="t2">
+    <h2 id="t2">Der Übergang</h2>
+    <p>Oben endet die Obstwiese an der blühenden Weißdornhecke. Der Gemüsegarten liegt darüber und blendet unten über die Wiese oberhalb der Hecke aus. Dort mündet sein Erdweg in die Lücke der Hecke. Die beiden Bilder überlappen sich um 180 Pixel, und die Blende ist 140 Pixel lang (bei 1024 Pixeln Bildbreite).</p>
+    <ul class="liste">
+      <li><b>Gut:</b> kein Streifen dazwischen, der Weg läuft durch, jede Seite behält ihre Grenze aus dem Steckbrief.</li>
+      <li><b>Noch roh:</b> Die Kronen der Hecke werden zum Gemüsegarten hin blass, und der Erdweg trifft die Lücke etwas links von ihrer Mitte.</li>
+    </ul>
+    <details>
+      <summary>So ist der Gemüsegarten entstanden</summary>
+      <p>Wie die Obstwiese: Probebild aus dem Steckbrief unverändert als voller Garten, je Beet frisch und jung als einzelne Bearbeitung (Qwen-Image-Edit, Seed 42), eingepasst mit <code>garten/werkstatt/einpassen.py</code>. Neu: Das Werkzeug gleicht jetzt auch die Erde jeder Zone an die Erde des Probebilds an. Ohne das wurde das leere Kürbisbeet grau. Die jungen Kohlköpfe malte die KI dreimal ins falsche Beet. Geholfen hat, nur einen Ausschnitt mit diesem einen Beet zu bearbeiten und zurückzusetzen.</p>
+    </details>
+  </section>
+
+  <section class="frage" aria-labelledby="t3">
+    <h2 id="t3">Deine Rückmeldung</h2>
+    <p>Passen Gemüsegarten und Übergang? Wenn ja, folgen die Bereiche 3 bis 11 und die Kapelle nach demselben Muster.</p>
+  </section>
+</div>
+
+<script type="module">
+// Pfade: im Repository liegt die Seite in geruest/, als veröffentlichte Seite liegt garten/ neben ihr
+const BASIS = location.pathname.includes('/geruest/') ? '../' : './';
+const { ladeBuehne, zeichneBuehne, stufe } = await import(BASIS + 'garten/buehne.js');
+
+// Fertige Bereiche von unten nach oben. ueber: so viele Bildpunkte (bei 1024 Breite) überdeckt der Bereich den
+// darunter, blende: so lang blendet er unten aus.
+const BEREICHE = [
+  { ordner: 'obstwiese', ort: 'Obstwiese am Bach' },
+  { ordner: 'gemuesegarten', ort: 'Gemüsegarten', ueber: 180, blende: 140 },
+];
+const TITEL = {
+  'nb-linie': 'Linie oder Zwischenraum', 'nb-linie-aussen': 'Linie oder Zwischenraum, Mittel', 'nb-linie-hilfslinien': 'Linie oder Zwischenraum, Schwer',
+  'nb-hoeher': 'Höher oder tiefer', 'nb-hoeher-hilfslinien': 'Höher oder tiefer, Schwer',
+  'nb-schritt': 'Schritt oder Sprung', 'nb-schritt-hilfslinien': 'Schritt oder Sprung, Schwer',
+  'nb-hoeren': 'Hören und sehen', 'nb-hoeren-drei': 'Hören und sehen, Mittel', 'nb-hoeren-vier': 'Hören und sehen, Schwer',
+  'nb-chorsatz': 'Die Stimmen im Chorsatz', 'nb-abschluss': 'Abschluss: Das Notenbild',
+  'st-schlag': 'Im Schlag tippen', 'st-schlag-ohne-klick': 'Im Schlag tippen, Schwer',
+  'st-werte': 'Notenwerte', 'st-werte-namen': 'Notenwerte, Schwer',
+  'st-welcher': 'Auf welchem Schlag?', 'st-welcher-zwei-takte': 'Auf welchem Schlag?, Schwer',
+  'st-ergaenzen': 'Takt ergänzen', 'st-ergaenzen-finden': 'Takt ergänzen, Schwer',
+  'st-erkennen': 'Rhythmus erkennen', 'st-erkennen-pausen': 'Rhythmus erkennen, Mittel', 'st-erkennen-zwei-takte': 'Rhythmus erkennen, Schwer',
+  'st-klopfen': 'Rhythmus klopfen', 'st-klopfen-zwei-takte': 'Rhythmus klopfen, Mittel', 'st-klopfen-ohne-klick': 'Rhythmus klopfen, Schwer',
+  'st-abschluss': 'Abschluss: Schlag und Takt',
+};
+const STUFE = ['frisch', 'jung', 'voll'];
+
+const buehnen = await Promise.all(BEREICHE.map((b) => ladeBuehne(BASIS + 'garten/buehne/' + b.ordner + '/', BASIS + 'garten/teile/')));
+const REIHE = buehnen.flatMap((bu) => bu.daten.beete.flatMap((x) => [x.station, ...x.freiwillig]));
+const NOETIG = buehnen.flatMap((bu) => bu.daten.stationen);
+const bis = (id) => REIHE.slice(0, REIHE.indexOf(id) + 1);
+const STAENDE = [
+  ['Anfang', []],
+  ['Mitten in Etappe 1', bis('nb-schritt-hilfslinien')],
+  ['Etappe 1 fertig', bis('nb-abschluss')],
+  ['Mitten in Etappe 2', [...bis('nb-abschluss'), 'st-schlag', 'st-werte', 'st-werte-namen', 'st-welcher']],
+  ['Alles', REIHE],
+];
+const $ = (id) => document.getElementById(id);
+const rahmen = $('rahmen'), garten = $('garten'), regler = $('regler');
+let geschafft = new Set(), gewaehlt = null, lage = null;
+
+// Bereiche übereinander: oben der letzte. Liefert Bild und je Bereich die Lage (oben, Faktor) in CSS-Pixeln.
+function stapeln(breite, dpr) {
+  const [B, H] = buehnen[0].daten.groesse, F = breite / B;
+  const y0 = [];
+  let y = 0;
+  for (let k = BEREICHE.length - 1; k >= 0; k--) { y0[k] = y; y += H - (BEREICHE[k].ueber || 0); }
+  const gesamt = y0[0] + H;
+  const c = document.createElement('canvas');
+  c.width = Math.round(breite * dpr); c.height = Math.round(gesamt * F * dpr);
+  const x = c.getContext('2d');
+  x.scale(F * dpr, F * dpr);
+  buehnen.forEach((bu, k) => {
+    const bild = zeichneBuehne(bu, geschafft, { breite: B, dpr: 1 });
+    const bl = BEREICHE[k].blende || 0;
+    if (bl) {
+      const e = document.createElement('canvas'); e.width = B; e.height = H;
+      const ex = e.getContext('2d'); ex.drawImage(bild, 0, 0);
+      const g = ex.createLinearGradient(0, H - bl, 0, H);
+      g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      // ein einziges Rechteck: destination-in löscht alles außerhalb dessen, was gezeichnet wird
+      ex.globalCompositeOperation = 'destination-in'; ex.fillStyle = g;
+      ex.fillRect(0, 0, B, H);
+      x.drawImage(e, 0, y0[k]);
+    } else x.drawImage(bild, 0, y0[k]);
+  });
+  return { bild: c, hoehe: gesamt * F, lagen: buehnen.map((bu, k) => ({ oben: y0[k] * F, F })) };
+}
+
+function zeichne() {
+  const breite = Math.round(rahmen.clientWidth) || 390;
+  lage = stapeln(breite, Math.min(3, Math.max(2, Math.round(devicePixelRatio || 1))));
+  garten.replaceChildren(lage.bild);
+  garten.style.height = lage.hoehe + 'px';
+  const jetzt = NOETIG.find((id) => !geschafft.has(id));
+  buehnen.forEach((bu, k) => {
+    const { oben, F } = lage.lagen[k];
+    const s = document.createElement('div');
+    s.className = 'schild'; s.style.top = oben + (k === buehnen.length - 1 ? 12 : (BEREICHE[k].ueber || 0) * F + 30) + 'px';
+    s.textContent = `${bu.daten.nr}  ${BEREICHE[k].ort}`;
+    garten.append(s);
+    for (const o of bu.orte) {
+      const b = document.createElement('button');
+      const z = geschafft.has(o.id) ? 'geschafft' : o.id === jetzt ? 'aktuell' : 'offen';
+      b.className = `station ${z}${o.id === gewaehlt ? ' gewaehlt' : ''}`;
+      b.style.left = o.x * F + 'px'; b.style.top = oben + o.y * F + 'px';
+      b.setAttribute('aria-label', `${TITEL[o.id]}, ${{ geschafft: 'geschafft', aktuell: 'als Nächstes', offen: 'noch offen' }[z]}`);
+      b.onclick = () => { gewaehlt = o.id; auskunft(o.id); zeichne(); };
+      garten.append(b);
+    }
+  });
+  $('beete').innerHTML = buehnen.map((bu, k) => `<li class="kopfzeile">${bu.daten.nr}  ${BEREICHE[k].ort}</li>` + bu.daten.beete.map((x) => {
+    const st = stufe(x, geschafft);
+    const frei = x.freiwillig.length ? `, ${x.freiwillig.filter((id) => geschafft.has(id)).length} von ${x.freiwillig.length} freiwilligen` : ', keine freiwilligen';
+    return `<li><span>${x.name}</span><span class="station-name">${TITEL[x.station]}${frei}</span><span class="stufe s${st}">${STUFE[st]}</span></li>`;
+  }).join('')).join('');
+}
+function auskunft(id) {
+  const x = buehnen.flatMap((bu) => bu.daten.beete).find((q) => q.station === id), s = stufe(x, geschafft);
+  const rest = x.freiwillig.filter((f) => !geschafft.has(f)).length;
+  const weiter = s === 0 ? 'Nach dieser Station treibt es aus.' : s === 2 ? 'Es ist voll.' : `Es ist voll, wenn noch ${rest === 1 ? 'eine freiwillige Station' : rest + ' freiwillige Stationen'} dazukommen.`;
+  $('auskunft').textContent = `${TITEL[id]}: ${x.name}, jetzt ${STUFE[s]}. ${weiter}`;
+}
+// zur Station, die als Nächstes dran ist (oder ganz nach unten)
+function zuMir() {
+  const jetzt = NOETIG.find((id) => !geschafft.has(id));
+  let ziel = garten.scrollHeight;
+  buehnen.forEach((bu, k) => { const o = bu.orte.find((q) => q.id === jetzt); if (o) ziel = lage.lagen[k].oben + o.y * lage.lagen[k].F - rahmen.clientHeight * 0.6; });
+  rahmen.scrollTop = ziel;
+}
+function setze(ids, knopf) {
+  geschafft = new Set(ids);
+  regler.value = ids.length;
+  document.querySelectorAll('#staende button').forEach((b) => b.setAttribute('aria-pressed', String(b === knopf)));
+  $('regler-text').textContent = `${ids.length} von ${REIHE.length} Stationen geschafft`;
+  zeichne();
+  zuMir();
+  if (gewaehlt) auskunft(gewaehlt);
+}
+regler.max = REIHE.length;
+STAENDE.forEach(([name, ids]) => {
+  const b = document.createElement('button');
+  b.textContent = name; b.setAttribute('aria-pressed', 'false');
+  b.onclick = () => setze(ids, b);
+  $('staende').append(b);
+});
+let warte;
+regler.oninput = () => { clearTimeout(warte); warte = setTimeout(() => setze(REIHE.slice(0, +regler.value), null), 80); };
+let breiteVorher = 0;
+new ResizeObserver(() => { const w = Math.round(rahmen.clientWidth); if (w !== breiteVorher) { breiteVorher = w; zeichne(); } }).observe(rahmen);
+setze(STAENDE[3][1], $('staende').children[3]);
+window.bereiche = { buehnen, lage: () => lage };
+</script>

@@ -1,0 +1,241 @@
+{
+ "_hinweis": "Bereich 2 nach der Leitidee (OPTIK.md, Steckbrief „Gemüsegarten“), Phase 4. Vorschlag von Claude, 01.12.2026, nach demselben Weg wie die Obstwiese (Daniel zur zweiten Fassung: „Ja, weiter“). voll.webp ist unverändert garten/entwurf/steckbrief/02-voll und gilt für alle Beete. Je Beet frisch und jung als einzelne Bearbeitung des Probebilds (Qwen-Image-Edit, Seed 42), eingepasst mit garten/werkstatt/einpassen.py (mit Erdabgleich). Die jungen Kohlköpfe malte die KI dreimal ins falsche Beet, deshalb aus einem Ausschnitt nur dieses Beets (garten/entwurf/ausschnitt/02-rotkohl.webp). Das Anzuchtbeet oben links gehört zur Kulisse. Der Weg ist gestampfte Erde, deshalb weg.sand.",
+ "id": "gemuesegarten",
+ "nr": 2,
+ "titel": "Schlag und Takt",
+ "ort": "Gemüsegarten",
+ "groesse": [
+  1024,
+  1536
+ ],
+ "grund": "frisch.webp",
+ "weg": {
+  "stationenZwischen": [
+   1300,
+   250
+  ],
+  "suchenAb": 150,
+  "sand": {
+   "r": [
+    175,
+    230
+   ],
+   "g": [
+    130,
+    185
+   ],
+   "b": [
+    70,
+    130
+   ],
+   "rg": [
+    28,
+    60
+   ]
+  }
+ },
+ "stationen": [
+  "st-schlag",
+  "st-werte",
+  "st-welcher",
+  "st-ergaenzen",
+  "st-erkennen",
+  "st-klopfen",
+  "st-abschluss"
+ ],
+ "steine": [
+  "trittstein-1",
+  "trittstein-2",
+  "trittstein-3"
+ ],
+ "beete": [
+  {
+   "station": "st-schlag",
+   "freiwillig": [
+    "st-schlag-ohne-klick"
+   ],
+   "name": "Bohnenstangen",
+   "jung": "bohnen-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     0,
+     995
+    ],
+    [
+     420,
+     995
+    ],
+    [
+     420,
+     1440
+    ],
+    [
+     0,
+     1440
+    ]
+   ]
+  },
+  {
+   "station": "st-werte",
+   "freiwillig": [
+    "st-werte-namen"
+   ],
+   "name": "Erbsen",
+   "jung": "erbsen-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     600,
+     1015
+    ],
+    [
+     1024,
+     1015
+    ],
+    [
+     1024,
+     1440
+    ],
+    [
+     600,
+     1440
+    ]
+   ]
+  },
+  {
+   "station": "st-welcher",
+   "freiwillig": [
+    "st-welcher-zwei-takte"
+   ],
+   "name": "Kohl und Salat",
+   "jung": "kohl-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     20,
+     670
+    ],
+    [
+     432,
+     670
+    ],
+    [
+     432,
+     995
+    ],
+    [
+     20,
+     995
+    ]
+   ]
+  },
+  {
+   "station": "st-ergaenzen",
+   "freiwillig": [
+    "st-ergaenzen-finden"
+   ],
+   "name": "Möhren",
+   "jung": "moehren-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     585,
+     655
+    ],
+    [
+     995,
+     655
+    ],
+    [
+     995,
+     990
+    ],
+    [
+     585,
+     990
+    ]
+   ]
+  },
+  {
+   "station": "st-erkennen",
+   "freiwillig": [
+    "st-erkennen-pausen",
+    "st-erkennen-zwei-takte"
+   ],
+   "name": "Rotkohl und Weißkohl im Wechsel",
+   "jung": "rotkohl-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     575,
+     398
+    ],
+    [
+     950,
+     398
+    ],
+    [
+     950,
+     652
+    ],
+    [
+     575,
+     652
+    ]
+   ]
+  },
+  {
+   "station": "st-klopfen",
+   "freiwillig": [
+    "st-klopfen-zwei-takte",
+    "st-klopfen-ohne-klick"
+   ],
+   "name": "Lauch und Zwiebeln",
+   "jung": "lauch-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     70,
+     395
+    ],
+    [
+     445,
+     395
+    ],
+    [
+     445,
+     660
+    ],
+    [
+     70,
+     660
+    ]
+   ]
+  },
+  {
+   "station": "st-abschluss",
+   "freiwillig": [],
+   "name": "Kürbisse",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     575,
+     200
+    ],
+    [
+     905,
+     200
+    ],
+    [
+     905,
+     400
+    ],
+    [
+     575,
+     400
+    ]
+   ]
+  }
+ ]
+}

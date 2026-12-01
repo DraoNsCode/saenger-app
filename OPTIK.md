@@ -461,6 +461,20 @@ Nach Daniels „Passt, weiter“ zu „Abzeichen in Worten“ beginnt Phase 4 mi
 
 Offen: Daniels Vergleich der zweiten Fassung mit dem Idealbild und den Worten.
 
+## Bereich für Bereich (Phase 4, Vorschlag, ab 01.12.2026)
+
+Daniel zur zweiten Fassung der Obstwiese: „Ja, weiter.“ Die Bereiche entstehen jetzt nacheinander nach diesem Muster. Probeseite mit allen fertigen Bereichen als ein Weg: [geruest/garten-bereiche.html](geruest/garten-bereiche.html).
+
+**Bereich 2, Gemüsegarten** (`garten/buehne/gemuesegarten/`): Das Probebild aus dem Steckbrief ist unverändert der volle Garten. Sieben Parzellen haben frisch und jung, die Kürbisse nur frisch. Das Anzuchtbeet oben links gehört zur Kulisse. Acht Bilder, zusammen 1,6 MB.
+
+- Das Werkzeug `einpassen.py` misst die Farbe jetzt an einem breiteren Rand (120 statt 50 Pixel) und gleicht danach die Erde jeder Zone an die Erde des Probebilds an (`"erde": true`). Ohne das wurde das leere Kürbisbeet grau, weil Schubkarre und Zaun am schmalen Rand die Farbe verfälschten. Die Obstwiese ist noch mit der ersten Fassung des Werkzeugs eingepasst, so wie Daniel sie gesehen hat.
+- Die jungen Kohlköpfe malte die KI dreimal ins falsche Beet, auch wenn das Beet über seine Nachbarn benannt war. Geholfen hat, nur einen Ausschnitt mit diesem einen Beet zu bearbeiten (`garten/entwurf/ausschnitt/02-rotkohl.webp`) und das Ergebnis an seine Stelle zu setzen.
+- Der Weg ist gestampfte Erde. Die Wegsuche bekommt deshalb ihre eigene Sandfarbe (`weg.sand`).
+
+**Übergang zwischen zwei Bereichen:** Der obere Bereich liegt über dem unteren und blendet unten aus. Gemüsegarten über Obstwiese: 180 Pixel Überlappung, 140 Pixel Blende, bei 1024 Pixeln Bildbreite. Sein Erdweg mündet so in die Lücke der Weißdornhecke, jede Seite behält ihre Grenze aus dem Steckbrief. Kein Streifen dazwischen, keine Mauer mit Bogen mehr. Noch roh: Die Kronen der Hecke werden nach oben blass, der Weg trifft die Lücke etwas links von ihrer Mitte. Gebaut ist das in der Probeseite, noch nicht in `garten/buehne.js`.
+
+Offen: Daniels Rückmeldung zu Gemüsegarten und Übergang. Danach Bereich 3 bis 11 und die Kapelle.
+
 ## Wie es weitergeht (Vorschlag)
 
-Für die ganze App ist B gewählt und beschrieben, Daniel: „Passt, weiter.“ Die Abzeichen sind als Gartenscheune gewählt und in Worten beschrieben. Daniel zu „Abzeichen in Worten“: „Passt, weiter.“ Damit ist Phase 3 beschrieben. Phase 4 hat mit der Stichprobe begonnen (oben). Nach Daniels Rückmeldung: die übrigen Bereiche nach demselben Muster, dann Kapelle, Übergänge, Fundstücke und die Ansichten der App.
+Für die ganze App ist B gewählt und beschrieben, Daniel: „Passt, weiter.“ Die Abzeichen sind als Gartenscheune gewählt und in Worten beschrieben. Daniel zu „Abzeichen in Worten“: „Passt, weiter.“ Damit ist Phase 3 beschrieben. Phase 4 hat mit der Stichprobe begonnen, Daniel hat ihre zweite Fassung angenommen („Ja, weiter“). Bereich 2 und der erste Übergang liegen vor (oben, „Bereich für Bereich“). Danach: Bereich 3 bis 11, Kapelle, Fundstücke und die Ansichten der App.
