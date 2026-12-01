@@ -323,6 +323,7 @@ Chorlieder anhören und Zettel-Lieder (28.11.2026, abends):
 - Wie umgesetzt wird, steht als Claudes Annahme in README.md unter „Stand“ (wie am 27.11.2026: Daniel korrigiert, falls nötig).
 - Werkzeuge, die für die Arbeit nötig sind (etwa Node.js), installiert Claude ohne eigene Rückfrage. Tests laufen nur, wenn sie wirklich nötig und sinnvoll sind (Daniel, 29.11.2026: „Das ist übervorsichtig und verschwenderisch. Wenn du es für nötig hältst, installiere, aber führe den Test nur durch, wenn wirklich nötig und sinnvoll“).
 - Nach dem Test von Anhören und Zettel-Liedern (29.11.2026): „habe getestet. passt“. Die Klangfassungen von R 28 und ZD 2 gelten damit als geprüft. Die Annahmen zur Umsetzung (README.md, „Stand“) bleiben Claudes Wahl, haben aber Daniels Test bestanden.
+- R 45 „Я знаю Господа“: Auf die Frage, wer die einzelne Linie im Violinschlüssel in Takt 6–9 und 24–29 singt (nur Soprane oder alle Frauen): „Alle Frauen“ (01.12.2026). Claude hat das auf die Phrasenenden in Takt 10 und 30 ausgedehnt.
 
 ## Optik in Worten (29.11.2026, Phase 3, Baustein B)
 
