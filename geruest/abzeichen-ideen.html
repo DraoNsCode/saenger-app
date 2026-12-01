@@ -1,0 +1,247 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Abzeichen im Klostergarten</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=EB+Garamond:wght@500;600&display=swap">
+<style>
+/* Bildprobe (Vorschlag von Claude, 01.12.2026, nicht entschieden): Phase 3, Schritt „Abzeichen“.
+   Drei Ideen, je als nachgebaute Abzeichen-Ansicht in der Farbwelt B (OPTIK.md, „Richtung B in Worten“).
+   Bilder in garten/entwurf/abzeichen/, Eingaben in garten/entwurf/entwurf.json. Die Bedingungen der Abzeichen fasst Baustein F neu,
+   hier geht es nur um Ort, Aussehen und Stufen. Seite in der Gestaltung der übrigen Probeseiten, die Handys in den Farben von B. */
+:root {
+  --papier: #eef0ea; --blatt: #fbfcf8; --tinte: #1d2219; --leise: #5b6353; --linie: #c9cfc0;
+  --moos: #3f5a2a; --moos-text: #fbfcf8;
+  --titel: "EB Garamond", Garamond, "Times New Roman", serif;
+  --text: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  /* Farben von B für die nachgebauten Handys, in beiden Hell-Dunkel-Einstellungen gleich wie in der App */
+  --b-papier: #eef0e5; --b-blatt: #fbfbf5; --b-tinte: #262b1e; --b-tinte2: #545c45; --b-tinte3: #666d58; --b-linie: #d6dbc6; --b-moos: #3f5a2a;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --papier: #171b15; --blatt: #20251d; --tinte: #e7eae1; --leise: #a5ad9b; --linie: #3a4234;
+  --moos: #a9c48a; --moos-text: #171b15; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --papier: #171b15; --blatt: #20251d; --tinte: #e7eae1; --leise: #a5ad9b; --linie: #3a4234;
+  --moos: #a9c48a; --moos-text: #171b15; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papier); color: var(--tinte); font: 16px/1.5 var(--text); }
+.rand { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; max-width: 1300px; margin: 0 auto; display: grid; gap: 32px; }
+h1, h2, h3 { font-family: var(--titel); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(30px, 5vw, 44px); }
+h2 { font-size: 26px; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--leise); font-weight: 700; }
+.kopf { display: grid; gap: 10px; }
+button, textarea { font: inherit; color: var(--tinte); }
+button { min-height: 44px; padding: 0 16px; border: 1px solid var(--linie); background: var(--blatt); border-radius: 22px; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--moos); color: var(--moos-text); border-color: var(--moos); }
+button:focus-visible, textarea:focus-visible { outline: 3px solid var(--moos); outline-offset: 2px; }
+
+.umschalter { display: none; gap: 6px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3; padding-block: 8px; background: var(--papier); }
+.ideen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.idee { display: grid; gap: 12px; min-width: 0; }
+.idee .buchstabe { font-family: var(--titel); font-size: 34px; line-height: 1; color: var(--moos); }
+.idee ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; font-size: 15px; }
+@media (max-width: 900px) {
+  .ideen { grid-template-columns: minmax(0, 1fr); }
+  .umschalter { display: flex; }
+  .idee:not(.an) { display: none; }
+}
+
+/* Nachgebautes Handy in der Farbwelt B */
+.handy { width: 100%; max-width: 390px; border-radius: 18px; overflow: hidden; border: 1px solid var(--linie); background: var(--b-papier); color: var(--b-tinte); font-size: 15px; display: flex; flex-direction: column; }
+.handy .streifen { height: 120px; background-position: center 40%; background-size: cover; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
+.handy .innen { padding: 0 16px 18px; display: grid; gap: 12px; margin-top: -10px; }
+.handy h3 { font-family: var(--titel); font-size: 30px; color: var(--b-tinte); }
+.handy h4 { font-family: var(--titel); font-weight: 600; font-size: 19px; margin: 4px 0 0; }
+.handy .unter { color: var(--b-tinte2); font-size: 14px; margin-top: -8px; }
+.handy .leise { color: var(--b-tinte3); font-size: 13px; }
+.handy .reiter { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--b-linie); background: var(--b-blatt); font-size: 12px; color: var(--b-tinte3); text-align: center; }
+.handy .reiter span { padding: 14px 0 12px; }
+.handy .reiter .an { color: var(--b-moos); font-weight: 700; box-shadow: inset 0 3px 0 var(--b-moos); }
+.karte { background: var(--b-blatt); border-radius: 12px; padding: 12px; box-shadow: 0 1px 2px rgba(38, 43, 30, 0.08), 0 4px 14px rgba(38, 43, 30, 0.07); display: flex; gap: 12px; align-items: center; }
+.karte b { display: block; font-size: 15px; }
+.karte .klein { width: 56px; height: 56px; flex: 0 0 56px; border-radius: 10px; background-repeat: no-repeat; }
+
+.regal { width: 100%; height: auto; aspect-ratio: 1; border-radius: 10px; display: block; }
+.siegel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; text-align: center; font-size: 12px; color: var(--b-tinte2); }
+.siegel img, .siegel .leer { width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; display: block; mix-blend-mode: multiply; }
+.siegel .leer { border: 2px dashed var(--b-linie); background: transparent; width: 78%; margin: 11%; }
+.seiten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.seite-k { position: relative; aspect-ratio: 372 / 527; border-radius: 4px; overflow: hidden; box-shadow: 0 1px 3px rgba(38, 43, 30, 0.25); }
+.seite-k img { width: 100%; height: 100%; display: block; }
+.seite-k .etikett { position: absolute; right: 9%; bottom: 6.5%; width: 29%; height: 12%; display: grid; place-items: center; text-align: center; font: 600 11px/1.1 var(--titel); color: #3b3324; }
+.seite-k.leer { border: 2px dashed var(--b-linie); box-shadow: none; display: grid; place-items: center; color: var(--b-tinte3); font-size: 12px; }
+
+.antwort { display: grid; gap: 14px; max-width: 760px; }
+.frage { display: grid; gap: 6px; }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 6px; }
+textarea { width: 100%; min-height: 96px; padding: 10px 12px; border: 1px solid var(--linie); border-radius: 8px; background: var(--blatt); resize: vertical; }
+.kopieren { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.kopieren .primaer { background: var(--moos); color: var(--moos-text); border-color: var(--moos); font-weight: 700; }
+#gemeldet { color: var(--leise); font-size: 14px; }
+</style>
+
+<div class="rand">
+  <header class="kopf">
+    <span class="eyebrow">Phase 3, Abzeichen · Bildprobe, nichts entschieden</span>
+    <h1>Wo liegen die Abzeichen, und wie sehen sie aus?</h1>
+    <p>Heute gibt es vier Gruppen: Themen (Bronze, Silber, Gold), Etappe geschafft und „Am Ziel“, Übungstage und Runden ohne Fehler. Welche Abzeichen es künftig gibt und wofür, fasst Baustein F neu. Hier geht es nur um Ort, Aussehen und Stufen.</p>
+    <p>Jede Idee ist als Abzeichen-Ansicht in der Farbwelt B nachgebaut, mit drei erreichten Abzeichen. Darunter steht die Karte, die nach einer Runde erscheint.</p>
+  </header>
+
+  <div class="umschalter" role="group" aria-label="Idee zeigen">
+    <button type="button" id="zeige-a" data-zeige="a">A</button>
+    <button type="button" id="zeige-b" data-zeige="b" aria-pressed="true">B</button>
+    <button type="button" id="zeige-c" data-zeige="c">C</button>
+  </div>
+
+  <div class="ideen">
+    <section class="idee" data-i="a" aria-labelledby="t-a">
+      <span class="buchstabe">A</span>
+      <h2 id="t-a">Gartenscheune mit Fundstücken</h2>
+      <p>Dein Gedanke vom 19.11.2026. Der Reiter zeigt das Innere einer Gartenscheune. Jedes Abzeichen ist ein Fundstück aus dem Garten auf einem Regalbrett.</p>
+      <ul>
+        <li>Je Bereich ein Fundstück: Honig aus der Obstwiese, ein Kürbis, ein Kräuterbund, Kirschen, eine Sonnenblume, Trauben, am Ziel die Glocke.</li>
+        <li>Noch nicht Gefundenes ist ein leerer Platz.</li>
+        <li>Stufen: Es kommt mehr dazu, etwa ein, zwei, drei Gläser Honig.</li>
+        <li>Am stimmungsvollsten. Aber ein Bild mit allen Fundstücken an festen Plätzen ist aufwendig, und neue Abzeichen brauchen ein neues Bild.</li>
+      </ul>
+      <div class="handy" aria-label="Nachgebaute Ansicht, Idee A">
+        <div class="streifen"></div>
+        <div class="innen">
+          <h3>Abzeichen</h3>
+          <p class="unter">7 von 52 gefunden</p>
+          <img class="regal" data-bild="a-scheune" alt="Regale in der Gartenscheune mit Fundstücken" width="1024" height="1024">
+          <p class="leise">Tippe auf ein Fundstück, um zu sehen, wofür es steht.</p>
+        </div>
+        <div class="reiter"><span>Weg</span><span>Themen</span><span class="an">Abzeichen</span><span>Üben</span></div>
+      </div>
+      <div class="karte"><span class="klein" data-ausschnitt="honig"></span><span><b>Neues Fundstück</b>Ein Glas Honig aus der Obstwiese, Etappe 1 geschafft</span></div>
+    </section>
+
+    <section class="idee an" data-i="b" aria-labelledby="t-b">
+      <span class="buchstabe">B</span>
+      <h2 id="t-b">Gemalte Siegel</h2>
+      <p>Runde Plaketten im Stil des Gartens. Jedes zeigt das Motiv seines Bereichs, etwa die Tulpe der Obstwiese oder die Trauben des Weinbergs.</p>
+      <ul>
+        <li>Stufen erkennt man am Rand: Holz, Silber, Gold.</li>
+        <li>Klar, klein und überall gleich: in der Liste, auf der Karte nach der Runde, später vielleicht im Garten.</li>
+        <li>Ein Siegel ist ein eigenes kleines Bild, neue Abzeichen sind einfach.</li>
+        <li>Am wenigsten eigen, so sehen Abzeichen in vielen Apps aus.</li>
+      </ul>
+      <div class="handy" aria-label="Nachgebaute Ansicht, Idee B">
+        <div class="streifen"></div>
+        <div class="innen">
+          <h3>Abzeichen</h3>
+          <p class="unter">3 von 52 erreicht</p>
+          <h4>Etappen</h4>
+          <div class="siegel">
+            <span><img data-bild="b-tulpe-holz" alt="" width="400" height="400">Obstwiese<br>Holz</span>
+            <span><img data-bild="b-kirschen-silber" alt="" width="400" height="400">Kirschgarten<br>Silber</span>
+            <span><img data-bild="b-trauben-gold" alt="" width="400" height="400">Weinberg<br>Gold</span>
+            <span><i class="leer"></i>Teich</span>
+            <span><i class="leer"></i>Kreuzgang</span>
+            <span><i class="leer"></i>Kapelle</span>
+          </div>
+        </div>
+        <div class="reiter"><span>Weg</span><span>Themen</span><span class="an">Abzeichen</span><span>Üben</span></div>
+      </div>
+      <div class="karte"><span class="klein" data-ausschnitt="siegel"></span><span><b>Neues Siegel</b>Obstwiese in Holz, Etappe 1 geschafft</span></div>
+    </section>
+
+    <section class="idee" data-i="c" aria-labelledby="t-c">
+      <span class="buchstabe">C</span>
+      <h2 id="t-c">Herbarium</h2>
+      <p>Ein Kräuterbuch des Klosters. Jedes Abzeichen ist eine Seite mit einer gepressten Pflanze aus dem Beet der Station, mit Etikett.</p>
+      <ul>
+        <li>Die Pflanzen kommen aus den Steckbriefen, der Garten füllt so ein Buch.</li>
+        <li>Noch leere Seiten sind gestrichelt.</li>
+        <li>Stufen: Die Pflanze wird vollständiger, etwa Knospe, Blüte, Frucht.</li>
+        <li>Ruhig und edel, passt zum Kloster. Die Seiten brauchen mehr Platz als Siegel.</li>
+      </ul>
+      <div class="handy" aria-label="Nachgebaute Ansicht, Idee C">
+        <div class="streifen"></div>
+        <div class="innen">
+          <h3>Abzeichen</h3>
+          <p class="unter">3 von 52 Seiten</p>
+          <div class="seiten">
+            <div class="seite-k"><img data-bild="c-tulpe" alt="Gepresste Tulpe" width="372" height="527"><span class="etikett">Tulpe<br>Etappe 1</span></div>
+            <div class="seite-k"><img data-bild="c-salbei" alt="Gepresster Salbei" width="372" height="527"><span class="etikett">Salbei<br>Etappe 3</span></div>
+            <div class="seite-k"><img data-bild="c-kirschen" alt="Gepresster Kirschzweig" width="372" height="527"><span class="etikett">Kirschen<br>Etappe 4</span></div>
+            <div class="seite-k leer">noch leer</div>
+          </div>
+        </div>
+        <div class="reiter"><span>Weg</span><span>Themen</span><span class="an">Abzeichen</span><span>Üben</span></div>
+      </div>
+      <div class="karte"><span class="klein" data-ausschnitt="seite"></span><span><b>Neue Seite im Kräuterbuch</b>Tulpe, Etappe 1 geschafft</span></div>
+    </section>
+  </div>
+
+  <section class="antwort" aria-labelledby="t-antwort">
+    <h2 id="t-antwort">Deine Antwort</h2>
+    <p>Meine Einschätzung: C. Es führt den Garten am schönsten weiter, die Pflanzen gibt es schon, und Knospe, Blüte, Frucht passt zum Wachsen der Beete. B ist die sichere Wahl, A die stimmungsvollste, aber aufwendigste.</p>
+    <div class="frage">
+      <span>Welche Idee?</span>
+      <div class="knoepfe" data-frage="wahl">
+        <button type="button" id="w-a" data-wert="A">A</button>
+        <button type="button" id="w-b" data-wert="B">B</button>
+        <button type="button" id="w-c" data-wert="C">C</button>
+        <button type="button" id="w-m" data-wert="gemischt">gemischt</button>
+      </div>
+    </div>
+    <label class="frage" for="notiz">Anmerkungen
+      <textarea id="notiz" placeholder="z. B. C, aber Stufen lieber wie bei B"></textarea>
+    </label>
+    <label class="frage" for="ergebnis">Zum Einfügen in den Chat
+      <textarea id="ergebnis" readonly></textarea>
+    </label>
+    <div class="kopieren">
+      <button type="button" class="primaer" id="kopiere">Antwort kopieren</button>
+      <span id="gemeldet" role="status"></span>
+    </div>
+  </section>
+</div>
+
+<script>
+// Im Repository liegt die Seite in geruest/, als veröffentlichte Seite liegen die Bilder neben ihr.
+const W = location.pathname.includes('/geruest/') ? '../' : '';
+const A = W + 'garten/entwurf/abzeichen/';
+document.querySelectorAll('[data-bild]').forEach((img) => { img.src = A + img.dataset.bild + '.webp'; });
+document.querySelectorAll('.streifen').forEach((s) => { s.style.backgroundImage = `url("${W}garten/entwurf/steckbrief/12b-voll.webp")`; });
+const aus = {
+  honig: `url("${A}a-scheune.webp") -60px -96px / 300px auto`,
+  siegel: `url("${A}b-tulpe-holz.webp") center / cover`,
+  seite: `url("${A}c-tulpe.webp") center 30% / 140% auto`,
+};
+document.querySelectorAll('[data-ausschnitt]').forEach((el) => { el.style.background = aus[el.dataset.ausschnitt]; el.style.backgroundRepeat = 'no-repeat'; });
+
+const stand = { zeige: 'b', wahl: null, notiz: '' };
+try { Object.assign(stand, JSON.parse(localStorage.getItem('abzeichen-ideen') || '{}')); } catch (e) { /* ohne Speicher weiter */ }
+const merke = () => { try { localStorage.setItem('abzeichen-ideen', JSON.stringify(stand)); } catch (e) { /* egal */ } };
+function zeigeStand() {
+  for (const el of document.querySelectorAll('.idee')) el.classList.toggle('an', el.dataset.i === stand.zeige);
+  for (const k of document.querySelectorAll('[data-zeige]')) k.setAttribute('aria-pressed', String(k.dataset.zeige === stand.zeige));
+  for (const k of document.querySelectorAll('[data-frage] button')) k.setAttribute('aria-pressed', String(k.dataset.wert === stand.wahl));
+  document.getElementById('notiz').value = stand.notiz || '';
+  const zeilen = ['Abzeichen:', `Idee: ${stand.wahl || 'offen'}`];
+  if (stand.notiz.trim()) zeilen.push('Anmerkungen: ' + stand.notiz.trim());
+  document.getElementById('ergebnis').value = zeilen.join('\n');
+}
+document.addEventListener('click', (e) => {
+  const k = e.target.closest('button');
+  if (!k) return;
+  if (k.dataset.zeige) stand.zeige = k.dataset.zeige;
+  else if (k.closest('[data-frage]')) stand.wahl = stand.wahl === k.dataset.wert ? null : k.dataset.wert;
+  else if (k.id === 'kopiere') { kopiere(); return; }
+  else return;
+  merke(); zeigeStand();
+});
+document.getElementById('notiz').addEventListener('input', (e) => { stand.notiz = e.target.value; merke(); zeigeStand(); });
+async function kopiere() {
+  const feld = document.getElementById('ergebnis'), meldung = document.getElementById('gemeldet');
+  try { await navigator.clipboard.writeText(feld.value); meldung.textContent = 'Kopiert. Jetzt im Chat einfügen.'; }
+  catch (e) { feld.focus(); feld.select(); meldung.textContent = 'Markiert. Mit Strg+C oder lange tippen kopieren.'; }
+}
+zeigeStand();
+</script>

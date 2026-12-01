@@ -398,6 +398,20 @@ Daniel hat B gewählt (ENTSCHEIDUNGEN.md, 01.12.2026). Hier steht, was B genau h
 
 **Dateigröße.** Die Probe nimmt für die Streifen das ganze Bild des Bereichs (100 bis 270 KB). In Phase 4 bekommt jeder Streifen einen eigenen kleinen Ausschnitt, etwa 30 KB.
 
+## Abzeichen (Schritt 4, Bildprobe 01.12.2026)
+
+Welche Abzeichen es gibt und wofür, fasst Baustein F neu (heute: Themen mit Bronze, Silber, Gold; Etappe geschafft und „Am Ziel“; Übungstage; Runden ohne Fehler). Hier geht es nur um Ort, Aussehen und Stufen. Bildprobe: [geruest/abzeichen-ideen.html](geruest/abzeichen-ideen.html), jede Idee als nachgebaute Abzeichen-Ansicht in der Farbwelt B. Bilder in `garten/entwurf/abzeichen/`.
+
+| Idee | Ort und Aussehen | Stufen | Vorteil | Nachteil |
+| --- | --- | --- | --- | --- |
+| A, Gartenscheune | Daniels Gedanke vom 19.11.2026: das Innere einer Gartenscheune, jedes Abzeichen ein Fundstück aus einem Bereich auf einem Regalbrett (Honig, Kürbis, Kräuterbund, Kirschen, Sonnenblume, Trauben, am Ziel die Glocke). Noch nicht Gefundenes ist ein leerer Platz. | es kommt mehr dazu, etwa ein, zwei, drei Gläser Honig | am stimmungsvollsten | ein Bild mit allen Fundstücken an festen Plätzen ist aufwendig, neue Abzeichen brauchen ein neues Bild |
+| B, gemalte Siegel | runde Plaketten mit dem Motiv des Bereichs | am Rand: Holz, Silber, Gold | klar, klein, überall gleich einsetzbar, neue Abzeichen sind einfach | am wenigsten eigen |
+| C, Herbarium | ein Kräuterbuch des Klosters, jedes Abzeichen eine Seite mit einer gepressten Pflanze aus dem Beet der Station und einem Etikett | die Pflanze wird vollständiger: Knospe, Blüte, Frucht | führt den Garten weiter, die Pflanzen gibt es schon in den Steckbriefen | Seiten brauchen mehr Platz als Siegel |
+
+**Meine Einschätzung:** C. Am schönsten weitergeführt, und Knospe, Blüte, Frucht passt zum Wachsen der Beete. B ist die sichere Wahl, A die stimmungsvollste, aber aufwendigste.
+
+**Bildprobe:** Die Siegel und die Herbariumseiten gelangen gleich im ersten Versuch. Bei der Scheune malte die KI zwei Kürbisse. Die Etiketten im Herbarium sind im Bild leer, die Schrift legt die App darüber.
+
 ## Wie es weitergeht (Vorschlag)
 
-Für die ganze App ist B gewählt und in Worten beschrieben, es fehlt Daniels Rückmeldung zu den Regeln. Danach die Abzeichen, dann beginnt Phase 4 mit einem fertigen Bereich.
+Für die ganze App ist B gewählt und beschrieben, Daniel: „Passt, weiter.“ Für die Abzeichen liegen drei Ideen als Bildprobe vor. Nach Daniels Wahl: die Abzeichen in Worten, dann beginnt Phase 4 mit einem fertigen Bereich.

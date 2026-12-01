@@ -164,5 +164,36 @@
    "aus": "12-kapelle-horizont (Gesamtbild)",
    "eingabe": "Make this hilltop festive, as when the goal is reached: the arched chapel door stands wide open and warm golden candle light glows inside the chapel and through its windows, the meadow beside the path is full of wildflowers in many colors, the old linden tree is in full bloom with pale yellow blossoms, the evening sky glows golden and rose. Keep everything else exactly the same: the chapel, the bell tower, the bench, the sandy path, the same positions, the same camera angle and the same gouache painting style."
   }
+ },
+ "abzeichen": {
+  "_hinweis": "Probebilder für die Abzeichen (Phase 3, 01.12.2026, Vorschlag). Z-Image-Turbo, Seed 42, 8 Schritte. Siegel auf 400 x 400 zugeschnitten, Herbariumseiten auf die Seite (372 x 527). Die Eingabe ist vollständig, ohne Vorlage.",
+  "a-scheune": {
+   "groesse": "1024x1024",
+   "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. Straight front view of the inside wall of a small wooden garden shed of a monastery, warm soft light. Three long plain wooden shelves run across a wall of warm brown wooden boards. On the shelves stand found objects from the garden, each one clearly apart from the others with empty space between them: a glass jar of golden honey, a small orange pumpkin, a tied bundle of fresh green herbs, a small woven basket of red cherries, a terracotta pot with one sunflower, a bunch of dark purple grapes on a small plate, a small brass bell. Several places on the shelves are still empty. Calm, uncluttered, no people, no animals, no text."
+  },
+  "b-tulpe-holz": {
+   "groesse": "1024x1024",
+   "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. One single round medal seen straight from the front, centered on a plain pale cream paper background: in the middle of the medal a small painted red tulip with two green leaves on a cream field, framed by a thick round rim of carved light brown wood. Simple clear shapes, plenty of empty background around the medal, no text, no letters, no numbers."
+  },
+  "b-kirschen-silber": {
+   "groesse": "1024x1024",
+   "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. One single round medal seen straight from the front, centered on a plain pale cream paper background: in the middle of the medal two painted ripe red cherries hanging in a pair from one stem with a green leaf, on a cream field, framed by a thick round rim of polished silver. Simple clear shapes, plenty of empty background around the medal, no text, no letters, no numbers."
+  },
+  "b-trauben-gold": {
+   "groesse": "1024x1024",
+   "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. One single round medal seen straight from the front, centered on a plain pale cream paper background: in the middle of the medal a painted bunch of dark purple grapes with a golden vine leaf, on a cream field, framed by a thick round rim of shining gold. Simple clear shapes, plenty of empty background around the medal, no text, no letters, no numbers."
+  },
+  "c-tulpe": {
+   "groesse": "864x1152",
+   "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. An old herbarium page of warm cream paper seen straight from the front: in the middle one pressed and dried red tulip with its stem and two long leaves, flat on the paper, held by two thin strips of paper tape. At the bottom right a small blank paper label with a thin border, with nothing written on it. Plenty of empty paper around the plant. Calm, plain, no text, no letters, no numbers."
+  },
+  "c-salbei": {
+   "groesse": "864x1152",
+   "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. An old herbarium page of warm cream paper seen straight from the front: in the middle one pressed and dried sprig of silver-green sage with soft oval leaves and a few small pale purple flowers, flat on the paper, held by two thin strips of paper tape. At the bottom right a small blank paper label with a thin border, with nothing written on it. Plenty of empty paper around the plant. Calm, plain, no text, no letters, no numbers."
+  },
+  "c-kirschen": {
+   "groesse": "864x1152",
+   "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. An old herbarium page of warm cream paper seen straight from the front: in the middle one pressed and dried small cherry twig with three green leaves and two dark red cherries hanging in a pair, flat on the paper, held by two thin strips of paper tape. At the bottom right a small blank paper label with a thin border, with nothing written on it. Plenty of empty paper around the plant. Calm, plain, no text, no letters, no numbers."
+  }
  }
 }
