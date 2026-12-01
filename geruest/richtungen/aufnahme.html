@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aufnahme einer Richtung</title>
+<!-- Hilfsseite für die Bildprobe (Phase 3, Schritt 3, Vorschlag von Claude, 01.12.2026). Lädt die echte App in einem Rahmen,
+     mit gespielter Anmeldung wie im Klick-Test, legt b.css oder c.css darüber und bringt die Ansicht in den gewünschten Zustand.
+     Aufruf: aufnahme.html?r=a|b|c&v=start|erklaerung|antwort|ueben. Die Bilder macht Chrome ohne Fenster (siehe OPTIK.md). -->
+<!-- Fest 390 x 844 (Handy): Chrome ohne Fenster wird nicht schmaler als etwa 500 Pixel -->
+<style>html, body { margin: 0; } iframe { border: 0; width: 390px; height: 844px; display: block; }</style>
+<iframe id="f" title="App"></iframe>
+<script>
+const p = new URLSearchParams(location.search), r = p.get('r') || 'a', v = p.get('v') || 'ueben';
+const basis = new URL('../../', location.href).href;
+localStorage.setItem('choristen-app/konto', JSON.stringify({ token: 'probe', erneuern: 'probe', bis: Date.now() + 864e5, email: 'probe@example.org' }));
+localStorage.setItem('choristen-app/v1', JSON.stringify(v === 'start' ? { version: 1 } : { version: 1, stimme: 'S' }));
+const ziel = { start: '#/weg', erklaerung: '#/station/nb-linie', antwort: '#/station/nb-linie', ueben: '#/ueben' }[v];
+const bild = { start: '01', erklaerung: '01', antwort: '01', ueben: '03' }[v];
+const warte = (ms) => new Promise((ok) => setTimeout(ok, ms));
+const f = document.getElementById('f');
+f.onload = async () => {
+  const d = f.contentDocument;
+  // Animationen aus, damit jede Aufnahme den fertigen Zustand zeigt (für alle Richtungen gleich)
+  const ruhe = d.createElement('style');
+  ruhe.textContent = '*, *::before, *::after { animation: none !important; transition: none !important; }';
+  d.head.append(ruhe);
+  if (r !== 'a') {
+    d.documentElement.style.setProperty('--grund', `url("${basis}garten/entwurf/steckbrief/${bild}-voll.webp")`);
+    const l = d.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = new URL(r + '.css', location.href).href;
+    d.head.append(l);
+  }
+  await warte(900);
+  if (v === 'antwort') {
+    [...d.querySelectorAll('button')].find((b) => /Los geht/.test(b.textContent))?.click();
+    await warte(700);
+    d.querySelector('.option')?.click();
+    await warte(900);
+  }
+  document.title = 'fertig';
+};
+f.src = basis + 'index.html' + ziel;
+</script>

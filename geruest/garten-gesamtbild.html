@@ -155,8 +155,8 @@ const BEREICHE = [
 // Im Repository liegt die Seite in geruest/, als veröffentlichte Seite liegen die Bilder neben ihr.
 const ORDNER = location.pathname.includes('/geruest/') ? '../garten/entwurf/' : 'garten/entwurf/';
 const URTEILE = [['passt', 'passt'], ['nein', 'passt nicht'], ['anders', 'anders']];
-const stand = { urteil: {}, leitidee: null, kapelle: 'A', methode: null, notiz: '' };
-try { Object.assign(stand, JSON.parse(localStorage.getItem('gesamtbild') || '{}')); } catch (e) { /* ohne Speicher weiter */ }
+const stand = { urteil: {}, leitidee: null, kapelle: 'B', methode: null, notiz: '' };
+try { Object.assign(stand, JSON.parse(localStorage.getItem('gesamtbild') || '{}')); stand.kapelle = 'B'; } catch (e) { /* ohne Speicher weiter */ }
 const merke = () => { try { localStorage.setItem('gesamtbild', JSON.stringify(stand)); } catch (e) { /* egal */ } };
 const kapellenBild = () => (stand.kapelle === 'B' ? '12-kapelle-horizont' : '12-kapelle');
 const bildVon = (b) => ORDNER + (b.nr === 12 ? kapellenBild() : b.bild) + '.webp';

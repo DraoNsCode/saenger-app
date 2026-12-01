@@ -84,7 +84,7 @@ Die Zahlen sind die nötigen Stationen von heute (`js/lernweg.js`). Die Etappen 
 
 1. ~~Passt die Leitidee: je Bereich eine andere Gartenart, unten Frühling, oben Weinlese, die Kapelle im Abendlicht?~~ Daniel, 29.11.2026: „Leitidee passt.“ (ENTSCHEIDUNGEN.md)
 2. Je Bereich: passt, passt nicht oder anders? Am einfachsten mit Nummern, etwa „passt: 1, 3, 7; anders: 5, weil …“. Noch offen, die Steckbriefe gehen bis dahin vom Vorschlag aus.
-3. Kapelle: A (von oben) oder B (vor dem Abendhimmel)? Noch offen.
+3. ~~Kapelle: A (von oben) oder B (vor dem Abendhimmel)?~~ Daniel, 01.12.2026: „B vor dem Himmel“.
 4. ~~Einverstanden mit „Worte mit Bildprobe“?~~ Die Wahl der Methode hat Daniel Claude überlassen (Auftrag vom 29.11.2026).
 
 ## Steckbriefe (Schritt 2)
@@ -317,7 +317,7 @@ Schatten und Sonne stehen für Moll und Dur.
 | vor dem Ziel | solange eine nötige Station offen ist | Tür geschlossen, schlichte Wiese, Linde grün ohne Blüten, etwas kühleres Licht |
 | Ziel erreicht | wenn alle nötigen Stationen aller Etappen geschafft sind (ENTSCHEIDUNGEN.md, 19.11.2026) | Tür offen, Kerzenlicht in der Kapelle und in den Fenstern, Blumenwiese am Weg, Linde in Blüte |
 
-- **Zwei Fassungen, noch offen:** **A** von oben wie der übrige Garten. **B** von der Seite vor dem Abendhimmel: Das bricht die Regel „schräg von oben“, ist aber ein deutlicher Abschluss. Oben im Bildlauf ist dann Himmel, der Garten hört sichtbar auf.
+- **Fassung:** Daniel hat am 01.12.2026 **B** gewählt: von der Seite vor dem Abendhimmel. Oben im Bildlauf ist Himmel, der Garten hört sichtbar auf. A (von oben wie der übrige Garten) ist verworfen.
 - **Gedanken, nicht entschieden:** Beim Erreichen des Ziels könnte die Glocke einmal klingen. Daniels Gedanke vom 19.11.2026, die Abzeichen in einem Schrank oder einer Gartenscheune zu zeigen, gehört zum Schritt „Abzeichen“. Die Kapelle oder die Bank unter der Linde wären dafür auch ein Ort.
 - **Anders als der Nachbar:** darunter der goldene Weinberg. Der einzige Bereich ohne Beete, das Ende des Weges.
 - **Eigene Prüfpunkte:** Auf dem Handy erkennt man, ob die Tür offen oder zu ist. Vorher und nachher unterscheiden sich auch ohne Farbe deutlich, durch Blumenwiese und Licht.
@@ -349,4 +349,4 @@ Stand des Codes am 01.12.2026. Diese Ansichten und Zustände braucht die Optik, 
 
 ## Wie es weitergeht (Vorschlag)
 
-Die Kapelle wartet auf die Wahl A oder B. Für die ganze App zeige ich als Nächstes die Richtungen A, B und C an echten Ansichten in Handygröße. Danach die Abzeichen, dann beginnt Phase 4 mit einem fertigen Bereich.
+Für die ganze App zeige ich als Nächstes die Richtungen A, B und C an echten Ansichten in Handygröße. Danach die Abzeichen, dann beginnt Phase 4 mit einem fertigen Bereich.

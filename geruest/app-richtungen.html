@@ -1,0 +1,178 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Garten und App: drei Richtungen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=EB+Garamond:wght@500;600&display=swap">
+<style>
+/* Bildprobe (Vorschlag von Claude, 01.12.2026, nicht entschieden): Phase 3, Schritt 3, die erste Frage zur ganzen App.
+   Echte Ansichten der App in Handygröße, je Richtung ein Stylesheet darübergelegt (geruest/richtungen/b.css, c.css),
+   aufgenommen mit geruest/richtungen/aufnahme.html. Beschreibung in OPTIK.md, „Die ganze App“.
+   Aufbau: am PC je Ansicht eine Zeile mit A, B und C nebeneinander; am Handy ein Umschalter, eine Richtung zur Zeit.
+   Gleiche Gestaltung wie geruest/garten-gesamtbild.html. */
+:root {
+  --papier: #eef0ea; --blatt: #fbfcf8; --tinte: #1d2219; --leise: #5b6353; --linie: #c9cfc0;
+  --moos: #3f5a2a; --moos-text: #fbfcf8;
+  --titel: "EB Garamond", Garamond, "Times New Roman", serif;
+  --text: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --papier: #171b15; --blatt: #20251d; --tinte: #e7eae1; --leise: #a5ad9b; --linie: #3a4234;
+  --moos: #a9c48a; --moos-text: #171b15; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --papier: #171b15; --blatt: #20251d; --tinte: #e7eae1; --leise: #a5ad9b; --linie: #3a4234;
+  --moos: #a9c48a; --moos-text: #171b15; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papier); color: var(--tinte); font: 16px/1.5 var(--text); }
+.rand { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; max-width: 1280px; margin: 0 auto; display: grid; gap: 36px; }
+h1, h2, h3 { font-family: var(--titel); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(30px, 5vw, 44px); }
+h2 { font-size: 26px; }
+h3 { font-size: 21px; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--leise); font-weight: 700; }
+.kopf { display: grid; gap: 10px; }
+button, textarea { font: inherit; color: var(--tinte); }
+button { min-height: 44px; padding: 0 16px; border: 1px solid var(--linie); background: var(--blatt); border-radius: 22px; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--moos); color: var(--moos-text); border-color: var(--moos); }
+button:focus-visible, textarea:focus-visible { outline: 3px solid var(--moos); outline-offset: 2px; }
+
+.spalten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.richtung { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.richtung .buchstabe { font-family: var(--titel); font-size: 34px; line-height: 1; color: var(--moos); }
+.richtung ul { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 3px; font-size: 15px; }
+.ansicht { display: grid; gap: 10px; }
+.ansicht .bilder { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.ansicht figure { margin: 0; display: grid; gap: 6px; justify-items: center; min-width: 0; }
+.ansicht img { display: block; width: 100%; max-width: 390px; height: auto; aspect-ratio: 390 / 844; border-radius: 14px; border: 1px solid var(--linie); background: var(--blatt); }
+.ansicht figcaption { font-size: 14px; color: var(--leise); }
+.umschalter { display: none; gap: 6px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3; padding-block: 8px; background: var(--papier); }
+
+@media (max-width: 820px) {
+  .spalten, .ansicht .bilder { grid-template-columns: minmax(0, 1fr); }
+  .umschalter { display: flex; }
+  [data-r]:not(.an) { display: none; }
+}
+
+.antwort { display: grid; gap: 14px; max-width: 760px; }
+.frage { display: grid; gap: 6px; }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 6px; }
+textarea { width: 100%; min-height: 96px; padding: 10px 12px; border: 1px solid var(--linie); border-radius: 8px; background: var(--blatt); resize: vertical; }
+.kopieren { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.kopieren .primaer { background: var(--moos); color: var(--moos-text); border-color: var(--moos); font-weight: 700; }
+#gemeldet { color: var(--leise); font-size: 14px; }
+</style>
+
+<div class="rand">
+  <header class="kopf">
+    <span class="eyebrow">Phase 3, Schritt 3 · Bildprobe, nichts entschieden</span>
+    <h1>Wie stark prägt der Garten die übrige App?</h1>
+    <p>Das sind echte Ansichten der App, so wie sie heute auf <code>main</code> laufen, in Handygröße. Für B und C liegt nur ein Stylesheet darüber, am Code der App hat sich nichts geändert. Der Weg selbst wird in allen drei Richtungen der Garten.</p>
+    <p>Der gemalte Grund kommt aus dem Bereich der Etappe: bei Start und Runde aus der Obstwiese, bei „Üben“ aus dem Kräutergarten. Die Fragen der Runde sind zufällig, deshalb steht einmal „Nicht ganz“ und zweimal „Richtig“.</p>
+  </header>
+
+  <div class="umschalter" role="group" aria-label="Richtung zeigen">
+    <button type="button" id="zeige-a" data-zeige="a">A</button>
+    <button type="button" id="zeige-b" data-zeige="b" aria-pressed="true">B</button>
+    <button type="button" id="zeige-c" data-zeige="c">C</button>
+  </div>
+
+  <section class="spalten" aria-label="Die drei Richtungen">
+    <div class="richtung" data-r="a">
+      <span class="buchstabe">A</span>
+      <h2>Garten nur im Weg</h2>
+      <p>Alles andere bleibt wie heute: kühles Blaugrau, Marineblau, weiße Karten.</p>
+      <ul><li>Am ruhigsten, Noten und Text am besten lesbar.</li><li>Kein Aufwand.</li><li>Neben dem bunten Garten wirkt die übrige App fremd, wie eine zweite App.</li></ul>
+    </div>
+    <div class="richtung" data-r="b">
+      <span class="buchstabe">B</span>
+      <h2>Garten als Farbwelt</h2>
+      <p>Warmes Papier, Moosgrün, Überschriften in der Bilderbuch-Schrift. Oben ein gemalter Streifen aus dem Bereich der Etappe.</p>
+      <ul><li>Garten und App gehören sichtbar zusammen.</li><li>Die Aufgaben bleiben so ruhig und lesbar wie in A.</li><li>Wenig Aufwand: Farben und Schrift einmal festlegen, die Bilder kommen aus dem Garten.</li></ul>
+    </div>
+    <div class="richtung" data-r="c">
+      <span class="buchstabe">C</span>
+      <h2>Ganz im Bilderbuch</h2>
+      <p>Jede Ansicht steht auf dem gemalten Bild ihres Bereichs. Text liegt auf Papierblättern, Knöpfe sehen aus wie Holzschilder.</p>
+      <ul><li>Die stärkste Wirkung, besonders beim Start.</li><li>Jeder Text braucht ein Papierblatt, sonst ist er nicht lesbar. Das Bild lenkt in der Runde mehr ab.</li><li>Mehr Aufwand und mehr Ladezeit: jede Ansicht lädt ein großes Bild, und jede neue Ansicht muss auf Lesbarkeit geprüft werden.</li></ul>
+    </div>
+  </section>
+
+  <div id="ansichten" style="display:grid;gap:40px"></div>
+
+  <section class="antwort" aria-labelledby="t-antwort">
+    <h2 id="t-antwort">Deine Antwort</h2>
+    <p>Meine Einschätzung ist B: Garten und App gehören zusammen, und die Übungen bleiben klar. Mischformen gehen auch, etwa B in den Runden und C beim Start.</p>
+    <div class="frage">
+      <span>Welche Richtung?</span>
+      <div class="knoepfe" data-frage="wahl">
+        <button type="button" id="w-a" data-wert="A">A</button>
+        <button type="button" id="w-b" data-wert="B">B</button>
+        <button type="button" id="w-c" data-wert="C">C</button>
+        <button type="button" id="w-misch" data-wert="gemischt">gemischt</button>
+      </div>
+    </div>
+    <label class="frage" for="notiz">Anmerkungen
+      <textarea id="notiz" placeholder="z. B. B, aber die Holzknöpfe aus C"></textarea>
+    </label>
+    <label class="frage" for="ergebnis">Zum Einfügen in den Chat
+      <textarea id="ergebnis" readonly></textarea>
+    </label>
+    <div class="kopieren">
+      <button type="button" class="primaer" id="kopiere">Antwort kopieren</button>
+      <span id="gemeldet" role="status"></span>
+    </div>
+  </section>
+</div>
+
+<script>
+const ANSICHTEN = [
+  ['start', 'Start', 'Das Erste, was man nach dem Anmelden sieht: die Stimme wählen.'],
+  ['erklaerung', 'Erklärung vor einer Station', 'Viel Text und ein Notenbild. Hier zeigt sich die Lesbarkeit.'],
+  ['antwort', 'Frage mit Rückmeldung', 'Das, was man am häufigsten sieht: Notenbild, zwei Antworten, unten die Rückmeldung.'],
+  ['ueben', 'Üben', 'Eine Ansicht ohne Garten, mit der Reiterleiste unten.'],
+];
+// Im Repository liegt die Seite in geruest/, als veröffentlichte Seite liegen die Bilder neben ihr.
+const ORDNER = (location.pathname.includes('/geruest/') ? '' : 'geruest/') + 'richtungen/bilder/';
+const ziel = document.getElementById('ansichten');
+for (const [id, titel, text] of ANSICHTEN) {
+  const s = document.createElement('section');
+  s.className = 'ansicht';
+  s.setAttribute('aria-labelledby', 't-' + id);
+  s.innerHTML = `<h3 id="t-${id}">${titel}</h3><p>${text}</p><div class="bilder">${'abc'.split('').map((r) => `
+    <figure data-r="${r}"><img src="${ORDNER}${r}-${id}.webp" alt="${titel}, Richtung ${r.toUpperCase()}" width="390" height="844" loading="lazy"><figcaption>${r.toUpperCase()}</figcaption></figure>`).join('')}</div>`;
+  ziel.append(s);
+}
+
+const stand = { zeige: 'b', wahl: null, notiz: '' };
+try { Object.assign(stand, JSON.parse(localStorage.getItem('app-richtungen') || '{}')); } catch (e) { /* ohne Speicher weiter */ }
+const merke = () => { try { localStorage.setItem('app-richtungen', JSON.stringify(stand)); } catch (e) { /* egal */ } };
+
+function zeigeStand() {
+  for (const el of document.querySelectorAll('[data-r]')) el.classList.toggle('an', el.dataset.r === stand.zeige);
+  for (const k of document.querySelectorAll('[data-zeige]')) k.setAttribute('aria-pressed', String(k.dataset.zeige === stand.zeige));
+  for (const k of document.querySelectorAll('[data-frage] button')) k.setAttribute('aria-pressed', String(k.dataset.wert === stand.wahl));
+  document.getElementById('notiz').value = stand.notiz || '';
+  const zeilen = ['Garten und App:', `Richtung: ${stand.wahl || 'offen'}`];
+  if (stand.notiz.trim()) zeilen.push('Anmerkungen: ' + stand.notiz.trim());
+  document.getElementById('ergebnis').value = zeilen.join('\n');
+}
+
+document.addEventListener('click', (e) => {
+  const k = e.target.closest('button');
+  if (!k) return;
+  if (k.dataset.zeige) stand.zeige = k.dataset.zeige;
+  else if (k.closest('[data-frage]')) stand.wahl = stand.wahl === k.dataset.wert ? null : k.dataset.wert;
+  else if (k.id === 'kopiere') { kopiere(); return; }
+  else return;
+  merke(); zeigeStand();
+});
+document.getElementById('notiz').addEventListener('input', (e) => { stand.notiz = e.target.value; merke(); zeigeStand(); });
+
+async function kopiere() {
+  const feld = document.getElementById('ergebnis'), meldung = document.getElementById('gemeldet');
+  try { await navigator.clipboard.writeText(feld.value); meldung.textContent = 'Kopiert. Jetzt im Chat einfügen.'; }
+  catch (e) { feld.focus(); feld.select(); meldung.textContent = 'Markiert. Mit Strg+C oder lange tippen kopieren.'; }
+}
+zeigeStand();
+</script>

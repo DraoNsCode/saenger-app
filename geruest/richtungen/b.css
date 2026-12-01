@@ -1,0 +1,74 @@
+/* Richtung B, „Garten als Farbwelt“ (Bildprobe für Phase 3, Schritt 3, Vorschlag von Claude, 01.12.2026, nicht entschieden).
+   Wird nur für die Probe über css/app.css gelegt (geruest/richtungen/aufnahme.html), nicht Teil der App.
+   Papier, Farben und Schrift aus dem gemalten Bilderbuch, dazu ein gemalter Streifen aus dem Bereich der Etappe.
+   Übungen und Noten bleiben auf hellem, ruhigem Grund. */
+:root {
+  --papier: #eef0e5;
+  --blatt: #fbfbf5;
+  --tinte: #262b1e;
+  --tinte-2: #545c45;
+  --tinte-3: #868d76;
+  --linie: #d6dbc6;
+  --zeile: #9fa78c;
+  --gold: #b5862a;
+  --gold-tief: #8a6416;
+  --gruen: #4a7a2e;
+  --gruen-hell: #e5eed8;
+  --rot: #b0533a;
+  --rot-hell: #f5e2d8;
+  --moos: #3f5a2a;
+  --schatten: 0 1px 2px rgba(38, 43, 30, 0.08), 0 4px 14px rgba(38, 43, 30, 0.07);
+}
+
+/* Überschriften in der Bilderbuch-Schrift */
+h2, .abschnitt-titel, .runde-titel, .blatt-titel, .ueben-karte h2, .stimm-knopf strong {
+  font-family: var(--titel);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+.blatt-titel, .ueben-karte h2 { font-size: 1.45rem; }
+.stimm-knopf strong { font-size: 1.35rem; }
+
+/* Hauptknöpfe in Moosgrün, wie das Grün der Gartenbilder */
+.knopf.haupt { background: var(--moos); }
+.knopf.haupt:hover { background: #33491f; }
+
+/* Ein gemalter Streifen aus dem Bereich der Etappe über den Seiten */
+.seite::before {
+  content: '';
+  display: block;
+  height: 132px;
+  margin: 0 -18px -12px;
+  background: var(--grund) center 38% / cover;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+.seite .seiten-kopf, .seite-start .start-titel { padding-top: 0; }
+.seite-start { padding-top: 0; }
+.seite-start::before { height: 170px; }
+
+/* In der Runde nur ein schmaler gemalter Streifen oben, die Aufgabe bleibt ruhig */
+.runde::before {
+  content: '';
+  display: block;
+  height: 44px;
+  margin: 0 -18px -14px;
+  background: var(--grund) center 62% / cover;
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+  mask-image: linear-gradient(to bottom, #000 40%, transparent);
+}
+.runde-kopf { background: var(--papier); }
+.fp.gut { background: var(--moos); border-color: var(--moos); }
+
+/* Karten wie leicht getöntes Zeichenpapier */
+.ueben-karte, .noten-karte, .stimm-knopf, .option {
+  background: var(--blatt);
+  border-color: var(--linie);
+}
+.runde-fuss.ist-richtig { background: #f1f6e9; }
+.runde-fuss.ist-falsch { background: #fbefe8; }
+
+/* Reiterleiste auf Papier, der aktive Reiter in Moosgrün */
+.reiter { background: var(--blatt); border-top-color: var(--linie); }
+.reiter a[aria-current='page'] { color: var(--moos); }
+.reiter a[aria-current='page']::before { background: var(--moos); }

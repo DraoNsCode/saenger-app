@@ -1,0 +1,99 @@
+/* Richtung C, „ganz im Bilderbuch“ (Bildprobe für Phase 3, Schritt 3, Vorschlag von Claude, 01.12.2026, nicht entschieden).
+   Wird nur für die Probe über css/app.css gelegt (geruest/richtungen/aufnahme.html), nicht Teil der App.
+   Jede Ansicht steht auf dem gemalten Bild des Bereichs ihrer Etappe, Inhalte liegen auf Papierblättern,
+   Knöpfe sehen aus wie bemalte Holzschilder. */
+:root {
+  --papier: #f3efe2;
+  --blatt: #fbf7ea;
+  --tinte: #2b2418;
+  --tinte-2: #5a4c36;
+  --tinte-3: #85775f;
+  --linie: #d9ceb4;
+  --zeile: #a99a7c;
+  --gold: #c08a2a;
+  --gruen: #4a7a2e;
+  --gruen-hell: #e5eed8;
+  --rot: #b0533a;
+  --rot-hell: #f5e2d8;
+  --holz: #7a4e2a;
+  --holz-hell: #9a6a3c;
+  --schatten: 0 2px 4px rgba(43, 36, 24, 0.18), 0 10px 24px rgba(43, 36, 24, 0.18);
+}
+
+/* Das gemalte Bild des Bereichs als Grund jeder Ansicht */
+body {
+  background: var(--grund) center / cover fixed, var(--papier);
+}
+
+/* Überschriften in der Bilderbuch-Schrift, auf einem Papierband, damit man sie lesen kann */
+h1, h2, .abschnitt-titel, .runde-titel, .blatt-titel, .ueben-karte h2, .stimm-knopf strong {
+  font-family: var(--titel);
+  font-weight: 600;
+}
+.seiten-kopf, .start-titel, .start-text, .stimm-wahl ~ p, .seite-start > h2, .seite-start > p {
+  background: rgba(251, 247, 234, 0.9);
+  border-radius: 6px 14px 8px 12px;
+  padding: 10px 14px;
+  box-shadow: var(--schatten);
+}
+.seiten-kopf { margin-top: 24px; padding-top: 12px; }
+.seite-start .start-titel { margin-top: 28px; }
+
+/* Inhalte auf Papierblättern mit unregelmäßigem Rand */
+.ueben-karte, .noten-karte, .stimm-knopf, .erklaerung-inhalt, .runde-body > .erklaerung {
+  background: var(--blatt);
+  border: 1px solid var(--linie);
+  border-radius: 6px 16px 10px 14px;
+  box-shadow: var(--schatten);
+}
+.ueben-karte:nth-child(2n), .stimm-knopf:nth-child(2n) { transform: rotate(0.6deg); }
+.ueben-karte:nth-child(2n+1), .stimm-knopf:nth-child(2n+1) { transform: rotate(-0.5deg); }
+.erklaerung-inhalt { padding: 14px; }
+
+/* Knöpfe wie bemalte Holzschilder */
+.knopf.haupt {
+  background: linear-gradient(180deg, var(--holz-hell), var(--holz));
+  color: #fbf1dc;
+  border: 2px solid #5e3a1d;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.35), 0 3px 6px rgba(43, 36, 24, 0.3);
+  font-family: var(--titel);
+  font-size: 1.25rem;
+}
+.option {
+  background: #f6edd6;
+  border: 2px solid #b89a6a;
+  border-radius: 8px 14px 10px 12px;
+  box-shadow: 0 2px 4px rgba(43, 36, 24, 0.2);
+}
+
+/* Die Aufgabe einer Runde liegt auf einem großen Papierblatt, am Rand sieht man das Bild */
+.runde-body {
+  background: rgba(251, 247, 234, 0.95);
+  border-radius: 8px 18px 12px 16px;
+  box-shadow: var(--schatten);
+  padding: 14px 14px 18px;
+  margin-top: 10px;
+}
+.runde-body .noten-karte, .runde-body .erklaerung-inhalt { box-shadow: none; }
+
+/* Kopf und Fuß der Runde auf Papier, der Titel darunter auf einem schmalen Papierband */
+.runde-kopf { background: rgba(251, 247, 234, 0.92); margin: 0 -18px; padding-inline: 18px; }
+.runde-titel {
+  align-self: center;
+  margin: 6px auto 4px;
+  padding: 3px 12px;
+  border-radius: 6px 12px 8px 10px;
+  background: rgba(251, 247, 234, 0.92);
+  color: var(--tinte-2);
+}
+.runde-fuss { background: var(--blatt); }
+.fp.gut { background: var(--holz); border-color: var(--holz); }
+
+/* Reiterleiste wie ein Holzbrett */
+.reiter {
+  background: linear-gradient(180deg, var(--holz-hell), var(--holz));
+  border-top: 2px solid #5e3a1d;
+}
+.reiter a { color: #e8d6b4; }
+.reiter a[aria-current='page'] { color: #fff6e2; }
+.reiter a[aria-current='page']::before { background: #f1c45a; }
