@@ -347,6 +347,14 @@ Stand des Codes am 01.12.2026. Diese Ansichten und Zustände braucht die Optik, 
 
 **Meine Einschätzung:** B. Garten und App gehören sichtbar zusammen, und die Übungen bleiben so klar wie heute.
 
+**Bildprobe (01.12.2026):** [geruest/app-richtungen.html](geruest/app-richtungen.html). Vier echte Ansichten der App (Start, Erklärung vor einer Station, Frage mit Rückmeldung, Üben) in Handygröße, je Richtung nebeneinander. Für B und C liegt nur ein Stylesheet über der App (`geruest/richtungen/b.css`, `c.css`), am Code der App hat sich nichts geändert. Aufgenommen mit `geruest/richtungen/aufnahme.html` (gespielte Anmeldung wie im Klick-Test) und Chrome ohne Fenster:
+
+```sh
+chrome --headless=new --hide-scrollbars --force-device-scale-factor=2 --window-size=390,844 --user-data-dir=<leerer Ordner> --virtual-time-budget=9000 --screenshot=<datei>.png "http://localhost:8031/geruest/richtungen/aufnahme.html?r=b&v=antwort"
+```
+
+Beobachtungen: A wirkt neben dem bunten Garten wie eine zweite App. B unterscheidet sich von A vor allem in Wärme, Schrift und dem gemalten Streifen, die Aufgaben bleiben gleich ruhig. C wirkt am stärksten, braucht aber für jeden Text ein Papierblatt, sonst ist er auf dem Bild nicht lesbar (beim ersten Versuch stand der Titel der Runde ungeschützt auf den Blüten). Jede Ansicht lädt in C ein großes Bild.
+
 ## Wie es weitergeht (Vorschlag)
 
 Für die ganze App zeige ich als Nächstes die Richtungen A, B und C an echten Ansichten in Handygröße. Danach die Abzeichen, dann beginnt Phase 4 mit einem fertigen Bereich.
