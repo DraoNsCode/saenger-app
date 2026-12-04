@@ -529,6 +529,53 @@
     "eingabe": "Remove all herbs and plants from the round stone herb spiral. The stone rings stay exactly as they are, filled only with bare dark brown soil, no plants. Keep the grey stones, the light gravel, the hedge, the soft muted colors and the gouache painting style exactly the same.",
     "aus": "Ausschnitt 03-spirale.webp",
     "hinweis": "Aus dem ganzen Bild baute die KI eine ganz andere, größere Spirale. Der Ausschnitt war gezoomt, deshalb endet die Zone bei x 885."
+   },
+   "heckenluecke": {
+    "seed": 42,
+    "eingabe": "Only change the gap in the low green box hedge at the top center: the light gravel path from below continues straight up through the gap in the hedge, all the way to the top edge of the picture, the same light gravel, no grass in the gap. Keep everything else in the picture exactly the same, including the hedge, the herb beds, the stone herb spiral, the name signs, the soft muted colors and the gouache painting style.",
+    "aus": "ganzes Bild 03-voll",
+    "hinweis": "Nachgetragen beim Übergang zum Kirschgarten: In der Lücke der Buchshecke wuchs Wiese, der Weg hatte dort eine Lücke. Nur die Zone x 425 bis 615, y 0 bis 235 eingepasst und in frisch.webp und voll.webp des Kräutergartens gesetzt. voll.webp ist damit an dieser Stelle nicht mehr genau das Probebild."
+   }
+  },
+  "kirschgarten": {
+   "_hinweis": "Bereich 4, Phase 4 (04.12.2026, Vorschlag): voll ist unverändert steckbrief/04-voll. Jede Ebene eine einzelne Bearbeitung davon (Qwen-Image-Edit, Seed 42, output_size 1536), eingepasst mit einpassen.py, Erdabgleich nur bei erdbeer-frisch. Zonen in garten/buehne/kirschgarten/bereich.json.",
+   "johannis-frisch": {
+    "seed": 42,
+    "eingabe": "Only change the red currant bush at the bottom right, right of the path: it is bare now, as in early spring, only thin brown branches, no leaves and no berries. Keep everything else in the picture exactly the same, including the cherry tree, the raspberry trellis, the blueberry bushes, the strawberry beds, the path, the fence, the soft muted colors and the gouache painting style."
+   },
+   "johannis-jung": {
+    "seed": 42,
+    "eingabe": "Only change the red currant bush at the bottom right, right of the path: the berries are not ripe yet, the bush has green leaves and long hanging strands of small pale green unripe berries, no red berries at all. Keep everything else in the picture exactly the same, including the cherry tree, the raspberry trellis, the blueberry bushes, the strawberry beds, the path, the fence, the soft muted colors and the gouache painting style."
+   },
+   "erdbeer-frisch": {
+    "seed": 42,
+    "eingabe": "Only change the two strawberry beds on the left side of the path: remove all strawberry plants, both beds now show bare brown soil with only a few tiny green seedlings. Keep everything else in the picture exactly the same, including the blueberry bushes, the currant bush, the raspberry trellis, the cherry tree, the path, the fence, the soft muted colors and the gouache painting style."
+   },
+   "erdbeer-jung": {
+    "seed": 42,
+    "eingabe": "Only change the strawberry plants in the two wooden strawberry beds on the left side of the path: the strawberries are not ripe yet, remove every red strawberry and put a few small white strawberry blossoms instead. The plants keep the same size and the same places, the brown wooden bed frames and the brown soil between the plants stay visible exactly as now. Keep everything else in the picture exactly the same, including the blueberry bushes, the currant bush, the raspberry trellis, the cherry tree, the path, the fence, the soft muted colors and the gouache painting style.",
+    "hinweis": "Der erste Versuch („green leaves and small white blossoms“) malte dichte Blütenteppiche ohne Beetrand, voller als voll. Geholfen hat: gleiche Größe und gleiche Plätze, Rahmen und Erde sichtbar."
+   },
+   "himbeer-frisch": {
+    "seed": 42,
+    "eingabe": "Only change the raspberries on the wooden trellis in the middle right, right of the path: remove all leaves and all red berries, only a few thin bare brown canes stay tied to the posts. The wooden trellis itself stays exactly as it is, four upright wooden posts with one horizontal bar at the top and one at the bottom. Keep everything else in the picture exactly the same, including the cherry tree, the currant bush, the blueberry bushes, the strawberry beds, the path, the fence, the soft muted colors and the gouache painting style.",
+    "hinweis": "Der erste Versuch baute das Holzspalier zu einem Gewirr dünner Äste um. Geholfen hat, das Spalier zu beschreiben (vier Pfosten, eine Latte oben, eine unten)."
+   },
+   "himbeer-jung": {
+    "seed": 42,
+    "eingabe": "Only change the raspberries on the wooden trellis in the middle right, right of the path: the raspberries are not ripe yet, the canes have only green leaves, no red berries at all. The wooden trellis stays exactly as it is. Keep everything else in the picture exactly the same, including the cherry tree, the currant bush, the blueberry bushes, the strawberry beds, the path, the fence, the soft muted colors and the gouache painting style."
+   },
+   "heidel-frisch": {
+    "seed": 42,
+    "eingabe": "Only change the two round blueberry bushes on the upper left, left of the path: both are bare now, as in early spring, only thin brown twigs, no leaves and no berries. Keep everything else in the picture exactly the same, including the strawberry beds, the cherry tree, the raspberry trellis, the currant bush, the path, the fence, the soft muted colors and the gouache painting style."
+   },
+   "heidel-jung": {
+    "seed": 42,
+    "eingabe": "Only change the two round blueberry bushes on the upper left, left of the path: the blueberries are not there yet, both bushes are only green leafy bushes, no blue berries at all. Keep everything else in the picture exactly the same, including the strawberry beds, the cherry tree, the raspberry trellis, the currant bush, the path, the fence, the soft muted colors and the gouache painting style."
+   },
+   "kirsch-frisch": {
+    "seed": 42,
+    "eingabe": "Only change the big cherry tree at the top right, right of the path: it is bare now, as in late winter, only brown branches, no leaves and no cherries, and the basket of cherries on the grass is gone. The wooden ladder leaning against the tree stays. Keep everything else in the picture exactly the same, including the white picket fence, the gate, the raspberry trellis, the currant bush, the blueberry bushes, the strawberry beds, the path, the soft muted colors and the gouache painting style."
    }
   }
  }

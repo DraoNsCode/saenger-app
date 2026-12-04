@@ -1,0 +1,226 @@
+{
+ "_hinweis": "Bereich 4 nach der Leitidee (OPTIK.md, Steckbrief „Kirsch- und Beerengarten“), Phase 4. Vorschlag von Claude, 04.12.2026, nach dem Muster der Obstwiese. voll.webp ist unverändert garten/entwurf/steckbrief/04-voll. Je Pflanzung frisch und jung als einzelne Bearbeitung des Probebilds (Qwen-Image-Edit, Seed 42), eingepasst mit garten/werkstatt/einpassen.py; Erdabgleich nur beim leeren Erdbeerbeet, weil sonst kaum offene Erde da ist. Erdbeeren und Heidelbeeren sind je zwei Pflanzungen einer Station. Der Weg ist rotbraune Erde, deshalb weg.sand.",
+ "id": "kirschgarten",
+ "nr": 4,
+ "titel": "Achtel und Auftakt",
+ "ort": "Kirsch- und Beerengarten",
+ "groesse": [
+  1024,
+  1536
+ ],
+ "grund": "frisch.webp",
+ "weg": {
+  "stationenY": [
+   1300,
+   1070,
+   840,
+   610,
+   380
+  ],
+  "suchenAb": 280,
+  "sand": {
+   "r": [
+    195,
+    245
+   ],
+   "g": [
+    135,
+    185
+   ],
+   "b": [
+    80,
+    135
+   ],
+   "rg": [
+    40,
+    80
+   ]
+  }
+ },
+ "stationen": [
+  "ac-zaehlen",
+  "ac-auftakt",
+  "ac-hoeren",
+  "ac-klopfen",
+  "ac-abschluss"
+ ],
+ "steine": [
+  "trittstein-1",
+  "trittstein-2",
+  "trittstein-3"
+ ],
+ "beete": [
+  {
+   "station": "ac-zaehlen",
+   "freiwillig": [
+    "ac-zaehlen-pausen"
+   ],
+   "name": "Johannisbeerstrauch",
+   "jung": "johannis-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     640,
+     995
+    ],
+    [
+     1024,
+     995
+    ],
+    [
+     1024,
+     1470
+    ],
+    [
+     690,
+     1470
+    ],
+    [
+     660,
+     1300
+    ],
+    [
+     640,
+     1150
+    ]
+   ]
+  },
+  {
+   "station": "ac-auftakt",
+   "freiwillig": [
+    "ac-auftakt-achtel"
+   ],
+   "name": "Zwei Erdbeerbeete",
+   "jung": "erdbeer-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     0,
+     885
+    ],
+    [
+     380,
+     885
+    ],
+    [
+     380,
+     1120
+    ],
+    [
+     345,
+     1120
+    ],
+    [
+     345,
+     1470
+    ],
+    [
+     0,
+     1470
+    ]
+   ]
+  },
+  {
+   "station": "ac-hoeren",
+   "freiwillig": [
+    "ac-hoeren-pausen"
+   ],
+   "name": "Himbeeren am Spalier",
+   "jung": "himbeer-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     675,
+     650
+    ],
+    [
+     1024,
+     650
+    ],
+    [
+     1024,
+     985
+    ],
+    [
+     675,
+     985
+    ]
+   ]
+  },
+  {
+   "station": "ac-klopfen",
+   "freiwillig": [
+    "ac-klopfen-ohne-klick"
+   ],
+   "name": "Heidelbeersträucher",
+   "jung": "heidel-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     70,
+     305
+    ],
+    [
+     320,
+     305
+    ],
+    [
+     320,
+     575
+    ],
+    [
+     395,
+     575
+    ],
+    [
+     395,
+     860
+    ],
+    [
+     110,
+     860
+    ],
+    [
+     110,
+     575
+    ],
+    [
+     70,
+     575
+    ]
+   ]
+  },
+  {
+   "station": "ac-abschluss",
+   "freiwillig": [],
+   "name": "Der alte Kirschbaum",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     555,
+     60
+    ],
+    [
+     1010,
+     60
+    ],
+    [
+     1010,
+     610
+    ],
+    [
+     640,
+     610
+    ],
+    [
+     600,
+     470
+    ],
+    [
+     555,
+     400
+    ]
+   ]
+  }
+ ]
+}

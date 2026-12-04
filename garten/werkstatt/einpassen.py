@@ -21,6 +21,8 @@
 # Farbe mehr ab (nur die Erde, wenn "erde" gesetzt ist).
 # "erde": true (für den ganzen Auftrag) bringt danach die Erde in jeder Zone auf die mittlere Erdfarbe des
 # Idealbilds (dunkle braune Bildpunkte in allen Zonen). Pflanzen bleiben, verschoben wird nur, was nach Erde aussieht.
+# "erde": false bei einer Ebene schaltet das dort ab: Wo kaum offene Erde ist (Bäume, Sträucher in der Wiese), träfe es
+# Stämme und Schatten (Kirschgarten, 04.12.2026).
 import json
 import sys
 
@@ -155,7 +157,7 @@ def main(auftrag_pfad):
         e, info = einpassen(ideal, quelle, eb['zone'], rand, farbrand, eb.get('farbe', 'ausschnitt' not in eb))
         if aus:
             info['ausschnitt'] = aus
-        if a.get('erde'):
+        if a.get('erde') and eb.get('erde', True):  # je Ebene abschaltbar, wo kaum offene Erde ist (Bäume, Sträucher)
             e, info['erde'] = erde_angleichen(e, eb['zone'], erdfarbe)
         m = zonenmaske(ideal.size, eb['zone'], 10)
         flicken[eb['name']] = (e, m)
