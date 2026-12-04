@@ -477,6 +477,59 @@
     "seed": 42,
     "eingabe": "Only change the bed of orange pumpkins at the top right, right of the path, next to the wooden wheelbarrow: remove all pumpkins, the bed now shows bare dark brown soil with only a few tiny green seedlings. The wheelbarrow stays. Keep everything else in the picture exactly the same, including the other vegetable beds, the wicker fences, the path, the soft muted colors and the gouache painting style."
    }
+  },
+  "kraeutergarten": {
+   "_hinweis": "Bereich 3, Phase 4 (04.12.2026, Vorschlag): voll ist unverändert steckbrief/03-voll. Ausschnitte aus garten/entwurf/ausschnitt/03-*.webp mit output_size 1024, ausgerichtet und eingesetzt (einpassen.py, \"ausschnitt\"); ganze Bilder mit output_size 1536. Alles mit Erdabgleich. Zonen in garten/buehne/kraeutergarten/bereich.json.",
+   "salbei-frisch": {
+    "seed": 42,
+    "eingabe": "Remove the big silver sage plant from this grey wooden raised bed. The bed now shows plain dark brown soil with only a few tiny green seedlings. Keep the grey wooden frame, the blank wooden name sign, the light gravel, the soft muted colors and the gouache painting style exactly the same.",
+    "aus": "Ausschnitt 03-salbei.webp"
+   },
+   "salbei-jung": {
+    "seed": 42,
+    "eingabe": "The sage in this grey wooden raised bed is young: instead of the one big plant there are three small young silver-green sage bushes, each about a quarter of the size, with dark brown soil between them. Keep the grey wooden frame, the blank wooden name sign, the light gravel, the soft muted colors and the gouache painting style exactly the same.",
+    "aus": "Ausschnitt 03-salbei.webp"
+   },
+   "melisse-frisch": {
+    "seed": 42,
+    "eingabe": "Remove all herb plants from this grey wooden raised bed. The bed now shows plain dark brown soil with only a few tiny green seedlings. Keep the grey wooden frame, the blank wooden name sign, the light gravel, the soft muted colors and the gouache painting style exactly the same.",
+    "aus": "Ausschnitt 03-melisse.webp"
+   },
+   "melisse-jung": {
+    "seed": 42,
+    "eingabe": "All plants in this grey wooden raised bed are young and small: the bushy herb on the left and the big leafy plant on the right are both replaced by small low young green lemon balm plants, five of them, each about a quarter of the current size, with plenty of dark brown soil between them. Keep the grey wooden frame, the blank wooden name sign, the light gravel, the soft muted colors and the gouache painting style exactly the same.",
+    "aus": "Ausschnitt 03-melisse.webp",
+    "hinweis": "Die große Pflanze rechts blieb in zwei Versuchen stehen, ein dritter aus dem frischen Ausschnitt wurde verrauscht. Deshalb links diese Ebene, rechts der frische Ausschnitt mit angeglichener Erde, weich gemischt."
+   },
+   "kamille-frisch": {
+    "seed": 42,
+    "eingabe": "Only change the raised bed with white chamomile flowers on the right side of the path, between the purple lavender bed above it and the bed of green herbs below it: remove all its plants and flowers, the bed now shows plain dark brown soil with only a few tiny green seedlings. Keep everything else in the picture exactly the same, including the lavender, the other beds, the name signs, the gravel path, the soft muted colors and the gouache painting style.",
+    "aus": "ganzes Bild 03-voll",
+    "hinweis": "Leerte auch Melisse und Salbei, liegt außerhalb der Zone. Der Ausschnitt-Versuch war gezoomt und ließ einen Streifen des vollen Beets stehen."
+   },
+   "kamille-jung": {
+    "seed": 42,
+    "eingabe": "Only change the raised bed with white chamomile flowers on the right side of the path, between the purple lavender bed above it and the bed of green herbs below it: the chamomile has no flowers yet, remove all white flowers, the bed shows only low young feathery green chamomile plants and small young herbs, with dark brown soil between them. Keep everything else in the picture exactly the same, including the lavender, the other beds, the name signs, the gravel path, the soft muted colors and the gouache painting style.",
+    "aus": "ganzes Bild 03-voll"
+   },
+   "lavendel-frisch": {
+    "seed": 42,
+    "eingabe": "Only change the long raised bed of purple lavender on the right side of the path, directly below the round stone herb spiral: remove all lavender plants, the bed now shows plain dark brown soil with only a few tiny green seedlings. Keep everything else in the picture exactly the same, including the stone spiral, the chamomile, the other beds, the name signs, the gravel path, the soft muted colors and the gouache painting style.",
+    "aus": "ganzes Bild 03-voll",
+    "hinweis": "Malte ein zusätzliches Namensschild über das Beet, übermalt mit einem Stück Kies und Steinring von links (x 680 bis 750, y 328 bis 432, eingesetzt bei x 778). Ein zweiter Versuch mit Seed 7 setzte einen Steinring ins Beet."
+   },
+   "lavendel-jung": {
+    "seed": 42,
+    "eingabe": "Only change the long raised bed of purple lavender on the right side of the path, directly below the round stone herb spiral: the lavender has no flowers yet, remove all purple flower spikes, the bed shows only low silvery grey-green lavender bushes made of narrow leaves, with dark brown soil between them. Keep everything else in the picture exactly the same, including the stone spiral, the chamomile, the other beds, the name signs, the gravel path, the soft muted colors and the gouache painting style.",
+    "aus": "ganzes Bild 03-voll",
+    "hinweis": "Setzte zusätzlich ein Beet in den Weg, liegt außerhalb der Zone."
+   },
+   "spirale-frisch": {
+    "seed": 42,
+    "eingabe": "Remove all herbs and plants from the round stone herb spiral. The stone rings stay exactly as they are, filled only with bare dark brown soil, no plants. Keep the grey stones, the light gravel, the hedge, the soft muted colors and the gouache painting style exactly the same.",
+    "aus": "Ausschnitt 03-spirale.webp",
+    "hinweis": "Aus dem ganzen Bild baute die KI eine ganz andere, größere Spirale. Der Ausschnitt war gezoomt, deshalb endet die Zone bei x 885."
+   }
   }
  }
 }

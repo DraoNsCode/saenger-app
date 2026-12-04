@@ -38,11 +38,13 @@ export function wegFinden(img, b) {
   const sand = (i, j) => { const k = (j * B + i) * 4; return farbe(d[k], d[k + 1], d[k + 2]); };
   const roh = [];
   let mitte = B / 2;
+  // weg.spalte [von, bis] (04.12.2026, Kräutergarten): nur dort suchen, wenn Kies auch zwischen den Beeten liegt
+  const [x0, x1] = b.weg.spalte || [0, B];
   for (let j = H - 6; j > (b.weg.suchenAb || 0); j -= 4) {
     let beste = null;
-    for (let i = 0; i < B; ) {
+    for (let i = x0; i < x1; ) {
       if (!sand(i, j)) { i++; continue; }
-      let e = i; while (e < B && sand(e, j)) e++;
+      let e = i; while (e < x1 && sand(e, j)) e++;
       if (e - i > 30) { const m = (i + e) / 2; if (!beste || Math.abs(m - mitte) < Math.abs(beste.m - mitte)) beste = { m, w: e - i }; }
       i = e;
     }
@@ -56,18 +58,29 @@ export function wegFinden(img, b) {
   });
 }
 
-// Stationen in gleichen Abständen nach Weglänge, von unten nach oben
+// Stationen in gleichen Abständen nach Weglänge, von unten nach oben. Liegen die Beete ungleich hoch, gibt
+// bereich.json weg.stationenY an (je Station die Höhe im Bild, 04.12.2026, Kräutergarten): Dann liegt jede
+// Station auf dem Wegpunkt mit dieser Höhe.
 export function stationsOrte(weg, b) {
-  const [vonY, bisY] = b.weg.stationenZwischen;
-  const teil = weg.filter((p) => p.y <= vonY && p.y >= bisY);
-  const l = [0];
-  for (let i = 1; i < teil.length; i++) l.push(l[i - 1] + Math.hypot(teil[i].x - teil[i - 1].x, teil[i].y - teil[i - 1].y));
-  const orte = b.stationen.map((id, n) => {
-    const ziel = (l.at(-1) * n) / (b.stationen.length - 1);
-    const i = l.findIndex((v) => v >= ziel - 0.001); // Rundung: die letzte Station liegt am Ende
-    const p = teil[i < 0 ? teil.length - 1 : i];
-    return { id, x: p.x, y: p.y, w: p.w };
-  });
+  let orte;
+  if (b.weg.stationenY) {
+    orte = b.stationen.map((id, n) => {
+      const y = b.weg.stationenY[n];
+      const p = weg.reduce((a, q) => (Math.abs(q.y - y) < Math.abs(a.y - y) ? q : a));
+      return { id, x: p.x, y: p.y, w: p.w };
+    });
+  } else {
+    const [vonY, bisY] = b.weg.stationenZwischen;
+    const teil = weg.filter((p) => p.y <= vonY && p.y >= bisY);
+    const l = [0];
+    for (let i = 1; i < teil.length; i++) l.push(l[i - 1] + Math.hypot(teil[i].x - teil[i - 1].x, teil[i].y - teil[i - 1].y));
+    orte = b.stationen.map((id, n) => {
+      const ziel = (l.at(-1) * n) / (b.stationen.length - 1);
+      const i = l.findIndex((v) => v >= ziel - 0.001); // Rundung: die letzte Station liegt am Ende
+      const p = teil[i < 0 ? teil.length - 1 : i];
+      return { id, x: p.x, y: p.y, w: p.w };
+    });
+  }
   // Wegbreite über benachbarte Stationen ausgleichen (Abzweige machen einzelne Stellen breit)
   return orte.map((o, i) => {
     const w = [orte[i - 1], o, orte[i + 1]].filter(Boolean).map((q) => q.w).sort((a, z) => a - z);
@@ -246,7 +259,8 @@ export function zeichneBuehne(buehne, geschafft, { breite = 390, dpr = 2, steine
   }
   if (steine) {
     orte.forEach((o, i) => {
-      const st = buehne.steine[i % buehne.steine.length], w = o.w * 0.4, h = (w * st.naturalHeight) / st.naturalWidth;
+      // höchstens 60 Bildpunkte breit, sonst wirken die Steine auf breiten Wegen (Kies im Kräutergarten) wie Findlinge
+      const st = buehne.steine[i % buehne.steine.length], w = Math.min(60, o.w * 0.4), h = (w * st.naturalHeight) / st.naturalWidth;
       x.save(); x.filter = 'blur(4px)'; x.fillStyle = 'rgba(70,55,20,0.28)';
       x.beginPath(); x.ellipse(o.x + 2, o.y + h * 0.3, w * 0.5, h * 0.25, 0, 0, 7); x.fill(); x.restore();
       x.drawImage(st, o.x - w / 2, o.y - h / 2, w, h);

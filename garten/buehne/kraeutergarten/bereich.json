@@ -1,0 +1,192 @@
+{
+ "_hinweis": "Bereich 3 nach der Leitidee (OPTIK.md, Steckbrief „Kräutergarten“), Phase 4. Vorschlag von Claude, 04.12.2026, nach dem Muster der Obstwiese. voll.webp ist unverändert garten/entwurf/steckbrief/03-voll. Die fünf Beete der Stationen liegen rechts untereinander. Salbei, Melisse und die Kräuterspirale sind aus Ausschnitten bearbeitet (garten/entwurf/ausschnitt/03-*.webp) und ausgerichtet, Kamille und Lavendel aus dem ganzen Bild; alles eingepasst mit garten/werkstatt/einpassen.py (mit Erdabgleich). Die Beete liegen ungleich hoch, deshalb weg.stationenY. Der Weg ist heller Kies wie die Flächen zwischen den Beeten, deshalb weg.sand und weg.spalte. Das Raster kleiner Beete links ist Kulisse.",
+ "id": "kraeutergarten",
+ "nr": 3,
+ "titel": "Notennamen",
+ "ort": "Kräutergarten",
+ "groesse": [
+  1024,
+  1536
+ ],
+ "grund": "frisch.webp",
+ "weg": {
+  "stationenY": [
+   1290,
+   930,
+   660,
+   440,
+   260
+  ],
+  "suchenAb": 200,
+  "sand": {
+   "r": [
+    215,
+    255
+   ],
+   "g": [
+    200,
+    245
+   ],
+   "b": [
+    150,
+    215
+   ],
+   "rg": [
+    5,
+    30
+   ]
+  },
+  "spalte": [
+   330,
+   700
+  ]
+ },
+ "stationen": [
+  "nn-name",
+  "nn-finden",
+  "nn-zaehlen",
+  "nn-klavier",
+  "nn-abschluss"
+ ],
+ "steine": [
+  "trittstein-1",
+  "trittstein-2",
+  "trittstein-3"
+ ],
+ "beete": [
+  {
+   "station": "nn-name",
+   "freiwillig": [
+    "nn-name-system",
+    "nn-name-woerter"
+   ],
+   "name": "Salbei",
+   "jung": "salbei-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     665,
+     1088
+    ],
+    [
+     1024,
+     1088
+    ],
+    [
+     1024,
+     1480
+    ],
+    [
+     665,
+     1480
+    ]
+   ]
+  },
+  {
+   "station": "nn-finden",
+   "freiwillig": [
+    "nn-finden-nah",
+    "nn-finden-anderer"
+   ],
+   "name": "Zitronenmelisse",
+   "jung": "melisse-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     645,
+     772
+    ],
+    [
+     1024,
+     772
+    ],
+    [
+     1024,
+     1085
+    ],
+    [
+     645,
+     1085
+    ]
+   ]
+  },
+  {
+   "station": "nn-zaehlen",
+   "freiwillig": [
+    "nn-zaehlen-spruenge"
+   ],
+   "name": "Kamille",
+   "jung": "kamille-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     630,
+     545
+    ],
+    [
+     1024,
+     545
+    ],
+    [
+     1024,
+     770
+    ],
+    [
+     630,
+     770
+    ]
+   ]
+  },
+  {
+   "station": "nn-klavier",
+   "freiwillig": [
+    "nn-klavier-noten"
+   ],
+   "name": "Lavendel",
+   "jung": "lavendel-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     615,
+     330
+    ],
+    [
+     1024,
+     330
+    ],
+    [
+     1024,
+     545
+    ],
+    [
+     615,
+     545
+    ]
+   ]
+  },
+  {
+   "station": "nn-abschluss",
+   "freiwillig": [],
+   "name": "Kräuterspirale",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     600,
+     150
+    ],
+    [
+     885,
+     150
+    ],
+    [
+     885,
+     328
+    ],
+    [
+     600,
+     328
+    ]
+   ]
+  }
+ ]
+}

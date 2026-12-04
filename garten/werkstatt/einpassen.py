@@ -15,6 +15,10 @@
 # rand: Breite des Rings zum Ausrichten. farbrand: Breite des Rings für den Farbabgleich (breiter, damit einzelne
 # Dinge am Beet wie eine Schubkarre nicht die Farbe verfälschen). "farbe": false bei einer Ebene schaltet den
 # Farbabgleich ab, etwa wenn die Quelle schon ein eingesetzter, angeglichener Ausschnitt ist.
+# "ausschnitt": [x0, y0, x1, y1] bei einer Ebene (04.12.2026): Die Quelle ist ein bearbeiteter Ausschnitt des Idealbilds
+# (für Beete, die die KI im ganzen Bild verwechselt). Das Werkzeug richtet ihn aus (Maßstab und Verschiebung, verglichen
+# außerhalb der Zone, weil die KI Ausschnitte manchmal leicht zoomt), setzt ihn an seine Stelle und gleicht keine
+# Farbe mehr ab (nur die Erde, wenn "erde" gesetzt ist).
 # "erde": true (für den ganzen Auftrag) bringt danach die Erde in jeder Zone auf die mittlere Erdfarbe des
 # Idealbilds (dunkle braune Bildpunkte in allen Zonen). Pflanzen bleiben, verschoben wird nur, was nach Erde aussieht.
 import json
@@ -72,6 +76,33 @@ def einpassen(ideal, quelle, zone, rand=50, farbrand=120, farbe=True):
     return e, {'versatz': [dx, dy], 'fehler_vorher': round(f, 1), 'fehler_nachher': round(nach, 1)}
 
 
+def ausschnitt_einsetzen(ideal, neu, box, zone):
+    orig = ideal.crop(box)
+    W, H = orig.size
+    innen = (zone[0][0] - box[0] + 25, zone[0][1] - box[1] + 25, zone[2][0] - box[0] - 25, zone[2][1] - box[1] - 25)
+    maske = Image.new('L', (W, H), 255)
+    ImageDraw.Draw(maske).rectangle(innen, fill=0)
+    o = orig.convert('L').filter(ImageFilter.GaussianBlur(2))
+    beste = None
+    for s in [0.86, 0.9, 0.94, 0.97, 1.0, 1.03, 1.06, 1.1, 1.14]:
+        n = neu.resize((round(W * s), round(H * s)), Image.LANCZOS).convert('L').filter(ImageFilter.GaussianBlur(2))
+        for dx in range(-40, 41, 4):
+            for dy in range(-40, 41, 4):
+                ox, oy = (n.width - W) // 2 + dx, (n.height - H) // 2 + dy
+                t = Image.new('L', (W, H), 128)
+                t.paste(n, (-ox, -oy))
+                f = ImageStat.Stat(ImageChops.difference(o, t), maske).mean[0]
+                if not beste or f < beste[0]:
+                    beste = (f, s, dx, dy)
+    f, s, dx, dy = beste
+    n = neu.resize((round(W * s), round(H * s)), Image.LANCZOS)
+    t = orig.copy()
+    t.paste(n, (-((n.width - W) // 2 + dx), -((n.height - H) // 2 + dy)))
+    ganz = ideal.copy()
+    ganz.paste(t, box[:2])
+    return ganz, {'massstab': s, 'verschiebung': [dx, dy], 'rand': round(f, 1)}
+
+
 def ist_erde(r, g, b):
     return r > g > b and r - b > 25 and (r + g + b) / 3 < 125 and r < 170
 
@@ -117,7 +148,13 @@ def main(auftrag_pfad):
             alle = ImageChops.lighter(alle, zonenmaske(ideal.size, eb['zone']))
         erdfarbe = erdmittel(ideal, alle)
     for eb in a['ebenen']:
-        e, info = einpassen(ideal, Image.open(eb['quelle']).convert('RGB'), eb['zone'], rand, farbrand, eb.get('farbe', True))
+        quelle = Image.open(eb['quelle']).convert('RGB')
+        aus = None
+        if 'ausschnitt' in eb:
+            quelle, aus = ausschnitt_einsetzen(ideal, quelle, eb['ausschnitt'], eb['zone'])
+        e, info = einpassen(ideal, quelle, eb['zone'], rand, farbrand, eb.get('farbe', 'ausschnitt' not in eb))
+        if aus:
+            info['ausschnitt'] = aus
         if a.get('erde'):
             e, info['erde'] = erde_angleichen(e, eb['zone'], erdfarbe)
         m = zonenmaske(ideal.size, eb['zone'], 10)

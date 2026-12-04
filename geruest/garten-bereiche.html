@@ -70,7 +70,7 @@ details p { margin-top: 8px; font-size: 15px; }
   <header class="kopf">
     <span class="eyebrow">Optik · Phase 4 · Bereich für Bereich</span>
     <h1>Der Garten wächst zusammen</h1>
-    <p>Jeder Bereich nach dem Muster der Obstwiese: Das Probebild aus dem Steckbrief bleibt der volle Garten, jedes Beet bekommt frisch und jung. Hier stehen die fertigen Bereiche als ein Weg übereinander, wie später in der App. Unten beginnt die Obstwiese am Bach, darüber liegt der Gemüsegarten. Scroll im Rahmen nach oben.</p>
+    <p>Jeder Bereich nach dem Muster der Obstwiese: Das Probebild aus dem Steckbrief bleibt der volle Garten, jedes Beet bekommt frisch und jung. Hier stehen die fertigen Bereiche als ein Weg übereinander, wie später in der App. Unten beginnt die Obstwiese am Bach, darüber liegen der Gemüsegarten und der Kräutergarten. Scroll im Rahmen nach oben.</p>
   </header>
 
   <section class="teil" aria-labelledby="t1">
@@ -80,7 +80,7 @@ details p { margin-top: 8px; font-size: 15px; }
       </div>
     </div>
     <div class="text">
-      <h2 id="t1">Obstwiese und Gemüsegarten</h2>
+      <h2 id="t1">Obstwiese, Gemüsegarten, Kräutergarten</h2>
       <p>Je nötige Station treibt ein Beet aus, mit allen freiwilligen Stationen dieser Übung ist es voll. Beete ohne freiwillige springen gleich auf voll.</p>
       <div class="knoepfe" id="staende" role="group" aria-label="Stand wählen"></div>
       <label class="regler"><span id="regler-text"></span><input id="regler" type="range" min="0" value="0"></label>
@@ -91,20 +91,22 @@ details p { margin-top: 8px; font-size: 15px; }
 
   <section class="text" aria-labelledby="t2">
     <h2 id="t2">Der Übergang</h2>
-    <p>Oben endet die Obstwiese an der blühenden Weißdornhecke. Der Gemüsegarten liegt darüber und blendet unten aus: an den Seiten früh, über der Hecke, in ihrer Lücke spät. So reicht sein Erdweg bis in die Lücke, und die Hecke bleibt an den Seiten klar. Die beiden Bilder überlappen sich um 260 Pixel (bei 1024 Pixeln Bildbreite).</p>
+    <p>Jeder Bereich liegt über dem darunter und blendet unten aus. Oben endet die Obstwiese an der blühenden Weißdornhecke. Der Gemüsegarten liegt darüber und blendet unten aus: an den Seiten früh, über der Hecke, in ihrer Lücke spät. So reicht sein Erdweg bis in die Lücke, und die Hecke bleibt an den Seiten klar. Die beiden Bilder überlappen sich um 260 Pixel (bei 1024 Pixeln Bildbreite).</p>
+    <p>Der Kräutergarten liegt nach demselben Muster über dem Gemüsegarten. Weil seine Hochbeete fast bis an den unteren Bildrand reichen, überlappt er nur 150 Pixel. Sein Kies läuft in die Lücke des Flechtzauns.</p>
     <ul class="liste">
       <li><b>Gut:</b> kein Streifen dazwischen, der Weg läuft durch, jede Seite behält ihre Grenze aus dem Steckbrief.</li>
       <li><b>Erste Fassung:</b> Mit einer geraden Blende schien über der Hecke ein Keil Wiese mit einem zweiten Wegstück durch, und der Erdweg traf die Lücke links von ihrer Mitte.</li>
     </ul>
     <details>
-      <summary>So ist der Gemüsegarten entstanden</summary>
+      <summary>So sind Gemüsegarten und Kräutergarten entstanden</summary>
       <p>Wie die Obstwiese: Probebild aus dem Steckbrief unverändert als voller Garten, je Beet frisch und jung als einzelne Bearbeitung (Qwen-Image-Edit, Seed 42), eingepasst mit <code>garten/werkstatt/einpassen.py</code>. Neu: Das Werkzeug gleicht jetzt auch die Erde jeder Zone an die Erde des Probebilds an. Ohne das wurde das leere Kürbisbeet grau. Die jungen Kohlköpfe malte die KI dreimal ins falsche Beet. Geholfen hat, nur einen Ausschnitt mit diesem einen Beet zu bearbeiten und zurückzusetzen. Genauso entstanden die Bohnen (frisch drei kahle Stangen, jung Ranken bis zur Mitte) und Kohl und Salat jung (kleine Köpfe), nachdem die erste Fassung ihren Steckbrief nicht erfüllte.</p>
+      <p>Kräutergarten: Die fünf Beete der Stationen liegen rechts untereinander. Salbei, Melisse und die Kräuterspirale sind als Ausschnitt bearbeitet und danach ausgerichtet, weil die KI Ausschnitte manchmal leicht zoomt. Kamille und Lavendel kommen aus dem ganzen Bild. Ein Namensschild, das die KI beim leeren Lavendelbeet dazugemalt hatte, ist übermalt. Die Stationen stehen auf der Höhe ihrer Beete (<code>weg.stationenY</code>).</p>
     </details>
   </section>
 
   <section class="frage" aria-labelledby="t3">
     <h2 id="t3">Deine Rückmeldung</h2>
-    <p>Daniel: „Prüfe selbst.“ Claude hat geprüft und nachgebessert (OPTIK.md, „Bereich für Bereich“). Es folgen die Bereiche 3 bis 11 und die Kapelle nach demselben Muster. Was dir auffällt, hilft jederzeit.</p>
+    <p>Daniel: „Prüfe selbst.“ Claude prüft jeden Bereich selbst und bessert nach (OPTIK.md, „Bereich für Bereich“). Es folgen die Bereiche 4 bis 11 und die Kapelle nach demselben Muster. Was dir auffällt, hilft jederzeit.</p>
   </section>
 </div>
 
@@ -120,6 +122,7 @@ const { ladeBuehne, zeichneBuehne, stufe } = await import(BASIS + 'garten/buehne
 const BEREICHE = [
   { ordner: 'obstwiese', ort: 'Obstwiese am Bach' },
   { ordner: 'gemuesegarten', ort: 'Gemüsegarten', ueber: 260, seite: [20, 140], mitte: [150, 255], luecke: 545, breite: 110 },
+  { ordner: 'kraeutergarten', ort: 'Kräutergarten', ueber: 150, seite: [10, 110], mitte: [80, 150], luecke: 515, breite: 110 },
 ];
 const TITEL = {
   'nb-linie': 'Linie oder Zwischenraum', 'nb-linie-aussen': 'Linie oder Zwischenraum, Mittel', 'nb-linie-hilfslinien': 'Linie oder Zwischenraum, Schwer',
@@ -134,6 +137,11 @@ const TITEL = {
   'st-erkennen': 'Rhythmus erkennen', 'st-erkennen-pausen': 'Rhythmus erkennen, Mittel', 'st-erkennen-zwei-takte': 'Rhythmus erkennen, Schwer',
   'st-klopfen': 'Rhythmus klopfen', 'st-klopfen-zwei-takte': 'Rhythmus klopfen, Mittel', 'st-klopfen-ohne-klick': 'Rhythmus klopfen, Schwer',
   'st-abschluss': 'Abschluss: Schlag und Takt',
+  'nn-name': 'Wie heißt die Note?', 'nn-name-system': 'Wie heißt die Note?, Mittel', 'nn-name-woerter': 'Notenwörter',
+  'nn-finden': 'Finde die Note', 'nn-finden-nah': 'Finde die Note, Mittel', 'nn-finden-anderer': 'Finde die Note im anderen Schlüssel',
+  'nn-zaehlen': 'Weiterzählen', 'nn-zaehlen-spruenge': 'Weiterzählen, Schwer',
+  'nn-klavier': 'Taste am Klavier', 'nn-klavier-noten': 'Taste am Klavier, Schwer',
+  'nn-abschluss': 'Abschluss: Notennamen',
 };
 const STUFE = ['frisch', 'jung', 'voll'];
 
@@ -146,6 +154,7 @@ const STAENDE = [
   ['Mitten in Etappe 1', bis('nb-schritt-hilfslinien')],
   ['Etappe 1 fertig', bis('nb-abschluss')],
   ['Mitten in Etappe 2', [...bis('nb-abschluss'), 'st-schlag', 'st-werte', 'st-werte-namen', 'st-welcher']],
+  ['Mitten in Etappe 3', [...bis('st-abschluss'), 'nn-name', 'nn-name-system', 'nn-finden', 'nn-zaehlen']],
   ['Alles', REIHE],
 ];
 const $ = (id) => document.getElementById(id);
