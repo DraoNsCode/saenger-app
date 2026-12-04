@@ -387,12 +387,41 @@
   "gemuesegarten": {
    "_hinweis": "Bereich 2, Phase 4 (01.12.2026, Vorschlag): voll ist unverändert steckbrief/02-voll. Je Beet eine einzelne Bearbeitung davon (Qwen-Image-Edit, kulkas2pintu/QWEN_EDIT_IMAGE, Seed 42, 8 Schritte, output_size 1536), eingepasst mit garten/werkstatt/einpassen.py (rand 40, farbrand 120, erde). Zonen in garten/buehne/gemuesegarten/bereich.json.",
    "bohnen-frisch": {
-    "seed": 42,
-    "eingabe": "Only change the bed with bean poles at the bottom left, left of the path: remove all bean plants, only the bare wooden poles stand in bare dark brown soil, no leaves and no beans. Keep everything else in the picture exactly the same, including the other vegetable beds, the wicker fences, the path, the soft muted colors and the gouache painting style."
+    "quelle": "Ausschnitt garten/entwurf/ausschnitt/02-bohnen.webp (x 0 bis 430, y 990 bis 1445), output_size 1024, zurückgesetzt, ohne Farbabgleich, mit Erdabgleich (04.12.2026)",
+    "schritte": [
+     {
+      "seed": 7,
+      "eingabe": "The bean plants on all three wooden poles are young and only half grown: on the left pole, the middle pole and the right pole, each a young leafy green vine climbs from the soil up to the middle of its pole, the upper half of every pole is bare wood, and there are no bean pods anywhere. All three poles look alike. Dark brown soil around them. Keep the poles where they are and keep the wicker frame, the grass, the path, the soft muted colors and the gouache painting style exactly the same.",
+      "aus": "ausschnitt"
+     },
+     {
+      "seed": 42,
+      "eingabe": "Add the same young leafy green bean vine to the bare pole on the right, so that it climbs from the soil up to the middle of the pole, just like the vines on the left pole and the middle pole. Keep everything else exactly the same, including the other two vines, the poles, the soil, the wicker frame, the grass, the path and the gouache painting style.",
+      "aus": "vorige Bearbeitung"
+     },
+     {
+      "seed": 42,
+      "eingabe": "Remove the three green bean vines with all their leaves. Only the three bare wooden poles stay, exactly where they are, in plain dark brown soil with a few tiny green seedlings at the foot of each pole. Keep everything else exactly the same, including the poles, the soil, the wicker frame, the grass, the path and the gouache painting style.",
+      "aus": "vorige Bearbeitung"
+     }
+    ],
+    "hinweis": "Erste Fassung aus dem ganzen Bild hatte sechs Stangen, voll hat drei. Jetzt aus dem jungen Ausschnitt mit entfernten Ranken, damit die Stangen in frisch und jung gleich stehen."
    },
    "bohnen-jung": {
-    "seed": 42,
-    "eingabe": "Only change the bed with bean poles at the bottom left, left of the path: the bean plants are young, thin green vines with small leaves reach only halfway up the wooden poles, no bean pods. Keep everything else in the picture exactly the same, including the other vegetable beds, the wicker fences, the path, the soft muted colors and the gouache painting style."
+    "quelle": "wie bohnen-frisch",
+    "schritte": [
+     {
+      "seed": 7,
+      "eingabe": "The bean plants on all three wooden poles are young and only half grown: on the left pole, the middle pole and the right pole, each a young leafy green vine climbs from the soil up to the middle of its pole, the upper half of every pole is bare wood, and there are no bean pods anywhere. All three poles look alike. Dark brown soil around them. Keep the poles where they are and keep the wicker frame, the grass, the path, the soft muted colors and the gouache painting style exactly the same.",
+      "aus": "ausschnitt"
+     },
+     {
+      "seed": 42,
+      "eingabe": "Add the same young leafy green bean vine to the bare pole on the right, so that it climbs from the soil up to the middle of the pole, just like the vines on the left pole and the middle pole. Keep everything else exactly the same, including the other two vines, the poles, the soil, the wicker frame, the grass, the path and the gouache painting style.",
+      "aus": "vorige Bearbeitung"
+     }
+    ],
+    "hinweis": "Erste Fassung: Ranken ohne Stangen, voller als voll. Im Ausschnitt wuchs erst an zwei Stangen eine Ranke, die dritte kam im zweiten Schritt dazu."
    },
    "erbsen-frisch": {
     "seed": 42,
@@ -408,8 +437,15 @@
     "hinweis": "Änderte auch das Bohnenbeet, liegt außerhalb der Zone. Ebenso bei anderen Ebenen."
    },
    "kohl-jung": {
-    "seed": 42,
-    "eingabe": "Only change the bed of green cabbages and lettuces in the second row from the bottom on the left, left of the path: the cabbages and lettuces are young, only small young green heads, half the size, with dark brown soil between them. Keep everything else in the picture exactly the same, including the other vegetable beds, the wicker fences, the path, the soft muted colors and the gouache painting style."
+    "quelle": "Ausschnitt garten/entwurf/ausschnitt/02-kohl.webp (x 10 bis 440, y 660 bis 1000), output_size 1024, zurückgesetzt, ohne Farbabgleich, mit Erdabgleich (04.12.2026)",
+    "schritte": [
+     {
+      "seed": 7,
+      "eingabe": "Make all nine cabbage and lettuce heads in this wicker-framed bed young and small: each is now a small round head about a third of its current size, standing at the same place in the same three rows of three, in the same greens. Between them is plain even dark brown soil. Keep the wicker frame, the grass, the path, the soft muted colors and the gouache painting style exactly the same.",
+      "aus": "ausschnitt"
+     }
+    ],
+    "hinweis": "Erste Fassung zeigte Keimlinge statt kleiner Köpfe. Mit Seed 42 blieben dunkle Flecken auf der Erde, Seed 7 war sauber."
    },
    "moehren-frisch": {
     "seed": 42,

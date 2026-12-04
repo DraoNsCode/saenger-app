@@ -471,9 +471,16 @@ Daniel zur zweiten Fassung der Obstwiese: „Ja, weiter.“ Die Bereiche entsteh
 - Die jungen Kohlköpfe malte die KI dreimal ins falsche Beet, auch wenn das Beet über seine Nachbarn benannt war. Geholfen hat, nur einen Ausschnitt mit diesem einen Beet zu bearbeiten (`garten/entwurf/ausschnitt/02-rotkohl.webp`) und das Ergebnis an seine Stelle zu setzen.
 - Der Weg ist gestampfte Erde. Die Wegsuche bekommt deshalb ihre eigene Sandfarbe (`weg.sand`).
 
-**Übergang zwischen zwei Bereichen:** Der obere Bereich liegt über dem unteren und blendet unten aus. Gemüsegarten über Obstwiese: 180 Pixel Überlappung, 140 Pixel Blende, bei 1024 Pixeln Bildbreite. Sein Erdweg mündet so in die Lücke der Weißdornhecke, jede Seite behält ihre Grenze aus dem Steckbrief. Kein Streifen dazwischen, keine Mauer mit Bogen mehr. Noch roh: Die Kronen der Hecke werden nach oben blass, der Weg trifft die Lücke etwas links von ihrer Mitte. Gebaut ist das in der Probeseite, noch nicht in `garten/buehne.js`.
+**Übergang zwischen zwei Bereichen:** Der obere Bereich liegt über dem unteren und blendet unten aus. Erste Fassung, Gemüsegarten über Obstwiese: 180 Pixel Überlappung, 140 Pixel Blende, bei 1024 Pixeln Bildbreite (verbessert, siehe unten). Sein Erdweg mündet so in die Lücke der Weißdornhecke, jede Seite behält ihre Grenze aus dem Steckbrief. Kein Streifen dazwischen, keine Mauer mit Bogen mehr. Noch roh: Die Kronen der Hecke werden nach oben blass, der Weg trifft die Lücke etwas links von ihrer Mitte. Gebaut ist das in der Probeseite, noch nicht in `garten/buehne.js`.
 
-Offen: Daniels Rückmeldung zu Gemüsegarten und Übergang. Danach Bereich 3 bis 11 und die Kapelle.
+**Prüfung durch Claude (04.12.2026, auf Daniels „Prüfe selbst“):** in echter Größe (390 Pixel breit), in Farbe und in Grau, je Beet frisch, jung und voll nebeneinander, dazu der Übergang auf der echten Seite.
+
+- Bestanden: Der Weg ist ohne Lücke zu sehen, frisch und voll unterscheiden sich auch in Grau auf einen Blick, Kürbisse und der Rot-Weiß-Wechsel sind oben die auffälligsten Stellen, der Bereich ist in Braun und Orange deutlich anders als die hellgrüne Obstwiese, jede Station liegt neben ihrem Beet.
+- Nachgebessert: **Bohnen** hatten frisch sechs Stangen und voll drei, jung Ranken ohne Stangen, die voller wirkten als voll. Jetzt frisch drei kahle Stangen, jung Ranken bis zur Mitte an denselben Stangen (aus einem Ausschnitt, `garten/entwurf/ausschnitt/02-bohnen.webp`). **Kohl und Salat** jung zeigten Keimlinge statt kleiner Köpfe, jetzt neun kleine Köpfe (Ausschnitt `02-kohl.webp`).
+- Nachgebessert: **Übergang.** Mit der geraden Blende schien über der Hecke ein Keil Wiese mit einem zweiten Wegstück durch, und der Erdweg traf die Lücke links von ihrer Mitte. Jetzt blendet der Gemüsegarten an den Seiten früh aus (über der Hecke) und in der Lücke spät, 260 Pixel Überlappung. Sein Weg reicht bis in die Lücke, die Hecke bleibt an den Seiten klar.
+- Bleibt so: Das Anzuchtbeet oben links ist Kulisse und steht schon am Anfang mit Pflanzen da. Je zwei Beete liegen auf gleicher Höhe wie in der Obstwiese.
+
+Daniels „Prüfe selbst“ ist als Annahme eingetragen, nicht als Entscheidung. Es geht mit Bereich 3 weiter.
 
 ## Wie es weitergeht (Vorschlag)
 

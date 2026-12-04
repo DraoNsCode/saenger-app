@@ -91,20 +91,20 @@ details p { margin-top: 8px; font-size: 15px; }
 
   <section class="text" aria-labelledby="t2">
     <h2 id="t2">Der Übergang</h2>
-    <p>Oben endet die Obstwiese an der blühenden Weißdornhecke. Der Gemüsegarten liegt darüber und blendet unten über die Wiese oberhalb der Hecke aus. Dort mündet sein Erdweg in die Lücke der Hecke. Die beiden Bilder überlappen sich um 180 Pixel, und die Blende ist 140 Pixel lang (bei 1024 Pixeln Bildbreite).</p>
+    <p>Oben endet die Obstwiese an der blühenden Weißdornhecke. Der Gemüsegarten liegt darüber und blendet unten aus: an den Seiten früh, über der Hecke, in ihrer Lücke spät. So reicht sein Erdweg bis in die Lücke, und die Hecke bleibt an den Seiten klar. Die beiden Bilder überlappen sich um 260 Pixel (bei 1024 Pixeln Bildbreite).</p>
     <ul class="liste">
       <li><b>Gut:</b> kein Streifen dazwischen, der Weg läuft durch, jede Seite behält ihre Grenze aus dem Steckbrief.</li>
-      <li><b>Noch roh:</b> Die Kronen der Hecke werden zum Gemüsegarten hin blass, und der Erdweg trifft die Lücke etwas links von ihrer Mitte.</li>
+      <li><b>Erste Fassung:</b> Mit einer geraden Blende schien über der Hecke ein Keil Wiese mit einem zweiten Wegstück durch, und der Erdweg traf die Lücke links von ihrer Mitte.</li>
     </ul>
     <details>
       <summary>So ist der Gemüsegarten entstanden</summary>
-      <p>Wie die Obstwiese: Probebild aus dem Steckbrief unverändert als voller Garten, je Beet frisch und jung als einzelne Bearbeitung (Qwen-Image-Edit, Seed 42), eingepasst mit <code>garten/werkstatt/einpassen.py</code>. Neu: Das Werkzeug gleicht jetzt auch die Erde jeder Zone an die Erde des Probebilds an. Ohne das wurde das leere Kürbisbeet grau. Die jungen Kohlköpfe malte die KI dreimal ins falsche Beet. Geholfen hat, nur einen Ausschnitt mit diesem einen Beet zu bearbeiten und zurückzusetzen.</p>
+      <p>Wie die Obstwiese: Probebild aus dem Steckbrief unverändert als voller Garten, je Beet frisch und jung als einzelne Bearbeitung (Qwen-Image-Edit, Seed 42), eingepasst mit <code>garten/werkstatt/einpassen.py</code>. Neu: Das Werkzeug gleicht jetzt auch die Erde jeder Zone an die Erde des Probebilds an. Ohne das wurde das leere Kürbisbeet grau. Die jungen Kohlköpfe malte die KI dreimal ins falsche Beet. Geholfen hat, nur einen Ausschnitt mit diesem einen Beet zu bearbeiten und zurückzusetzen. Genauso entstanden die Bohnen (frisch drei kahle Stangen, jung Ranken bis zur Mitte) und Kohl und Salat jung (kleine Köpfe), nachdem die erste Fassung ihren Steckbrief nicht erfüllte.</p>
     </details>
   </section>
 
   <section class="frage" aria-labelledby="t3">
     <h2 id="t3">Deine Rückmeldung</h2>
-    <p>Passen Gemüsegarten und Übergang? Wenn ja, folgen die Bereiche 3 bis 11 und die Kapelle nach demselben Muster.</p>
+    <p>Daniel: „Prüfe selbst.“ Claude hat geprüft und nachgebessert (OPTIK.md, „Bereich für Bereich“). Es folgen die Bereiche 3 bis 11 und die Kapelle nach demselben Muster. Was dir auffällt, hilft jederzeit.</p>
   </section>
 </div>
 
@@ -113,11 +113,13 @@ details p { margin-top: 8px; font-size: 15px; }
 const BASIS = location.pathname.includes('/geruest/') ? '../' : './';
 const { ladeBuehne, zeichneBuehne, stufe } = await import(BASIS + 'garten/buehne.js');
 
-// Fertige Bereiche von unten nach oben. ueber: so viele Bildpunkte (bei 1024 Breite) überdeckt der Bereich den
-// darunter, blende: so lang blendet er unten aus.
+// Fertige Bereiche von unten nach oben. ueber: so viele Bildpunkte (bei 1024 Breite) überdeckt der Bereich den darunter.
+// Er blendet unten aus, an den Seiten früh (seite: von, bis in Bildpunkten ab dem oberen Rand des unteren Bereichs),
+// in der Lücke der Grenze des unteren Bereichs spät (mitte), damit sein Weg bis in die Lücke reicht.
+// luecke: Mitte der Lücke (x), breite: wie weit die späte Blende zur Seite reicht.
 const BEREICHE = [
   { ordner: 'obstwiese', ort: 'Obstwiese am Bach' },
-  { ordner: 'gemuesegarten', ort: 'Gemüsegarten', ueber: 180, blende: 140 },
+  { ordner: 'gemuesegarten', ort: 'Gemüsegarten', ueber: 260, seite: [20, 140], mitte: [150, 255], luecke: 545, breite: 110 },
 ];
 const TITEL = {
   'nb-linie': 'Linie oder Zwischenraum', 'nb-linie-aussen': 'Linie oder Zwischenraum, Mittel', 'nb-linie-hilfslinien': 'Linie oder Zwischenraum, Schwer',
@@ -163,17 +165,20 @@ function stapeln(breite, dpr) {
   x.scale(F * dpr, F * dpr);
   buehnen.forEach((bu, k) => {
     const bild = zeichneBuehne(bu, geschafft, { breite: B, dpr: 1 });
-    const bl = BEREICHE[k].blende || 0;
-    if (bl) {
-      const e = document.createElement('canvas'); e.width = B; e.height = H;
-      const ex = e.getContext('2d'); ex.drawImage(bild, 0, 0);
-      const g = ex.createLinearGradient(0, H - bl, 0, H);
-      g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
-      // ein einziges Rechteck: destination-in löscht alles außerhalb dessen, was gezeichnet wird
-      ex.globalCompositeOperation = 'destination-in'; ex.fillStyle = g;
-      ex.fillRect(0, 0, B, H);
-      x.drawImage(e, 0, y0[k]);
-    } else x.drawImage(bild, 0, y0[k]);
+    const b = BEREICHE[k];
+    if (b.ueber) {
+      // unteres Band durchsichtig machen: an den Seiten früh, in der Lücke spät, weich (smoothstep)
+      const ex = bild.getContext('2d'), band = ex.getImageData(0, H - b.ueber, B, b.ueber), d = band.data;
+      const glatt = (a) => a * a * (3 - 2 * a);
+      const anteil = (t, [von, bis]) => 1 - Math.min(1, Math.max(0, (t - von) / (bis - von)));
+      const gewicht = Array.from({ length: B }, (_, i) => Math.exp(-(((i - b.luecke) / b.breite) ** 2)));
+      for (let t = 0; t < b.ueber; t++) {
+        const s = anteil(t, b.seite), m = anteil(t, b.mitte);
+        for (let i = 0; i < B; i++) d[(t * B + i) * 4 + 3] *= glatt(s + (m - s) * gewicht[i]);
+      }
+      ex.putImageData(band, 0, H - b.ueber);
+    }
+    x.drawImage(bild, 0, y0[k]);
   });
   return { bild: c, hoehe: gesamt * F, lagen: buehnen.map((bu, k) => ({ oben: y0[k] * F, F })) };
 }
