@@ -1,0 +1,288 @@
+{
+ "_hinweis": "Bereich 5 nach der Leitidee (OPTIK.md, Steckbrief „Terrassen mit Steintreppe“), Phase 4. Vorschlag von Claude, 04.12.2026. voll.webp ist unverändert garten/entwurf/steckbrief/05-voll. Jede Station hat ein Terrassenpaar links und rechts der Treppe (Zone aus zwei Flächen). Die KI verwechselte die Terrassen beim Abzählen; die oberen sind aus Ausschnitten je Seite bearbeitet und ausgerichtet (garten/entwurf/ausschnitt/05-*.webp). Die beiden obersten Terrassenpaare gehören zusammen zum Abschluss. Weg ist die Sandsteintreppe, die Stationen stehen auf Höhe ihrer Terrassen.",
+ "id": "terrassen",
+ "nr": 5,
+ "titel": "Tonleiter und Ziffern",
+ "ort": "Terrassen mit Steintreppe",
+ "groesse": [
+  1024,
+  1536
+ ],
+ "grund": "frisch.webp",
+ "weg": {
+  "stationenY": [
+   1220,
+   865,
+   670,
+   440,
+   170
+  ],
+  "suchenAb": 0,
+  "spalte": [
+   360,
+   660
+  ],
+  "sand": {
+   "r": [
+    200,
+    255
+   ],
+   "g": [
+    150,
+    215
+   ],
+   "b": [
+    80,
+    160
+   ],
+   "rg": [
+    25,
+    60
+   ]
+  }
+ },
+ "stationen": [
+  "zf-halbton",
+  "zf-tonleiter",
+  "zf-ziffer",
+  "zf-hoeren",
+  "zf-abschluss"
+ ],
+ "steine": [
+  "trittstein-1",
+  "trittstein-2",
+  "trittstein-3"
+ ],
+ "beete": [
+  {
+   "station": "zf-halbton",
+   "freiwillig": [
+    "zf-halbton-noten"
+   ],
+   "name": "Tagetes",
+   "jung": "tagetes-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     [
+      0,
+      1050
+     ],
+     [
+      360,
+      1050
+     ],
+     [
+      360,
+      1385
+     ],
+     [
+      0,
+      1385
+     ]
+    ],
+    [
+     [
+      655,
+      1070
+     ],
+     [
+      1024,
+      1070
+     ],
+     [
+      1024,
+      1385
+     ],
+     [
+      655,
+      1385
+     ]
+    ]
+   ]
+  },
+  {
+   "station": "zf-tonleiter",
+   "freiwillig": [],
+   "name": "Kapuzinerkresse",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     [
+      0,
+      762
+     ],
+     [
+      370,
+      762
+     ],
+     [
+      370,
+      965
+     ],
+     [
+      0,
+      965
+     ]
+    ],
+    [
+     [
+      640,
+      770
+     ],
+     [
+      1024,
+      770
+     ],
+     [
+      1024,
+      962
+     ],
+     [
+      640,
+      962
+     ]
+    ]
+   ]
+  },
+  {
+   "station": "zf-ziffer",
+   "freiwillig": [
+    "zf-ziffer-ohne"
+   ],
+   "name": "Ringelblumen",
+   "jung": "ringel-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     [
+      0,
+      585
+     ],
+     [
+      372,
+      585
+     ],
+     [
+      372,
+      757
+     ],
+     [
+      0,
+      757
+     ]
+    ],
+    [
+     [
+      635,
+      580
+     ],
+     [
+      1024,
+      580
+     ],
+     [
+      1024,
+      757
+     ],
+     [
+      635,
+      757
+     ]
+    ]
+   ]
+  },
+  {
+   "station": "zf-hoeren",
+   "freiwillig": [
+    "zf-hoeren-alle",
+    "zf-singen"
+   ],
+   "name": "Schafgarbe",
+   "jung": "schafgarbe-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     [
+      0,
+      367
+     ],
+     [
+      382,
+      367
+     ],
+     [
+      382,
+      510
+     ],
+     [
+      0,
+      510
+     ]
+    ],
+    [
+     [
+      615,
+      392
+     ],
+     [
+      1024,
+      392
+     ],
+     [
+      1024,
+      505
+     ],
+     [
+      615,
+      505
+     ]
+    ]
+   ]
+  },
+  {
+   "station": "zf-abschluss",
+   "freiwillig": [],
+   "name": "Sonnenblumen",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      395,
+      0
+     ],
+     [
+      395,
+      325
+     ],
+     [
+      0,
+      325
+     ]
+    ],
+    [
+     [
+      600,
+      0
+     ],
+     [
+      1024,
+      0
+     ],
+     [
+      1024,
+      325
+     ],
+     [
+      600,
+      325
+     ]
+    ]
+   ]
+  }
+ ]
+}

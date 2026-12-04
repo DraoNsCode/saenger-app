@@ -29,9 +29,20 @@ import sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
 
 
+def flaechen(zone):
+    # Eine Zone ist ein Vieleck [[x, y], ...] oder mehrere [[[x, y], ...], ...] (04.12.2026, Terrassen beiderseits der Treppe)
+    return zone if isinstance(zone[0][0], (list, tuple)) else [zone]
+
+
+def punkte(zone):
+    return [p for f in flaechen(zone) for p in f]
+
+
 def zonenmaske(groesse, zone, weich=0):
     m = Image.new('L', groesse, 0)
-    ImageDraw.Draw(m).polygon([tuple(p) for p in zone], fill=255)
+    d = ImageDraw.Draw(m)
+    for f in flaechen(zone):
+        d.polygon([tuple(p) for p in f], fill=255)
     return m.filter(ImageFilter.GaussianBlur(weich)) if weich else m
 
 
@@ -40,8 +51,8 @@ def schiebe(bild, dx, dy):
 
 
 def ring_um(groesse, zone, rand):
-    xs = [p[0] for p in zone]
-    ys = [p[1] for p in zone]
+    xs = [p[0] for p in punkte(zone)]
+    ys = [p[1] for p in punkte(zone)]
     kasten = (max(0, min(xs) - rand), max(0, min(ys) - rand), min(groesse[0], max(xs) + rand), min(groesse[1], max(ys) + rand))
     ring = Image.new('L', groesse, 0)
     ImageDraw.Draw(ring).rectangle(kasten, fill=255)
@@ -79,21 +90,42 @@ def einpassen(ideal, quelle, zone, rand=50, farbrand=120, farbe=True):
 
 
 def ausschnitt_einsetzen(ideal, neu, box, zone):
+    # Grob auf halber Größe (Maßstab 0,6 bis 1,9, Verschiebung bis 100), dann fein. Die KI zoomt Ausschnitte
+    # mit breitem Format teils um die Hälfte heran (Terrassen, 04.12.2026).
     orig = ideal.crop(box)
     W, H = orig.size
-    innen = (zone[0][0] - box[0] + 25, zone[0][1] - box[1] + 25, zone[2][0] - box[0] - 25, zone[2][1] - box[1] - 25)
+    xs, ys = [p[0] for p in punkte(zone)], [p[1] for p in punkte(zone)]
+    innen = (min(xs) - box[0] + 25, min(ys) - box[1] + 25, max(xs) - box[0] - 25, max(ys) - box[1] - 25)
     maske = Image.new('L', (W, H), 255)
     ImageDraw.Draw(maske).rectangle(innen, fill=0)
-    o = orig.convert('L').filter(ImageFilter.GaussianBlur(2))
+
+    def fehler(o, m, n_bild, s, dx, dy, w, h):
+        n = n_bild.resize((max(1, round(w * s)), max(1, round(h * s))), Image.BILINEAR)
+        ox, oy = (n.width - w) // 2 + dx, (n.height - h) // 2 + dy
+        t = Image.new('L', (w, h), 128)
+        t.paste(n, (-ox, -oy))
+        return ImageStat.Stat(ImageChops.difference(o, t), m).mean[0]
+
+    k = 2
+    o2 = orig.convert('L').resize((W // k, H // k)).filter(ImageFilter.GaussianBlur(1))
+    m2 = maske.resize((W // k, H // k))
+    n2 = neu.convert('L').filter(ImageFilter.GaussianBlur(2))
     beste = None
-    for s in [0.86, 0.9, 0.94, 0.97, 1.0, 1.03, 1.06, 1.1, 1.14]:
-        n = neu.resize((round(W * s), round(H * s)), Image.LANCZOS).convert('L').filter(ImageFilter.GaussianBlur(2))
-        for dx in range(-40, 41, 4):
-            for dy in range(-40, 41, 4):
-                ox, oy = (n.width - W) // 2 + dx, (n.height - H) // 2 + dy
-                t = Image.new('L', (W, H), 128)
-                t.paste(n, (-ox, -oy))
-                f = ImageStat.Stat(ImageChops.difference(o, t), maske).mean[0]
+    s = 0.6
+    while s <= 1.9:
+        for dx in range(-50, 51, 4):
+            for dy in range(-50, 51, 4):
+                f = fehler(o2, m2, n2, s, dx, dy, W // k, H // k)
+                if not beste or f < beste[0]:
+                    beste = (f, s, dx * k, dy * k)
+        s = round(s + 0.05, 3)
+    o = orig.convert('L').filter(ImageFilter.GaussianBlur(2))
+    _, s0, dx0, dy0 = beste
+    beste = None
+    for s in [s0 - 0.025, s0 - 0.0125, s0, s0 + 0.0125, s0 + 0.025]:
+        for dx in range(dx0 - 6, dx0 + 7, 2):
+            for dy in range(dy0 - 6, dy0 + 7, 2):
+                f = fehler(o, maske, n2, s, dx, dy, W, H)
                 if not beste or f < beste[0]:
                     beste = (f, s, dx, dy)
     f, s, dx, dy = beste
@@ -102,7 +134,7 @@ def ausschnitt_einsetzen(ideal, neu, box, zone):
     t.paste(n, (-((n.width - W) // 2 + dx), -((n.height - H) // 2 + dy)))
     ganz = ideal.copy()
     ganz.paste(t, box[:2])
-    return ganz, {'massstab': s, 'verschiebung': [dx, dy], 'rand': round(f, 1)}
+    return ganz, {'massstab': round(s, 3), 'verschiebung': [dx, dy], 'rand': round(f, 1)}
 
 
 def ist_erde(r, g, b):

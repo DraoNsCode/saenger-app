@@ -101,8 +101,10 @@ function maske(beet, B, H) {
     const m = document.createElement('canvas'); m.width = B; m.height = H;
     const x = m.getContext('2d');
     x.filter = 'blur(22px)'; x.fillStyle = '#000'; x.beginPath();
-    beet.zone.forEach(([px, py], i) => (i ? x.lineTo(px, py) : x.moveTo(px, py)));
-    x.closePath(); x.fill();
+    // eine Zone ist ein Vieleck oder mehrere (04.12.2026, Terrassen beiderseits der Treppe)
+    const flaechen = Array.isArray(beet.zone[0][0]) ? beet.zone : [beet.zone];
+    for (const f of flaechen) { f.forEach(([px, py], i) => (i ? x.lineTo(px, py) : x.moveTo(px, py))); x.closePath(); }
+    x.fill();
     masken.set(beet, m);
   }
   return masken.get(beet);

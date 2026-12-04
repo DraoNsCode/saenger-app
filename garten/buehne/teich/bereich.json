@@ -1,0 +1,133 @@
+{
+ "_hinweis": "Bereich 7 nach der Leitidee (OPTIK.md, Steckbrief „Teich mit Trittsteinen“), Phase 4. Vorschlag von Claude, 04.12.2026. voll.webp ist unverändert garten/entwurf/steckbrief/07-voll. Seerosen, Iris (mit Spiegelbild) und Weide aus dem ganzen Bild bearbeitet. Der Weg sind graue Trittsteine, deshalb weg.sand für Grau und weg.spalte.",
+ "id": "teich",
+ "nr": 7,
+ "titel": "Intervalle",
+ "ort": "Teich mit Trittsteinen",
+ "groesse": [
+  1024,
+  1536
+ ],
+ "grund": "frisch.webp",
+ "weg": {
+  "stationenY": [
+   800,
+   560,
+   420
+  ],
+  "suchenAb": 380,
+  "spalte": [
+   420,
+   680
+  ],
+  "sand": {
+   "r": [
+    170,
+    225
+   ],
+   "g": [
+    170,
+    225
+   ],
+   "b": [
+    165,
+    225
+   ],
+   "rg": [
+    -12,
+    12
+   ]
+  }
+ },
+ "stationen": [
+  "iv-lesen",
+  "iv-hoeren",
+  "iv-abschluss"
+ ],
+ "steine": [
+  "trittstein-1",
+  "trittstein-2",
+  "trittstein-3"
+ ],
+ "beete": [
+  {
+   "station": "iv-lesen",
+   "freiwillig": [
+    "iv-lesen-alle"
+   ],
+   "name": "Seerosen",
+   "jung": "seerosen-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     0,
+     505
+    ],
+    [
+     360,
+     505
+    ],
+    [
+     360,
+     965
+    ],
+    [
+     0,
+     965
+    ]
+   ]
+  },
+  {
+   "station": "iv-hoeren",
+   "freiwillig": [
+    "iv-hoeren-alle",
+    "iv-singen"
+   ],
+   "name": "Iris am Ufer",
+   "jung": "iris-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     625,
+     240
+    ],
+    [
+     1024,
+     240
+    ],
+    [
+     1024,
+     655
+    ],
+    [
+     625,
+     655
+    ]
+   ]
+  },
+  {
+   "station": "iv-abschluss",
+   "freiwillig": [],
+   "name": "Trauerweide",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     0,
+     0
+    ],
+    [
+     440,
+     0
+    ],
+    [
+     440,
+     455
+    ],
+    [
+     0,
+     455
+    ]
+   ]
+  }
+ ]
+}

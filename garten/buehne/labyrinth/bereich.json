@@ -1,0 +1,161 @@
+{
+ "_hinweis": "Bereich 6 nach der Leitidee (OPTIK.md, Steckbrief „Heckenlabyrinth“), Phase 4. Vorschlag von Claude, 04.12.2026. voll.webp ist unverändert garten/entwurf/steckbrief/06-voll. Sonnenuhr, Rosenbogen und Brunnen aus dem ganzen Bild bearbeitet. Die drei Formschnittkugeln: Hof leer gemalt (Ausschnitt 06-kugeln), dann die gemalten Kugeln aus dem Probebild auf 40 und 68 Prozent verkleinert eingesetzt, damit es genau drei an denselben Stellen bleiben. Weg ist weißer Kies wie die Höfe, deshalb weg.sand und weg.spalte.",
+ "id": "labyrinth",
+ "nr": 6,
+ "titel": "Zeichen im Notenbild",
+ "ort": "Heckenlabyrinth",
+ "groesse": [
+  1024,
+  1536
+ ],
+ "grund": "frisch.webp",
+ "weg": {
+  "stationenY": [
+   1200,
+   1060,
+   640,
+   470
+  ],
+  "suchenAb": 300,
+  "spalte": [
+   380,
+   660
+  ],
+  "sand": {
+   "r": [
+    222,
+    255
+   ],
+   "g": [
+    212,
+    250
+   ],
+   "b": [
+    185,
+    240
+   ],
+   "rg": [
+    -6,
+    22
+   ]
+  }
+ },
+ "stationen": [
+  "zc-zeichen",
+  "zc-ablauf",
+  "zc-strophen",
+  "zc-abschluss"
+ ],
+ "steine": [
+  "trittstein-1",
+  "trittstein-2",
+  "trittstein-3"
+ ],
+ "beete": [
+  {
+   "station": "zc-zeichen",
+   "freiwillig": [
+    "zc-zeichen-mehr"
+   ],
+   "name": "Hof mit Sonnenuhr und weißen Rosen",
+   "jung": "sonnenuhr-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     655,
+     1045
+    ],
+    [
+     940,
+     1045
+    ],
+    [
+     940,
+     1285
+    ],
+    [
+     655,
+     1285
+    ]
+   ]
+  },
+  {
+   "station": "zc-ablauf",
+   "freiwillig": [
+    "zc-ablauf-spruenge"
+   ],
+   "name": "Drei Formschnittkugeln",
+   "jung": "kugeln-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     60,
+     935
+    ],
+    [
+     320,
+     935
+    ],
+    [
+     320,
+     1285
+    ],
+    [
+     60,
+     1285
+    ]
+   ]
+  },
+  {
+   "station": "zc-strophen",
+   "freiwillig": [
+    "zc-strophen-drei"
+   ],
+   "name": "Rosenbogen über der Bank",
+   "jung": "rosenbogen-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     640,
+     495
+    ],
+    [
+     915,
+     495
+    ],
+    [
+     915,
+     770
+    ],
+    [
+     640,
+     770
+    ]
+   ]
+  },
+  {
+   "station": "zc-abschluss",
+   "freiwillig": [],
+   "name": "Hof mit Brunnen",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     160,
+     405
+    ],
+    [
+     395,
+     405
+    ],
+    [
+     395,
+     590
+    ],
+    [
+     160,
+     590
+    ]
+   ]
+  }
+ ]
+}
