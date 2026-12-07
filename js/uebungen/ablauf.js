@@ -37,9 +37,9 @@ export default {
   erklaerung: [
     'Die Buchstaben unter den Takten gibt es nur in dieser Übung. Sie helfen dir, die Reihenfolge anzugeben.',
     'Zwischen **Wiederholungszeichen** (Doppelstrich mit zwei Punkten) singst du alles zweimal. Fehlt das Anfangszeichen, wiederholst du von Anfang an.',
-    'Bei **Klammern 1 und 2** singst du beim ersten Durchgang Klammer 1 und gehst zurück. Beim zweiten Durchgang lässt du Klammer 1 aus und singst Klammer 2.',
-    '**D.C. al Fine** heißt: von vorn bis „Fine“. **D.S. al Fine** heißt: zurück zum Segno-Zeichen (ein schräges S mit Strich und zwei Punkten) und von dort bis „Fine“. Den Takt, über dem „Fine“ steht, singst du noch.',
-    '**D.C. al Coda** und **D.S. al Coda** heißen: zurück (von vorn oder zum Segno) und bis zum ersten **Coda-Zeichen**, einem Kreis mit einem Kreuz darin, wie ein Fadenkreuz. Den Takt darunter singst du noch, dann springst du zum zweiten Coda-Zeichen, zur Coda am Schluss. Nach D.C. oder D.S. wird nicht mehr wiederholt.',
+    { stufen: ['mittel', 'schwer'], text: 'Bei **Klammern 1 und 2** singst du beim ersten Durchgang Klammer 1 und gehst zurück. Beim zweiten Durchgang lässt du Klammer 1 aus und singst Klammer 2.' },
+    { stufen: ['mittel', 'schwer'], text: '**D.C. al Fine** heißt: von vorn bis „Fine“. **D.S. al Fine** heißt: zurück zum Segno-Zeichen (ein schräges S mit Strich und zwei Punkten) und von dort bis „Fine“. Den Takt, über dem „Fine“ steht, singst du noch.' },
+    { stufen: ['mittel'], text: '**D.C. al Coda** und **D.S. al Coda** heißen: zurück (von vorn oder zum Segno) und bis zum ersten **Coda-Zeichen**, einem Kreis mit einem Kreuz darin, wie ein Fadenkreuz. Den Takt darunter singst du noch, dann springst du zum zweiten Coda-Zeichen, zur Coda am Schluss. Nach D.C. oder D.S. wird nicht mehr wiederholt.' },
   ],
   neu(stufe, k) {
     const s = STIMMEN[k.stimme].schluessel;

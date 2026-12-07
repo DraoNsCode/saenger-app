@@ -69,11 +69,12 @@ export default {
     schwer: 'Von der Note zur Taste',
   },
   erklaerung: [
-    'Die weißen Tasten heißen wie die Noten: **c d e f g a h**, dann wieder c. Die schwarzen Tasten bekommen ihre Namen später.',
+    { stufen: ['mittel'], text: 'Die weißen Tasten heißen wie die Noten: **c d e f g a h**, dann wieder c.' },
+    { stufen: ['leicht', 'schwer'], text: 'Die weißen Tasten heißen wie die Noten: **c d e f g a h**, dann wieder c. Die schwarzen Tasten bekommen ihre Namen später.' },
     'Die schwarzen Tasten helfen beim Finden. Sie liegen in Gruppen zu **zwei** und zu **drei**.',
     'Das **c** liegt links neben den zwei schwarzen Tasten, das **f** links neben den drei.',
     'Jede Taste mit dem richtigen Namen zählt, egal wie hoch oder tief sie liegt. Tippst du eine Taste an, hörst du ihren Ton.',
-    'Wenn du die Vorzeichen kennst (Etappe 10): Die schwarze Taste **rechts** neben einer weißen bekommt deren Namen mit **„is“** (rechts vom f liegt das fis), die schwarze Taste **links** daneben den Namen mit **„es“** (links vom g liegt das ges, links vom e das es, links vom h das b, eine der Ausnahmen). Jede schwarze Taste hat so zwei Namen. Zwischen e und f und zwischen h und c liegt keine schwarze Taste.',
+    { stufen: ['mittel'], text: 'Die schwarze Taste **rechts** neben einer weißen bekommt deren Namen mit **„is“** (rechts vom f liegt das fis), die schwarze Taste **links** daneben den Namen mit **„es“** (links vom g liegt das ges, links vom e das es, links vom h das b, eine der Ausnahmen). Jede schwarze Taste hat so zwei Namen. Zwischen e und f und zwischen h und c liegt keine schwarze Taste.' },
   ],
   neu(stufe, k) {
     const st = STIMMEN[k.stimme];

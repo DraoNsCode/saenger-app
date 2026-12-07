@@ -52,8 +52,8 @@ export default {
   erklaerung: [
     'Die Noten heißen **c d e f g a h**. Danach fängt die Reihe wieder mit c an. Jeder Name kommt deshalb mehrmals vor, höher und tiefer.',
     'Von einer Linie zum Zwischenraum darüber geht es einen Namen weiter, vom Zwischenraum zur nächsten Linie wieder einen. Nach unten zählst du rückwärts: … e, d, c, h, a …',
-    '**Violinschlüssel** (Sopran und Alt): Die runde Schnecke unten im Schlüssel kreist um die zweite Linie von unten. Dort steht das **g**. Das ist deine erste **Merknote**. Weitere Merknoten sind die **c**: auf der ersten Hilfslinie unter dem System und im dritten Zwischenraum.',
-    '**Bassschlüssel** (Tenor und Bass): Die zwei Punkte des Schlüssels stehen über und unter der vierten Linie von unten. Dort steht das **f**. Das ist deine erste **Merknote**. Weitere Merknoten sind die **c**: im zweiten Zwischenraum und auf der ersten Hilfslinie über dem System.',
+    { schluessel: 'treble', text: '**Violinschlüssel** (Sopran und Alt): Die runde Schnecke unten im Schlüssel kreist um die zweite Linie von unten. Dort steht das **g**. Das ist deine erste **Merknote**. Weitere Merknoten sind die **c**: auf der ersten Hilfslinie unter dem System und im dritten Zwischenraum.' },
+    { schluessel: 'bass', text: '**Bassschlüssel** (Tenor und Bass): Die zwei Punkte des Schlüssels stehen über und unter der vierten Linie von unten. Dort steht das **f**. Das ist deine erste **Merknote**. Weitere Merknoten sind die **c**: im zweiten Zwischenraum und auf der ersten Hilfslinie über dem System.' },
     'Von der nächsten Merknote aus zählst du weiter, bis du bei deiner Note bist.',
   ],
   beispiel(k) {

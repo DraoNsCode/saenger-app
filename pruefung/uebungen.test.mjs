@@ -28,6 +28,7 @@ for (const [id, u] of Object.entries(UEBUNGEN)) {
     assert.ok(stufen.length > 0, 'stufen fehlt');
     for (const s of stufen) assert.ok(STUFEN.includes(s), `Stufe „${s}“ ist nicht leicht, mittel oder schwer`);
     assert.ok(Array.isArray(u.erklaerung) && u.erklaerung.length > 0, 'erklaerung fehlt');
+    for (const a of u.erklaerung) assert.ok(typeof (typeof a === 'string' ? a : a.text) === 'string', 'Absatz ohne Text');
     assert.equal(typeof u.neu, 'function', 'neu() fehlt');
   });
 

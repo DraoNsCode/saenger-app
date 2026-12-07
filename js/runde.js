@@ -3,6 +3,7 @@ import { hatTastatur, h, icon, text, blatt, bestaetigen } from './ui.js';
 import { zeichne } from './noten.js';
 import { audio, stopAlles } from './klang.js';
 import { UEBUNGEN } from './uebungen/index.js';
+import { STIMMEN } from './musik.js';
 import { zustand, aendere, ergebnisErfassen, naechsteStation, stationSichtbar } from './speicher.js';
 import { neueFunde } from './abzeichen.js';
 import { noetigeRichtige, STUFEN_NAME, thema, station, freiwilligeZu, noetigeStationVon } from './lernweg.js';
@@ -40,10 +41,20 @@ function beetZeigen(el, stationId) {
 }
 
 // Erklärung einer Übung (für das Blatt und vor der ersten Runde)
-export function erklaerungInhalt(u) {
+// Absätze sind Text oder { text, stufen, schluessel }: gezeigt wird nur, was zur Stufe und zum eigenen
+// Schlüssel passt (BEWERTUNG.md, W6). Ohne Stufe (Reiter „Themen“) kommen alle Stufen.
+export function absaetze(u, stufe, schluessel) {
+  return u.erklaerung
+    .filter((a) => typeof a === 'string' || ((!stufe || !a.stufen || a.stufen.includes(stufe)) && (!a.schluessel || a.schluessel === schluessel)))
+    .map((a) => (typeof a === 'string' ? a : a.text));
+}
+
+export function erklaerungInhalt(u, stufe = null) {
   const k = { stimme: zustand().stimme || 'S' };
   const teile = [h('h2', { class: 'blatt-titel' }, u.titel)];
-  u.erklaerung.forEach((absatz) => teile.push(h('p', { class: 'erklaerung' }, text(absatz))));
+  // Ohne Stufe nicht doppelt: Absätze, die sich nur durch die Stufe unterscheiden, erscheinen einmal
+  const liste = absaetze(u, stufe, STIMMEN[k.stimme].schluessel);
+  liste.filter((a, i) => !liste.some((b, j) => j !== i && b.startsWith(a) && (b.length > a.length || j < i))).forEach((absatz) => teile.push(h('p', { class: 'erklaerung' }, text(absatz))));
   const box = h('div', { class: 'erklaerung-beispiele' });
   teile.push(box);
   const inhalt = h('div', { class: 'erklaerung-inhalt' }, ...teile);
@@ -59,13 +70,13 @@ export function erklaerungInhalt(u) {
   return inhalt;
 }
 
-export function zeigeErklaerung(u) {
+export function zeigeErklaerung(u, stufe = null) {
   const tasten = u.tippen
     ? 'Mit Tastatur: Die Leertaste tippt, die Eingabetaste geht weiter.'
     : u.id === 'klavier'
       ? 'Mit Tastatur: Die Eingabetaste geht weiter.'
       : 'Mit Tastatur: Die Zifferntasten 1, 2, 3 … wählen eine Antwort, die Eingabetaste geht weiter.';
-  blatt(h('div', { class: 'blatt-inhalt' }, erklaerungInhalt(u), hatTastatur() ? h('p', { class: 'frage-hinweis' }, tasten) : null));
+  blatt(h('div', { class: 'blatt-inhalt' }, erklaerungInhalt(u, stufe), hatTastatur() ? h('p', { class: 'frage-hinweis' }, tasten) : null));
 }
 
 // Auswahl-Aufgabe zeichnen
@@ -194,7 +205,7 @@ export function starteRunde(wurzel, opt) {
   });
   hilfe.addEventListener('click', () => {
     const u = plan[Math.min(i, anzahl - 1)].u;
-    zeigeErklaerung(u);
+    zeigeErklaerung(u, plan[Math.min(i, anzahl - 1)].stufe);
   });
 
   function aufraeumenAlles() {
@@ -337,10 +348,15 @@ export function starteRunde(wurzel, opt) {
 
   // Vor der ersten Runde einer Übung: kurz erklären
   const erste = plan[0].u;
-  if (stufe !== 'gemischt' && !zustand().gesehen[erste.id]) {
-    aendere((s) => (s.gesehen[erste.id] = true));
+  const eigen = erste.erklaerung.some((a) => a.stufen?.includes(plan[0].stufe) && a.stufen.length === 1);
+  const marke = eigen ? `${erste.id}:${plan[0].stufe}` : erste.id;
+  if (stufe !== 'gemischt' && !zustand().gesehen[marke]) {
+    aendere((s) => {
+      s.gesehen[erste.id] = true;
+      s.gesehen[marke] = true;
+    });
     body.replaceChildren(
-      erklaerungInhalt(erste),
+      erklaerungInhalt(erste, plan[0].stufe),
       h('button', { class: 'knopf haupt breit', type: 'button', onclick: zeigeAufgabe }, 'Los geht’s')
     );
     body.querySelector('.knopf.haupt').focus({ preventScroll: true });

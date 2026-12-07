@@ -37,7 +37,7 @@ Meine Einschätzung (Claudes Wahl). Die Spalte „Stand“ trägt die Sitzung na
 | W3 | Rückblick nach einer misslungenen Runde | übernehmen, wenn das Kontingent reicht | offen |
 | W4 | Aufgaben ausgewogen verteilen, keine Wiederholung direkt hintereinander | übernehmen | offen |
 | W5 | Singen mit Selbsteinschätzung bestraft Ehrlichkeit | übernehmen: „Getroffen“ und „Daneben“ erst nach „Lösung hören“, kein „Richtig“ ohne Prüfung. Ehrliches „Daneben“ soll die Runde nicht kosten | offen |
-| W6 | Einführungen kürzer, nur was gerade dran ist | übernehmen (Klavier, Reihenfolge, nur der eigene Schlüssel). Bilder zu „Die 1 finden“ später | offen |
+| W6 | Einführungen kürzer, nur was gerade dran ist | übernehmen (Klavier, Reihenfolge, nur der eigene Schlüssel). Bilder zu „Die 1 finden“ später | umgesetzt (Klavier, Reihenfolge, Schlüssel); Bilder zu „Die 1 finden“ später |
 | W7 | Notenbilder zu Rhythmus und Notenwerten | übernehmen, wenn das Kontingent reicht | offen |
 | W8 | Gartenplan: Reihenfolge, Stand, Umbruch | Silbentrennung und erkennbar gesperrte Bereiche übernehmen | offen |
 | W9 | Rückmeldung verdeckt Antworten | übernehmen | umgesetzt |

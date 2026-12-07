@@ -125,7 +125,7 @@ export function stationBlatt(s, t, ti, zustandName) {
     if (grund) teile.push(h('p', { class: 'blatt-hinweis gb-pflege-hinweis' }, icon('giesskanne', 20), `Zum Wiederholen: ${GRUND[grund]}.`));
     else teile.push(h('p', { class: 'blatt-hinweis' }, `Ab ${noetig} richtigen Antworten von ${aufgaben} ist die Station geschafft.`));
     const reihe = h('div', { class: 'knopfreihe' });
-    if (u) reihe.append(h('button', { class: 'knopf zweit', type: 'button', onclick: () => zeigeErklaerung(u) }, 'Kurz erklärt'));
+    if (u) reihe.append(h('button', { class: 'knopf zweit', type: 'button', onclick: () => zeigeErklaerung(u, s.stufe) }, 'Kurz erklärt'));
     reihe.append(h('a', { class: 'knopf haupt', href: `#/station/${s.id}`, onclick: () => zu() }, st && st.geschafft ? 'Nochmal üben' : 'Los geht’s'));
     teile.push(reihe);
     const freiwillige = s.mischung ? [] : freiwilligeZu(s).filter((f) => stationSichtbar(f.id));
