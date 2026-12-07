@@ -1,5 +1,5 @@
 {
- "_hinweis": "Bereich 9 nach der Leitidee (OPTIK.md, Steckbrief „Kreuzgang“), Phase 4. Vorläufig (Claude, 07.12.2026): frisch kommt je Beet aus dem frischen Probebild des Steckbriefs (garten/entwurf/steckbrief/09-frisch), weil die Bildbearbeitung nicht erreichbar war. Eine junge Stufe fehlt noch, die Beete springen von frisch auf voll. voll.webp ist unverändert garten/entwurf/steckbrief/09-voll. Der Weg sind helle Steinplatten, deshalb weg.sand und weg.spalte.",
+ "_hinweis": "Bereich 9 nach der Leitidee (OPTIK.md, Steckbrief „Kreuzgang“), Phase 4. Vorläufig (Claude, 07.12.2026): frisch kommt je Beet aus dem frischen Probebild des Steckbriefs (garten/entwurf/steckbrief/09-frisch), weil die Bildbearbeitung zuerst nicht erreichbar war. Jung ist je Beet eine Bearbeitung des ganzen vollen Bilds (Qwen-Image-Edit-2511 über den Space JEYASEKHAR/QWEN_EDIT_IMAGE, eine Kopie des pausierten kulkas2pintu/QWEN_EDIT_IMAGE). Das Beet am Abschluss hat keine junge Stufe, weil der Abschluss keine freiwilligen Stationen hat. voll.webp ist unverändert garten/entwurf/steckbrief/09-voll. Ohne Erdabgleich, weil er die Erde grünlich färbte. Der Weg sind helle Steinplatten, deshalb weg.sand und weg.spalte.",
  "id": "kreuzgang",
  "nr": 9,
  "titel": "Zusammenklang",
@@ -58,6 +58,7 @@
     "zk-dreiklang-toene"
    ],
    "name": "Madonnenlilien",
+   "jung": "lilien-jung.webp",
    "voll": "voll.webp",
    "zone": [
     [
@@ -76,6 +77,10 @@
      0,
      1435
     ]
+   ],
+   "jungLage": [
+    0,
+    806
    ]
   },
   {
@@ -84,6 +89,7 @@
     "zk-durmoll-zusammen"
    ],
    "name": "Weiße Rosen",
+   "jung": "rosen-jung.webp",
    "voll": "voll.webp",
    "zone": [
     [
@@ -102,6 +108,10 @@
      600,
      1435
     ]
+   ],
+   "jungLage": [
+    536,
+    806
    ]
   },
   {
@@ -111,6 +121,7 @@
     "zk-singen"
    ],
    "name": "Rittersporn",
+   "jung": "rittersporn-jung.webp",
    "voll": "voll.webp",
    "zone": [
     [
@@ -129,6 +140,10 @@
      45,
      805
     ]
+   ],
+   "jungLage": [
+    0,
+    371
    ]
   },
   {
