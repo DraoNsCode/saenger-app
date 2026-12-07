@@ -1,0 +1,154 @@
+{
+ "_hinweis": "Reihenfolge der Gartenbereiche von unten (Etappe 1) bis oben (Kapelle). Vorschlag von Claude, 07.12.2026 (Baustein B, Phase 4). ordner: fertiger Bereich in garten/buehne/<ordner>/. platzhalter: noch nicht fertig gemalt, die App zeigt dann das Probebild aus dem Steckbrief (garten/entwurf/steckbrief/<platzhalter>-voll.webp) ohne wachsende Beete. uebergang: wie der Bereich unten über den darunter gelegt wird (ueber, blende, welle in Bildpunkten bei 1024 Breite), bis die gemalten Nähte da sind.",
+ "bereiche": [
+  {
+   "thema": "notenbild",
+   "ordner": "obstwiese",
+   "ort": "Obstwiese am Bach"
+  },
+  {
+   "thema": "schlag-takt",
+   "ordner": "gemuesegarten",
+   "ort": "Gemüsegarten",
+   "uebergang": {
+    "ueber": 72,
+    "blende": [
+     30,
+     60
+    ],
+    "welle": 10
+   }
+  },
+  {
+   "thema": "notennamen",
+   "ordner": "kraeutergarten",
+   "ort": "Kräutergarten",
+   "uebergang": {
+    "ueber": 62,
+    "blende": [
+     24,
+     50
+    ],
+    "welle": 10
+   }
+  },
+  {
+   "thema": "achtel",
+   "ordner": "kirschgarten",
+   "ort": "Kirsch- und Beerengarten",
+   "uebergang": {
+    "ueber": 32,
+    "blende": [
+     10,
+     24
+    ],
+    "welle": 7
+   }
+  },
+  {
+   "thema": "ziffern",
+   "ordner": "terrassen",
+   "ort": "Terrassen mit Steintreppe",
+   "uebergang": {
+    "ueber": 40,
+    "blende": [
+     10,
+     34
+    ],
+    "welle": 7
+   }
+  },
+  {
+   "thema": "zeichen",
+   "ordner": "labyrinth",
+   "ort": "Heckenlabyrinth",
+   "uebergang": {
+    "ueber": 40,
+    "blende": [
+     10,
+     34
+    ],
+    "welle": 7
+   }
+  },
+  {
+   "thema": "intervalle",
+   "ordner": "teich",
+   "ort": "Teich mit Trittsteinen",
+   "uebergang": {
+    "ueber": 40,
+    "blende": [
+     10,
+     34
+    ],
+    "welle": 7
+   }
+  },
+  {
+   "thema": "punktierung",
+   "platzhalter": "08",
+   "ort": "Laubengang mit Rosen",
+   "uebergang": {
+    "ueber": 40,
+    "blende": [
+     10,
+     34
+    ],
+    "welle": 7
+   }
+  },
+  {
+   "thema": "zusammenklang",
+   "platzhalter": "09",
+   "ort": "Kreuzgang",
+   "uebergang": {
+    "ueber": 40,
+    "blende": [
+     10,
+     34
+    ],
+    "welle": 7
+   }
+  },
+  {
+   "thema": "tonarten",
+   "platzhalter": "10",
+   "ort": "Schattengarten unter Buchen",
+   "uebergang": {
+    "ueber": 40,
+    "blende": [
+     10,
+     34
+    ],
+    "welle": 7
+   }
+  },
+  {
+   "thema": "rhythmus-fein",
+   "platzhalter": "11",
+   "ort": "Weinberg",
+   "uebergang": {
+    "ueber": 40,
+    "blende": [
+     10,
+     34
+    ],
+    "welle": 7
+   }
+  },
+  {
+   "thema": null,
+   "platzhalter": "12b",
+   "ort": "Die Kapelle",
+   "ziel": true,
+   "uebergang": {
+    "ueber": 40,
+    "blende": [
+     10,
+     34
+    ],
+    "welle": 7
+   }
+  }
+ ]
+}

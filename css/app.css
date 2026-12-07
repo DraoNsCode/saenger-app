@@ -1699,3 +1699,227 @@ a {
 .singen-knoepfe .knopf {
   flex: 1 1 140px;
 }
+
+/* Der Weg als Klostergarten (Baustein B, Phase 4, Vorschlag von Claude, 07.12.2026, js/views/garten.js).
+   Die Bereiche liegen übereinander, unten Etappe 1, oben die Kapelle; auf dem Handy über die ganze Breite. */
+.seite-garten .seiten-kopf {
+  position: relative;
+  z-index: 30;
+}
+.garten-weg {
+  position: relative;
+  margin: 8px -18px 0;
+  display: flex;
+  flex-direction: column;
+}
+.garten-laden {
+  padding: 40px 18px;
+  color: var(--tinte-2);
+  text-align: center;
+}
+.gb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1024 / 1536;
+  background: #b9c98f;
+}
+.gb.platzhalter::after {
+  content: 'Dieser Bereich wird noch gemalt';
+  position: absolute;
+  right: 10px;
+  bottom: 12%;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--tinte-2);
+  font-size: 0.8rem;
+}
+.gb-bild {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.gb-schild {
+  position: absolute;
+  left: 10px;
+  top: 7%;
+  z-index: 2;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--tinte);
+  font: 700 0.95rem/1.2 var(--schrift);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+.gb-station {
+  position: absolute;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.gb-station.aktuell {
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--tinte);
+  animation: gb-puls 2.4s ease-in-out infinite;
+}
+@keyframes gb-puls {
+  50% { box-shadow: 0 0 0 3px #fff, 0 0 0 9px var(--tinte); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gb-station.aktuell { animation: none; }
+}
+.gb-station.geschafft::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: -2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9.5l3 3 6-7' fill='none' stroke='%232d7a57' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.gb-station:focus-visible,
+.gb-schild:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+.garten-knoepfe {
+  display: flex;
+  gap: 8px;
+  max-width: 564px;
+  margin: 0 auto;
+}
+.garten-knoepfe .knopf {
+  pointer-events: auto;
+  box-shadow: 0 6px 18px rgba(21, 35, 63, 0.18);
+}
+.garten-knoepfe .knopf.haupt {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.garten-knoepfe .knopf.zweit:last-child {
+  margin-left: auto;
+}
+.garten-knoepfe [hidden] {
+  display: none;
+}
+.gb-liste {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.gb-liste li > a,
+.gb-liste li > span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  border-bottom: 1px solid var(--linie);
+  color: var(--tinte);
+  text-decoration: none;
+}
+.gb-liste li.frei > a,
+.gb-liste li.frei > span {
+  padding-left: 34px;
+  font-size: 0.95rem;
+}
+.gb-zeile-zu {
+  color: var(--tinte-3);
+}
+.gb-zeichen {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--zeile);
+  border-radius: 50%;
+  font-size: 0.8rem;
+}
+.gb-zeichen.geschafft {
+  background: var(--gruen);
+  border-color: var(--gruen);
+  color: #fff;
+}
+.gb-zeichen.dran {
+  border: 5px solid var(--tinte);
+}
+.gb-zeichen.zu {
+  border-style: dashed;
+}
+.gb-plan {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.gb-kachel {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--linie);
+  border-radius: 10px;
+  background: var(--papier);
+  cursor: pointer;
+}
+.gb-kachel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gb-kachel.zu img {
+  filter: grayscale(0.6) brightness(0.92);
+}
+.gb-kachel.hier {
+  border-color: var(--tinte);
+  box-shadow: 0 0 0 2px var(--tinte);
+}
+.gb-kachel.ziel {
+  grid-column: 1 / -1;
+  aspect-ratio: 3 / 1.4;
+}
+.gb-kachel-name {
+  position: relative;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+  margin: 6px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--tinte);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+}
+.gb-kachel-haken {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gruen);
+  color: #fff;
+  font-size: 0.8rem;
+}

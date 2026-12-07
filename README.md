@@ -44,9 +44,11 @@ Umgesetzt:
 - Fortschritt im Browser des Geräts und im Konto
 - Prüfung: Tests und Klick-Test in `pruefung/` (siehe unten)
 
+- Der Weg als Klostergarten (07.12.2026, Phase 4, Schritt „Einbau“): `#/weg` zeigt den Garten (`js/views/garten.js`, Zeichnen in `garten/garten.js` und `garten/buehne.js`, Reihenfolge in `garten/garten.json`). Unten Etappe 1, oben die Kapelle. Nur die nötigen Stationen liegen als Steine auf dem Weg, Antippen öffnet ihr Blatt wie bisher. Beete wachsen von frisch über jung zu voll. Das Namensschild eines Bereichs öffnet die Liste der Etappe mit den freiwilligen Stationen, „Plan“ den ganzen Garten, „Zu mir“ und „Weiter“ nach Daniels Regeln (ENTSCHEIDUNGEN.md, Ebene 1). Bereiche lädt die Ansicht erst, wenn man in ihre Nähe scrollt. Fertig gemalt sind Etappe 1 bis 7, für 8 bis 11 und die Kapelle steht vorläufig das Probebild aus dem Steckbrief („Dieser Bereich wird noch gemalt“). Die Übergänge zwischen den Bereichen sind noch vorläufig.
+
 Abgelöst, nicht weiterentwickeln:
 
-- Der Leitfaden als Notenzeile in `js/views/weg.js`. Er zeigt nur die nötigen Stationen, die freiwilligen stehen im Blatt ihrer nötigen Station. Bis der Garten eingebaut ist (Phase 4), bleibt er die Ansicht, in der Daniel neue Etappen testet.
+- Der Leitfaden als Notenzeile in `js/views/weg.js`. Seit 07.12.2026 nur noch unter `#/notenzeile` erreichbar (zum Vergleich). Sein Blatt je Station (`stationBlatt`) nutzt auch der Garten.
 
 In Frage gestellt (nicht weiterentwickeln, bis das neue System steht):
 

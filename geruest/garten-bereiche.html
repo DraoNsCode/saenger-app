@@ -49,6 +49,8 @@ button:focus-visible, input:focus-visible, .rahmen:focus-visible { outline: 3px 
 .station.geschafft::after { content: ""; position: absolute; right: -2px; top: -2px; width: 18px; height: 18px; border-radius: 50%; background: #fbfbf5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9.5l3 3 6-7' fill='none' stroke='%233f5a2a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
 .station.gewaehlt { outline: 3px solid var(--gold); outline-offset: 2px; }
 .knoepfe { display: flex; flex-wrap: wrap; gap: 6px; }
+.knoepfe button { min-width: 44px; padding: 0 12px; }
+.stand-hilfe { font-size: 14px; color: var(--leise); }
 .regler { display: grid; gap: 4px; max-width: 420px; }
 .regler input { width: 100%; min-height: 32px; accent-color: var(--moos); }
 .auskunft { min-height: 3em; padding: 10px 14px; border-left: 3px solid var(--moos); background: var(--blatt); border-radius: 0 8px 8px 0; max-width: 66ch; }
@@ -82,6 +84,7 @@ details p { margin-top: 8px; font-size: 15px; }
     <div class="text">
       <h2 id="t1">Bereich 1 bis 4</h2>
       <p>Je nötige Station treibt ein Beet aus, mit allen freiwilligen Stationen dieser Übung ist es voll. Beete ohne freiwillige springen gleich auf voll.</p>
+      <p class="stand-hilfe">Stand: Anfang, mitten in Etappe 1 bis …, alles geschafft.</p>
       <div class="knoepfe" id="staende" role="group" aria-label="Stand wählen"></div>
       <label class="regler"><span id="regler-text"></span><input id="regler" type="range" min="0" value="0"></label>
       <p class="auskunft" id="auskunft" role="status">Tippe auf einen Trittstein, dann steht hier, welches Beet dazu gehört.</p>
@@ -127,46 +130,29 @@ const BEREICHE = [
   { ordner: 'gemuesegarten', ort: 'Gemüsegarten', ueber: 72, blende: [30, 60], welle: 10 },
   { ordner: 'kraeutergarten', ort: 'Kräutergarten', ueber: 62, blende: [24, 50], welle: 10 },
   { ordner: 'kirschgarten', ort: 'Kirsch- und Beerengarten', ueber: 32, blende: [10, 24], welle: 7 },
+  // Bereich 5 bis 7 (04.12.2026): Übergänge vorläufig, sie werden gemalt neu gemacht (garten/werkstatt/naht.py)
+  { ordner: 'terrassen', ort: 'Terrassen mit Steintreppe', ueber: 40, blende: [10, 34], welle: 7 },
+  { ordner: 'labyrinth', ort: 'Heckenlabyrinth', ueber: 40, blende: [10, 34], welle: 7 },
+  { ordner: 'teich', ort: 'Teich mit Trittsteinen', ueber: 40, blende: [10, 34], welle: 7 },
 ];
-const TITEL = {
-  'nb-linie': 'Linie oder Zwischenraum', 'nb-linie-aussen': 'Linie oder Zwischenraum, Mittel', 'nb-linie-hilfslinien': 'Linie oder Zwischenraum, Schwer',
-  'nb-hoeher': 'Höher oder tiefer', 'nb-hoeher-hilfslinien': 'Höher oder tiefer, Schwer',
-  'nb-schritt': 'Schritt oder Sprung', 'nb-schritt-hilfslinien': 'Schritt oder Sprung, Schwer',
-  'nb-hoeren': 'Hören und sehen', 'nb-hoeren-drei': 'Hören und sehen, Mittel', 'nb-hoeren-vier': 'Hören und sehen, Schwer',
-  'nb-chorsatz': 'Die Stimmen im Chorsatz', 'nb-abschluss': 'Abschluss: Das Notenbild',
-  'st-schlag': 'Im Schlag tippen', 'st-schlag-ohne-klick': 'Im Schlag tippen, Schwer',
-  'st-werte': 'Notenwerte', 'st-werte-namen': 'Notenwerte, Schwer',
-  'st-welcher': 'Auf welchem Schlag?', 'st-welcher-zwei-takte': 'Auf welchem Schlag?, Schwer',
-  'st-ergaenzen': 'Takt ergänzen', 'st-ergaenzen-finden': 'Takt ergänzen, Schwer',
-  'st-erkennen': 'Rhythmus erkennen', 'st-erkennen-pausen': 'Rhythmus erkennen, Mittel', 'st-erkennen-zwei-takte': 'Rhythmus erkennen, Schwer',
-  'st-klopfen': 'Rhythmus klopfen', 'st-klopfen-zwei-takte': 'Rhythmus klopfen, Mittel', 'st-klopfen-ohne-klick': 'Rhythmus klopfen, Schwer',
-  'st-abschluss': 'Abschluss: Schlag und Takt',
-  'nn-name': 'Wie heißt die Note?', 'nn-name-system': 'Wie heißt die Note?, Mittel', 'nn-name-woerter': 'Notenwörter',
-  'nn-finden': 'Finde die Note', 'nn-finden-nah': 'Finde die Note, Mittel', 'nn-finden-anderer': 'Finde die Note im anderen Schlüssel',
-  'nn-zaehlen': 'Weiterzählen', 'nn-zaehlen-spruenge': 'Weiterzählen, Schwer',
-  'nn-klavier': 'Taste am Klavier', 'nn-klavier-noten': 'Taste am Klavier, Schwer',
-  'nn-abschluss': 'Abschluss: Notennamen',
-  'ac-zaehlen': 'Mitzählen mit „und“', 'ac-zaehlen-pausen': 'Mitzählen mit „und“, Schwer',
-  'ac-auftakt': 'Der Auftakt', 'ac-auftakt-achtel': 'Der Auftakt, Schwer',
-  'ac-hoeren': 'Achtel hören', 'ac-hoeren-pausen': 'Achtel hören, Schwer',
-  'ac-klopfen': 'Achtel klopfen', 'ac-klopfen-ohne-klick': 'Achtel klopfen, Schwer',
-  'ac-abschluss': 'Abschluss: Achtel und Auftakt',
-};
+// Namen der Stationen aus dem Lernweg der App (js/lernweg.js), freiwillige mit Stufe
+const { THEMEN } = await import(BASIS + 'js/lernweg.js');
+const STUFENNAME = { leicht: 'Leicht', mittel: 'Mittel', schwer: 'Schwer' };
+const TITEL = Object.fromEntries(THEMEN.flatMap((t) => t.stationen.map((st) => [st.id, st.freiwillig ? `${st.titel}, ${STUFENNAME[st.stufe] || st.stufe}` : st.titel])));
 const STUFE = ['frisch', 'jung', 'voll'];
 
 const buehnen = await Promise.all(BEREICHE.map((b) => ladeBuehne(BASIS + 'garten/buehne/' + b.ordner + '/', BASIS + 'garten/teile/')));
 const REIHE = buehnen.flatMap((bu) => bu.daten.beete.flatMap((x) => [x.station, ...x.freiwillig]));
 const NOETIG = buehnen.flatMap((bu) => bu.daten.stationen);
 const bis = (id) => REIHE.slice(0, REIHE.indexOf(id) + 1);
-const STAENDE = [
-  ['Anfang', []],
-  ['Mitten in Etappe 1', bis('nb-schritt-hilfslinien')],
-  ['Etappe 1 fertig', bis('nb-abschluss')],
-  ['Mitten in Etappe 2', [...bis('nb-abschluss'), 'st-schlag', 'st-werte', 'st-werte-namen', 'st-welcher']],
-  ['Mitten in Etappe 3', [...bis('st-abschluss'), 'nn-name', 'nn-name-system', 'nn-finden', 'nn-zaehlen']],
-  ['Mitten in Etappe 4', [...bis('nn-abschluss'), 'ac-zaehlen', 'ac-zaehlen-pausen', 'ac-auftakt', 'ac-hoeren']],
-  ['Alles', REIHE],
-];
+// Stände zum Ansehen: Anfang, mitten in jeder Etappe (alle früheren fertig, von dieser die erste Hälfte), alles
+const STAENDE = [['Anfang', []]];
+buehnen.forEach((bu, k) => {
+  const vorher = buehnen.slice(0, k).flatMap((v) => v.daten.beete.flatMap((x) => [x.station, ...x.freiwillig]));
+  const hier = bu.daten.beete.flatMap((x) => [x.station, ...x.freiwillig]);
+  STAENDE.push([`Mitten in ${bu.daten.nr}`, [...vorher, ...hier.slice(0, Math.ceil(hier.length / 2))]]);
+});
+STAENDE.push(['Alles', REIHE]);
 const $ = (id) => document.getElementById(id);
 const rahmen = $('rahmen'), garten = $('garten'), regler = $('regler');
 let geschafft = new Set(), gewaehlt = null, lage = null;
@@ -255,7 +241,8 @@ function setze(ids, knopf) {
 regler.max = REIHE.length;
 STAENDE.forEach(([name, ids]) => {
   const b = document.createElement('button');
-  b.textContent = name; b.setAttribute('aria-pressed', 'false');
+  b.textContent = name.replace('Mitten in ', ''); b.setAttribute('aria-pressed', 'false');
+  if (name.startsWith('Mitten in ')) b.setAttribute('aria-label', 'Mitten in Etappe ' + name.slice(10));
   b.onclick = () => setze(ids, b);
   $('staende').append(b);
 });

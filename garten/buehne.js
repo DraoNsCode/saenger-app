@@ -256,7 +256,10 @@ export function zeichneBuehne(buehne, geschafft, { breite = 390, dpr = 2, steine
     if (!s) continue;
     const bild = bilder[s === 1 ? beet.jung : beet.voll];
     e.globalCompositeOperation = 'copy'; e.drawImage(maske(beet, B, H), 0, 0);
-    e.globalCompositeOperation = 'source-in'; e.drawImage(bild, 0, 0, B, H);
+    // eine zugeschnittene junge Ebene (jungLage, 07.12.2026, garten/werkstatt/zuschneiden.py) sitzt an ihrer Stelle
+    e.globalCompositeOperation = 'source-in';
+    if (s === 1 && beet.jungLage) e.drawImage(bild, beet.jungLage[0], beet.jungLage[1]);
+    else e.drawImage(bild, 0, 0, B, H);
     x.drawImage(ebene, 0, 0);
   }
   if (steine) {

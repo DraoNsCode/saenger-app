@@ -6,6 +6,7 @@ import { setzeLautstaerke, stopAlles, klangFreischalten } from './klang.js';
 import { icon } from './ui.js';
 import { starteRunde } from './runde.js';
 import { zeigeWeg } from './views/weg.js';
+import { zeigeGarten } from './views/garten.js';
 import { zeigeThemen, zeigeThema } from './views/themen.js';
 import { zeigeAbzeichen } from './views/abzeichen.js';
 import { zeigeUeben, seitenTitel } from './views/ueben.js';
@@ -66,6 +67,11 @@ function zeige() {
   switch (name) {
     case undefined:
     case 'weg':
+      // Der Garten ersetzt die Notenzeile (Phase 4, 07.12.2026). Die Notenzeile bleibt unter #/notenzeile erreichbar.
+      seite('Weg', 'weg');
+      aufraeumen = zeigeGarten(inhalt);
+      break;
+    case 'notenzeile':
       seite('Weg', 'weg');
       zeigeWeg(inhalt);
       break;

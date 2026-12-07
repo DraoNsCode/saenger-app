@@ -1,6 +1,6 @@
 // Der Leitfaden als geschwungene Notenzeile. Stationen sind Notenköpfe.
-// ABGELÖST: Diese Darstellung wird durch den Klostergarten ersetzt (ENTSCHEIDUNGEN.md). Nicht weiterentwickeln.
-// Bis der Garten eingebaut ist, bleibt sie die Ansicht, in der Daniel neue Etappen testet (README.md, „Stand“).
+// ABGELÖST: Seit 07.12.2026 zeigt #/weg den Klostergarten (js/views/garten.js). Die Notenzeile ist nur noch unter
+// #/notenzeile erreichbar, nicht weiterentwickeln. stationBlatt nutzt auch der Garten.
 // Bis dahin zeigt die Notenzeile nur die nötigen Stationen; die freiwilligen stehen im Blatt ihrer nötigen Station.
 import { h, icon, blatt } from '../ui.js';
 import { THEMEN, noetigeRichtige, verfuegbar, noetigeStationen, freiwilligeZu } from '../lernweg.js';
@@ -102,7 +102,7 @@ function leererAbschnitt() {
   return svg;
 }
 
-function stationBlatt(s, t, ti, zustandName) {
+export function stationBlatt(s, t, ti, zustandName) {
   const u = s.uebung ? UEBUNGEN[s.uebung] : null;
   const st = zustand().stationen[s.id];
   const aufgaben = u ? u.aufgaben : 8;
