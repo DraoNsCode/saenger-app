@@ -22,6 +22,29 @@ Zum Ausprobieren ohne den ganzen Weg: im Reiter „Themen“ nach geschaffter Et
 - **Merklieder (Baustein H):** Welche Liedanfänge die Sänger wirklich kennen, kann ich nicht beurteilen. Sag mir fünf bis acht Lieder, die alle kennen, dann baue ich sie ein.
 - **Kontingent:** Die restlichen 30 % des Wochenkontingents ließen sich nicht ganz nutzen. Das 5-Stunden-Limit des Pro-Tarifs bremst früher (etwa 3 % des Wochenkontingents je 20 % des 5-Stunden-Fensters).
 
-## Unabhängige Bewertung
+## Unabhängige Bewertung (08.12.2026)
 
-Wird ergänzt, sobald die Bewertung durch die getrennte Sitzung vorliegt.
+Eine getrennte Sitzung hat nur die laufende App bedient, ohne .md-Dateien, Historie und Quelltext. Ihr ganzer Bericht steht in [BEWERTUNG.md](BEWERTUNG.md). Kurz gesagt: In allen Stichproben war die App musikalisch richtig, die Rückmeldungen sind verständlich und der Lernaufbau ist gut. Die größte Schwäche ist das Klopfen: Zusätzliche Tipper wurden nicht bestraft, und wer gleichmäßig zu spät tippt (etwa wegen Bluetooth-Kopfhörern), erfährt nicht, warum er scheitert.
+
+Meine Einschätzung (Claudes Wahl). Die Spalte „Stand“ trägt die Sitzung nach, die umsetzt:
+
+| Nr. | Vorschlag | Einschätzung | Stand |
+| --- | --- | --- | --- |
+| K1 | Zusätzliche Tipper machen eine Klopfaufgabe falsch | übernehmen | offen |
+| K2 | Gleichmäßig zu spätes Tippen erkennen und benennen, Verzögerung des Geräts ausgleichen | übernehmen. 4 von 4 bei Klopfrunden bleibt (Daniel, 19.11.2026), die Ursachen werden behoben | offen |
+| W1 | Einstellungen leichter finden | übernehmen | offen |
+| W2 | Tenor im Violinschlüssel mit 8 | Schlüssel nicht übernommen: Im Chor singt der Tenor im Bassschlüssel (deine Entscheidung). Übernommen: Leicht-Aufgaben des Tenors ohne zwei Hilfslinien | offen |
+| W3 | Rückblick nach einer misslungenen Runde | übernehmen, wenn das Kontingent reicht | offen |
+| W4 | Aufgaben ausgewogen verteilen, keine Wiederholung direkt hintereinander | übernehmen | offen |
+| W5 | Singen mit Selbsteinschätzung bestraft Ehrlichkeit | übernehmen: „Getroffen“ und „Daneben“ erst nach „Lösung hören“, kein „Richtig“ ohne Prüfung. Ehrliches „Daneben“ soll die Runde nicht kosten | offen |
+| W6 | Einführungen kürzer, nur was gerade dran ist | übernehmen (Klavier, Reihenfolge, nur der eigene Schlüssel). Bilder zu „Die 1 finden“ später | offen |
+| W7 | Notenbilder zu Rhythmus und Notenwerten | übernehmen, wenn das Kontingent reicht | offen |
+| W8 | Gartenplan: Reihenfolge, Stand, Umbruch | Silbentrennung und erkennbar gesperrte Bereiche übernehmen | offen |
+| W9 | Rückmeldung verdeckt Antworten | übernehmen | offen |
+| W10 | Begriffe einheitlich | übernehmen (Reiter „Fundstücke“, kein „Beet“ für einen Baum, „bis zu dreimal“ klarer) | offen |
+| W11 | Weg: Name am aktuellen Stein, Bereichsnamen, grüne Flächen beim Laden | Name am aktuellen Stein übernehmen, der Rest später | offen |
+| W12 | Einsingen: „Weiter“, Tonart, Text | übernehmen | offen |
+| W13 | Barrierefreiheit | deutscher Titel der Notenbilder, Tastenkürzel nennen: übernehmen | offen |
+| N1–N3, N5 | Sprachliche Kleinigkeiten, „oder Leertaste“ am Handy, Hinweis bei gesperrter Station, „Weiter“ nach Wiederholung | übernehmen | offen |
+| N4 | Eigene Wahl anhören | später | – |
+| N6 | Ladezeit | nicht übernommen: Bündeln bräuchte einen Build-Schritt. Besser am Handy im Mobilnetz messen | – |
