@@ -54,7 +54,7 @@ export default {
       };
     }
     // schwer: zwei benachbarte Noten im Tonraum der Stimme
-    const [von, bis] = bereichPos(k.stimme);
+    const [von, bis] = bereichPos(k.stimme, stufe);
     let p;
     let richtung;
     do {

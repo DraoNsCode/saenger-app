@@ -37,7 +37,7 @@ export const intervallLesen = {
   ],
   neu(stufe, k) {
     const s = STIMMEN[k.stimme].schluessel;
-    const [von, bis] = bereichPos(k.stimme);
+    const [von, bis] = bereichPos(k.stimme, stufe);
     const groessen = stufe === 'leicht' ? [1, 2, 3, 4] : [1, 2, 3, 4, 5, 6, 7];
     let g;
     let p1;

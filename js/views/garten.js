@@ -15,6 +15,10 @@ import { UEBUNGEN } from '../uebungen/index.js';
 import { themaStand, naechsterVorschlag } from '../gezielt.js';
 import { ladeGarten, ladeBereich, zeichneBereich, BREITE, HOEHE } from '../../garten/garten.js';
 
+// Trennstellen für die schmalen Kacheln im Plan (BEWERTUNG.md, W8). Nicht jeder Browser trennt selbst.
+const TRENNUNG = ['No|ten|bild', 'No|ten|na|men', 'Ton|lei|ter', 'In|ter|val|le', 'Punk|tie|rung', 'Hal|te|bo|gen', 'Zu|sam|men|klang', 'Vor|zei|chen', 'Ton|ar|ten', 'Fein|hei|ten', 'Rhyth|mus', 'Ka|pel|le'];
+const mitTrennung = (titel) => TRENNUNG.reduce((t, w) => t.replaceAll(w.replaceAll('|', ''), w.replaceAll('|', '\u00AD')), titel);
+
 const BASIS = new URL('../../', import.meta.url).href;
 const geladen = new Map(); // Bereiche bleiben geladen, solange die Seite offen ist
 let gartenListe = null;
@@ -166,6 +170,11 @@ export function zeigeGarten(wurzel) {
         style: `left:${(o.x / BREITE) * 100}%;top:${(o.y / HOEHE) * 100}%`,
         'aria-label': `${s.titel}, ${{ geschafft: 'geschafft', aktuell: 'als Nächstes', offen: 'noch nicht offen', zu: 'noch nicht erreicht' }[z]}${pflege ? ', zum Wiederholen' : ''}`,
       });
+      // Der aktuelle Stein trägt seinen Namen (W11); am Rand rückt das Schild nach innen
+      if (dran) {
+        const lage = o.x < BREITE * 0.3 ? ' links' : o.x > BREITE * 0.7 ? ' rechts' : '';
+        knopf.append(h('span', { class: `gb-station-name${lage}`, 'aria-hidden': 'true' }, s.titel));
+      }
       knopf.onclick = () => stationBlatt(s, t, b.ti, fertig ? 'geschafft' : dran ? 'naechste' : 'gesperrt');
       b.el.append(knopf);
     }
@@ -183,12 +192,13 @@ export function zeigeGarten(wurzel) {
       const t = b.t;
       const fertig = t && noetigeStationen(t).every((s) => stationGeschafft(s.id));
       const hier = t && naechste && naechste.themaId === t.id;
-      const erreicht = !t || etappeErreicht(t.id);
+      const erreicht = t ? etappeErreicht(t.id) : !naechste; // die Kapelle erst am Ziel
       const k = h(
         'button',
         { class: `gb-kachel${hier ? ' hier' : ''}${erreicht ? '' : ' zu'}${b.meta.ziel ? ' ziel' : ''}`, type: 'button' },
         h('img', { src: BASIS + 'garten/plan/' + (b.meta.ordner || b.meta.platzhalter) + '.webp', alt: '', loading: 'lazy' }),
-        h('span', { class: 'gb-kachel-name' }, b.meta.ziel ? 'Kapelle' : `${b.ti + 1} ${t.titel}`),
+        h('span', { class: 'gb-kachel-name' }, mitTrennung(b.meta.ziel ? 'Kapelle' : `${b.ti + 1} ${t.titel}`)),
+        erreicht ? null : h('span', { class: 'gb-kachel-schloss', role: 'img', 'aria-label': 'noch nicht erreicht' }, icon('schloss', 18)),
         fertig ? h('span', { class: 'gb-kachel-haken', 'aria-label': 'geschafft' }, '✓') : null
       );
       k.onclick = () => {

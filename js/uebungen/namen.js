@@ -18,9 +18,12 @@ export function posAusDiaIn(schluessel, dia) {
 }
 
 // Positionen des Tonraums einer Stimme (ENTSCHEIDUNGEN.md, „Etappe 3“)
-export function bereichPos(stimme) {
+// Auf „leicht“ höchstens bis zur ersten Hilfslinie über dem System und dem Ton darüber. Das trifft nur den Tenor,
+// dessen Tonraum bis zum f' reicht (BEWERTUNG.md, W2; Claudes Wahl vom 08.12.2026).
+export function bereichPos(stimme, stufe) {
   const st = STIMMEN[stimme];
-  return [posAusDiaIn(st.schluessel, st.bereich[0]), posAusDiaIn(st.schluessel, st.bereich[1])];
+  const bis = posAusDiaIn(st.schluessel, st.bereich[1]);
+  return [posAusDiaIn(st.schluessel, st.bereich[0]), stufe === 'leicht' ? Math.min(bis, 11) : bis];
 }
 
 // Tonraum, wenn man die Noten im anderen Schlüssel liest: die beiden Stimmen, die dort zu Hause sind

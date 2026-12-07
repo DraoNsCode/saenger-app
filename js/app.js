@@ -1,5 +1,5 @@
 // Einstieg und Navigation (Hash-Adressen, damit GitHub Pages ohne Server-Regeln reicht)
-import { zustand, stationOffen, naechsteStation } from './speicher.js';
+import { zustand, stationOffen, stationGeschafft, naechsteStation } from './speicher.js';
 import { station, thema, mischungsPaare, noetigeStationVon } from './lernweg.js';
 import { themaFrei, naechsterVorschlag } from './gezielt.js';
 import { setzeLautstaerke, stopAlles, klangFreischalten } from './klang.js';
@@ -70,7 +70,11 @@ function seite(titel, reiter, inRunde = false) {
 let gesperrt = null;
 function zeigeGesperrt(s) {
   const davor = s.freiwillig ? noetigeStationVon(s) : null;
-  const wann = davor ? `Sie öffnet sich, wenn du „${davor.titel}“ geschafft hast und auf dem Weg weit genug bist.` : 'Sie öffnet sich, wenn du die Stationen davor geschafft hast.';
+  const wann = !davor
+    ? 'Sie öffnet sich, wenn du die Stationen davor geschafft hast.'
+    : stationGeschafft(davor.id)
+      ? 'Sie öffnet sich erst, wenn du auf dem Weg eine spätere Etappe erreicht hast.'
+      : `Sie öffnet sich, wenn du „${davor.titel}“ geschafft hast.`;
   blatt(h('div', { class: 'blatt-inhalt' }, h('p', { class: 'blatt-frage' }, `„${s.titel}“ ist noch nicht offen.`), h('p', {}, wann)));
 }
 

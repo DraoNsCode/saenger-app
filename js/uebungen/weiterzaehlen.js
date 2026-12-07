@@ -31,7 +31,7 @@ export default {
   },
   neu(stufe, k) {
     const s = STIMMEN[k.stimme].schluessel;
-    const [von, bis] = bereichPos(k.stimme);
+    const [von, bis] = bereichPos(k.stimme, stufe);
     let erste;
     let zweite;
     do {

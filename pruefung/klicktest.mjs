@@ -148,7 +148,12 @@ async function pruefeGeraet(browser, basis, geraet) {
       if (aufgabe === 1) await bild(`${name}-aufgabe`);
       if (!ganz) return;
       if (tipp) await seite.locator('.runde-body .knopf.haupt', { hasText: 'Start' }).click();
-      else await seite.locator('.runde-body .optionen button').first().click();
+      else {
+        // Selbsteinschätzung beim Singen: Die Antworten sind erst nach „Lösung hören“ frei
+        const hoeren = seite.locator('.runde-body .loesung-hoeren');
+        if (await hoeren.count()) await hoeren.click();
+        await seite.locator('.runde-body .optionen button').first().click();
+      }
       await seite.waitForSelector('.runde-fuss:not([hidden]) .knopf.haupt', { timeout: tipp ? 60000 : 5000 });
       if (aufgabe === 1) await bild(`${name}-rueckmeldung`);
       // Tipp-Übungen dauern lange: dort reicht die erste Aufgabe, außer in gemischten Runden.

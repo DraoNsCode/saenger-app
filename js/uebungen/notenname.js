@@ -85,7 +85,7 @@ export default {
       // Die Hälfte der Aufgaben mit Hilfslinien oder direkt am Rand des Systems
       pos = waehle([-6, -5, -4, -3, -2, -1, 9, 10, 11, 12, 13, 14].filter((p) => p !== letzte));
     } else {
-      pos = zufallsPos(stufe === 'leicht' ? bereichPos(k.stimme) : [0, 8], letzte);
+      pos = zufallsPos(stufe === 'leicht' ? bereichPos(k.stimme, stufe) : [0, 8], letzte);
     }
     letzte = pos;
     const dia = diaAusPosIn(s, pos);

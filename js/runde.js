@@ -4,6 +4,7 @@ import { zeichne } from './noten.js';
 import { audio, stopAlles } from './klang.js';
 import { UEBUNGEN } from './uebungen/index.js';
 import { STIMMEN } from './musik.js';
+import { mischPlan, waehler } from './auswahl.js';
 import { zustand, aendere, ergebnisErfassen, naechsteStation, stationSichtbar } from './speicher.js';
 import { neueFunde } from './abzeichen.js';
 import { noetigeRichtige, STUFEN_NAME, thema, station, freiwilligeZu, noetigeStationVon } from './lernweg.js';
@@ -154,22 +155,15 @@ function auswahl(body, a, fertig) {
 }
 
 // Plan der Aufgaben. Eine gemischte Runde nimmt ihre Aufgaben aus den nötigen Stationen der Etappe
-// (paare: [{ uebung, stufe }], siehe mischungsPaare in lernweg.js), höchstens eine davon zum Tippen.
+// (paare: [{ uebung, stufe }], siehe mischungsPaare in lernweg.js). Jede Station kommt mindestens einmal vor,
+// eine Tipp-Übung höchstens einmal (js/auswahl.js).
 function plane(uebungIds, stufe, paare) {
   if (stufe !== 'gemischt') {
     const u = UEBUNGEN[uebungIds[0]];
     return Array.from({ length: u.aufgaben }, () => ({ u, stufe }));
   }
-  const plan = [];
-  let tippAufgaben = 0;
-  while (plan.length < 8) {
-    const p = waehleAus(paare);
-    const u = UEBUNGEN[p.uebung];
-    if (u.tippen && tippAufgaben >= 1) continue;
-    if (u.tippen) tippAufgaben++;
-    plan.push({ u, stufe: p.stufe });
-  }
-  return plan;
+  const mitArt = paare.map((p) => ({ ...p, tippen: !!UEBUNGEN[p.uebung].tippen }));
+  return mischPlan(mitArt).map((p) => ({ u: UEBUNGEN[p.uebung], stufe: p.stufe }));
 }
 
 export function starteRunde(wurzel, opt) {
@@ -179,6 +173,10 @@ export function starteRunde(wurzel, opt) {
   audio();
   const plan = plane(uebungen, stufe, paare);
   const anzahl = plan.length;
+  const artVon = (p) => `${p.u.id}:${p.stufe}`;
+  const jeArt = new Map();
+  plan.forEach((p) => jeArt.set(artVon(p), (jeArt.get(artVon(p)) || 0) + 1));
+  const waehleAufgabe = waehler(jeArt);
   let i = 0;
   let richtig = 0;
   let aufraeumen = null;
@@ -225,12 +223,15 @@ export function starteRunde(wurzel, opt) {
     [...punkte.children].forEach((p, j) => p.classList.toggle('jetzt', j === i));
     const { u, stufe: s } = plan[i];
     if (stufe === 'gemischt') body.append(h('p', { class: 'aufgabe-art' }, u.titel));
-    const a = u.neu(s, k);
+    // Tipp-Übungen würfeln ihren Rhythmus selbst, alle anderen werden ausgewogen gewählt
+    const a = u.tippen ? u.neu(s, k) : waehleAufgabe(artVon(plan[i]), () => u.neu(s, k));
     aufraeumen = a.eigene ? a.eigene(body, fertig) : auswahl(body, a, fertig);
     window.scrollTo({ top: 0 });
   }
 
-  function fertig({ richtig: ok, text: t }) {
+  let selbst = 0; // Aufgaben mit Selbsteinschätzung: Die App hat nichts geprüft
+  function fertig({ richtig: ok, text: t, titel: ueberschrift = null }) {
+    if (ueberschrift) selbst++;
     ergebnisse.push(ok);
     if (ok) richtig++;
     punkte.children[i].classList.remove('jetzt');
@@ -238,7 +239,7 @@ export function starteRunde(wurzel, opt) {
     const knopf = h('button', { class: 'knopf haupt', type: 'button' }, i + 1 < anzahl ? 'Weiter' : 'Ergebnis');
     fuss.className = 'runde-fuss ' + (ok ? 'ist-richtig' : 'ist-falsch');
     fuss.replaceChildren(
-      h('div', { class: 'fuss-text' }, h('strong', {}, ok ? waehleAus(LOB) : 'Nicht ganz.'), t ? h('span', {}, ' ', text(t)) : null),
+      h('div', { class: 'fuss-text' }, h('strong', {}, ueberschrift || (ok ? waehleAus(LOB) : 'Nicht ganz.')), t ? h('span', {}, ' ', text(t)) : null),
       knopf
     );
     fuss.hidden = false;
@@ -290,7 +291,7 @@ export function starteRunde(wurzel, opt) {
           ' Zu manchen Stationen gibt es jetzt freiwillige Zusatzübungen. Du findest sie, wenn du auf dem Weg noch einmal auf die geschaffte Station tippst. Mit ihnen wächst dein Garten noch voller.';
         aendere((s) => (s.einstellungen.freiwilligErklaert = true));
       }
-    } else if (geschafft) satz = richtig === anzahl ? 'Alles richtig.' : 'Die Runde ist geschafft.';
+    } else if (geschafft) satz = selbst === anzahl ? 'Du hast alle Töne verglichen. Die Runde ist geschafft.' : richtig === anzahl ? 'Alles richtig.' : 'Die Runde ist geschafft.';
     else satz = `Ab ${noetig} richtigen Antworten ist die Runde geschafft. Versuch es gleich noch einmal.`;
     // Pflege (Baustein J): Eine Runde daneben nimmt nichts weg
     if (!geschafft && stationId && zustand().stationen[stationId]?.geschafft) satz += ' Was du schon geschafft hast, bleibt geschafft.';
@@ -334,7 +335,7 @@ export function starteRunde(wurzel, opt) {
         'div',
         { class: 'ergebnis' + (geschafft ? ' geschafft' : '') },
         h('p', { class: 'runde-titel' }, titel),
-        h('h1', { class: 'ergebnis-zahl' }, `${richtig} von ${anzahl}`),
+        h('h1', { class: 'ergebnis-zahl' }, selbst === anzahl ? `${anzahl} Töne verglichen` : `${richtig} von ${anzahl}`),
         h('div', { class: 'ergebnis-punkte', 'aria-hidden': 'true' }, ...ergebnisse.map((ok) => h('span', { class: 'fp ' + (ok ? 'gut' : 'schlecht') }))),
         h('p', { class: 'ergebnis-satz' }, satz),
         abz,

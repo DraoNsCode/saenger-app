@@ -56,7 +56,7 @@ export default {
       const nah = [-3, -2, -1, 1, 2, 3].map((d) => richtig + d).filter((p) => p >= WEIT[0] && p <= WEIT[1]);
       ablenkung = andere(s, richtig, 3, nah);
     } else {
-      const bereich = stufe === 'schwer' ? bereichImSchluessel(s) : bereichPos(k.stimme);
+      const bereich = stufe === 'schwer' ? bereichImSchluessel(s) : bereichPos(k.stimme, stufe);
       richtig = zufallsPos(bereich, letzte);
       ablenkung = andere(s, richtig, 2, bereichListe(bereich));
     }

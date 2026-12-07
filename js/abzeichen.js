@@ -127,7 +127,7 @@ function ausDemGarten(z) {
 export function alleFunde(ereignis = {}) {
   const z = zustand();
   const regale = [
-    { id: 'garten', titel: 'Aus dem Garten', text: 'Für jede Etappe ein Fundstück aus ihrem Bereich. Du kannst jedes bis zu dreimal bekommen, dann steht es dreimal im Regal: einmal für die geschaffte Etappe, einmal für alle ihre freiwilligen Stationen und einmal für 30 geschaffte Runden.', funde: ausDemGarten(z) },
+    { id: 'garten', titel: 'Aus dem Garten', text: 'Für jede Etappe ein Fundstück aus ihrem Bereich. Du kannst jedes bis zu dreimal bekommen, dann steht es dreimal im Regal: einmal für die geschaffte Etappe, einmal für alle ihre freiwilligen Stationen und einmal für 30 geschaffte Runden in dieser Etappe.', funde: ausDemGarten(z) },
     { id: 'besonderes', titel: 'Besonderes', text: 'Für kleine Erfolge unterwegs.', funde: besonderes(z, ereignis) },
   ];
   for (const r of regale) {

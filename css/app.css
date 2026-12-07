@@ -2170,7 +2170,45 @@ a {
   object-fit: cover;
 }
 .gb-kachel.zu img {
-  filter: grayscale(0.6) brightness(0.92);
+  filter: grayscale(1) brightness(1.05);
+  opacity: 0.45;
+}
+.gb-kachel-schloss {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--tinte-2);
+}
+.gb-station-name {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 190px;
+  padding: 3px 10px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(38, 43, 30, 0.25);
+  color: var(--tinte);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.gb-station-name.links {
+  left: 0;
+  transform: none;
+}
+.gb-station-name.rechts {
+  left: auto;
+  right: 0;
+  transform: none;
 }
 .gb-kachel.hier {
   border-color: var(--tinte);
@@ -2183,9 +2221,9 @@ a {
 .gb-kachel-name {
   position: relative;
   hyphens: auto;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   margin: 6px;
-  padding: 2px 8px;
+  padding: 2px 6px;
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.92);
   color: var(--tinte);

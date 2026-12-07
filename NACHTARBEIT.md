@@ -33,18 +33,26 @@ Meine Einschätzung (Claudes Wahl). Die Spalte „Stand“ trägt die Sitzung na
 | K1 | Zusätzliche Tipper machen eine Klopfaufgabe falsch | übernehmen | umgesetzt |
 | K2 | Gleichmäßig zu spätes Tippen erkennen und benennen, Verzögerung des Geräts ausgleichen | übernehmen. 4 von 4 bei Klopfrunden bleibt (Daniel, 19.11.2026), die Ursachen werden behoben | umgesetzt (ohne eigenes Einmessen) |
 | W1 | Einstellungen leichter finden | übernehmen | umgesetzt |
-| W2 | Tenor im Violinschlüssel mit 8 | Schlüssel nicht übernommen: Im Chor singt der Tenor im Bassschlüssel (deine Entscheidung). Übernommen: Leicht-Aufgaben des Tenors ohne zwei Hilfslinien | offen |
+| W2 | Tenor im Violinschlüssel mit 8 | Schlüssel nicht übernommen: Im Chor singt der Tenor im Bassschlüssel (deine Entscheidung). Übernommen: Leicht-Aufgaben des Tenors ohne zwei Hilfslinien | Tonraum auf „Leicht“ umgesetzt |
 | W3 | Rückblick nach einer misslungenen Runde | übernehmen, wenn das Kontingent reicht | offen |
-| W4 | Aufgaben ausgewogen verteilen, keine Wiederholung direkt hintereinander | übernehmen | offen |
-| W5 | Singen mit Selbsteinschätzung bestraft Ehrlichkeit | übernehmen: „Getroffen“ und „Daneben“ erst nach „Lösung hören“, kein „Richtig“ ohne Prüfung. Ehrliches „Daneben“ soll die Runde nicht kosten | offen |
+| W4 | Aufgaben ausgewogen verteilen, keine Wiederholung direkt hintereinander | übernehmen | umgesetzt |
+| W5 | Singen mit Selbsteinschätzung bestraft Ehrlichkeit | übernehmen: „Getroffen“ und „Daneben“ erst nach „Lösung hören“, kein „Richtig“ ohne Prüfung. Ehrliches „Daneben“ soll die Runde nicht kosten | umgesetzt |
 | W6 | Einführungen kürzer, nur was gerade dran ist | übernehmen (Klavier, Reihenfolge, nur der eigene Schlüssel). Bilder zu „Die 1 finden“ später | umgesetzt (Klavier, Reihenfolge, Schlüssel); Bilder zu „Die 1 finden“ später |
 | W7 | Notenbilder zu Rhythmus und Notenwerten | übernehmen, wenn das Kontingent reicht | offen |
-| W8 | Gartenplan: Reihenfolge, Stand, Umbruch | Silbentrennung und erkennbar gesperrte Bereiche übernehmen | offen |
+| W8 | Gartenplan: Reihenfolge, Stand, Umbruch | Silbentrennung und erkennbar gesperrte Bereiche übernehmen | umgesetzt (Reihenfolge der Kacheln bleibt) |
 | W9 | Rückmeldung verdeckt Antworten | übernehmen | umgesetzt |
 | W10 | Begriffe einheitlich | übernehmen (Reiter „Fundstücke“, kein „Beet“ für einen Baum, „bis zu dreimal“ klarer) | umgesetzt |
-| W11 | Weg: Name am aktuellen Stein, Bereichsnamen, grüne Flächen beim Laden | Name am aktuellen Stein übernehmen, der Rest später | offen |
+| W11 | Weg: Name am aktuellen Stein, Bereichsnamen, grüne Flächen beim Laden | Name am aktuellen Stein übernehmen, der Rest später | Name am Stein umgesetzt, Rest später |
 | W12 | Einsingen: „Weiter“, Tonart, Text | übernehmen | umgesetzt |
 | W13 | Barrierefreiheit | deutscher Titel der Notenbilder, Tastenkürzel nennen: übernehmen | umgesetzt (Namen der schwarzen Tasten offen) |
 | N1–N3, N5 | Sprachliche Kleinigkeiten, „oder Leertaste“ am Handy, Hinweis bei gesperrter Station, „Weiter“ nach Wiederholung | übernehmen | umgesetzt |
 | N4 | Eigene Wahl anhören | später | – |
 | N6 | Ladezeit | nicht übernommen: Bündeln bräuchte einen Build-Schritt. Besser am Handy im Mobilnetz messen | – |
+
+### Bitte ausprobieren
+
+- **Klopfen** am Handy, einmal mit Lautsprecher und einmal mit Bluetooth-Kopfhörern: Zählt gefühlt genaues Tippen? Kommt sonst „Du tippst gleichmäßig, aber etwas zu spät“? Ist die strengere Wertung (kein zusätzlicher Tipper) fair?
+- **Selbst singen** („Ziffern singen“): Fühlt sich die Runde ohne „Richtig“ und „Falsch“ gut an?
+- **Abschluss „Schlag und Takt“:** Er enthält jetzt beide Klopfübungen. Ist das zu schwer?
+- **Einsingen:** „Weiter“ geht jederzeit, das Notenbild beginnt gleich in der ersten Tonart.
+- **Weg:** Name am aktuellen Stein; im Gartenplan sind spätere Bereiche blass mit Schloss.

@@ -48,7 +48,7 @@ export const vorzeichen = {
   ],
   neu(stufe, k) {
     const s = STIMMEN[k.stimme].schluessel;
-    const [von, bis] = bereichPos(k.stimme);
+    const [von, bis] = bereichPos(k.stimme, stufe);
     const kreuz = Math.random() < 0.5;
     const tabelle = kreuz ? KREUZ : BE;
     let p;
