@@ -1,5 +1,5 @@
 {
- "_hinweis": "Bereich 8 nach der Leitidee (OPTIK.md, Steckbrief „Laubengang mit Rosen“), Phase 4. Vorläufig (Claude, 07.12.2026): frisch kommt je Beet aus dem frischen Probebild des Steckbriefs (garten/entwurf/steckbrief/08-frisch), weil die Bildbearbeitung nicht erreichbar war. Eine junge Stufe fehlt noch, die Beete springen von frisch auf voll. voll.webp ist unverändert garten/entwurf/steckbrief/08-voll. Der Weg sind Ziegel, deshalb weg.sand.",
+ "_hinweis": "Bereich 8 nach der Leitidee (OPTIK.md, Steckbrief „Laubengang mit Rosen“), Phase 4. Vorläufig (Claude, 07.12.2026): frisch kommt je Beet aus dem frischen Probebild des Steckbriefs (garten/entwurf/steckbrief/08-frisch), weil die Bildbearbeitung zuerst nicht erreichbar war. Jung ist je Beet ein bearbeiteter Ausschnitt des vollen Bilds (garten/entwurf/ausschnitt/08-*-jung, Qwen-Image-Edit-2509 über den Space prithivMLmods/Qwen-Image-Edit-2509-LoRAs-Fast). Die Laube hat keine junge Stufe, weil der Abschluss keine freiwilligen Stationen hat. voll.webp ist unverändert garten/entwurf/steckbrief/08-voll. Der Weg sind Ziegel, deshalb weg.sand.",
  "id": "laubengang",
  "nr": 8,
  "titel": "Punktierung und Haltebogen",
@@ -54,6 +54,7 @@
     "pk-punkt-zaehlen"
    ],
    "name": "Rosenbogen",
+   "jung": "rosenbogen-jung.webp",
    "voll": "voll.webp",
    "zone": [
     [
@@ -72,6 +73,10 @@
      200,
      1450
     ]
+   ],
+   "jungLage": [
+    136,
+    886
    ]
   },
   {
@@ -80,6 +85,7 @@
     "pk-schlaege-note"
    ],
    "name": "Fingerhut",
+   "jung": "fingerhut-jung.webp",
    "voll": "voll.webp",
    "zone": [
     [
@@ -98,6 +104,10 @@
      50,
      995
     ]
+   ],
+   "jungLage": [
+    0,
+    566
    ]
   },
   {
@@ -106,6 +116,7 @@
     "pk-hoeren-bogen"
    ],
    "name": "Pfingstrosen",
+   "jung": "pfingstrosen-jung.webp",
    "voll": "voll.webp",
    "zone": [
     [
@@ -124,6 +135,10 @@
      620,
      735
     ]
+   ],
+   "jungLage": [
+    556,
+    401
    ]
   },
   {
