@@ -17,7 +17,7 @@ Eine Lern-App für die Sängerinnen und Sänger des Gemeindechors: Noten lesen, 
 
 Der Stand steht nur hier. CLAUDE.md verweist darauf.
 
-**Nächster Schritt (08.12.2026):** Die Arbeit der Nacht vom 07. auf den 08.12.2026 liegt auf dem Zweig `claude/nacht-2026-12-08`, **nicht auf `main`**. Der automatische Prüfer von Claude Code hat den direkten Push nach `main` (sofort live über GitHub Pages) abgelehnt, solange Daniel nicht erreichbar war. Daniel sieht sich [NACHTARBEIT.md](NACHTARBEIT.md) an und übernimmt den Zweig nach `main` (oder sagt Claude, dass es pushen soll). Danach prüft Daniel, was als „Claudes Wahl“ in ENTSCHEIDUNGEN.md steht, den ganzen Garten auf dem Handy und einem iPhone, den Klang der neuen Übungen (siehe NACHTARBEIT.md) und die vier Lieder „in Arbeit“ (D 14, D 71, D 77, R 45): klingen sie wie im Chor? Passt ein Lied, `geprueft` setzen.
+**Nächster Schritt (08.12.2026):** Daniel sieht sich [NACHTARBEIT.md](NACHTARBEIT.md) an: was in der Nacht vom 07. auf den 08.12.2026 dazukam (alles auf `main`, also live) und was die unabhängige Bewertung ergab. Danach prüft Daniel, was als „Claudes Wahl“ in ENTSCHEIDUNGEN.md steht, den ganzen Garten auf dem Handy und einem iPhone, den Klang der neuen Übungen (siehe NACHTARBEIT.md) und die vier Lieder „in Arbeit“ (D 14, D 71, D 77, R 45): klingen sie wie im Chor? Passt ein Lied, `geprueft` setzen.
 
 Umgesetzt:
 

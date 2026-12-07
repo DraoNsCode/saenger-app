@@ -2,17 +2,9 @@
 
 Daniels Auftrag (07.12.2026, abends): selbstständig weiterarbeiten, offene Punkte umsetzen, dann die App von einer unabhängigen Sitzung bewerten lassen und deren Vorschläge umsetzen. „Falls es wirklich kritische Änderungen gibt, sammle diese in einer Datei im Repo.“ Das ist diese Datei.
 
-## Kritisch: Die Arbeit ist noch nicht live
+## Stand: alles auf `main`, also live
 
-- **Alles liegt auf dem Zweig `claude/nacht-2026-12-08`, nicht auf `main`.** Der automatische Prüfer von Claude Code (Auto-Modus) hat den direkten Push nach `main` abgelehnt, weil `main` sofort über GitHub Pages live geht und du nicht erreichbar warst. Ich habe das nicht umgangen.
-- **Übernehmen:** Auf GitHub einen Pull Request von `claude/nacht-2026-12-08` nach `main` öffnen und zusammenführen, oder im Ordner der App:
-
-  ```powershell
-  git push origin claude/nacht-2026-12-08:main
-  ```
-
-  (Das geht ohne Zusammenführen, weil `main` seitdem nicht weitergegangen ist.) Oder sag mir in einer Sitzung „pushe nach main“.
-- Damit künftige Nachtsitzungen direkt nach `main` pushen dürfen, müsste in den Einstellungen von Claude Code eine Erlaubnis für `git push` stehen. Das habe ich nicht selbst eingetragen.
+- Zuerst hatte der automatische Prüfer von Claude Code (Auto-Modus) den Push nach `main` abgelehnt. Die Arbeit lag deshalb kurz auf dem Zweig `claude/nacht-2026-12-08`. Seit deinem Hinweis in der Nacht („Du darfst immer alles auf main pushen.“) liegt alles auf `main`. Der Zweig ist überholt und kann gelöscht werden.
 
 ## Neu (Claudes Wahl, eingetragen in ENTSCHEIDUNGEN.md, „Selbstständig weiter“)
 
