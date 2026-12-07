@@ -2,7 +2,7 @@
 
 Stand 19.11.2026, Baustein J. Diese Seite enthält Vorschläge von Claude. Festgelegt ist nur, was in [ENTSCHEIDUNGEN.md](ENTSCHEIDUNGEN.md) steht (Abschnitt „Gezielt üben nach dem Weg“). Am 19.11.2026 hat Daniel **Richtung 3** gewählt, Ausbau und Pflege nebeneinander. Was davon festgelegt ist, steht in ENTSCHEIDUNGEN.md. Die Einzelheiten unten bleiben Vorschlag. Die Richtungen 1 und 2 bleiben zum Nachlesen stehen.
 
-Die Richtungen gehen vom Ziel aus, nicht vom heutigen Code. Im Code gibt es noch den Reiter „Themen“ mit Leicht, Mittel und Schwer; er ist in Frage gestellt (README.md, „Stand“).
+Die Richtungen gehen vom Ziel aus, nicht vom heutigen Code. (Am 07.12.2026 umgesetzt, mit Claudes Wahl für die offenen Einzelheiten: ENTSCHEIDUNGEN.md, „Gezielt üben: Umsetzung“. Den Reiter mit Leicht, Mittel und Schwer gibt es nicht mehr.)
 
 ## Die Kernfrage
 

@@ -3,11 +3,16 @@
 // sie liegen auf dem Weg (Ebene 1, Runden 1 und 2), Freiwilliges sieht man am Bewuchs der Beete. „Zu mir“ erscheint nur,
 // wenn man weggescrollt ist, „Weiter“ nur in der Etappe, in der man gerade ist, „Plan“ immer (Runden 5 und 6).
 // Antippen des Namensschilds öffnet ein Blatt mit der Liste der Etappe (Runde 7, A).
+// Pflege-Zeichen (Baustein J, Claudes Wahl 07.12.2026): Eine Gießkanne am Namensschild, am Stein der Station und in der
+// Liste zeigt, wo eine Übung zum Wiederholen ansteht (js/gezielt.js). Sind alle Etappen geschafft, wird „Heute üben“
+// der Hauptknopf unten.
 // Bilder und Zeichnen: garten/garten.js und garten/buehne.js, Reihenfolge der Bereiche: garten/garten.json.
 import { h, icon, blatt } from '../ui.js';
-import { THEMEN, noetigeStationen, freiwilligeZu, verfuegbar } from '../lernweg.js';
+import { THEMEN, noetigeStationen, freiwilligeZu, noetigeStationVon, verfuegbar } from '../lernweg.js';
 import { zustand, stationGeschafft, naechsteStation, fortschrittGesamt, etappeErreicht, etappeGeschafft, stationOffen, stationSichtbar } from '../speicher.js';
 import { stationBlatt } from './weg.js';
+import { UEBUNGEN } from '../uebungen/index.js';
+import { themaStand, naechsterVorschlag } from '../gezielt.js';
 import { ladeGarten, ladeBereich, zeichneBereich, BREITE, HOEHE } from '../../garten/garten.js';
 
 const BASIS = new URL('../../', import.meta.url).href;
@@ -32,17 +37,28 @@ function bereichLaden(meta, k) {
   return geladen.get(schluessel);
 }
 
+// Pflege je Thema: Ids der Stationen zum Wiederholen und der nötigen Stationen, an deren Stein das Zeichen steht
+function pflegeIn(t) {
+  const pflege = t ? themaStand(t).pflege : [];
+  const stationen = new Set(pflege.map((p) => p.station.id));
+  const steine = new Set(pflege.map((p) => (p.station.freiwillig ? noetigeStationVon(p.station)?.id : p.station.id)));
+  return { anzahl: pflege.length, stationen, steine };
+}
+
 // Etappe als Liste: nötige Stationen mit ihren freiwilligen (Runde 7, A)
 function etappenBlatt(t, ti) {
   const naechste = naechsteStation();
   const erreicht = etappeErreicht(t.id);
   const zeichen = (s) => (stationGeschafft(s.id) ? 'geschafft' : naechste && naechste.id === s.id ? 'dran' : stationOffen(s.id) ? 'offen' : 'zu');
   const noetig = noetigeStationen(t);
+  const pflege = pflegeIn(t);
   let zu;
   const zeile = (s, frei) => {
     const z = zeichen(s);
-    const text = frei ? `${s.titel} (freiwillig)` : s.titel;
+    // Freiwillige nach ihrem Inhalt benannt, sonst stünde derselbe Titel mehrmals untereinander (Baustein J)
+    const text = frei ? `${UEBUNGEN[s.uebung]?.stufen[s.stufe] || s.titel} (freiwillig)` : s.titel;
     const inhalt = [h('span', { class: `gb-zeichen ${z}`, 'aria-hidden': 'true' }, z === 'geschafft' ? '✓' : ''), h('span', {}, text)];
+    if (pflege.stationen.has(s.id)) inhalt.push(h('span', { class: 'gb-pflege', role: 'img', 'aria-label': 'zum Wiederholen' }, icon('giesskanne', 20)));
     return h('li', { class: frei ? 'frei' : '' }, stationOffen(s.id) ? h('a', { href: `#/station/${s.id}`, onclick: () => zu() }, ...inhalt) : h('span', { class: 'gb-zeile-zu' }, ...inhalt));
   };
   const zeilen = noetig.flatMap((s) => [zeile(s, false), ...(s.mischung ? [] : freiwilligeZu(s).filter((f) => stationSichtbar(f.id)).map((f) => zeile(f, true)))]);
@@ -54,6 +70,7 @@ function etappenBlatt(t, ti) {
       h('p', { class: 'blatt-ueber' }, `Etappe ${ti + 1}`),
       h('h2', { class: 'blatt-titel' }, t.titel),
       h('p', { class: 'blatt-hinweis' }, erreicht ? `${n} von ${noetig.length} Stationen geschafft.` : 'Diese Etappe öffnet sich, wenn du die Etappe davor geschafft hast.'),
+      pflege.anzahl ? h('p', { class: 'blatt-hinweis gb-pflege-hinweis' }, icon('giesskanne', 20), 'Die Gießkanne zeigt, was du wiederholen kannst. Unter „Themen“ schlägt dir die App das auch vor.') : null,
       h('ul', { class: 'gb-liste' }, ...zeilen)
     )
   );
@@ -71,8 +88,11 @@ export function zeigeGarten(wurzel) {
   const weg = h('div', { class: 'garten-weg' }, h('p', { class: 'garten-laden' }, 'Der Garten wird geladen …'));
   const zuMir = h('button', { class: 'knopf zweit', type: 'button', hidden: true }, 'Zu mir');
   const weiter = naechste ? h('a', { class: 'knopf haupt', href: `#/station/${naechste.id}`, hidden: true }, `Weiter: ${naechste.titel}`) : null;
+  // Alle Etappen geschafft: „Heute üben“ statt „Weiter“, immer sichtbar
+  const vorschlag = naechste ? null : naechsterVorschlag();
+  const heuteUeben = vorschlag ? h('a', { class: 'knopf haupt', href: `#/heute/${vorschlag.station.id}` }, 'Heute üben') : null;
   const plan = h('button', { class: 'knopf zweit', type: 'button' }, 'Plan');
-  const leiste = h('div', { class: 'weiter-leiste garten-leiste' }, h('div', { class: 'garten-knoepfe' }, zuMir, weiter, plan));
+  const leiste = h('div', { class: 'weiter-leiste garten-leiste' }, h('div', { class: 'garten-knoepfe' }, zuMir, weiter, heuteUeben, plan));
   wurzel.replaceChildren(h('section', { class: 'seite seite-garten' }, kopf, weg), leiste);
 
   let aus = false;
@@ -85,6 +105,7 @@ export function zeigeGarten(wurzel) {
 
   let bereiche = []; // je Bereich: { meta, t, el, gezeichnet }
   const geschafft = geschafftMenge();
+  const pflegeJe = new Map(THEMEN.map((t) => [t.id, pflegeIn(t)]));
 
   function aktuellesEl() {
     return weg.querySelector('.gb-station.aktuell');
@@ -137,11 +158,12 @@ export function zeigeGarten(wurzel) {
       const fertig = stationGeschafft(s.id);
       const dran = naechste && naechste.id === s.id;
       const z = fertig ? 'geschafft' : dran ? 'aktuell' : erreicht ? 'offen' : 'zu';
+      const pflege = pflegeJe.get(t.id).steine.has(s.id);
       const knopf = h('button', {
-        class: `gb-station ${z}${s.mischung ? ' abschluss' : ''}`,
+        class: `gb-station ${z}${s.mischung ? ' abschluss' : ''}${pflege ? ' pflege' : ''}`,
         type: 'button',
         style: `left:${(o.x / BREITE) * 100}%;top:${(o.y / HOEHE) * 100}%`,
-        'aria-label': `${s.titel}, ${{ geschafft: 'geschafft', aktuell: 'als Nächstes', offen: 'noch nicht offen', zu: 'noch nicht erreicht' }[z]}`,
+        'aria-label': `${s.titel}, ${{ geschafft: 'geschafft', aktuell: 'als Nächstes', offen: 'noch nicht offen', zu: 'noch nicht erreicht' }[z]}${pflege ? ', zum Wiederholen' : ''}`,
       });
       knopf.onclick = () => stationBlatt(s, t, b.ti, fertig ? 'geschafft' : dran ? 'naechste' : 'gesperrt');
       b.el.append(knopf);
@@ -191,7 +213,8 @@ export function zeigeGarten(wurzel) {
     const elemente = bereiche.slice().reverse().map((b) => {
       const ueber = (bereiche[b.k + 1]?.meta.uebergang?.ueber || 0) / BREITE;
       const name = b.meta.ziel ? 'Am Ziel: die Kapelle' : `${b.ti + 1}  ${b.t.titel}`;
-      const schild = h('button', { class: 'gb-schild', type: 'button' }, name);
+      const pflege = b.t ? pflegeJe.get(b.t.id).anzahl : 0;
+      const schild = h('button', { class: 'gb-schild', type: 'button', 'aria-label': pflege ? `${name}, zum Wiederholen` : null }, name, pflege ? h('span', { class: 'gb-schild-pflege' }, icon('giesskanne', 20)) : null);
       if (b.t) schild.onclick = () => etappenBlatt(b.t, b.ti);
       else schild.onclick = () => gartenPlan();
       b.el = h('div', { class: 'gb', style: `z-index:${ebene[b.k]};margin-top:${-ueber * 100}%` }, schild);

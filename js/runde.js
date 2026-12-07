@@ -157,7 +157,8 @@ function plane(uebungIds, stufe, paare) {
 }
 
 export function starteRunde(wurzel, opt) {
-  const { titel, themaId, stationId = null, uebungen, paare = null, stufe, zurueck, weiter } = opt;
+  // ausThemen, zurueckText, naechster: Runden aus dem Reiter „Themen“ (Baustein J, js/app.js)
+  const { titel, themaId, stationId = null, uebungen, paare = null, stufe, zurueck, weiter, ausThemen = false, zurueckText = null, naechster = null } = opt;
   const k = { stimme: zustand().stimme || 'S' };
   audio();
   const plan = plane(uebungen, stufe, paare);
@@ -251,28 +252,35 @@ export function starteRunde(wurzel, opt) {
     aufraeumenAlles();
     const uebungId = stufe === 'gemischt' ? null : uebungen[0];
     const { geschafft, stationNeu } = ergebnisErfassen({ themaId, uebungId, stufe, stationId, richtig, gesamt: anzahl });
-    const neu = neueFunde({ stunde: new Date().getHours(), stationId, themaId, geschafft });
+    const neu = neueFunde({ stunde: new Date().getHours(), stationId, themaId, geschafft, ausThemen });
     const naechste = naechsteStation();
     const noetig = noetigeRichtige(anzahl);
     const st = stationId ? station(stationId) : null;
     const freiwillig = !!(st && st.freiwillig);
     const neueFreiwillige = st && !freiwillig ? freiwilligeZu(st).filter((f) => stationSichtbar(f.id)) : [];
     let satz;
-    if (stationNeu && freiwillig) satz = 'Die freiwillige Station ist geschafft.';
+    if (stationNeu && ausThemen) satz = 'Das ist jetzt geschafft.';
+    else if (stationNeu && freiwillig) satz = 'Die freiwillige Station ist geschafft.';
     else if (stationNeu) {
       satz = naechste ? 'Die Station ist geschafft. Die nächste ist jetzt offen.' : 'Die Station ist geschafft.';
       if (neueFreiwillige.length) satz += ' Wenn du magst, kannst du diese Übung jetzt auch schwerer üben: Tippe dazu auf dem Weg auf die Station.';
     } else if (geschafft) satz = richtig === anzahl ? 'Alles richtig.' : 'Die Runde ist geschafft.';
     else satz = `Ab ${noetig} richtigen ist die Runde geschafft. Versuch es gleich noch einmal.`;
+    // Pflege (Baustein J): Eine Runde daneben nimmt nichts weg
+    if (!geschafft && stationId && zustand().stationen[stationId]?.geschafft) satz += ' Was du schon geschafft hast, bleibt geschafft.';
 
     const knoepfe = [];
+    const vorschlag = naechster ? naechster() : null;
     if (stationId && stationNeu && !freiwillig && naechste && weiter) {
       knoepfe.push(h('button', { class: 'knopf haupt', type: 'button', onclick: () => weiter(naechste) }, 'Nächste Station'));
+      knoepfe.push(h('button', { class: 'knopf zweit', type: 'button', onclick: () => starteRunde(wurzel, opt) }, 'Nochmal'));
+    } else if (vorschlag) {
+      knoepfe.push(h('button', { class: 'knopf haupt', type: 'button', onclick: vorschlag }, 'Nächster Vorschlag'));
       knoepfe.push(h('button', { class: 'knopf zweit', type: 'button', onclick: () => starteRunde(wurzel, opt) }, 'Nochmal'));
     } else {
       knoepfe.push(h('button', { class: 'knopf haupt', type: 'button', onclick: () => starteRunde(wurzel, opt) }, 'Nochmal'));
     }
-    knoepfe.push(h('button', { class: 'knopf text', type: 'button', onclick: zurueck }, stationId ? 'Zum Weg' : 'Zum Thema'));
+    knoepfe.push(h('button', { class: 'knopf text', type: 'button', onclick: zurueck }, zurueckText || (stationId ? 'Zum Weg' : 'Zum Thema')));
 
     // Neue Fundstücke für die Gartenscheune (Baustein F): Bild, Name, wofür
     const abz = neu.length

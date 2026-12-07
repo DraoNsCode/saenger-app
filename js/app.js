@@ -1,7 +1,7 @@
 // Einstieg und Navigation (Hash-Adressen, damit GitHub Pages ohne Server-Regeln reicht)
 import { zustand, stationOffen, naechsteStation } from './speicher.js';
 import { station, thema, mischungsPaare } from './lernweg.js';
-import { UEBUNGEN } from './uebungen/index.js';
+import { themaFrei, naechsterVorschlag } from './gezielt.js';
 import { setzeLautstaerke, stopAlles, klangFreischalten } from './klang.js';
 import { icon } from './ui.js';
 import { starteRunde } from './runde.js';
@@ -153,39 +153,37 @@ function zeige() {
       });
       break;
     }
-    case 'frei': {
-      const u = UEBUNGEN[a];
-      if (!u || !u.stufen[b]) {
+    // Gezielt üben (Baustein J, Claudes Wahl 07.12.2026): Im Reiter „Themen“ übt man eine Station eines freien Themas,
+    // die Runde zählt wie auf dem Weg. #/frei/<station> aus der Themenseite, #/heute/<station> aus „Heute üben“
+    // (danach „Nächster Vorschlag“). Gesperrte Themen führen zurück zur Liste.
+    case 'frei':
+    case 'heute': {
+      const s = station(a);
+      if (!s || !themaFrei(s.themaId) || !stationOffen(s.id)) {
         location.replace('#/themen');
         return;
       }
-      const rundenTitel = (b === 'mittel' && u.singTitel) || u.titel;
+      const t = thema(s.themaId);
+      const vonHeute = name === 'heute';
+      const rundenTitel = s.mischung ? `Gemischt: ${t.titel}` : s.titel;
       seite(rundenTitel, 'themen', true);
-      setzeStreifen({ thema: u.themaId });
+      setzeStreifen({ thema: s.themaId });
       aufraeumen = starteRunde(inhalt, {
         titel: rundenTitel,
-        themaId: u.themaId,
-        uebungen: [u.id],
-        stufe: b,
-        zurueck: () => (location.hash = `#/thema/${u.themaId}`),
-      });
-      break;
-    }
-    case 'mix': {
-      const t = thema(a);
-      if (!t || !t.stationen) {
-        location.replace('#/themen');
-        return;
-      }
-      seite(t.titel, 'themen', true);
-      setzeStreifen({ thema: t.id });
-      aufraeumen = starteRunde(inhalt, {
-        titel: `Gemischt: ${t.titel}`,
-        themaId: t.id,
-        uebungen: [],
-        paare: mischungsPaare(t),
-        stufe: 'gemischt',
-        zurueck: () => (location.hash = `#/thema/${t.id}`),
+        themaId: s.themaId,
+        stationId: s.id,
+        ausThemen: true,
+        uebungen: s.mischung ? [] : [s.uebung],
+        paare: s.mischung ? mischungsPaare(t) : null,
+        stufe: s.stufe,
+        zurueck: () => (location.hash = vonHeute ? '#/themen' : `#/thema/${s.themaId}`),
+        zurueckText: vonHeute ? 'Zu den Themen' : 'Zum Thema',
+        naechster: vonHeute
+          ? () => {
+              const v = naechsterVorschlag(s.id);
+              return v ? () => (location.hash = `#/heute/${v.station.id}`) : null;
+            }
+          : null,
       });
       break;
     }

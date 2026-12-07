@@ -66,12 +66,13 @@ const jaNein = (text, ok) => ({ text, ist: null, soll: null, ok: !!ok });
 const PAUSE = 14;
 const RUNDEN_AM_TAG = 10;
 
-// Das Regal „Besonderes“. e ist das Ereignis am Ende einer Runde (oder leer): { stunde, stationId, themaId, geschafft }
+// Das Regal „Besonderes“. e ist das Ereignis am Ende einer Runde (oder leer): { stunde, stationId, themaId, geschafft, ausThemen }
 function besonderes(z, e) {
   const st = Object.values(z.stationen);
   const abschluss = THEMEN.flatMap((t) => (t.stationen || []).filter((s) => s.mischung));
   const heuteRunden = z.heute && z.heute.tag === heute() ? z.heute.runden : 0;
-  const ausThemen = !!(e.geschafft && e.themaId && !e.stationId && etappeGeschafft(e.themaId));
+  // Seit 07.12.2026 hat auch eine Runde im Reiter „Themen“ eine Station; sie kommt mit ausThemen (js/runde.js)
+  const ausThemen = !!(e.geschafft && e.themaId && e.ausThemen && etappeGeschafft(e.themaId));
   return [
     { id: 'amsel', name: 'Amsel', stufen: [jaNein('Für deine erste geschaffte Station.', st.some((s) => s.geschafft))] },
     {

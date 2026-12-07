@@ -39,6 +39,8 @@ const SVG = {
   anhoeren: '<path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   zurueck: '<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
   haken: '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  // Pflege-Zeichen (Baustein J): eine Übung zum Wiederholen
+  giesskanne: '<path d="M5 10h9.5v9a1.2 1.2 0 0 1-1.2 1.2H6.2A1.2 1.2 0 0 1 5 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 11.8H3.9a1.6 1.6 0 0 0-1.6 1.6v1.8a1.6 1.6 0 0 0 1.6 1.6H5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14.5 17.5l5.2-6.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18.2 9.6l3.2 2.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M21.6 7.6v.01M19.6 6.4v.01M22.8 9.9v.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   schloss: '<rect x="5.5" y="10.5" width="13" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
 };
 

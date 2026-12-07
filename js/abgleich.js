@@ -26,6 +26,12 @@ export function mische(a, b) {
     }
     const besser = (y.beste || 0) > (x.beste || 0) ? y : x;
     stationen[id] = { geschafft: !!(x.geschafft || y.geschafft), beste: besser.beste, gesamt: besser.gesamt, versuche: max(x.versuche, y.versuche) };
+    // Pflege (js/gezielt.js): der spätere Tag; ob es wackelt, sagt die spätere Runde, am selben Tag eine von beiden
+    const zx = x.zuletzt || '';
+    const zy = y.zuletzt || '';
+    if (zx || zy) stationen[id].zuletzt = zx > zy ? zx : zy;
+    const wackelt = zx === zy ? !!(x.wackelt || y.wackelt) : !!(zx > zy ? x : y).wackelt;
+    if (wackelt) stationen[id].wackelt = true;
   }
   ergebnis.stationen = stationen;
 

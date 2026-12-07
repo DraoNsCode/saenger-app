@@ -14,7 +14,6 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
-import { UEBUNGEN } from '../js/uebungen/index.js';
 import { THEMEN, alleStationen } from '../js/lernweg.js';
 import { UEBUNGEN as SB_UEBUNGEN, ERKLAERUNGEN as SB_ERKLAERUNGEN } from '../js/ueben/stimmbildung.js';
 
@@ -27,7 +26,8 @@ const PC = { name: 'pc', viewport: { width: 1280, height: 800 }, stimme: 'Tenor'
 // Voll: auf dem Handy werden die Runden ganz durchgespielt, am PC nur die erste Aufgabe gezeigt.
 // Schnell: nur das Handy und nur die erste Aufgabe, keine ganzen und keine gemischten Runden.
 const GERAETE = SCHNELL ? [{ ...HANDY, ganzeRunden: false }] : [HANDY, PC];
-const ANSICHTEN = ['weg', 'themen', ...THEMEN.filter((t) => t.stationen).map((t) => `thema/${t.id}`), 'abzeichen', 'ueben', 'einstellungen'];
+// Die Themenseiten sind erst frei, wenn ihre Etappe geschafft ist (Baustein J); sie kommen weiter unten mit Fortschritt.
+const ANSICHTEN = ['weg', 'themen', 'abzeichen', 'ueben', 'einstellungen'];
 
 // Ausgedachte Klangfassung für „Anhören“ (Format: js/lieder/musicxml.js): vier Takte 3/4, Takt 1 und 2 werden wiederholt
 const DREIKLANG = (ti, s, a, t, b) => [[ti, 0, 3, s, 0], [ti, 0, 3, a, 0], [ti, 0, 3, t, 0], [ti, 0, 3, b, 0]];
@@ -343,20 +343,64 @@ async function pruefeGeraet(browser, basis, geraet) {
     await seite.waitForTimeout(200);
   });
 
-  for (const [id, u] of Object.entries(UEBUNGEN)) {
-    for (const stufe of Object.keys(u.stufen)) {
-      await schritt(`frei-${id}-${stufe}`, async () => {
-        await geheZu(`#/frei/${id}/${stufe}`);
-        await spieleRunde(`frei-${id}-${stufe}`, geraet.ganzeRunden);
-      });
-    }
+  // Gezielt üben (Baustein J): alle Etappen geschafft, dazu Pflege (eine Station mit Fehler, Etappe 1 lange nicht
+  // geübt) und eine geschaffte freiwillige Station. Dann Themenliste, jede Themenseite, Garten mit Gießkannen,
+  // „Heute üben“ und jede Station einmal über den Reiter.
+  await schritt('themen-frei', async () => {
+    await seite.evaluate(({ alle, alt, wackelt, frei }) => {
+      const z = JSON.parse(localStorage.getItem('choristen-app/v1'));
+      const heute = new Date().toISOString().slice(0, 10);
+      z.stationen = {};
+      alle.forEach((id) => (z.stationen[id] = { geschafft: true, beste: 8, gesamt: 8, versuche: 1, zuletzt: heute }));
+      alt.forEach((id) => (z.stationen[id].zuletzt = '2026-01-01'));
+      z.stationen[wackelt].wackelt = true;
+      z.stationen[frei] = { geschafft: true, beste: 8, gesamt: 8, versuche: 1, zuletzt: heute };
+      localStorage.setItem('choristen-app/v1', JSON.stringify(z));
+    }, {
+      alle: alleStationen().filter((s) => !s.freiwillig).map((s) => s.id),
+      alt: noetig1.map((s) => s.id),
+      wackelt: etappe2.stationen[0].id,
+      frei: etappe2.stationen.find((s) => s.freiwillig).id,
+    });
+    await seite.reload({ waitUntil: 'networkidle' });
+    await geheZu('#/themen');
+    await bild('themen-frei');
+  });
+  for (const t of THEMEN.filter((t) => t.stationen)) {
+    await schritt(`thema-${t.id}`, async () => {
+      await geheZu(`#/thema/${t.id}`);
+      await bild(`thema-${t.id}`);
+    });
+  }
+  await schritt('garten-pflege', async () => {
+    await geheZu('#/weg');
+    await seite.waitForSelector('.gb-station.pflege', { timeout: 15000 });
+    await bild('garten-pflege');
+    await seite.locator('.gb-schild', { has: seite.locator('.gb-schild-pflege') }).first().click();
+    await seite.waitForSelector('.gb-pflege-hinweis');
+    await bild('garten-pflege-liste');
+    await seite.keyboard.press('Escape');
+    await seite.waitForTimeout(200);
+  });
+  await schritt('heute-ueben', async () => {
+    await geheZu('#/themen');
+    await seite.locator('.heute-karte .knopf.haupt').click();
+    await seite.waitForSelector('.runde');
+    await spieleRunde('heute-ueben', geraet.ganzeRunden);
+  });
+
+  for (const s of alleStationen().filter((s) => !s.mischung)) {
+    await schritt(`frei-${s.id}`, async () => {
+      await geheZu(`#/frei/${s.id}`);
+      await spieleRunde(`frei-${s.id}`, geraet.ganzeRunden);
+    });
   }
 
   if (geraet.ganzeRunden) {
-    for (const t of THEMEN.filter((t) => t.stationen)) {
-      await schritt(`mix-${t.id}`, async () => {
-        await geheZu(`#/mix/${t.id}`);
-        await spieleRunde(`mix-${t.id}`, true);
+    for (const s of alleStationen().filter((s) => s.mischung)) {
+      await schritt(`mix-${s.themaId}`, async () => {
+        await geheZu(`#/frei/${s.id}`);
+        await spieleRunde(`mix-${s.themaId}`, true);
       });
     }
   }

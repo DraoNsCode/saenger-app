@@ -31,7 +31,7 @@ Die Notenzeile bleibt bis Phase 4 die Ansicht, in der neue Etappen getestet werd
 
 ### Phase 2: Funktionen
 
-1. **J ohne Gartenbild:** Ein Thema wird frei, sobald seine nötigen Stationen geschafft sind. Üben im Reiter „Themen“ zählt für die Stationen. Fortschritt je Thema. Je Übung „zuletzt geübt“ und Fehlerquote. Pflege: ab wann eine Übung wiederholt werden soll und in welcher Reihenfolge die App auswählt. Eine Runde mit Daniel: wonach man im Reiter statt Leicht, Mittel und Schwer wählt.
+1. **J ohne Gartenbild:** ~~Ein Thema wird frei, sobald seine nötigen Stationen geschafft sind. Üben im Reiter „Themen“ zählt für die Stationen. Fortschritt je Thema. Je Übung „zuletzt geübt“ und Fehlerquote. Pflege: ab wann eine Übung wiederholt werden soll und in welcher Reihenfolge die App auswählt. Eine Runde mit Daniel: wonach man im Reiter statt Leicht, Mittel und Schwer wählt.~~ Erledigt am 07.12.2026 (Claudes Wahl, ENTSCHEIDUNGEN.md, „Gezielt üben: Umsetzung“), mit den Gießkannen als Zeichen im Garten. Statt einer Runde mit Daniel: Auswahl nach dem Inhalt der Stationen. Daniel prüft.
 2. **F, Abzeichen:** ~~Bedingungen neu fassen, ohne Leicht, Mittel und Schwer.~~ Erledigt am 07.12.2026 (Claudes Wahl, ENTSCHEIDUNGEN.md, „Selbstständig weiter“): Gartenscheune mit zwei Regalen, je Etappe ein Fundstück in drei Stufen und zwölf besondere Errungenschaften, in der App.
 3. **E, Konten:** umgesetzt am 27.11.2026 (siehe „Konten: Umsetzung“).
 4. **D, Übe-Teil:** am 27.11.2026 vorgezogen (Daniel: „Setze jetzt alles so um, wie du es für am sinnvollsten hältst“). Umgesetzt: „Besser singen“ ganz, „Chorlieder üben“ Stufe 1 (Liste und PDF), Lesefunktion im Projekt der Dirigenten-App. Am 29.11.2026 (Auftrag 28.11.2026) dazu: Zettel-Lieder in der Liste und Stufe 2 (Anhören, ganzes Lied und eigene Stimme) mit zwei ersten Liedern, von Daniel getestet („passt“). Am selben Tag die übrigen Lieder „in Arbeit“ dazu (D 14, D 71, D 77, R 45), noch ungeprüft. Offen: weitere Lieder übertragen (Phase 5). Lieder der Woche: vorerst nicht.
@@ -79,7 +79,7 @@ Mikrofon als Zusatz (G), wenn Daniel es dann noch will. Lieder im Übe-Teil verv
 | G. Mikrofon | nur als Zusatz | 5 |
 | H. Merklieder für Intervalle aus dem Chorliederbuch | Idee bestätigt | 1 |
 | I. Einführung im Chor | Testphase mit einigen Sängern gestrichen (26.11.2026) | 5 |
-| J. Gezielt üben nach dem Weg | Konzept abgeschlossen am 19.11.2026: Richtung 3, Ausbau und Pflege; Einzelheiten Vorschlag in GEZIELT-UEBEN.md; Umsetzung offen | 2, Zeichen im Garten in 3 und 4 |
+| J. Gezielt üben nach dem Weg | Konzept abgeschlossen am 19.11.2026: Richtung 3, Ausbau und Pflege. Umgesetzt am 07.12.2026 (Claudes Wahl, ENTSCHEIDUNGEN.md): Freischalten, Auswahl nach Inhalt, „Heute üben“, Pflege mit Gießkannen im Garten. Daniel prüft | 2, Zeichen im Garten in 3 und 4 |
 
 ## Konten: Umsetzung vom 27.11.2026
 

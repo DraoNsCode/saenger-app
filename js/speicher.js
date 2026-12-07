@@ -89,8 +89,10 @@ export function heute() {
 }
 
 // Ergebnis einer Runde eintragen.
-// Runden ohne stationId (Reiter „Themen“) zählen hier nicht für Stationen. Entschieden ist inzwischen, dass Üben
-// außerhalb des Weges für den Garten zählt (ENTSCHEIDUNGEN.md, 19.11.2026); wie, ist noch offen (GEZIELT-UEBEN.md).
+// Üben außerhalb des Weges zählt für den Garten (Daniel, 19.11.2026): Seit 07.12.2026 übt man auch im Reiter „Themen“
+// eine Station (Claudes Wahl, ENTSCHEIDUNGEN.md, „Gezielt üben: Umsetzung“), jede Runde hat also eine stationId.
+// Für die Pflege (js/gezielt.js) merkt sich jede Station den Tag der letzten Runde (zuletzt) und ob die letzte Runde
+// an einer schon geschafften Station nicht geschafft war (wackelt). Geschafft bleibt geschafft.
 export function ergebnisErfassen({ themaId, uebungId, stufe, stationId, richtig, gesamt }) {
   const geschafft = richtig >= noetigeRichtige(gesamt);
   let stationNeu = false;
@@ -119,6 +121,9 @@ export function ergebnisErfassen({ themaId, uebungId, stufe, stationId, richtig,
       st.versuche += 1;
       st.gesamt = gesamt;
       st.beste = Math.max(st.beste, richtig);
+      st.zuletzt = tag;
+      if (geschafft) delete st.wackelt;
+      else if (st.geschafft) st.wackelt = true;
       if (geschafft && !st.geschafft) {
         st.geschafft = true;
         stationNeu = true;

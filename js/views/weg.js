@@ -7,6 +7,7 @@ import { THEMEN, noetigeRichtige, verfuegbar, noetigeStationen, freiwilligeZu } 
 import { stationGeschafft, naechsteStation, fortschrittGesamt, zustand, stationSichtbar, stationOffen } from '../speicher.js';
 import { UEBUNGEN } from '../uebungen/index.js';
 import { zeigeErklaerung } from '../runde.js';
+import { pflegeGrund, GRUND } from '../gezielt.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const B = 380; // Breite in SVG-Einheiten
@@ -119,6 +120,9 @@ export function stationBlatt(s, t, ti, zustandName) {
     if (n) teile.push(h('div', { class: 'knopfreihe' }, h('a', { class: 'knopf haupt', href: `#/station/${n.id}`, onclick: () => zu() }, 'Zur nächsten offenen Station')));
   } else {
     if (st && st.geschafft) teile.push(h('p', { class: 'blatt-hinweis' }, `Geschafft. Bestes Ergebnis: ${st.beste} von ${st.gesamt}.`));
+    // Pflege (Baustein J): Gießkanne mit Grund, bei dieser Station oder unten bei ihrer freiwilligen
+    const grund = pflegeGrund(s.id);
+    if (grund) teile.push(h('p', { class: 'blatt-hinweis gb-pflege-hinweis' }, icon('giesskanne', 20), `Zum Wiederholen: ${GRUND[grund]}.`));
     else teile.push(h('p', { class: 'blatt-hinweis' }, `Ab ${noetig} richtigen von ${aufgaben} ist die Station geschafft.`));
     const reihe = h('div', { class: 'knopfreihe' });
     if (u) reihe.append(h('button', { class: 'knopf zweit', type: 'button', onclick: () => zeigeErklaerung(u) }, 'Kurz erklärt'));
@@ -157,7 +161,7 @@ function freiwilligAbschnitt(freiwillige, u, schliessen) {
             'a',
             { class: 'freiwillig-eintrag', href: `#/station/${f.id}`, onclick: schliessen },
             h('span', { class: 'stufe-text' }, u.stufen[f.stufe]),
-            h('span', { class: 'stufe-zahl' }, stationGeschafft(f.id) ? 'geschafft' : '')
+            h('span', { class: 'stufe-zahl' }, pflegeGrund(f.id) ? h('span', { class: 'gb-pflege', role: 'img', 'aria-label': 'zum Wiederholen' }, icon('giesskanne', 20)) : null, stationGeschafft(f.id) ? 'geschafft' : '')
           )
         )
       )
