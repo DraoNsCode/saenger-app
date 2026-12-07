@@ -34,11 +34,11 @@ Meine Einschätzung (Claudes Wahl). Die Spalte „Stand“ trägt die Sitzung na
 | K2 | Gleichmäßig zu spätes Tippen erkennen und benennen, Verzögerung des Geräts ausgleichen | übernehmen. 4 von 4 bei Klopfrunden bleibt (Daniel, 19.11.2026), die Ursachen werden behoben | umgesetzt (ohne eigenes Einmessen) |
 | W1 | Einstellungen leichter finden | übernehmen | umgesetzt |
 | W2 | Tenor im Violinschlüssel mit 8 | Schlüssel nicht übernommen: Im Chor singt der Tenor im Bassschlüssel (deine Entscheidung). Übernommen: Leicht-Aufgaben des Tenors ohne zwei Hilfslinien | Tonraum auf „Leicht“ umgesetzt |
-| W3 | Rückblick nach einer misslungenen Runde | übernehmen, wenn das Kontingent reicht | offen |
+| W3 | Rückblick nach einer misslungenen Runde | übernehmen, wenn das Kontingent reicht | offen (Kontingent) |
 | W4 | Aufgaben ausgewogen verteilen, keine Wiederholung direkt hintereinander | übernehmen | umgesetzt |
 | W5 | Singen mit Selbsteinschätzung bestraft Ehrlichkeit | übernehmen: „Getroffen“ und „Daneben“ erst nach „Lösung hören“, kein „Richtig“ ohne Prüfung. Ehrliches „Daneben“ soll die Runde nicht kosten | umgesetzt |
 | W6 | Einführungen kürzer, nur was gerade dran ist | übernehmen (Klavier, Reihenfolge, nur der eigene Schlüssel). Bilder zu „Die 1 finden“ später | umgesetzt (Klavier, Reihenfolge, Schlüssel); Bilder zu „Die 1 finden“ später |
-| W7 | Notenbilder zu Rhythmus und Notenwerten | übernehmen, wenn das Kontingent reicht | offen |
+| W7 | Notenbilder zu Rhythmus und Notenwerten | übernehmen, wenn das Kontingent reicht | offen (Kontingent) |
 | W8 | Gartenplan: Reihenfolge, Stand, Umbruch | Silbentrennung und erkennbar gesperrte Bereiche übernehmen | umgesetzt (Reihenfolge der Kacheln bleibt) |
 | W9 | Rückmeldung verdeckt Antworten | übernehmen | umgesetzt |
 | W10 | Begriffe einheitlich | übernehmen (Reiter „Fundstücke“, kein „Beet“ für einen Baum, „bis zu dreimal“ klarer) | umgesetzt |
