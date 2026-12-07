@@ -1,0 +1,30 @@
+# Hält das Supabase-Projekt der Sänger-App wach (Daniel, 07.12.2026, ENTSCHEIDUNGEN.md).
+# Kostenlose Projekte pausieren nach etwa einer Woche ohne Anfragen. Dieser Job fragt das Projekt
+# alle drei Tage kurz an. Der Schlüssel ist der öffentliche (publishable) aus js/konto.js, kein Geheimnis.
+# Schlägt der Job fehl (Projekt pausiert oder nicht erreichbar), schickt GitHub eine Mail.
+name: Supabase wach halten
+
+on:
+  schedule:
+    - cron: '17 5 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  anfragen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      URL: https://riykqydzhrdgkweesrze.supabase.co
+      SCHLUESSEL: sb_publishable_10P0x9VvImgLCQgUmhaQAQ_JGJUQcHa
+    steps:
+      - name: Anmeldedienst und Datenbank anfragen
+        run: |
+          auth=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$URL/auth/v1/health" -H "apikey: $SCHLUESSEL")
+          echo "auth/v1/health: $auth"
+          # Ohne Anmeldung darf niemand die Tabelle lesen (401). Die Anfrage erreicht aber die Datenbank, das zählt als Nutzung.
+          rest=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$URL/rest/v1/fortschritt?select=user_id&limit=1" -H "apikey: $SCHLUESSEL")
+          echo "rest/v1/fortschritt: $rest"
+          if [ "$auth" != "200" ] || [ "$rest" = "000" ] || [ "$rest" -ge 500 ]; then
+            echo "::error::Supabase-Projekt antwortet nicht wie erwartet. Ist es pausiert? Dashboard: https://supabase.com/dashboard/project/riykqydzhrdgkweesrze"
+            exit 1
+          fi

@@ -89,6 +89,7 @@ Mikrofon als Zusatz (G), wenn Daniel es dann noch will. Lieder im Übe-Teil verv
 - **Lieder:** Die Funktion `saenger-lieder` im Projekt der Dirigenten-App gibt angemeldeten Sängern die Liste und befristete Links auf die PDFs (UEBEN.md, „Privat“). Bereitgestellt am 27.11.2026, nachdem Daniel die Wahl Claude überlassen hat.
 - **Fortschritt:** Tabelle `fortschritt`, eine Zeile je Konto, jeder liest und ändert nur die eigene (`js/abgleich.js`).
 - **Quelltexte** der Funktionen: `supabase/` im Repository.
+- **Wach halten:** Die GitHub Action `.github/workflows/supabase-wach-halten.yml` fragt das Projekt alle drei Tage an, damit es nicht pausiert (Daniel, 07.12.2026). Schlägt sie fehl, schickt GitHub eine Mail. Von Hand starten: GitHub, Actions, „Supabase wach halten“, „Run workflow“.
 - **Zum Prüfen** liegt im Projekt die Erweiterung `http`. Entfernen: `drop extension http;` (am 27.11.2026 versucht, die Rückfrage von Supabase blieb ohne Antwort).
 - **Ohne Konto keine App** (Daniel, 27.11.2026). Der Fortschritt liegt im Browser und im Konto.
 
