@@ -56,6 +56,9 @@ export function mische(a, b) {
   for (const [id, datum] of Object.entries(a.abzeichen || {})) abzeichen[id] = abzeichen[id] && abzeichen[id] < datum ? abzeichen[id] : datum;
   ergebnis.abzeichen = abzeichen;
   ergebnis.gesehen = { ...(b.gesehen || {}), ...(a.gesehen || {}) };
+  // Geschaffte Runden heute (Fundstück „Schubkarre“): der spätere Tag, am selben Tag die größere Zahl
+  const ha = a.heute, hb = b.heute;
+  ergebnis.heute = !ha || !hb ? ha || hb || null : ha.tag === hb.tag ? { tag: ha.tag, runden: max(ha.runden, hb.runden) } : ha.tag > hb.tag ? ha : hb;
 
   // Einstellungen: auf einem neuen Gerät die aus dem Konto, sonst die dieses Geräts
   ergebnis.einstellungen = neuesGeraet ? { ...(a.einstellungen || {}), ...(b.einstellungen || {}) } : { ...(b.einstellungen || {}), ...(a.einstellungen || {}) };

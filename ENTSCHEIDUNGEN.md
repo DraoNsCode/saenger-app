@@ -49,7 +49,7 @@ Hier steht nur, was Daniel selbst festgelegt hat, jeweils mit Datum. Widersprech
 
 - Die Idee „eine Etappe, ein Thema“ und die Reihenfolge der elf Etappen passen erst einmal. Wenn alle Inhalte stehen, wird über die Reihenfolge noch einmal nachgedacht.
 - Die Notennamen kommen erst einmal vor den Ziffern.
-- Die Abzeichen bleiben erst einmal so. Später kann das Thema Abzeichen ganz neu angegangen werden.
+- Die Abzeichen bleiben erst einmal so. Später kann das Thema Abzeichen ganz neu angegangen werden. (Abgelöst am 07.12.2026 durch die Gartenscheune, siehe „Selbstständig weiter“.)
 - Eine Runde gilt ab 6 von 8 richtigen Aufgaben als geschafft.
 - Bei Runden mit 4 Aufgaben (die Tipp-Übungen „Im Schlag tippen“ und „Rhythmus klopfen“) müssen alle 4 richtig sein. Für andere Rundenlängen ist nichts entschieden.
 - Das Bild des Leitfadens als Notenzeile mit Notenköpfen als Stationen passt. (Am selben Tag abgelöst, siehe „Der Weg als Klostergarten“.)
@@ -109,7 +109,7 @@ Antworten auf die offenen Fragen in GEZIELT-UEBEN.md (19.11.2026, Baustein J):
 - Im Fortschritt eines Themas zählt vorerst jede Station gleich. Die nötigen Stationen machen also den Anteil aus, der ihrer Zahl entspricht (Etappe 1: 6 von 12).
 - Daniel geht weiter von zwei Zugängen aus: dem Garten (Weg) und dem Reiter „Themen“.
 - Vorstellbar, nicht entschieden: Der Reiter „Themen“ listet alle Themen, dort wählt man selbst. Eine Unterseite im Weg zeigt nur den Fortschritt und wählt die passenden offenen Übungen automatisch.
-- Bronze, Silber und Gold, die heute an Leicht, Mittel und Schwer hängen, werden erst in Baustein F neu gefasst.
+- Bronze, Silber und Gold, die heute an Leicht, Mittel und Schwer hängen, werden erst in Baustein F neu gefasst. (Geschehen am 07.12.2026, Claudes Wahl, siehe „Selbstständig weiter“: Bronze, Silber und Gold gibt es nicht mehr.)
 - ~~Noch offen: wann ein Thema als freigeschaltet gilt.~~ (Am selben Tag Claude überlassen, siehe unten.) Die Richtung ist am selben Tag gewählt, siehe unten.
 
 Gewählte Richtung (19.11.2026, Baustein J):
@@ -348,4 +348,9 @@ Chorlieder anhören und Zettel-Lieder (28.11.2026, abends):
 - Daniel: „Fahre fort mit der Entwicklung der App. Tue das selbstständig, bis das Wochenlimit aufgebraucht ist. […] An diesem Punkt habe ich alle kritischen Weichen für die App gestellt. Du kannst deswegen alles verändern, auch Punkte, die unter Entscheidungen feststehen.“ Claude entwickelt seitdem ohne Rückfrage weiter und darf Einträge dieser Datei ändern. Was Claude dabei anders macht als hier festgehalten, steht als „Claudes Wahl“ mit Datum hier, damit Daniel es findet und korrigieren kann.
 - **Claudes Wahl (07.12.2026):** Der Garten ersetzt die Notenzeile auf `#/weg`, auch bevor alle Bereiche gemalt sind. Für noch nicht fertige Bereiche steht vorläufig das Probebild aus dem Steckbrief da. Die Notenzeile bleibt unter `#/notenzeile`.
 - **Claudes Wahl (07.12.2026):** Die Farbwelt B ist in die App eingebaut (Regeln aus OPTIK.md, „Richtung B in Worten“, von Daniel am 01.12.2026 angenommen). Nach einer geschafften Station zeigt das Ergebnis das Beet der Station und einen Satz dazu.
+- **Claudes Wahl (07.12.2026), Baustein F:** Die Abzeichen sind die Gartenscheune mit Fundstücken (Aussehen von Daniel am 01.12.2026 gewählt). Bronze, Silber und Gold nach Leicht, Mittel und Schwer gibt es nicht mehr, ebenso die alten Medaillen. Zwei Regale mit je zwölf Plätzen:
+  - **Aus dem Garten:** je Etappe ein Fundstück aus ihrem Bereich (Honig, Kürbis, Kräuterbund, Kirschen, Sonnenblume, Sonnenuhr, Seerose, Rosen, Lilie, Farn, Traubensaft), am Ziel die Glocke der Kapelle. Es steht bis zu dreimal da: für die geschaffte Etappe, für alle ihre freiwilligen Stationen und für 30 geschaffte Runden im Thema. Die dritte Stufe belohnt das Weiterüben nach der Etappe (oben: „Ein erreichtes Abzeichen soll nicht vom Weiterüben abhalten“).
+  - **Besonderes:** Amsel (erste Station), Bergkristall (1, 10, 50 Runden ohne Fehler), Gießkanne (7, 30, 100 Übungstage), Spaten (sieben Tage hintereinander), Laterne (Runde nach 20 Uhr), Tautropfen (Runde vor 8 Uhr), Schubkarre (10 geschaffte Runden an einem Tag), Gartenschere (geschaffte Runde unter „Themen“ in einer geschafften Etappe), Schlüssel (Abschluss beim ersten Versuch), Teekanne (fünfmal „Einsingen zu Hause“), Herbstzeitlose (Wiederkommen nach zwei Wochen Pause), Gesangbuch (erstes Chorlied bis zum Ende angehört).
+  - Nicht aufgenommen aus dem Vorschlag in OPTIK.md: „zum ersten Mal selbst gesungen“ (die App hört noch nicht zu), Spätblüher (es gibt derzeit keine), „nach dem Ziel weitergeübt“ (steckt in der dritten Stufe). Der Bienenkorb gelang als Bild nicht (die KI malte eine Strohhütte), dafür der Spaten.
+  - Die Themenseiten zeigen statt der Medaillen das Fundstück ihrer Etappe mit seinen drei Stufen.
 

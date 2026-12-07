@@ -235,6 +235,99 @@
     "seed": 42,
     "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. One single small clear rock crystal, a cluster of three clean transparent quartz points with soft light blue and white facets, standing on a small grey stone, seen from the front, centered on a plain flat pure white background, nothing else, no shadow on the background, plenty of empty white space around it, no text, no letters.",
     "hinweis": "statt Kleeblatt: Vierblättrigen Klee malte die KI zweimal mit drei Blättern"
+   },
+   "_hinweis_0712": "Fundstücke für die App (07.12.2026, Baustein F). Z-Image-Turbo 1024 x 1024, 8 Schritte, Seed 42 wenn nicht anders angegeben. Freigestellt mit garten/werkstatt/freistellen.py, Masken von SAM 3 (Stichworte unter „maske“), auf 260 Pixel verkleinert, abgelegt in garten/fundstuecke/. Bienenkorb zweimal versucht (Seed 7 und 3): die KI malte eine Strohhütte mit Tür bzw. eine Glocke, deshalb der Spaten.",
+   "sonnenblume": {
+    "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. One single small cut sunflower with a short green stem and two leaves, seen from the front, centered on a plain flat pure white background, nothing else, no shadow on the background, plenty of empty white space around it, no text, no letters."
+   },
+   "sonnenuhr": {
+    "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. One single small old grey stone garden sundial: a short round stone pillar with a flat horizontal round bronze plate on top, and one triangular bronze fin standing upright in the middle of the plate, seen slightly from above, centered on a plain flat pure white background, nothing else, no shadow on the background, plenty of empty white space around it, no text, no letters, no numbers, no clock hands.",
+    "maske": [
+     "sundial"
+    ],
+    "hinweis": "Die erste Fassung ohne „fin“ malte ein Zifferblatt mit Zeigern."
+   },
+   "seerose": {
+    "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. One single small white water lily flower with a yellow center lying on one round green lily pad, seen slightly from above, centered on a plain flat pure white background, nothing else, no shadow on the background, plenty of empty white space around it, no text, no letters, no water.",
+    "maske": [
+     "water lily",
+     "lily pad"
+    ],
+    "fuellen": true
+   },
+   "rosen": {
+    "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. One single small bouquet of three pink roses tied with a pale ribbon, lying, seen from the front, centered on a plain flat pure white background, nothing else, no shadow on the background, plenty of empty white space around it, no text, no letters.",
+    "maske": [
+     "bouquet of roses"
+    ]
+   },
+   "lilie": {
+    "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. One single small white Madonna lily stem with three open white trumpet flowers and green leaves, upright, seen from the front, centered on a plain flat pure white background, nothing else, no shadow on the background, plenty of empty white space around it, no text, no letters.",
+    "maske": [
+     "lily flower",
+     "lily",
+     "green stem and leaves"
+    ]
+   },
+   "kraeuterbund": {
+    "eingabe": "(Kräuterbund, Salbei und Thymian, gleiche Vorlage)"
+   },
+   "farn": {
+    "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. One single green fern frond, gently curved, with its tip slightly curled, upright, seen from the front, centered on a plain flat pure white background, nothing else, no shadow on the background, plenty of empty white space around it, no text, no letters."
+   },
+   "traubensaft": {
+    "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. One single small glass bottle of dark purple grape juice closed with a cork, and leaning against it one small bunch of dark blue grapes with a vine leaf, standing, seen from the front, centered on a plain flat pure white background, nothing else, no shadow on the background, plenty of empty white space around it, no text, no letters, no label.",
+    "maske": [
+     "bottle",
+     "grapes",
+     "leaf"
+    ],
+    "hinweis": "Die Flasche hat trotzdem ein leeres helles Etikett."
+   },
+   "tautropfen": {
+    "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. One single fresh green leaf with one big clear round dewdrop resting on it, the drop shining with a small white highlight, seen slightly from above, centered on a plain flat pure white background, nothing else, no shadow on the background, plenty of empty white space around it, no text, no letters.",
+    "maske": [
+     "leaf"
+    ],
+    "fuellen": true
+   },
+   "gartenschere": {
+    "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. One single small pair of old garden pruning shears with red wooden handles and grey steel blades, closed, lying diagonally, seen from above, centered on a plain flat pure white background, nothing else, no shadow on the background, plenty of empty white space around it, no text, no letters.",
+    "maske": [
+     "pruning shears"
+    ]
+   },
+   "schluessel": {
+    "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. One single large old dark iron garden gate key with an ornate round bow and a simple bit, lying diagonally, seen from above, centered on a plain flat pure white background, nothing else, no shadow on the background, plenty of empty white space around it, no text, no letters.",
+    "maske": [
+     "key"
+    ]
+   },
+   "teekanne": {
+    "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. One single small round earthenware teapot with a warm brown glaze, a curved spout and a handle, with a little wisp of steam rising from the spout, standing, seen from the side, centered on a plain flat pure white background, nothing else, no shadow on the background, plenty of empty white space around it, no text, no letters.",
+    "maske": [
+     "teapot"
+    ]
+   },
+   "schubkarre": {
+    "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. One single small old wooden wheelbarrow with one wheel, heaped full of colorful garden flowers, seen from the side, centered on a plain flat pure white background, nothing else, no shadow on the background, plenty of empty white space around it, no text, no letters."
+   },
+   "herbstzeitlose": {
+    "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. One small cluster of three pale lilac-pink autumn crocus flowers on long white stems, without leaves, rising from a small clump of brown soil, seen from the front, centered on a plain flat pure white background, nothing else, no shadow on the background, plenty of empty white space around it, no text, no letters.",
+    "maske": [
+     "crocus flower",
+     "soil"
+    ]
+   },
+   "gesangbuch": {
+    "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. One single small old closed hymn book with a dark red cloth cover, gilded page edges and a thin green ribbon bookmark hanging out at the bottom, standing slightly turned, seen from the front, centered on a plain flat pure white background, nothing else, no shadow on the background, plenty of empty white space around it, no text, no letters, no cross."
+   },
+   "spaten": {
+    "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. One single old garden spade with a worn wooden handle and a grey iron blade, stuck upright into a small mound of brown soil, seen from the front, centered on a plain flat pure white background, nothing else, no shadow on the background, plenty of empty white space around it, no text, no letters.",
+    "maske": [
+     "shovel",
+     "soil"
+    ]
    }
   },
   "siegel": {

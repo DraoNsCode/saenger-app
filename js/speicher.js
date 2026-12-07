@@ -12,7 +12,8 @@ function leer() {
     uebungen: {}, // uebungId -> { stufe -> { runden, richtig, aufgaben } }
     tage: [], // Tage, an denen geübt wurde (JJJJ-MM-TT)
     fehlerfrei: 0,
-    abzeichen: {}, // id -> Datum
+    abzeichen: {}, // Fundstücke in der Gartenscheune: „fund-<fundstück>-<stufe>“ -> Datum (js/abzeichen.js)
+    heute: null, // { tag, runden }: geschaffte Runden am heutigen Tag (Fundstück „Schubkarre“)
     gesehen: {}, // Erklärungen, die schon gezeigt wurden
     einstellungen: { lautstaerke: 0.8 },
     ueben: { ablauf: {} }, // Übe-Teil: wie oft jeder Ablauf gestartet wurde (für die Auswahl reihum)
@@ -82,7 +83,7 @@ export function zuruecksetzen() {
   speichere();
 }
 
-function heute() {
+export function heute() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
@@ -101,6 +102,7 @@ export function ergebnisErfassen({ themaId, uebungId, stufe, stationId, richtig,
     if (geschafft) {
       s.runden[themaId] = s.runden[themaId] || { leicht: 0, mittel: 0, schwer: 0 };
       s.runden[themaId][zaehlStufe] += 1;
+      s.heute = s.heute && s.heute.tag === tag ? { tag, runden: s.heute.runden + 1 } : { tag, runden: 1 };
     }
     if (richtig === gesamt) s.fehlerfrei += 1;
 

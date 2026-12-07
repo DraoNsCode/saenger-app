@@ -4,10 +4,10 @@ import { zeichne } from './noten.js';
 import { audio, stopAlles } from './klang.js';
 import { UEBUNGEN } from './uebungen/index.js';
 import { zustand, aendere, ergebnisErfassen, naechsteStation, stationSichtbar } from './speicher.js';
-import { neueAbzeichen } from './abzeichen.js';
+import { neueFunde } from './abzeichen.js';
 import { noetigeRichtige, STUFEN_NAME, thema, station, freiwilligeZu, noetigeStationVon } from './lernweg.js';
 import { beetAusschnitt } from '../garten/garten.js';
-import { medaille } from './medaille.js';
+import { fundBild } from './views/abzeichen.js';
 
 const LOB = ['Richtig.', 'Genau.', 'Stimmt.', 'Gut gemacht.'];
 
@@ -32,8 +32,8 @@ function beetZeigen(el, stationId) {
       el.style.setProperty('--beet-groesse', b.groesse);
       const satz =
         b.stufe === 2
-          ? `Im Garten ist dein Beet jetzt voll: ${b.name}.`
-          : `Im Garten treibt dein Beet aus: ${b.name}. Voll wird es, wenn du diese Übung auch schwerer schaffst.`;
+          ? `Im Garten ist das Beet dieser Station jetzt voll: ${b.name}.`
+          : `Im Garten treibt das Beet dieser Station aus: ${b.name}. Voll wird es, wenn du auch die freiwilligen Stationen dazu schaffst.`;
       el.querySelector('.runde-titel').after(h('p', { class: 'beet-satz' }, satz));
     })
     .catch(() => {});
@@ -251,7 +251,7 @@ export function starteRunde(wurzel, opt) {
     aufraeumenAlles();
     const uebungId = stufe === 'gemischt' ? null : uebungen[0];
     const { geschafft, stationNeu } = ergebnisErfassen({ themaId, uebungId, stufe, stationId, richtig, gesamt: anzahl });
-    const neu = neueAbzeichen();
+    const neu = neueFunde({ stunde: new Date().getHours(), stationId, themaId, geschafft });
     const naechste = naechsteStation();
     const noetig = noetigeRichtige(anzahl);
     const st = stationId ? station(stationId) : null;
@@ -274,12 +274,21 @@ export function starteRunde(wurzel, opt) {
     }
     knoepfe.push(h('button', { class: 'knopf text', type: 'button', onclick: zurueck }, stationId ? 'Zum Weg' : 'Zum Thema'));
 
+    // Neue Fundstücke für die Gartenscheune (Baustein F): Bild, Name, wofür
     const abz = neu.length
       ? h(
           'div',
           { class: 'neue-abzeichen' },
-          h('h3', {}, neu.length === 1 ? 'Neues Abzeichen' : 'Neue Abzeichen'),
-          ...neu.map((a) => h('div', { class: 'abzeichen-neu' }, medaille(a, 52), h('div', {}, h('strong', {}, a.titel), h('span', {}, a.text))))
+          h('h3', {}, neu.length === 1 ? 'Neues Fundstück' : 'Neue Fundstücke'),
+          ...neu.map((n) =>
+            h(
+              'div',
+              { class: 'abzeichen-neu' },
+              fundBild(n.fund, 1),
+              h('div', {}, h('strong', {}, n.fund.anzahl > 1 ? `${n.fund.name}, jetzt ${n.fund.anzahl === 2 ? 'zweimal' : 'dreimal'} im Regal` : n.fund.name), h('span', {}, n.stufe.text))
+            )
+          ),
+          h('p', { class: 'abzeichen-wo' }, neu.length === 1 ? 'Du findest es unter „Abzeichen“ in der Gartenscheune.' : 'Du findest sie unter „Abzeichen“ in der Gartenscheune.')
         )
       : null;
 

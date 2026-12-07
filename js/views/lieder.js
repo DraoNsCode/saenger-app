@@ -10,6 +10,7 @@ import { stopAlles, audio, ton, akkord } from '../klang.js';
 import { abmelden, lieder, filtere, meldung, klang, HERKUNFT } from '../konto.js';
 import { plane, stellen, einsatz, einzaehlen, tempoBei } from '../lieder/plan.js';
 import { spieleLied } from '../lieder/abspielen.js';
+import { liedAngehoert } from '../abzeichen.js';
 
 let suche = '';
 let herkunft = null;
@@ -267,7 +268,9 @@ function anhoerTeil(kf, geprueft) {
           aktuell = e.takt.pos;
         } else if (e.art === 'ende') {
           spieler = null;
-          aufhoeren('Fertig. Mit „Start“ hörst du es noch einmal.');
+          // Bis zum Ende angehört: Fundstück „Gesangbuch“ in der Gartenscheune (Baustein F)
+          const neu = liedAngehoert();
+          aufhoeren(neu.some((n) => n.fund.id === 'gesangbuch') ? 'Fertig. Neues Fundstück: ein Gesangbuch. Du findest es unter „Abzeichen“.' : 'Fertig. Mit „Start“ hörst du es noch einmal.');
         }
       },
     });

@@ -59,3 +59,10 @@ test('Zweimal zusammenführen ändert nichts mehr', () => {
   assert.deepEqual(mische(einmal, konto), einmal);
   assert.deepEqual(mische(geraet, null), geraet);
 });
+
+test('Runden von heute: am selben Tag die größere Zahl, sonst der spätere Tag', () => {
+  const a = { ...geraet, heute: { tag: '2026-12-07', runden: 3 } };
+  assert.deepEqual(mische(a, { ...konto, heute: { tag: '2026-12-07', runden: 5 } }).heute, { tag: '2026-12-07', runden: 5 });
+  assert.deepEqual(mische(a, { ...konto, heute: { tag: '2026-12-06', runden: 9 } }).heute, { tag: '2026-12-07', runden: 3 });
+  assert.deepEqual(mische(geraet, { ...konto, heute: { tag: '2026-12-06', runden: 9 } }).heute, { tag: '2026-12-06', runden: 9 });
+});

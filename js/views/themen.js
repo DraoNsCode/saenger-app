@@ -8,26 +8,22 @@
 import { h, icon } from '../ui.js';
 import { THEMEN, STUFEN, STUFEN_NAME, thema, verfuegbar, uebungenImThema } from '../lernweg.js';
 import { zustand } from '../speicher.js';
-import { alleAbzeichen } from '../abzeichen.js';
+import { fundDerEtappe } from '../abzeichen.js';
 import { UEBUNGEN } from '../uebungen/index.js';
 import { zeigeErklaerung } from '../runde.js';
-import { medaille } from '../medaille.js';
-
-function hoechstesMetall(themaId) {
-  const liste = alleAbzeichen().filter((a) => a.gruppe === 'themen' && a.themaId === themaId && a.erreicht);
-  return liste.length ? liste[liste.length - 1] : null;
-}
+import { fundBild, stufenListe } from './abzeichen.js';
 
 export function zeigeThemen(wurzel) {
   const liste = h('ol', { class: 'themen-liste' });
   THEMEN.forEach((t, ti) => {
     const gebaut = verfuegbar(t);
-    const metall = gebaut ? hoechstesMetall(t.id) : null;
+    // Das Fundstück der Etappe aus der Gartenscheune, so oft wie gefunden (Baustein F)
+    const fund = gebaut ? fundDerEtappe(t.id) : null;
     const inhalt = [
       h('span', { class: 'themen-nr', 'aria-hidden': 'true' }, String(ti + 1)),
       h('span', { class: 'themen-text' }, h('strong', {}, t.titel), h('span', {}, gebaut ? t.kurz : 'In Vorbereitung')),
     ];
-    if (metall) inhalt.push(h('span', { class: 'themen-metall' }, medaille(metall, 34)));
+    if (fund && fund.anzahl) inhalt.push(h('span', { class: 'themen-metall' }, fundBild(fund)));
     liste.append(
       h(
         'li',
@@ -55,20 +51,16 @@ export function zeigeThema(wurzel, id) {
     return;
   }
   const z = zustand();
-  const abz = alleAbzeichen().filter((a) => a.gruppe === 'themen' && a.themaId === id);
-  const medaillen = h(
-    'div',
-    { class: 'thema-medaillen' },
-    ...abz.map((a) =>
-      h(
+  // Das Fundstück dieser Etappe mit seinen Stufen (Baustein F, statt Bronze, Silber und Gold)
+  const fund = fundDerEtappe(id);
+  const medaillen = fund
+    ? h(
         'div',
-        { class: 'thema-medaille' + (a.erreicht ? ' an' : '') },
-        medaille(a, 48),
-        h('strong', {}, a.titel.split(':')[0]),
-        h('span', {}, a.erreicht ? (a.mehr > 1 ? `${a.mehr}-mal erreicht` : 'erreicht') : `${a.ist} von ${a.soll}`)
+        { class: 'thema-fund' },
+        fund.anzahl ? fundBild(fund) : h('span', { class: 'fund-leer', 'aria-hidden': 'true' }),
+        h('div', { class: 'fund-text' }, h('h3', {}, fund.anzahl ? fund.name : 'Fundstück dieser Etappe'), stufenListe(fund))
       )
-    )
-  );
+    : null;
   const uebungen = uebungenImThema(t).map((uid) => {
     const u = UEBUNGEN[uid];
     const stats = z.uebungen[uid] || {};

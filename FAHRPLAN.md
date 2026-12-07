@@ -32,7 +32,7 @@ Die Notenzeile bleibt bis Phase 4 die Ansicht, in der neue Etappen getestet werd
 ### Phase 2: Funktionen
 
 1. **J ohne Gartenbild:** Ein Thema wird frei, sobald seine nötigen Stationen geschafft sind. Üben im Reiter „Themen“ zählt für die Stationen. Fortschritt je Thema. Je Übung „zuletzt geübt“ und Fehlerquote. Pflege: ab wann eine Übung wiederholt werden soll und in welcher Reihenfolge die App auswählt. Eine Runde mit Daniel: wonach man im Reiter statt Leicht, Mittel und Schwer wählt.
-2. **F, Abzeichen:** Bedingungen neu fassen, ohne Leicht, Mittel und Schwer. Daniel (01.12.2026): nicht nur Stufen, auch interessante Errungenschaften. Aussehen: Gartenscheune mit Fundstücken (Phase 3, entschieden). Vorschlag für die Errungenschaften in OPTIK.md.
+2. **F, Abzeichen:** ~~Bedingungen neu fassen, ohne Leicht, Mittel und Schwer.~~ Erledigt am 07.12.2026 (Claudes Wahl, ENTSCHEIDUNGEN.md, „Selbstständig weiter“): Gartenscheune mit zwei Regalen, je Etappe ein Fundstück in drei Stufen und zwölf besondere Errungenschaften, in der App.
 3. **E, Konten:** umgesetzt am 27.11.2026 (siehe „Konten: Umsetzung“).
 4. **D, Übe-Teil:** am 27.11.2026 vorgezogen (Daniel: „Setze jetzt alles so um, wie du es für am sinnvollsten hältst“). Umgesetzt: „Besser singen“ ganz, „Chorlieder üben“ Stufe 1 (Liste und PDF), Lesefunktion im Projekt der Dirigenten-App. Am 29.11.2026 (Auftrag 28.11.2026) dazu: Zettel-Lieder in der Liste und Stufe 2 (Anhören, ganzes Lied und eigene Stimme) mit zwei ersten Liedern, von Daniel getestet („passt“). Am selben Tag die übrigen Lieder „in Arbeit“ dazu (D 14, D 71, D 77, R 45), noch ungeprüft. Offen: weitere Lieder übertragen (Phase 5). Lieder der Woche: vorerst nicht.
 
@@ -75,7 +75,7 @@ Mikrofon als Zusatz (G), wenn Daniel es dann noch will. Lieder im Übe-Teil verv
 | C. Etappen 3 bis 11 | Themen vorläufig bestätigt. Etappe 3 spielbar (26.11.2026), Daniel testet; Etappen 4 bis 11 als Vorschläge spielbar, nicht entschieden. Offen: Merklieder, Singen, die eigene Stimme im Satz | 1 |
 | D. Übe-Teil: Stimmbildung, Lieder aus dem Repertoire | „Besser singen“ umgesetzt (27.11.2026, Texte Vorschlag); „Chorlieder üben“ Stufe 1 mit Zettel-Liedern und Stufe 2 (Anhören) umgesetzt (29.11.2026), sechs Lieder zum Anhören (R 28 und ZD 2 geprüft, D 14, D 71, D 77, R 45 vom 29.11.2026 noch nicht); weitere Lieder übertragen; Lieder der Woche vorerst nicht | 2, 5 |
 | E. Konten | umgesetzt am 27.11.2026: eigenes Supabase-Projekt, Anmeldung am Anfang der App (Daniel: „Die App an sich soll ja über Konten laufen“), E-Mail und Passwort mit Chor-Code, Fortschritt im Konto (Claudes Wahl); Daniel testet | 2 |
-| F. Abzeichen | vorläufig; Bronze, Silber und Gold hängen an Leicht, Mittel und Schwer und werden neu gefasst. Aussehen entschieden: Gartenscheune mit Fundstücken (01.12.2026), auch für interessante Errungenschaften | 2, 3 |
+| F. Abzeichen | in der App (07.12.2026, Claudes Wahl): Gartenscheune mit Fundstücken, je Etappe drei Stufen, zwölf besondere Errungenschaften. Daniel prüft | 2, 3 |
 | G. Mikrofon | nur als Zusatz | 5 |
 | H. Merklieder für Intervalle aus dem Chorliederbuch | Idee bestätigt | 1 |
 | I. Einführung im Chor | Testphase mit einigen Sängern gestrichen (26.11.2026) | 5 |
