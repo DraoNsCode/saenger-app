@@ -17,11 +17,11 @@ Eine Lern-App für die Sängerinnen und Sänger des Gemeindechors: Noten lesen, 
 
 Der Stand steht nur hier. CLAUDE.md verweist darauf.
 
-**Nächster Schritt:** Daniel prüft die vier Lieder „in Arbeit“, die am 29.11.2026 dazukamen (D 14, D 71, D 77, R 45): klingen sie wie im Chor? Passt ein Lied, `geprueft` setzen. Danach weitere Lieder nach Bedarf. Anhören und Zettel-Lieder hat Daniel am 29.11.2026 getestet: „passt“. Außerdem testet Daniel weiter (27.11.2026): Anmeldung, Fortschritt im Konto, „Besser singen“ mit Klang je Stimme, „Selbst singen“ im Lernweg. Daneben Phase 1 des Plans in FAHRPLAN.md: Etappe 3 testet Daniel, Etappen 4 bis 11 sind als Vorschläge spielbar und warten auf seine Entscheidungen, dazu die Reihenfolge der Etappen, die Merklieder (Etappe 7) und die eigene Stimme im Satz (Etappe 9). Danach Phase 2 (Funktionen).
+**Nächster Schritt (08.12.2026):** Die Arbeit der Nacht vom 07. auf den 08.12.2026 liegt auf dem Zweig `claude/nacht-2026-12-08`, **nicht auf `main`**. Der automatische Prüfer von Claude Code hat den direkten Push nach `main` (sofort live über GitHub Pages) abgelehnt, solange Daniel nicht erreichbar war. Daniel sieht sich [NACHTARBEIT.md](NACHTARBEIT.md) an und übernimmt den Zweig nach `main` (oder sagt Claude, dass es pushen soll). Danach prüft Daniel, was als „Claudes Wahl“ in ENTSCHEIDUNGEN.md steht, den ganzen Garten auf dem Handy und einem iPhone, den Klang der neuen Übungen (siehe NACHTARBEIT.md) und die vier Lieder „in Arbeit“ (D 14, D 71, D 77, R 45): klingen sie wie im Chor? Passt ein Lied, `geprueft` setzen.
 
 Umgesetzt:
 
-- Startseite mit Stimmwahl, Leitfaden, Themen, Abzeichen, Übe-Teil und Einstellungen
+- Startseite mit Stimmwahl, Weg (Garten), Themen, Abzeichen, Übe-Teil und Einstellungen
 - Konten (27.11.2026): Die App beginnt mit Anmelden oder Konto anlegen (mit Chor-Code), ohne Anmeldung keine App (Daniel, 27.11.2026). Eigenes Supabase-Projekt, FAHRPLAN.md „Konten: Umsetzung“. Code: `js/konto.js`, `js/views/anmeldung.js`.
 - Supabase wach halten (07.12.2026): Die GitHub Action `.github/workflows/supabase-wach-halten.yml` fragt das Sänger-Projekt alle drei Tage an, damit es im kostenlosen Tarif nicht pausiert (Daniel, 07.12.2026).
 - Fortschritt im Konto (27.11.2026): Der Browser bleibt der erste Speicher. Nach dem Anmelden, beim Start und kurz nach jeder Änderung gleicht die App mit dem Konto ab, zusammengeführt ohne Verlust (`js/abgleich.js`, Tabelle `fortschritt`). Abmelden in den Einstellungen löscht den Stand auf dem Gerät, im Konto bleibt er.
@@ -31,20 +31,13 @@ Umgesetzt:
 - „Selbst singen“ im Lernweg (27.11.2026): freiwillige Stationen „Ziffern singen“, „Intervalle singen“ und „Einsatzton singen“ als Stufe „mittel“ der Hör-Übungen, mit Selbsteinschätzung (LERNWEG.md, `js/uebungen/singen.js`).
 - Übe-Teil „Besser singen“ (27.11.2026): 18 Übungen mit Varianten, 7 Erklärungen, die Abläufe „Einsingen zu Hause“ und „Nach dem Singen“, Begleitung je Stimme, Einstellung „Ich habe einen Strohhalm“. Daten in `js/ueben/stimmbildung.js` (daraus wird `inhalt/stimmbildung.md` erzeugt), Begleitung in `js/ueben/spieler.js`, Ansichten in `js/views/ueben.js`. Die Texte sind Vorschlag, Daniel prüft sie und den Klang.
 - Etappen 1 (Das Notenbild) und 2 (Schlag und Takt) mit elf Übungsarten
-- Etappe 11 (Feinheiten im Rhythmus, 26.11.2026) als **Vorschlag, nicht entschieden**, mit „Synkopen“ und „Triolen und Sechzehntel“ (`js/uebungen/rhythmus-fein.js`).
-- Etappe 10 (Vorzeichen und Tonarten, 26.11.2026) als **Vorschlag, nicht entschieden**, mit „Kreuz und Be“ und „Die 1 finden“ (`js/uebungen/vorzeichen.js`).
-- Etappe 9 (Zusammenklang, 26.11.2026) als **Vorschlag, nicht entschieden**, mit „Der Dreiklang“, „Dur oder Moll?“ und „Der Einsatzton“ (`js/uebungen/zusammenklang.js`). Die eigene Stimme im Satz hören fehlt noch.
-- Etappe 8 (Punktierung und Haltebogen, 26.11.2026) als **Vorschlag, nicht entschieden**, mit „Punkt und Haltebogen“, „Wie viele Schläge?“ (2/2 und 6/8 in zwei) und „Punktiert hören“. Takte mit Punkt und Bogen baut `punktTakt` in `js/uebungen/hilfen.js`.
-- Etappe 7 (Intervalle, 26.11.2026) als **Vorschlag, nicht entschieden**, mit „Intervalle lesen“ und „Intervalle hören“ (`js/uebungen/intervalle.js`). Merklieder und Singen fehlen noch (LERNWEG.md).
-- Etappe 6 (Zeichen im Notenbild, 26.11.2026) als **Vorschlag, nicht entschieden**, mit drei Übungsarten: „Was bedeutet das Zeichen?“, „Welche Reihenfolge?“ (Wiederholungen, Klammern, D.C., D.S.) und „Welche Strophe?“.
-- Etappe 5 (Tonleiter und Ziffern, 26.11.2026) als **Vorschlag, nicht entschieden**, mit vier Übungsarten: „Ganzton oder Halbton“ (mit Klaviatur als Bild, `klaviaturBild` in `js/uebungen/klavier.js`), „Die Dur-Tonleiter“, „Welche Ziffer?“ und „Ziffern hören“. Hilfen in `js/uebungen/ziffern.js`. Stufen singen fehlt noch (LERNWEG.md).
-- Etappe 4 (Achtel und Auftakt, 26.11.2026) als **Vorschlag, nicht entschieden**, mit vier Übungsarten: „Mitzählen mit „und““, „Der Auftakt“, „Achtel hören“ und „Achtel klopfen“. Takte mit Achteln baut `achtelTakt` in `js/uebungen/hilfen.js`. Daniel testet und entscheidet (LERNWEG.md, „Stationen der Etappe 4“).
-- Etappe 3 (Notennamen, 26.11.2026) mit vier Übungsarten: „Wie heißt die Note?“ (mit Notenwörtern), „Finde die Note“ (auch im anderen Schlüssel), „Weiterzählen“ und „Taste am Klavier“ mit einer Klaviatur aus weißen Tasten. Tonraum je Stimme in `js/musik.js` (`STIMMEN.bereich`), gemeinsame Hilfen in `js/uebungen/namen.js`. Die Stationen sind vorläufig angenommen (LERNWEG.md), Daniel testet sie.
-- Nötige und freiwillige Stationen (Baustein A): je Übung eine nötige Station, dazu freiwillige; ein Abschluss je Etappe, der die nötigen Stationen mischt. Der Mechanismus für Spätblüher ist eingebaut, bei den vorhandenen Übungen gibt es keinen.
-- Stufen nach Inhalt: Leicht, Mittel und Schwer sind nur grobe Orientierungswerte, nicht jede Übung hat alle drei. „Die Stimmen im Chorsatz“ hat nur eine Stufe.
+- Etappe 3 (Notennamen, 26.11.2026) mit vier Übungsarten: „Wie heißt die Note?“ (mit Notenwörtern), „Finde die Note“ (auch im anderen Schlüssel), „Weiterzählen“ und „Taste am Klavier“. Tonraum je Stimme in `js/musik.js` (`STIMMEN.bereich`), gemeinsame Hilfen in `js/uebungen/namen.js`. Die Stationen sind vorläufig angenommen (LERNWEG.md), Daniel testet sie. Seit 08.12.2026 der Spätblüher „Die schwarzen Tasten“ (ab Etappe 10, Claudes Wahl).
+- Etappen 4 bis 11 als **Vorschlag, nicht entschieden** (26.11.2026), jede spielbar: 4 Achtel und Auftakt (`achtelTakt` in `js/uebungen/hilfen.js`), 5 Tonleiter und Ziffern (`js/uebungen/ziffern.js`, Klaviatur als Bild `klaviaturBild`), 6 Zeichen im Notenbild, 7 Intervalle (`js/uebungen/intervalle.js`), 8 Punktierung und Haltebogen (`punktTakt`), 9 Zusammenklang (`js/uebungen/zusammenklang.js`), 10 Vorzeichen und Tonarten (`js/uebungen/vorzeichen.js`), 11 Feinheiten im Rhythmus (`js/uebungen/rhythmus-fein.js`). Einzelheiten je Etappe in LERNWEG.md.
+- Neu am 08.12.2026 (Claudes Wahl, ENTSCHEIDUNGEN.md, „Selbstständig weiter“): Spätblüher „Ziffern in anderen Tonarten“ (Etappe 5, ab Etappe 10), „Mit Coda“ bei „Welche Reihenfolge?“ (Etappe 6) und die Übung „Deine Stimme im Satz“ (Etappe 9, `js/uebungen/stimme-im-satz.js`): Ein vierstimmiger Satz erklingt zweimal, beim zweiten Mal singt die eigene Stimme bei einem Akkord einen anderen Ton. Sie hängt als freiwillige Station an „Der Einsatzton“ (Feld `an` in `js/lernweg.js`).
+- Nötige und freiwillige Stationen (Baustein A): je Übung eine nötige Station, dazu freiwillige; ein Abschluss je Etappe, der die nötigen Stationen mischt. Spätblüher erscheinen erst, wenn ihre Etappe erreicht ist (seit 08.12.2026 zwei).
+- Stufen nach Inhalt: Leicht, Mittel und Schwer sind nur interne Schlüssel. Angezeigt werden die Stationen nach ihrem Inhalt.
 - Fortschritt im Browser des Geräts und im Konto
 - Prüfung: Tests und Klick-Test in `pruefung/` (siehe unten)
-
 - Der Weg als Klostergarten (07.12.2026, Phase 4, Schritt „Einbau“): `#/weg` zeigt den Garten (`js/views/garten.js`, Zeichnen in `garten/garten.js` und `garten/buehne.js`, Reihenfolge in `garten/garten.json`). Unten Etappe 1, oben die Kapelle. Nur die nötigen Stationen liegen als Steine auf dem Weg, Antippen öffnet ihr Blatt wie bisher. Beete wachsen von frisch über jung zu voll. Das Namensschild eines Bereichs öffnet die Liste der Etappe mit den freiwilligen Stationen, „Plan“ den ganzen Garten, „Zu mir“ und „Weiter“ nach Daniels Regeln (ENTSCHEIDUNGEN.md, Ebene 1). Bereiche lädt die Ansicht erst, wenn man in ihre Nähe scrollt. Gemalt sind alle Bereiche (07.12.2026): Etappe 1 bis 11 mit wachsenden Beeten, oben die Kapelle, die erst am Ziel die Tür öffnet und blüht (Claudes Wahl). Bei Laubengang und Kreuzgang (8, 9) kommt „frisch“ aus dem frischen Probebild des Steckbriefs. Die Übergänge sind ausgearbeitet (07.12.2026, Claudes Wahl): An Dach, Waldrand und Weinbergmauer liegt der untere Bereich vorn (`uebergang.vorne` in `garten/garten.json`, Durchsicht im Bild, `garten/werkstatt/vorne.py`), an drei Nähten führt ein nachgemalter Weg hinüber (`garten/werkstatt/flicken.py`), die übrigen blenden von oben über.
 
 - Farbwelt B (07.12.2026): die ganze App in Papier, Moosgrün und Tinte aus dem Bilderbuch, Überschriften in EB Garamond, über den Seiten ein gemalter Streifen aus dem Garten (`garten/streifen/`, je Ansicht gesetzt in `js/app.js`). Nach einer geschafften Station zeigt das Ergebnis das Beet der Station als runden Ausschnitt und einen Satz, wie weit es gewachsen ist (`beetAusschnitt` in `garten/garten.js`).
@@ -56,10 +49,7 @@ Umgesetzt:
 Abgelöst, nicht weiterentwickeln:
 
 - Der Leitfaden als Notenzeile in `js/views/weg.js`. Seit 07.12.2026 nur noch unter `#/notenzeile` erreichbar (zum Vergleich). Sein Blatt je Station (`stationBlatt`) nutzt auch der Garten.
-
-In Frage gestellt (nicht weiterentwickeln, bis das neue System steht):
-
-- Der Reiter „Themen“ in `js/views/themen.js` mit der Auswahl nach Leicht, Mittel und Schwer. Daniel hat für das gezielte Üben Richtung 3 aus GEZIELT-UEBEN.md gewählt (Ausbau und Pflege nebeneinander). Die Einzelheiten sind noch Vorschlag.
+- Die Auswahl nach Leicht, Mittel und Schwer im Reiter „Themen“ (seit 07.12.2026 nach Inhalt, Baustein J) und Bronze, Silber und Gold (seit 07.12.2026 die Gartenscheune, Baustein F).
 
 Annahmen bei der Umsetzung des Übe-Teils (Daniel, 27.11.2026: „Setze jetzt alles so um, wie du es für am sinnvollsten hältst“). Claudes Wahl, keine Entscheidungen, Daniel korrigiert, falls nötig:
 
@@ -85,25 +75,18 @@ Annahmen beim Anhören der Chorlieder (Auftrag 28.11.2026: „Setze das um“). 
 
 Vorläufig:
 
-- Die Gestaltung in `css/app.css`. Die Optik wird in Phase 3 in Worten festgelegt.
-- Die Aufteilung der Stationen (LERNWEG.md, „Stationen der Etappen 1 und 2“), bis Daniel sie getestet hat. Bestätigt sind schon „Im Schlag tippen“, „Schritt oder Sprung“, „Höher oder tiefer“ und der Abschluss (ENTSCHEIDUNGEN.md).
+- Die Aufteilung der Stationen (LERNWEG.md), bis Daniel sie getestet hat. Bestätigt sind schon „Im Schlag tippen“, „Schritt oder Sprung“, „Höher oder tiefer“ und der Abschluss (ENTSCHEIDUNGEN.md).
 - Wann sich freiwillige Stationen öffnen (sobald die nötige Station derselben Übung geschafft ist): Vorschlag von Claude, so umgesetzt.
+- Alles, was in ENTSCHEIDUNGEN.md als „Claudes Wahl“ steht (seit 07.12.2026).
 
-Entschieden, aber noch nicht umgesetzt:
+Offen:
 
-- Der Leitfaden wird zum Klostergarten mit der Kapelle als Ziel.
-- Ein Thema lässt sich erst gezielt üben, wenn seine nötigen Stationen geschafft sind (Claudes Wahl, ENTSCHEIDUNGEN.md). Der Reiter „Themen“ zeigt alle Themen, gesperrte sichtbar. Heute sind dort alle fertigen Themen sofort frei.
-- Üben außerhalb des Weges zählt für den Garten. Heute zählen Runden im Reiter „Themen“ nicht für die Stationen.
-- Gezielt üben nach Richtung 3: Ausbau (der Fortschritt eines Themas steigt nur) und Pflege (die App stößt Wiederholungen an, mit kleinen Zeichen im Garten). Heute gibt es weder Fortschritt je Thema noch Pflege.
+- Merklieder für Intervalle aus dem Chorliederbuch (Baustein H, Etappe 7): Welche Liedanfänge die Sänger wirklich kennen, weiß nur Daniel. Vorbereitet ist nichts; Ort wäre „Intervalle hören“ (Hinweis nach der Antwort) und eine freiwillige Station.
 - Übe-Teil (Baustein D): die übrigen Chorlieder zum Anhören übertragen, zuerst was „in Arbeit“ ist und bald dran ist (27.11.2026). Lieder der Woche vorerst nicht (27.11.2026).
+- Mikrofon (Baustein G): nur als Zusatz, wenn Daniel es dann noch will.
+- Die Reihenfolge der Etappen prüfen (ENTSCHEIDUNGEN.md, 19.11.2026), wenn alle Inhalte stehen.
 
-Vorarbeit für die Optik (Baustein B, nicht in der App):
-
-- Stil gewählt: gemaltes Bilderbuch (26.11.2026, Bild `geruest/stil2/b-geruest.webp`).
-- Technik „ein KI-Bild je Bereich, die Beete wachsen Station für Station“: Claudes Wahl, Daniel: „Richtung passt vorerst.“ Zeichner `garten/buehne.js`, Bilder in `garten/buehne/`.
-- Bereich 1 und 2 als Bildlauf wie in der App: `geruest/garten-lauf.html`. Daniel: „Optik passt grundsätzlich“, die beiden Bereiche sind ihm aber zu ähnlich. Die Bilder sind nicht endgültig. Ob sie bleiben, ergibt sich aus Phase 3.
-- Werkzeuge, bewährte Eingaben und Fallen stehen im Skill `garten-grafik`.
-- Phase 3 begonnen (29.11.2026, auf Daniels Auftrag, die Optik weiterzuentwickeln): Methode neu bewertet, jetzt „Worte mit Bildprobe“. Schritt 1 „Der Garten als Ganzes“ mit zwölf Probebildern liegt als Vorschlag in [OPTIK.md](OPTIK.md) und `geruest/garten-gesamtbild.html` (Bilder in `garten/entwurf/`). Daniel: „Leitidee passt“ (ENTSCHEIDUNGEN.md). Schritt 2, die Steckbriefe: Die Form hat Daniel an den Bereichen 1 bis 3 bestätigt, jetzt liegen alle elf Bereiche als Vorschlag vor, mit Probebildern frisch und voll (`geruest/garten-steckbriefe.html`). Daniel: „Passt, weiter“ (01.12.2026). Die Kapelle ist als Steckbrief da, Daniel hat Fassung B gewählt (vor dem Abendhimmel, 01.12.2026). Für die ganze App ist die Bestandsaufnahme da (OPTIK.md, Schritt 3). Für die übrige App hat Daniel Richtung B gewählt, „Garten als Farbwelt“ (01.12.2026). B ist in Worten beschrieben (OPTIK.md, „Richtung B in Worten“) und an zehn echten Ansichten gezeigt (`geruest/app-farbwelt.html`). Daniel zu den Regeln von B: „Passt, weiter.“ Abzeichen: Daniel hat die Gartenscheune mit Fundstücken gewählt (01.12.2026), nachdem er Abzeichen auch für interessante Errungenschaften wollte. Beschrieben in OPTIK.md, „Abzeichen in Worten“, Werkzeug zum Freistellen in `garten/werkstatt/freistellen.py`. Welche Errungenschaften es gibt, gehört zu Baustein F (Vorschlag in OPTIK.md). Daniel zu „Abzeichen in Worten“: „Passt, weiter.“ Damit ist Phase 3 beschrieben. Phase 4 hat begonnen (01.12.2026): Stichprobe mit Bereich 1 (`garten/buehne/obstwiese/`). Die erste Fassung fand Daniel „viel schlechter als die Idealbeispiel“. In der zweiten bleibt das Probebild des Steckbriefs unverändert der volle Garten, die Beete in frisch und jung sind eingepasst (`garten/werkstatt/einpassen.py`). Dazu Honigglas und Bergkristall neu freigestellt und „Station geschafft“ in B mit dem echten Beet und „Neues Fundstück“ (`geruest/garten-stichprobe.html`, beschrieben in OPTIK.md, „Stichprobe“). Daniel zur zweiten Fassung: „Ja, weiter“ (01.12.2026). Bereich 2, der Gemüsegarten, ist nach demselben Muster fertig (`garten/buehne/gemuesegarten/`), dazu ein Vorschlag für den Übergang zwischen zwei Bereichen. Beide stehen als ein Weg in `geruest/garten-bereiche.html` (OPTIK.md, „Bereich für Bereich“). Daniel dazu: „Prüfe selbst“ (04.12.2026). Claude hat geprüft und Bohnen, Kohl jung und den Übergang nachgebessert, eingetragen als Annahme. Bereich 3, der Kräutergarten, ist fertig (`garten/buehne/kraeutergarten/`, 04.12.2026). Daniel auf die Frage danach wieder: „Prüfe selbst“, eingetragen als Annahme: Claude macht Bereich für Bereich weiter und prüft jeden selbst. Die Übergänge hat Claude auf Daniels Auftrag geprüft und neu gefasst (04.12.2026): Überlappung nur im freien Boden, unregelmäßige Kante (OPTIK.md, „Übergänge geprüft“). Bereich 4, der Kirsch- und Beerengarten, ist fertig und selbst geprüft (`garten/buehne/kirschgarten/`, Daniel: „Ja, weiter“). Daniel (04.12.2026): „Übergänge zwischen den Etappen ordentlich machen. Erst alle Etappen zusammenfügen, dann die Übergänge, nicht nach jedem Schritt nachfragen.“ Zwischenstand: Bereich 5 (Terrassen), 6 (Labyrinth) und 7 (Teich) sind gebaut (`garten/buehne/terrassen/`, `labyrinth/`, `teich/`), aber noch nicht in der Probeseite und noch nicht in OPTIK.md und `entwurf.json` beschrieben. Offen: Bereich 8 bis 11, Kapelle, dann die Übergänge zwischen allen Bereichen gemalt neu.
+Optik (Baustein B): Stil, Methode und Ablauf stehen in OPTIK.md und im Skill `garten-grafik`; die Entscheidungen dazu in ENTSCHEIDUNGEN.md („Optik in Worten“, „Selbstständig weiter“). Seit 07.12.2026 ist der ganze Garten in der App (siehe oben).
 
 ## Technik
 

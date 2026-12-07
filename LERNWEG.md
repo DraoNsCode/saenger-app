@@ -21,9 +21,9 @@ Grundidee und Reihenfolge hat Daniel vorläufig bestätigt.
 | 4 | Achtel und Auftakt | Zählen mit „und“, Achtelpausen, der Auftakt | spielbar als Vorschlag (26.11.2026), nicht entschieden |
 | 5 | Tonleiter und Ziffern | Ganz- und Halbton, die Dur-Tonleiter, die Ziffern 1 bis 7, Stufen hören und singen | spielbar als Vorschlag (26.11.2026), nicht entschieden |
 | 6 | Zeichen im Notenbild | Wiederholungen, Strophen, Klammern, laut und leise, Atemzeichen, Fermate, D.C., D.S. und Coda | spielbar als Vorschlag (26.11.2026), nicht entschieden |
-| 7 | Intervalle | Sekunde bis Oktave lesen, hören und singen | Lesen und Hören spielbar als Vorschlag (26.11.2026), nicht entschieden; Merklieder und Singen offen |
+| 7 | Intervalle | Sekunde bis Oktave lesen, hören und singen | Lesen, Hören und Singen spielbar als Vorschlag (26. und 27.11.2026), nicht entschieden; Merklieder offen |
 | 8 | Punktierung und Haltebogen | Punktierte Noten, Haltebogen, 2/2- und 6/8-Takt in zwei Schlägen | spielbar als Vorschlag (26.11.2026), nicht entschieden |
-| 9 | Zusammenklang | Dreiklang, Dur oder Moll, der Einsatzton, die eigene Stimme im Satz hören | spielbar als Vorschlag (26.11.2026), nicht entschieden; die eigene Stimme im Satz offen |
+| 9 | Zusammenklang | Dreiklang, Dur oder Moll, der Einsatzton, die eigene Stimme im Satz hören | spielbar als Vorschlag (26.11.2026), nicht entschieden; „Deine Stimme im Satz“ seit 08.12.2026 (Claudes Wahl) |
 | 10 | Vorzeichen und Tonarten | Kreuz, Be und Auflösungszeichen, die 1 finden, Moll | spielbar als Vorschlag (26.11.2026), nicht entschieden |
 | 11 | Feinheiten im Rhythmus | Synkopen, Triolen und Sechzehntel | spielbar als Vorschlag (26.11.2026), nicht entschieden |
 
@@ -158,7 +158,7 @@ Begründungen in Kürze:
 
 - „Welche Reihenfolge?“ übt, was im Chorbuch am häufigsten Fehler macht: wohin man nach einer Wiederholung oder einem Sprung zurückgeht. Die Buchstaben unter den Takten gibt es nur in der Übung.
 - Bei „Welche Strophe?“ sind die falschen Antworten die Silben der anderen Strophen und die Nachbarsilbe, also die typischen Verwechslungen. Die Texte hat Claude für die Übung geschrieben.
-- Coda, D.C. al Coda und D.S. al Coda sind nicht dabei. Sie lassen sich nur mit einem Sprung zum zweiten Coda-Zeichen erklären und dürften im Chorliederbuch selten vorkommen. Daniel kann sie ergänzen lassen.
+- Coda, D.C. al Coda und D.S. al Coda: seit 08.12.2026 als freiwillige Station „Mit Coda“ (Claudes Wahl). Sie kommen im Chorliederbuch vor (R 45).
 - Keine Spätblüher in Etappe 6.
 
 ## Stationen der Etappe 7 (Vorschlag)
@@ -211,7 +211,7 @@ Begründungen in Kürze:
 
 - Der Einsatzton ist die Lage, die der Chor jede Woche erlebt: Das Klavier gibt einen Dreiklang, jede Stimme sucht ihren Ton darin.
 - Nach einer Antwort bei „Dur oder Moll?“ erklingen Dur und Moll auf demselben Grundton zum Vergleich.
-- **Offen:** „die eigene Stimme im Satz hören“. Dafür braucht es gute vierstimmige Hörbeispiele, am besten aus dem Chorliederbuch. Vorschlag: zusammen mit den Liedern im Übe-Teil (Baustein D) angehen.
+- ~~**Offen:** „die eigene Stimme im Satz hören“.~~ Seit 08.12.2026 (Claudes Wahl, ENTSCHEIDUNGEN.md): die Übung „Deine Stimme im Satz“ mit zwei freiwilligen Stationen, angehängt an „Der Einsatzton“. Kurze vierstimmige Sätze aus der App, keine Lieder aus dem Chorliederbuch (zu wenige übertragen, nur mit Konto im Netz).
 - Keine Spätblüher in Etappe 9.
 
 ## Stationen der Etappe 10 (Vorschlag)
@@ -228,7 +228,7 @@ Begründungen in Kürze:
 
 - Deutsche Namen: is und es, mit den Ausnahmen es, as und b. Gefragt werden nur Töne auf schwarzen Tasten, eis, his, ces und fes kommen im Chor kaum vor.
 - Regeln zum Finden der 1: das letzte Kreuz ist die 7, das vorletzte Be ist die 1. In Moll ist der Moll-Grundton die 1 (ENTSCHEIDUNGEN.md, „Sprache des Chors“), drei Halbtöne unter der Dur-1.
-- **Offen:** die schwarzen Tasten auf der Klaviatur aus Etappe 3 (als Spätblüher von „Taste am Klavier“) und Ziffern lesen in anderen Tonarten (als Spätblüher von „Welche Ziffer?“). Beides ist vorbereitet (der Mechanismus für Spätblüher steht), aber noch nicht gebaut.
+- ~~**Offen:** die schwarzen Tasten und Ziffern in anderen Tonarten als Spätblüher.~~ Gebaut am 08.12.2026 (Claudes Wahl): „Die schwarzen Tasten“ (Etappe 3) und „Ziffern in anderen Tonarten“ (Etappe 5) erscheinen, sobald Etappe 10 erreicht ist.
 
 ## Stationen der Etappe 11 (Vorschlag)
 
@@ -255,12 +255,12 @@ So ist es derzeit umgesetzt. Die Grenze von 6 aus 8 hat Daniel bestätigt.
 - Eine Runde gilt als geschafft ab 6 von 8 richtigen Aufgaben. Bei Runden mit 4 Aufgaben müssen alle 4 richtig sein (ENTSCHEIDUNGEN.md, 19.11.2026).
 - Eine Station ist geschafft, wenn eine Runde dort geschafft ist. Ist es eine nötige Station, öffnet sich die nächste nötige Station und die freiwilligen derselben Übung. Geschaffte Stationen bleiben offen.
 - Eine Etappe ist geschafft, wenn ihre nötigen Stationen geschafft sind. Für das Abzeichen „Etappe geschafft“ zählen nur die nötigen Stationen.
-- Im Reiter „Themen“ sind alle fertigen Themen frei zugänglich, unabhängig vom Leitfaden. (So umgesetzt, aber überholt: Laut ENTSCHEIDUNGEN.md vom 19.11.2026 übt man ein Thema erst, wenn es im Weg freigeschaltet ist, und Üben außerhalb des Weges zählt für den Garten.)
+- Im Reiter „Themen“ ist ein Thema frei, sobald seine Etappe geschafft ist, und Runden dort zählen wie auf dem Weg (seit 07.12.2026, Baustein J).
 - Vor der ersten Runde einer Übung kommt eine kurze Erklärung. Sie lässt sich jederzeit über das Fragezeichen öffnen.
 
 ## Abzeichen
 
-Vorläufig bestätigt (19.11.2026). Später soll das Thema Abzeichen eventuell ganz neu angegangen werden, siehe ENTSCHEIDUNGEN.md.
+**Abgelöst am 07.12.2026** durch die Gartenscheune mit Fundstücken (ENTSCHEIDUNGEN.md, „Selbstständig weiter“). Die Tabelle bleibt zum Nachlesen.
 
 | Gruppe | Abzeichen | Bedingung |
 | --- | --- | --- |
