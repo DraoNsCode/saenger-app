@@ -8,11 +8,13 @@
 
 // Sandfarbe des Wegs. Vorgabe passt zu Bereich 1 und 2 von 26.11.2026. Ein Bereich mit anderem Licht gibt in
 // bereich.json weg.sand an: Bereiche für r, g, b und r - g (01.12.2026, Obstwiese: heller Weg, sehr helles Gras).
+// weg.sand darf auch eine Liste solcher Bereiche sein (07.12.2026, Schattengarten: Steine in Sonne und Schatten).
 function sandTest(b) {
   const s = b && b.weg && b.weg.sand;
   if (!s) return (r, g, bl) => r > 195 && g > 160 && bl > 105 && bl < 190 && r - bl > 40 && Math.abs(r - g) < 48;
   const in_ = (v, [u, o]) => v >= u && v <= o;
-  return (r, g, bl) => in_(r, s.r) && in_(g, s.g) && in_(bl, s.b) && in_(r - g, s.rg);
+  const liste = Array.isArray(s) ? s : [s];
+  return (r, g, bl) => liste.some((t) => in_(r, t.r) && in_(g, t.g) && in_(bl, t.b) && in_(r - g, t.rg));
 }
 
 const lade = (src) => new Promise((ok, nein) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => nein(new Error(src)); i.src = src; });

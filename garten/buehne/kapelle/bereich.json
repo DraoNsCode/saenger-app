@@ -1,0 +1,44 @@
+{
+ "_hinweis": "Die Kapelle am Ende des Wegs (OPTIK.md, „Die Kapelle (Ziel)“, Fassung B von Daniel am 01.12.2026 gewählt), Phase 4. Vorschlag von Claude, 07.12.2026. Keine Stationen und keine Beete, nur zwei Zustände: frisch.webp (Tür zu, schlichte Wiese) ist garten/entwurf/steckbrief/12b-frisch, voll.webp (Tür offen, Kerzenlicht, Blumenwiese, Linde in Blüte) ist 12b-voll. Das eine Beet „ziel“ deckt das ganze Bild; js/views/garten.js zählt es als geschafft, wenn alle Etappen geschafft sind.",
+ "id": "kapelle",
+ "nr": 12,
+ "titel": "Am Ziel",
+ "ort": "Die Kapelle",
+ "groesse": [
+  1024,
+  1536
+ ],
+ "grund": "frisch.webp",
+ "weg": {
+  "stationenY": [],
+  "suchenAb": 1500
+ },
+ "stationen": [],
+ "steine": [],
+ "beete": [
+  {
+   "station": "ziel",
+   "freiwillig": [],
+   "name": "Die Kapelle",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     -60,
+     -60
+    ],
+    [
+     1084,
+     -60
+    ],
+    [
+     1084,
+     1596
+    ],
+    [
+     -60,
+     1596
+    ]
+   ]
+  }
+ ]
+}

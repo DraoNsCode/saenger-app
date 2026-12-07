@@ -5,8 +5,8 @@
 // Antippen des Namensschilds öffnet ein Blatt mit der Liste der Etappe (Runde 7, A).
 // Bilder und Zeichnen: garten/garten.js und garten/buehne.js, Reihenfolge der Bereiche: garten/garten.json.
 import { h, icon, blatt } from '../ui.js';
-import { THEMEN, noetigeStationen, freiwilligeZu } from '../lernweg.js';
-import { zustand, stationGeschafft, naechsteStation, fortschrittGesamt, etappeErreicht, stationOffen, stationSichtbar } from '../speicher.js';
+import { THEMEN, noetigeStationen, freiwilligeZu, verfuegbar } from '../lernweg.js';
+import { zustand, stationGeschafft, naechsteStation, fortschrittGesamt, etappeErreicht, etappeGeschafft, stationOffen, stationSichtbar } from '../speicher.js';
 import { stationBlatt } from './weg.js';
 import { ladeGarten, ladeBereich, zeichneBereich, BREITE, HOEHE } from '../../garten/garten.js';
 
@@ -14,8 +14,12 @@ const BASIS = new URL('../../', import.meta.url).href;
 const geladen = new Map(); // Bereiche bleiben geladen, solange die Seite offen ist
 let gartenListe = null;
 
+// Geschaffte Stationen. Dazu „ziel“, wenn alle Etappen geschafft sind: Das ist das eine Beet der Kapelle
+// (garten/buehne/kapelle/bereich.json), dann steht die Tür offen und die Wiese blüht (OPTIK.md, „Die Kapelle“).
 function geschafftMenge() {
-  return new Set(Object.entries(zustand().stationen || {}).filter(([, v]) => v && v.geschafft).map(([k]) => k));
+  const menge = new Set(Object.entries(zustand().stationen || {}).filter(([, v]) => v && v.geschafft).map(([k]) => k));
+  if (THEMEN.every((t) => verfuegbar(t) && etappeGeschafft(t.id))) menge.add('ziel');
+  return menge;
 }
 
 function bereichLaden(meta, k) {

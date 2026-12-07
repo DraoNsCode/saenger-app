@@ -120,7 +120,7 @@ function zeige() {
       break;
     case 'abzeichen':
       seite('Abzeichen', 'abzeichen');
-      setzeStreifen({ bild: '12b' });
+      setzeStreifen({ bild: 'kapelle' });
       zeigeAbzeichen(inhalt);
       break;
     case 'ueben':

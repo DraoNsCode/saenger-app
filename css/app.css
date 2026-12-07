@@ -1905,12 +1905,14 @@ a {
   pointer-events: auto;
   box-shadow: 0 6px 18px rgba(38, 43, 30, 0.18);
 }
+/* Lange Stationsnamen brechen um (07.12.2026: „Weiter: Triolen und Sechzehntel“ war beidseitig abgeschnitten,
+   text-overflow greift in einem Flex-Knopf nicht) */
 .garten-knoepfe .knopf.haupt {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  padding: 6px 16px;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .garten-knoepfe .knopf.zweit:last-child {
   margin-left: auto;

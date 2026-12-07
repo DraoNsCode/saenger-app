@@ -1,0 +1,168 @@
+{
+ "_hinweis": "Bereich 10 nach der Leitidee (OPTIK.md, Steckbrief „Schattengarten unter Buchen“), Phase 4. Vorschlag von Claude, 07.12.2026. voll.webp ist unverändert garten/entwurf/steckbrief/10-voll. Frisch und jung sind je Beet eine Bearbeitung des ganzen vollen Bilds (Qwen-Image-Edit-2511 über den Space JEYASEKHAR/QWEN_EDIT_IMAGE). Die Hortensien am Abschluss haben keine junge Stufe. Die Trittsteine liegen teils in der Sonne, teils im Schatten, deshalb zwei Farbbereiche in weg.sand.",
+ "id": "schattengarten",
+ "nr": 10,
+ "titel": "Vorzeichen und Tonarten",
+ "ort": "Schattengarten unter Buchen",
+ "groesse": [
+  1024,
+  1536
+ ],
+ "grund": "frisch.webp",
+ "weg": {
+  "stationenY": [
+   1150,
+   800,
+   600
+  ],
+  "suchenAb": 380,
+  "spalte": [
+   300,
+   720
+  ],
+  "sand": [
+   {
+    "r": [
+     200,
+     240
+    ],
+    "g": [
+     175,
+     215
+    ],
+    "b": [
+     125,
+     180
+    ],
+    "rg": [
+     8,
+     45
+    ]
+   },
+   {
+    "r": [
+     88,
+     120
+    ],
+    "g": [
+     105,
+     130
+    ],
+    "b": [
+     108,
+     140
+    ],
+    "rg": [
+     -28,
+     -4
+    ]
+   }
+  ]
+ },
+ "stationen": [
+  "tn-vorzeichen",
+  "tn-tonart",
+  "tn-abschluss"
+ ],
+ "steine": [
+  "trittstein-1",
+  "trittstein-2",
+  "trittstein-3"
+ ],
+ "beete": [
+  {
+   "station": "tn-vorzeichen",
+   "freiwillig": [
+    "tn-vorzeichen-takt"
+   ],
+   "name": "Farne",
+   "jung": "farne-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     0,
+     760
+    ],
+    [
+     430,
+     760
+    ],
+    [
+     460,
+     1150
+    ],
+    [
+     330,
+     1350
+    ],
+    [
+     300,
+     1536
+    ],
+    [
+     0,
+     1536
+    ]
+   ],
+   "jungLage": [
+    0,
+    696
+   ]
+  },
+  {
+   "station": "tn-tonart",
+   "freiwillig": [
+    "tn-tonart-moll"
+   ],
+   "name": "Goldgelbe Blumen in der Sonne",
+   "jung": "sonnenbeet-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     570,
+     560
+    ],
+    [
+     1024,
+     560
+    ],
+    [
+     1024,
+     1000
+    ],
+    [
+     570,
+     1000
+    ]
+   ],
+   "jungLage": [
+    506,
+    496
+   ]
+  },
+  {
+   "station": "tn-abschluss",
+   "freiwillig": [],
+   "name": "Blaue Hortensien",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     100,
+     380
+    ],
+    [
+     520,
+     380
+    ],
+    [
+     520,
+     745
+    ],
+    [
+     100,
+     745
+    ]
+   ]
+  }
+ ]
+}

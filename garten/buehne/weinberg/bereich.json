@@ -1,0 +1,220 @@
+{
+ "_hinweis": "Bereich 11 nach der Leitidee (OPTIK.md, Steckbrief „Weinberg“), Phase 4. Vorschlag von Claude, 07.12.2026. voll.webp ist unverändert garten/entwurf/steckbrief/11-voll. Frisch und jung sind Bearbeitungen des ganzen vollen Bilds (Qwen-Image-Edit-2511 über den Space JEYASEKHAR/QWEN_EDIT_IMAGE), getrennt für die großen Reben unten und die Terrassen. Eine Bearbeitung aller Reben auf einmal malte den Weinberg neu und anders auf. Jedes Beet sind zwei Flächen links und rechts von Weg und Treppe. Die obersten Terrassen am Abschluss haben keine junge Stufe. Ohne Erdabgleich (helle Erde, kaum dunkle Bildpunkte). Weg: Erdweg, dann Treppe, zwei Farbbereiche in weg.sand.",
+ "id": "weinberg",
+ "nr": 11,
+ "titel": "Feinheiten im Rhythmus",
+ "ort": "Weinberg",
+ "groesse": [
+  1024,
+  1536
+ ],
+ "grund": "frisch.webp",
+ "weg": {
+  "stationenY": [
+   1250,
+   560,
+   190
+  ],
+  "suchenAb": 40,
+  "spalte": [
+   380,
+   720
+  ],
+  "sand": [
+   {
+    "r": [
+     205,
+     240
+    ],
+    "g": [
+     140,
+     190
+    ],
+    "b": [
+     78,
+     125
+    ],
+    "rg": [
+     40,
+     75
+    ]
+   },
+   {
+    "r": [
+     165,
+     245
+    ],
+    "g": [
+     125,
+     215
+    ],
+    "b": [
+     80,
+     170
+    ],
+    "rg": [
+     12,
+     45
+    ]
+   }
+  ]
+ },
+ "stationen": [
+  "rf-synkope",
+  "rf-gruppen",
+  "rf-abschluss"
+ ],
+ "steine": [
+  "trittstein-1",
+  "trittstein-2",
+  "trittstein-3"
+ ],
+ "beete": [
+  {
+   "station": "rf-synkope",
+   "freiwillig": [
+    "rf-synkope-mehr"
+   ],
+   "name": "Die untersten Rebzeilen",
+   "jung": "reben-unten-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     [
+      0,
+      755
+     ],
+     [
+      440,
+      755
+     ],
+     [
+      440,
+      1536
+     ],
+     [
+      0,
+      1536
+     ]
+    ],
+    [
+     [
+      625,
+      755
+     ],
+     [
+      1024,
+      755
+     ],
+     [
+      1024,
+      1536
+     ],
+     [
+      700,
+      1536
+     ]
+    ]
+   ],
+   "jungLage": [
+    0,
+    691
+   ]
+  },
+  {
+   "station": "rf-gruppen",
+   "freiwillig": [
+    "rf-gruppen-hoeren"
+   ],
+   "name": "Die mittleren Terrassen",
+   "jung": "terrassen-mitte-jung.webp",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     [
+      0,
+      325
+     ],
+     [
+      455,
+      325
+     ],
+     [
+      455,
+      772
+     ],
+     [
+      0,
+      772
+     ]
+    ],
+    [
+     [
+      575,
+      325
+     ],
+     [
+      1024,
+      325
+     ],
+     [
+      1024,
+      772
+     ],
+     [
+      600,
+      772
+     ]
+    ]
+   ],
+   "jungLage": [
+    0,
+    261
+   ]
+  },
+  {
+   "station": "rf-abschluss",
+   "freiwillig": [],
+   "name": "Die obersten Terrassen mit den Lesekörben",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      440,
+      0
+     ],
+     [
+      455,
+      355
+     ],
+     [
+      0,
+      355
+     ]
+    ],
+    [
+     [
+      550,
+      0
+     ],
+     [
+      1024,
+      0
+     ],
+     [
+      1024,
+      355
+     ],
+     [
+      575,
+      355
+     ]
+    ]
+   ]
+  }
+ ]
+}
