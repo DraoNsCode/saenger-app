@@ -111,7 +111,7 @@ export function zeigeAbzeichen(wurzel) {
       h(
         'header',
         { class: 'seiten-kopf' },
-        h('div', {}, h('h1', {}, 'Abzeichen'), h('p', { class: 'unterzeile' }, gefunden ? `${gefunden} von ${alle.length} Plätzen in der Gartenscheune belegt · tippe einen an` : 'Die Gartenscheune ist noch leer. Tippe auf einen Platz, um zu sehen, wofür es etwas gibt.'))
+        h('div', {}, h('h1', {}, 'Fundstücke'), h('p', { class: 'unterzeile' }, gefunden ? `${gefunden} von ${alle.length} Plätzen in der Gartenscheune belegt · tippe einen an` : 'Die Gartenscheune ist noch leer. Tippe auf einen Platz, um zu sehen, wofür es etwas gibt.'))
       ),
       ...abschnitte
     )

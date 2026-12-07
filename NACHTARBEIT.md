@@ -32,7 +32,7 @@ Meine Einschätzung (Claudes Wahl). Die Spalte „Stand“ trägt die Sitzung na
 | --- | --- | --- | --- |
 | K1 | Zusätzliche Tipper machen eine Klopfaufgabe falsch | übernehmen | umgesetzt |
 | K2 | Gleichmäßig zu spätes Tippen erkennen und benennen, Verzögerung des Geräts ausgleichen | übernehmen. 4 von 4 bei Klopfrunden bleibt (Daniel, 19.11.2026), die Ursachen werden behoben | umgesetzt (ohne eigenes Einmessen) |
-| W1 | Einstellungen leichter finden | übernehmen | offen |
+| W1 | Einstellungen leichter finden | übernehmen | umgesetzt |
 | W2 | Tenor im Violinschlüssel mit 8 | Schlüssel nicht übernommen: Im Chor singt der Tenor im Bassschlüssel (deine Entscheidung). Übernommen: Leicht-Aufgaben des Tenors ohne zwei Hilfslinien | offen |
 | W3 | Rückblick nach einer misslungenen Runde | übernehmen, wenn das Kontingent reicht | offen |
 | W4 | Aufgaben ausgewogen verteilen, keine Wiederholung direkt hintereinander | übernehmen | offen |
@@ -40,11 +40,11 @@ Meine Einschätzung (Claudes Wahl). Die Spalte „Stand“ trägt die Sitzung na
 | W6 | Einführungen kürzer, nur was gerade dran ist | übernehmen (Klavier, Reihenfolge, nur der eigene Schlüssel). Bilder zu „Die 1 finden“ später | offen |
 | W7 | Notenbilder zu Rhythmus und Notenwerten | übernehmen, wenn das Kontingent reicht | offen |
 | W8 | Gartenplan: Reihenfolge, Stand, Umbruch | Silbentrennung und erkennbar gesperrte Bereiche übernehmen | offen |
-| W9 | Rückmeldung verdeckt Antworten | übernehmen | offen |
-| W10 | Begriffe einheitlich | übernehmen (Reiter „Fundstücke“, kein „Beet“ für einen Baum, „bis zu dreimal“ klarer) | offen |
+| W9 | Rückmeldung verdeckt Antworten | übernehmen | umgesetzt |
+| W10 | Begriffe einheitlich | übernehmen (Reiter „Fundstücke“, kein „Beet“ für einen Baum, „bis zu dreimal“ klarer) | umgesetzt |
 | W11 | Weg: Name am aktuellen Stein, Bereichsnamen, grüne Flächen beim Laden | Name am aktuellen Stein übernehmen, der Rest später | offen |
-| W12 | Einsingen: „Weiter“, Tonart, Text | übernehmen | offen |
-| W13 | Barrierefreiheit | deutscher Titel der Notenbilder, Tastenkürzel nennen: übernehmen | offen |
-| N1–N3, N5 | Sprachliche Kleinigkeiten, „oder Leertaste“ am Handy, Hinweis bei gesperrter Station, „Weiter“ nach Wiederholung | übernehmen | offen |
+| W12 | Einsingen: „Weiter“, Tonart, Text | übernehmen | umgesetzt |
+| W13 | Barrierefreiheit | deutscher Titel der Notenbilder, Tastenkürzel nennen: übernehmen | umgesetzt (Namen der schwarzen Tasten offen) |
+| N1–N3, N5 | Sprachliche Kleinigkeiten, „oder Leertaste“ am Handy, Hinweis bei gesperrter Station, „Weiter“ nach Wiederholung | übernehmen | umgesetzt |
 | N4 | Eigene Wahl anhören | später | – |
 | N6 | Ladezeit | nicht übernommen: Bündeln bräuchte einen Build-Schritt. Besser am Handy im Mobilnetz messen | – |

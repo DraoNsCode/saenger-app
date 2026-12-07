@@ -35,7 +35,7 @@ export function zeigeStart(wurzel) {
       h('h1', { class: 'start-titel' }, 'Choristen-App'),
       h('p', { class: 'start-text' }, 'Noten lesen, Rhythmus und Gehör üben: ein paar Minuten, wann du willst. Ein Leitfaden zeigt dir, was als Nächstes kommt.'),
       h('h2', {}, 'Welche Stimme singst du?'),
-      h('p', { class: 'unterzeile' }, 'Die Übungen zeigen dir die Noten in deinem Schlüssel. Du kannst das später ändern.'),
+      h('p', { class: 'unterzeile' }, 'Die Übungen zeigen dir die Noten in deinem Schlüssel. Du kannst das später ändern: unten in der Leiste unter „Einstellungen“.'),
       stimmWahl((kurz) => {
         aendere((s) => (s.stimme = kurz));
         location.hash = '#/weg';

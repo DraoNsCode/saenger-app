@@ -6,7 +6,7 @@ import { zustand, aendere } from '../speicher.js';
 import { zeichne, notenElemente, entmarkiere } from '../noten.js';
 import { sichtbarAb, stopAlles } from '../klang.js';
 import { THEMEN, UEBUNGEN, ERKLAERUNGEN, ABLAEUFE } from '../ueben/stimmbildung.js';
-import { starte, abcFuerStimme, visuelleVerschiebung } from '../ueben/spieler.js';
+import { starte, plane, notierterTon, abcFuerStimme, visuelleVerschiebung } from '../ueben/spieler.js';
 import { zeigeLieder, zeigeLied } from './lieder.js';
 
 const TONARTEN = ['C', 'Des', 'D', 'Es', 'E', 'F', 'Fis', 'G', 'As', 'A', 'B', 'H'];
@@ -137,7 +137,8 @@ function uebungsInhalt(u, { variante = null, mitVarianten = true, beiDurchgang =
     zeichne(notenFeld, abcFuerStimme(abc, stimme, b.art), { breite: 300, scale: 1.4, transponieren: visuelleVerschiebung(stimme, b.art, verschiebung) });
     return notenElemente(notenFeld, 0);
   };
-  let elemente = zeigeNoten(0);
+  // Von Anfang an in der Tonart zeigen, in der es beginnt, damit sich beim Start nichts unerwartet ändert (W12).
+  let elemente = zeigeNoten(abc && b.art !== 'klicks' ? (plane(b, stimme, notierterTon(abc))[0]?.verschiebung ?? 0) : 0);
 
   const tempo = () => Math.round((b.tempo || 72) * tempoFaktor);
   const zeigeTempo = () => (tempoAnzeige.textContent = `Tempo ${tempo()}`);
@@ -325,16 +326,15 @@ function zeigeAblauf(wurzel, a) {
     const v = s.variante != null ? u.varianten[s.variante] : null;
     const b = v?.begleitung || u.begleitung;
     const ohneDurchgaenge = b.art === 'keine' || b.art === 'klicks' || b.art === 'anfangston';
-    const weiterKnopf = h('button', { class: 'knopf haupt breit', type: 'button', disabled: !ohneDurchgaenge }, i === schritte.length - 1 ? 'Fertig' : 'Weiter');
-    const hinweis = h('p', { class: 'sb-status' }, ohneDurchgaenge ? '' : '„Weiter“ geht nach zwei Durchgängen.');
+    const weiterKnopf = h('button', { class: 'knopf haupt breit', type: 'button' }, i === schritte.length - 1 ? 'Fertig' : 'Weiter');
+    const hinweis = h('p', { class: 'sb-status' }, ohneDurchgaenge ? '' : 'Am besten singst du zwei Durchgänge mit. Du kannst aber jederzeit weiter.');
     const inhalt = uebungsInhalt(u, {
       variante: s.variante ?? null,
       mitVarianten: false,
       beiDurchgang: (n, fertig) => {
-        if (n >= 2 || fertig) {
-          weiterKnopf.disabled = false;
-          hinweis.textContent = '';
-        }
+        if (ohneDurchgaenge) return;
+        if (n > 2 || (fertig && n >= 2)) hinweis.textContent = 'Zwei Durchgänge geschafft.';
+        else if (n > 0) hinweis.textContent = `Durchgang ${n} von 2`;
       },
     });
     aufraeumen = inhalt.aufraeumen;

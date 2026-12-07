@@ -121,7 +121,7 @@ export default {
     const vergleich = `Bei Akkord ${a.i + 1} war dein Ton beim zweiten Mal ein ${tonName(a.neu)}, beim ersten Mal ein ${tonName(a.alt)}, also einen Schritt ${richtung}.`;
     return {
       frage: 'Bei welchem Akkord singt deine Stimme beim zweiten Mal einen anderen Ton?',
-      hinweis: laut ? 'Deine Stimme klingt lauter als die anderen, wie ein Klavier.' : 'Alle Stimmen klingen gleich laut.',
+      hinweis: laut ? 'Deine Stimme ist die laute mit Klavierklang. Die anderen Stimmen klingen leise, wie eine Orgel.' : 'Alle Stimmen klingen gleich laut.',
       bild: { abc: kopf({ schluessel }) + `${noten} |]`, breite: 220, scale: 1.6 },
       klang: spiele,
       klangAuto: true,

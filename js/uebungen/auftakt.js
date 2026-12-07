@@ -53,7 +53,7 @@ export default {
       optionen,
       spalten: stufe === 'schwer' ? 2 : schlaege,
       loesung,
-      warum: `Der Auftakt dauert ${DAUER[laenge]}. Er füllt die letzten Zählzeiten des ${schlaege}/4-Takts: ${Array.from({ length: laenge * 2 }, (_, i) => zaehlSilbe(schlaege - laenge + i / 2)).join(' · ')}. Also beginnt das Lied auf „${loesung}“.`,
+      warum: `Der Auftakt dauert ${DAUER[laenge]}. Er füllt das Ende eines ${schlaege}/4-Takts, von „${loesung}“ bis zum Taktstrich. Also beginnt das Lied auf „${loesung}“.`,
       laenge, // für die Prüfung
       schlaege,
     };

@@ -1,5 +1,5 @@
 // Gemeinsamer Ablauf für Übungen, bei denen man im Takt tippt.
-import { h } from '../ui.js';
+import { h, hatTastatur } from '../ui.js';
 import { zeichne } from '../noten.js';
 import { audio, klicks, stopAlles, zeitAusEreignis, sichtbarAb } from '../klang.js';
 
@@ -118,7 +118,7 @@ export function tippAufgabe(el, cfg, fertig) {
     : null;
   const status = h('p', { class: 'tipp-status', 'aria-live': 'polite' }, 'Drück auf Start. Nach dem Einzählen tippst du mit.');
   const startKnopf = h('button', { class: 'knopf haupt breit' }, 'Start');
-  const flaeche = h('button', { class: 'tipp-flaeche', disabled: true, 'aria-label': 'Tippen' }, h('span', {}, 'Hier tippen'), h('small', {}, 'oder Leertaste'));
+  const flaeche = h('button', { class: 'tipp-flaeche', disabled: true, 'aria-label': 'Tippen' }, h('span', {}, 'Hier tippen'), hatTastatur() ? h('small', {}, 'oder Leertaste') : null);
   const nachherReihe = h('div', { class: 'knopfreihe nachher' });
 
   el.append(frage);

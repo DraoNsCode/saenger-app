@@ -1,5 +1,5 @@
 // Eine Runde: mehrere Aufgaben hintereinander, Rückmeldung, Ergebnis.
-import { h, icon, text, blatt, bestaetigen } from './ui.js';
+import { hatTastatur, h, icon, text, blatt, bestaetigen } from './ui.js';
 import { zeichne } from './noten.js';
 import { audio, stopAlles } from './klang.js';
 import { UEBUNGEN } from './uebungen/index.js';
@@ -32,8 +32,8 @@ function beetZeigen(el, stationId) {
       el.style.setProperty('--beet-groesse', b.groesse);
       const satz =
         b.stufe === 2
-          ? `Im Garten ist das Beet dieser Station jetzt voll: ${b.name}.`
-          : `Im Garten treibt das Beet dieser Station aus: ${b.name}. Voll wird es, wenn du auch die freiwilligen Stationen dazu schaffst.`;
+          ? `Im Garten jetzt in voller Pracht: ${b.name}.`
+          : `Im Garten treibt aus: ${b.name}.`;
       el.querySelector('.runde-titel').after(h('p', { class: 'beet-satz' }, satz));
     })
     .catch(() => {});
@@ -60,7 +60,12 @@ export function erklaerungInhalt(u) {
 }
 
 export function zeigeErklaerung(u) {
-  blatt(h('div', { class: 'blatt-inhalt' }, erklaerungInhalt(u)));
+  const tasten = u.tippen
+    ? 'Mit Tastatur: Die Leertaste tippt, die Eingabetaste geht weiter.'
+    : u.id === 'klavier'
+      ? 'Mit Tastatur: Die Eingabetaste geht weiter.'
+      : 'Mit Tastatur: Die Zifferntasten 1, 2, 3 … wählen eine Antwort, die Eingabetaste geht weiter.';
+  blatt(h('div', { class: 'blatt-inhalt' }, erklaerungInhalt(u), hatTastatur() ? h('p', { class: 'frage-hinweis' }, tasten) : null));
 }
 
 // Auswahl-Aufgabe zeichnen
@@ -237,7 +242,12 @@ export function starteRunde(wurzel, opt) {
       if (fussTaste) document.addEventListener('keydown', fussTaste);
     }, 150);
     knopf.focus({ preventScroll: true });
-    fuss.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    // Die Leiste klebt unten über der Seite: so weit schieben, dass die letzte Antwort darüber steht.
+    const letztes = body.lastElementChild;
+    if (letztes) {
+      const verdeckt = letztes.getBoundingClientRect().bottom - (window.innerHeight - fuss.offsetHeight) + 8;
+      if (verdeckt > 0) window.scrollBy({ top: verdeckt, behavior: 'smooth' });
+    }
   }
 
   function weiterZurNaechsten() {
@@ -263,12 +273,14 @@ export function starteRunde(wurzel, opt) {
     else if (stationNeu && freiwillig) satz = 'Die freiwillige Station ist geschafft.';
     else if (stationNeu) {
       satz = naechste ? 'Die Station ist geschafft. Die nächste ist jetzt offen.' : 'Die Station ist geschafft.';
-      if (neueFreiwillige.length)
-        satz += neueFreiwillige.some((f) => f.an)
-          ? ' Wenn du magst, gibt es jetzt freiwillige Stationen dazu: Tippe dafür auf dem Weg auf die Station.'
-          : ' Wenn du magst, kannst du diese Übung jetzt auch schwerer üben: Tippe dazu auf dem Weg auf die Station.';
+      // Nur beim ersten Mal (BEWERTUNG.md, W10)
+      if (neueFreiwillige.length && !zustand().einstellungen.freiwilligErklaert) {
+        satz +=
+          ' Zu manchen Stationen gibt es jetzt freiwillige Zusatzübungen. Du findest sie, wenn du auf dem Weg noch einmal auf die geschaffte Station tippst. Mit ihnen wächst dein Garten noch voller.';
+        aendere((s) => (s.einstellungen.freiwilligErklaert = true));
+      }
     } else if (geschafft) satz = richtig === anzahl ? 'Alles richtig.' : 'Die Runde ist geschafft.';
-    else satz = `Ab ${noetig} richtigen ist die Runde geschafft. Versuch es gleich noch einmal.`;
+    else satz = `Ab ${noetig} richtigen Antworten ist die Runde geschafft. Versuch es gleich noch einmal.`;
     // Pflege (Baustein J): Eine Runde daneben nimmt nichts weg
     if (!geschafft && stationId && zustand().stationen[stationId]?.geschafft) satz += ' Was du schon geschafft hast, bleibt geschafft.';
 
@@ -276,6 +288,9 @@ export function starteRunde(wurzel, opt) {
     const vorschlag = naechster ? naechster() : null;
     if (stationId && stationNeu && !freiwillig && naechste && weiter) {
       knoepfe.push(h('button', { class: 'knopf haupt', type: 'button', onclick: () => weiter(naechste) }, 'Nächste Station'));
+      knoepfe.push(h('button', { class: 'knopf zweit', type: 'button', onclick: () => starteRunde(wurzel, opt) }, 'Nochmal'));
+    } else if (stationId && !ausThemen && weiter && naechste && naechste.id !== stationId && zustand().stationen[stationId]?.geschafft) {
+      knoepfe.push(h('button', { class: 'knopf haupt', type: 'button', onclick: () => weiter(naechste) }, `Weiter: ${naechste.titel}`));
       knoepfe.push(h('button', { class: 'knopf zweit', type: 'button', onclick: () => starteRunde(wurzel, opt) }, 'Nochmal'));
     } else if (vorschlag) {
       knoepfe.push(h('button', { class: 'knopf haupt', type: 'button', onclick: vorschlag }, 'Nächster Vorschlag'));
@@ -299,7 +314,7 @@ export function starteRunde(wurzel, opt) {
               h('div', {}, h('strong', {}, n.fund.anzahl > 1 ? `${n.fund.name}, jetzt ${n.fund.anzahl === 2 ? 'zweimal' : 'dreimal'} im Regal` : n.fund.name), h('span', {}, n.stufe.text))
             )
           ),
-          h('p', { class: 'abzeichen-wo' }, neu.length === 1 ? 'Du findest es unter „Abzeichen“ in der Gartenscheune.' : 'Du findest sie unter „Abzeichen“ in der Gartenscheune.')
+          h('p', { class: 'abzeichen-wo' }, neu.length === 1 ? 'Du findest es unter „Fundstücke“ in der Gartenscheune.' : 'Du findest sie unter „Fundstücke“ in der Gartenscheune.')
         )
       : null;
 

@@ -84,8 +84,7 @@ export function zeigeGarten(wurzel) {
   const kopf = h(
     'header',
     { class: 'seiten-kopf' },
-    h('div', {}, h('h1', {}, 'Dein Weg'), h('p', { class: 'unterzeile' }, `${f.geschafft} von ${f.gesamt} Stationen geschafft`)),
-    h('a', { class: 'icon-knopf', href: '#/einstellungen', 'aria-label': 'Einstellungen' }, icon('einstellungen'))
+    h('div', {}, h('h1', {}, 'Dein Weg'), h('p', { class: 'unterzeile' }, `${f.geschafft} von ${f.gesamt} Stationen geschafft`))
   );
   const weg = h('div', { class: 'garten-weg' }, h('p', { class: 'garten-laden' }, 'Der Garten wird geladen …'));
   const zuMir = h('button', { class: 'knopf zweit', type: 'button', hidden: true }, 'Zu mir');

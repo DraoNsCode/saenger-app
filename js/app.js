@@ -1,9 +1,9 @@
 // Einstieg und Navigation (Hash-Adressen, damit GitHub Pages ohne Server-Regeln reicht)
 import { zustand, stationOffen, naechsteStation } from './speicher.js';
-import { station, thema, mischungsPaare } from './lernweg.js';
+import { station, thema, mischungsPaare, noetigeStationVon } from './lernweg.js';
 import { themaFrei, naechsterVorschlag } from './gezielt.js';
 import { setzeLautstaerke, stopAlles, klangFreischalten } from './klang.js';
-import { icon } from './ui.js';
+import { icon, blatt, h } from './ui.js';
 import { starteRunde } from './runde.js';
 import { zeigeWeg } from './views/weg.js';
 import { zeigeGarten } from './views/garten.js';
@@ -66,6 +66,14 @@ function seite(titel, reiter, inRunde = false) {
   reiterMarkieren(reiter);
 }
 
+// Wer über einen Link auf eine noch nicht offene Station kommt, erfährt, warum er auf dem Weg landet (N3).
+let gesperrt = null;
+function zeigeGesperrt(s) {
+  const davor = s.freiwillig ? noetigeStationVon(s) : null;
+  const wann = davor ? `Sie öffnet sich, wenn du „${davor.titel}“ geschafft hast und auf dem Weg weit genug bist.` : 'Sie öffnet sich, wenn du die Stationen davor geschafft hast.';
+  blatt(h('div', { class: 'blatt-inhalt' }, h('p', { class: 'blatt-frage' }, `„${s.titel}“ ist noch nicht offen.`), h('p', {}, wann)));
+}
+
 function zeige() {
   if (aufraeumen) aufraeumen();
   aufraeumen = null;
@@ -102,6 +110,8 @@ function zeige() {
       seite('Weg', 'weg');
       setzeStreifen(null);
       aufraeumen = zeigeGarten(inhalt);
+      if (gesperrt) zeigeGesperrt(gesperrt);
+      gesperrt = null;
       break;
     case 'notenzeile':
       seite('Weg', 'weg');
@@ -119,7 +129,7 @@ function zeige() {
       zeigeThema(inhalt, a);
       break;
     case 'abzeichen':
-      seite('Abzeichen', 'abzeichen');
+      seite('Fundstücke', 'abzeichen');
       setzeStreifen({ bild: 'kapelle' });
       zeigeAbzeichen(inhalt);
       break;
@@ -129,13 +139,14 @@ function zeige() {
       aufraeumen = zeigeUeben(inhalt, a, b) || null;
       break;
     case 'einstellungen':
-      seite('Einstellungen', 'weg');
+      seite('Einstellungen', 'einstellungen');
       setzeStreifen(null);
       zeigeEinstellungen(inhalt);
       break;
     case 'station': {
       const s = station(a);
       if (!s || !stationOffen(s.id)) {
+        if (s) gesperrt = s;
         location.replace('#/weg');
         return;
       }

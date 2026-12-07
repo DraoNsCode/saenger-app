@@ -31,6 +31,7 @@ export function zeichne(el, abc, { breite = 260, scale = 1.6, oben = 4, unten = 
   if (svg) {
     svg.setAttribute('role', 'img');
     svg.setAttribute('aria-label', 'Notenbild');
+    svg.querySelector('title')?.remove(); // abcjs setzt einen englischen Titel („Sheet Music“)
   }
   return ergebnis[0];
 }

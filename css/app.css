@@ -261,7 +261,7 @@ a {
   bottom: 0;
   z-index: 20;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: 1fr 1.2fr 1.5fr 1fr 1.7fr;
   background: var(--blatt);
   border-top: 1px solid var(--linie);
   padding-bottom: env(safe-area-inset-bottom);

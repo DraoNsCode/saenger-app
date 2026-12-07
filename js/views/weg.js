@@ -123,7 +123,7 @@ export function stationBlatt(s, t, ti, zustandName) {
     // Pflege (Baustein J): Gießkanne mit Grund, bei dieser Station oder unten bei ihrer freiwilligen
     const grund = pflegeGrund(s.id);
     if (grund) teile.push(h('p', { class: 'blatt-hinweis gb-pflege-hinweis' }, icon('giesskanne', 20), `Zum Wiederholen: ${GRUND[grund]}.`));
-    else teile.push(h('p', { class: 'blatt-hinweis' }, `Ab ${noetig} richtigen von ${aufgaben} ist die Station geschafft.`));
+    else teile.push(h('p', { class: 'blatt-hinweis' }, `Ab ${noetig} richtigen Antworten von ${aufgaben} ist die Station geschafft.`));
     const reihe = h('div', { class: 'knopfreihe' });
     if (u) reihe.append(h('button', { class: 'knopf zweit', type: 'button', onclick: () => zeigeErklaerung(u) }, 'Kurz erklärt'));
     reihe.append(h('a', { class: 'knopf haupt', href: `#/station/${s.id}`, onclick: () => zu() }, st && st.geschafft ? 'Nochmal üben' : 'Los geht’s'));
@@ -181,8 +181,7 @@ export function zeigeWeg(wurzel) {
   const kopf = h(
     'header',
     { class: 'seiten-kopf' },
-    h('div', {}, h('h1', {}, 'Dein Weg'), h('p', { class: 'unterzeile' }, `${f.geschafft} von ${f.gesamt} Stationen geschafft`)),
-    h('a', { class: 'icon-knopf', href: '#/einstellungen', 'aria-label': 'Einstellungen' }, icon('einstellungen'))
+    h('div', {}, h('h1', {}, 'Dein Weg'), h('p', { class: 'unterzeile' }, `${f.geschafft} von ${f.gesamt} Stationen geschafft`))
   );
   const weg = h('div', { class: 'weg' });
   THEMEN.forEach((t, ti) => {

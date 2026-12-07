@@ -297,7 +297,7 @@ export const UEBUNGEN = [
     wozu: "Die Stimme springt leicht an. Der leise, weiche Klang vom Summen soll im „a“ erhalten bleiben.",
     schritte: [
       "Schließe die Lippen locker. Die Zähne berühren sich nicht. Innen im Mund ist Platz, wie beim Gähnen mit geschlossenen Lippen.",
-      "Tippe auf „Start“. Die App spielt einen Akkord und dann das Muster: fünf Töne, erst hinauf, dann wieder hinunter. Beim ersten Mal hörst du nur zu.",
+      "Tippe auf „Start“. Die App spielt einen Akkord und dann das Muster aus fünf Tönen: drei Töne hinauf und wieder zurück (1 – 2 – 3 – 2 – 1). Beim ersten Mal hörst du nur zu.",
       "Die App spielt das Muster noch einmal auf derselben Höhe. Jetzt summst du leise mit. Beim letzten Ton öffnest du die Lippen zum „a“. Der Ton läuft dabei weiter, ohne Pause und ohne neu zu atmen.",
       "Danach geht es jedes Mal einen halben Ton höher, und du singst wieder mit. Ganz oben kehrt die App um und geht wieder hinunter bis zum Anfang, dann hört sie auf. Wird es dir vorher anstrengend, tippe auf „Nicht höher“, dann geht es gleich wieder abwärts. Mit „Stopp“ hörst du jederzeit auf."
     ],
