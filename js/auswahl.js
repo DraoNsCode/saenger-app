@@ -45,7 +45,8 @@ export function waehler(anzahlJeArt) {
     let m = arten.get(art);
     if (!m) {
       // Einmal vorab ansehen, welche Antworten es überhaupt gibt
-      const probe = Array.from({ length: 60 }, erzeuge);
+      // 150 Vorschläge: Bei 7 gleich häufigen Antworten fehlt eine mit 60 etwa in jeder 1500. Runde (zufällig roter Test)
+      const probe = Array.from({ length: 150 }, erzeuge);
       const feste = new Set(probe.map((a) => a.loesung)).size === 1;
       const antworten = new Set(probe.map((a) => antwort(a, feste)));
       const verschiedene = new Set(probe.map(kennung));
@@ -62,6 +63,7 @@ export function waehler(anzahlJeArt) {
     for (let i = 0; i < VERSUCHE; i++) {
       const a = erzeuge();
       const x = antwort(a, m.feste);
+      m.antworten.add(x); // eine seltene Antwort, die vorab nicht vorkam
       const n = m.zahl.get(x) || 0;
       const gleich = (m.unterscheidbar || k >= 3) && kennung(a) === m.letzte;
       const punkte = (gleich ? 1000 : 0) + (n >= grenze ? 100 + n : 0) + (mussNeu && n > 0 ? 10 + n : 0);
