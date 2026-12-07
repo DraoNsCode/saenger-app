@@ -263,7 +263,10 @@ export function starteRunde(wurzel, opt) {
     else if (stationNeu && freiwillig) satz = 'Die freiwillige Station ist geschafft.';
     else if (stationNeu) {
       satz = naechste ? 'Die Station ist geschafft. Die nächste ist jetzt offen.' : 'Die Station ist geschafft.';
-      if (neueFreiwillige.length) satz += ' Wenn du magst, kannst du diese Übung jetzt auch schwerer üben: Tippe dazu auf dem Weg auf die Station.';
+      if (neueFreiwillige.length)
+        satz += neueFreiwillige.some((f) => f.an)
+          ? ' Wenn du magst, gibt es jetzt freiwillige Stationen dazu: Tippe dafür auf dem Weg auf die Station.'
+          : ' Wenn du magst, kannst du diese Übung jetzt auch schwerer üben: Tippe dazu auf dem Weg auf die Station.';
     } else if (geschafft) satz = richtig === anzahl ? 'Alles richtig.' : 'Die Runde ist geschafft.';
     else satz = `Ab ${noetig} richtigen ist die Runde geschafft. Versuch es gleich noch einmal.`;
     // Pflege (Baustein J): Eine Runde daneben nimmt nichts weg

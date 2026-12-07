@@ -149,7 +149,13 @@ function freiwilligAbschnitt(freiwillige, u, schliessen) {
     'div',
     { class: 'freiwillig' },
     h('h3', {}, 'Freiwillige Stationen'),
-    h('p', { class: 'blatt-hinweis' }, 'Dieselbe Übung, etwas schwerer. Um auf dem Weg weiterzukommen, brauchst du sie nicht.'),
+    h(
+      'p',
+      { class: 'blatt-hinweis' },
+      freiwillige.some((f) => f.an)
+        ? 'Hier findest du dieselbe Übung etwas schwerer und eine Übung, die dazu passt. Um auf dem Weg weiterzukommen, brauchst du sie nicht.'
+        : 'Dieselbe Übung, etwas schwerer. Um auf dem Weg weiterzukommen, brauchst du sie nicht.'
+    ),
     h(
       'ul',
       { class: 'freiwillig-liste' },
@@ -160,7 +166,7 @@ function freiwilligAbschnitt(freiwillige, u, schliessen) {
           h(
             'a',
             { class: 'freiwillig-eintrag', href: `#/station/${f.id}`, onclick: schliessen },
-            h('span', { class: 'stufe-text' }, u.stufen[f.stufe]),
+            h('span', { class: 'stufe-text' }, f.an ? `${f.titel}: ${UEBUNGEN[f.uebung].stufen[f.stufe]}` : u.stufen[f.stufe]),
             h('span', { class: 'stufe-zahl' }, pflegeGrund(f.id) ? h('span', { class: 'gb-pflege', role: 'img', 'aria-label': 'zum Wiederholen' }, icon('giesskanne', 20)) : null, stationGeschafft(f.id) ? 'geschafft' : '')
           )
         )

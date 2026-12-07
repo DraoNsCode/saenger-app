@@ -18,7 +18,7 @@ test('Bassschlüssel: Verzierungen und Texte bleiben unverändert', () => {
 
 test('Reihenfolgen: nur Takte, die es gibt; richtige Antwort nicht unter den falschen', () => {
   for (const a of ABLAEUFE) {
-    const takte = [...a.abc.matchAll(/"_([A-D])"/g)].map((m) => m[1]);
+    const takte = [...a.abc.matchAll(/"_([A-E])"/g)].map((m) => m[1]);
     for (const r of [a.reihe, ...a.falsch]) for (const b of r.split(' ')) assert.ok(takte.includes(b), `${a.abc}: ${b}`);
     assert.ok(!a.falsch.includes(a.reihe));
     assert.equal(new Set(a.falsch).size, a.falsch.length);

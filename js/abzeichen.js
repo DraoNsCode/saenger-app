@@ -107,7 +107,9 @@ function ausDemGarten(z) {
     const f = AUS_DEM_GARTEN[t.id];
     if (!f || !verfuegbar(t)) return null;
     const noetige = noetigeStationen(t);
-    const freiwillige = t.stationen.filter((s) => s.freiwillig);
+    // Spätblüher zählen erst, wenn ihre Etappe erreicht ist (vorher sieht man sie nicht)
+    const erreicht = (id) => THEMEN.slice(0, THEMEN.findIndex((x) => x.id === id)).every((x) => noetigeStationen(x).every((n) => z.stationen[n.id]?.geschafft));
+    const freiwillige = t.stationen.filter((s) => s.freiwillig && (!s.abThema || erreicht(s.abThema)));
     const r = rundenImThema(t.id);
     const runden = Object.values(r).reduce((a, b) => a + b, 0);
     const zahl = (l) => l.filter((s) => z.stationen[s.id]?.geschafft).length;

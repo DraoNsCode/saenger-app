@@ -71,11 +71,20 @@ test('Rundenlängen: nur 8 oder 4 Aufgaben', () => {
 
 // Entscheidungen vom 19.11.2026 (ENTSCHEIDUNGEN.md, „Der Weg als Klostergarten“ und „Stationen nach Inhalt“)
 
+// Ausnahme seit 08.12.2026 (Claudes Wahl): Eine Übung nur mit freiwilligen Stationen, die mit „an“ an einer nötigen
+// Station derselben Etappe hängen („Deine Stimme im Satz“ an „Der Einsatzton“).
 test('Stationen: jede Übung hat in ihrer Etappe genau eine nötige Station', () => {
   for (const t of gebaut) {
     for (const uid of uebungenImThema(t)) {
       const noetige = noetigeStationen(t).filter((s) => s.uebung === uid);
+      const eigene = t.stationen.filter((s) => s.uebung === uid);
+      if (eigene.every((s) => s.freiwillig && s.an)) {
+        assert.equal(noetige.length, 0);
+        for (const s of eigene) assert.ok(noetigeStationen(t).some((n) => n.id === s.an && !n.mischung), `${s.id}: „an“ zeigt auf keine nötige Station der Etappe`);
+        continue;
+      }
       assert.equal(noetige.length, 1, `${t.id}: „${uid}“ hat ${noetige.length} nötige Stationen`);
+      assert.ok(!eigene.some((s) => s.an), `${t.id}: „${uid}“ hat eine nötige Station und trotzdem „an“`);
     }
   }
 });
@@ -87,7 +96,7 @@ test('Stationen: jede freiwillige Station gehört zu einer nötigen derselben Ü
       const schluessel = `${s.uebung}/${s.stufe}`;
       assert.ok(!gesehen.has(schluessel), `${t.id}: ${schluessel} kommt zweimal vor`);
       gesehen.add(schluessel);
-      if (s.freiwillig) assert.ok(noetigeStationen(t).some((n) => n.uebung === s.uebung), `${s.id}: keine nötige Station zur Übung`);
+      if (s.freiwillig) assert.ok(noetigeStationen(t).some((n) => (s.an ? n.id === s.an : n.uebung === s.uebung)), `${s.id}: keine nötige Station zur Übung`);
     }
   }
 });
@@ -164,9 +173,10 @@ test('Stationen der Etappe 3 wie in LERNWEG.md', () => {
     notenname: { noetig: 'leicht', freiwillig: ['mittel', 'schwer'] },
     'finde-note': { noetig: 'leicht', freiwillig: ['mittel', 'schwer'] },
     weiterzaehlen: { noetig: 'leicht', freiwillig: ['schwer'] },
-    klavier: { noetig: 'leicht', freiwillig: ['schwer'] },
+    klavier: { noetig: 'leicht', freiwillig: ['schwer', 'mittel'] },
   });
-  assert.ok(!t.stationen.some((s) => s.abThema), 'Etappe 3 hat keine Spätblüher');
+  // Spätblüher seit 08.12.2026 (Claudes Wahl): die schwarzen Tasten, sobald Etappe 10 erreicht ist
+  assert.deepEqual(t.stationen.filter((s) => s.abThema).map((s) => `${s.id}/${s.abThema}`), ['nn-klavier-schwarz/tonarten']);
 });
 
 // Vorschlag von Claude vom 26.11.2026, umgesetzt, von Daniel noch nicht entschieden: LERNWEG.md, „Stationen der Etappe 4“.
@@ -206,7 +216,7 @@ test('Stationen der Etappe 5 wie in LERNWEG.md', () => {
   assert.deepEqual(ist, {
     'ganz-halbton': { noetig: 'leicht', freiwillig: ['schwer'] },
     tonleiter: { noetig: 'leicht', freiwillig: [] },
-    'ziffer-lesen': { noetig: 'leicht', freiwillig: ['schwer'] },
+    'ziffer-lesen': { noetig: 'leicht', freiwillig: ['schwer', 'mittel'] },
     // „mittel“ = Ziffern singen, freiwillig (Daniel, 27.11.2026: „Lernweg, nicht verpflichtend“)
     'stufen-hoeren': { noetig: 'leicht', freiwillig: ['schwer', 'mittel'] },
   });
@@ -227,7 +237,7 @@ test('Stationen der Etappe 6 wie in LERNWEG.md', () => {
   );
   assert.deepEqual(ist, {
     zeichen: { noetig: 'leicht', freiwillig: ['schwer'] },
-    ablauf: { noetig: 'leicht', freiwillig: ['schwer'] },
+    ablauf: { noetig: 'leicht', freiwillig: ['schwer', 'mittel'] }, // „Mit Coda“ seit 08.12.2026 (Claudes Wahl)
     strophen: { noetig: 'leicht', freiwillig: ['schwer'] },
   });
 });
@@ -258,8 +268,21 @@ test('Stationen der Etappe 9 wie in LERNWEG.md', () => {
   assert.equal(t.id, 'zusammenklang');
   assert.deepEqual(
     t.stationen.map((s) => `${s.uebung || 'mischung'}/${s.stufe}${s.freiwillig ? '/frei' : ''}`),
-    ['dreiklang/leicht', 'dreiklang/schwer/frei', 'dur-moll/leicht', 'dur-moll/schwer/frei', 'einsatzton/leicht', 'einsatzton/schwer/frei', 'einsatzton/mittel/frei', 'mischung/gemischt']
+    [
+      'dreiklang/leicht',
+      'dreiklang/schwer/frei',
+      'dur-moll/leicht',
+      'dur-moll/schwer/frei',
+      'einsatzton/leicht',
+      'einsatzton/schwer/frei',
+      'einsatzton/mittel/frei',
+      'stimme-im-satz/leicht/frei',
+      'stimme-im-satz/schwer/frei',
+      'mischung/gemischt',
+    ]
   );
+  // „Deine Stimme im Satz“ (08.12.2026, Claudes Wahl) hängt an „Der Einsatzton“
+  assert.deepEqual(t.stationen.filter((s) => s.an).map((s) => s.an), ['zk-einsatz', 'zk-einsatz']);
 });
 
 // Vorschlag von Claude vom 26.11.2026, umgesetzt, von Daniel noch nicht entschieden: LERNWEG.md, „Stationen der Etappe 10“.

@@ -21,10 +21,10 @@ export const TONARTEN = [
   { abc: 'Eb', art: 'be', zahl: 3, dur: 'es', moll: 'c' },
   { abc: 'Ab', art: 'be', zahl: 4, dur: 'as', moll: 'f' },
 ];
-const KREUZ_FOLGE = ['fis', 'cis', 'gis', 'dis'];
-const BE_FOLGE = ['b', 'es', 'as', 'des'];
+export const KREUZ_FOLGE = ['fis', 'cis', 'gis', 'dis'];
+export const BE_FOLGE = ['b', 'es', 'as', 'des'];
 
-function kopfMitTonart(schluessel, tonart, takt = null) {
+export function kopfMitTonart(schluessel, tonart, takt = null) {
   return kopf({ schluessel, takt }).replace('K:C clef=', `K:${tonart} clef=`);
 }
 

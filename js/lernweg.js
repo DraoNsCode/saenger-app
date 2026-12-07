@@ -5,6 +5,9 @@
 // - Jede Übung hat eine nötige Station mit dem Kern ihrer Etappe. Das Ziel erreicht man über die nötigen Stationen.
 // - freiwillig: true – geht über den Kern hinaus, ist zum Freischalten nicht nötig.
 // - abThema: '<id>' – Spätblüher: braucht Wissen aus einer späteren Etappe und erscheint erst, wenn diese erreicht ist.
+// - an: '<station>' – freiwillige Station einer eigenen Übung ohne nötige Station; sie hängt an dieser nötigen Station
+//   derselben Etappe (öffnet sich mit ihr, steht in ihrem Blatt, wächst in ihrem Beet). Claudes Wahl vom 08.12.2026
+//   für „Deine Stimme im Satz“ (Etappe 9): kein neues Beet im gemalten Kreuzgang nötig.
 // - mischung: true – Abschluss der Etappe, nötig, mischt Aufgaben aus den nötigen Stationen.
 // Welche Station nötig und welche freiwillig ist, steht als vorläufig angenommener Vorschlag in LERNWEG.md.
 // Leicht, Mittel und Schwer sind nur grobe Orientierungswerte; nicht jede Übung hat alle drei.
@@ -67,6 +70,8 @@ export const THEMEN = [
       { id: 'nn-zaehlen-spruenge', titel: 'Weiterzählen', uebung: 'weiterzaehlen', stufe: 'schwer', freiwillig: true },
       { id: 'nn-klavier', titel: 'Taste am Klavier', uebung: 'klavier', stufe: 'leicht' },
       { id: 'nn-klavier-noten', titel: 'Taste am Klavier', uebung: 'klavier', stufe: 'schwer', freiwillig: true },
+      // Spätblüher (Claudes Wahl, 08.12.2026): die schwarzen Tasten, sobald Etappe 10 (Vorzeichen) erreicht ist
+      { id: 'nn-klavier-schwarz', titel: 'Schwarze Tasten', uebung: 'klavier', stufe: 'mittel', freiwillig: true, abThema: 'tonarten' },
       { id: 'nn-abschluss', titel: 'Abschluss: Notennamen', mischung: true, stufe: 'gemischt' },
     ],
   },
@@ -98,6 +103,8 @@ export const THEMEN = [
       { id: 'zf-tonleiter', titel: 'Die Dur-Tonleiter', uebung: 'tonleiter', stufe: 'leicht' },
       { id: 'zf-ziffer', titel: 'Welche Ziffer?', uebung: 'ziffer-lesen', stufe: 'leicht' },
       { id: 'zf-ziffer-ohne', titel: 'Welche Ziffer?', uebung: 'ziffer-lesen', stufe: 'schwer', freiwillig: true },
+      // Spätblüher (Claudes Wahl, 08.12.2026): Ziffern in anderen Tonarten, sobald Etappe 10 (die 1 finden) erreicht ist
+      { id: 'zf-ziffer-tonarten', titel: 'Ziffern in anderen Tonarten', uebung: 'ziffer-lesen', stufe: 'mittel', freiwillig: true, abThema: 'tonarten' },
       { id: 'zf-hoeren', titel: 'Ziffern hören', uebung: 'stufen-hoeren', stufe: 'leicht' },
       { id: 'zf-hoeren-alle', titel: 'Ziffern hören', uebung: 'stufen-hoeren', stufe: 'schwer', freiwillig: true },
       // Selbst singen, freiwillig (Daniel, 27.11.2026: „Lernweg, nicht verpflichtend“)
@@ -115,6 +122,8 @@ export const THEMEN = [
       { id: 'zc-zeichen-mehr', titel: 'Was bedeutet das Zeichen?', uebung: 'zeichen', stufe: 'schwer', freiwillig: true },
       { id: 'zc-ablauf', titel: 'Welche Reihenfolge?', uebung: 'ablauf', stufe: 'leicht' },
       { id: 'zc-ablauf-spruenge', titel: 'Welche Reihenfolge?', uebung: 'ablauf', stufe: 'schwer', freiwillig: true },
+      // Coda seit 08.12.2026 (Claudes Wahl): kommt im Chorliederbuch vor (R 45, D.S. al Coda)
+      { id: 'zc-ablauf-coda', titel: 'Welche Reihenfolge?', uebung: 'ablauf', stufe: 'mittel', freiwillig: true },
       { id: 'zc-strophen', titel: 'Welche Strophe?', uebung: 'strophen', stufe: 'leicht' },
       { id: 'zc-strophen-drei', titel: 'Welche Strophe?', uebung: 'strophen', stufe: 'schwer', freiwillig: true },
       { id: 'zc-abschluss', titel: 'Abschluss: Zeichen im Notenbild', mischung: true, stufe: 'gemischt' },
@@ -153,7 +162,8 @@ export const THEMEN = [
     id: 'zusammenklang',
     titel: 'Zusammenklang',
     kurz: 'Dreiklang, Dur oder Moll, der Einsatzton, die eigene Stimme im Satz hören.',
-    // Vorschlag von Claude vom 26.11.2026, umgesetzt, von Daniel noch nicht entschieden (LERNWEG.md, „Stationen der Etappe 9“)
+    // Vorschlag von Claude vom 26.11.2026, umgesetzt, von Daniel noch nicht entschieden (LERNWEG.md, „Stationen der Etappe 9“).
+    // „Deine Stimme im Satz“ seit 08.12.2026 (Claudes Wahl): freiwillig, hängt an „Der Einsatzton“.
     stationen: [
       { id: 'zk-dreiklang', titel: 'Der Dreiklang', uebung: 'dreiklang', stufe: 'leicht' },
       { id: 'zk-dreiklang-toene', titel: 'Der Dreiklang', uebung: 'dreiklang', stufe: 'schwer', freiwillig: true },
@@ -162,6 +172,8 @@ export const THEMEN = [
       { id: 'zk-einsatz', titel: 'Der Einsatzton', uebung: 'einsatzton', stufe: 'leicht' },
       { id: 'zk-einsatz-oktave', titel: 'Der Einsatzton', uebung: 'einsatzton', stufe: 'schwer', freiwillig: true },
       { id: 'zk-singen', titel: 'Einsatzton singen', uebung: 'einsatzton', stufe: 'mittel', freiwillig: true },
+      { id: 'zk-satz', titel: 'Deine Stimme im Satz', uebung: 'stimme-im-satz', stufe: 'leicht', freiwillig: true, an: 'zk-einsatz' },
+      { id: 'zk-satz-gleich', titel: 'Deine Stimme im Satz', uebung: 'stimme-im-satz', stufe: 'schwer', freiwillig: true, an: 'zk-einsatz' },
       { id: 'zk-abschluss', titel: 'Abschluss: Zusammenklang', mischung: true, stufe: 'gemischt' },
     ],
   },
@@ -232,14 +244,15 @@ export function noetigeStationen(t) {
   return liste.filter((s) => !s.freiwillig);
 }
 
-// Die nötige Station derselben Übung in derselben Etappe
+// Die nötige Station derselben Übung in derselben Etappe (bei „an“ die genannte nötige Station)
 export function noetigeStationVon(s) {
+  if (s.an) return alleStationen().find((n) => n.id === s.an && !n.freiwillig) || null;
   return alleStationen().find((n) => !n.freiwillig && !n.mischung && n.themaId === s.themaId && n.uebung === s.uebung) || null;
 }
 
-// Freiwillige Stationen zu einer nötigen Station (gleiche Übung, gleiche Etappe)
+// Freiwillige Stationen zu einer nötigen Station (gleiche Übung, gleiche Etappe, dazu die mit „an“ auf sie)
 export function freiwilligeZu(s) {
-  return alleStationen().filter((f) => f.freiwillig && f.themaId === s.themaId && f.uebung === s.uebung);
+  return alleStationen().filter((f) => f.freiwillig && f.themaId === s.themaId && (f.an ? f.an === s.id : f.uebung === s.uebung));
 }
 
 // Aufgaben für eine gemischte Runde: die nötigen Stationen der Etappe (ENTSCHEIDUNGEN.md, 19.11.2026)

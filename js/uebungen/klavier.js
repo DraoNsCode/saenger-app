@@ -2,11 +2,37 @@
 // Nur weiße Tasten; die schwarzen bekommen ihre Namen mit den Vorzeichen in Etappe 10 (Claudes Wahl, von Daniel überlassen,
 // ENTSCHEIDUNGEN.md, „Etappe 3“). Jede Taste mit dem richtigen Namen zählt, egal in welcher Oktave („Der Buchstabe reicht“).
 // leicht: nötige Station, vom Namen zur Taste. schwer: freiwillig, von der Note im Notenbild zur Taste.
+// mittel: Spätblüher ab Etappe 10 (Claudes Wahl, 08.12.2026): die schwarzen Tasten mit ihren Namen (fis, b …).
+// Kreuz heißt die Taste rechts daneben, Be links daneben; jede schwarze Taste hat damit zwei Namen.
 import { h } from '../ui.js';
 import { STIMMEN, abcTon, midi, waehle } from '../musik.js';
 import { kopf, zeichne } from '../noten.js';
 import { ton, jetzt, stopAlles } from '../klang.js';
 import { NAMEN, notenname, bereichPos, diaAusPosIn, zufallsPos, einzelnote, zaehlText } from './namen.js';
+
+// Namen der schwarzen Tasten (wie in Etappe 10, js/uebungen/vorzeichen.js): Kreuz vom Ton links, Be vom Ton rechts
+const KREUZ_NAME = { c: 'cis', d: 'dis', f: 'fis', g: 'gis', a: 'ais' };
+const BE_NAME = { d: 'des', e: 'es', g: 'ges', a: 'as', h: 'b' };
+export const SCHWARZE = ['cis', 'dis', 'fis', 'gis', 'ais', 'des', 'es', 'ges', 'as', 'b'];
+const NACH = { c: 'd', d: 'e', f: 'g', g: 'a', a: 'h' };
+
+// Beide Namen der schwarzen Taste rechts neben einer weißen Taste
+export function schwarzeNamen(weiss) {
+  return [KREUZ_NAME[weiss], BE_NAME[NACH[weiss]]];
+}
+
+// Wo eine schwarze Taste liegt, vom Namen aus erklärt
+export function schwarzOrt(name) {
+  const kreuz = Object.entries(KREUZ_NAME).find(([, n]) => n === name);
+  if (kreuz) {
+    const w = kreuz[0];
+    return `Das ${name} ist die schwarze Taste rechts neben dem ${w}: Das Kreuz macht das ${w} einen Halbton höher. Dieselbe Taste heißt auch ${BE_NAME[NACH[w]]}.`;
+  }
+  const be = Object.entries(BE_NAME).find(([, n]) => n === name);
+  const w = be[0];
+  const links = Object.keys(NACH).find((x) => NACH[x] === w);
+  return `Das ${name} ist die schwarze Taste links neben dem ${w}: Das Be macht das ${w} einen Halbton tiefer. Dieselbe Taste heißt auch ${KREUZ_NAME[links]}.`;
+}
 
 export const WEISSE = 10; // Tasten auf der Klaviatur
 
@@ -39,6 +65,7 @@ export default {
   aufgaben: 8,
   stufen: {
     leicht: 'Vom Namen zur Taste',
+    mittel: 'Die schwarzen Tasten',
     schwer: 'Von der Note zur Taste',
   },
   erklaerung: [
@@ -46,9 +73,11 @@ export default {
     'Die schwarzen Tasten helfen beim Finden. Sie liegen in Gruppen zu **zwei** und zu **drei**.',
     'Das **c** liegt links neben den zwei schwarzen Tasten, das **f** links neben den drei.',
     'Jede Taste mit dem richtigen Namen zählt, egal wie hoch oder tief sie liegt. Tippst du eine Taste an, hörst du ihren Ton.',
+    'Wenn du die Vorzeichen kennst (Etappe 10): Die schwarze Taste **rechts** neben einer weißen bekommt deren Namen mit **„is“** (rechts vom f liegt das fis), die schwarze Taste **links** daneben den Namen mit **„es“** (links vom g liegt das ges, links vom e das es, links vom h das b, eine der Ausnahmen). Jede schwarze Taste hat so zwei Namen. Zwischen e und f und zwischen h und c liegt keine schwarze Taste.',
   ],
   neu(stufe, k) {
     const st = STIMMEN[k.stimme];
+    if (stufe === 'mittel') return schwarzeAufgabe(st);
     // Klaviatur in der Lage der eigenen Stimme, Beginn auf einem zufälligen Namen
     const mitte = Math.round((st.bereich[0] + st.bereich[1]) / 2);
     const startDia = mitte - 4 - Math.floor(Math.random() * 3);
@@ -77,17 +106,35 @@ export default {
   },
 };
 
-function klaviatur(el, { ziel, notenBild, notenText, reihe }, fertig) {
+// Spätblüher: eine schwarze Taste finden. Die Klaviatur zeigt c bis c (alle fünf schwarzen Tasten genau einmal)
+// mit breiteren schwarzen Tasten, damit sie sich gut antippen lassen.
+let letzteSchwarze = null;
+function schwarzeAufgabe(st) {
+  const mitte = Math.round((st.bereich[0] + st.bereich[1]) / 2);
+  const startDia = mitte - (((mitte % 7) + 7) % 7); // das c an oder unter der Mitte des Tonraums
+  let ziel;
+  do ziel = waehle(SCHWARZE);
+  while (ziel === letzteSchwarze);
+  letzteSchwarze = ziel;
+  const reihe = tasten(startDia, 8);
+  return {
+    eigene: (el, fertig) => klaviatur(el, { ziel, reihe, schwarz: true }, fertig),
+    ziel,
+    reihe,
+  };
+}
+
+function klaviatur(el, { ziel, notenBild, notenText, reihe, schwarz = false }, fertig) {
   let beantwortet = false;
   el.append(h('h2', { class: 'frage' }, notenBild ? 'Tippe auf eine Taste mit dem Namen dieser Note.' : `Tippe auf ein ${ziel}.`));
-  el.append(h('p', { class: 'frage-hinweis' }, 'Jede Taste mit diesem Namen zählt.'));
+  el.append(h('p', { class: 'frage-hinweis' }, schwarz ? 'Gesucht ist eine schwarze Taste. Ein Name mit „is“ liegt rechts neben seiner weißen Taste (fis rechts vom f), ein Name mit „es“ links daneben (ges links vom g).' : 'Jede Taste mit diesem Namen zählt.'));
   if (notenBild) {
     const karte = h('div', { class: 'noten-karte' });
     el.append(karte);
     zeichne(karte, notenBild, { breite: 150, scale: 1.9 });
   }
   // Klasse „optionen“, damit der Klick-Test die Tasten wie Antworten findet; weiße Tasten zuerst
-  const brett = h('div', { class: 'optionen klaviatur', role: 'group', 'aria-label': 'Klaviatur' });
+  const brett = h('div', { class: 'optionen klaviatur' + (schwarz ? ' mit-schwarz' : ''), role: 'group', 'aria-label': 'Klaviatur' });
   el.append(brett);
   const weisse = reihe.map((t, i) => {
     const b = h('button', { class: 'taste weiss', type: 'button', 'aria-label': `Weiße Taste ${i + 1}` }, h('span', { class: 'tasten-name' }, t.name));
@@ -98,27 +145,41 @@ function klaviatur(el, { ziel, notenBild, notenText, reihe }, fertig) {
     brett.append(b);
     return b;
   });
+  const schwarze = [];
   reihe.forEach((t, i) => {
     if (!t.schwarzDanach) return;
-    const b = h('button', { class: 'taste schwarz', type: 'button', tabindex: '-1', 'aria-hidden': 'true' });
+    const namen = schwarzeNamen(t.name);
+    const b = schwarz
+      ? h('button', { class: 'taste schwarz', type: 'button', 'aria-label': `Schwarze Taste rechts neben ${t.name}` }, h('span', { class: 'tasten-name' }, namen.join(' ')))
+      : h('button', { class: 'taste schwarz', type: 'button', tabindex: '-1', 'aria-hidden': 'true' });
     b.style.left = `${((i + 1) / reihe.length) * 100}%`;
-    // Schwarze Tasten klingen nur, sie sind keine Antwort
-    b.addEventListener('click', () => ton(t.midi + 1, jetzt() + 0.02, 0.8));
+    // Ohne den Spätblüher klingen schwarze Tasten nur, sie sind keine Antwort
+    b.addEventListener('click', () => {
+      ton(t.midi + 1, jetzt() + 0.02, 0.8);
+      if (schwarz) antwort(b, { name: null, namen });
+    });
     brett.append(b);
+    schwarze.push({ b, namen });
   });
 
   function antwort(b, t) {
     if (beantwortet) return;
     beantwortet = true;
-    const ok = t.name === ziel;
+    const ok = schwarz ? !!t.namen && t.namen.includes(ziel) : t.name === ziel;
     brett.classList.add('beantwortet');
     b.classList.add(ok ? 'richtig' : 'falsch');
     reihe.forEach((x, i) => {
-      if (x.name === ziel && weisse[i] !== b) weisse[i].classList.add('loesung');
+      if (!schwarz && x.name === ziel && weisse[i] !== b) weisse[i].classList.add('loesung');
       weisse[i].setAttribute('aria-disabled', 'true');
     });
+    if (schwarz) schwarze.forEach((x) => {
+      if (x.namen.includes(ziel) && x.b !== b) x.b.classList.add('loesung');
+      x.b.setAttribute('aria-disabled', 'true');
+    });
+    let text = null;
+    if (!ok && schwarz) text = `${t.namen ? `Du hast die schwarze Taste getippt, die ${t.namen.join(' und ')} heißt.` : `Das ${t.name} ist eine weiße Taste. Gesucht ist eine schwarze.`} ${schwarzOrt(ziel)}`;
     // Mit Notenbild liegt der Fehler meist beim Lesen: zuerst die Note erklären, dann die Taste
-    const text = ok ? null : notenText ? `${notenText} ${TASTEN_ORT[ziel]}` : `Du hast ein ${t.name} getippt. ${TASTEN_ORT[ziel]}`;
+    else if (!ok) text = notenText ? `${notenText} ${TASTEN_ORT[ziel]}` : `Du hast ein ${t.name} getippt. ${TASTEN_ORT[ziel]}`;
     fertig({ richtig: ok, text });
   }
 

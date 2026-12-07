@@ -1522,6 +1522,31 @@ a {
   background: var(--rot-hell);
   border-color: var(--rot);
 }
+/* Spätblüher „Die schwarzen Tasten“: schwarze Tasten sind Antworten, deshalb breiter und mit Namen nach der Antwort */
+.klaviatur.mit-schwarz .taste.schwarz {
+  width: 9%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0 6px;
+  color: var(--blatt);
+}
+.klaviatur.mit-schwarz .taste.schwarz .tasten-name {
+  font-size: 0.72rem;
+  line-height: 1.1;
+  text-align: center;
+  white-space: normal;
+  word-spacing: 100vw; /* je Name eine Zeile */
+}
+.taste.schwarz.richtig,
+.taste.schwarz.loesung {
+  background: var(--gruen);
+  box-shadow: 0 0 0 3px var(--gruen-hell);
+}
+.taste.schwarz.falsch {
+  background: var(--rot);
+  box-shadow: 0 0 0 3px var(--rot-hell);
+}
 /* Klaviatur nur zum Ansehen (Etappe 5) */
 .klaviatur.bild {
   display: flex;

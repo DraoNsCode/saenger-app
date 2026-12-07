@@ -56,7 +56,9 @@ function etappenBlatt(t, ti) {
   const zeile = (s, frei) => {
     const z = zeichen(s);
     // Freiwillige nach ihrem Inhalt benannt, sonst stünde derselbe Titel mehrmals untereinander (Baustein J)
-    const text = frei ? `${UEBUNGEN[s.uebung]?.stufen[s.stufe] || s.titel} (freiwillig)` : s.titel;
+    // Eine angehängte Station einer anderen Übung („an“, etwa „Deine Stimme im Satz“) mit ihrem Titel davor
+    const inhaltName = UEBUNGEN[s.uebung]?.stufen[s.stufe] || s.titel;
+    const text = frei ? `${s.an ? `${s.titel}: ${inhaltName}` : inhaltName} (freiwillig)` : s.titel;
     const inhalt = [h('span', { class: `gb-zeichen ${z}`, 'aria-hidden': 'true' }, z === 'geschafft' ? '✓' : ''), h('span', {}, text)];
     if (pflege.stationen.has(s.id)) inhalt.push(h('span', { class: 'gb-pflege', role: 'img', 'aria-label': 'zum Wiederholen' }, icon('giesskanne', 20)));
     return h('li', { class: frei ? 'frei' : '' }, stationOffen(s.id) ? h('a', { href: `#/station/${s.id}`, onclick: () => zu() }, ...inhalt) : h('span', { class: 'gb-zeile-zu' }, ...inhalt));

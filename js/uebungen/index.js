@@ -29,6 +29,7 @@ import punktierung from './punktierung.js';
 import zweiSchlaege from './zwei-schlaege.js';
 import punktHoeren from './punkt-hoeren.js';
 import { durMoll, dreiklang, einsatzton } from './zusammenklang.js';
+import stimmeImSatz from './stimme-im-satz.js';
 import { vorzeichen, tonart } from './vorzeichen.js';
 import { synkope, schlagGruppen } from './rhythmus-fein.js';
 
@@ -68,6 +69,7 @@ export const UEBUNGEN = Object.fromEntries(
     dreiklang,
     durMoll,
     einsatzton,
+    stimmeImSatz,
     vorzeichen,
     tonart,
     synkope,
