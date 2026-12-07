@@ -86,7 +86,7 @@
   },
   {
    "thema": "punktierung",
-   "platzhalter": "08",
+   "ordner": "laubengang",
    "ort": "Laubengang mit Rosen",
    "uebergang": {
     "ueber": 40,
@@ -99,7 +99,7 @@
   },
   {
    "thema": "zusammenklang",
-   "platzhalter": "09",
+   "ordner": "kreuzgang",
    "ort": "Kreuzgang",
    "uebergang": {
     "ueber": 40,

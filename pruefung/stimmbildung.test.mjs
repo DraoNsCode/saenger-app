@@ -20,7 +20,8 @@ const ARTEN = new Set(['keine', 'klicks', 'ton', 'muster', 'halteton', 'anfangst
 const themen = new Set(THEMEN.map((t) => t.id));
 
 test('inhalt/stimmbildung.md ist aus js/ueben/stimmbildung.js erzeugt (sonst: node pruefung/stimmbildung-md.mjs)', () => {
-  const datei = readFileSync(new URL('../inhalt/stimmbildung.md', import.meta.url), 'utf8');
+  // Zeilenenden angleichen: unter Windows checkt Git die Datei mit CRLF aus
+  const datei = readFileSync(new URL('../inhalt/stimmbildung.md', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   assert.equal(datei, stimmbildungMarkdown());
 });
 

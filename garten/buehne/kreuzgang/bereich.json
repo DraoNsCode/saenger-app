@@ -1,0 +1,159 @@
+{
+ "_hinweis": "Bereich 9 nach der Leitidee (OPTIK.md, Steckbrief „Kreuzgang“), Phase 4. Vorläufig (Claude, 07.12.2026): frisch kommt je Beet aus dem frischen Probebild des Steckbriefs (garten/entwurf/steckbrief/09-frisch), weil die Bildbearbeitung nicht erreichbar war. Eine junge Stufe fehlt noch, die Beete springen von frisch auf voll. voll.webp ist unverändert garten/entwurf/steckbrief/09-voll. Der Weg sind helle Steinplatten, deshalb weg.sand und weg.spalte.",
+ "id": "kreuzgang",
+ "nr": 9,
+ "titel": "Zusammenklang",
+ "ort": "Kreuzgang",
+ "groesse": [
+  1024,
+  1536
+ ],
+ "grund": "frisch.webp",
+ "weg": {
+  "stationenY": [
+   1330,
+   1000,
+   640,
+   470
+  ],
+  "suchenAb": 420,
+  "spalte": [
+   420,
+   620
+  ],
+  "sand": {
+   "r": [
+    215,
+    250
+   ],
+   "g": [
+    195,
+    240
+   ],
+   "b": [
+    150,
+    215
+   ],
+   "rg": [
+    0,
+    40
+   ]
+  }
+ },
+ "stationen": [
+  "zk-dreiklang",
+  "zk-durmoll",
+  "zk-einsatz",
+  "zk-abschluss"
+ ],
+ "steine": [
+  "trittstein-1",
+  "trittstein-2",
+  "trittstein-3"
+ ],
+ "beete": [
+  {
+   "station": "zk-dreiklang",
+   "freiwillig": [
+    "zk-dreiklang-toene"
+   ],
+   "name": "Madonnenlilien",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     0,
+     870
+    ],
+    [
+     415,
+     870
+    ],
+    [
+     415,
+     1435
+    ],
+    [
+     0,
+     1435
+    ]
+   ]
+  },
+  {
+   "station": "zk-durmoll",
+   "freiwillig": [
+    "zk-durmoll-zusammen"
+   ],
+   "name": "Weiße Rosen",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     600,
+     870
+    ],
+    [
+     1024,
+     870
+    ],
+    [
+     1024,
+     1435
+    ],
+    [
+     600,
+     1435
+    ]
+   ]
+  },
+  {
+   "station": "zk-einsatz",
+   "freiwillig": [
+    "zk-einsatz-oktave",
+    "zk-singen"
+   ],
+   "name": "Rittersporn",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     45,
+     435
+    ],
+    [
+     450,
+     435
+    ],
+    [
+     450,
+     805
+    ],
+    [
+     45,
+     805
+    ]
+   ]
+  },
+  {
+   "station": "zk-abschluss",
+   "freiwillig": [],
+   "name": "Zusammenklang aus Lilien, Rosen und Rittersporn",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     570,
+     435
+    ],
+    [
+     1020,
+     435
+    ],
+    [
+     1020,
+     805
+    ],
+    [
+     570,
+     805
+    ]
+   ]
+  }
+ ]
+}

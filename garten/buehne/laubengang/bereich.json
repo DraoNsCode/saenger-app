@@ -1,0 +1,154 @@
+{
+ "_hinweis": "Bereich 8 nach der Leitidee (OPTIK.md, Steckbrief „Laubengang mit Rosen“), Phase 4. Vorläufig (Claude, 07.12.2026): frisch kommt je Beet aus dem frischen Probebild des Steckbriefs (garten/entwurf/steckbrief/08-frisch), weil die Bildbearbeitung nicht erreichbar war. Eine junge Stufe fehlt noch, die Beete springen von frisch auf voll. voll.webp ist unverändert garten/entwurf/steckbrief/08-voll. Der Weg sind Ziegel, deshalb weg.sand.",
+ "id": "laubengang",
+ "nr": 8,
+ "titel": "Punktierung und Haltebogen",
+ "ort": "Laubengang mit Rosen",
+ "groesse": [
+  1024,
+  1536
+ ],
+ "grund": "frisch.webp",
+ "weg": {
+  "stationenY": [
+   1330,
+   820,
+   600,
+   442
+  ],
+  "suchenAb": 300,
+  "sand": {
+   "r": [
+    195,
+    245
+   ],
+   "g": [
+    130,
+    190
+   ],
+   "b": [
+    100,
+    155
+   ],
+   "rg": [
+    35,
+    85
+   ]
+  }
+ },
+ "stationen": [
+  "pk-punkt",
+  "pk-schlaege",
+  "pk-hoeren",
+  "pk-abschluss"
+ ],
+ "steine": [
+  "trittstein-1",
+  "trittstein-2",
+  "trittstein-3"
+ ],
+ "beete": [
+  {
+   "station": "pk-punkt",
+   "freiwillig": [
+    "pk-punkt-zaehlen"
+   ],
+   "name": "Rosenbogen",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     200,
+     950
+    ],
+    [
+     840,
+     950
+    ],
+    [
+     840,
+     1450
+    ],
+    [
+     200,
+     1450
+    ]
+   ]
+  },
+  {
+   "station": "pk-schlaege",
+   "freiwillig": [
+    "pk-schlaege-note"
+   ],
+   "name": "Fingerhut",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     50,
+     630
+    ],
+    [
+     385,
+     630
+    ],
+    [
+     385,
+     995
+    ],
+    [
+     50,
+     995
+    ]
+   ]
+  },
+  {
+   "station": "pk-hoeren",
+   "freiwillig": [
+    "pk-hoeren-bogen"
+   ],
+   "name": "Pfingstrosen",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     620,
+     465
+    ],
+    [
+     965,
+     465
+    ],
+    [
+     965,
+     735
+    ],
+    [
+     620,
+     735
+    ]
+   ]
+  },
+  {
+   "station": "pk-abschluss",
+   "freiwillig": [],
+   "name": "Glyzinie an der Laube",
+   "voll": "voll.webp",
+   "zone": [
+    [
+     225,
+     65
+    ],
+    [
+     795,
+     65
+    ],
+    [
+     795,
+     495
+    ],
+    [
+     225,
+     495
+    ]
+   ]
+  }
+ ]
+}

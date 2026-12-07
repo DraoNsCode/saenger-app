@@ -504,6 +504,18 @@ Daniels „Prüfe selbst“ ist als Annahme eingetragen, nicht als Entscheidung.
 - **Übergang zum Kräutergarten:** Über dessen Buchshecke ist nur etwa 30 Pixel Wiese frei, also 32 Pixel Überlappung. In der Heckenlücke wuchs Wiese, der Weg hatte dort eine Lücke. Jetzt führt der Kies des Kräutergartens durch die Lücke bis an den Bildrand (nur dieses Stück eingepasst, in `frisch.webp` und `voll.webp` des Kräutergartens) und trifft dort den rotbraunen Erdweg.
 - **Bleibt so:** Die Spannschnüre am kahlen Himbeerspalier sind nur im frischen Zustand zu sehen.
 
+**Bereich 5 bis 7** (Terrassen, Heckenlabyrinth, Teich, 04.12.2026, Claude selbstständig auf „erst alle Etappen zusammenfügen“): wie Bereich 4, das Probebild ist unverändert der volle Garten. Was je Bereich besonders war, steht im `_hinweis` seiner `bereich.json`.
+
+- **Terrassen:** Jede Station hat ein Terrassenpaar links und rechts der Treppe (eine Zone aus zwei Flächen). Die KI verwechselte beim Abzählen die Terrassen, die oberen sind deshalb aus Ausschnitten je Seite bearbeitet (`garten/entwurf/ausschnitt/05-*.webp`). Der Weg ist die Sandsteintreppe.
+- **Heckenlabyrinth:** Die drei Formschnittkugeln: Hof leer gemalt, dann die Kugeln aus dem Probebild verkleinert eingesetzt, damit es genau drei an denselben Stellen bleiben. Der Weg ist weißer Kies wie die Höfe (`weg.spalte`).
+- **Teich:** Seerosen, Iris mit Spiegelbild und Weide aus dem ganzen Bild. Der Weg sind graue Trittsteine. Oben endet er im Rasen, der Ziegelweg des Laubengangs beginnt darüber.
+
+**Bereich 8 und 9, vorläufig** (Laubengang, Kreuzgang, 07.12.2026, Claudes Wahl, ENTSCHEIDUNGEN.md „Selbstständig weiter“): Die Bildbearbeitung war nicht erreichbar. Die frischen Probebilder aus dem Steckbrief (`garten/entwurf/steckbrief/08-frisch`, `09-frisch`) sind aber fast gleich aufgebaut wie die vollen. Deshalb kommt frisch je Beet aus ihnen, eingepasst wie sonst. Eine junge Stufe fehlt: Ein Beet springt von frisch auf voll. Beim Kreuzgang ohne Erdabgleich, weil der die Erde grünlich färbte.
+
+- Geprüft im Browser, am Anfang und mit allem geschafft. Der Abschluss-Stein des Laubengangs lag im dunklen Schatten der Laube, jetzt am hellen Eingang (`weg.stationenY`).
+- Übergänge mit den bisherigen Werten (40 Pixel, Blende 10 bis 34): Der Ziegelweg endet weich im Rasen über dem Teich, das Pflaster des Kreuzgangs im Rasen über der Laube. Über dem Dach des Kreuzgangs liegt noch das Probebild des Schattengartens. Diese Naht wird erst mit Bereich 10 ordentlich.
+- Für 10 und 11 taugen die frischen Probebilder nicht: Im Schattengarten blieben die Hortensien voll und alles lag versetzt, der Weinberg ist ganz anders aufgebaut. Sie warten auf die Bildbearbeitung, ebenso die junge Stufe von 8 und 9.
+
 ## Wie es weitergeht (Vorschlag)
 
-Für die ganze App ist B gewählt und beschrieben, Daniel: „Passt, weiter.“ Die Abzeichen sind als Gartenscheune gewählt und in Worten beschrieben. Daniel zu „Abzeichen in Worten“: „Passt, weiter.“ Damit ist Phase 3 beschrieben. Phase 4 hat mit der Stichprobe begonnen, Daniel hat ihre zweite Fassung angenommen („Ja, weiter“). Bereich 2 bis 4 und ihre Übergänge liegen vor (oben, „Bereich für Bereich“). Danach: Bereich 5 bis 11, Kapelle, Fundstücke und die Ansichten der App.
+Für die ganze App ist B gewählt und beschrieben, Daniel: „Passt, weiter.“ Die Abzeichen sind als Gartenscheune gewählt und in Worten beschrieben. Daniel zu „Abzeichen in Worten“: „Passt, weiter.“ Damit ist Phase 3 beschrieben. Phase 4 hat mit der Stichprobe begonnen, Daniel hat ihre zweite Fassung angenommen („Ja, weiter“). Bereich 2 bis 7 und ihre Übergänge liegen vor, 8 und 9 vorläufig ohne junge Stufe (oben, „Bereich für Bereich“). Die Fundstücke und die Ansichten der App sind eingebaut (07.12.2026). Danach: Bereich 10, 11, die Kapelle, die junge Stufe von 8 und 9 und gemalte Nähte zwischen den Bereichen.
