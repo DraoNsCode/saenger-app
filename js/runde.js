@@ -5,13 +5,38 @@ import { audio, stopAlles } from './klang.js';
 import { UEBUNGEN } from './uebungen/index.js';
 import { zustand, aendere, ergebnisErfassen, naechsteStation, stationSichtbar } from './speicher.js';
 import { neueAbzeichen } from './abzeichen.js';
-import { noetigeRichtige, STUFEN_NAME, thema, station, freiwilligeZu } from './lernweg.js';
+import { noetigeRichtige, STUFEN_NAME, thema, station, freiwilligeZu, noetigeStationVon } from './lernweg.js';
+import { beetAusschnitt } from '../garten/garten.js';
 import { medaille } from './medaille.js';
 
 const LOB = ['Richtig.', 'Genau.', 'Stimmt.', 'Gut gemacht.'];
 
 function waehleAus(liste) {
   return liste[Math.floor(Math.random() * liste.length)];
+}
+
+// Station geschafft: das Beet der Station im Garten als runder Ausschnitt über der Zahl, dazu ein Satz (Farbwelt B,
+// OPTIK.md „Stichprobe“, 07.12.2026). Bei einer freiwilligen Station ist es das Beet ihrer nötigen Station.
+function beetZeigen(el, stationId) {
+  const s = station(stationId);
+  if (!s) return;
+  const noetig = s.freiwillig ? noetigeStationVon(s) : s;
+  if (!noetig) return;
+  const geschafft = new Set(Object.entries(zustand().stationen || {}).filter(([, v]) => v && v.geschafft).map(([k]) => k));
+  beetAusschnitt(new URL('../', import.meta.url).href, s.themaId, noetig.id, geschafft, 150)
+    .then((b) => {
+      if (!b || !el.isConnected) return;
+      el.classList.add('mit-beet');
+      el.style.setProperty('--beet', `url("${b.bild}")`);
+      el.style.setProperty('--beet-lage', b.lage);
+      el.style.setProperty('--beet-groesse', b.groesse);
+      const satz =
+        b.stufe === 2
+          ? `Im Garten ist dein Beet jetzt voll: ${b.name}.`
+          : `Im Garten treibt dein Beet aus: ${b.name}. Voll wird es, wenn du diese Übung auch schwerer schaffst.`;
+      el.querySelector('.runde-titel').after(h('p', { class: 'beet-satz' }, satz));
+    })
+    .catch(() => {});
 }
 
 // Erklärung einer Übung (für das Blatt und vor der ersten Runde)
@@ -272,6 +297,7 @@ export function starteRunde(wurzel, opt) {
     );
     window.scrollTo({ top: 0 });
     seite.querySelector('.knopf.haupt').focus({ preventScroll: true });
+    if (geschafft && stationId) beetZeigen(seite.querySelector('.ergebnis'), stationId);
   }
 
   // Vor der ersten Runde einer Übung: kurz erklären

@@ -1,6 +1,8 @@
 /* Choristen-App – Gestaltung
-   Erster Vorschlag von Claude: Farben angelehnt an das Chorliederbuch (Marineblau und Gold), Schrift für gute Lesbarkeit.
-   Die Optik ist nicht festgelegt: Sie wird nach der Geschichte des Weges (Klostergarten) neu gesucht (ENTSCHEIDUNGEN.md). */
+   Farbwelt B „Garten als Farbwelt“ (Daniel, 01.12.2026, ENTSCHEIDUNGEN.md; Regeln in OPTIK.md, „Richtung B in Worten“),
+   eingebaut am 07.12.2026: Papier, Farben und Überschriften aus dem gemalten Bilderbuch, ein gemalter Streifen aus dem
+   Garten über den Seiten (garten/streifen/, gesetzt in js/app.js). Übungen und Noten bleiben auf ruhigem Grund.
+   Schrift für gute Lesbarkeit: Atkinson Hyperlegible, Überschriften in EB Garamond. */
 
 @font-face {
   font-family: 'Atkinson Hyperlegible';
@@ -43,20 +45,21 @@
 }
 
 :root {
-  --papier: #edf0f5;
-  --blatt: #ffffff;
-  --tinte: #15233f;
-  --tinte-2: #4b5a78;
-  --tinte-3: #7b87a0;
-  --linie: #cdd4e0;
-  --zeile: #94a2bb;
-  --gold: #d4af37;
-  --gold-tief: #9c7a12;
-  --gruen: #2d7a57;
-  --gruen-hell: #e2f2ea;
-  --rot: #b03a35;
-  --rot-hell: #f9e5e3;
-  --schatten: 0 1px 2px rgba(21, 35, 63, 0.08), 0 4px 14px rgba(21, 35, 63, 0.06);
+  --papier: #eef0e5;
+  --blatt: #fbfbf5;
+  --tinte: #262b1e; /* 12,6 : 1 auf Papier */
+  --tinte-2: #545c45; /* 6,1 : 1 */
+  --tinte-3: #666d58; /* 4,7 : 1 */
+  --linie: #d6dbc6;
+  --zeile: #9fa78c;
+  --gold: #97701f; /* Ocker, Fokusrahmen, 3,9 : 1 */
+  --gold-tief: #8a6416;
+  --gruen: #4a7a2e;
+  --gruen-hell: #e5eed8;
+  --rot: #a3472f;
+  --rot-hell: #f5e2d8;
+  --moos: #3f5a2a; /* Hauptknöpfe und gefüllte Flächen, Weiß darauf 7,8 : 1 */
+  --schatten: 0 1px 2px rgba(38, 43, 30, 0.08), 0 4px 14px rgba(38, 43, 30, 0.07);
   --rad: 14px;
   --schrift: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --titel: 'EB Garamond', Georgia, 'Times New Roman', serif;
@@ -180,7 +183,7 @@ a {
   color: #fff;
 }
 .knopf.haupt:hover {
-  background: #22345a;
+  background: #33491f;
 }
 .knopf.zweit {
   border-color: var(--linie);
@@ -202,7 +205,7 @@ a {
 .knopf.warnung-text {
   background: transparent;
   color: var(--rot);
-  border-color: #e7c3bf;
+  border-color: #e6c6b8;
 }
 .knopf.breit {
   width: 100%;
@@ -220,7 +223,7 @@ a {
   cursor: pointer;
 }
 .icon-knopf:hover {
-  background: rgba(21, 35, 63, 0.07);
+  background: rgba(38, 43, 30, 0.07);
 }
 .text-knopf {
   background: none;
@@ -338,7 +341,7 @@ a {
   color: #fff;
 }
 .etappe-karte.ziel .etappe-kurz {
-  color: #d5dbe7;
+  color: #dfe5cf;
 }
 .etappe-nr {
   margin: 0;
@@ -391,7 +394,7 @@ a {
 }
 .station .kopf {
   fill: var(--papier);
-  stroke: #a9b4c8;
+  stroke: #aab295;
   stroke-width: 2;
 }
 .station.geschafft .kopf {
@@ -453,7 +456,7 @@ a {
   bottom: calc(var(--reiter-hoehe) + env(safe-area-inset-bottom));
   z-index: 15;
   padding: 18px 18px 12px;
-  background: linear-gradient(to top, var(--papier) 62%, rgba(237, 240, 245, 0));
+  background: linear-gradient(to top, var(--papier) 62%, rgba(238, 240, 229, 0));
   pointer-events: none;
 }
 .weiter-leiste .knopf {
@@ -461,7 +464,7 @@ a {
   max-width: 564px;
   margin: 0 auto;
   pointer-events: auto;
-  box-shadow: 0 6px 18px rgba(21, 35, 63, 0.18);
+  box-shadow: 0 6px 18px rgba(38, 43, 30, 0.18);
 }
 
 /* Blatt von unten */
@@ -472,14 +475,14 @@ a {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: rgba(21, 35, 63, 0);
+  background: rgba(38, 43, 30, 0);
   transition: background 0.18s;
 }
 .blatt-huelle.auf {
-  background: rgba(21, 35, 63, 0.38);
+  background: rgba(38, 43, 30, 0.38);
 }
 .blatt-huelle.zu {
-  background: rgba(21, 35, 63, 0);
+  background: rgba(38, 43, 30, 0);
 }
 .blatt {
   width: 100%;
@@ -664,7 +667,7 @@ a {
   width: 14px;
   height: 10px;
   border-radius: 50%;
-  border: 2px solid #a9b4c8;
+  border: 2px solid #aab295;
   transform: rotate(-24deg);
 }
 .fp.jetzt {
@@ -689,7 +692,7 @@ a {
   margin-left: 0.6em;
   padding: 1px 9px;
   border-radius: 999px;
-  background: rgba(21, 35, 63, 0.07);
+  background: rgba(38, 43, 30, 0.07);
   font-size: 0.8rem;
 }
 .runde-stufe:empty {
@@ -791,7 +794,7 @@ a {
   padding: 14px 18px calc(14px + env(safe-area-inset-bottom));
   border-top: 3px solid var(--linie);
   background: var(--blatt);
-  box-shadow: 0 -6px 20px rgba(21, 35, 63, 0.08);
+  box-shadow: 0 -6px 20px rgba(38, 43, 30, 0.08);
   animation: hoch 0.18s ease-out;
 }
 .runde-fuss[hidden] {
@@ -869,7 +872,7 @@ a {
   color: #fff;
 }
 .tipp-flaeche.gedrueckt small {
-  color: #c9d1e0;
+  color: #d9e2c9;
 }
 .schlag-punkte {
   display: flex;
@@ -881,7 +884,7 @@ a {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #d7dde7;
+  background: #d8ddc8;
 }
 .schlag-punkt.an {
   background: var(--gold);
@@ -1134,7 +1137,7 @@ a {
   margin-top: 4px;
   overflow: hidden;
   border-radius: 3px;
-  background: #dde2ea;
+  background: #dde1d0;
 }
 .balken span {
   display: block;
@@ -1272,7 +1275,7 @@ a {
   border-right-width: 2px;
 }
 .taste.weiss:active {
-  background: #eef1f6;
+  background: #eef0e4;
 }
 .taste.schwarz {
   position: absolute;
@@ -1801,7 +1804,7 @@ a {
 }
 .garten-knoepfe .knopf {
   pointer-events: auto;
-  box-shadow: 0 6px 18px rgba(21, 35, 63, 0.18);
+  box-shadow: 0 6px 18px rgba(38, 43, 30, 0.18);
 }
 .garten-knoepfe .knopf.haupt {
   flex: 1;
@@ -1923,3 +1926,83 @@ a {
   color: #fff;
   font-size: 0.8rem;
 }
+
+/* Farbwelt B (07.12.2026, aus geruest/richtungen/b.css übernommen) */
+h2, .abschnitt-titel, .runde-titel, .blatt-titel, .ueben-karte h2, .stimm-knopf strong {
+  font-family: var(--titel);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+.blatt-titel, .ueben-karte h2 { font-size: 1.45rem; }
+.stimm-knopf strong { font-size: 1.35rem; }
+
+/* Hauptknöpfe und gefüllte Flächen in Moosgrün */
+.knopf.haupt, .ablauf-karte, .chip.an, .tipp-flaeche.gedrueckt, .lied-fortschritt-balken { background: var(--moos); }
+.chip.an { border-color: var(--moos); }
+.knopf.haupt:hover { background: #33491f; }
+.weiter-leiste { background: linear-gradient(to top, var(--papier) 62%, rgba(238, 240, 229, 0)); }
+.weiter-leiste .knopf, .garten-knoepfe .knopf { box-shadow: 0 6px 18px rgba(38, 43, 30, 0.2); }
+
+/* Ein gemalter Streifen aus dem Garten über den Seiten (Bild je Ansicht: js/app.js setzt --grund) */
+.seite::before {
+  content: '';
+  display: block;
+  height: 132px;
+  margin: 0 -18px -12px;
+  background: var(--grund) center / cover;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+.seite .seiten-kopf, .seite-start .start-titel { padding-top: 0; }
+.seite-start { padding-top: 0; }
+.seite-start::before { height: 170px; }
+html[data-streifen='aus'] .seite::before,
+.seite-garten::before { display: none; }
+html[data-streifen='aus'] .seite .seiten-kopf,
+.seite-garten .seiten-kopf { padding-top: 28px; }
+
+/* In der Runde nur ein schmaler Streifen oben, die Aufgabe bleibt ruhig */
+.runde::before {
+  content: '';
+  display: block;
+  height: 44px;
+  margin: 0 -18px -14px;
+  background: var(--grund) center 62% / cover;
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+  mask-image: linear-gradient(to bottom, #000 40%, transparent);
+}
+html[data-streifen='aus'] .runde::before { display: none; }
+.runde-kopf { background: var(--papier); }
+
+/* Station geschafft: das Beet der Station, gemalt, als runder Ausschnitt (--beet und --beet-lage setzt js/runde.js) */
+.ergebnis.geschafft.mit-beet::before {
+  content: '';
+  display: block;
+  width: 150px;
+  height: 150px;
+  margin: 4px auto 6px;
+  border-radius: 50%;
+  border: 4px solid var(--blatt);
+  box-shadow: var(--schatten);
+  background: var(--beet) var(--beet-lage, center) / var(--beet-groesse, cover) no-repeat;
+}
+.ergebnis.mit-beet { padding-top: 24px; }
+.beet-satz {
+  max-width: 26em;
+  margin: 0 auto 14px;
+  font-family: var(--titel);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--tinte-2);
+}
+.fp.gut { background: var(--moos); border-color: var(--moos); }
+
+/* Karten wie leicht getöntes Zeichenpapier */
+.ueben-karte, .noten-karte, .stimm-knopf, .option { background: var(--blatt); border-color: var(--linie); }
+.runde-fuss.ist-richtig { background: #f1f6e9; }
+.runde-fuss.ist-falsch { background: #fbefe8; }
+
+/* Reiterleiste auf Papier, der gewählte Reiter in Moosgrün */
+.reiter { background: var(--blatt); border-top-color: var(--linie); }
+.reiter a[aria-current='page'] { color: var(--moos); }
+.reiter a[aria-current='page']::before { background: var(--moos); }

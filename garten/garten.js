@@ -53,3 +53,33 @@ export function zeichneBereich(bu, geschafft, meta, breite, dpr) {
   }
   return bild;
 }
+
+// Ausschnitt des Beets einer nötigen Station für die Ansicht „Station geschafft“: Bild, Lage und Größe als CSS-Werte
+// für einen runden Ausschnitt von kreis Pixeln, dazu Name und Stufe des Beets (1 jung, 2 voll). null, wenn der Bereich
+// noch nicht gemalt ist.
+export async function beetAusschnitt(basis, themaId, stationId, geschafft, kreis) {
+  const meta = (await ladeGarten(basis)).find((b) => b.thema === themaId);
+  if (!meta || !meta.ordner) return null;
+  const ordner = basis + 'garten/buehne/' + meta.ordner + '/';
+  const daten = await (await fetch(ordner + 'bereich.json')).json();
+  const beet = daten.beete.find((x) => x.station === stationId);
+  if (!beet) return null;
+  const voll = !beet.jung || beet.freiwillig.every((id) => geschafft.has(id));
+  const datei = voll ? beet.voll : beet.jung;
+  const bild = await lade(ordner + datei);
+  const lage = !voll && beet.jungLage ? beet.jungLage : [0, 0];
+  const flaechen = Array.isArray(beet.zone[0][0]) ? beet.zone : [beet.zone];
+  const xs = flaechen.flat().map((p) => p[0]), ys = flaechen.flat().map((p) => p[1]);
+  // bei zwei Flächen (Terrassen) die erste, sonst würde der Kreis die Treppe dazwischen zeigen
+  const f0 = flaechen[0], fx = f0.map((p) => p[0]), fy = f0.map((p) => p[1]);
+  const [x0, x1, y0, y1] = flaechen.length > 1 ? [Math.min(...fx), Math.max(...fx), Math.min(...fy), Math.max(...fy)] : [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const seite = Math.max(x1 - x0, y1 - y0) * 0.95, f = kreis / seite;
+  const cx = (x0 + x1) / 2 - lage[0], cy = (y0 + y1) / 2 - lage[1];
+  return {
+    bild: ordner + datei,
+    name: beet.name,
+    stufe: voll ? 2 : 1,
+    groesse: `${Math.round(bild.naturalWidth * f)}px auto`,
+    lage: `${Math.round(-(cx - seite / 2) * f)}px ${Math.round(-(cy - seite / 2) * f)}px`,
+  };
+}

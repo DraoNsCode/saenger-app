@@ -342,3 +342,10 @@ Chorlieder anhören und Zettel-Lieder (28.11.2026, abends):
 - **Stichprobe, zweite Fassung (01.12.2026):** Auf die Frage, ob die neue Obstwiese an das Idealbild herankommt, Daniel: „Ja, weiter.“ Der Weg der zweiten Fassung (Probebild des Steckbriefs bleibt der volle Garten, frisch und jung je Beet eingepasst, OPTIK.md, „Stichprobe“) ist damit vorläufig angenommen. Es geht mit den übrigen Bereichen weiter.
 - **Gemüsegarten und Übergang (04.12.2026):** Auf die Frage, ob Gemüsegarten und Übergang passen, Daniel: „Prüfe selbst.“ Das ist keine Entscheidung, sondern eine Annahme von Claude: Gemüsegarten und Übergang gelten nach Claudes Prüfung an den Prüfpunkten (OPTIK.md, „Bereich für Bereich“) und den Nachbesserungen als vorläufig passend. Es geht mit Bereich 3 weiter. Was Daniel später auffällt, geht vor.
 - **Weiter mit Bereich 3 (04.12.2026):** Auf die Frage, ob es mit Bereich 3 weitergeht, wieder Daniel: „Prüfe selbst.“ Annahme von Claude, keine Entscheidung: Claude macht Bereich für Bereich weiter, prüft jeden selbst an den Prüfpunkten und bessert nach, bevor Daniel ihn sieht. Was Daniel auffällt, geht vor.
+
+## Selbstständig weiter (07.12.2026)
+
+- Daniel: „Fahre fort mit der Entwicklung der App. Tue das selbstständig, bis das Wochenlimit aufgebraucht ist. […] An diesem Punkt habe ich alle kritischen Weichen für die App gestellt. Du kannst deswegen alles verändern, auch Punkte, die unter Entscheidungen feststehen.“ Claude entwickelt seitdem ohne Rückfrage weiter und darf Einträge dieser Datei ändern. Was Claude dabei anders macht als hier festgehalten, steht als „Claudes Wahl“ mit Datum hier, damit Daniel es findet und korrigieren kann.
+- **Claudes Wahl (07.12.2026):** Der Garten ersetzt die Notenzeile auf `#/weg`, auch bevor alle Bereiche gemalt sind. Für noch nicht fertige Bereiche steht vorläufig das Probebild aus dem Steckbrief da. Die Notenzeile bleibt unter `#/notenzeile`.
+- **Claudes Wahl (07.12.2026):** Die Farbwelt B ist in die App eingebaut (Regeln aus OPTIK.md, „Richtung B in Worten“, von Daniel am 01.12.2026 angenommen). Nach einer geschafften Station zeigt das Ergebnis das Beet der Station und einen Satz dazu.
+

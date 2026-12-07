@@ -1,5 +1,5 @@
 // Einstieg und Navigation (Hash-Adressen, damit GitHub Pages ohne Server-Regeln reicht)
-import { zustand, stationOffen } from './speicher.js';
+import { zustand, stationOffen, naechsteStation } from './speicher.js';
 import { station, thema, mischungsPaare } from './lernweg.js';
 import { UEBUNGEN } from './uebungen/index.js';
 import { setzeLautstaerke, stopAlles, klangFreischalten } from './klang.js';
@@ -31,6 +31,35 @@ function reiterMarkieren(name) {
   });
 }
 
+// Gemalter Streifen über den Seiten (Farbwelt B, OPTIK.md „Richtung B in Worten“): Anmelden und Start die Obstwiese,
+// Themen und Runden der Bereich ihrer Etappe, Abzeichen die Kapelle, Üben der Kräutergarten, Einstellungen keiner.
+// Die Zuordnung Etappe → Bereich steht in garten/garten.json, die Bilder in garten/streifen/.
+let gartenBereiche = null;
+let streifenWahl = null;
+fetch('garten/garten.json')
+  .then((r) => r.json())
+  .then((d) => {
+    gartenBereiche = d.bereiche;
+    setzeStreifen(streifenWahl);
+  })
+  .catch(() => {});
+function setzeStreifen(wahl) {
+  streifenWahl = wahl;
+  const wurzel = document.documentElement;
+  if (!wahl) {
+    wurzel.dataset.streifen = 'aus';
+    return;
+  }
+  let key = wahl.bild;
+  if (wahl.thema) {
+    const b = gartenBereiche && gartenBereiche.find((x) => x.thema === wahl.thema);
+    key = b ? b.ordner || b.platzhalter : 'obstwiese';
+  }
+  delete wurzel.dataset.streifen;
+  // als volle Adresse: url() in einer CSS-Variablen löst der Browser sonst gegen css/ auf
+  wurzel.style.setProperty('--grund', `url("${new URL(`garten/streifen/${key}.webp`, document.baseURI).href}")`);
+}
+
 function seite(titel, reiter, inRunde = false) {
   document.title = titel ? `${titel} – Choristen-App` : 'Choristen-App';
   document.body.classList.toggle('in-runde', inRunde);
@@ -49,6 +78,7 @@ function zeige() {
   // Ohne Anmeldung keine App (Daniel, 27.11.2026: „Die App an sich soll ja über Konten laufen“)
   if (!angemeldetAls()) {
     seite('Anmelden', '', true);
+    setzeStreifen({ bild: 'obstwiese' });
     zeigeAnmeldung(inhalt, async () => {
       await starteAbgleich();
       setzeLautstaerke(zustand().einstellungen.lautstaerke);
@@ -60,6 +90,7 @@ function zeige() {
 
   if (!zustand().stimme) {
     seite('', '', true);
+    setzeStreifen({ bild: 'obstwiese' });
     zeigeStart(inhalt);
     return;
   }
@@ -69,30 +100,37 @@ function zeige() {
     case 'weg':
       // Der Garten ersetzt die Notenzeile (Phase 4, 07.12.2026). Die Notenzeile bleibt unter #/notenzeile erreichbar.
       seite('Weg', 'weg');
+      setzeStreifen(null);
       aufraeumen = zeigeGarten(inhalt);
       break;
     case 'notenzeile':
       seite('Weg', 'weg');
+      setzeStreifen(null);
       zeigeWeg(inhalt);
       break;
     case 'themen':
       seite('Themen', 'themen');
+      setzeStreifen({ thema: naechsteStation()?.themaId || 'notenbild' });
       zeigeThemen(inhalt);
       break;
     case 'thema':
       seite(thema(a)?.titel || 'Thema', 'themen');
+      setzeStreifen({ thema: a });
       zeigeThema(inhalt, a);
       break;
     case 'abzeichen':
       seite('Abzeichen', 'abzeichen');
+      setzeStreifen({ bild: '12b' });
       zeigeAbzeichen(inhalt);
       break;
     case 'ueben':
       seite(seitenTitel(a, b) || 'Üben', 'ueben');
+      setzeStreifen({ bild: 'kraeutergarten' });
       aufraeumen = zeigeUeben(inhalt, a, b) || null;
       break;
     case 'einstellungen':
       seite('Einstellungen', 'weg');
+      setzeStreifen(null);
       zeigeEinstellungen(inhalt);
       break;
     case 'station': {
@@ -102,6 +140,7 @@ function zeige() {
         return;
       }
       seite(s.titel, 'weg', true);
+      setzeStreifen({ thema: s.themaId });
       aufraeumen = starteRunde(inhalt, {
         titel: s.titel,
         themaId: s.themaId,
@@ -122,6 +161,7 @@ function zeige() {
       }
       const rundenTitel = (b === 'mittel' && u.singTitel) || u.titel;
       seite(rundenTitel, 'themen', true);
+      setzeStreifen({ thema: u.themaId });
       aufraeumen = starteRunde(inhalt, {
         titel: rundenTitel,
         themaId: u.themaId,
@@ -138,6 +178,7 @@ function zeige() {
         return;
       }
       seite(t.titel, 'themen', true);
+      setzeStreifen({ thema: t.id });
       aufraeumen = starteRunde(inhalt, {
         titel: `Gemischt: ${t.titel}`,
         themaId: t.id,
