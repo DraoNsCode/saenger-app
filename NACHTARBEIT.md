@@ -20,7 +20,7 @@ Zum Ausprobieren ohne den ganzen Weg: im Reiter „Themen“ nach geschaffter Et
 ## Nicht umgesetzt
 
 - **Merklieder (Baustein H):** Welche Liedanfänge die Sänger wirklich kennen, kann ich nicht beurteilen. Sag mir fünf bis acht Lieder, die alle kennen, dann baue ich sie ein.
-- **Kontingent:** Die restlichen 30 % des Wochenkontingents ließen sich nicht ganz nutzen. Das 5-Stunden-Limit des Pro-Tarifs bremst früher (etwa 3 % des Wochenkontingents je 20 % des 5-Stunden-Fensters).
+- **Kontingent:** Die restlichen 30 % des Wochenkontingents ließen sich nicht ganz nutzen. In der Nacht stieg es von 70 % auf 81 %, dann war das 5-Stunden-Fenster des Pro-Tarifs voll (96 %). Es bremst viel früher, und das Wochenkontingent setzt sich zurück, bevor das Fenster wieder frei ist. Deshalb blieben W3 und W7 offen.
 
 ## Unabhängige Bewertung (08.12.2026)
 
