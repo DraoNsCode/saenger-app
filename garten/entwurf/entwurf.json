@@ -671,5 +671,45 @@
     "eingabe": "Only change the big cherry tree at the top right, right of the path: it is bare now, as in late winter, only brown branches, no leaves and no cherries, and the basket of cherries on the grass is gone. The wooden ladder leaning against the tree stays. Keep everything else in the picture exactly the same, including the white picket fence, the gate, the raspberry trellis, the currant bush, the blueberry bushes, the strawberry beds, the path, the soft muted colors and the gouache painting style."
    }
   }
+ },
+ "naehte": {
+  "_hinweis": "Übergänge zwischen den Bereichen (Claudes Wahl, 07.12.2026). Nachgemalte Wege: Bearbeitung des vollen Bilds, davon nur das Vieleck mit garten/werkstatt/flicken.py in frisch und voll übernommen. Kanten mit garten/werkstatt/vorne.py ohne KI. Die Vorlagen in garten/entwurf/naht/ stammen vom verworfenen Versuch mit gemalten Streifen (OPTIK.md).",
+  "teich-weg": {
+   "space": "JEYASEKHAR/QWEN_EDIT_IMAGE",
+   "seed": 42,
+   "steps": 8,
+   "guidance_scale": 1,
+   "output_size": 1536,
+   "bild": "https://raw.githubusercontent.com/DraoNsCode/saenger-app/6c0b275cd7d6e76f808ca4c76e95d3b9a1b8eef6/garten/buehne/teich/voll.webp",
+   "vieleck": "465,0 660,0 660,245 625,245 625,385 465,385",
+   "eingabe": "Only change the lawn above the pond in the upper half of the picture: add a path of five more round flat grey stepping stones lying in the grass, in a straight line from the stepping stone at the upper edge of the pond straight up to the top edge of the picture, between the weeping willow and the irises. The stones are the same size and color as the stone at the pond edge, slightly smaller further up. Keep everything else in the picture exactly the same, including the weeping willow, the irises, the pond, the water lilies, the other stepping stones, the soft muted colors and the gouache painting style."
+  },
+  "laubengang-weg": {
+   "space": "JEYASEKHAR/QWEN_EDIT_IMAGE",
+   "seed": 42,
+   "steps": 8,
+   "guidance_scale": 1,
+   "output_size": 1536,
+   "bild": "https://raw.githubusercontent.com/DraoNsCode/saenger-app/6c0b275cd7d6e76f808ca4c76e95d3b9a1b8eef6/garten/buehne/laubengang/voll.webp",
+   "vieleck": "480,0 650,0 650,100 480,100",
+   "weich": 10,
+   "eingabe": "Only change the strip of lawn above the wooden arbor with the purple wisteria at the top of the picture: add a short straight path of light beige square paving stones lying flat in the grass, from the back of the arbor straight up to the top edge of the picture, as wide as the arbor's brick floor. Keep everything else in the picture exactly the same, including the arbor, the wisteria, the benches, the brick path, the flowers, the lawn, the soft muted colors and the gouache painting style."
+  },
+  "kirschgarten-weg": {
+   "space": "JEYASEKHAR/QWEN_EDIT_IMAGE",
+   "seed": 42,
+   "steps": 8,
+   "guidance_scale": 1,
+   "output_size": 1536,
+   "bild": "https://raw.githubusercontent.com/DraoNsCode/saenger-app/6c0b275cd7d6e76f808ca4c76e95d3b9a1b8eef6/garten/buehne/kirschgarten/voll.webp",
+   "vieleck": "425,0 595,0 595,138 570,138 570,212 508,212 508,138 425,138",
+   "weich": 8,
+   "eingabe": "Only change the strip of green lawn above the white picket fence at the very top of the picture: add a straight path of flat light sandstone slabs lying in the grass, from the open wooden garden gate in the fence straight up to the top edge of the picture, a little wider than the gate. Keep everything else in the picture exactly the same, including the fence, the gate, the cherry tree, the berry bushes, the earth path, the soft muted colors and the gouache painting style."
+  },
+  "kanten": {
+   "kreuzgang": "vorne.py himmel kreuzgang frisch|voll 28 175,212,231",
+   "weinberg": "vorne.py himmel weinberg frisch 170 173,187,191 10 34 41; vorne.py himmel weinberg voll 170 180,206,220",
+   "schattengarten": "vorne.py kronen schattengarten frisch 120 (Seed 7)"
+  }
  }
 }
