@@ -30,8 +30,8 @@ Meine Einschätzung (Claudes Wahl). Die Spalte „Stand“ trägt die Sitzung na
 
 | Nr. | Vorschlag | Einschätzung | Stand |
 | --- | --- | --- | --- |
-| K1 | Zusätzliche Tipper machen eine Klopfaufgabe falsch | übernehmen | offen |
-| K2 | Gleichmäßig zu spätes Tippen erkennen und benennen, Verzögerung des Geräts ausgleichen | übernehmen. 4 von 4 bei Klopfrunden bleibt (Daniel, 19.11.2026), die Ursachen werden behoben | offen |
+| K1 | Zusätzliche Tipper machen eine Klopfaufgabe falsch | übernehmen | umgesetzt |
+| K2 | Gleichmäßig zu spätes Tippen erkennen und benennen, Verzögerung des Geräts ausgleichen | übernehmen. 4 von 4 bei Klopfrunden bleibt (Daniel, 19.11.2026), die Ursachen werden behoben | umgesetzt (ohne eigenes Einmessen) |
 | W1 | Einstellungen leichter finden | übernehmen | offen |
 | W2 | Tenor im Violinschlüssel mit 8 | Schlüssel nicht übernommen: Im Chor singt der Tenor im Bassschlüssel (deine Entscheidung). Übernommen: Leicht-Aufgaben des Tenors ohne zwei Hilfslinien | offen |
 | W3 | Rückblick nach einer misslungenen Runde | übernehmen, wenn das Kontingent reicht | offen |

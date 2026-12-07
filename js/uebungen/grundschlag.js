@@ -2,7 +2,7 @@ import { STIMMEN, midi, waehle } from '../musik.js';
 import { kopf } from '../noten.js';
 import { spieleFolge, klicks } from '../klang.js';
 import { zufallsTakt, abcMelodie, melodiePositionen, diasAusPositionen, einsaetze } from './hilfen.js';
-import { tippAufgabe, trefferText } from './tippen.js';
+import { tippAufgabe, tippText } from './tippen.js';
 
 // Stufen nach Inhalt (ENTSCHEIDUNGEN.md, 19.11.2026): „leicht“ ist die nötige Station. Sie hat lange Noten,
 // denn der Kern ist, dass der Schlag weiterläuft, auch wenn eine Note länger klingt. Nur Viertel gibt es nicht mehr.
@@ -66,10 +66,10 @@ export default {
             },
             ziele: (start) => Array.from({ length: schlaege }, (_, p) => start + (p * 60) / tempo),
             toleranz: TOLERANZ[stufe],
-            bewerte: (e) => ({
-              richtig: e.anzahl >= Math.ceil(e.treffer.length * 0.75) && e.extra <= 2,
-              text: trefferText(e, 'Schlägen'),
-            }),
+            bewerte: (e) => {
+              const richtig = e.anzahl >= Math.ceil(e.treffer.length * 0.75) && e.extra === 0;
+              return { richtig, text: tippText(e, richtig, 'Schlägen', { klick: stufe !== 'schwer' }) };
+            },
             zeige: (e, { punkte }) => {
               e.treffer.forEach((t, i) => punkte.children[i].classList.add(t ? 'treffer' : 'daneben'));
             },

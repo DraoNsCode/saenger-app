@@ -5,7 +5,7 @@ import { waehle } from '../musik.js';
 import { kopf } from '../noten.js';
 import { audio, spieleFolge, klicks } from '../klang.js';
 import { achtelTakt, abcAchtel, einsaetze } from './hilfen.js';
-import { tippAufgabe, trefferText } from './tippen.js';
+import { tippAufgabe, tippText, halteHinweis } from './tippen.js';
 
 const TEMPO = { leicht: 66, schwer: 76 };
 const TOLERANZ = { leicht: 0.13, schwer: 0.1 };
@@ -57,9 +57,13 @@ export default {
             toleranz: TOLERANZ[stufe],
             bewerte: (e) => {
               const erlaubt = e.treffer.length >= 6 ? 1 : 0;
+              const richtig = e.treffer.length - e.anzahl <= erlaubt && e.extra === 0;
               return {
-                richtig: e.treffer.length - e.anzahl <= erlaubt && e.extra <= 1,
-                text: trefferText(e, e.treffer.length === 1 ? 'Note' : 'Noten'),
+                richtig,
+                text: tippText(e, richtig, e.treffer.length === 1 ? 'Note' : 'Noten', {
+                  klick: stufe === 'leicht',
+                  hinweis: halteHinweis(e.extraZeiten, noten, e.start, sps),
+                }),
               };
             },
             zeige: (e, { notenEls }) => {

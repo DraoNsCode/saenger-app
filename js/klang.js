@@ -194,27 +194,28 @@ function leiserKlick(t) {
   merke(o);
 }
 
+// Wie viele Sekunden nach dem Berechnen kommt ein Ton aus dem Gerät? Nimmt den größeren Wert aus dem, was der
+// Zeitstempel der Ausgabe ergibt, und dem, was das Gerät selbst meldet (outputLatency, sonst baseLatency).
+// So wird die gemeldete Verzögerung sicher ausgeglichen, aber nicht doppelt.
+export function ausgabeVerzug(c, nun = performance.now()) {
+  const gemeldet = c.outputLatency || c.baseLatency || 0;
+  const ts = c.getOutputTimestamp ? c.getOutputTimestamp() : null;
+  if (!ts || !(ts.performanceTime > 0)) return gemeldet;
+  const gemessen = c.currentTime - (ts.contextTime + (nun - ts.performanceTime) / 1000);
+  return gemessen > gemeldet && gemessen < 1 ? gemessen : gemeldet;
+}
+
 // Zu welchem Zeitpunkt (Audio-Zeit) hat die Person getippt – so, wie sie den Klang gehört hat?
 export function zeitAusEreignis(ev) {
   const c = audio();
-  const wann = ev && typeof ev.timeStamp === 'number' && ev.timeStamp > 0 ? ev.timeStamp : performance.now();
-  if (c.getOutputTimestamp) {
-    const ts = c.getOutputTimestamp();
-    if (ts && ts.performanceTime > 0) {
-      return ts.contextTime + (wann - ts.performanceTime) / 1000;
-    }
-  }
-  const verzug = c.outputLatency || c.baseLatency || 0;
-  return c.currentTime - (performance.now() - wann) / 1000 - verzug;
+  const nun = performance.now();
+  const wann = ev && typeof ev.timeStamp === 'number' && ev.timeStamp > 0 ? ev.timeStamp : nun;
+  return c.currentTime - (nun - wann) / 1000 - ausgabeVerzug(c, nun);
 }
 
 // Wann (performance.now) ist eine Audio-Zeit zu hören? Für Markierungen im Notenbild.
 export function sichtbarAb(audioZeit) {
   const c = audio();
-  if (c.getOutputTimestamp) {
-    const ts = c.getOutputTimestamp();
-    if (ts && ts.performanceTime > 0) return ts.performanceTime + (audioZeit - ts.contextTime) * 1000;
-  }
-  const verzug = c.outputLatency || c.baseLatency || 0;
-  return performance.now() + (audioZeit - c.currentTime + verzug) * 1000;
+  const nun = performance.now();
+  return nun + (audioZeit - c.currentTime + ausgabeVerzug(c, nun)) * 1000;
 }
