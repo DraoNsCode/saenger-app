@@ -118,6 +118,8 @@ export function zeigeGarten(wurzel) {
       c.setAttribute('aria-hidden', 'true');
       b.el.querySelector('.gb-bild')?.remove();
       b.el.prepend(c);
+      // ab jetzt ohne grüne Platzhalterfarbe, sonst schiene sie an den Nähten durch statt des Bereichs darunter
+      b.el.classList.add('fertig');
       if (bu.platzhalter) b.el.classList.add('platzhalter');
       stationenSetzen(b, bu);
     }).catch(() => { b.gezeichnet = 0; });
@@ -183,13 +185,16 @@ export function zeigeGarten(wurzel) {
       const ti = THEMEN.findIndex((x) => x.id === meta.thema);
       return { meta, k, ti, t: ti >= 0 ? THEMEN[ti] : null, el: null, gezeichnet: 0 };
     });
+    // Wer an einer Naht vorn liegt: sonst der obere Bereich, bei uebergang.vorne = 'unten' der untere (07.12.2026)
+    const ebene = [];
+    bereiche.forEach((b, k) => { ebene[k] = k === 0 ? 100 : ebene[k - 1] + (b.meta.uebergang?.vorne === 'unten' ? -1 : 1); });
     const elemente = bereiche.slice().reverse().map((b) => {
       const ueber = (bereiche[b.k + 1]?.meta.uebergang?.ueber || 0) / BREITE;
       const name = b.meta.ziel ? 'Am Ziel: die Kapelle' : `${b.ti + 1}  ${b.t.titel}`;
       const schild = h('button', { class: 'gb-schild', type: 'button' }, name);
       if (b.t) schild.onclick = () => etappenBlatt(b.t, b.ti);
       else schild.onclick = () => gartenPlan();
-      b.el = h('div', { class: 'gb', style: `z-index:${b.k + 1};margin-top:${-ueber * 100}%` }, schild);
+      b.el = h('div', { class: 'gb', style: `z-index:${ebene[b.k]};margin-top:${-ueber * 100}%` }, schild);
       return b.el;
     });
     weg.replaceChildren(...elemente);

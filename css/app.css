@@ -1810,6 +1810,7 @@ a {
 }
 .garten-weg {
   position: relative;
+  isolation: isolate; /* eigene Ebenen der Bereiche (z-index um 100) bleiben unter Kopf und Leiste */
   margin: 8px -18px 0;
   display: flex;
   flex-direction: column;
@@ -1824,6 +1825,10 @@ a {
   width: 100%;
   aspect-ratio: 1024 / 1536;
   background: #b9c98f;
+}
+/* Gezeichnet: keine Platzhalterfarbe mehr, an den Nähten scheint der Nachbarbereich durch (07.12.2026) */
+.gb.fertig {
+  background: none;
 }
 .gb.platzhalter::after {
   content: 'Dieser Bereich wird noch gemalt';

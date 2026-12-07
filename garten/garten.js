@@ -2,7 +2,8 @@
 // Vorschlag von Claude, 07.12.2026. Genutzt von der App (js/views/garten.js) und den Probeseiten in geruest/.
 //
 // Jeder Bereich wird als eigenes Bild gezeichnet (ein riesiges Bild für den ganzen Garten wäre auf dem iPhone zu groß).
-// Der obere Bereich liegt mit seinem unteren Rand über dem darunter und blendet dort aus (uebergang). Fehlt ein Bereich
+// Der obere Bereich liegt mit seinem unteren Rand über dem darunter und blendet dort aus (uebergang). Steht oben im
+// unteren Bild etwas Hohes (Dach, Bäume, Mauer), liegt der untere vorn (uebergang.vorne = 'unten', 07.12.2026). Fehlt ein Bereich
 // noch, steht das Probebild aus seinem Steckbrief da (platzhalter), mit den Stationen auf einer Linie in der Mitte.
 import { ladeBuehne, zeichneBuehne } from './buehne.js';
 
@@ -39,7 +40,8 @@ export function zeichneBereich(bu, geschafft, meta, breite, dpr) {
     bild = zeichneBuehne(bu, geschafft, { breite, dpr, steine: true });
   }
   const u = meta.uebergang;
-  if (u && u.ueber) {
+  // vorne: 'unten' – der untere Bereich liegt vorn und ist oben selbst durchsichtig, dieser hier blendet nicht aus
+  if (u && u.ueber && u.vorne !== 'unten') {
     const f = W / BREITE, x = bild.getContext('2d');
     const hoch = Math.round(u.ueber * f), band = x.getImageData(0, H - hoch, W, hoch), d = band.data;
     const glatt = (a) => a * a * (3 - 2 * a);

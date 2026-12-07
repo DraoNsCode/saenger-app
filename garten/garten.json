@@ -1,5 +1,5 @@
 {
- "_hinweis": "Reihenfolge der Gartenbereiche von unten (Etappe 1) bis oben (Kapelle). Vorschlag von Claude, 07.12.2026 (Baustein B, Phase 4). ordner: fertiger Bereich in garten/buehne/<ordner>/. platzhalter (seit 07.12.2026 abends nicht mehr genutzt, der Code kann es noch): die App zeigt das Probebild aus dem Steckbrief (garten/entwurf/steckbrief/<platzhalter>-voll.webp) ohne wachsende Beete. ziel: der Bereich zeigt voll erst, wenn alle Etappen geschafft sind. uebergang: wie der Bereich unten über den darunter gelegt wird (ueber, blende, welle in Bildpunkten bei 1024 Breite), bis die gemalten Nähte da sind.",
+ "_hinweis": "Reihenfolge der Gartenbereiche von unten (Etappe 1) bis oben (Kapelle). Vorschlag von Claude, 07.12.2026 (Baustein B, Phase 4). ordner: fertiger Bereich in garten/buehne/<ordner>/. platzhalter (seit 07.12.2026 abends nicht mehr genutzt, der Code kann es noch): die App zeigt das Probebild aus dem Steckbrief (garten/entwurf/steckbrief/<platzhalter>-voll.webp) ohne wachsende Beete. ziel: der Bereich zeigt voll erst, wenn alle Etappen geschafft sind. uebergang: wie der Bereich unten über den darunter gelegt wird (ueber, blende, welle in Bildpunkten bei 1024 Breite). vorne: \"unten\" heißt, der untere Bereich liegt bei dieser Naht vorn, weil oben in seinem Bild etwas Hohes steht (Dach, Bäume, Mauer); sein oberer Rand ist dann im Bild selbst durchsichtig (garten/werkstatt/vorne.py), blende und welle entfallen.",
  "bereiche": [
   {
    "thema": "notenbild",
@@ -115,12 +115,8 @@
    "ordner": "schattengarten",
    "ort": "Schattengarten unter Buchen",
    "uebergang": {
-    "ueber": 40,
-    "blende": [
-     10,
-     34
-    ],
-    "welle": 7
+    "ueber": 20,
+    "vorne": "unten"
    }
   },
   {
@@ -128,12 +124,8 @@
    "ordner": "weinberg",
    "ort": "Weinberg",
    "uebergang": {
-    "ueber": 40,
-    "blende": [
-     10,
-     34
-    ],
-    "welle": 7
+    "ueber": 80,
+    "vorne": "unten"
    }
   },
   {
@@ -142,12 +134,8 @@
    "ort": "Die Kapelle",
    "ziel": true,
    "uebergang": {
-    "ueber": 40,
-    "blende": [
-     10,
-     34
-    ],
-    "welle": 7
+    "ueber": 150,
+    "vorne": "unten"
    }
   }
  ]
