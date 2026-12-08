@@ -34,11 +34,14 @@ export default {
     'In jedem Takt zählst du wieder von **1** an. Eine Halbe dauert zwei Schläge: Die nächste Note beginnt also zwei Schläge später.',
     'Pausen zählst du genauso mit.',
   ],
+  // Zählzeiten mit Abstand (BEWERTUNG.md, W7): Unter der Halben stand „1 2“ so eng, dass es wie „12“ aussah.
+  // Jetzt „1 (2)“ mit festen Leerzeichen; die Halbe bekommt im Bild ihren Platz.
   beispiel(k) {
     const d = (p) => abcTon(diaAusPos(k.stimme, p));
+    const halbe = (a) => `"_${a}\u2002(${a + 1})"`;
     return {
-      abc: kopf({ schluessel: STIMMEN[k.stimme].schluessel, takt: '4/4' }) + `"_1 2"${d(4)}2 "_3"${d(3)} "_4"${d(2)} | "_1"${d(3)} "_2"z "_3 4"${d(4)}2 |]`,
-      breite: 260,
+      abc: kopf({ schluessel: STIMMEN[k.stimme].schluessel, takt: '4/4' }) + `${halbe(1)}${d(4)}2 "_3"${d(3)} "_4"${d(2)} | "_1"${d(3)} "_2"z ${halbe(3)}${d(4)}2 |]`,
+      breite: 300,
     };
   },
   neu(stufe, k) {

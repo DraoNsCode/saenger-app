@@ -2,7 +2,7 @@
 // Wie „Achtel hören“ aus Etappe 4, jetzt mit punktierten Noten und Haltebogen.
 // leicht: nötige Station, ein 4/4-Takt, zwei Bilder. schwer: freiwillig, mit Haltebogen, auch 3/4, drei Bilder.
 import { waehle, mische } from '../musik.js';
-import { kopf } from '../noten.js';
+import { kopf, RHYTHMUS_SCHLUESSEL } from '../noten.js';
 import { audio, spieleFolge, klicks } from '../klang.js';
 import { punktTakt, abcAchtel, klingend, zaehlWeise } from './hilfen.js';
 
@@ -41,12 +41,13 @@ export default {
       if ([richtig, ...ablenkungen].some((x) => anfaenge(x, schlaege) === anfaenge(a, schlaege))) continue;
       ablenkungen.push(a);
     }
-    const abcAus = (takt) => kopf({ schluessel: 'perc', takt: `${schlaege}/4` }) + abcAchtel([takt]);
+    const abcAus = (takt) => kopf({ schluessel: RHYTHMUS_SCHLUESSEL, takt: `${schlaege}/4` }) + abcAchtel([takt]);
     const optionen = mische([{ takt: richtig, wert: 'r' }, ...ablenkungen.map((t, i) => ({ takt: t, wert: 'a' + i }))]).map((o) => ({
       abc: abcAus(o.takt),
       wert: o.wert,
       breite: 190,
       scale: 1.2,
+      strecken: true,
     }));
     const folge = klingend([richtig], schlaege).map((n) => ({ midi: n.pause ? null : RHYTHMUS_TON, schlaege: n.d }));
     const spiele = () => {

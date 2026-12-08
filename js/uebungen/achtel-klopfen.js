@@ -2,7 +2,7 @@
 // (LERNWEG.md, „Stationen der Etappe 4“). Wie „Rhythmus klopfen“ aus Etappe 2, jetzt mit Achteln.
 // leicht: nötige Station, ein 4/4-Takt mit Klick und Mitlese-Hilfe. schwer: freiwillig, zwei Takte ohne Klick, mit Achtelpausen.
 import { waehle } from '../musik.js';
-import { kopf } from '../noten.js';
+import { kopf, RHYTHMUS_SCHLUESSEL } from '../noten.js';
 import { audio, spieleFolge, klicks } from '../klang.js';
 import { achtelTakt, abcAchtel, einsaetze } from './hilfen.js';
 import { tippAufgabe, tippText, halteHinweis } from './tippen.js';
@@ -32,7 +32,7 @@ export default {
     const tempo = TEMPO[stufe];
     const takte = Array.from({ length: anzahl }, () => achtelTakt(takt, { achtelPausen: stufe === 'schwer', halbe: true }));
     const noten = einsaetze(takte, takt);
-    const abc = kopf({ schluessel: 'perc', takt: `${takt}/4` }) + abcAchtel(takte);
+    const abc = kopf({ schluessel: RHYTHMUS_SCHLUESSEL, takt: `${takt}/4` }) + abcAchtel(takte);
     const folge = noten.map((n) => ({ midi: n.pause ? null : RHYTHMUS_TON, schlaege: n.d }));
     const sps = 60 / tempo;
     return {

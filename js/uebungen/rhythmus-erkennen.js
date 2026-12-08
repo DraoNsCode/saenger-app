@@ -1,5 +1,5 @@
 import { waehle, mische } from '../musik.js';
-import { kopf } from '../noten.js';
+import { kopf, RHYTHMUS_SCHLUESSEL } from '../noten.js';
 import { audio, spieleFolge, klicks } from '../klang.js';
 import { zufallsTakt, abcRhythmus, einsaetze, gleicheTakte, beschreibe } from './hilfen.js';
 
@@ -50,12 +50,13 @@ export default {
       if (stufe === 'leicht' && anfaenge(a, takt) === anfaenge(richtig, takt)) continue;
       ablenkungen.push(a);
     }
-    const abcAus = (takte) => kopf({ schluessel: 'perc', takt: `${takt}/4` }) + abcRhythmus(takte);
+    const abcAus = (takte) => kopf({ schluessel: RHYTHMUS_SCHLUESSEL, takt: `${takt}/4` }) + abcRhythmus(takte);
     const optionen = mische([{ takte: richtig, wert: 'r' }, ...ablenkungen.map((t, i) => ({ takte: t, wert: 'a' + i }))]).map((o) => ({
       abc: abcAus(o.takte),
       wert: o.wert,
       breite: anzahl === 2 ? 280 : 170,
       scale: 1.2,
+      strecken: true,
     }));
     const folge = einsaetze(richtig, takt).map((n) => ({ midi: n.pause ? null : RHYTHMUS_TON, schlaege: n.d }));
     const spiele = () => {

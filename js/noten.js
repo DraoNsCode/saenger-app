@@ -2,11 +2,16 @@
 
 export const TINTE = '#15233F';
 
+// Rhythmen stehen ohne Notenschlüssel. Der Schlagzeugschlüssel („||“) war für Laien unverständlich
+// (BEWERTUNG.md, W7, Claudes Wahl vom 08.12.2026).
+export const RHYTHMUS_SCHLUESSEL = 'none';
+
 // Zeichnet ABC-Noten in ein Element. breite = Breite des Systems in abcjs-Einheiten.
 // Auf großen Bildschirmen bleibt die natürliche Größe, auf kleinen wird verkleinert.
 // rechts: Platz rechts vom System, etwa für „D.C. al Fine“ über der letzten Note
 // transponieren: Halbtöne für das Bild (abcjs visualTranspose), etwa im Übe-Teil
-export function zeichne(el, abc, { breite = 260, scale = 1.6, oben = 4, unten = 4, rechts = 8, transponieren = 0 } = {}) {
+// strecken: Das System füllt immer die ganze Breite, damit Notenbilder zur Auswahl gleich lang sind
+export function zeichne(el, abc, { breite = 260, scale = 1.6, oben = 4, unten = 4, rechts = 8, transponieren = 0, strecken = false } = {}) {
   el.innerHTML = '';
   const huelle = document.createElement('div');
   huelle.className = 'noten-huelle';
@@ -26,6 +31,7 @@ export function zeichne(el, abc, { breite = 260, scale = 1.6, oben = 4, unten = 
     paddingleft: 4,
     paddingright: rechts,
     visualTranspose: transponieren,
+    stretchlast: strecken,
   });
   const svg = ziel.querySelector('svg');
   if (svg) {

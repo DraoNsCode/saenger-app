@@ -60,12 +60,18 @@ export function erklaerungInhalt(u, stufe = null) {
   teile.push(box);
   const inhalt = h('div', { class: 'erklaerung-inhalt' }, ...teile);
   const beispiele = u.beispiel ? [].concat(u.beispiel(k)) : [];
+  // Beispiele mit Beschriftung (text) stehen als kleine Karten nebeneinander, die Beschriftung darunter als Text:
+  // So überlappt nichts, auch am Handy nicht (BEWERTUNG.md, W7)
+  if (beispiele.length && beispiele.every((b) => b.text)) box.classList.add('raster');
   // Erst zeichnen, wenn das Element im Dokument ist
   requestAnimationFrame(() =>
     beispiele.forEach((b) => {
       const karte = h('div', { class: 'noten-karte klein' });
+      const bild = h('div');
+      karte.append(bild);
+      if (b.text) karte.append(h('p', { class: 'beispiel-text' }, b.text));
       box.appendChild(karte);
-      zeichne(karte, b.abc, { breite: b.breite || 220, scale: b.scale || 1.4, unten: 18 });
+      zeichne(bild, b.abc, { breite: b.breite || 220, scale: b.scale || 1.4, unten: b.text ? 4 : 18 });
     })
   );
   return inhalt;
@@ -78,6 +84,65 @@ export function zeigeErklaerung(u, stufe = null) {
       ? 'Mit Tastatur: Die Eingabetaste geht weiter.'
       : 'Mit Tastatur: Die Zifferntasten 1, 2, 3 … wählen eine Antwort, die Eingabetaste geht weiter.';
   blatt(h('div', { class: 'blatt-inhalt' }, erklaerungInhalt(u, stufe), hatTastatur() ? h('p', { class: 'frage-hinweis' }, tasten) : null));
+}
+
+// Rückblick auf der Ergebnisseite (BEWERTUNG.md, W3, Claudes Wahl vom 08.12.2026): die falsch beantworteten Aufgaben
+// mit Notenbild, Lösung und Erklärung, dazu „Erklärung ansehen“. Nach einer misslungenen Runde aufgeklappt,
+// nach einer geschafften zugeklappt. Selbsteinschätzungen beim Singen kommen nicht vor.
+function rueckblickEl(fehler, { offen, gemischt }) {
+  const zeichnen = [];
+  const bild = (abc, { breite = 200, scale = 1.4, markiere = null } = {}) => {
+    const karte = h('div', { class: 'noten-karte klein' });
+    // Kleiner als in der Aufgabe, damit mehrere Aufgaben übersichtlich untereinander passen
+    zeichnen.push(() => {
+      zeichne(karte, abc, { breite, scale: Math.min(scale, 1.3) });
+      if (markiere) markiere(karte);
+    });
+    return karte;
+  };
+  const eintraege = fehler.map((f) => {
+    const li = h('li', { class: 'rueckblick-aufgabe' });
+    if (gemischt) li.append(h('p', { class: 'aufgabe-art' }, f.u.titel));
+    li.append(h('p', { class: 'rueckblick-frage' }, f.frage));
+    if (f.abc) li.append(bild(f.abc, f));
+    if (f.bildEl) li.append(f.bildEl());
+    const l = f.loesung;
+    if (l && l.abc) li.append(h('p', { class: 'rueckblick-loesung' }, 'Richtig ist dieses Bild', l.label ? `: ${l.label}` : ':'), bild(l.abc, l));
+    else if (l) li.append(h('p', { class: 'rueckblick-loesung' }, 'Richtig: ', h('strong', {}, l.text ?? l.label)));
+    if (f.text) li.append(h('p', { class: 'rueckblick-warum' }, text(f.text)));
+    if (f.anhoeren) {
+      li.append(
+        h('button', { class: 'knopf zweit klein', type: 'button', onclick: () => { stopAlles(); f.anhoeren(); } }, icon('anhoeren', 20), 'Anhören')
+      );
+    }
+    return li;
+  });
+  // „Erklärung ansehen“ je Übung, die falsche Aufgaben hatte
+  const arten = [];
+  fehler.forEach((f) => {
+    if (!arten.some((x) => x.u === f.u && x.stufe === f.stufe)) arten.push(f);
+  });
+  const erklaeren = arten.map((f) =>
+    h('button', { class: 'knopf zweit', type: 'button', onclick: () => zeigeErklaerung(f.u, f.stufe) }, arten.length > 1 ? `Erklärung: ${f.u.titel}` : 'Erklärung ansehen')
+  );
+  const anzahl = fehler.length === 1 ? 'eine Aufgabe' : `${fehler.length} Aufgaben`;
+  const el = h(
+    'details',
+    { class: 'rueckblick', open: offen },
+    h('summary', {}, `Das war noch schwierig (${anzahl})`),
+    h('ol', { class: 'rueckblick-liste' }, ...eintraege),
+    h('div', { class: 'knopfspalte' }, ...erklaeren)
+  );
+  // Notenbilder erst zeichnen, wenn sie sichtbar sind: abcjs misst die Schrift, das geht nur im sichtbaren Bild
+  let gezeichnet = false;
+  const zeichneAlle = () => {
+    if (gezeichnet || !el.open || !el.isConnected) return;
+    gezeichnet = true;
+    zeichnen.forEach((z) => z());
+  };
+  el.addEventListener('toggle', zeichneAlle);
+  requestAnimationFrame(zeichneAlle);
+  return el;
 }
 
 // Auswahl-Aufgabe zeichnen
@@ -111,7 +176,8 @@ function auswahl(body, a, fertig) {
     if (o.abc) {
       const n = h('div', { class: 'option-noten' });
       b.append(n);
-      zeichne(n, o.abc, { breite: o.breite || 120, scale: o.scale || 1.2 });
+      // Gleich lange Systeme, damit die Bilder bündig untereinander stehen (BEWERTUNG.md, W7)
+      zeichne(n, o.abc, { breite: o.breite || 120, scale: o.scale || 1.2, strecken: !!o.strecken });
       b.setAttribute('aria-label', o.label || `Notenbild ${i + 1}`);
       if (o.label) b.append(h('span', { class: 'option-text' }, o.label));
     } else {
@@ -136,7 +202,21 @@ function auswahl(body, a, fertig) {
       stopAlles();
       a.nachher();
     }
-    fertig({ richtig: ok, text: ok ? a.nachherText || null : a.warum });
+    fertig({
+      richtig: ok,
+      text: ok ? a.nachherText || null : a.warum,
+      // Für den Rückblick auf der Ergebnisseite (BEWERTUNG.md, W3)
+      rueckblick: {
+        frage: a.frage,
+        abc: a.bild?.abc,
+        breite: a.bild?.breite,
+        scale: a.bild?.scale,
+        markiere: a.bild?.markiere,
+        bildEl: a.bildEl,
+        loesung: a.optionen.find((x) => x.wert === a.loesung),
+        anhoeren: a.klang,
+      },
+    });
   }
 
   const taste = (e) => {
@@ -230,8 +310,10 @@ export function starteRunde(wurzel, opt) {
   }
 
   let selbst = 0; // Aufgaben mit Selbsteinschätzung: Die App hat nichts geprüft
-  function fertig({ richtig: ok, text: t, titel: ueberschrift = null }) {
+  const fehler = []; // falsch beantwortete Aufgaben für den Rückblick (BEWERTUNG.md, W3)
+  function fertig({ richtig: ok, text: t, titel: ueberschrift = null, rueckblick = null }) {
     if (ueberschrift) selbst++;
+    else if (!ok) fehler.push({ u: plan[i].u, stufe: plan[i].stufe, text: t, ...(rueckblick || { frage: plan[i].u.titel }) });
     ergebnisse.push(ok);
     if (ok) richtig++;
     punkte.children[i].classList.remove('jetzt');
@@ -339,7 +421,8 @@ export function starteRunde(wurzel, opt) {
         h('div', { class: 'ergebnis-punkte', 'aria-hidden': 'true' }, ...ergebnisse.map((ok) => h('span', { class: 'fp ' + (ok ? 'gut' : 'schlecht') }))),
         h('p', { class: 'ergebnis-satz' }, satz),
         abz,
-        h('div', { class: 'knopfspalte' }, ...knoepfe)
+        h('div', { class: 'knopfspalte' }, ...knoepfe),
+        fehler.length ? rueckblickEl(fehler, { offen: !geschafft, gemischt: stufe === 'gemischt' }) : null
       )
     );
     window.scrollTo({ top: 0 });

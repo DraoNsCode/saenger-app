@@ -1,5 +1,5 @@
 import { waehle } from '../musik.js';
-import { kopf } from '../noten.js';
+import { kopf, RHYTHMUS_SCHLUESSEL } from '../noten.js';
 import { audio, spieleFolge, klicks } from '../klang.js';
 import { zufallsTakt, abcRhythmus, einsaetze } from './hilfen.js';
 import { tippAufgabe, tippText, halteHinweis } from './tippen.js';
@@ -35,7 +35,7 @@ export default {
       );
     } while (takte.every((t) => t.every((n) => n.d === 1 && !n.pause)));
     const noten = einsaetze(takte, takt);
-    const abc = kopf({ schluessel: 'perc', takt: `${takt}/4` }) + abcRhythmus(takte);
+    const abc = kopf({ schluessel: RHYTHMUS_SCHLUESSEL, takt: `${takt}/4` }) + abcRhythmus(takte);
     const folge = noten.map((n) => ({ midi: n.pause ? null : RHYTHMUS_TON, schlaege: n.d }));
     const sps = 60 / tempo;
     return {

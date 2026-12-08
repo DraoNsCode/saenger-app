@@ -2,7 +2,7 @@
 // (LERNWEG.md, „Stationen der Etappe 4“). Wie „Rhythmus erkennen“ aus Etappe 2, jetzt mit Achteln.
 // leicht: nötige Station, ein 4/4-Takt, zwei Bilder. schwer: freiwillig, mit Achtelpausen, auch 3/4, drei ähnliche Bilder.
 import { waehle, mische } from '../musik.js';
-import { kopf } from '../noten.js';
+import { kopf, RHYTHMUS_SCHLUESSEL } from '../noten.js';
 import { audio, spieleFolge, klicks } from '../klang.js';
 import { achtelTakt, abcAchtel, einsaetze, gleicheTakte, zaehlWeise } from './hilfen.js';
 
@@ -43,12 +43,13 @@ export default {
       if (anfaenge(a, takt) === anfaenge(richtig, takt) || ablenkungen.some((x) => anfaenge(x, takt) === anfaenge(a, takt))) continue;
       ablenkungen.push(a);
     }
-    const abcAus = (takte) => kopf({ schluessel: 'perc', takt: `${takt}/4` }) + abcAchtel(takte);
+    const abcAus = (takte) => kopf({ schluessel: RHYTHMUS_SCHLUESSEL, takt: `${takt}/4` }) + abcAchtel(takte);
     const optionen = mische([{ takte: richtig, wert: 'r' }, ...ablenkungen.map((t, i) => ({ takte: t, wert: 'a' + i }))]).map((o) => ({
       abc: abcAus(o.takte),
       wert: o.wert,
       breite: 190,
       scale: 1.2,
+      strecken: true,
     }));
     const folge = einsaetze(richtig, takt).map((n) => ({ midi: n.pause ? null : RHYTHMUS_TON, schlaege: n.d }));
     const spiele = () => {

@@ -376,6 +376,8 @@ Chorlieder anhören und Zettel-Lieder (28.11.2026, abends):
   - Tenor: Auf „Leicht“ gehen die Noten nur bis zur Position über der ersten Hilfslinie (d'). Der Tonraum selbst bleibt c bis f'.
   - Aufgaben ausgewogen (js/auswahl.js). Im Abschluss kommt jede Station mindestens einmal vor, in „Schlag und Takt“ deshalb auch beide Tipp-Übungen.
   - Einstellungen sind ein eigener Reiter unten (statt Zeichen oben auf dem Weg). Der Reiter „Abzeichen“ heißt „Fundstücke“.
+  - Rückblick (W3): Die Ergebnisseite zeigt die falschen Aufgaben mit Notenbild, Lösung und Erklärung, dazu „Erklärung ansehen“. Nach einer misslungenen Runde aufgeklappt, nach einer geschafften zugeklappt.
+  - Notenbilder (W7): Rhythmen stehen ohne Notenschlüssel (statt Schlagzeugschlüssel „||“). Die Bilder zur Auswahl sind gleich lang. Unter einer Halben steht „1 (2)“.
 - **Nicht umgesetzt (08.12.2026):** die Merklieder (Baustein H). Welche Liedanfänge die Sänger wirklich kennen, kann Claude nicht beurteilen. Das bleibt Daniels Wahl.
 
 ## Supabase wach halten (07.12.2026)

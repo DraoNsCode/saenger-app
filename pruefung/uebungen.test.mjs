@@ -58,7 +58,7 @@ for (const [id, u] of Object.entries(UEBUNGEN)) {
             const bilder = [a.bild?.abc, ...a.optionen.map((o) => o.abc)].filter(Boolean);
             for (const abc of bilder) {
               for (const [, schluessel] of abc.matchAll(/clef=(\w+)/g)) {
-                if (schluessel === 'perc') continue; // reine Rhythmen ohne Tonhöhe
+                if (schluessel === 'none') continue; // reine Rhythmen ohne Tonhöhe stehen ohne Schlüssel (BEWERTUNG.md, W7)
                 assert.equal(schluessel, erwartet, `falscher Schlüssel für Stimme ${stimme} (${wo})`);
               }
             }

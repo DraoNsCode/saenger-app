@@ -181,7 +181,18 @@ function klaviatur(el, { ziel, notenBild, notenText, reihe, schwarz = false }, f
     if (!ok && schwarz) text = `${t.namen ? `Du hast die schwarze Taste getippt, die ${t.namen.join(' und ')} heißt.` : `Das ${t.name} ist eine weiße Taste. Gesucht ist eine schwarze.`} ${schwarzOrt(ziel)}`;
     // Mit Notenbild liegt der Fehler meist beim Lesen: zuerst die Note erklären, dann die Taste
     else if (!ok) text = notenText ? `${notenText} ${TASTEN_ORT[ziel]}` : `Du hast ein ${t.name} getippt. ${TASTEN_ORT[ziel]}`;
-    fertig({ richtig: ok, text });
+    // Für den Rückblick auf der Ergebnisseite (BEWERTUNG.md, W3)
+    // Bei den weißen Tasten zeigt eine Klaviatur, wo das Gesuchte liegt; bei den schwarzen sagt es der Text
+    const markiert = reihe.map((x, i) => (x.name === ziel ? i : -1)).filter((i) => i >= 0);
+    const rueckblick = {
+      frage: notenBild ? 'Welche Taste hat den Namen dieser Note?' : `Tippe auf ein ${ziel}.`,
+      abc: notenBild,
+      breite: 150,
+      scale: 1.9,
+      bildEl: schwarz ? null : () => klaviaturBild(reihe, { markiert, namen: true }),
+      loesung: notenBild ? { text: ziel } : null,
+    };
+    fertig({ richtig: ok, text, rueckblick });
   }
 
   return () => stopAlles();

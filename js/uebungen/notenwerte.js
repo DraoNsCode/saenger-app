@@ -42,12 +42,19 @@ export default {
     '**Viertel**: ausgefüllt, mit Hals, 1 Schlag. **Halbe**: hohl, mit Hals, 2 Schläge. **Ganze**: hohl, ohne Hals, 4 Schläge.',
     '**Pausen** sind Stille und haben dieselben Längen. Die ganze Pause **hängt** unter der Linie, die halbe Pause **liegt** auf der Linie.',
   ],
+  // Jedes Zeichen in einer eigenen kleinen Karte, der Name darunter als Text (BEWERTUNG.md, W7): Im gemeinsamen
+  // Notenbild überlappten die Namen der Pausen, am Handy war „Viertelpause“ abgeschnitten.
   beispiel(k) {
     const s = STIMMEN[k.stimme].schluessel;
     const d = abcTon(diaAusPos(k.stimme, 4));
+    const ein = (zeichen, text) => ({ abc: kopf({ schluessel: s }) + `x ${zeichen} x |]`, breite: 70, scale: 1.3, text });
     return [
-      { abc: kopf({ schluessel: s }) + `"_Ganze"${d}4 "_Halbe"${d}2 "_Viertel"${d} |]`, breite: 230 },
-      { abc: kopf({ schluessel: s }) + `"_ganze Pause"z4 "_halbe Pause"z2 "_Viertelpause"z |]`, breite: 260 },
+      ein(`${d}4`, 'Ganze\n4 Schläge'),
+      ein(`${d}2`, 'Halbe\n2 Schläge'),
+      ein(d, 'Viertel\n1 Schlag'),
+      ein('z4', 'ganze Pause\n4 Schläge'),
+      ein('z2', 'halbe Pause\n2 Schläge'),
+      ein('z', 'Viertelpause\n1 Schlag'),
     ];
   },
   neu(stufe, k) {

@@ -196,7 +196,8 @@ export function tippAufgabe(el, cfg, fertig) {
           h('button', { class: 'knopf zweit', onclick: () => cfg.anhoeren() }, 'Richtig anhören')
         );
       }
-      fertig({ richtig, text });
+      // Für den Rückblick auf der Ergebnisseite (BEWERTUNG.md, W3)
+      fertig({ richtig, text, rueckblick: { frage: cfg.frage, abc: cfg.abc, breite: cfg.breite || 260, scale: cfg.scale || 1.5, anhoeren: cfg.anhoeren } });
     });
   });
 

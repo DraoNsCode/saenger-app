@@ -596,6 +596,27 @@ a {
 .erklaerung-beispiele {
   margin-top: 14px;
 }
+/* Beispiele mit Beschriftung: kleine Karten nebeneinander, der Name als Text darunter (BEWERTUNG.md, W7) */
+.erklaerung-beispiele.raster {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.erklaerung-beispiele.raster .noten-karte {
+  margin: 0;
+  padding: 6px 4px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.beispiel-text {
+  margin: 2px 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+  line-height: 1.25;
+  white-space: pre-line;
+  hyphens: auto;
+}
 .runde-body > .erklaerung-inhalt {
   padding: 18px 18px 8px;
   margin-bottom: 16px;
@@ -929,6 +950,64 @@ a {
   margin: 10px auto 26px;
   font-size: 1.1rem;
 }
+/* Rückblick: die falschen Aufgaben einer Runde (BEWERTUNG.md, W3) */
+.rueckblick {
+  max-width: 460px;
+  margin: 26px auto 0;
+  text-align: left;
+}
+.rueckblick summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--titel);
+  font-weight: 600;
+  font-size: 1.3rem;
+  cursor: pointer;
+  list-style: none;
+}
+.rueckblick summary::-webkit-details-marker { display: none; }
+.rueckblick summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+.rueckblick[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.rueckblick-liste {
+  margin: 10px 0 16px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.rueckblick-aufgabe {
+  padding: 12px 14px;
+  border-radius: var(--rad);
+  background: var(--blatt);
+  box-shadow: var(--schatten);
+}
+.rueckblick-aufgabe .aufgabe-art { text-align: left; }
+.rueckblick-aufgabe .noten-karte {
+  box-shadow: none;
+  border: 1px solid var(--linie);
+}
+.rueckblick-aufgabe .klaviatur.bild { margin: 0 auto 10px; }
+.rueckblick-frage {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+.rueckblick-loesung { margin: 0 0 6px; }
+.rueckblick-warum {
+  margin: 0 0 6px;
+  color: var(--tinte-2);
+}
+.rueckblick-aufgabe .knopf { margin-top: 4px; }
 .neue-abzeichen {
   max-width: 380px;
   margin: 0 auto 24px;

@@ -20,7 +20,7 @@ Zum Ausprobieren ohne den ganzen Weg: im Reiter „Themen“ nach geschaffter Et
 ## Nicht umgesetzt
 
 - **Merklieder (Baustein H):** Welche Liedanfänge die Sänger wirklich kennen, kann ich nicht beurteilen. Sag mir fünf bis acht Lieder, die alle kennen, dann baue ich sie ein.
-- **Kontingent:** Die restlichen 30 % des Wochenkontingents ließen sich nicht ganz nutzen. In der Nacht stieg es von 70 % auf 81 %, dann war das 5-Stunden-Fenster des Pro-Tarifs voll (96 %). Es bremst viel früher, und das Wochenkontingent setzt sich zurück, bevor das Fenster wieder frei ist. Deshalb blieben W3 und W7 offen.
+- **Kontingent:** Die restlichen 30 % des Wochenkontingents ließen sich nicht ganz nutzen. In der Nacht stieg es von 70 % auf 81 %, dann war das 5-Stunden-Fenster des Pro-Tarifs voll (96 %). Es bremst viel früher, und das Wochenkontingent setzt sich zurück, bevor das Fenster wieder frei ist. Deshalb blieben W3 und W7 zunächst offen. Am Morgen des 08.12.2026 sind sie nachgeholt.
 
 ## Unabhängige Bewertung (08.12.2026)
 
@@ -34,11 +34,11 @@ Meine Einschätzung (Claudes Wahl). Die Spalte „Stand“ trägt die Sitzung na
 | K2 | Gleichmäßig zu spätes Tippen erkennen und benennen, Verzögerung des Geräts ausgleichen | übernehmen. 4 von 4 bei Klopfrunden bleibt (Daniel, 19.11.2026), die Ursachen werden behoben | umgesetzt (ohne eigenes Einmessen) |
 | W1 | Einstellungen leichter finden | übernehmen | umgesetzt |
 | W2 | Tenor im Violinschlüssel mit 8 | Schlüssel nicht übernommen: Im Chor singt der Tenor im Bassschlüssel (deine Entscheidung). Übernommen: Leicht-Aufgaben des Tenors ohne zwei Hilfslinien | Tonraum auf „Leicht“ umgesetzt |
-| W3 | Rückblick nach einer misslungenen Runde | übernehmen, wenn das Kontingent reicht | offen (Kontingent) |
+| W3 | Rückblick nach einer misslungenen Runde | übernehmen, wenn das Kontingent reicht | umgesetzt (08.12.2026, am Morgen): falsche Aufgaben mit Bild, Lösung und Erklärung, „Erklärung ansehen“; nach einer geschafften Runde zugeklappt |
 | W4 | Aufgaben ausgewogen verteilen, keine Wiederholung direkt hintereinander | übernehmen | umgesetzt |
 | W5 | Singen mit Selbsteinschätzung bestraft Ehrlichkeit | übernehmen: „Getroffen“ und „Daneben“ erst nach „Lösung hören“, kein „Richtig“ ohne Prüfung. Ehrliches „Daneben“ soll die Runde nicht kosten | umgesetzt |
 | W6 | Einführungen kürzer, nur was gerade dran ist | übernehmen (Klavier, Reihenfolge, nur der eigene Schlüssel). Bilder zu „Die 1 finden“ später | umgesetzt (Klavier, Reihenfolge, Schlüssel); Bilder zu „Die 1 finden“ später |
-| W7 | Notenbilder zu Rhythmus und Notenwerten | übernehmen, wenn das Kontingent reicht | offen (Kontingent) |
+| W7 | Notenbilder zu Rhythmus und Notenwerten | übernehmen, wenn das Kontingent reicht | umgesetzt (08.12.2026, am Morgen): Notenwerte als sechs Karten mit Namen darunter, „1 (2)“ unter der Halben, Rhythmen ohne Schlüssel, Antwortbilder gleich lang |
 | W8 | Gartenplan: Reihenfolge, Stand, Umbruch | Silbentrennung und erkennbar gesperrte Bereiche übernehmen | umgesetzt (Reihenfolge der Kacheln bleibt) |
 | W9 | Rückmeldung verdeckt Antworten | übernehmen | umgesetzt |
 | W10 | Begriffe einheitlich | übernehmen (Reiter „Fundstücke“, kein „Beet“ für einen Baum, „bis zu dreimal“ klarer) | umgesetzt |
@@ -56,3 +56,5 @@ Meine Einschätzung (Claudes Wahl). Die Spalte „Stand“ trägt die Sitzung na
 - **Abschluss „Schlag und Takt“:** Er enthält jetzt beide Klopfübungen. Ist das zu schwer?
 - **Einsingen:** „Weiter“ geht jederzeit, das Notenbild beginnt gleich in der ersten Tonart.
 - **Weg:** Name am aktuellen Stein; im Gartenplan sind spätere Bereiche blass mit Schloss.
+- **Rückblick:** Eine Runde absichtlich verpatzen. Hilft die Liste „Das war noch schwierig“ unter den Knöpfen? Ist sie zu lang, wenn viel falsch war?
+- **Rhythmen ohne Schlüssel:** Lesen sich die Rhythmusbilder ohne „||“ gut, oder fehlt ohne Schlüssel etwas?

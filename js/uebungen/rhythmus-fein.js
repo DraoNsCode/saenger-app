@@ -3,7 +3,7 @@
 // Gezählt wird nur mit Schlägen und „und“; Triolen und Sechzehntel bekommen keine eigene Zählung
 // (ENTSCHEIDUNGEN.md, „Sprache des Chors“).
 import { STIMMEN, abcTon, waehle, gewichtet, mische } from '../musik.js';
-import { kopf } from '../noten.js';
+import { kopf, RHYTHMUS_SCHLUESSEL } from '../noten.js';
 import { audio, spieleFolge, klicks } from '../klang.js';
 import { abcAchtel, zaehlSilbe, silbenOptionen, zaehlWeise, melodiePositionen, diasAusPositionen } from './hilfen.js';
 
@@ -125,7 +125,7 @@ export const schlagGruppen = {
         frage: `Wie viele Töne kommen auf Schlag ${schlag + 1}?`,
         hinweis: 'Jede Gruppe unter einem Balken ist ein Schlag, eine einzelne Viertel auch.',
         bild: {
-          abc: kopf({ schluessel: 'perc', takt: '4/4' }) + gruppen.map((g) => GRUPPEN[g].abc).join(' ') + ' |]',
+          abc: kopf({ schluessel: RHYTHMUS_SCHLUESSEL, takt: '4/4' }) + gruppen.map((g) => GRUPPEN[g].abc).join(' ') + ' |]',
           breite: 260,
           scale: 1.5,
         },
