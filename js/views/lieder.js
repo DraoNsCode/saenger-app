@@ -11,7 +11,7 @@ import { h, icon } from '../ui.js';
 import { zustand, aendere } from '../speicher.js';
 import { stopAlles, audio, ton, akkord } from '../klang.js';
 import { abmelden, lieder, filtere, meldung, klang, HERKUNFT } from '../konto.js';
-import { plane, stellen, einsatz, einzaehlen, tempoBei } from '../lieder/plan.js';
+import { plane, stellen, einsatz } from '../lieder/plan.js';
 import { spieleLied } from '../lieder/abspielen.js';
 import { notenAnsicht } from '../lieder/noten.js';
 import { liedAngehoert } from '../abzeichen.js';
@@ -131,7 +131,6 @@ const ROLLEN = ['S', 'A', 'T', 'B'];
 const ROLLEN_NAME = { S: 'Sopran', A: 'Alt', T: 'Tenor', B: 'Bass' };
 let art = 'laut';
 let tempoFaktor = 1;
-let mitEinzaehlen = true;
 
 export function zeigeLied(wurzel, id) {
   const status = h('p', { class: 'sb-status' }, 'Lied wird geladen …');
@@ -164,7 +163,12 @@ function liedSeite(wurzel, lied, k) {
     zurueckZurListe(),
     h('header', { class: 'seiten-kopf mit-zurueck' }, h('div', {}, h('h1', {}, lied.titel), h('p', { class: 'unterzeile' }, kopfZeile))),
   ];
-  const noten = lied.noten ? notenAnsicht(lied.noten, { titel: `Noten zu ${lied.titel}` }) : null;
+  // Auf dem Handy verdeckt die feste Abspielleiste den unteren Rand: so viel Platz fehlt einer Notenseite
+  const untenFrei = () => {
+    const l = wurzel.querySelector('.lied-leiste');
+    return l && getComputedStyle(l).position === 'fixed' ? l.offsetHeight : 0;
+  };
+  const noten = lied.noten ? notenAnsicht(lied.noten, { titel: `Noten zu ${lied.titel}`, untenFrei }) : null;
   const ohneNoten = lied.noten ? null : h('p', { class: 'lied-ohne-noten' }, 'Zu diesem Lied gibt es keine Noten.');
   const hatKlang = !!k?.daten?.linien?.length;
   if (hatKlang) merkeLied(lied.kennung);
@@ -229,8 +233,6 @@ function anhoerTeil(kf, geprueft) {
   const bisWahl = h('select', { class: 'eingabe', 'aria-label': 'Bis' }, ...stellenListe.map((s) => h('option', { value: s.pos }, s.text)));
   bisWahl.value = String(bis);
   const schleifeFeld = h('input', { type: 'checkbox', id: 'lied-schleife' });
-  const einzaehlFeld = h('input', { type: 'checkbox', id: 'lied-einzaehlen' });
-  einzaehlFeld.checked = mitEinzaehlen;
   const klavierFeld = h('input', { type: 'checkbox', id: 'lied-klavier' });
   klavierFeld.checked = mitKlavier;
 
@@ -264,18 +266,16 @@ function anhoerTeil(kf, geprueft) {
     if (spieler) spieler.stopp();
     stopAlles();
     const p = abPos === von ? neuPlanen() : plane(kf, { von: abPos, bis });
-    const zaehl = einzaehlFeld.checked && abPos === von ? { ...einzaehlen(kf, abPos), tempo: tempoBei(kf, abPos) } : null;
     startKnopf.textContent = 'Stopp';
     startKnopf.classList.replace('haupt', 'zweit');
     einsatzKnopf.disabled = true;
-    status.textContent = zaehl ? 'Einzählen …' : 'Läuft.';
+    status.textContent = 'Läuft.';
     const gesamt = plan.ende;
     const versatz = plan.ende - p.ende;
     spieler = spieleLied(p, {
       linien,
       mischung,
       tempoFaktor,
-      einzaehlen: zaehl,
       schleife: schleife && abPos === von,
       melde: (e) => {
         if (e.art === 'takt') {
@@ -346,7 +346,6 @@ function anhoerTeil(kf, geprueft) {
     schleife = schleifeFeld.checked;
     if (spieler) starten();
   };
-  einzaehlFeld.onchange = () => (mitEinzaehlen = einzaehlFeld.checked);
   klavierFeld.onchange = () => {
     mitKlavier = klavierFeld.checked;
     mischen();
@@ -401,7 +400,6 @@ function anhoerTeil(kf, geprueft) {
       h('div', { class: 'lied-stelle-felder' }, h('label', { class: 'feld' }, 'Von', vonWahl), h('label', { class: 'feld' }, 'Bis', bisWahl)),
       schalter(schleifeFeld, 'Diese Stelle immer wieder spielen')
     ),
-    schalter(einzaehlFeld, 'Vor dem Start einen Takt lang Klicks zum Einzählen'),
     hatKlavier ? schalter(klavierFeld, 'Mit Klavierbegleitung') : null,
     h(
       'details',

@@ -284,8 +284,8 @@ async function pruefeGeraet(browser, basis, geraet) {
     await bild('ueben-lieder-zettel');
     await seite.locator('.lieder-filter .chip', { hasText: 'Alle' }).click();
   });
-  // Ein Lied mit Noten anhören (Stufe 2, Noten in der Seite seit 08.12.2026): Seite, Start, umschalten, Noten größer,
-  // Stelle, Stopp. Die Leiste steht fest unten (Handy) oder rechts (PC), deshalb auch Bilder nur vom Bildschirm.
+  // Ein Lied mit Noten anhören (Stufe 2, Noten in der Seite seit 08.12.2026): Seite, Start, umschalten, blättern,
+  // Noten größer, Stelle, Stopp. Die Leiste steht fest unten (Handy) oder rechts (PC), deshalb auch Bilder nur vom Bildschirm.
   await schritt('ueben-lied', async () => {
     await geheZu('#/ueben/lied/1');
     await seite.waitForSelector('.lied-anhoeren');
@@ -299,7 +299,10 @@ async function pruefeGeraet(browser, basis, geraet) {
     await seite.waitForTimeout(1500);
     await seite.locator('.lied-anhoeren .chip', { hasText: 'Ohne meine Stimme' }).click();
     await seite.waitForTimeout(600);
-    await seite.locator('.lied-blaetter canvas').nth(1).scrollIntoViewIfNeeded();
+    // Seiten einzeln (08.12.2026): zur zweiten Seite blättern
+    await seite.locator('.lied-seiten .knopf[aria-label="Nächste Seite"]').click();
+    await seite.waitForFunction(() => document.querySelector('.lied-seiten-text')?.textContent === 'Seite 2 von 2');
+    await seite.waitForTimeout(400);
     await bild('ueben-lied-laeuft', { ganz: false });
     await seite.locator('.lied-groesse .knopf[aria-label="Noten größer"]').click();
     await seite.waitForTimeout(700);
@@ -308,7 +311,8 @@ async function pruefeGeraet(browser, basis, geraet) {
     await seite.locator('.lied-leiste .knopf', { hasText: 'Stopp' }).click();
     await seite.locator('.lied-stelle summary').click();
     await seite.locator('.lied-stelle select').first().selectOption({ index: 2 });
-    await bild('ueben-lied-stelle');
+    // nur der Bildschirm: Die Ganzseiten-Aufnahme verschiebt die seitlich gerollten Notenseiten
+    await bild('ueben-lied-stelle', { ganz: false });
     // Ein Lied ohne Klang: Hinweis und Noten
     await geheZu('#/ueben/lied/2');
     await seite.waitForSelector('.lied-blaetter canvas');

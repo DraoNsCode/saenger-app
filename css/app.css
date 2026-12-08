@@ -2482,22 +2482,54 @@ body.ohne-reiter #inhalt {
   margin: 0 0 8px;
   color: var(--tinte-2);
 }
-/* Leer (noch nicht gezeichnet) ohne Fläche, aber mit Breite: an ihr misst js/lieder/noten.js die Größe der Seiten */
+/* Seiten einzeln nebeneinander, man wischt seitlich und sie rasten ein (08.12.2026, Daniel: immer nur eine Seite).
+   Leer hat die Leiste keine Höhe, aber ihre Breite: an ihr misst js/lieder/noten.js die Größe der Seiten. */
 .lied-blaetter {
+  display: flex;
+  align-items: flex-start;
   overflow-x: auto;
   overflow-y: hidden;
-  border-radius: 10px;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
 }
-.lied-blaetter:not(:empty) {
-  background: #fff;
-  box-shadow: var(--schatten);
+.lied-blaetter::-webkit-scrollbar {
+  display: none;
 }
-.lied-blaetter canvas {
+.lied-blaetter:focus-visible {
+  outline-offset: -3px;
+}
+.lied-blatt {
+  flex: 0 0 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  scrollbar-width: thin;
+}
+.lied-blatt canvas {
   display: block;
   margin: 0 auto;
+  background: #fff;
 }
-.lied-blaetter canvas + canvas {
-  border-top: 1px solid var(--linie);
+.lied-seiten {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 8px;
+}
+.lied-seiten .knopf {
+  min-width: 52px;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.lied-seiten-text {
+  min-width: 7.5em;
+  text-align: center;
+  font-weight: 700;
+  color: var(--tinte-2);
 }
 .lied-ohne-noten {
   margin: 12px 0 6px;
@@ -2611,7 +2643,12 @@ body.ohne-reiter #inhalt {
   /* Auf dem Handy reichen die Noten bis an den Rand */
   .lied-blaetter {
     margin: 0 -18px;
-    border-radius: 0;
+  }
+}
+@media (min-width: 700px) {
+  .lied-blatt canvas {
+    border: 1px solid var(--linie);
+    border-radius: 6px;
   }
 }
 @media (min-width: 640px) and (max-width: 959px) {

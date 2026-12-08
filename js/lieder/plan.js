@@ -95,19 +95,4 @@ export function einsatz(plan, eigene, mitsingend) {
   return { akkord, eigener: meine ? meine.midi : null };
 }
 
-// Einzählen: Schläge eines Taktes (6/8 und 9/8 in punktierten Vierteln, sonst nach dem Nenner)
-export function einzaehlen(kf, pos = 0) {
-  const t = kf.takte[kf.ablauf[pos]] || { z: 4, t: 4 };
-  if (t.t === 8 && t.z % 3 === 0 && t.z > 3) return { anzahl: t.z / 3, schlag: 1.5 };
-  return { anzahl: t.z, schlag: 4 / t.t };
-}
-
-// Tempo am Anfang des Ausschnitts (Viertel pro Minute), für das Einzählen
-export function tempoBei(kf, pos = 0) {
-  let bpm = STANDARD_TEMPO;
-  for (let p = 0; p <= pos && p < kf.ablauf.length; p++) {
-    const ti = kf.ablauf[p];
-    for (const [t, ab, b] of kf.tempo || []) if (t === ti && (p < pos || ab < EPS)) bpm = b;
-  }
-  return bpm;
-}
+// Einzählen vor dem Start gibt es nicht mehr (Daniel, 08.12.2026: „Entferne die Klick-Einzähl-Funktion“).

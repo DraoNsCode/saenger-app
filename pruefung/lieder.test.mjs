@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { klangfassung, xmlBaum, ablauf } from '../js/lieder/musicxml.js';
-import { plane, stellen, einsatz, einzaehlen, tempoBei } from '../js/lieder/plan.js';
+import { plane, stellen, einsatz } from '../js/lieder/plan.js';
 import { inhaltsRahmen } from '../js/lieder/noten.js';
 
 // Bausteine für MusicXML. Teilung: 2 je Viertel.
@@ -112,8 +112,6 @@ test('Zeitplan: Tempo, Haltebogen über die Wiederholung, Ausschnitt', () => {
   const a = plane(kf, { von: 1, bis: 2 });
   assert.equal(a.takte[0].zeit, 0);
   assert.ok(Math.abs(a.ende - 6) < 1e-6);
-  assert.equal(tempoBei(kf, 1), 60);
-  assert.equal(tempoBei(kf, 7), 120);
 });
 
 test('Haltebogen innerhalb des Ablaufs wird ein Ton', () => {
@@ -127,14 +125,13 @@ test('Haltebogen innerhalb des Ablaufs wird ein Ton', () => {
   assert.ok(Math.abs(p.noten[0].dauer - (4 * 60) / 90) < 1e-6);
 });
 
-test('Einsatzton und Einzählen', () => {
+// Einzählen gibt es nicht mehr (Daniel, 08.12.2026)
+test('Einsatzton', () => {
   const kf = klangfassung(LIED1);
   const p = plane(kf);
   const e = einsatz(p, [1], [0, 1, 2, 3]);
   assert.deepEqual(e.akkord, [48, 60, 64, 67]);
   assert.equal(e.eigener, 64);
-  assert.deepEqual(einzaehlen(kf, 1), { anzahl: 3, schlag: 1 });
-  assert.deepEqual(einzaehlen({ takte: [{ z: 6, t: 8 }], ablauf: [0] }, 0), { anzahl: 2, schlag: 1.5 });
 });
 
 test('Ein Taktstrich im MusicXML ohne Noten in Stimme 2: Stimme 1 gilt für beide', () => {

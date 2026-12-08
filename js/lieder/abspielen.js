@@ -1,21 +1,17 @@
 // Chorlieder anhören: spielt einen Zeitplan (js/lieder/plan.js) ab. Je Linie ein eigener Regler, damit sich
 // „Alle Stimmen“, „Meine Stimme laut“, „Nur meine Stimme“ und „Ohne meine Stimme“ während des Spielens umschalten lassen.
 // Geplant wird immer nur gut eine Sekunde voraus, damit auch lange Lieder auf dem Handy flüssig laufen.
-import { audio, kanal, ton, klick } from '../klang.js';
+import { audio, kanal, ton } from '../klang.js';
 
 const VORAUS = 1.2; // Sekunden
 const TAKT_MS = 60;
 
 // mischung(linie) -> { laut: 0 … 1, art: 'orgel' | 'klavier' }
-export function spieleLied(plan, { linien, mischung, tempoFaktor = 1, einzaehlen = null, schleife = false, melde = () => {} }) {
+// Ohne Einzählen (Daniel, 08.12.2026): das Lied beginnt sofort.
+export function spieleLied(plan, { linien, mischung, tempoFaktor = 1, schleife = false, melde = () => {} }) {
   const c = audio();
   const regler = linien.map((_, i) => kanal(mischung(i).laut));
   let anfang = c.currentTime + 0.15;
-  if (einzaehlen) {
-    const abstand = (60 / einzaehlen.tempo / tempoFaktor) * einzaehlen.schlag;
-    for (let k = 0; k < einzaehlen.anzahl; k++) klick(anfang + k * abstand, k === 0);
-    anfang += einzaehlen.anzahl * abstand;
-  }
   let naechste = 0;
   let letzterTakt = -1;
   let aus = false;
