@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { THEMEN, alleStationen } from '../js/lernweg.js';
 import { UEBUNGEN as SB_UEBUNGEN, ERKLAERUNGEN as SB_ERKLAERUNGEN } from '../js/ueben/stimmbildung.js';
+import { testnotenPdf } from './testnoten.mjs';
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const AUSGABE = path.join(WURZEL, 'pruefung', 'ausgabe');
@@ -116,10 +117,11 @@ async function pruefeGeraet(browser, basis, geraet) {
     if (r.status() >= 400) probleme.push(`${geraet.name}, ${wo}: Datei fehlt (${r.status()}): ${r.url()}`);
   });
 
-  async function bild(name) {
+  // ganz = false: nur was auf dem Bildschirm zu sehen ist (etwa mit fester Leiste unten)
+  async function bild(name, { ganz = true } = {}) {
     await seite.waitForTimeout(350); // Notenbild und Schriften fertig zeichnen lassen
     nr++;
-    await seite.screenshot({ path: path.join(ordner, `${String(nr).padStart(3, '0')}-${name}.png`), fullPage: true });
+    await seite.screenshot({ path: path.join(ordner, `${String(nr).padStart(3, '0')}-${name}.png`), fullPage: ganz });
     bilder++;
     const zuBreit = await seite.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     if (zuBreit) probleme.push(`${geraet.name}, ${wo}: Seite ist breiter als der Bildschirm (seitlich verschiebbar)`);
@@ -187,6 +189,9 @@ async function pruefeGeraet(browser, basis, geraet) {
       body: JSON.stringify(r.request().url().includes('select=kennung') ? [{ kennung: 'D 1', geprueft: false }, { kennung: 'ZD 2', geprueft: true }] : [{ daten: PROBE_KLANG, geprueft: false }]),
     })
   );
+  // Noten-PDF: ausgedachte Noten (pruefung/testnoten.mjs), von einer fremden Adresse wie die echten Links
+  const NOTEN = 'https://noten.beispiel.invalid/testnoten.pdf';
+  await seite.route('**/testnoten.pdf', (r) => r.fulfill({ contentType: 'application/pdf', headers: { 'Access-Control-Allow-Origin': '*' }, body: testnotenPdf() }));
   await seite.route('**/functions/v1/saenger-lieder', (r) =>
     r.fulfill({
       contentType: 'application/json',
@@ -194,10 +199,10 @@ async function pruefeGeraet(browser, basis, geraet) {
       body: JSON.stringify({
         gueltigBis: Date.now() + 3 * 3600 * 1000,
         lieder: [
-          { id: 1, sprache: 'D', kennung: 'D 1', nummer: 1, titel: 'Vater unser', kategorie: 'Gebet', noten: 'about:blank' },
-          { id: 2, sprache: 'D', kennung: 'D 47', nummer: 47, titel: 'Ein Lied mit einem sehr langen Titel, der umbrechen muss', kategorie: 'Trost', noten: 'about:blank' },
+          { id: 1, sprache: 'D', kennung: 'D 1', nummer: 1, titel: 'Vater unser', kategorie: 'Gebet', noten: NOTEN },
+          { id: 2, sprache: 'D', kennung: 'D 47', nummer: 47, titel: 'Ein Lied mit einem sehr langen Titel, der umbrechen muss', kategorie: 'Trost', noten: NOTEN },
           { id: 3, sprache: 'R', kennung: 'R 3', nummer: 3, titel: 'Отче наш', kategorie: 'Gebet', noten: null },
-          { id: 4, sprache: 'D', kennung: 'ZD 2', nummer: 2, titel: 'Ein Zettel-Lied', kategorie: null, noten: 'about:blank', zettel: true },
+          { id: 4, sprache: 'D', kennung: 'ZD 2', nummer: 2, titel: 'Ein Zettel-Lied', kategorie: null, noten: NOTEN, zettel: true },
         ],
       }),
     })
@@ -279,20 +284,35 @@ async function pruefeGeraet(browser, basis, geraet) {
     await bild('ueben-lieder-zettel');
     await seite.locator('.lieder-filter .chip', { hasText: 'Alle' }).click();
   });
-  // Ein Lied anhören (Stufe 2): Seite, Start, umschalten, Stelle, Stopp
+  // Ein Lied mit Noten anhören (Stufe 2, Noten in der Seite seit 08.12.2026): Seite, Start, umschalten, Noten größer,
+  // Stelle, Stopp. Die Leiste steht fest unten (Handy) oder rechts (PC), deshalb auch Bilder nur vom Bildschirm.
   await schritt('ueben-lied', async () => {
     await geheZu('#/ueben/lied/1');
     await seite.waitForSelector('.lied-anhoeren');
+    await seite.waitForSelector('.lied-blaetter canvas');
+    await seite.waitForSelector('.lied-groesse:not([hidden])');
+    if ((await seite.locator('.lied-blaetter canvas').count()) !== 2) probleme.push(`${geraet.name}, ueben-lied: Das Noten-PDF hat zwei Seiten, gezeigt werden ${await seite.locator('.lied-blaetter canvas').count()}`);
+    if (await seite.locator('.reiter').isVisible()) probleme.push(`${geraet.name}, ueben-lied: Die Reiter unten sind auf der Lied-Seite noch zu sehen`);
     await bild('ueben-lied');
-    await seite.locator('.lied-anhoeren .sb-knoepfe .knopf', { hasText: 'Start' }).click();
+    await bild('ueben-lied-bildschirm', { ganz: false });
+    await seite.locator('.lied-leiste .knopf', { hasText: 'Start' }).click();
     await seite.waitForTimeout(1500);
     await seite.locator('.lied-anhoeren .chip', { hasText: 'Ohne meine Stimme' }).click();
     await seite.waitForTimeout(600);
-    await bild('ueben-lied-laeuft');
-    await seite.locator('.lied-anhoeren .sb-knoepfe .knopf', { hasText: 'Stopp' }).click();
+    await seite.locator('.lied-blaetter canvas').nth(1).scrollIntoViewIfNeeded();
+    await bild('ueben-lied-laeuft', { ganz: false });
+    await seite.locator('.lied-groesse .knopf[aria-label="Noten größer"]').click();
+    await seite.waitForTimeout(700);
+    await bild('ueben-lied-noten-groesser', { ganz: false });
+    await seite.locator('.lied-groesse .knopf[aria-label="Noten kleiner"]').click();
+    await seite.locator('.lied-leiste .knopf', { hasText: 'Stopp' }).click();
     await seite.locator('.lied-stelle summary').click();
     await seite.locator('.lied-stelle select').first().selectOption({ index: 2 });
     await bild('ueben-lied-stelle');
+    // Ein Lied ohne Klang: Hinweis und Noten
+    await geheZu('#/ueben/lied/2');
+    await seite.waitForSelector('.lied-blaetter canvas');
+    await bild('ueben-lied-ohne-klang');
     // Zurück zur Liste: das Lied steht jetzt unter „Zuletzt geöffnet“
     await geheZu('#/ueben/lieder');
     await seite.waitForSelector('.lieder-zuletzt:not([hidden]) .lied');

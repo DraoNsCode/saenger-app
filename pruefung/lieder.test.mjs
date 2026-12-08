@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { klangfassung, xmlBaum, ablauf } from '../js/lieder/musicxml.js';
 import { plane, stellen, einsatz, einzaehlen, tempoBei } from '../js/lieder/plan.js';
+import { inhaltsRahmen } from '../js/lieder/noten.js';
 
 // Bausteine für MusicXML. Teilung: 2 je Viertel.
 const note = (ton, dauer, stimme, { akkord = false, bogen = null, system = null } = {}) => {
@@ -176,4 +177,19 @@ test('Buchfassung: Rollen aus den Zeilen (Solo, Klavier, geteilte Stimme)', () =
   const roh = { takte: Array.from({ length: 12 }, () => rohTakt(4)), linien: { Solo: viele(60), A: viele(62), 'A~': viele(59), Klavier1: viele(72), Klavier2: viele(48) } };
   const kf = buchfassung(roh);
   assert.deepEqual(kf.linien.map((l) => [l.rolle, l.name]), [['solo', 'Solo'], ['A', 'Alt 1'], ['A', 'Alt 2'], ['klavier', 'Klavier']]);
+});
+
+// Noten in der Lied-Seite (08.12.2026): Der weiße Rand wird abgeschnitten, einzelne Flecken zählen nicht.
+test('Noten: Rand um den Inhalt, einzelne Flecken zählen nicht', () => {
+  const b = 100;
+  const hh = 200;
+  const bild = new Uint8ClampedArray(b * hh * 4).fill(255);
+  const dunkel = (x, y) => bild.fill(0, (y * b + x) * 4, (y * b + x) * 4 + 3);
+  for (let y = 40; y < 160; y++) for (let x = 20; x < 80; x++) dunkel(x, y);
+  dunkel(2, 2); // ein Fleck in der Ecke
+  const r = inhaltsRahmen(bild, b, hh);
+  assert.ok(Math.abs(r.x0 - 0.175) < 1e-9 && Math.abs(r.x1 - 0.825) < 1e-9, JSON.stringify(r));
+  assert.ok(Math.abs(r.y0 - 0.1875) < 1e-9 && Math.abs(r.y1 - 0.8125) < 1e-9, JSON.stringify(r));
+  // Leere Seite: ganze Seite
+  assert.deepEqual(inhaltsRahmen(new Uint8ClampedArray(16).fill(255), 2, 2), { x0: 0, y0: 0, x1: 1, y1: 1 });
 });

@@ -2026,9 +2026,6 @@ a {
 .lied-ohne {
   flex: none;
 }
-.lied-noten {
-  align-self: flex-start;
-}
 .lied-schritte {
   margin: 8px 0 4px;
   padding-left: 1.3em;
@@ -2433,3 +2430,271 @@ html[data-streifen='aus'] .runde::before { display: none; }
 .reiter { background: var(--blatt); border-top-color: var(--linie); }
 .reiter a[aria-current='page'] { color: var(--moos); }
 .reiter a[aria-current='page']::before { background: var(--moos); }
+
+/* Lied-Seite mit Noten und Abspielleiste (08.12.2026). Daniel: Noten in derselben Ansicht ansehen und anhören.
+   Aufbau Claudes Wahl: Handy und Tablet hochkant Noten zuerst, die Leiste fest unten (statt der Reiter),
+   die Einstellungen unter den Noten. Ab 960 px Noten links, Leiste und Einstellungen rechts daneben. */
+body.ohne-reiter .reiter {
+  display: none;
+}
+body.ohne-reiter #inhalt {
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+}
+#inhalt:has(.lied-seite.mit-noten) {
+  max-width: 1240px;
+}
+.lied-seite.mit-leiste {
+  padding-bottom: 150px;
+}
+.lied-seite .seiten-kopf {
+  margin-bottom: 10px;
+}
+.lied-noten {
+  margin: 0 0 18px;
+}
+.lied-noten-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  margin-bottom: 6px;
+}
+.lied-noten-kopf h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.lied-groesse {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lied-groesse-text {
+  margin-right: 2px;
+  font-size: 0.9rem;
+  color: var(--tinte-2);
+}
+.lied-groesse .knopf {
+  min-width: 48px;
+  font-size: 1.3rem;
+}
+.lied-noten-status {
+  margin: 0 0 8px;
+  color: var(--tinte-2);
+}
+/* Leer (noch nicht gezeichnet) ohne Fläche, aber mit Breite: an ihr misst js/lieder/noten.js die Größe der Seiten */
+.lied-blaetter {
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: 10px;
+}
+.lied-blaetter:not(:empty) {
+  background: #fff;
+  box-shadow: var(--schatten);
+}
+.lied-blaetter canvas {
+  display: block;
+  margin: 0 auto;
+}
+.lied-blaetter canvas + canvas {
+  border-top: 1px solid var(--linie);
+}
+.lied-ohne-noten {
+  margin: 12px 0 6px;
+  color: var(--tinte-3);
+}
+.lied-anhoeren {
+  scroll-margin-top: 12px;
+}
+.lied-anhoeren > .lied-frage:first-child {
+  margin-top: 4px;
+}
+
+/* Abspielleiste: auf dem Handy fest am unteren Rand */
+.lied-leiste {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: grid;
+  gap: 6px;
+  padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+  background: var(--blatt);
+  border-top: 1px solid var(--linie);
+  box-shadow: 0 -4px 16px rgba(38, 43, 30, 0.08);
+}
+.lied-leiste-oben {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+.lied-leiste .sb-status {
+  min-height: 0;
+  margin-left: auto;
+  text-align: right;
+  font-size: 0.9rem;
+}
+.lied-art-knopf {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--tinte);
+  font: 700 0.95rem/1.2 var(--schrift);
+  cursor: pointer;
+  text-align: left;
+}
+.lied-du-hoerst {
+  font-weight: 400;
+  color: var(--tinte-2);
+}
+.lied-aendern {
+  color: var(--tinte-2);
+  font-weight: 400;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lied-leiste .lied-fortschritt {
+  height: 5px;
+}
+/* Reicht die Breite nicht (schmale Handys), rutscht das Tempo in eine eigene Zeile */
+.lied-leiste-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+.lied-leiste-knoepfe > .knopf {
+  flex: 1 1 0;
+  min-width: max-content;
+  min-height: 48px;
+  padding: 0 8px;
+  font-size: 1rem;
+}
+.lied-tempo {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.lied-tempo .knopf.klein {
+  min-width: 38px;
+  min-height: 48px;
+  padding: 0;
+  font-size: 1.2rem;
+}
+.lied-tempo-wert {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 3.6em;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.15;
+}
+.lied-tempo-wert small {
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: var(--tinte-3);
+}
+
+@media (max-width: 699px) {
+  /* Auf dem Handy reichen die Noten bis an den Rand */
+  .lied-blaetter {
+    margin: 0 -18px;
+    border-radius: 0;
+  }
+}
+@media (min-width: 640px) and (max-width: 959px) {
+  /* Breiter (Handy quer, Tablet): Leiste in einer Zeile, damit die Noten Platz behalten */
+  .lied-leiste {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: 'knoepfe oben' 'knoepfe balken';
+    align-items: center;
+    column-gap: 16px;
+    padding-top: 6px;
+  }
+  .lied-leiste-oben {
+    grid-area: oben;
+  }
+  .lied-leiste .lied-fortschritt {
+    grid-area: balken;
+  }
+  .lied-leiste-knoepfe {
+    grid-area: knoepfe;
+  }
+  .lied-leiste-knoepfe > .knopf {
+    flex: none;
+    padding: 0 18px;
+  }
+  .lied-seite.mit-leiste {
+    padding-bottom: 100px;
+  }
+}
+@media (min-width: 700px) and (max-width: 959px) {
+  .lied-leiste {
+    left: 50%;
+    right: auto;
+    width: min(900px, calc(100vw - 24px));
+    transform: translateX(-50%);
+    border: 1px solid var(--linie);
+    border-bottom: none;
+    border-radius: 16px 16px 0 0;
+  }
+}
+@media (min-width: 960px) {
+  /* Breit: Noten links, rechts Leiste und Einstellungen, die beim Lesen der Noten stehen bleiben */
+  .lied-seite.mit-noten .lied-raster {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 28px;
+    align-items: start;
+  }
+  .lied-seite.mit-noten .lied-seitenteil {
+    grid-row: 1;
+    grid-column: 2;
+    position: sticky;
+    top: 12px;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    padding: 2px 4px 12px 2px;
+  }
+  .lied-seite.mit-noten .lied-noten {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .lied-leiste {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    border: 1px solid var(--linie);
+    border-radius: var(--rad);
+    box-shadow: var(--schatten);
+  }
+  .lied-art-knopf {
+    display: none;
+  }
+  .lied-leiste .sb-status {
+    margin-left: 0;
+    text-align: left;
+  }
+  /* In der Spalte rechts: Start und Einsatzton nebeneinander, das Tempo darunter */
+  .lied-tempo {
+    flex-basis: 100%;
+    justify-content: center;
+  }
+  .lied-seite.mit-leiste {
+    padding-bottom: 0;
+  }
+}

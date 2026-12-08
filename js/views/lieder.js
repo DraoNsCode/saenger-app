@@ -4,12 +4,16 @@
 // Stufe 2 (28.11.2026): Anhören, das ganze Lied und die eigene Stimme, Lied für Lied, sobald es übertragen ist
 // (UEBEN.md, „Die Noten: vom PDF zum Klang“). Lieder der Woche: vorerst nicht (27.11.2026).
 // Aufbau der Lied-Seite, Arten des Anhörens und Klang: Claudes Wahl, Daniel prüft (README.md, „Stand“).
+// Seit 08.12.2026 stehen die Noten in der Lied-Seite statt hinter einem Link (Daniel, ENTSCHEIDUNGEN.md), gezeichnet mit
+// PDF.js (js/lieder/noten.js). Die Abspielleiste bleibt dabei sichtbar: auf dem Handy fest am unteren Rand, auf breiten
+// Bildschirmen rechts neben den Noten (Claudes Wahl).
 import { h, icon } from '../ui.js';
 import { zustand, aendere } from '../speicher.js';
 import { stopAlles, audio, ton, akkord } from '../klang.js';
 import { abmelden, lieder, filtere, meldung, klang, HERKUNFT } from '../konto.js';
 import { plane, stellen, einsatz, einzaehlen, tempoBei } from '../lieder/plan.js';
 import { spieleLied } from '../lieder/abspielen.js';
+import { notenAnsicht } from '../lieder/noten.js';
 import { liedAngehoert } from '../abzeichen.js';
 
 let suche = '';
@@ -153,24 +157,29 @@ export function zeigeLied(wurzel, id) {
   };
 }
 
+// Aufbau: Kopf, dann Noten und daneben (breit) oder darunter (Handy) Abspielleiste und Einstellungen.
 function liedSeite(wurzel, lied, k) {
   const kopfZeile = [lied.kennung, lied.zettel ? 'Zettel-Lied' : null, lied.kategorie].filter(Boolean).join(' · ');
-  const teile = [
+  const kopf = [
     zurueckZurListe(),
     h('header', { class: 'seiten-kopf mit-zurueck' }, h('div', {}, h('h1', {}, lied.titel), h('p', { class: 'unterzeile' }, kopfZeile))),
-    lied.noten ? h('a', { class: 'knopf zweit klein lied-noten', href: lied.noten, target: '_blank', rel: 'noopener' }, 'Noten ansehen') : h('p', { class: 'lied-ohne' }, 'Zu diesem Lied gibt es keine Noten.'),
   ];
-  if (!k?.daten?.linien?.length) {
-    teile.push(h('div', { class: 'sb-box' }, 'Dieses Lied gibt es nicht zum Anhören.', lied.noten ? ' Die Noten kannst du schon ansehen.' : ''));
-    wurzel.replaceChildren(h('section', { class: 'seite' }, ...teile));
-    return null;
-  }
-  const kf = k.daten;
-  merkeLied(lied.kennung);
-  const anhoeren = anhoerTeil(kf, k.geprueft);
-  teile.push(anhoeren.el);
-  wurzel.replaceChildren(h('section', { class: 'seite lied-seite' }, ...teile));
-  return anhoeren.aufraeumen;
+  const noten = lied.noten ? notenAnsicht(lied.noten, { titel: `Noten zu ${lied.titel}` }) : null;
+  const ohneNoten = lied.noten ? null : h('p', { class: 'lied-ohne-noten' }, 'Zu diesem Lied gibt es keine Noten.');
+  const hatKlang = !!k?.daten?.linien?.length;
+  if (hatKlang) merkeLied(lied.kennung);
+  const anhoeren = hatKlang ? anhoerTeil(k.daten, k.geprueft) : null;
+  const seitenteil = anhoeren
+    ? h('div', { class: 'lied-seitenteil' }, anhoeren.leiste, ohneNoten, anhoeren.einstellungen)
+    : h('div', { class: 'lied-seitenteil' }, h('div', { class: 'sb-box' }, 'Dieses Lied gibt es nicht zum Anhören.', lied.noten ? ' Die Noten siehst du hier.' : ''), ohneNoten);
+  const klasse = ['seite', 'lied-seite', noten ? 'mit-noten' : '', anhoeren ? 'mit-leiste' : ''].filter(Boolean).join(' ');
+  // Ohne Klang stehen Hinweis und Noten untereinander, sonst Noten zuerst
+  const raster = h('div', { class: 'lied-raster' }, ...(anhoeren ? [noten?.el, seitenteil] : [seitenteil, noten?.el]));
+  wurzel.replaceChildren(h('section', { class: klasse }, ...kopf, raster));
+  return () => {
+    if (noten) noten.aufraeumen();
+    if (anhoeren) anhoeren.aufraeumen();
+  };
 }
 
 function anhoerTeil(kf, geprueft) {
@@ -207,9 +216,10 @@ function anhoerTeil(kf, geprueft) {
   const artWahl = h('div', { class: 'sb-varianten', role: 'radiogroup', 'aria-label': 'Was du hörst' });
   const rollenWahl = h('div', { class: 'sb-varianten', role: 'radiogroup', 'aria-label': 'Welche Stimme' });
   const teilWahl = h('div', { class: 'sb-varianten', role: 'radiogroup', 'aria-label': 'Welche Linie', hidden: true });
-  const startKnopf = h('button', { class: 'knopf haupt', type: 'button' }, 'Start');
-  const einsatzKnopf = h('button', { class: 'knopf zweit', type: 'button' }, 'Einsatzton');
-  const tempoAnzeige = h('span', { class: 'sb-tempo-wert' });
+  const startKnopf = h('button', { class: 'knopf haupt lied-start', type: 'button' }, 'Start');
+  const einsatzKnopf = h('button', { class: 'knopf zweit lied-einsatz', type: 'button' }, 'Einsatzton');
+  const artKnopf = h('button', { class: 'lied-art-knopf', type: 'button' });
+  const tempoAnzeige = h('span', { class: 'lied-tempo-wert', 'aria-live': 'polite' });
   const langsamer = h('button', { class: 'knopf zweit klein', type: 'button', 'aria-label': 'Langsamer' }, '−');
   const schneller = h('button', { class: 'knopf zweit klein', type: 'button', 'aria-label': 'Schneller' }, '+');
   const status = h('p', { class: 'sb-status', 'aria-live': 'polite' });
@@ -236,7 +246,7 @@ function anhoerTeil(kf, geprueft) {
   };
   ruhe();
 
-  const zeigeTempo = () => (tempoAnzeige.textContent = tempoFaktor === 1 ? 'Normales Tempo' : `Tempo ${Math.round(tempoFaktor * 100)} %`);
+  const zeigeTempo = () => tempoAnzeige.replaceChildren(h('small', {}, 'Tempo'), tempoFaktor === 1 ? 'normal' : `${Math.round(tempoFaktor * 100)} %`);
   zeigeTempo();
 
   const aufhoeren = (text) => {
@@ -346,7 +356,10 @@ function anhoerTeil(kf, geprueft) {
   const zeichneWahl = () => {
     const andere = rolle && rolle !== eigeneStimme ? ROLLEN_NAME[rolle] : null;
     artWahl.replaceChildren(...ARTEN.map((a) => chip(art === a.id, a.name(andere), () => { art = a.id; zeichneWahl(); mischen(); })));
-    artText.textContent = ARTEN.find((a) => a.id === art).text(andere);
+    const gewaehlt = ARTEN.find((a) => a.id === art);
+    artText.textContent = gewaehlt.text(andere);
+    // In der Leiste: was gerade klingt. Antippen führt zu den Einstellungen unter den Noten.
+    artKnopf.replaceChildren(h('span', { class: 'lied-du-hoerst' }, 'Du hörst:'), h('span', {}, gewaehlt.name(andere)), h('span', { class: 'lied-aendern' }, 'ändern'));
     rollenWahl.replaceChildren(
       ...vorhanden.map((r) => chip(rolle === r, r === eigeneStimme ? `${ROLLEN_NAME[r]} (deine Stimme)` : ROLLEN_NAME[r], () => { rolle = r; teilLinie = null; zeichneWahl(); mischen(); }))
     );
@@ -364,7 +377,15 @@ function anhoerTeil(kf, geprueft) {
 
   const schalter = (feld, text) => h('label', { class: 'schalter-zeile', for: feld.id }, feld, h('span', {}, text));
   const hatKlavier = linien.some((l) => l.rolle === 'klavier');
-  const el = h(
+  // Abspielleiste: Start, Einsatzton, Tempo, wo es gerade ist. Bleibt sichtbar, während man die Noten liest.
+  const leiste = h(
+    'div',
+    { class: 'lied-leiste', role: 'region', 'aria-label': 'Abspielen' },
+    h('div', { class: 'lied-leiste-oben' }, artKnopf, status),
+    fortschritt,
+    h('div', { class: 'lied-leiste-knoepfe' }, startKnopf, einsatzKnopf, h('div', { class: 'lied-tempo' }, langsamer, tempoAnzeige, schneller))
+  );
+  const einstellungen = h(
     'div',
     { class: 'lied-anhoeren' },
     vorhanden.length ? h('p', { class: 'lied-frage' }, 'Welche Stimme?') : null,
@@ -373,14 +394,6 @@ function anhoerTeil(kf, geprueft) {
     h('p', { class: 'lied-frage' }, 'Was möchtest du hören?'),
     artWahl,
     artText,
-    h(
-      'div',
-      { class: 'sb-steuerung' },
-      h('div', { class: 'sb-knoepfe' }, startKnopf, einsatzKnopf),
-      h('div', { class: 'sb-tempo' }, langsamer, tempoAnzeige, schneller),
-      fortschritt,
-      status
-    ),
     h(
       'details',
       { class: 'lied-stelle' },
@@ -406,5 +419,6 @@ function anhoerTeil(kf, geprueft) {
     // Fast alle Lieder sind automatisch aus dem Chorliederbuch übertragen (08.12.2026): ein ruhiger Hinweis statt einer Warnung
     geprueft ? null : h('p', { class: 'lied-hinweis' }, 'Die Töne wurden vom Computer aus den Noten gelesen. Einzelne Töne können falsch sein. Dann gelten die gedruckten Noten und das, was ihr in der Probe singt.')
   );
-  return { el, aufraeumen: () => aufhoeren() };
+  artKnopf.onclick = () => einstellungen.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  return { leiste, einstellungen, aufraeumen: () => aufhoeren() };
 }
