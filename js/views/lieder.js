@@ -5,7 +5,7 @@
 // (UEBEN.md, „Die Noten: vom PDF zum Klang“). Lieder der Woche: vorerst nicht (27.11.2026).
 // Aufbau der Lied-Seite, Arten des Anhörens und Klang: Claudes Wahl, Daniel prüft (README.md, „Stand“).
 import { h, icon } from '../ui.js';
-import { zustand } from '../speicher.js';
+import { zustand, aendere } from '../speicher.js';
 import { stopAlles, audio, ton, akkord } from '../klang.js';
 import { abmelden, lieder, filtere, meldung, klang, HERKUNFT } from '../konto.js';
 import { plane, stellen, einsatz, einzaehlen, tempoBei } from '../lieder/plan.js';
@@ -14,9 +14,20 @@ import { liedAngehoert } from '../abzeichen.js';
 
 let suche = '';
 let herkunft = null;
-let nurAnhoeren = false;
 
 const zurueckZurListe = () => h('a', { class: 'zurueck-link', href: '#/ueben/lieder' }, icon('zurueck', 20), 'Chorlieder');
+
+// Zuletzt geöffnete Lieder (Kennungen, neueste zuerst), im Übe-Zustand und damit im Konto
+const ZULETZT = 3;
+function zuletztGeuebt() {
+  return zustand().ueben?.lieder || [];
+}
+function merkeLied(kennung) {
+  aendere((z) => {
+    z.ueben = z.ueben || { ablauf: {} };
+    z.ueben.lieder = [kennung, ...(z.ueben.lieder || []).filter((k) => k !== kennung)].slice(0, ZULETZT);
+  });
+}
 
 function fehlerBehandeln(e, wiederholen, zeile, liste) {
   // Anmeldung abgelaufen: zurück zur Anmeldung der App
@@ -37,8 +48,28 @@ export function zeigeLieder(wurzel) {
   zeigeListe(wurzel, kopf);
 }
 
+// Eine Zeile: das ganze Lied ist ein Knopf zur Lied-Seite (Anhören, Stimme üben, Noten)
+const liedZeile = (l) =>
+  h(
+    'li',
+    {},
+    h(
+      'a',
+      { class: 'lied', href: `#/ueben/lied/${l.id}` },
+      h(
+        'span',
+        { class: 'lied-text' },
+        h('span', { class: 'lied-kennung' }, l.kennung, l.zettel ? h('span', { class: 'lied-marke' }, 'Zettel') : null),
+        h('span', { class: 'lied-titel' }, l.titel),
+        l.kategorie ? h('span', { class: 'lied-kategorie' }, l.kategorie) : null
+      ),
+      l.anhoeren ? h('span', { class: 'lied-symbol', title: 'zum Anhören' }, icon('anhoeren', 22)) : h('span', { class: 'lied-ohne' }, 'ohne Ton')
+    )
+  );
+
 function zeigeListe(wurzel, kopf) {
   const liste = h('ul', { class: 'lieder-liste', 'aria-live': 'polite' });
+  const zuletztTeil = h('div', { class: 'lieder-zuletzt', hidden: true });
   const zustandZeile = h('p', { class: 'sb-status' }, 'Lieder werden geladen …');
   const eingabe = h('input', { class: 'eingabe', type: 'search', placeholder: 'Nummer (z. B. 47) oder Titel', value: suche, 'aria-label': 'Lied suchen' });
   let alle = [];
@@ -46,38 +77,16 @@ function zeigeListe(wurzel, kopf) {
   const neu = () => zeigeListe(wurzel, kopf);
   const herkunftKnopf = ([wert, text]) =>
     h('button', { type: 'button', class: 'chip' + (herkunft === wert ? ' an' : ''), 'aria-pressed': herkunft === wert ? 'true' : 'false', onclick: () => { herkunft = wert; neu(); } }, text);
-  const anhoerenKnopf = h(
-    'button',
-    { type: 'button', class: 'chip' + (nurAnhoeren ? ' an' : ''), 'aria-pressed': nurAnhoeren ? 'true' : 'false', onclick: () => { nurAnhoeren = !nurAnhoeren; neu(); } },
-    icon('anhoeren', 18),
-    ' Zum Anhören'
-  );
 
   const fuelle = () => {
-    const treffer = filtere(alle, suche, herkunft).filter((l) => !nurAnhoeren || l.anhoeren);
-    liste.replaceChildren(
-      ...treffer.map((l) =>
-        h(
-          'li',
-          { class: 'lied' },
-          h(
-            'div',
-            { class: 'lied-text' },
-            h('span', { class: 'lied-kennung' }, l.kennung, l.zettel ? h('span', { class: 'lied-marke' }, 'Zettel') : null),
-            h('span', { class: 'lied-titel' }, l.titel),
-            l.kategorie ? h('span', { class: 'lied-kategorie' }, l.kategorie) : null
-          ),
-          h(
-            'div',
-            { class: 'lied-knoepfe' },
-            l.anhoeren ? h('a', { class: 'knopf haupt klein', href: `#/ueben/lied/${l.id}`, 'aria-label': `${l.titel} anhören` }, icon('anhoeren', 18), 'Anhören') : null,
-            l.noten ? h('a', { class: 'knopf zweit klein', href: l.noten, target: '_blank', rel: 'noopener' }, 'Noten') : h('span', { class: 'lied-ohne' }, 'keine Noten')
-          )
-        )
-      )
-    );
+    const treffer = filtere(alle, suche, herkunft);
+    liste.replaceChildren(...treffer.map(liedZeile));
     const zahl = (n) => `${n} ${n === 1 ? 'Lied' : 'Lieder'}`;
     zustandZeile.textContent = !alle.length ? '' : treffer.length === alle.length ? zahl(alle.length) : `${zahl(treffer.length)} gefunden`;
+    // Zuletzt geöffnet: nur ohne Suche, damit die Trefferliste oben steht
+    const zuletzt = zuletztGeuebt().map((k) => alle.find((l) => l.kennung === k)).filter(Boolean);
+    zuletztTeil.hidden = !zuletzt.length || !!suche.trim() || herkunft != null;
+    zuletztTeil.replaceChildren(h('h2', { class: 'sb-abschnitt' }, 'Zuletzt geöffnet'), h('ul', { class: 'lieder-liste' }, ...zuletzt.map(liedZeile)), h('h2', { class: 'sb-abschnitt' }, 'Alle Lieder'));
   };
   eingabe.addEventListener('input', () => {
     suche = eingabe.value;
@@ -89,12 +98,9 @@ function zeigeListe(wurzel, kopf) {
       'section',
       { class: 'seite' },
       ...kopf,
-      h(
-        'div',
-        { class: 'sb-box' },
-        'Tippe auf „Noten“, um die Noten zu sehen. Mit „Anhören“ hörst du das Lied, mit allen Stimmen oder deine Stimme allein. Vor dem Titel steht die Nummer: D für deutsche, R für russische Lieder aus dem Chorliederbuch, ZD für Zettel-Lieder. Zum Anhören kommen nach und nach weitere Lieder dazu.'
-      ),
-      h('div', { class: 'lieder-filter' }, eingabe, h('div', { class: 'sb-varianten' }, ...HERKUNFT.map(herkunftKnopf), anhoerenKnopf)),
+      h('p', { class: 'lieder-einleitung' }, 'Tippe auf ein Lied. Dort kannst du es mit allen Stimmen hören oder deine Stimme üben.'),
+      h('div', { class: 'lieder-filter' }, eingabe, h('div', { class: 'sb-varianten' }, ...HERKUNFT.map(herkunftKnopf))),
+      zuletztTeil,
       zustandZeile,
       liste
     )
@@ -152,14 +158,15 @@ function liedSeite(wurzel, lied, k) {
   const teile = [
     zurueckZurListe(),
     h('header', { class: 'seiten-kopf mit-zurueck' }, h('div', {}, h('h1', {}, lied.titel), h('p', { class: 'unterzeile' }, kopfZeile))),
-    lied.noten ? h('a', { class: 'knopf zweit', href: lied.noten, target: '_blank', rel: 'noopener' }, 'Noten ansehen') : h('p', { class: 'lied-ohne' }, 'Zu diesem Lied gibt es keine Noten.'),
+    lied.noten ? h('a', { class: 'knopf zweit klein lied-noten', href: lied.noten, target: '_blank', rel: 'noopener' }, 'Noten ansehen') : h('p', { class: 'lied-ohne' }, 'Zu diesem Lied gibt es keine Noten.'),
   ];
   if (!k?.daten?.linien?.length) {
-    teile.push(h('div', { class: 'sb-box' }, 'Dieses Lied gibt es noch nicht zum Anhören. Es kommt nach und nach dazu.', lied.noten ? ' Die Noten kannst du schon ansehen.' : ''));
+    teile.push(h('div', { class: 'sb-box' }, 'Dieses Lied gibt es nicht zum Anhören.', lied.noten ? ' Die Noten kannst du schon ansehen.' : ''));
     wurzel.replaceChildren(h('section', { class: 'seite' }, ...teile));
     return null;
   }
   const kf = k.daten;
+  merkeLied(lied.kennung);
   const anhoeren = anhoerTeil(kf, k.geprueft);
   teile.push(anhoeren.el);
   wurzel.replaceChildren(h('section', { class: 'seite lied-seite' }, ...teile));
@@ -360,8 +367,6 @@ function anhoerTeil(kf, geprueft) {
   const el = h(
     'div',
     { class: 'lied-anhoeren' },
-    h('h2', { class: 'sb-abschnitt' }, 'Anhören'),
-    geprueft ? null : h('div', { class: 'sb-box achtung' }, 'Die Töne zum Anhören sind neu eingegeben und noch nicht geprüft. Wenn etwas anders klingt als in den Noten oder in der Probe, frag die Chorleitung.'),
     vorhanden.length ? h('p', { class: 'lied-frage' }, 'Welche Stimme?') : null,
     vorhanden.length ? rollenWahl : null,
     teilWahl,
@@ -386,11 +391,20 @@ function anhoerTeil(kf, geprueft) {
     schalter(einzaehlFeld, 'Vor dem Start einen Takt lang Klicks zum Einzählen'),
     hatKlavier ? schalter(klavierFeld, 'Mit Klavierbegleitung') : null,
     h(
-      'div',
-      { class: 'sb-box tipp' },
-      h('strong', {}, 'So übst du ein Lied: '),
-      'Hör es zuerst mit „Alle Stimmen“. Lerne dann deine Stimme mit „Meine Stimme laut“, wenn nötig langsamer und Stelle für Stelle. Sing danach mit „Ohne meine Stimme“ zu den anderen. Zum Schluss hol dir den „Einsatzton“, sing allein und hör dann mit „Nur meine Stimme“, ob es gestimmt hat.'
-    )
+      'details',
+      { class: 'lied-tipp' },
+      h('summary', {}, 'So übst du ein Lied'),
+      h(
+        'ol',
+        { class: 'lied-schritte' },
+        h('li', {}, 'Hör es mit „Alle Stimmen“, um es kennenzulernen.'),
+        h('li', {}, 'Lerne deine Stimme mit „Meine Stimme laut“. Wenn nötig langsamer und Stelle für Stelle.'),
+        h('li', {}, 'Sing mit „Ohne meine Stimme“ zu den anderen.'),
+        h('li', {}, 'Tippe auf „Einsatzton“. Er gibt dir den ersten Ton. Sing dann allein. Danach hörst du mit „Nur meine Stimme“, ob du richtig gesungen hast.')
+      )
+    ),
+    // Fast alle Lieder sind automatisch aus dem Chorliederbuch übertragen (08.12.2026): ein ruhiger Hinweis statt einer Warnung
+    geprueft ? null : h('p', { class: 'lied-hinweis' }, 'Die Töne wurden vom Computer aus den Noten gelesen. Einzelne Töne können falsch sein. Dann gelten die gedruckten Noten und das, was ihr in der Probe singt.')
   );
   return { el, aufraeumen: () => aufhoeren() };
 }

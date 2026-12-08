@@ -204,6 +204,8 @@ Nach einem Prüfblick aus Sicht eines Sängers ohne Notenkenntnis überarbeitet 
 
 ### Was es heute gibt
 
+Stand 08.12.2026: 152 der 160 Lieder sind zum Anhören da, fast alle automatisch aus dem Chorliederbuch-PDF gelesen (ENTSCHEIDUNGEN.md, „Chorlieder üben fertigstellen“). Der folgende Absatz ist der Ausgangsstand.
+
 Stand 26.11.2026, aus der Datenbank der Dirigenten-App:
 
 - 159 Lieder in der Liedliste, 104 deutsche und 55 russische. 156 stehen im Chorliederbuch, 3 sind Zettel-Lieder. Zu jedem Lied gibt es ein PDF im privaten Speicher „noten“, zusammen etwa 26 MB.

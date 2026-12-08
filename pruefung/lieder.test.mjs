@@ -144,3 +144,36 @@ test('Ein Taktstrich im MusicXML ohne Noten in Stimme 2: Stimme 1 gilt für beid
     ['A', [67, 65]],
   ]);
 });
+
+// Buchleser-Rohfassung -> Klangfassung (werkzeug/buchfassung.mjs, 08.12.2026)
+import { buchfassung } from '../werkzeug/buchfassung.mjs';
+
+const rohTakt = (l, extra = {}) => ({ n: '1', l, z: 4, t: 4, vorwaerts: false, rueckwaerts: 0, volta: null, sprung: {}, seite: 10, ...extra });
+
+test('Buchfassung: ein durch den Zeilenwechsel geteilter Takt (3 + 1) wird ein Takt, Nummern neu', () => {
+  const roh = {
+    takte: [rohTakt(1), rohTakt(4), rohTakt(3), rohTakt(1), rohTakt(4), rohTakt(3)],
+    linien: { S: [[0, 0, 1, 67, 0], [1, 0, 4, 67, 0], [2, 0, 3, 69, 0], [3, 0, 1, 71, 0], [4, 0, 4, 72, 0], [5, 0, 3, 72, 0]] },
+  };
+  const kf = buchfassung(roh);
+  assert.deepEqual(kf.takte.map((t) => [t.n, t.l]), [['0', 1], ['1', 4], ['2', 4], ['3', 4], ['4', 3]]);
+  assert.deepEqual(kf.linien[0].noten[3], [2, 3, 1, 71, 0]);
+  assert.deepEqual(kf.ablauf, [0, 1, 2, 3, 4]);
+});
+
+test('Buchfassung: Ausreißer um mehr als eine Oktave werden oktaviert, kurze zweite Stimme gehört zur ersten', () => {
+  const s = Array.from({ length: 20 }, (_, i) => [i, 0, 4, 67, 0]);
+  s[5][3] = 83; // eine Oktave zu hoch gelesen (H5 statt H4)
+  const roh = { takte: Array.from({ length: 20 }, () => rohTakt(4)), linien: { S: s, 'S~': [[3, 0, 4, 64, 0]], Z0: [[1, 0, 4, 40, 0]] } };
+  const kf = buchfassung(roh);
+  assert.deepEqual(kf.linien.map((l) => [l.rolle, l.name]), [['S', 'Sopran']]);
+  assert.equal(kf.linien[0].noten.find((n) => n[0] === 5)[3], 71);
+  assert.equal(kf.linien[0].noten.filter((n) => n[0] === 3).length, 2);
+});
+
+test('Buchfassung: Rollen aus den Zeilen (Solo, Klavier, geteilte Stimme)', () => {
+  const viele = (m) => Array.from({ length: 12 }, (_, i) => [i, 0, 4, m, 0]);
+  const roh = { takte: Array.from({ length: 12 }, () => rohTakt(4)), linien: { Solo: viele(60), A: viele(62), 'A~': viele(59), Klavier1: viele(72), Klavier2: viele(48) } };
+  const kf = buchfassung(roh);
+  assert.deepEqual(kf.linien.map((l) => [l.rolle, l.name]), [['solo', 'Solo'], ['A', 'Alt 1'], ['A', 'Alt 2'], ['klavier', 'Klavier']]);
+});

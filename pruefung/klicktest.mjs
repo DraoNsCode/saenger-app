@@ -293,6 +293,10 @@ async function pruefeGeraet(browser, basis, geraet) {
     await seite.locator('.lied-stelle summary').click();
     await seite.locator('.lied-stelle select').first().selectOption({ index: 2 });
     await bild('ueben-lied-stelle');
+    // Zurück zur Liste: das Lied steht jetzt unter „Zuletzt geöffnet“
+    await geheZu('#/ueben/lieder');
+    await seite.waitForSelector('.lieder-zuletzt:not([hidden]) .lied');
+    await bild('ueben-lieder-zuletzt');
   });
 
   const erste = alleStationen()[0];

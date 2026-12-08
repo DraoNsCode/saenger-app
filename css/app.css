@@ -1908,10 +1908,25 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 12px 10px 14px;
+  min-height: 56px;
+  padding: 10px 14px;
   border-radius: var(--rad);
   background: var(--blatt);
   box-shadow: var(--schatten);
+  color: inherit;
+  text-decoration: none;
+}
+.lied:active {
+  transform: scale(0.99);
+}
+.lied:focus-visible {
+  outline: 3px solid var(--tinte-3);
+  outline-offset: 2px;
+}
+.lied-symbol {
+  flex: none;
+  display: flex;
+  color: var(--moos);
 }
 .lied-text {
   display: flex;
@@ -1935,21 +1950,7 @@ a {
   font-size: 0.85rem;
   color: var(--tinte-3);
 }
-.lied .knopf {
-  flex: none;
-}
 /* Zettel-Lieder und Anhören (28.11.2026), Optik vorläufig */
-.lied-knoepfe {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 6px;
-  flex: none;
-  max-width: 55%;
-}
-.lied-knoepfe .knopf {
-  gap: 4px;
-}
 .lied-marke {
   margin-left: 6px;
   padding: 1px 7px;
@@ -1987,13 +1988,15 @@ a {
   background: var(--tinte);
   transition: width 0.25s linear;
 }
-.lied-stelle {
+.lied-stelle,
+.lied-tipp {
   margin: 14px 0 10px;
   padding: 10px 14px;
   border-radius: var(--rad);
   background: var(--blatt);
 }
-.lied-stelle summary {
+.lied-stelle summary,
+.lied-tipp summary {
   font-weight: 700;
   cursor: pointer;
   min-height: 32px;
@@ -2011,6 +2014,32 @@ a {
 }
 .lied-anhoeren .schalter-zeile {
   margin-top: 8px;
+}
+/* Überarbeitung 08.12.2026: ganze Zeile antippbar, „Zuletzt geöffnet“, ruhiger Hinweis */
+.lieder-einleitung {
+  margin: 4px 0 0;
+  color: var(--tinte-2);
+}
+.lieder-zuletzt .sb-abschnitt {
+  margin: 18px 0 2px;
+}
+.lied-ohne {
+  flex: none;
+}
+.lied-noten {
+  align-self: flex-start;
+}
+.lied-schritte {
+  margin: 8px 0 4px;
+  padding-left: 1.3em;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lied-hinweis {
+  margin: 18px 0 0;
+  font-size: 0.85rem;
+  color: var(--tinte-3);
 }
 
 /* Selbst singen im Lernweg (27.11.2026) */
