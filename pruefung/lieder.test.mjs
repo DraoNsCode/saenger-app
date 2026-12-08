@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { klangfassung, xmlBaum, ablauf } from '../js/lieder/musicxml.js';
-import { plane, stellen, einsatz } from '../js/lieder/plan.js';
+import { plane, stellen, einsatz, hatLage, taktAn, stelleFuer } from '../js/lieder/plan.js';
 import { inhaltsRahmen } from '../js/lieder/noten.js';
 
 // Bausteine für MusicXML. Teilung: 2 je Viertel.
@@ -144,7 +144,7 @@ test('Ein Taktstrich im MusicXML ohne Noten in Stimme 2: Stimme 1 gilt für beid
 });
 
 // Buchleser-Rohfassung -> Klangfassung (werkzeug/buchfassung.mjs, 08.12.2026)
-import { buchfassung } from '../werkzeug/buchfassung.mjs';
+import { buchfassung, struktur } from '../werkzeug/buchfassung.mjs';
 
 const rohTakt = (l, extra = {}) => ({ n: '1', l, z: 4, t: 4, vorwaerts: false, rueckwaerts: 0, volta: null, sprung: {}, seite: 10, ...extra });
 
@@ -189,4 +189,42 @@ test('Noten: Rand um den Inhalt, einzelne Flecken zählen nicht', () => {
   assert.ok(Math.abs(r.y0 - 0.1875) < 1e-9 && Math.abs(r.y1 - 0.8125) < 1e-9, JSON.stringify(r));
   // Leere Seite: ganze Seite
   assert.deepEqual(inhaltsRahmen(new Uint8ClampedArray(16).fill(255), 2, 2), { x0: 0, y0: 0, x1: 1, y1: 1 });
+});
+
+// Mitlaufender Takt (Daniel, 08.12.2026): Lage der Takte im Noten-PDF, Antippen, Wiederholungen
+test('Buchfassung: Lage der Takte im Noten-PDF des Liedes, auch für einen über den Zeilenwechsel geteilten Takt', () => {
+  const rahmen = (s, x0, x1, y0 = 100) => [[s, x0, y0, x1, y0 + 80]];
+  const roh = {
+    von: 10,
+    takte: [rohTakt(4, { rahmen: rahmen(10, 40, 200) }), rohTakt(3, { rahmen: rahmen(10, 200, 450) }), rohTakt(1, { rahmen: rahmen(11, 40, 90, 60), seite: 11 }), rohTakt(4, { rahmen: rahmen(11, 90, 300, 60), seite: 11 })],
+    linien: { S: [[0, 0, 4, 67, 0], [1, 0, 3, 69, 0], [2, 0, 1, 71, 0], [3, 0, 4, 72, 0]] },
+  };
+  const kf = buchfassung(roh);
+  // Buchseite 10 ist Seite 1 im PDF des Liedes; Takt 2 (3 + 1) hat zwei Rahmen auf zwei Seiten
+  assert.deepEqual(kf.takte.map((t) => t.r), [[[1, 40, 100, 200, 180]], [[1, 200, 100, 450, 180], [2, 40, 60, 90, 140]], [[2, 90, 60, 300, 140]]]);
+  assert.equal(struktur(kf), '1/4/4/4,2/4/4/4,3/4/4/4');
+  assert.ok(hatLage(kf));
+  // Ohne Rahmen (ältere Rohfassung): keine Lage
+  assert.ok(!hatLage(buchfassung({ takte: [rohTakt(4)], linien: { S: [[0, 0, 4, 67, 0]] } })));
+  assert.ok(!hatLage({ takte: [] }));
+});
+
+test('Antippen: Takt an einem Punkt der Seite, knapp daneben zählt der nächste', () => {
+  const kf = { takte: [{ r: [[1, 40, 100, 200, 180]] }, { r: [[1, 200, 100, 450, 180], [2, 40, 60, 90, 140]] }, { r: [[2, 90, 60, 300, 140]] }], ablauf: [0, 1, 2] };
+  assert.equal(taktAn(kf, 1, 100, 150), 0);
+  assert.equal(taktAn(kf, 1, 300, 150), 1);
+  assert.equal(taktAn(kf, 2, 60, 100), 1); // zweiter Teil des geteilten Takts
+  assert.equal(taktAn(kf, 2, 150, 150), 2); // Liedtext 10 Punkte unter dem System
+  assert.equal(taktAn(kf, 1, 300, 250), -1); // weit unter dem System
+  assert.equal(taktAn(kf, 3, 100, 100), -1); // Seite ohne Takte
+});
+
+test('Antippen: Stelle im Ablauf bei Wiederholungen', () => {
+  const kf = { takte: [{}, {}, {}, {}], ablauf: [0, 1, 0, 1, 2, 3] };
+  assert.equal(stelleFuer(kf, 1), 1); // nicht beim Spielen: beim ersten Mal
+  assert.equal(stelleFuer(kf, 1, 2), 1); // gleich weit weg: das frühere Mal
+  assert.equal(stelleFuer(kf, 1, 3), 3); // in der Wiederholung bleiben
+  assert.equal(stelleFuer(kf, 0, 5), 2);
+  assert.equal(stelleFuer(kf, 3, 0), 5);
+  assert.equal(stelleFuer(kf, 7), -1);
 });

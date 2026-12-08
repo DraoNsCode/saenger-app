@@ -7,11 +7,13 @@
 // Seit 08.12.2026 stehen die Noten in der Lied-Seite statt hinter einem Link (Daniel, ENTSCHEIDUNGEN.md), gezeichnet mit
 // PDF.js (js/lieder/noten.js). Die Abspielleiste bleibt dabei sichtbar: auf dem Handy fest am unteren Rand, auf breiten
 // Bildschirmen rechts neben den Noten (Claudes Wahl).
+// Mitlaufender Takt (Daniel, 08.12.2026): Beim Abspielen ist der klingende Takt in den Noten markiert, Antippen eines
+// Takts startet dort und setzt „Von“ auf ihn (js/lieder/noten.js). Nur bei Liedern mit Lage der Takte (takte[].r).
 import { h, icon } from '../ui.js';
 import { zustand, aendere } from '../speicher.js';
 import { stopAlles, audio, ton, akkord } from '../klang.js';
 import { abmelden, lieder, filtere, meldung, klang, HERKUNFT } from '../konto.js';
-import { plane, stellen, einsatz } from '../lieder/plan.js';
+import { plane, stellen, einsatz, hatLage, stelleFuer } from '../lieder/plan.js';
 import { spieleLied } from '../lieder/abspielen.js';
 import { notenAnsicht } from '../lieder/noten.js';
 import { liedAngehoert } from '../abzeichen.js';
@@ -172,7 +174,7 @@ function liedSeite(wurzel, lied, k) {
   const ohneNoten = lied.noten ? null : h('p', { class: 'lied-ohne-noten' }, 'Zu diesem Lied gibt es keine Noten.');
   const hatKlang = !!k?.daten?.linien?.length;
   if (hatKlang) merkeLied(lied.kennung);
-  const anhoeren = hatKlang ? anhoerTeil(k.daten, k.geprueft) : null;
+  const anhoeren = hatKlang ? anhoerTeil(k.daten, k.geprueft, noten) : null;
   const seitenteil = anhoeren
     ? h('div', { class: 'lied-seitenteil' }, anhoeren.leiste, ohneNoten, anhoeren.einstellungen)
     : h('div', { class: 'lied-seitenteil' }, h('div', { class: 'sb-box' }, 'Dieses Lied gibt es nicht zum Anhören.', lied.noten ? ' Die Noten siehst du hier.' : ''), ohneNoten);
@@ -186,7 +188,7 @@ function liedSeite(wurzel, lied, k) {
   };
 }
 
-function anhoerTeil(kf, geprueft) {
+function anhoerTeil(kf, geprueft, noten = null) {
   const linien = kf.linien;
   const chor = linien.map((l, i) => (l.rolle !== 'klavier' ? i : -1)).filter((i) => i >= 0);
   const vorhanden = ROLLEN.filter((r) => linien.some((l) => l.rolle === r));
@@ -258,6 +260,7 @@ function anhoerTeil(kf, geprueft) {
     startKnopf.textContent = 'Start';
     startKnopf.classList.replace('zweit', 'haupt');
     einsatzKnopf.disabled = false;
+    if (noten) noten.markiere(null);
     if (text) status.textContent = text;
     else ruhe();
   };
@@ -283,6 +286,7 @@ function anhoerTeil(kf, geprueft) {
           status.textContent = `${s.text} · ${zeit((versatz + e.takt.zeit) / tempoFaktor)} von ${zeit(gesamt / tempoFaktor)}`;
           balken.style.width = `${Math.min(100, ((versatz + e.takt.ende) / gesamt) * 100)}%`;
           aktuell = e.takt.pos;
+          if (noten) noten.markiere(e.takt.takt);
         } else if (e.art === 'ende') {
           spieler = null;
           // Bis zum Ende angehört: Fundstück „Gesangbuch“ in der Gartenscheune (Baustein F)
@@ -301,7 +305,20 @@ function anhoerTeil(kf, geprueft) {
     else ruhe();
   };
 
-  startKnopf.onclick = () => (spieler ? aufhoeren('Gestoppt. „Start“ beginnt wieder vorn.') : starten());
+  startKnopf.onclick = () => (spieler ? aufhoeren(von ? `Gestoppt. „Start“ beginnt wieder bei ${stellenListe[von].text}. Von vorn: in den Noten den ersten Takt antippen.` : 'Gestoppt. „Start“ beginnt wieder vorn.') : starten());
+  // Antippen eines Takts in den Noten: ab dort spielen, „Von“ steht dann auf diesem Takt
+  if (noten && hatLage(kf))
+    noten.takte(kf, (ti) => {
+      const pos = stelleFuer(kf, ti, spieler ? aktuell : null);
+      if (pos < 0) return;
+      von = pos;
+      vonWahl.value = String(von);
+      if (bis < von) {
+        bis = stellenListe.length - 1;
+        bisWahl.value = String(bis);
+      }
+      starten();
+    });
   einsatzKnopf.onclick = () => {
     const e = einsatz(neuPlanen(), eigene(), chor);
     const c = audio();
@@ -398,6 +415,7 @@ function anhoerTeil(kf, geprueft) {
       { class: 'lied-stelle' },
       h('summary', {}, 'Eine Stelle üben'),
       h('div', { class: 'lied-stelle-felder' }, h('label', { class: 'feld' }, 'Von', vonWahl), h('label', { class: 'feld' }, 'Bis', bisWahl)),
+      noten && hatLage(kf) ? h('p', { class: 'lied-art-text' }, 'Statt „Von“ zu wählen, kannst du auch in den Noten auf die Stelle tippen. Das Lied spielt dann ab dort.') : null,
       schalter(schleifeFeld, 'Diese Stelle immer wieder spielen')
     ),
     hatKlavier ? schalter(klavierFeld, 'Mit Klavierbegleitung') : null,

@@ -35,7 +35,8 @@ const DREIKLANG = (ti, s, a, t, b) => [[ti, 0, 3, s, 0], [ti, 0, 3, a, 0], [ti, 
 const PROBE_KLANG = {
   v: 1,
   titel: 'Probe',
-  takte: [1, 2, 3, 4].map((n) => ({ n: String(n), l: 3, z: 3, t: 4 })),
+  // Lage im Noten-PDF (pruefung/testnoten.mjs): Takt 1 bis 3 in der ersten Zeile von Seite 1, Takt 4 am Anfang von Seite 2
+  takte: [1, 2, 3, 4].map((n) => ({ n: String(n), l: 3, z: 3, t: 4, r: [n < 4 ? [1, 72 + (n - 1) * 150.3, 92, 72 + n * 150.3, 184] : [2, 72, 72, 222.3, 164]] })),
   ablauf: [0, 1, 0, 1, 2, 3],
   tempo: [[0, 0, 120]],
   linien: ['S', 'A', 'T', 'B'].map((rolle, i) => ({
@@ -313,6 +314,27 @@ async function pruefeGeraet(browser, basis, geraet) {
     await seite.locator('.lied-stelle select').first().selectOption({ index: 2 });
     // nur der Bildschirm: Die Ganzseiten-Aufnahme verschiebt die seitlich gerollten Notenseiten
     await bild('ueben-lied-stelle', { ganz: false });
+    // Mitlaufender Takt (Daniel, 08.12.2026): markiert, Antippen startet dort, beim Seitenwechsel blättert die Ansicht mit
+    await seite.locator('.lied-stelle select').first().selectOption({ index: 0 });
+    if (!(await seite.locator('.lied-noten-hinweis').isVisible())) probleme.push(`${geraet.name}, ueben-lied: Der Hinweis zum Antippen der Noten fehlt`);
+    await seite.locator('.lied-leiste .knopf', { hasText: 'Start' }).click();
+    await seite.waitForSelector('.lied-takt');
+    await seite.waitForTimeout(700);
+    if ((await seite.locator('.lied-seiten-text').textContent()) !== 'Seite 1 von 2') probleme.push(`${geraet.name}, ueben-lied: Beim Start zeigt die Ansicht nicht die Seite des ersten Takts`);
+    const marke = await seite.locator('.lied-takt').first().boundingBox();
+    await bild('ueben-lied-takt', { ganz: false });
+    await seite.mouse.click(marke.x + marke.width * 2.5, marke.y + marke.height / 2); // Takt 3
+    await seite.waitForTimeout(300);
+    const nachTippen = await seite.locator('.lied-leiste .sb-status').textContent();
+    if (!nachTippen.startsWith('Takt 3')) probleme.push(`${geraet.name}, ueben-lied: Antippen von Takt 3 startet nicht dort („${nachTippen}“)`);
+    await seite
+      .waitForFunction(() => document.querySelector('.lied-seiten-text')?.textContent === 'Seite 2 von 2', null, { timeout: 5000 })
+      .catch(() => probleme.push(`${geraet.name}, ueben-lied: Bei Takt 4 auf Seite 2 blättert die Ansicht nicht mit`));
+    await seite.waitForTimeout(500);
+    await bild('ueben-lied-takt-seite2', { ganz: false });
+    await seite.locator('.lied-leiste .knopf', { hasText: 'Stopp' }).click();
+    if (await seite.locator('.lied-takt').count()) probleme.push(`${geraet.name}, ueben-lied: Die Markierung bleibt nach „Stopp“ stehen`);
+    await bild('ueben-lied-takt-gestoppt', { ganz: false });
     // Ein Lied ohne Klang: Hinweis und Noten
     await geheZu('#/ueben/lied/2');
     await seite.waitForSelector('.lied-blaetter canvas');

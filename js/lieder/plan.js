@@ -96,3 +96,36 @@ export function einsatz(plan, eigene, mitsingend) {
 }
 
 // Einzählen vor dem Start gibt es nicht mehr (Daniel, 08.12.2026: „Entferne die Klick-Einzähl-Funktion“).
+
+// ---------- Lage im Notenbild (mitlaufender Takt, Daniel 08.12.2026) ----------
+// takte[].r: [[Seite ab 1, x0, y0, x1, y1]] in PDF-Punkten von oben links, über alle Notenzeilen des Systems
+// (aus dem Buchleser, werkzeug/buchfassung.mjs). Ein Takt über einen Zeilenwechsel hat zwei Rahmen.
+
+export const hatLage = (kf) => !!kf?.takte?.length && kf.takte.every((t) => Array.isArray(t.r) && t.r.length > 0);
+
+// Der Takt an einem Punkt einer Seite (Taktindex oder -1). Knapp daneben, etwa auf dem Liedtext unter dem System,
+// zählt der nächste Takt, wenn er höchstens `rand` Punkte entfernt ist.
+export function taktAn(kf, seite, x, y, rand = 18) {
+  let best = -1;
+  let abstand = Infinity;
+  kf.takte.forEach((t, ti) => {
+    for (const [s, x0, y0, x1, y1] of t.r || []) {
+      if (s !== seite) continue;
+      const d = Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(y0 - y, 0, y - y1));
+      if (d < abstand) {
+        abstand = d;
+        best = ti;
+      }
+    }
+  });
+  return abstand <= rand ? best : -1;
+}
+
+// Stelle im Ablauf für einen angetippten Takt: beim ersten Mal. Während des Spielens (aktuell = Stelle, die gerade
+// klingt) bei dem Mal, das der aktuellen Stelle am nächsten liegt, damit man in einer Wiederholung bleibt.
+export function stelleFuer(kf, ti, aktuell = null) {
+  const mal = kf.ablauf.map((t, pos) => (t === ti ? pos : -1)).filter((p) => p >= 0);
+  if (!mal.length) return -1;
+  if (aktuell == null) return mal[0];
+  return mal.reduce((a, b) => (Math.abs(b - aktuell) < Math.abs(a - aktuell) ? b : a));
+}

@@ -9,8 +9,13 @@
 //                                                                bleiben unberührt (von Hand geprüfte, Tempo-Angaben).
 //   node werkzeug/buchfassung.mjs --liste AUSGABE.json KENNUNG=ROH.json …  dasselbe als JSON-Liste [{kennung, daten, quelle}]
 //                                                                (zum Hochladen, wenn das SQL zu groß für den Editor ist)
-// Die Rohfassung: { takte: [{n, l, z, t, vorwaerts, rueckwaerts, volta, voltaEnde, sprung, seite}], linien: {S: [[takt, pos,
-// dauer, midi, bogen]], A, T, B, 'S~' (zweite Stimme derselben Zeile), Solo, Klavier1, Z0 …}, fehler, geprueft }
+//   node werkzeug/buchfassung.mjs --lage AUSGABE.json KENNUNG=ROH.json …   nur die Lage der Takte im Noten-PDF zum Nachtragen
+//                                                                in vorhandene Klangfassungen: [{kennung, struktur, r}]. struktur
+//                                                                („n/l/z/t,…“) muss zur gespeicherten Fassung passen.
+// Die Rohfassung: { takte: [{n, l, z, t, vorwaerts, rueckwaerts, volta, voltaEnde, sprung, seite, rahmen}], linien: {S: [[takt,
+// pos, dauer, midi, bogen]], A, T, B, 'S~' (zweite Stimme derselben Zeile), Solo, Klavier1, Z0 …}, fehler, geprueft, von }
+// rahmen (seit 08.12.2026): Lage des Takts im Buch, [[Buchseite, x0, y0, x1, y1]] in PDF-Punkten von oben links; von: erste
+// Buchseite des Liedes. Daraus wird takte[].r mit der Seite im Noten-PDF des Liedes (das PDF des Liedes ist ein Auszug des Buchs).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { ablauf } from '../js/lieder/musicxml.js';
@@ -46,6 +51,7 @@ function teileZusammen(roh) {
       }
     a.l = voll(a);
     a.rueckwaerts = b.rueckwaerts;
+    if (a.rahmen || b.rahmen) a.rahmen = [...(a.rahmen || []), ...(b.rahmen || [])];
     a.sprung = { ...(a.sprung || {}), ...(b.sprung || {}) };
     takte.splice(i + 1, 1);
   }
@@ -54,8 +60,12 @@ function teileZusammen(roh) {
   return { ...roh, takte, linien };
 }
 
+// Lage im Noten-PDF des Liedes: [Seite ab 1, x0, y0, x1, y1]
+const lage = (rahmen, von) => rahmen.map(([s, x0, y0, x1, y1]) => [s - von + 1, x0, y0, x1, y1]);
+
 export function buchfassung(rohEingang, titel = '') {
   const roh = teileZusammen(rohEingang);
+  const von = roh.von ?? Math.min(...roh.takte.map((t) => t.seite));
   // Zweite Stimme einer Zeile mit nur wenigen Noten (kurz geteilt): gehört zur ersten
   const roheLinien = Object.fromEntries(Object.entries(roh.linien).map(([k, v]) => [k, [...v]]));
   for (const k of Object.keys(roheLinien)) {
@@ -98,12 +108,15 @@ export function buchfassung(rohEingang, titel = '') {
   return {
     v: 1,
     titel,
-    takte: roh.takte.map((t) => ({ n: String(t.n), l: t.l, z: t.z, t: t.t })),
+    takte: roh.takte.map((t) => ({ n: String(t.n), l: t.l, z: t.z, t: t.t, ...(t.rahmen?.length ? { r: lage(t.rahmen, von) } : {}) })),
     ablauf: ablauf(takte),
     tempo: [],
     linien,
   };
 }
+
+// Takte einer Klangfassung als Text, um beim Nachtragen der Lage zu prüfen, ob die gespeicherte Fassung dieselben Takte hat
+export const struktur = (kf) => kf.takte.map((t) => `${t.n}/${t.l}/${t.z}/${t.t}`).join(',');
 
 function quelleVon(roh) {
   const seiten = [...new Set(roh.takte.map((t) => t.seite))];
@@ -119,7 +132,20 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.error('Aufruf: node werkzeug/buchfassung.mjs ROH.json [--json] | --sql AUSGABE.sql KENNUNG=ROH.json …');
       process.exit(1);
   }
-  if (args[0] === '--sql' || args[0] === '--liste') {
+  if (args[0] === '--lage') {
+    const liste = [];
+    for (const paar of args.slice(2)) {
+      const [kennung, datei] = paar.split('=');
+      const kf = buchfassung(JSON.parse(readFileSync(datei, 'utf8')));
+      if (!kf.takte.length || !kf.takte.every((t) => t.r)) {
+        console.error(`${kennung}: keine Lage für alle Takte, übersprungen`);
+        continue;
+      }
+      liste.push({ kennung, struktur: struktur(kf), r: kf.takte.map((t) => t.r) });
+    }
+    writeFileSync(args[1], JSON.stringify(liste));
+    console.log(`${liste.length} Lieder in ${args[1]}`);
+  } else if (args[0] === '--sql' || args[0] === '--liste') {
     const ziel = args[1].replace(/\.(sql|json)$/, '');
     const liste = [];
     const teile = [];

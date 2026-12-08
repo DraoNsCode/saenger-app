@@ -6,7 +6,11 @@
 // so größer). Wo der Bildschirm hoch genug ist (Tablet, PC), passt die ganze Seite auf den Bildschirm. „Kleiner“ und
 // „Größer“ zeichnen neu; ist eine Seite breiter als der Bildschirm, schiebt man sie seitlich und blättert am Rand weiter.
 // Kleiner geht es nur, solange die Noten mindestens MIN_BREITE Punkte breit bleiben.
+// Mitlaufender Takt (Daniel, 08.12.2026, ENTSCHEIDUNGEN.md): Der Takt, der gerade klingt, ist hellgrün hinterlegt.
+// Wechselt das Abspielen auf eine andere Seite, zeigt die Ansicht diese Seite; dazwischen blättert man frei.
+// Antippen eines Takts startet dort. Die Lage der Takte steht in der Klangfassung (takte[].r, js/lieder/plan.js).
 import { h } from '../ui.js';
+import { hatLage, taktAn } from './plan.js';
 
 const ORDNER = new URL('../../vendor/pdfjs/', import.meta.url).href;
 let bibliothek = null;
@@ -26,6 +30,8 @@ const MIN_BREITE = 320;
 const MIN_EINGEPASST = 360; // so schmal darf eine Seite werden, damit sie ganz auf den Bildschirm passt
 const MAX_PIXEL = 12e6; // je Seite: größere Flächen zeichnen manche Handys nicht
 const PROBE = 360; // Breite der kleinen Probe-Zeichnung, an der der Rand erkannt wird
+const RAND_X = 1.5; // so viele PDF-Punkte ragt die Markierung seitlich über den Takt hinaus
+const RAND_Y = 6; // und oben und unten über die Notenlinien (Hälse, Hilfslinien)
 let groesse = 1; // gilt für alle Lieder, bis die Seite neu geladen wird
 
 // Rahmen des Inhalts als Anteile der Seite (0 bis 1). Eine Zeile oder Spalte zählt, wenn mindestens zwei Punkte
@@ -76,7 +82,7 @@ function hochkant(s) {
 }
 
 // Die Noten eines Liedes. untenFrei(): wie viel unten am Bildschirm verdeckt ist (feste Abspielleiste).
-// Ergebnis: { el, aufraeumen }
+// Ergebnis: { el, takte(kf, beiAntippen), markiere(taktindex | null), aufraeumen }
 export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0 } = {}) {
   const blaetter = h('div', { class: 'lied-blaetter', tabindex: '0', 'aria-label': 'Notenseiten. Zum Blättern seitlich wischen.' });
   const status = h('p', { class: 'lied-noten-status' }, 'Noten werden geladen …');
@@ -87,11 +93,12 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0 } = {})
   const vor = h('button', { class: 'knopf zweit klein', type: 'button', 'aria-label': 'Nächste Seite' }, '›');
   const seitenText = h('span', { class: 'lied-seiten-text', 'aria-live': 'polite' });
   const blaettern = h('div', { class: 'lied-seiten', hidden: true }, zurueck, seitenText, vor);
-  const el = h('section', { class: 'lied-noten', 'aria-label': titel }, h('div', { class: 'lied-noten-kopf' }, h('h2', {}, 'Noten'), steuerung), blaettern, blaetter, status);
+  const hinweis = h('p', { class: 'lied-noten-hinweis', hidden: true }, 'Tippe in die Noten, um dort zu starten.');
+  const el = h('section', { class: 'lied-noten', 'aria-label': titel }, h('div', { class: 'lied-noten-kopf' }, h('h2', {}, 'Noten'), steuerung), blaettern, hinweis, blaetter, status);
 
   let ladeAufgabe = null;
   let pdf = null;
-  let seiten = []; // { seite, rahmen, blatt, canvas, aufgabe }
+  let seiten = []; // { seite, rahmen, blatt, bild, canvas, aufgabe }
   let lauf = 0; // jede neue Zeichnung macht die alte ungültig
   let breite = 0; // Breite, für die zuletzt gezeichnet wurde
   let basis = 0; // Breite einer Seite bei Größe 1
@@ -128,6 +135,7 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0 } = {})
     steuerung.hidden = true;
     blaettern.hidden = true;
     blaetter.hidden = true;
+    hinweis.hidden = true;
     status.hidden = false;
     status.replaceChildren(
       'Die Noten lassen sich hier nicht anzeigen. ',
@@ -166,6 +174,94 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0 } = {})
     },
     { passive: true }
   );
+
+  // ---------- Mitlaufender Takt ----------
+  // Die Markierung liegt als Ebene über dem Bild der Seite, in Prozent, damit sie beim Vergrößern mitwächst.
+  let lage = null; // Klangfassung mit takte[].r
+  let beiAntippen = null;
+  let markiert = null; // Taktindex, der gerade klingt
+  let abspielSeite = null; // Seite (ab 0), auf der das Abspielen zuletzt war
+  let marken = [];
+
+  const zeigeHinweis = () => (hinweis.hidden = !(lage && beiAntippen && seiten.length && status.hidden && !blaetter.hidden));
+  // Rahmen in PDF-Punkten -> Lage auf dem Bild der Seite (ohne weißen Rand) in Prozent
+  const anteile = (s, [, x0, y0, x1, y1]) => {
+    const v = s.seite.getViewport({ scale: 1 });
+    const bx = s.rahmen.x0 * v.width;
+    const bw = (s.rahmen.x1 - s.rahmen.x0) * v.width;
+    const by = s.rahmen.y0 * v.height;
+    const bh = (s.rahmen.y1 - s.rahmen.y0) * v.height;
+    const p = (w) => Math.min(100, Math.max(0, w * 100));
+    const l = p((x0 - RAND_X - bx) / bw);
+    const r = p((x1 + RAND_X - bx) / bw);
+    const o = p((y0 - RAND_Y - by) / bh);
+    const u = p((y1 + RAND_Y - by) / bh);
+    return { left: `${l}%`, top: `${o}%`, width: `${r - l}%`, height: `${u - o}%` };
+  };
+  const zeigeMarke = () => {
+    for (const m of marken) m.remove();
+    marken = [];
+    const t = lage && markiert != null ? lage.takte[markiert] : null;
+    for (const r of t?.r || []) {
+      const s = seiten[r[0] - 1];
+      if (!s) continue;
+      const m = h('div', { class: 'lied-takt', 'aria-hidden': 'true' });
+      Object.assign(m.style, anteile(s, r));
+      s.bild.appendChild(m);
+      marken.push(m);
+    }
+  };
+  const seiteVon = (ti) => (lage?.takte[ti]?.r?.[0]?.[0] ?? 0) - 1;
+
+  // Zum Takt, der gerade klingt: seine Seite zeigen, bei vergrößerten Noten seitlich hinschieben und senkrecht nur,
+  // wenn er außerhalb des Bildschirms liegt (unten verdeckt die Abspielleiste einen Teil)
+  const zurStelle = () => {
+    const i = seiteVon(markiert);
+    const m = marken[0];
+    if (!m || !seiten[i]?.canvas) return;
+    if (i !== aktuell) {
+      ruhigeSeite = i; // nicht zusätzlich an den Anfang der Seite springen
+      geheZuSeite(i);
+    }
+    const blatt = seiten[i].blatt;
+    const r = m.getBoundingClientRect();
+    const links = r.left - blatt.getBoundingClientRect().left;
+    if (links < 0 || links + r.width > blatt.clientWidth) blatt.scrollTo({ left: blatt.scrollLeft + links - 16, behavior: 'smooth' });
+    const unten = window.innerHeight - untenFrei() - 8;
+    if (r.top >= 8 && r.bottom <= unten) return;
+    // Passt der Takt zusammen mit dem Anfang der Seite auf den Bildschirm, den Anfang zeigen, sonst etwas Luft über dem
+    // Takt lassen (dort steht oft Liedtext)
+    const seiteOben = blaetter.getBoundingClientRect().top;
+    const dy = r.bottom - seiteOben + 16 <= unten ? seiteOben - 8 : r.top - Math.min(80, unten * 0.2);
+    window.scrollBy({ top: dy, behavior: 'smooth' });
+  };
+
+  // Ein Takt klingt (null: keiner mehr). Nur wenn das Abspielen auf eine andere Seite kommt, geht die Ansicht mit.
+  const markiere = (ti) => {
+    markiert = ti ?? null;
+    if (!lage) return;
+    zeigeMarke();
+    if (markiert == null) {
+      abspielSeite = null;
+      return;
+    }
+    const i = seiteVon(markiert);
+    if (i !== abspielSeite && seiten[i]?.canvas) {
+      abspielSeite = i;
+      zurStelle();
+    }
+  };
+
+  // Antippen: der Takt an dieser Stelle der Seite
+  const antippen = (s, i, e) => {
+    if (!lage || !beiAntippen || !s.canvas) return;
+    const b = s.canvas.getBoundingClientRect();
+    const v = s.seite.getViewport({ scale: 1 });
+    const x = (s.rahmen.x0 + ((e.clientX - b.left) / b.width) * (s.rahmen.x1 - s.rahmen.x0)) * v.width;
+    const y = (s.rahmen.y0 + ((e.clientY - b.top) / b.height) * (s.rahmen.y1 - s.rahmen.y0)) * v.height;
+    const ti = taktAn(lage, i + 1, x, y);
+    if (ti >= 0) beiAntippen(ti);
+  };
 
   // Alle Seiten in der aktuellen Breite und Größe zeichnen. Ein neues Bild ersetzt das alte erst, wenn es fertig ist.
   async function zeichneAlle() {
@@ -209,7 +305,7 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0 } = {})
       s.aufgabe = null;
       if (nr !== lauf || weg) return;
       if (s.canvas) s.canvas.replaceWith(c);
-      else s.blatt.appendChild(c);
+      else s.bild.prepend(c);
       s.canvas = c;
     }
   }
@@ -263,21 +359,37 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0 } = {})
     for (let n = 1; n <= pdf.numPages; n++) {
       const seite = await pdf.getPage(n);
       if (weg) return;
-      const blatt = h('div', { class: 'lied-blatt' });
+      const bild = h('div', { class: 'lied-bild' });
+      const blatt = h('div', { class: 'lied-blatt' }, bild);
       blaetter.appendChild(blatt);
-      seiten.push({ seite, rahmen: await rahmenVon(seite), blatt, canvas: null, aufgabe: null });
+      const s = { seite, rahmen: await rahmenVon(seite), blatt, bild, canvas: null, aufgabe: null };
+      bild.addEventListener('click', (e) => antippen(s, n - 1, e));
+      seiten.push(s);
     }
     if (weg) return;
     blaettern.hidden = seiten.length < 2;
     zeigeSeite();
+    zeigeMarke();
     await zeichneAlle();
     if (weg) return;
     status.hidden = true;
     steuerung.hidden = false;
+    zeigeHinweis();
+    if (markiert != null) markiere(markiert); // das Abspielen lief schon, bevor die Noten da waren
   })().catch(fehler);
 
   return {
     el,
+    // Lage der Takte (nur wenn jeder Takt eine hat) und was beim Antippen eines Takts geschieht
+    takte: (kf, beim) => {
+      if (!hatLage(kf)) return;
+      lage = kf;
+      beiAntippen = beim;
+      blaetter.classList.add('antippbar');
+      zeigeMarke();
+      zeigeHinweis();
+    },
+    markiere,
     aufraeumen: () => {
       weg = true;
       clearTimeout(spaeter);

@@ -2513,6 +2513,27 @@ body.ohne-reiter #inhalt {
   margin: 0 auto;
   background: #fff;
 }
+/* Mitlaufender Takt (Daniel, 08.12.2026: „Fläche“): eine Ebene über dem Bild der Seite, so groß wie das Bild */
+.lied-bild {
+  position: relative;
+  width: max-content;
+  margin: 0 auto;
+}
+.lied-takt {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 4px;
+  background: rgba(74, 122, 46, 0.26);
+  mix-blend-mode: multiply;
+}
+.lied-blaetter.antippbar .lied-bild {
+  cursor: pointer;
+}
+.lied-noten-hinweis {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: var(--tinte-2);
+}
 .lied-seiten {
   display: flex;
   align-items: center;

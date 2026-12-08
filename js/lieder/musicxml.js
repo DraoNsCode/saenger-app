@@ -5,6 +5,9 @@
 // Klangfassung (Version 1), alle Längen in Vierteln:
 //   titel
 //   takte:  [{ n: Taktnummer als Text, l: Länge, z: Zähler, t: Nenner }]  in der Reihenfolge der Noten
+//           optional r: [[Seite ab 1, x0, y0, x1, y1]]  Lage im Einzel-PDF in Punkten von oben links, über alle
+//           Systeme der Zeile; zwei Einträge, wenn der Takt umbrochen ist. Trägt werkzeug/buchfassung.mjs --lage ein,
+//           nicht dieser Leser (seit 08.12.2026, für den mitlaufenden Takt in js/lieder/noten.js).
 //   ablauf: Taktindizes in der Reihenfolge, in der gesungen wird (Wiederholungen, Klammern, D.C., D.S. aufgelöst)
 //   tempo:  [[Taktindex, Position im Takt, Viertel pro Minute]]
 //   linien: [{ rolle: 'S'|'A'|'T'|'B'|'klavier'|'solo'|'andere', name, noten: [[Taktindex, Position, Dauer, MIDI, Bogen]] }]
