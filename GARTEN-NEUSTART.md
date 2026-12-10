@@ -208,3 +208,12 @@ Daniel fand das offene Modell Ideogram 4 (github.com/ideogram-oss/ideogram4, Mod
 **Lehre (Claude):** Jedes Verfahren, bei dem die KI Stücke einzeln malt, lässt sie bei jedem Stück Maßstab und Winkel neu wählen. Das galt für die alten Bereiche, die Räume, die Ausschnitte und das Weitermalen. Nicht noch einmal versuchen. Gleich groß und gleich gesehen ist nur, was in einem einzigen Bild entsteht oder was eine vom Code gezeichnete Vorlage festlegt, die die KI nur ausmalt (Konzept A, dort flach und digital).
 
 Stand: Offen ist, wie der Garten aus einem Bild entsteht, obwohl ein Bild höchstens 2048 Pixel lang ist. Das entscheidet Daniel (siehe Gespräch vom 11.12.2026).
+
+### Ein fertiger Bereich: Obstwiese (ab 11.12.2026, in Arbeit)
+
+Auftrag von Daniel: „Gib mir einen sauberen Gartenbereich bis morgen.“ Ziele: [garten/neu/ZIELE-BEREICH.md](garten/neu/ZIELE-BEREICH.md). Werkzeuge in `garten/neu/obst/`: `gen.py` baut die Eingabe für Ideogram 4 (Space `RioShiina/ImageGen`, `batch_size` 4 liefert vier Kandidaten in etwa 90 Sekunden), `hole.py` lädt und legt einen Kontaktbogen an, `beet.py` macht Masken je Beet und setzt Ergebnisse nur in der Zone ein.
+
+- Runde 1 (`garten/neu/obst/runde1-1` bis `-4`, Seed 42): ein Blickwinkel, kein Fluchtpunkt, alles aus dem Steckbrief da. 1 und 4 haben Bänke und Abzweige. Alle stehen als starres Raster gleicher Ovale, zu statisch.
+- Runde 2 (Variante `c`, Seed 7: unregelmäßige Beete, Obstbäume, Bienenstöcke) lief beim Erreichen des Nutzungslimits noch, das Ergebnis ist nicht gesichert.
+
+Nächste Schritte: Runde 2 neu erzeugen, bestes Grundbild wählen (Z1 bis Z5), Zonen messen, je Beet frisch und jung per Maske (`beet.py`), Format wie `garten/buehne/obstwiese/bereich.json`, damit `garten/buehne.js` und `geruest/garten-stichprobe.html` es zeigen. Dann frische Prüfung (Z8) und Daniel zeigen.
