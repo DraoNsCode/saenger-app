@@ -60,8 +60,6 @@ export function zeigeEinstellungen(wurzel) {
     aendere((s) => (s.einstellungen.lautstaerke = v));
   });
   const neuZeichnen = () => zeigeEinstellungen(wurzel);
-  const strohhalm = h('input', { type: 'checkbox', checked: !!z.einstellungen.strohhalm });
-  strohhalm.addEventListener('change', () => aendere((s) => (s.einstellungen.strohhalm = strohhalm.checked)));
   // Reiter „Ich“, Teil „Einstellungen“; je Thema eine Karte (10.12.2026, Claudes Wahl)
   const gruppe = (titel, ...inhalt) => h('div', { class: 'einstellung-gruppe' }, h('h2', { class: 'abschnitt-titel' }, titel), ...inhalt);
   wurzel.replaceChildren(
@@ -103,15 +101,7 @@ export function zeigeEinstellungen(wurzel) {
           )
         )
       ),
-      gruppe(
-        'Üben',
-        h(
-          'label',
-          { class: 'schalter-zeile' },
-          strohhalm,
-          h('span', {}, 'Ich habe einen dünnen Trinkhalm zum Üben (Übung „Singen durch den Strohhalm“). Dann kommt er im Ablauf „Einsingen zu Hause“ vor.')
-        )
-      ),
+      // Die Frage nach dem Trinkhalm ist seit 10.12.2026 weg (Daniel: „unnötig“, ENTSCHEIDUNGEN.md „Kein Trinkhalm in den Einstellungen“)
       gruppe(
         'Konto',
         h('p', { class: 'unterzeile' }, `Angemeldet als ${angemeldetAls()}. Dein Fortschritt wird in deinem Konto gespeichert.`),

@@ -2202,8 +2202,15 @@ a {
 .garten-knoepfe .knopf.zweit:last-child {
   margin-left: auto;
 }
-.garten-knoepfe [hidden] {
+.garten-knoepfe [hidden],
+.garten-leiste[hidden] {
   display: none;
+}
+/* Schild der Kapelle: nur Aufschrift, kein Knopf (seit 10.12.2026 ohne Plan) */
+.gb-schild.nur-text {
+  display: inline-flex;
+  align-items: center;
+  cursor: default;
 }
 .gb-liste {
   list-style: none;
@@ -2249,47 +2256,6 @@ a {
 .gb-zeichen.zu {
   border-style: dashed;
 }
-.gb-plan {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 12px;
-}
-.gb-kachel {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  aspect-ratio: 2 / 3;
-  padding: 0;
-  overflow: hidden;
-  border: 2px solid var(--linie);
-  border-radius: 10px;
-  background: var(--papier);
-  cursor: pointer;
-}
-.gb-kachel img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.gb-kachel.zu img {
-  filter: grayscale(1) brightness(1.05);
-  opacity: 0.45;
-}
-.gb-kachel-schloss {
-  position: absolute;
-  right: 6px;
-  top: 6px;
-  width: 26px;
-  height: 26px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--tinte-2);
-}
 .gb-station-name {
   position: absolute;
   top: calc(100% + 10px);
@@ -2314,41 +2280,6 @@ a {
   left: auto;
   right: 0;
   transform: none;
-}
-.gb-kachel.hier {
-  border-color: var(--tinte);
-  box-shadow: 0 0 0 2px var(--tinte);
-}
-.gb-kachel.ziel {
-  grid-column: 1 / -1;
-  aspect-ratio: 3 / 1.4;
-}
-.gb-kachel-name {
-  position: relative;
-  hyphens: auto;
-  overflow-wrap: break-word;
-  margin: 6px;
-  padding: 2px 6px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--tinte);
-  font-size: 0.8rem;
-  font-weight: 700;
-  line-height: 1.25;
-  text-align: left;
-}
-.gb-kachel-haken {
-  position: absolute;
-  right: 6px;
-  top: 6px;
-  width: 22px;
-  height: 22px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--gruen);
-  color: #fff;
-  font-size: 0.8rem;
 }
 
 /* Farbwelt B (07.12.2026, aus geruest/richtungen/b.css übernommen) */

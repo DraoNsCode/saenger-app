@@ -97,10 +97,10 @@ test('Abläufe: alle Schritte vorhanden, Strohhalm nur mit Einstellung', () => {
       }
     }
     for (let n = 0; n < 6; n++) {
-      assert.ok(!ablaufAuswahl(a, n, false).some((s) => s.strohhalm), 'Strohhalm ohne Einstellung');
-      assert.ok(ablaufAuswahl(a, n, false).length >= 1);
+      // Den Strohhalm hat nicht jeder zur Hand, die Frage danach ist weg (Daniel, 10.12.2026)
+      assert.ok(!ablaufAuswahl(a, n).some((s) => s.uebung === 'strohhalm'), 'Strohhalm im Ablauf');
+      assert.equal(ablaufAuswahl(a, n).length, a.schritte.length);
     }
   }
-  assert.equal(ablaufAuswahl(ABLAEUFE[0], 0, true).length, 5);
-  assert.ok(ablaufAuswahl(ABLAEUFE[0], 2, true).some((s) => s.uebung === 'strohhalm'), 'Strohhalm kommt reihum nie vor');
+  assert.equal(ablaufAuswahl(ABLAEUFE[0], 0).length, 5);
 });

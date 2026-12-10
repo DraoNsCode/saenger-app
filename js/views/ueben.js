@@ -271,15 +271,9 @@ function zeigeErklaerung(wurzel, e) {
   );
 }
 
-// Welche Übung ein Ablauf in diesem Durchgang wählt: reihum, ohne Strohhalm, wenn keiner da ist
-export function ablaufAuswahl(a, nummer, strohhalm) {
-  return a.schritte
-    .map((s) => {
-      const moegliche = s.wahl.filter((w) => !w.strohhalm || strohhalm);
-      if (!moegliche.length) return null;
-      return { name: s.name, ...moegliche[nummer % moegliche.length] };
-    })
-    .filter(Boolean);
+// Welche Übung ein Ablauf in diesem Durchgang wählt: reihum
+export function ablaufAuswahl(a, nummer) {
+  return a.schritte.map((s) => ({ name: s.name, ...s.wahl[nummer % s.wahl.length] }));
 }
 
 function zeigeAblauf(wurzel, a) {
@@ -289,7 +283,7 @@ function zeigeAblauf(wurzel, a) {
     s.ueben = s.ueben || { ablauf: {} };
     s.ueben.ablauf[a.id] = nummer + 1;
   });
-  const schritte = ablaufAuswahl(a, nummer, !!z.einstellungen.strohhalm);
+  const schritte = ablaufAuswahl(a, nummer);
   let aufraeumen = null;
 
   const zeigeSchritt = (i) => {

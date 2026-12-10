@@ -1,7 +1,8 @@
 // Der Weg als Klostergarten (Baustein B, Phase 4). Vorschlag von Claude, 07.12.2026, nach den Regeln in ENTSCHEIDUNGEN.md:
 // Man beginnt unten und scrollt nach oben zur Kapelle (Fest und frei, 25.11.2026). Man sieht nur die nötigen Stationen,
 // sie liegen auf dem Weg (Ebene 1, Runden 1 und 2), Freiwilliges sieht man am Bewuchs der Beete. „Zu mir“ erscheint nur,
-// wenn man weggescrollt ist, „Weiter“ nur in der Etappe, in der man gerade ist, „Plan“ immer (Runden 5 und 6).
+// wenn man weggescrollt ist, „Weiter“ nur in der Etappe, in der man gerade ist (Runde 6). Den Knopf „Plan“ (Runde 5) gibt
+// es seit 10.12.2026 nicht mehr (Daniel, ENTSCHEIDUNGEN.md „Kein Gartenplan“); den Überblick gibt der Reiter „Themen“.
 // Antippen des Namensschilds öffnet ein Blatt mit der Liste der Etappe (Runde 7, A).
 // Pflege-Zeichen (Baustein J, Claudes Wahl 07.12.2026): Eine Gießkanne am Namensschild, am Stein der Station und in der
 // Liste zeigt, wo eine Übung zum Wiederholen ansteht (js/gezielt.js). Sind alle Etappen geschafft, wird „Heute üben“
@@ -14,10 +15,6 @@ import { stationBlatt } from './weg.js';
 import { UEBUNGEN } from '../uebungen/index.js';
 import { themaStand, naechsterVorschlag } from '../gezielt.js';
 import { ladeGarten, ladeBereich, zeichneBereich, BREITE, HOEHE } from '../../garten/garten.js';
-
-// Trennstellen für die schmalen Kacheln im Plan (BEWERTUNG.md, W8). Nicht jeder Browser trennt selbst.
-const TRENNUNG = ['No|ten|bild', 'No|ten|na|men', 'Ton|lei|ter', 'In|ter|val|le', 'Punk|tie|rung', 'Hal|te|bo|gen', 'Zu|sam|men|klang', 'Vor|zei|chen', 'Ton|ar|ten', 'Fein|hei|ten', 'Rhyth|mus', 'Ka|pel|le'];
-const mitTrennung = (titel) => TRENNUNG.reduce((t, w) => t.replaceAll(w.replaceAll('|', ''), w.replaceAll('|', '\u00AD')), titel);
 
 const BASIS = new URL('../../', import.meta.url).href;
 const geladen = new Map(); // Bereiche bleiben geladen, solange die Seite offen ist
@@ -96,8 +93,7 @@ export function zeigeGarten(wurzel) {
   // Alle Etappen geschafft: „Heute üben“ statt „Weiter“, immer sichtbar
   const vorschlag = naechste ? null : naechsterVorschlag();
   const heuteUeben = vorschlag ? h('a', { class: 'knopf haupt', href: `#/heute/${vorschlag.station.id}` }, 'Heute üben') : null;
-  const plan = h('button', { class: 'knopf zweit', type: 'button' }, 'Plan');
-  const leiste = h('div', { class: 'weiter-leiste garten-leiste' }, h('div', { class: 'garten-knoepfe' }, zuMir, weiter, heuteUeben, plan));
+  const leiste = h('div', { class: 'weiter-leiste garten-leiste', hidden: !heuteUeben }, h('div', { class: 'garten-knoepfe' }, zuMir, weiter, heuteUeben));
   wurzel.replaceChildren(h('section', { class: 'seite seite-garten' }, kopf, weg), leiste);
 
   let aus = false;
@@ -118,12 +114,18 @@ export function zeigeGarten(wurzel) {
   // „Zu mir“ nur nach dem Wegscrollen, „Weiter“ nur in der eigenen Etappe (Runde 6): Mitte des Bildschirms im eigenen Bereich
   function knoepfe() {
     const a = aktuellesEl();
-    if (!a) { zuMir.hidden = true; if (weiter) weiter.hidden = true; return; }
-    const r = a.closest('.gb').getBoundingClientRect();
-    const mitte = window.innerHeight * 0.45;
-    const da = r.top <= mitte && r.bottom >= mitte;
-    zuMir.hidden = da;
-    if (weiter) weiter.hidden = !da;
+    if (!a) {
+      zuMir.hidden = true;
+      if (weiter) weiter.hidden = true;
+    } else {
+      const r = a.closest('.gb').getBoundingClientRect();
+      const mitte = window.innerHeight * 0.45;
+      const da = r.top <= mitte && r.bottom >= mitte;
+      zuMir.hidden = da;
+      if (weiter) weiter.hidden = !da;
+    }
+    // ohne sichtbaren Knopf keine leere Leiste über dem Bild
+    leiste.hidden = zuMir.hidden && (!weiter || weiter.hidden) && !heuteUeben;
   }
   function springeZuMir(sanft) {
     const a = aktuellesEl();
@@ -131,7 +133,6 @@ export function zeigeGarten(wurzel) {
     window.scrollTo({ top: Math.max(0, ziel), behavior: sanft ? 'smooth' : 'instant' });
   }
   zuMir.onclick = () => springeZuMir(true);
-  plan.onclick = () => gartenPlan();
 
   function zeichne(b) {
     const breite = Math.round(b.el.clientWidth);
@@ -181,36 +182,6 @@ export function zeigeGarten(wurzel) {
     knoepfe();
   }
 
-  function gartenPlan() {
-    let zu;
-    // Reihen zu dritt: unten Etappe 1 bis 3, darüber 4 bis 6 und so weiter, ganz oben die Kapelle
-    const etappen = bereiche.filter((b) => !b.meta.ziel);
-    const reihen = [];
-    for (let i = 0; i < etappen.length; i += 3) reihen.unshift(etappen.slice(i, i + 3));
-    const reihenfolge = [...bereiche.filter((b) => b.meta.ziel), ...reihen.flat()];
-    const kacheln = reihenfolge.map((b) => {
-      const t = b.t;
-      const fertig = t && noetigeStationen(t).every((s) => stationGeschafft(s.id));
-      const hier = t && naechste && naechste.themaId === t.id;
-      const erreicht = t ? etappeErreicht(t.id) : !naechste; // die Kapelle erst am Ziel
-      const k = h(
-        'button',
-        { class: `gb-kachel${hier ? ' hier' : ''}${erreicht ? '' : ' zu'}${b.meta.ziel ? ' ziel' : ''}`, type: 'button' },
-        h('img', { src: BASIS + 'garten/plan/' + (b.meta.ordner || b.meta.platzhalter) + '.webp', alt: '', loading: 'lazy' }),
-        h('span', { class: 'gb-kachel-name' }, mitTrennung(b.meta.ziel ? 'Kapelle' : `${b.ti + 1} ${t.titel}`)),
-        erreicht ? null : h('span', { class: 'gb-kachel-schloss', role: 'img', 'aria-label': 'noch nicht erreicht' }, icon('schloss', 18)),
-        fertig ? h('span', { class: 'gb-kachel-haken', 'aria-label': 'geschafft' }, '✓') : null
-      );
-      k.onclick = () => {
-        zu();
-        b.el.scrollIntoView({ block: 'start', behavior: 'instant' });
-        window.scrollBy(0, -12);
-      };
-      return k;
-    });
-    zu = blatt(h('div', { class: 'blatt-inhalt' }, h('h2', { class: 'blatt-titel' }, 'Gartenplan'), h('p', { class: 'blatt-hinweis' }, 'Tippe auf einen Bereich, um dorthin zu springen.'), h('div', { class: 'gb-plan' }, ...kacheln)));
-  }
-
   (gartenListe || (gartenListe = ladeGarten(BASIS))).then((liste) => {
     if (aus) return;
     // von oben (Kapelle) nach unten (Etappe 1); der obere liegt mit seinem unteren Rand über dem darunter
@@ -225,9 +196,10 @@ export function zeigeGarten(wurzel) {
       const ueber = (bereiche[b.k + 1]?.meta.uebergang?.ueber || 0) / BREITE;
       const name = b.meta.ziel ? 'Am Ziel: die Kapelle' : `${b.ti + 1}  ${b.t.titel}`;
       const pflege = b.t ? pflegeJe.get(b.t.id).anzahl : 0;
-      const schild = h('button', { class: 'gb-schild', type: 'button', 'aria-label': pflege ? `${name}, zum Wiederholen` : null }, name, pflege ? h('span', { class: 'gb-schild-pflege' }, icon('giesskanne', 20)) : null);
-      if (b.t) schild.onclick = () => etappenBlatt(b.t, b.ti);
-      else schild.onclick = () => gartenPlan();
+      // Die Kapelle hat keine Etappe, ihr Schild ist nur eine Aufschrift (bis 10.12.2026 öffnete es den Plan)
+      const schild = b.t
+        ? h('button', { class: 'gb-schild', type: 'button', 'aria-label': pflege ? `${name}, zum Wiederholen` : null, onclick: () => etappenBlatt(b.t, b.ti) }, name, pflege ? h('span', { class: 'gb-schild-pflege' }, icon('giesskanne', 20)) : null)
+        : h('span', { class: 'gb-schild nur-text' }, name);
       b.el = h('div', { class: 'gb', style: `z-index:${ebene[b.k]};margin-top:${-ueber * 100}%` }, schild);
       return b.el;
     });

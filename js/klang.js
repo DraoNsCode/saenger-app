@@ -6,11 +6,18 @@ let ausgang = null;
 let lautstaerke = 0.8;
 const laufend = new Set();
 
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
 // Handys geben Klang nur frei, wenn er in einer Berührung startet. Ein Ton aus einem Zeitgeber oder nach einem
 // Seitenwechsel bleibt sonst stumm. klangFreischalten() hängt sich deshalb an jede Berührung und Taste:
 // - der Klang läuft als Wiedergabe, auch wenn das iPhone auf lautlos steht (Audio Session, ab iOS 17),
 // - ein angehaltener Klang wird fortgesetzt,
 // - beim ersten Mal spielt ein unhörbar kurzer, stiller Ton (das schaltet den Klang unter iOS frei).
+// Seit 10.12.2026 (Daniel: „Beim ersten Öffnen der App funktioniert der Ton oft nicht“):
+// - Freigegeben wird nur bei Ereignissen, die der Browser als Berührung zählt (touchend, pointerup, click, keydown).
+//   pointerdown zählt bei Fingern nicht; dort wird ein schon vorhandener Klang nur geweckt.
+// - Hängt der Klang fest („interrupted“, etwa nach einem Anruf, einer anderen App oder dem Hintergrund) oder ist er
+//   geschlossen, setzt die nächste Berührung ihn neu auf, statt vergeblich auf ihn zu warten.
 let freigeschaltet = false;
 function freischalten() {
   try {
@@ -18,6 +25,7 @@ function freischalten() {
   } catch (e) {
     /* ältere Browser */
   }
+  if (ctx && (ctx.state === 'interrupted' || ctx.state === 'closed')) abschalten();
   const c = audio();
   if (c.state !== 'running') c.resume().catch(() => {});
   if (!freigeschaltet) {
@@ -29,10 +37,51 @@ function freischalten() {
   }
 }
 
+function wecken() {
+  if (ctx && ctx.state !== 'running' && ctx.state !== 'closed') ctx.resume().catch(() => {});
+  ruheAb();
+}
+
+// Ruhe (10.12.2026, Daniel: „durchgehend eine Playerbenachrichtigung“): Android zeigt eine Wiedergabe-Benachrichtigung,
+// solange der Klang offen ist, auch wenn nichts zu hören ist. Ist RUHE_MS lang nichts erklungen, nichts geplant und
+// nichts berührt worden, oder geht die App ohne Klang in den Hintergrund, wird der Klang geschlossen; der nächste Ton
+// öffnet ihn neu. Auf dem iPhone nur angehalten: Dort darf ein neuer Klang nur in einer Berührung beginnen, und ein
+// Ton, der beim Antippen startet (Klaviertaste), bliebe sonst stumm.
+const RUHE_MS = 15000;
+let ruheZeitgeber = null;
+function ruheAb() {
+  clearTimeout(ruheZeitgeber);
+  ruheZeitgeber = ctx ? setTimeout(ruhen, RUHE_MS) : null;
+}
+function ruhen() {
+  if (!ctx) return;
+  if (laufend.size) return ruheAb();
+  if (IOS) {
+    if (ctx.state === 'running') ctx.suspend().catch(() => {});
+  } else {
+    abschalten();
+  }
+}
+function abschalten() {
+  const alt = ctx;
+  ctx = null;
+  ausgang = null;
+  freigeschaltet = false;
+  clearTimeout(ruheZeitgeber);
+  laufend.clear();
+  if (alt && alt.state !== 'closed') alt.close().catch(() => {});
+}
+
 export function klangFreischalten() {
-  for (const art of ['pointerdown', 'touchend', 'click', 'keydown']) document.addEventListener(art, freischalten, { capture: true, passive: true });
+  for (const art of ['touchend', 'pointerup', 'click', 'keydown']) document.addEventListener(art, freischalten, { capture: true, passive: true });
+  document.addEventListener('pointerdown', wecken, { capture: true, passive: true });
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && ctx && ctx.state !== 'running') ctx.resume().catch(() => {});
+    if (!ctx) return;
+    if (document.hidden) {
+      if (!laufend.size) ruhen();
+    } else if (laufend.size && ctx.state !== 'running') {
+      ctx.resume().catch(() => {});
+    }
   });
 }
 
@@ -50,6 +99,7 @@ export function audio() {
   }
   // „interrupted“ gibt es unter iOS nach Anrufen oder App-Wechsel
   if (ctx.state !== 'running' && ctx.state !== 'closed') ctx.resume().catch(() => {});
+  ruheAb();
   return ctx;
 }
 
@@ -64,7 +114,10 @@ export function jetzt() {
 
 function merke(quelle) {
   laufend.add(quelle);
-  quelle.onended = () => laufend.delete(quelle);
+  quelle.onended = () => {
+    laufend.delete(quelle);
+    if (!laufend.size) ruheAb(); // die Ruhe zählt ab dem letzten Ton
+  };
 }
 
 export function stopAlles() {
