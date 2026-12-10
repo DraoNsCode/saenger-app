@@ -47,27 +47,32 @@ function fehlerBehandeln(e, wiederholen, zeile, liste) {
 }
 
 export function zeigeLieder(wurzel) {
+  // Eigener Reiter „Lieder“ seit 10.12.2026 (Claudes Wahl), deshalb ohne Rückweg
   const kopf = [
-    h('a', { class: 'zurueck-link', href: '#/ueben' }, icon('zurueck', 20), 'Üben'),
-    h('header', { class: 'seiten-kopf mit-zurueck' }, h('div', {}, h('h1', {}, 'Chorlieder üben'))),
+    h(
+      'header',
+      { class: 'seiten-kopf' },
+      h('div', {}, h('h1', {}, 'Chorlieder'), h('p', { class: 'unterzeile' }, 'Tippe auf ein Lied. Dort kannst du es mit allen Stimmen hören oder deine Stimme üben.'))
+    ),
   ];
   zeigeListe(wurzel, kopf);
 }
 
-// Eine Zeile: das ganze Lied ist ein Knopf zur Lied-Seite (Anhören, Stimme üben, Noten)
+// Eine Zeile: das ganze Lied ist ein Knopf zur Lied-Seite (Anhören, Stimme üben, Noten).
+// Seit 10.12.2026 (Claudes Wahl) kompakt: Nummer links in einer eigenen Spalte, Titel daneben, rechts der Klang.
 const liedZeile = (l) =>
   h(
     'li',
     {},
     h(
       'a',
-      { class: 'lied', href: `#/ueben/lied/${l.id}` },
+      { class: 'lied' + (l.zettel ? ' zettel' : ''), href: `#/ueben/lied/${l.id}` },
+      h('span', { class: 'lied-kennung' }, l.kennung),
       h(
         'span',
         { class: 'lied-text' },
-        h('span', { class: 'lied-kennung' }, l.kennung, l.zettel ? h('span', { class: 'lied-marke' }, 'Zettel') : null),
         h('span', { class: 'lied-titel' }, l.titel),
-        l.kategorie ? h('span', { class: 'lied-kategorie' }, l.kategorie) : null
+        l.kategorie || l.zettel ? h('span', { class: 'lied-kategorie' }, l.zettel ? h('span', { class: 'lied-marke' }, 'Zettel') : null, l.kategorie || null) : null
       ),
       l.anhoeren ? h('span', { class: 'lied-symbol', title: 'zum Anhören' }, icon('anhoeren', 22)) : h('span', { class: 'lied-ohne' }, 'ohne Ton')
     )
@@ -102,9 +107,8 @@ function zeigeListe(wurzel, kopf) {
   wurzel.replaceChildren(
     h(
       'section',
-      { class: 'seite' },
+      { class: 'seite seite-lieder' },
       ...kopf,
-      h('p', { class: 'lieder-einleitung' }, 'Tippe auf ein Lied. Dort kannst du es mit allen Stimmen hören oder deine Stimme üben.'),
       h('div', { class: 'lieder-filter' }, eingabe, h('div', { class: 'sb-varianten' }, ...HERKUNFT.map(herkunftKnopf))),
       zuletztTeil,
       zustandZeile,

@@ -91,7 +91,7 @@ export function zeigeThemen(wurzel) {
         {},
         frei
           ? h('a', { class: 'themen-eintrag', href: `#/thema/${t.id}` }, ...inhalt)
-          : h('div', { class: 'themen-eintrag gesperrt', 'aria-disabled': 'true' }, ...inhalt)
+          : h('div', { class: 'themen-eintrag gesperrt' + (gebaut && etappeErreicht(t.id) ? ' hier' : ''), 'aria-disabled': 'true' }, ...inhalt)
       )
     );
   });

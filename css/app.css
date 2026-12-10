@@ -2756,3 +2756,712 @@ body.ohne-reiter #inhalt {
     padding-bottom: 0;
   }
 }
+
+/* =====================================================================================================
+   Umbau der Optik (10.12.2026, Claudes Wahl). Daniel: „Gib der Sänger-App eine praktischere und schönere
+   Optik. Du darfst alles ändern“ und „lieber große Änderungen als kleine Details“. Die Farbwelt B bleibt.
+   - Reiter: Garten, Themen, Lieder, Singen, Ich (Lieder und Singen direkt statt über „Üben“).
+   - Ab 1000 px Breite eine Seitenleiste links statt der Leiste unten, der Inhalt nutzt die Breite.
+   - Großer gemalter Kopf nur auf den Hauptseiten der Reiter, Unterseiten mit schmalem Streifen und
+     einem Rückweg, der beim Scrollen oben stehen bleibt.
+   - Listen (Lieder, Themen, Singen, Stationen) als Karten mit Trennlinien statt vieler Einzelkarten.
+   ===================================================================================================== */
+
+:root {
+  --rad: 16px;
+  --rand: 1px solid rgba(38, 43, 30, 0.07);
+  --hover: rgba(63, 90, 42, 0.06);
+  --leiste: 0px;
+}
+
+#inhalt {
+  max-width: 640px;
+}
+
+/* ---------- Reiter unten (Handy, Tablet) ---------- */
+.reiter {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding-inline: max(0px, calc(50% - 330px));
+  box-shadow: 0 -6px 20px rgba(38, 43, 30, 0.06);
+}
+@media (min-width: 700px) {
+  .reiter {
+    left: 0;
+    right: 0;
+    width: auto;
+    transform: none;
+    border: none;
+    border-top: 1px solid var(--linie);
+    border-radius: 0;
+  }
+}
+.reiter-marke {
+  display: none;
+}
+.reiter a {
+  isolation: isolate;
+  gap: 3px;
+  font-size: 0.82rem;
+}
+.reiter a:hover {
+  color: var(--tinte-2);
+}
+.reiter a[aria-current='page']::before {
+  display: none;
+}
+/* Der gewählte Reiter: eine helle Kapsel hinter dem Zeichen */
+.reiter a[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 6px;
+  left: 50%;
+  width: 58px;
+  height: 32px;
+  margin-left: -29px;
+  border-radius: 16px;
+  background: var(--gruen-hell);
+}
+
+/* ---------- Seitenleiste ab 1000 px ---------- */
+@media (min-width: 1000px) {
+  :root {
+    --leiste: 248px;
+  }
+  .reiter {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: var(--leiste);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 14px 24px;
+    border-top: none;
+    border-right: 1px solid var(--linie);
+    box-shadow: none;
+    overflow-y: auto;
+  }
+  .reiter-marke {
+    display: block;
+    margin: 0 -14px 10px;
+  }
+  .reiter-marke::before {
+    content: '';
+    display: block;
+    height: 128px;
+    background: url('../garten/streifen/obstwiese.webp') center 35% / cover;
+    -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent);
+    mask-image: linear-gradient(to bottom, #000 50%, transparent);
+  }
+  .reiter-marke span {
+    display: block;
+    margin-top: -14px;
+    padding: 0 26px 10px;
+    font: 600 1.7rem/1.1 var(--titel);
+    color: var(--tinte);
+  }
+  .reiter a {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 14px;
+    height: 50px;
+    padding: 0 14px;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    color: var(--tinte-2);
+  }
+  .reiter a:hover {
+    background: var(--hover);
+  }
+  .reiter a[aria-current='page'] {
+    background: var(--gruen-hell);
+  }
+  .reiter a[aria-current='page']::after {
+    display: none;
+  }
+  /* Auf der Lied-Seite steht die Abspielleiste rechts neben den Noten, die Seitenleiste bleibt */
+  body.ohne-reiter .reiter {
+    display: flex;
+  }
+  #inhalt {
+    max-width: none;
+    margin-left: var(--leiste);
+    padding: 0 48px 96px;
+  }
+  #inhalt > .seite {
+    max-width: 960px;
+    margin-inline: auto;
+  }
+  #inhalt > .seite-garten {
+    max-width: 760px;
+  }
+  #inhalt > .lied-seite.mit-noten {
+    max-width: 1240px;
+  }
+  /* Runden, Anmelden und Start: ohne Leiste, ruhig in der Mitte */
+  body.in-runde #inhalt {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+  .weiter-leiste {
+    left: var(--leiste);
+    bottom: 0;
+    padding-bottom: 20px;
+  }
+  /* Blätter erscheinen als Fenster in der Mitte statt von unten */
+  .blatt-huelle {
+    align-items: center;
+    padding-left: var(--leiste);
+  }
+  .blatt {
+    max-width: 560px;
+    max-height: 84dvh;
+    border-radius: 20px;
+    padding-bottom: 24px;
+    box-shadow: 0 20px 60px rgba(38, 43, 30, 0.25);
+  }
+  .blatt-griff {
+    visibility: hidden;
+    height: 0;
+    margin-bottom: 10px;
+  }
+}
+
+/* ---------- Köpfe der Seiten ---------- */
+/* Hauptseiten: großer gemalter Streifen, der Titel darunter */
+.seite::before {
+  height: 150px;
+  margin-bottom: -16px;
+}
+@media (min-width: 1000px) {
+  .seite::before {
+    height: 190px;
+    margin: 0 -48px -20px;
+  }
+  .runde::before {
+    margin: 0 -18px -14px;
+  }
+}
+.seiten-kopf {
+  margin-bottom: 18px;
+}
+.seiten-kopf .unterzeile {
+  max-width: 34em;
+}
+/* Unterseiten: schmaler Streifen, wie in einer Runde */
+html[data-kopf='klein'] .seite::before {
+  height: 44px;
+  margin-bottom: 0;
+  background-position: center 62%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
+  mask-image: linear-gradient(to bottom, #000 35%, transparent);
+}
+/* Der Rückweg bleibt oben stehen (Handy und Tablet). Der Schatten malt die Fläche über die ganze Breite. */
+.seite > .zurueck-link {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  margin: 0;
+  padding-right: 10px;
+  min-height: 50px;
+  background: var(--papier);
+  box-shadow: 0 0 0 100vmax var(--papier);
+  clip-path: inset(0 -100vmax);
+  color: var(--moos);
+}
+.seite > .zurueck-link:hover {
+  color: var(--tinte);
+}
+.seiten-kopf.mit-zurueck {
+  padding-top: 2px;
+}
+@media (min-width: 1000px) {
+  .seite > .zurueck-link {
+    position: static;
+    margin-top: 6px;
+    box-shadow: none;
+    clip-path: none;
+    background: none;
+  }
+}
+
+/* ---------- Karten allgemein ---------- */
+.heute-karte,
+.uebung-karte,
+.ueben-karte,
+.noten-karte,
+.erklaerung-inhalt,
+.fund-karte,
+.thema-fund {
+  border-radius: var(--rad);
+}
+
+/* Listen als eine Karte mit Trennlinien */
+.lieder-liste,
+.themen-liste,
+.sb-liste,
+.station-zeilen {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: block;
+  background: var(--blatt);
+  border: var(--rand);
+  border-radius: var(--rad);
+  box-shadow: var(--schatten);
+  overflow: hidden;
+}
+.lieder-liste > li + li,
+.themen-liste > li + li,
+.sb-liste > li + li,
+.station-zeilen > li + li {
+  border-top: 1px solid var(--linie);
+}
+
+/* ---------- Lieder ---------- */
+.seite-lieder .lieder-filter {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  margin: 0 0 12px;
+  padding: 10px 0 8px;
+  background: var(--papier);
+  box-shadow: 0 0 0 100vmax var(--papier);
+  clip-path: inset(0 -100vmax);
+}
+.seite-lieder .lieder-filter .sb-varianten {
+  margin: 0;
+}
+.eingabe[type='search'] {
+  padding-left: 44px;
+  background: var(--blatt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6' fill='none' stroke='%23666d58' stroke-width='2'/%3E%3Cpath d='M15 15l5 5' stroke='%23666d58' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") 14px center / 20px no-repeat;
+}
+.lieder-zuletzt .lieder-liste {
+  margin-bottom: 6px;
+}
+.lieder-zuletzt .sb-abschnitt,
+.seite-lieder > .sb-status {
+  margin: 14px 2px 8px;
+  font-size: 0.9rem;
+  color: var(--tinte-2);
+}
+.lieder-liste {
+  margin-top: 0;
+}
+.lied {
+  display: grid;
+  grid-template-columns: 3.4em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  padding: 10px 16px 10px 12px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.lied:hover {
+  background: var(--hover);
+}
+.lied:active {
+  transform: none;
+  background: var(--gruen-hell);
+}
+.lied:focus-visible {
+  outline-offset: -3px;
+}
+.lied-kennung {
+  display: grid;
+  place-items: center;
+  min-height: 34px;
+  padding: 0 4px;
+  border-radius: 10px;
+  background: var(--gruen-hell);
+  color: var(--moos);
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.lied.zettel .lied-kennung {
+  background: #f1ead9;
+  color: var(--gold-tief);
+}
+.lied-titel {
+  line-height: 1.3;
+}
+.lied-kategorie {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 1px;
+}
+.lied-marke {
+  margin-left: 0;
+  padding: 0 7px;
+  background: #f1ead9;
+  border-color: transparent;
+  color: var(--gold-tief);
+  font-size: 0.75rem;
+}
+.lied-ohne {
+  font-size: 0.8rem;
+}
+@media (min-width: 1000px) {
+  /* Breit: zwei Spalten in einer Karte */
+  .seite-lieder .lieder-liste {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .seite-lieder .lieder-liste > li {
+    border-top: 1px solid var(--linie);
+  }
+  .seite-lieder .lieder-liste > li:nth-child(-n + 2) {
+    border-top: none;
+  }
+  .seite-lieder .lieder-liste > li:nth-child(odd) {
+    border-right: 1px solid var(--linie);
+  }
+}
+
+/* ---------- Lied-Seite: Titel kleiner, damit die Noten weiter oben beginnen ---------- */
+.lied-seite h1 {
+  font-size: 1.8rem;
+}
+.lied-seite .unterzeile {
+  margin-top: 2px;
+}
+.lied-noten-kopf h2 {
+  font-size: 1.15rem;
+}
+
+/* ---------- Themen ---------- */
+.themen-liste {
+  gap: 0;
+}
+.themen-eintrag {
+  gap: 14px;
+  min-height: 72px;
+  padding: 12px 16px 12px 14px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+a.themen-eintrag:hover {
+  background: var(--hover);
+}
+.themen-eintrag.gesperrt {
+  border: none;
+  background: none;
+}
+.themen-eintrag.gesperrt .themen-text strong {
+  color: var(--tinte-2);
+}
+.themen-nr {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--moos);
+  color: #fff;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+.gesperrt .themen-nr {
+  background: none;
+  border: 1.5px solid var(--linie);
+  color: var(--tinte-3);
+}
+.themen-eintrag.hier .themen-nr {
+  border: 2px solid var(--gold);
+  color: var(--gold-tief);
+}
+.themen-text span {
+  font-size: 0.88rem;
+}
+.themen-schloss {
+  opacity: 0.7;
+}
+@media (min-width: 1000px) {
+  .themen-liste {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .themen-liste > li {
+    border-top: 1px solid var(--linie);
+  }
+  .themen-liste > li:nth-child(-n + 2) {
+    border-top: none;
+  }
+  .themen-liste > li:nth-child(odd) {
+    border-right: 1px solid var(--linie);
+  }
+}
+
+/* „Heute üben“: der Vorschlag der App als grüne Karte, der Knopf hell darauf */
+.heute-karte {
+  margin-bottom: 22px;
+  padding: 18px 20px 20px;
+  border: none;
+  border-left: none;
+  background: linear-gradient(135deg, #4b6b31, var(--moos) 70%);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(38, 43, 30, 0.18);
+}
+.heute-karte h2 {
+  color: #fff;
+  font-size: 1.45rem;
+}
+.heute-karte .heute-was span,
+.heute-karte .heute-mehr {
+  color: rgba(255, 255, 255, 0.85);
+}
+.heute-karte .heute-grund {
+  color: #f0dca8 !important;
+}
+.heute-karte .knopf.haupt {
+  background: var(--blatt);
+  color: var(--moos);
+}
+.heute-karte .knopf.haupt:hover {
+  background: #fff;
+}
+.heute-karte.leer {
+  background: var(--blatt);
+  color: var(--tinte-2);
+  border: 1.5px dashed var(--linie);
+  box-shadow: none;
+}
+.heute-karte.leer h2 {
+  color: var(--tinte);
+}
+@media (min-width: 1000px) {
+  .heute-karte {
+    max-width: 640px;
+  }
+}
+
+/* Themenseite: Stationen je Übung als Liste mit Trennlinien */
+.uebung-karte {
+  padding: 16px 16px 14px;
+  border: var(--rand);
+}
+.uebung-karte .station-zeilen {
+  border: none;
+  box-shadow: none;
+  background: none;
+  border-radius: 12px;
+  margin: 0 -8px;
+}
+.station-zeile {
+  min-height: 56px;
+  padding: 8px;
+  border: none;
+  border-radius: 10px;
+}
+.station-zeile:hover {
+  background: var(--hover);
+}
+.station-zeile.pflege {
+  box-shadow: inset 4px 0 0 var(--gold);
+  padding-left: 14px;
+}
+.station-zeile.geschafft .station-marke svg {
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--gruen);
+  color: #fff;
+}
+@media (min-width: 1000px) {
+  .uebungen-liste {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+/* ---------- Singen ---------- */
+.ablauf-karte {
+  position: relative;
+  min-height: 112px;
+  padding: 16px;
+  background: linear-gradient(135deg, #4b6b31, var(--moos) 70%);
+  box-shadow: 0 6px 18px rgba(38, 43, 30, 0.16);
+}
+.ablauf-karte strong {
+  font: 600 1.3rem/1.15 var(--titel);
+}
+.ablauf-karte:hover {
+  background: var(--moos);
+}
+.sb-themen {
+  display: flex;
+  flex-direction: column;
+}
+.sb-thema .abschnitt-titel {
+  margin: 26px 2px 10px;
+}
+.sb-eintrag {
+  padding: 13px 16px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.sb-eintrag:hover {
+  background: var(--hover);
+}
+@media (min-width: 1000px) {
+  .ablauf-knoepfe {
+    max-width: 640px;
+  }
+  /* Breit: die Gruppen in zwei Spalten */
+  .sb-themen {
+    display: block;
+    columns: 2;
+    column-gap: 28px;
+  }
+  .sb-thema {
+    break-inside: avoid;
+    padding-top: 1px;
+  }
+}
+
+/* ---------- Ich: Fundstücke und Einstellungen ---------- */
+.umschalter {
+  display: inline-flex;
+  gap: 4px;
+  margin: 0 0 14px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(38, 43, 30, 0.06);
+}
+.umschalter-teil {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  color: var(--tinte-2);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.umschalter-teil:hover {
+  color: var(--tinte);
+}
+.umschalter-teil[aria-current='page'] {
+  background: var(--blatt);
+  color: var(--moos);
+  box-shadow: 0 1px 3px rgba(38, 43, 30, 0.14);
+}
+.seite-scheune .seiten-kopf,
+.seite-einstellungen .seiten-kopf {
+  padding-top: 0;
+}
+.einstellung-gruppe {
+  margin-bottom: 14px;
+  padding: 4px 18px 18px;
+  border: var(--rand);
+  border-radius: var(--rad);
+  background: var(--blatt);
+  box-shadow: var(--schatten);
+}
+.einstellung-gruppe .abschnitt-titel {
+  margin: 14px 0 6px;
+  font-size: 1.25rem;
+}
+.einstellung-gruppe > .unterzeile {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+}
+.einstellung-gruppe > .knopf {
+  margin-top: 4px;
+}
+.einstellung-gruppe .stimm-knopf {
+  background: var(--papier);
+}
+@media (min-width: 1000px) {
+  .seite-einstellungen {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+    align-items: start;
+  }
+  .seite-einstellungen::before,
+  .seite-einstellungen > .umschalter,
+  .seite-einstellungen > .seiten-kopf,
+  .seite-einstellungen > .einstellung-gruppe:first-of-type {
+    grid-column: 1 / -1;
+  }
+  .seite-einstellungen > .umschalter {
+    justify-self: start;
+  }
+  .seite-einstellungen .stimm-wahl {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Stimme wählen: die gewählte grün umrandet und mit Haken */
+.stimm-knopf {
+  position: relative;
+  border-width: 2px;
+}
+.stimm-knopf.gewaehlt {
+  border-color: var(--moos);
+  box-shadow: inset 0 0 0 1px var(--moos);
+  background: var(--gruen-hell) !important;
+}
+.stimm-knopf.gewaehlt::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--moos) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4L18 8' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat;
+}
+.lautstaerke input[type='range'],
+.schalter-zeile input,
+.lied-anhoeren input[type='checkbox'] {
+  accent-color: var(--moos);
+}
+
+/* ---------- Runde: der Kopf deckt den Streifen über die ganze Breite ---------- */
+.runde-kopf {
+  margin: 0 -18px;
+  padding: 8px 18px 4px;
+}
+.lieder-liste > li,
+.themen-liste > li {
+  display: flex;
+}
+.lieder-liste > li > *,
+.themen-liste > li > * {
+  flex: 1;
+  min-width: 0;
+}
+/* Die Filter in einer Zeile, damit Suche und Filter beim Scrollen wenig Platz brauchen */
+.seite-lieder .lieder-filter .sb-varianten {
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.seite-lieder .lieder-filter .chip {
+  flex: none;
+  padding: 0 14px;
+}
+/* Was die Station übt, als ruhige zweite Zeile unter dem Titel der Runde */
+.runde-titel .runde-stufe {
+  display: block;
+  margin: 1px 0 0;
+  padding: 0;
+  background: none;
+  font-family: var(--schrift);
+  font-size: 0.82rem;
+  color: var(--tinte-3);
+}

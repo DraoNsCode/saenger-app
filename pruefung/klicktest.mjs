@@ -28,7 +28,8 @@ const PC = { name: 'pc', viewport: { width: 1280, height: 800 }, stimme: 'Tenor'
 // Schnell: nur das Handy und nur die erste Aufgabe, keine ganzen und keine gemischten Runden.
 const GERAETE = SCHNELL ? [{ ...HANDY, ganzeRunden: false }] : [HANDY, PC];
 // Die Themenseiten sind erst frei, wenn ihre Etappe geschafft ist (Baustein J); sie kommen weiter unten mit Fortschritt.
-const ANSICHTEN = ['weg', 'themen', 'abzeichen', 'ueben', 'einstellungen'];
+// Seit 10.12.2026 (Claudes Wahl) die Reiter Garten, Themen, Lieder, Singen, Ich; „Lieder“ und „Singen“ kommen unten.
+const ANSICHTEN = ['weg', 'themen', 'abzeichen', 'einstellungen'];
 
 // Ausgedachte Klangfassung für „Anhören“ (Format: js/lieder/musicxml.js): vier Takte 3/4, Takt 1 und 2 werden wiederholt
 const DREIKLANG = (ti, s, a, t, b) => [[ti, 0, 3, s, 0], [ti, 0, 3, a, 0], [ti, 0, 3, t, 0], [ti, 0, 3, b, 0]];
@@ -293,7 +294,8 @@ async function pruefeGeraet(browser, basis, geraet) {
     await seite.waitForSelector('.lied-blaetter canvas');
     await seite.waitForSelector('.lied-groesse:not([hidden])');
     if ((await seite.locator('.lied-blaetter canvas').count()) !== 2) probleme.push(`${geraet.name}, ueben-lied: Das Noten-PDF hat zwei Seiten, gezeigt werden ${await seite.locator('.lied-blaetter canvas').count()}`);
-    if (await seite.locator('.reiter').isVisible()) probleme.push(`${geraet.name}, ueben-lied: Die Reiter unten sind auf der Lied-Seite noch zu sehen`);
+    // Auf dem Handy steht die Abspielleiste statt der Reiter unten; am PC bleibt die Seitenleiste (10.12.2026)
+    if (geraet.name === 'handy' && (await seite.locator('.reiter').isVisible())) probleme.push(`${geraet.name}, ueben-lied: Die Reiter unten sind auf der Lied-Seite noch zu sehen`);
     await bild('ueben-lied');
     await bild('ueben-lied-bildschirm', { ganz: false });
     await seite.locator('.lied-leiste .knopf', { hasText: 'Start' }).click();

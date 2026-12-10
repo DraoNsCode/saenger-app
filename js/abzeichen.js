@@ -95,9 +95,9 @@ function besonderes(z, e) {
       name: 'Schlüssel',
       stufen: [jaNein('Für einen Abschluss einer Etappe, den du beim ersten Versuch geschafft hast.', abschluss.some((s) => z.stationen[s.id]?.geschafft && z.stationen[s.id].versuche === 1))],
     },
-    { id: 'teekanne', name: 'Teekanne', stufen: [stufe('Für fünfmal „Einsingen zu Hause“ unter „Üben“. Es zählt jedes Mal, das du beginnst.', Math.min(z.ueben?.ablauf?.einsingen || 0, 5), 5)] },
+    { id: 'teekanne', name: 'Teekanne', stufen: [stufe('Für fünfmal „Einsingen zu Hause“ unter „Singen“. Es zählt jedes Mal, das du beginnst.', Math.min(z.ueben?.ablauf?.einsingen || 0, 5), 5)] },
     { id: 'herbstzeitlose', name: 'Herbstzeitlose', stufen: [jaNein('Für dein Wiederkommen nach einer Pause von zwei Wochen oder mehr.', laengstePause(z.tage) >= PAUSE)] },
-    { id: 'gesangbuch', name: 'Gesangbuch', stufen: [jaNein('Für dein erstes Chorlied, das du unter „Üben“ bis zum Ende angehört hast.', e.lied)] },
+    { id: 'gesangbuch', name: 'Gesangbuch', stufen: [jaNein('Für dein erstes Chorlied, das du unter „Lieder“ bis zum Ende angehört hast.', e.lied)] },
   ];
 }
 

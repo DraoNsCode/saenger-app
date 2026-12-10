@@ -32,7 +32,8 @@ function reiterMarkieren(name) {
 }
 
 // Gemalter Streifen über den Seiten (Farbwelt B, OPTIK.md „Richtung B in Worten“): Anmelden und Start die Obstwiese,
-// Themen und Runden der Bereich ihrer Etappe, Abzeichen die Kapelle, Üben der Kräutergarten, Einstellungen keiner.
+// Themen und Runden der Bereich ihrer Etappe, Lieder die Kapelle, Singen der Kräutergarten, Ich (Fundstücke und
+// Einstellungen) der Weinberg (seit 10.12.2026, vorher Abzeichen die Kapelle und Einstellungen keiner).
 // Die Zuordnung Etappe → Bereich steht in garten/garten.json, die Bilder in garten/streifen/.
 let gartenBereiche = null;
 let streifenWahl = null;
@@ -40,12 +41,15 @@ fetch('garten/garten.json')
   .then((r) => r.json())
   .then((d) => {
     gartenBereiche = d.bereiche;
-    setzeStreifen(streifenWahl);
+    setzeStreifen(streifenWahl, document.documentElement.dataset.kopf === 'klein');
   })
   .catch(() => {});
-function setzeStreifen(wahl) {
+// klein: Unterseiten (Thema, Lied, Übung, Erklärung) bekommen nur einen schmalen Streifen, damit der Inhalt oben steht
+// (10.12.2026, Claudes Wahl). Die Hauptseiten der Reiter behalten den großen.
+function setzeStreifen(wahl, klein = false) {
   streifenWahl = wahl;
   const wurzel = document.documentElement;
+  wurzel.dataset.kopf = klein ? 'klein' : 'gross';
   if (!wahl) {
     wurzel.dataset.streifen = 'aus';
     return;
@@ -113,14 +117,14 @@ function zeige() {
     case undefined:
     case 'weg':
       // Der Garten ersetzt die Notenzeile (Phase 4, 07.12.2026). Die Notenzeile bleibt unter #/notenzeile erreichbar.
-      seite('Weg', 'weg');
+      seite('Garten', 'garten');
       setzeStreifen(null);
       aufraeumen = zeigeGarten(inhalt);
       if (gesperrt) zeigeGesperrt(gesperrt);
       gesperrt = null;
       break;
     case 'notenzeile':
-      seite('Weg', 'weg');
+      seite('Weg', 'garten');
       setzeStreifen(null);
       zeigeWeg(inhalt);
       break;
@@ -131,22 +135,30 @@ function zeige() {
       break;
     case 'thema':
       seite(thema(a)?.titel || 'Thema', 'themen');
-      setzeStreifen({ thema: a });
+      setzeStreifen({ thema: a }, true);
       zeigeThema(inhalt, a);
       break;
     case 'abzeichen':
-      seite('Fundstücke', 'abzeichen');
-      setzeStreifen({ bild: 'kapelle' });
+      seite('Fundstücke', 'ich');
+      setzeStreifen({ bild: 'weinberg' });
       zeigeAbzeichen(inhalt);
       break;
-    case 'ueben':
-      seite(seitenTitel(a, b) || 'Üben', 'ueben', false, a === 'lied');
-      setzeStreifen({ bild: 'kraeutergarten' });
+    case 'ueben': {
+      // Seit 10.12.2026 (Claudes Wahl) zwei Reiter statt der Übersicht „Üben“: „Lieder“ (Chorlieder üben) und „Singen“
+      // (Besser singen). Die Adressen bleiben, #/ueben führt zu „Singen“.
+      if (!a) {
+        location.replace('#/ueben/singen');
+        return;
+      }
+      const lieder = a === 'lieder' || a === 'lied';
+      seite(seitenTitel(a, b) || 'Üben', lieder ? 'lieder' : 'singen', false, a === 'lied');
+      setzeStreifen({ bild: lieder ? 'kapelle' : 'kraeutergarten' }, a !== 'lieder' && a !== 'singen');
       aufraeumen = zeigeUeben(inhalt, a, b) || null;
       break;
+    }
     case 'einstellungen':
-      seite('Einstellungen', 'einstellungen');
-      setzeStreifen(null);
+      seite('Einstellungen', 'ich');
+      setzeStreifen({ bild: 'weinberg' });
       zeigeEinstellungen(inhalt);
       break;
     case 'station': {
@@ -156,7 +168,7 @@ function zeige() {
         location.replace('#/weg');
         return;
       }
-      seite(s.titel, 'weg', true);
+      seite(s.titel, 'garten', true);
       setzeStreifen({ thema: s.themaId });
       aufraeumen = starteRunde(inhalt, {
         titel: s.titel,

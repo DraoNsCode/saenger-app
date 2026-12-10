@@ -1,5 +1,6 @@
 // Übe-Teil: nicht als Spiel gedacht, sondern als Hilfe beim eigenen Üben (ENTSCHEIDUNGEN.md, 15.11.2026).
 // Zwei Bereiche: „Besser singen“ (Stimmbildung) und „Chorlieder üben“. Inhalte: js/ueben/stimmbildung.js.
+// Seit 10.12.2026 (Claudes Wahl) ist jeder ein eigener Reiter („Singen“, „Lieder“), die Übersicht „Üben“ gibt es nicht mehr.
 // Aufbau der Seiten: Claudes Wahl (Daniel, 27.11.2026: „Setze jetzt alles so um, wie du es für am sinnvollsten hältst“).
 import { h, icon } from '../ui.js';
 import { zustand, aendere } from '../speicher.js';
@@ -19,7 +20,7 @@ export function zeigeUeben(wurzel, teil, id) {
   if (teil === 'ablauf' && ABLAEUFE.find((a) => a.id === id)) return zeigeAblauf(wurzel, ABLAEUFE.find((a) => a.id === id));
   if (teil === 'lieder') return zeigeLieder(wurzel, id);
   if (teil === 'lied' && id) return zeigeLied(wurzel, id);
-  return zeigeUebersicht(wurzel);
+  return zeigeSingen(wurzel);
 }
 
 export function seitenTitel(teil, id) {
@@ -39,46 +40,15 @@ function kopf(titel, unterzeile, zurueck) {
   ];
 }
 
-function zeigeUebersicht(wurzel) {
-  wurzel.replaceChildren(
-    h(
-      'section',
-      { class: 'seite' },
-      ...kopf('Üben', 'Hilfe beim eigenen Üben, ohne Punkte und Runden.'),
-      h(
-        'ul',
-        { class: 'ueben-liste' },
-        h(
-          'li',
-          {},
-          h(
-            'a',
-            { class: 'ueben-karte karte-link', href: '#/ueben/singen' },
-            h('h2', {}, 'Besser singen'),
-            h('p', {}, 'Übungen zum Mitmachen, mit Begleitung aus der App, und kurze Erklärungen. Sie ersetzen keinen Gesangslehrer, helfen aber beim Üben zu Hause.')
-          )
-        ),
-        h(
-          'li',
-          {},
-          h(
-            'a',
-            { class: 'ueben-karte karte-link', href: '#/ueben/lieder' },
-            h('h2', {}, 'Chorlieder üben'),
-            h('p', {}, 'Die Noten der Lieder aus unserem Repertoire ansehen, das ganze Lied und deine Stimme anhören.')
-          )
-        )
-      )
-    )
-  );
-}
-
 function zeigeSingen(wurzel) {
   wurzel.replaceChildren(
     h(
       'section',
-      { class: 'seite' },
-      ...kopf('Besser singen', 'Übungen zum Mitmachen und kurze Erklärungen.', ['#/ueben', 'Üben']),
+      { class: 'seite seite-singen' },
+      ...kopf(
+        'Besser singen',
+        'Übungen zum Mitmachen, mit Begleitung aus der App, und kurze Erklärungen. Sie ersetzen keinen Gesangslehrer, helfen aber beim Üben zu Hause.'
+      ),
       h(
         'div',
         { class: 'ablauf-knoepfe' },
@@ -86,26 +56,35 @@ function zeigeSingen(wurzel) {
           h('a', { class: 'ablauf-karte', href: `#/ueben/ablauf/${a.id}` }, h('strong', {}, a.titel), h('span', {}, a.kurz.split('.')[0] + '.'))
         )
       ),
-      ...THEMEN.map((t) =>
+      // Gruppen in einem Behälter, damit sie auf breiten Bildschirmen zwei Spalten bilden (10.12.2026)
+      h(
+        'div',
+        { class: 'sb-themen' },
+        ...THEMEN.map((t) =>
+          h(
+            'div',
+            { class: 'sb-thema' },
+            h('h2', { class: 'abschnitt-titel' }, t.titel),
+            h(
+              'ul',
+              { class: 'sb-liste' },
+              ...UEBUNGEN.filter((u) => u.thema === t.id).map((u) =>
+                h('li', {}, h('a', { class: 'sb-eintrag', href: `#/ueben/uebung/${u.id}` }, h('span', { class: 'sb-titel' }, u.titel), h('span', { class: 'sb-wozu' }, u.wozu)))
+              )
+            )
+          )
+        ),
         h(
           'div',
           { class: 'sb-thema' },
-          h('h2', { class: 'abschnitt-titel' }, t.titel),
+          h('h2', { class: 'abschnitt-titel' }, 'Erklärungen'),
           h(
             'ul',
             { class: 'sb-liste' },
-            ...UEBUNGEN.filter((u) => u.thema === t.id).map((u) =>
-              h('li', {}, h('a', { class: 'sb-eintrag', href: `#/ueben/uebung/${u.id}` }, h('span', { class: 'sb-titel' }, u.titel), h('span', { class: 'sb-wozu' }, u.wozu)))
+            ...ERKLAERUNGEN.map((e) =>
+              h('li', {}, h('a', { class: 'sb-eintrag', href: `#/ueben/erklaerung/${e.id}` }, h('span', { class: 'sb-titel' }, e.titel), h('span', { class: 'sb-wozu' }, e.kurz)))
             )
           )
-        )
-      ),
-      h('h2', { class: 'abschnitt-titel' }, 'Erklärungen'),
-      h(
-        'ul',
-        { class: 'sb-liste' },
-        ...ERKLAERUNGEN.map((e) =>
-          h('li', {}, h('a', { class: 'sb-eintrag', href: `#/ueben/erklaerung/${e.id}` }, h('span', { class: 'sb-titel' }, e.titel), h('span', { class: 'sb-wozu' }, e.kurz)))
         )
       )
     )

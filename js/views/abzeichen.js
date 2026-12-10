@@ -1,7 +1,7 @@
-// Reiter „Abzeichen“: die Gartenscheune (Baustein F, Aussehen OPTIK.md „Abzeichen in Worten“, von Daniel angenommen
+// Reiter „Ich“, Teil „Fundstücke“ (bis 08.12.2026 eigener Reiter „Abzeichen“, dann „Fundstücke“): die Gartenscheune (Baustein F, Aussehen OPTIK.md „Abzeichen in Worten“, von Daniel angenommen
 // am 01.12.2026). Zwei gemalte Regale, die Fundstücke stellt der Code auf ihre Plätze. Antippen zeigt darunter eine
 // Karte: was es ist, wofür es das gibt und wann. Noch nicht Gefundenes ist ein leerer Platz.
-import { h } from '../ui.js';
+import { h, ichUmschalter } from '../ui.js';
 import { alleFunde, neueFunde, BILDER } from '../abzeichen.js';
 import { zustand, aendere } from '../speicher.js';
 
@@ -108,6 +108,7 @@ export function zeigeAbzeichen(wurzel) {
     h(
       'section',
       { class: 'seite seite-scheune' },
+      ichUmschalter('fundstuecke'),
       h(
         'header',
         { class: 'seiten-kopf' },

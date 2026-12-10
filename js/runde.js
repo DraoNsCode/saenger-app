@@ -267,7 +267,11 @@ export function starteRunde(wurzel, opt) {
   const schliessen = h('button', { class: 'icon-knopf', type: 'button', 'aria-label': 'Runde beenden' }, icon('schliessen'));
   const hilfe = h('button', { class: 'icon-knopf', type: 'button', 'aria-label': 'Kurz erklärt' }, icon('hilfe'));
   const kopf = h('header', { class: 'runde-kopf' }, schliessen, punkte, hilfe);
-  const ueber = h('p', { class: 'runde-titel' }, titel, h('span', { class: 'runde-stufe' }, STUFEN_NAME[stufe] || ''));
+  // Unter dem Titel steht, was die Station übt (10.12.2026), statt „Leicht“, „Mittel“ oder „Schwer“:
+  // Die Stufen sind nur interne Schlüssel (README.md, „Stufen nach Inhalt“).
+  const st = stationId ? station(stationId) : null;
+  const inhalt = st && !st.mischung ? UEBUNGEN[st.uebung]?.stufen?.[st.stufe] : stufe === 'gemischt' ? 'Alle Übungen gemischt' : STUFEN_NAME[stufe];
+  const ueber = h('p', { class: 'runde-titel' }, titel, inhalt && inhalt !== titel ? h('span', { class: 'runde-stufe' }, inhalt) : null);
   const body = h('div', { class: 'runde-body' });
   const fuss = h('footer', { class: 'runde-fuss', hidden: true, 'aria-live': 'polite' });
   const seite = h('section', { class: 'runde' }, kopf, ueber, body, fuss);
@@ -408,7 +412,7 @@ export function starteRunde(wurzel, opt) {
               h('div', {}, h('strong', {}, n.fund.anzahl > 1 ? `${n.fund.name}, jetzt ${n.fund.anzahl === 2 ? 'zweimal' : 'dreimal'} im Regal` : n.fund.name), h('span', {}, n.stufe.text))
             )
           ),
-          h('p', { class: 'abzeichen-wo' }, neu.length === 1 ? 'Du findest es unter „Fundstücke“ in der Gartenscheune.' : 'Du findest sie unter „Fundstücke“ in der Gartenscheune.')
+          h('p', { class: 'abzeichen-wo' }, neu.length === 1 ? 'Du findest es unter „Ich“ in der Gartenscheune.' : 'Du findest sie unter „Ich“ in der Gartenscheune.')
         )
       : null;
 
