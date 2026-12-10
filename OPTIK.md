@@ -378,7 +378,7 @@ Daniel hat B gewählt (ENTSCHEIDUNGEN.md, 01.12.2026). Hier steht, was B genau h
 
 **Knöpfe und Flächen.** Der Hauptknopf ist moosgrün mit weißer Schrift, der Zweitknopf hell mit Rand. Karten liegen hell mit leichtem Schatten auf dem Papier. Was heute mit der Textfarbe gefüllt ist (Ablauf-Karten, gewählte Umschalter, die gedrückte Tippfläche, Fortschrittsbalken), wird moosgrün.
 
-**Gemalte Bilder.** Wenige, immer aus dem Garten:
+**Gemalte Bilder.** Wenige, immer aus dem Garten (abgelöst am 10.12.2026: keine Streifen mehr über den Seiten außer bei Anmelden und Start, statt dessen ein rundes Bild des Bereichs je Thema; ENTSCHEIDUNGEN.md, „Fünf Störungen“):
 
 | Ansicht | Bild | Form |
 | --- | --- | --- |

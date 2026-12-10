@@ -2,7 +2,7 @@
 // Zwei Bereiche: „Besser singen“ (Stimmbildung) und „Chorlieder üben“. Inhalte: js/ueben/stimmbildung.js.
 // Seit 10.12.2026 (Claudes Wahl) ist jeder ein eigener Reiter („Singen“, „Lieder“), die Übersicht „Üben“ gibt es nicht mehr.
 // Aufbau der Seiten: Claudes Wahl (Daniel, 27.11.2026: „Setze jetzt alles so um, wie du es für am sinnvollsten hältst“).
-import { h, icon } from '../ui.js';
+import { h, icon, seitenKopf, abschnitt } from '../ui.js';
 import { zustand, aendere } from '../speicher.js';
 import { zeichne, notenElemente, entmarkiere } from '../noten.js';
 import { sichtbarAb, stopAlles } from '../klang.js';
@@ -45,10 +45,17 @@ function zeigeSingen(wurzel) {
     h(
       'section',
       { class: 'seite seite-singen' },
-      ...kopf(
-        'Besser singen',
-        'Übungen zum Mitmachen, mit Begleitung aus der App, und kurze Erklärungen. Sie ersetzen keinen Gesangslehrer, helfen aber beim Üben zu Hause.'
-      ),
+      // Die Erklärung steht seit 10.12.2026 hinter dem „?“ statt als Absatz über der Seite
+      ...seitenKopf({
+        titel: 'Besser singen',
+        hilfe: {
+          titel: 'Besser singen',
+          absaetze: [
+            'Übungen zum Mitmachen, mit Begleitung aus der App, und kurze Erklärungen. Sie ersetzen keinen Gesangslehrer, helfen aber beim Üben zu Hause.',
+            'Die beiden grünen Karten oben, **Einsingen zu Hause** und **Nach dem Singen**, führen dich Schritt für Schritt durch mehrere Übungen hintereinander.',
+          ],
+        },
+      }),
       h(
         'div',
         { class: 'ablauf-knoepfe' },
@@ -64,7 +71,7 @@ function zeigeSingen(wurzel) {
           h(
             'div',
             { class: 'sb-thema' },
-            h('h2', { class: 'abschnitt-titel' }, t.titel),
+            abschnitt(t.titel, { class: 'abschnitt-titel' }),
             h(
               'ul',
               { class: 'sb-liste' },
@@ -77,7 +84,7 @@ function zeigeSingen(wurzel) {
         h(
           'div',
           { class: 'sb-thema' },
-          h('h2', { class: 'abschnitt-titel' }, 'Erklärungen'),
+          abschnitt('Erklärungen', { class: 'abschnitt-titel' }),
           h(
             'ul',
             { class: 'sb-liste' },

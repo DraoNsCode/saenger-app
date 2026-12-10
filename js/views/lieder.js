@@ -9,7 +9,7 @@
 // Bildschirmen rechts neben den Noten (Claudes Wahl).
 // Mitlaufender Takt (Daniel, 08.12.2026): Beim Abspielen ist der klingende Takt in den Noten markiert, Antippen eines
 // Takts startet dort und setzt „Von“ auf ihn (js/lieder/noten.js). Nur bei Liedern mit Lage der Takte (takte[].r).
-import { h, icon } from '../ui.js';
+import { h, icon, seitenKopf } from '../ui.js';
 import { zustand, aendere } from '../speicher.js';
 import { stopAlles, audio, ton, akkord } from '../klang.js';
 import { abmelden, lieder, filtere, meldung, klang, HERKUNFT } from '../konto.js';
@@ -47,14 +47,18 @@ function fehlerBehandeln(e, wiederholen, zeile, liste) {
 }
 
 export function zeigeLieder(wurzel) {
-  // Eigener Reiter „Lieder“ seit 10.12.2026 (Claudes Wahl), deshalb ohne Rückweg
-  const kopf = [
-    h(
-      'header',
-      { class: 'seiten-kopf' },
-      h('div', {}, h('h1', {}, 'Chorlieder'), h('p', { class: 'unterzeile' }, 'Tippe auf ein Lied. Dort kannst du es mit allen Stimmen hören oder deine Stimme üben.'))
-    ),
-  ];
+  // Eigener Reiter „Lieder“ seit 10.12.2026 (Claudes Wahl), deshalb ohne Rückweg. Die Erklärung steht hinter dem „?“.
+  const kopf = seitenKopf({
+    titel: 'Chorlieder',
+    hilfe: {
+      titel: 'Chorlieder',
+      absaetze: [
+        'Tippe auf ein Lied. Dort kannst du es mit allen Stimmen hören oder deine Stimme üben und siehst die Noten.',
+        'Vor dem Titel steht die Nummer im Chorliederbuch: **D** für deutsche Lieder, **R** für russische. Nummern mit **Z** sind Lieder, die nicht im Buch stehen, sondern auf einem eigenen Blatt (Zettel).',
+        'Der Lautsprecher rechts zeigt: Dieses Lied kannst du anhören. Steht rechts „ohne Ton“, kann die App es noch nicht abspielen.',
+      ],
+    },
+  });
   zeigeListe(wurzel, kopf);
 }
 

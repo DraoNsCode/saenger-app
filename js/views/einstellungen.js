@@ -69,7 +69,8 @@ export function zeigeEinstellungen(wurzel) {
       'section',
       { class: 'seite seite-einstellungen' },
       ichUmschalter('einstellungen'),
-      h('header', { class: 'seiten-kopf' }, h('div', {}, h('h1', {}, 'Einstellungen'))),
+      // Der Umschalter oben sagt schon, wo man ist; der Titel bleibt für Vorlesehilfen (10.12.2026)
+      h('h1', { class: 'sr' }, 'Einstellungen'),
       gruppe(
         'Deine Stimme',
         h('p', { class: 'unterzeile' }, 'Die Übungen zeigen dir die Noten in deinem Schlüssel. Bei den Chorliedern ist deine Stimme vorgewählt.'),

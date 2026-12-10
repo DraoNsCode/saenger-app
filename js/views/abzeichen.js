@@ -1,7 +1,7 @@
 // Reiter „Ich“, Teil „Fundstücke“ (bis 08.12.2026 eigener Reiter „Abzeichen“, dann „Fundstücke“): die Gartenscheune (Baustein F, Aussehen OPTIK.md „Abzeichen in Worten“, von Daniel angenommen
 // am 01.12.2026). Zwei gemalte Regale, die Fundstücke stellt der Code auf ihre Plätze. Antippen zeigt darunter eine
 // Karte: was es ist, wofür es das gibt und wann. Noch nicht Gefundenes ist ein leerer Platz.
-import { h, ichUmschalter } from '../ui.js';
+import { h, ichUmschalter, seitenKopf, abschnitt } from '../ui.js';
 import { alleFunde, neueFunde, BILDER } from '../abzeichen.js';
 import { zustand, aendere } from '../speicher.js';
 
@@ -93,27 +93,29 @@ export function zeigeAbzeichen(wurzel) {
   const neu = new Set(alle.filter((f) => f.anzahl > 0 && !z.gesehen['scheune-' + f.id + '-' + f.anzahl]).map((f) => f.id));
   if (neu.size) aendere((s) => alle.forEach((f) => f.anzahl > 0 && (s.gesehen['scheune-' + f.id + '-' + f.anzahl] = true)));
 
+  // Seit 10.12.2026 (ENTSCHEIDUNGEN.md „Fünf Störungen“): Die Texte der Regale stehen hinter dem „?“, auf der Seite
+  // gleich die Regale. Der Umschalter oben sagt, wo man ist; der Titel bleibt für Vorlesehilfen.
   const abschnitte = regale.map((r) => {
     const karte = h('div', { class: 'fund-karte', hidden: true, 'aria-live': 'polite' });
-    return h(
-      'section',
-      { class: 'scheune-regal' },
-      h('h2', {}, r.titel),
-      h('p', { class: 'gruppe-text' }, r.text),
-      regalAnsicht(r, karte, neu),
-      karte
-    );
+    return h('section', { class: 'scheune-regal' }, abschnitt(r.titel), regalAnsicht(r, karte, neu), karte);
   });
   wurzel.replaceChildren(
     h(
       'section',
       { class: 'seite seite-scheune' },
       ichUmschalter('fundstuecke'),
-      h(
-        'header',
-        { class: 'seiten-kopf' },
-        h('div', {}, h('h1', {}, 'Fundstücke'), h('p', { class: 'unterzeile' }, gefunden ? `${gefunden} von ${alle.length} Plätzen in der Gartenscheune belegt · tippe einen an` : 'Die Gartenscheune ist noch leer. Tippe auf einen Platz, um zu sehen, wofür es etwas gibt.'))
-      ),
+      ...seitenKopf({
+        titel: 'Fundstücke',
+        versteckt: true,
+        zeile: gefunden ? `${gefunden} von ${alle.length} Plätzen in der Gartenscheune belegt · tippe einen an` : 'Die Gartenscheune ist noch leer. Tippe auf einen Platz, um zu sehen, wofür es etwas gibt.',
+        hilfe: {
+          titel: 'Fundstücke',
+          absaetze: [
+            'In der Gartenscheune sammelst du Fundstücke für das, was du geschafft hast. Tippe auf einen Platz, um zu sehen, wofür es etwas gibt.',
+            ...regale.map((r) => `**${r.titel}:** ${r.text}`),
+          ],
+        },
+      }),
       ...abschnitte
     )
   );

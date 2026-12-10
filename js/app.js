@@ -1,5 +1,5 @@
 // Einstieg und Navigation (Hash-Adressen, damit GitHub Pages ohne Server-Regeln reicht)
-import { zustand, stationOffen, stationGeschafft, naechsteStation } from './speicher.js';
+import { zustand, stationOffen, stationGeschafft } from './speicher.js';
 import { station, thema, mischungsPaare, noetigeStationVon } from './lernweg.js';
 import { themaFrei, naechsterVorschlag } from './gezielt.js';
 import { setzeLautstaerke, stopAlles, klangFreischalten } from './klang.js';
@@ -31,37 +31,19 @@ function reiterMarkieren(name) {
   });
 }
 
-// Gemalter Streifen über den Seiten (Farbwelt B, OPTIK.md „Richtung B in Worten“): Anmelden und Start die Obstwiese,
-// Themen und Runden der Bereich ihrer Etappe, Lieder die Kapelle, Singen der Kräutergarten, Ich (Fundstücke und
-// Einstellungen) der Weinberg (seit 10.12.2026, vorher Abzeichen die Kapelle und Einstellungen keiner).
-// Die Zuordnung Etappe → Bereich steht in garten/garten.json, die Bilder in garten/streifen/.
-let gartenBereiche = null;
-let streifenWahl = null;
-fetch('garten/garten.json')
-  .then((r) => r.json())
-  .then((d) => {
-    gartenBereiche = d.bereiche;
-    setzeStreifen(streifenWahl, document.documentElement.dataset.kopf === 'klein');
-  })
-  .catch(() => {});
-// klein: Unterseiten (Thema, Lied, Übung, Erklärung) bekommen nur einen schmalen Streifen, damit der Inhalt oben steht
-// (10.12.2026, Claudes Wahl). Die Hauptseiten der Reiter behalten den großen.
-function setzeStreifen(wahl, klein = false) {
-  streifenWahl = wahl;
+// Gemalter Streifen: seit 10.12.2026 nur noch auf Anmelden und Start, als Titelbild der App (die Obstwiese, der Eingang
+// des Gartens). Über den übrigen Seiten stand bis dahin ein Streifen je Ansicht; er hatte mit dem Inhalt nichts zu tun
+// und kostete ein Viertel des Bildschirms (Daniel: „Ja, alle fünf“, ENTSCHEIDUNGEN.md „Fünf Störungen“). Der Garten
+// erscheint jetzt als rundes Bild seines Bereichs neben dem Thema (js/bereiche.js).
+function setzeStreifen(an) {
   const wurzel = document.documentElement;
-  wurzel.dataset.kopf = klein ? 'klein' : 'gross';
-  if (!wahl) {
+  if (!an) {
     wurzel.dataset.streifen = 'aus';
     return;
   }
-  let key = wahl.bild;
-  if (wahl.thema) {
-    const b = gartenBereiche && gartenBereiche.find((x) => x.thema === wahl.thema);
-    key = b ? b.ordner || b.platzhalter : 'obstwiese';
-  }
   delete wurzel.dataset.streifen;
   // als volle Adresse: url() in einer CSS-Variablen löst der Browser sonst gegen css/ auf
-  wurzel.style.setProperty('--grund', `url("${new URL(`garten/streifen/${key}.webp`, document.baseURI).href}")`);
+  wurzel.style.setProperty('--grund', `url("${new URL('garten/streifen/obstwiese.webp', document.baseURI).href}")`);
 }
 
 // ohneReiter: die Reiter unten ausblenden. Auf der Lied-Seite steht dort die Abspielleiste (08.12.2026, Claudes Wahl).
@@ -89,6 +71,7 @@ function zeige() {
   aufraeumen = null;
   stopAlles();
   document.querySelectorAll('.blatt-huelle').forEach((b) => b.remove());
+  setzeStreifen(false);
 
   const teile = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   const [name, a, b] = teile;
@@ -96,7 +79,7 @@ function zeige() {
   // Ohne Anmeldung keine App (Daniel, 27.11.2026: „Die App an sich soll ja über Konten laufen“)
   if (!angemeldetAls()) {
     seite('Anmelden', '', true);
-    setzeStreifen({ bild: 'obstwiese' });
+    setzeStreifen(true);
     zeigeAnmeldung(inhalt, async () => {
       await starteAbgleich();
       setzeLautstaerke(zustand().einstellungen.lautstaerke);
@@ -108,7 +91,7 @@ function zeige() {
 
   if (!zustand().stimme) {
     seite('', '', true);
-    setzeStreifen({ bild: 'obstwiese' });
+    setzeStreifen(true);
     zeigeStart(inhalt);
     return;
   }
@@ -118,29 +101,24 @@ function zeige() {
     case 'weg':
       // Der Garten ersetzt die Notenzeile (Phase 4, 07.12.2026). Die Notenzeile bleibt unter #/notenzeile erreichbar.
       seite('Garten', 'garten');
-      setzeStreifen(null);
       aufraeumen = zeigeGarten(inhalt);
       if (gesperrt) zeigeGesperrt(gesperrt);
       gesperrt = null;
       break;
     case 'notenzeile':
       seite('Weg', 'garten');
-      setzeStreifen(null);
       zeigeWeg(inhalt);
       break;
     case 'themen':
       seite('Themen', 'themen');
-      setzeStreifen({ thema: naechsteStation()?.themaId || 'notenbild' });
       zeigeThemen(inhalt);
       break;
     case 'thema':
       seite(thema(a)?.titel || 'Thema', 'themen');
-      setzeStreifen({ thema: a }, true);
       zeigeThema(inhalt, a);
       break;
     case 'abzeichen':
       seite('Fundstücke', 'ich');
-      setzeStreifen({ bild: 'weinberg' });
       zeigeAbzeichen(inhalt);
       break;
     case 'ueben': {
@@ -152,13 +130,11 @@ function zeige() {
       }
       const lieder = a === 'lieder' || a === 'lied';
       seite(seitenTitel(a, b) || 'Üben', lieder ? 'lieder' : 'singen', false, a === 'lied');
-      setzeStreifen({ bild: lieder ? 'kapelle' : 'kraeutergarten' }, a !== 'lieder' && a !== 'singen');
       aufraeumen = zeigeUeben(inhalt, a, b) || null;
       break;
     }
     case 'einstellungen':
       seite('Einstellungen', 'ich');
-      setzeStreifen({ bild: 'weinberg' });
       zeigeEinstellungen(inhalt);
       break;
     case 'station': {
@@ -169,7 +145,6 @@ function zeige() {
         return;
       }
       seite(s.titel, 'garten', true);
-      setzeStreifen({ thema: s.themaId });
       aufraeumen = starteRunde(inhalt, {
         titel: s.titel,
         themaId: s.themaId,
@@ -196,7 +171,6 @@ function zeige() {
       const vonHeute = name === 'heute';
       const rundenTitel = s.mischung ? `Gemischt: ${t.titel}` : s.titel;
       seite(rundenTitel, 'themen', true);
-      setzeStreifen({ thema: s.themaId });
       aufraeumen = starteRunde(inhalt, {
         titel: rundenTitel,
         themaId: s.themaId,

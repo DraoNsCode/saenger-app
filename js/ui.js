@@ -43,6 +43,7 @@ const SVG = {
   hilfe: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1" fill="currentColor"/>',
   anhoeren: '<path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   zurueck: '<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  weiter: '<path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
   haken: '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
   // Pflege-Zeichen (Baustein J): eine Übung zum Wiederholen
   giesskanne: '<path d="M5 10h9.5v9a1.2 1.2 0 0 1-1.2 1.2H6.2A1.2 1.2 0 0 1 5 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 11.8H3.9a1.6 1.6 0 0 0-1.6 1.6v1.8a1.6 1.6 0 0 0 1.6 1.6H5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14.5 17.5l5.2-6.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18.2 9.6l3.2 2.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M21.6 7.6v.01M19.6 6.4v.01M22.8 9.9v.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
@@ -114,4 +115,35 @@ export function bestaetigen(frage, jaText, neinText = 'Abbrechen') {
 export function ichUmschalter(aktiv) {
   const eintrag = (id, href, text) => h('a', { href, class: 'umschalter-teil', 'aria-current': aktiv === id ? 'page' : null }, text);
   return h('nav', { class: 'umschalter', 'aria-label': 'Ich' }, eintrag('fundstuecke', '#/abzeichen', 'Fundstücke'), eintrag('einstellungen', '#/einstellungen', 'Einstellungen'));
+}
+
+// Seitenkopf (10.12.2026, Claudes Wahl, ENTSCHEIDUNGEN.md „Fünf Störungen“): Titel und rechts ein „?“. Die Erklärung
+// steht im Blatt hinter dem „?“ statt als Absatz, der bei jedem Besuch wieder dasteht.
+// zurueck: [href, text]; zeile: eine kurze Zeile unter dem Titel (ein Stand, keine Erklärung);
+// hilfe: { titel, absaetze }; bild: Element links vom Titel; versteckt: Titel nur für Vorlesehilfen (etwa unter „Ich“,
+// wo der Umschalter schon sagt, wo man ist).
+export function seitenKopf({ titel, zurueck = null, zeile = null, hilfe = null, bild = null, versteckt = false }) {
+  const knopf = hilfe
+    ? h('button', { class: 'hilfe-knopf', type: 'button', 'aria-label': `Kurz erklärt: ${hilfe.titel}`, onclick: () => hilfeBlatt(hilfe) }, icon('hilfe', 22))
+    : null;
+  return [
+    zurueck ? h('a', { class: 'zurueck-link', href: zurueck[0] }, icon('zurueck', 20), zurueck[1]) : null,
+    h(
+      'header',
+      { class: 'seiten-kopf kopf' + (zurueck ? ' mit-zurueck' : '') + (bild ? ' mit-bild' : '') + (versteckt ? ' titel-versteckt' : '') },
+      bild,
+      h('div', { class: 'kopf-text' }, h('h1', { class: versteckt ? 'sr' : null }, titel), zeile ? h('p', { class: 'kopf-zeile' }, zeile) : null),
+      knopf
+    ),
+  ];
+}
+
+export function hilfeBlatt({ titel, absaetze }) {
+  return blatt(h('div', { class: 'blatt-inhalt hilfe-inhalt' }, h('h2', { class: 'blatt-titel' }, titel), ...absaetze.map((a) => h('p', {}, text(a)))));
+}
+
+// Abschnittstitel in Listen: klein, in Großbuchstaben, moosgrün. Damit unterscheidet er sich deutlich vom Seitentitel
+// und von den Kartentiteln (10.12.2026, Claudes Wahl).
+export function abschnitt(titel, attrs = {}) {
+  return h('h2', { ...attrs, class: 'abschnitt' + (attrs.class ? ' ' + attrs.class : '') }, titel);
 }

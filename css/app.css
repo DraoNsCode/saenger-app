@@ -3729,3 +3729,362 @@ a.themen-eintrag:hover {
     min-height: 48px;
   }
 }
+
+/* =====================================================================================================
+   Fünf Störungen (10.12.2026). Daniel zu Claudes Liste der fünf größten optischen Störungen: „Ja, alle fünf“.
+   Umsetzung Claudes Wahl (ENTSCHEIDUNGEN.md „Fünf Störungen“):
+   1. Keine gemalten Streifen mehr über den Seiten (nur Anmelden und Start behalten die Obstwiese als Titelbild).
+      Der Garten erscheint als rundes Bild seines Bereichs neben dem Thema, zu dem er gehört (js/bereiche.js).
+   2. Erklärungen hinter einem „?“ im Seitenkopf statt als Absatz bei jedem Besuch (seitenKopf in js/ui.js).
+   3. Themen: oben, was gerade dran ist; gesperrte Themen in einer aufklappbaren Zeile.
+   4. Runde auf Handy und Tablet: die Antworten unten unter dem Daumen.
+   5. Klare Stufen: Seitentitel groß in EB Garamond, Abschnitte klein in Großbuchstaben, Karten mit sichtbarem Rand.
+   ===================================================================================================== */
+
+:root {
+  --rand: 1px solid var(--linie);
+}
+
+/* ---------- 1. Keine Streifen ---------- */
+.seite:not(.seite-start)::before,
+.runde::before {
+  display: none;
+}
+
+/* ---------- Seitenkopf mit „?“ ---------- */
+.seite .kopf {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 24px;
+  margin-bottom: 18px;
+}
+.seite .kopf.mit-zurueck {
+  padding-top: 4px;
+}
+.kopf .kopf-text {
+  flex: 1;
+  min-width: 0;
+}
+.kopf h1 {
+  margin: 0;
+}
+.kopf-zeile {
+  margin: 4px 0 0;
+  font-size: 0.95rem;
+  color: var(--tinte-2);
+}
+.seite .kopf.titel-versteckt {
+  padding-top: 0;
+  margin-bottom: 14px;
+}
+.kopf.titel-versteckt .kopf-zeile {
+  margin: 0;
+}
+.hilfe-knopf {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--linie);
+  background: var(--blatt);
+  color: var(--moos);
+  cursor: pointer;
+}
+.hilfe-knopf:hover {
+  border-color: var(--moos);
+}
+.hilfe-inhalt p {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+@media (min-width: 1000px) {
+  .seite .kopf {
+    padding-top: 44px;
+  }
+}
+
+/* ---------- Rundes Bild eines Gartenbereichs ---------- */
+.medaillon {
+  flex: none;
+  display: block;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--gruen-hell) var(--bild, none) center / cover no-repeat;
+  box-shadow: 0 0 0 2px var(--blatt), 0 0 0 3.5px var(--linie);
+}
+.medaillon.gross {
+  width: 72px;
+  height: 72px;
+  box-shadow: 0 0 0 3px var(--blatt), 0 0 0 5px var(--moos), 0 6px 16px rgba(38, 43, 30, 0.18);
+}
+.medaillon.gross.jetzt {
+  box-shadow: 0 0 0 3px var(--blatt), 0 0 0 5.5px var(--gold), 0 6px 16px rgba(38, 43, 30, 0.18);
+}
+.medaillon.winzig {
+  width: 30px;
+  height: 30px;
+  box-shadow: 0 0 0 2px var(--blatt);
+}
+.medaillon.gesperrt {
+  filter: grayscale(0.85);
+  opacity: 0.7;
+}
+
+/* ---------- 5. Abschnitte: klein, Großbuchstaben, moosgrün ---------- */
+.seite .abschnitt,
+.lieder-zuletzt .sb-abschnitt {
+  margin: 26px 2px 10px;
+  font: 700 0.78rem/1.2 var(--schrift);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--moos);
+}
+.sb-thema .abschnitt {
+  margin-top: 28px;
+}
+
+/* ---------- 3. Themen ---------- */
+.weg-karte {
+  margin-bottom: 8px;
+  padding: 18px 18px 18px;
+  border: 1px solid #cfdcbc;
+  border-radius: var(--rad);
+  background: var(--gruen-hell);
+}
+.weg-karte-kopf {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.weg-karte-ueber {
+  margin: 0 0 2px;
+  font: 700 0.76rem/1.2 var(--schrift);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gold-tief);
+}
+.weg-karte h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+.weg-karte-stand {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.weg-karte .themen-balken {
+  margin: 8px 0 10px;
+  background: rgba(63, 90, 42, 0.15);
+}
+.weg-karte-wann {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  color: var(--tinte-2);
+}
+.heute-ruhig {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 8px;
+  padding: 12px 14px;
+  border: var(--rand);
+  border-radius: var(--rad);
+  background: var(--blatt);
+  font-size: 0.95rem;
+  color: var(--tinte-2);
+}
+.heute-ruhig svg {
+  flex: none;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--gruen);
+  color: #fff;
+}
+.heute-karte {
+  margin-bottom: 8px;
+}
+.seite-themen .themen-eintrag {
+  min-height: 80px;
+  gap: 14px;
+}
+.themen-pfeil {
+  flex: none;
+  color: var(--tinte-3);
+}
+.themen-text strong {
+  font-size: 1.05rem;
+}
+.themen-gesperrt {
+  margin-top: 18px;
+  border: var(--rand);
+  border-radius: var(--rad);
+  background: var(--blatt);
+}
+.themen-gesperrt summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 12px 16px;
+  list-style: none;
+  cursor: pointer;
+}
+.themen-gesperrt summary::-webkit-details-marker {
+  display: none;
+}
+.themen-gesperrt summary::after {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border-right: 2px solid var(--tinte-3);
+  border-bottom: 2px solid var(--tinte-3);
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+.themen-gesperrt[open] summary::after {
+  transform: rotate(-135deg) translate(-2px, -2px);
+}
+.gesperrt-bilder {
+  flex: none;
+  display: flex;
+}
+.gesperrt-bilder .medaillon + .medaillon {
+  margin-left: -12px;
+}
+.gesperrt-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+.gesperrt-text strong {
+  color: var(--tinte-2);
+}
+.gesperrt-text span {
+  font-size: 0.86rem;
+  color: var(--tinte-3);
+}
+.gesperrt-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0 16px 8px;
+}
+.gesperrt-liste li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  border-top: 1px solid var(--linie);
+  color: var(--tinte-2);
+}
+.gesperrt-liste li > span:nth-child(2) {
+  flex: 1;
+}
+.gesperrt-liste small {
+  color: var(--tinte-3);
+}
+.gesperrt-liste .themen-schloss {
+  color: var(--tinte-3);
+}
+
+/* Themenseite: Bild im Kopf, Stand als Balken, rechts je Station nur ein Zeichen */
+.seite-thema .thema-stand {
+  margin: -6px 0 18px;
+}
+.seite-thema .thema-stand .themen-balken {
+  margin: 0;
+  height: 8px;
+  border-radius: 4px;
+}
+.station-zeile .station-marke {
+  min-width: 24px;
+  justify-content: center;
+}
+.station-zeile.offen .station-marke::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--linie);
+}
+.uebung-karte .uebung-kopf h3 {
+  font-family: var(--titel);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+/* ---------- Ich: der Umschalter oben über die ganze Breite statt eines Titels ---------- */
+.seite-scheune,
+.seite-einstellungen {
+  padding-top: 16px;
+}
+.seite-scheune > .umschalter,
+.seite-einstellungen > .umschalter {
+  display: flex;
+  width: 100%;
+  max-width: 420px;
+}
+.seite-scheune > .umschalter .umschalter-teil,
+.seite-einstellungen > .umschalter .umschalter-teil {
+  flex: 1;
+  justify-content: center;
+}
+@media (min-width: 1000px) {
+  .seite-scheune,
+  .seite-einstellungen {
+    padding-top: 44px;
+  }
+}
+
+/* ---------- 4. Runde auf Handy und Tablet: Antworten unten unter dem Daumen ---------- */
+@media (max-width: 999px) {
+  .runde-kopf {
+    padding-top: max(8px, env(safe-area-inset-top));
+  }
+  .runde-body {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  .runde-body > .optionen {
+    margin-top: auto;
+    padding-top: 18px;
+  }
+  /* In der Spalte schrumpfen Kinder mit seitlichem auto-Rand sonst auf ihren Inhalt (das Notenbild auf null) */
+  .runde-body > :not(button) {
+    width: 100%;
+  }
+  /* Das Notenbild mittig im freien Raum zwischen Frage und Antworten */
+  .runde-body > .noten-karte {
+    margin-top: auto;
+    margin-bottom: auto;
+    padding-block: 22px;
+  }
+  .runde-body:has(> .noten-karte) > .optionen {
+    margin-top: 0;
+  }
+  .runde-body > .optionen:not(.klaviatur) .option {
+    min-height: 68px;
+    font-size: 1.15rem;
+  }
+  .runde-body > .optionen:not(.klaviatur) .option.mit-bild {
+    min-height: 0;
+  }
+}
+.medaillon.jetzt:not(.gross) {
+  box-shadow: 0 0 0 2px var(--blatt), 0 0 0 4px var(--gold);
+}
+.themen-eintrag.naechstes .themen-text strong {
+  color: var(--tinte);
+}
+/* Unterseiten: der Titel direkt unter dem Rückweg (der Streifen darüber ist weg) */
+.seite > .zurueck-link + .seiten-kopf {
+  padding-top: 4px;
+}
