@@ -49,22 +49,36 @@ export function zeigeAnmeldung(wurzel, angemeldet, modus = 'anmelden') {
     knopf
   );
 
+  // Optik 10.12.2026 (Claudes Wahl): Umschalter und Formular auf einer Karte, der Hinweis passt zur gewählten Hälfte
+  const teil = (id, text) =>
+    h(
+      'button',
+      {
+        type: 'button',
+        role: 'tab',
+        class: 'umschalter-teil',
+        'aria-selected': (id === 'neu') === neu ? 'true' : 'false',
+        'aria-current': (id === 'neu') === neu ? 'page' : null,
+        onclick: () => zeigeAnmeldung(wurzel, angemeldet, id),
+      },
+      text
+    );
   wurzel.replaceChildren(
     h(
       'section',
-      { class: 'seite seite-start' },
+      { class: 'seite seite-start seite-anmeldung' },
       h('h1', { class: 'start-titel' }, 'Choristen-App'),
       h('p', { class: 'start-text' }, 'Noten lesen, Rhythmus und Gehör üben: ein paar Minuten, wann du willst. Ein Leitfaden zeigt dir, was als Nächstes kommt.'),
-      h('p', {}, 'Melde dich mit deinem Konto an. Neu hier? Dann tippe auf „Konto anlegen“. Dein Fortschritt wird im Konto gespeichert, so geht er nicht verloren und ist auf jedem Gerät da.'),
       h(
         'div',
-        { class: 'sb-varianten', role: 'tablist' },
-        h('button', { type: 'button', role: 'tab', class: 'chip' + (neu ? '' : ' an'), 'aria-selected': neu ? 'false' : 'true', onclick: () => zeigeAnmeldung(wurzel, angemeldet, 'anmelden') }, 'Anmelden'),
-        h('button', { type: 'button', role: 'tab', class: 'chip' + (neu ? ' an' : ''), 'aria-selected': neu ? 'true' : 'false', onclick: () => zeigeAnmeldung(wurzel, angemeldet, 'neu') }, 'Konto anlegen')
-      ),
-      neu ? h('p', { class: 'unterzeile' }, 'Den Chor-Code bekommst du von der Chorleitung. Deine E-Mail-Adresse brauchst du nur zum Anmelden, die App schickt dir keine E-Mails. Denk dir ein eigenes Passwort aus, nicht das Passwort deiner E-Mail.') : null,
-      formular,
-      h('p', { class: 'unterzeile' }, 'Passwort vergessen? Wende dich an die Chorleitung.')
+        { class: 'anmelde-karte' },
+        h('div', { class: 'umschalter umschalter-breit', role: 'tablist', 'aria-label': 'Anmelden oder Konto anlegen' }, teil('anmelden', 'Anmelden'), teil('neu', 'Konto anlegen')),
+        neu
+          ? h('p', { class: 'unterzeile' }, 'Den Chor-Code bekommst du von der Chorleitung. Deine E-Mail-Adresse brauchst du nur zum Anmelden, die App schickt dir keine E-Mails. Denk dir ein eigenes Passwort aus, nicht das Passwort deiner E-Mail.')
+          : h('p', { class: 'unterzeile' }, 'Melde dich mit deinem Konto an. Neu hier? Dann tippe oben auf „Konto anlegen“. Dein Fortschritt wird im Konto gespeichert, so geht er nicht verloren und ist auf jedem Gerät da.'),
+        formular,
+        neu ? null : h('p', { class: 'unterzeile anmelde-fuss' }, 'Passwort vergessen? Wende dich an die Chorleitung.')
+      )
     )
   );
 }

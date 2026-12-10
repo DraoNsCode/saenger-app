@@ -213,7 +213,7 @@ async function pruefeGeraet(browser, basis, geraet) {
   await schritt('anmeldung', async () => {
     await seite.goto(basis, { waitUntil: 'networkidle' });
     await bild('anmeldung');
-    await seite.locator('.chip', { hasText: 'Konto anlegen' }).click();
+    await seite.getByRole('tab', { name: 'Konto anlegen' }).click();
     await bild('anmeldung-konto-anlegen');
     // Ein gespieltes Konto, damit der Test hinter die Anmeldung kommt
     await seite.evaluate(() => localStorage.setItem('choristen-app/konto', JSON.stringify({ token: 'probe', erneuern: 'probe', bis: Date.now() + 24 * 3600000, email: 'probe@example.org' })));

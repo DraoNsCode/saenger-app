@@ -3465,3 +3465,267 @@ a.themen-eintrag:hover {
   font-size: 0.82rem;
   color: var(--tinte-3);
 }
+
+/* ---------- Lied-Seite auf Handy und Tablet (10.12.2026): mehr Platz für die Noten ---------- */
+/* Blättern links, Größe rechts, in einer Zeile */
+.lied-noten-kopf {
+  gap: 8px;
+  min-height: 46px;
+  margin-bottom: 4px;
+}
+.lied-noten-kopf .lied-seiten {
+  margin: 0;
+  gap: 2px;
+  justify-content: flex-start;
+}
+.lied-noten-kopf .lied-groesse {
+  margin-left: auto;
+}
+.lied-seiten .knopf,
+.lied-groesse .knopf {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.35rem;
+}
+.lied-seiten-text {
+  min-width: 0;
+  padding: 0 8px;
+  font-size: 0.95rem;
+}
+.lied-noten-hinweis {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  color: var(--tinte-3);
+}
+@media (max-width: 699px) {
+  .lied-groesse-text {
+    display: none;
+  }
+  /* Kein Streifen über der Lied-Seite: oben gleich Rückweg und Titel */
+  .lied-seite::before {
+    display: none;
+  }
+  .lied-seite h1 {
+    font-size: 1.6rem;
+  }
+  .lied-seite .seiten-kopf {
+    margin-bottom: 6px;
+  }
+  .lied-seite .unterzeile {
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 639px) {
+  /* Abspielleiste flacher: der Fortschritt als Linie ganz oben, darunter eine Zeile Text und die Knöpfe */
+  .lied-leiste {
+    gap: 4px;
+    padding-top: 0;
+  }
+  .lied-leiste .lied-fortschritt {
+    order: -1;
+    height: 4px;
+    margin: 0 -12px 4px;
+    border-radius: 0;
+  }
+  .lied-leiste-oben {
+    flex-wrap: nowrap;
+    align-items: center;
+    min-height: 30px;
+  }
+  .lied-art-knopf {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 30px;
+    align-items: center;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .lied-art-knopf > * {
+    flex: none;
+  }
+  .lied-leiste .sb-status {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 0.82rem;
+  }
+  .lied-leiste-knoepfe > .knopf,
+  .lied-tempo .knopf.klein {
+    min-height: 46px;
+  }
+  .lied-seite.mit-leiste {
+    padding-bottom: 118px;
+  }
+}
+@media (max-width: 419px) {
+  /* Schmal: „Du hörst:“ weglassen, der Name der Art reicht */
+  .lied-du-hoerst {
+    display: none;
+  }
+}
+
+/* ---------- Übungen in „Besser singen“ auf Handy und Tablet (10.12.2026, Claudes Wahl) ----------
+   Start, Stopp und Tempo stehen fest unten wie die Abspielleiste der Chorlieder; man liest die Anleitung und
+   kann jederzeit starten oder aufhören, ohne zu scrollen. Dafür sind die Reiter dort ausgeblendet, oben bleibt der Rückweg. */
+@media (max-width: 999px) {
+  body:has(.sb-steuerung) .reiter {
+    display: none;
+  }
+  body:has(.sb-steuerung) #inhalt {
+    padding-bottom: calc(132px + env(safe-area-inset-bottom));
+  }
+  .sb-steuerung {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    margin: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'status status' 'knoepfe tempo';
+    align-items: center;
+    gap: 4px 10px;
+    padding: 8px max(12px, calc(50% - 320px)) calc(10px + env(safe-area-inset-bottom));
+    background: var(--blatt);
+    border-top: 1px solid var(--linie);
+    box-shadow: 0 -4px 16px rgba(38, 43, 30, 0.08);
+  }
+  .sb-steuerung .sb-status {
+    grid-area: status;
+    min-height: 1.3em;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sb-steuerung .sb-status:empty::before {
+    content: 'Tippe auf „Start“.';
+  }
+  .sb-steuerung .sb-knoepfe {
+    grid-area: knoepfe;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .sb-steuerung .sb-knoepfe .knopf {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 10px;
+  }
+  .sb-steuerung .sb-tempo {
+    grid-area: tempo;
+    gap: 4px;
+  }
+  .sb-steuerung .sb-tempo .knopf.klein {
+    min-height: 48px;
+    border-radius: 50%;
+    padding: 0;
+    font-size: 1.2rem;
+  }
+  .sb-steuerung .sb-tempo-wert {
+    min-width: 4.6em;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  /* Ohne Tempo (Anfangston) füllen die Knöpfe die Zeile */
+  .sb-steuerung:not(:has(.sb-tempo)) .sb-knoepfe {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Anmeldung: eine Karte mit Umschalter und Formular (10.12.2026, Claudes Wahl) ---------- */
+.anmelde-karte {
+  max-width: 30em;
+  margin-top: 18px;
+  padding: 14px 18px 16px;
+  border: var(--rand);
+  border-radius: var(--rad);
+  background: var(--blatt);
+  box-shadow: var(--schatten);
+}
+.umschalter-breit {
+  display: flex;
+  margin-bottom: 10px;
+}
+.umschalter-breit .umschalter-teil {
+  flex: 1;
+  justify-content: center;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+.umschalter-breit .umschalter-teil[aria-current='page'] {
+  background: var(--blatt);
+}
+.anmelde-karte .unterzeile {
+  margin: 0 0 4px;
+}
+.anmelde-karte .formular {
+  max-width: none;
+}
+.anmelde-karte .anmelde-fuss {
+  margin: 12px 0 0;
+  text-align: center;
+}
+.seite-anmeldung .start-text {
+  margin-bottom: 0;
+}
+@media (max-width: 699px) {
+  .seite-anmeldung .start-titel {
+    font-size: 2.3rem;
+  }
+  .seite-anmeldung .start-text {
+    font-size: 1.05rem;
+  }
+  .anmelde-karte {
+    margin-left: -6px;
+    margin-right: -6px;
+    padding: 12px 14px 14px;
+  }
+}
+.anmelde-karte .formular-fehler:empty {
+  display: none;
+}
+.anmelde-karte .knopf.haupt {
+  margin-top: 6px;
+}
+
+/* ---------- Ergebnis einer Runde auf dem Handy (10.12.2026, Claudes Wahl) ----------
+   Die Knöpfe bleiben unten am Rand stehen, auch wenn Fundstücke oder das Beet sie sonst unter den Rand schieben.
+   Hauptknopf über die ganze Breite, „Nochmal“ und „Zum Weg“ darunter nebeneinander. */
+@media (max-width: 699px) {
+  .ergebnis {
+    padding-top: 28px;
+  }
+  .ergebnis-zahl {
+    font-size: 2.6rem;
+  }
+  .ergebnis > .knopfspalte {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 10px;
+    max-width: none;
+    margin: 0 -18px;
+    padding: 22px 18px calc(10px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--papier) 78%, rgba(238, 240, 229, 0));
+  }
+  .ergebnis > .knopfspalte .knopf.haupt {
+    grid-column: 1 / -1;
+    box-shadow: 0 6px 18px rgba(38, 43, 30, 0.18);
+  }
+  .ergebnis > .knopfspalte .knopf.haupt + .knopf.text {
+    grid-column: 1 / -1;
+  }
+  .ergebnis > .knopfspalte .knopf.text {
+    min-height: 48px;
+  }
+}

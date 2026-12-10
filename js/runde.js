@@ -412,7 +412,7 @@ export function starteRunde(wurzel, opt) {
               h('div', {}, h('strong', {}, n.fund.anzahl > 1 ? `${n.fund.name}, jetzt ${n.fund.anzahl === 2 ? 'zweimal' : 'dreimal'} im Regal` : n.fund.name), h('span', {}, n.stufe.text))
             )
           ),
-          h('p', { class: 'abzeichen-wo' }, neu.length === 1 ? 'Du findest es unter „Ich“ in der Gartenscheune.' : 'Du findest sie unter „Ich“ in der Gartenscheune.')
+          h('p', { class: 'abzeichen-wo' }, neu.length === 1 ? 'Du findest es unter „Ich“ bei den Fundstücken.' : 'Du findest sie unter „Ich“ bei den Fundstücken.')
         )
       : null;
 

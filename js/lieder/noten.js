@@ -94,7 +94,15 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0 } = {})
   const seitenText = h('span', { class: 'lied-seiten-text', 'aria-live': 'polite' });
   const blaettern = h('div', { class: 'lied-seiten', hidden: true }, zurueck, seitenText, vor);
   const hinweis = h('p', { class: 'lied-noten-hinweis', hidden: true }, 'Tippe in die Noten, um dort zu starten.');
-  const el = h('section', { class: 'lied-noten', 'aria-label': titel }, h('div', { class: 'lied-noten-kopf' }, h('h2', {}, 'Noten'), steuerung), blaettern, hinweis, blaetter, status);
+  // Blättern und Größe in einer Zeile über den Noten (10.12.2026, Claudes Wahl), damit die Noten weiter oben beginnen
+  const el = h(
+    'section',
+    { class: 'lied-noten', 'aria-label': titel },
+    h('div', { class: 'lied-noten-kopf' }, h('h2', { class: 'sr' }, 'Noten'), blaettern, steuerung),
+    hinweis,
+    blaetter,
+    status
+  );
 
   let ladeAufgabe = null;
   let pdf = null;
