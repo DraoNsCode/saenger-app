@@ -8,7 +8,8 @@ Eine Lern-App für die Sängerinnen und Sänger des Gemeindechors: Noten lesen, 
 - [GEZIELT-UEBEN.md](GEZIELT-UEBEN.md): Vorschlag für das gezielte Üben und die Verbindung zum Garten (Baustein J)
 - [UEBEN.md](UEBEN.md): Vorschlag für den Inhalt des Übe-Teils: Stimmbildung, Chorlieder üben (Baustein D)
 - [OPTIK.md](OPTIK.md): Vorschlag für die Optik in Worten (Phase 3): Neubewertung der Methode, der Garten als Ganzes
-- [GARTEN-NEUSTART.md](GARTEN-NEUSTART.md): Vorschlag für den Prozess, mit dem der Garten neu entsteht (10.12.2026)
+- [GARTEN-NEUSTART.md](GARTEN-NEUSTART.md): Vorschlag für den Prozess, mit dem der Garten neu entsteht (10.12.2026), mit Protokoll
+- [GARTEN-IDEOGRAM.md](GARTEN-IDEOGRAM.md): Anleitung für Daniels Versuche mit Ideogram (11.12.2026)
 - [inhalt/stimmbildung.md](inhalt/stimmbildung.md): Vorschlag für die Texte der Stimmbildung: 18 Übungen, 7 Erklärungen, 2 Abläufe (Baustein D)
 - [CLAUDE.md](CLAUDE.md): Hinweise für Arbeitssitzungen
 - [Skill `garten-grafik`](.claude/skills/garten-grafik/SKILL.md): Stand, Werkzeuge und Erfahrungen zur Gartengrafik (Baustein B)
@@ -18,7 +19,7 @@ Eine Lern-App für die Sängerinnen und Sänger des Gemeindechors: Noten lesen, 
 
 Der Stand steht nur hier. CLAUDE.md verweist darauf.
 
-**Garten (10.12.2026):** Daniel lässt den Garten neu aufrollen. Claudes Vorschlag für den Prozess steht in [GARTEN-NEUSTART.md](GARTEN-NEUSTART.md) und wartet auf Daniels Antwort. Bis Schritt 7 dort bleibt der Garten in der App, wie er ist. Was unten zum Garten steht, beschreibt diesen alten Stand.
+**Garten (11.12.2026):** Daniel lässt den Garten neu aufrollen, nach dem Prozess in [GARTEN-NEUSTART.md](GARTEN-NEUSTART.md) (Protokoll in Abschnitt 8). Die Probe „Gartenräume auf Papier“ (`garten/neu/`) fand Daniel unpassend (Fluchtpunkt je Raum) und entzerrt zu statisch. Als Nächstes probiert Daniel Ideogram, Anleitung in [GARTEN-IDEOGRAM.md](GARTEN-IDEOGRAM.md). Bis Schritt 7 bleibt der Garten in der App, wie er ist. Was unten zum Garten steht, beschreibt diesen alten Stand.
 
 **Nächster Schritt (08.12.2026):** Daniel sieht sich [NACHTARBEIT.md](NACHTARBEIT.md) an: was in der Nacht vom 07. auf den 08.12.2026 dazukam (alles auf `main`, also live) und was die unabhängige Bewertung ergab. Danach prüft Daniel, was als „Claudes Wahl“ in ENTSCHEIDUNGEN.md steht, den ganzen Garten auf dem Handy und einem iPhone, den Klang der neuen Übungen (siehe NACHTARBEIT.md) und die vier Lieder „in Arbeit“ (D 14, D 71, D 77, R 45): klingen sie wie im Chor? Passt ein Lied, `geprueft` setzen. Dazu den mitlaufenden Takt auf dem Handy ausprobieren (siehe unten, 08.12.2026).
 

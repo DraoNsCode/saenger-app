@@ -1,0 +1,317 @@
+{
+ "_hinweis": "Garten-Neustart (Vorschlag von Claude, 11.12.2026): Gartenräume auf Papier, von unten (Etappe 1) nach oben (Kapelle). Jeder Raum ist ein Bild von Z-Image-Turbo (Space mcp-tools/Z-Image-Turbo, 1024x1536, 8 Schritte, Seed 42, Eingabe unter eingabe), Rohbild in roh/<id>.webp. raum.py macht das Papier durchsichtig, rechnet den Fluchtpunkt heraus und verlängert den Weg; Ergebnis in bilder/<id>.webp. hinten und vorn: Boden am hinteren und vorderen Tor im Rohbild (bei der Kapelle die Tür). papierPunkte: eingeschlossenes Papier (in Toröffnungen), das durchsichtig werden soll. bild: Größe und Lage der Tore im fertigen Bild (schreibt raum.py). bilder/ liegt nicht im Repository (wird mit raum.py neu gebaut). Stand 11.12.2026: Daniel findet die Räume als Kästen zu statisch, das Konzept ist zurückgestellt.",
+ "raeume": [
+  {
+   "id": "obstwiese",
+   "thema": "notenbild",
+   "ort": "Obstwiese im Frühling",
+   "hinten": [
+    504,
+    395
+   ],
+   "vorn": [
+    507,
+    1250
+   ],
+   "papierPunkte": [
+    [
+     504,
+     345
+    ]
+   ],
+   "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, warm natural colors, simplified shapes, no outlines. One long narrow enclosed monastery orchard flower garden in spring, seen from high above at a 45 degree angle, shown as a complete miniature diorama isolated on a plain flat light cream paper background with nothing else around it. The garden is a long rectangle, three times as long as it is wide, seen straight from its short front side, and it stretches from near the bottom of the picture to near the top. A low dry-stone wall encloses it on all four sides, with a small apple tree in white blossom inside each of the four corners. There is an open gateway exactly in the middle of the short front wall at the bottom and another open gateway exactly in the middle of the short back wall at the top. A wide sandy footpath of even width runs from the front gateway in gentle S-curves up to the back gateway and continues a short way beyond the front gateway onto the paper. Along the path, alternating left and right, seven small rectangular raised wooden beds full of spring flowers, all the same size, with short green grass between them: red tulips, yellow daffodils, blue hyacinths, white narcissus, purple crocuses, pink tulips, forget-me-nots. Seen from far away, everything small and to scale. No people, no animals, no text.",
+   "bild": {
+    "groesse": [
+     1024,
+     1644
+    ],
+    "vorn": 1294,
+    "hinten": 290.6
+   }
+  },
+  {
+   "id": "gemuesegarten",
+   "thema": "schlag-takt",
+   "ort": "Gemüsegarten",
+   "hinten": [
+    510,
+    358
+   ],
+   "vorn": [
+    506,
+    1280
+   ],
+   "papierPunkte": [],
+   "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, warm natural colors, simplified shapes, no outlines. One long narrow enclosed monastery vegetable garden, lush in early summer, seen from high above at a 45 degree angle, shown as a complete miniature diorama isolated on a plain flat light cream paper background with nothing else around it. The garden is a long rectangle, three times as long as it is wide, seen straight from its short front side, and it stretches from near the bottom of the picture to near the top. A low woven willow fence encloses it on all four sides. There is an open wooden gate exactly in the middle of the short front fence at the bottom and another open wooden gate exactly in the middle of the short back fence at the top. A wide brown earth footpath of even width runs from the front gate in gentle S-curves up to the back gate. Along the path, alternating left and right, seven small rectangular raised wooden beds full of vegetables, all the same size, with short green grass between them: cabbages, carrots, lettuce, bean poles, pumpkins, onions, peas. Seen from far away, everything small and to scale. No trees, no people, no animals, no text.",
+   "bild": {
+    "groesse": [
+     1024,
+     1607
+    ],
+    "vorn": 1257,
+    "hinten": 180.3
+   }
+  },
+  {
+   "id": "kraeutergarten",
+   "thema": "notennamen",
+   "ort": "Kräutergarten",
+   "hinten": [
+    450,
+    360
+   ],
+   "vorn": [
+    521,
+    1255
+   ],
+   "papierPunkte": [
+    [
+     450,
+     300
+    ]
+   ],
+   "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, warm natural colors, simplified shapes, no outlines. One long narrow enclosed monastery herb garden, blooming in summer, seen from high above at a 45 degree angle, shown as a complete miniature diorama isolated on a plain flat light cream paper background with nothing else around it. The garden is a long rectangle, three times as long as it is wide, seen straight from its short front side, and it stretches from near the bottom of the picture to near the top. A low wall of warm red bricks encloses it on all four sides. There is an open gateway exactly in the middle of the short front wall at the bottom and another open gateway exactly in the middle of the short back wall at the top. A wide light grey gravel footpath of even width runs from the front gateway in gentle S-curves up to the back gateway and continues a short way beyond the front gateway onto the paper. Along the path, alternating left and right, seven small rectangular beds edged with low clipped boxwood, full of blooming herbs, all the same size, with short green grass between them: lavender, sage, chamomile, marigolds, borage, lemon balm, chives. Seen from far away, everything small and to scale. No trees, no people, no animals, no text.",
+   "bild": {
+    "groesse": [
+     1024,
+     1735
+    ],
+    "vorn": 1385,
+    "hinten": 250.9
+   }
+  },
+  {
+   "id": "beerengarten",
+   "thema": "achtel",
+   "ort": "Beerengarten",
+   "hinten": [
+    512,
+    340
+   ],
+   "vorn": [
+    507,
+    1300
+   ],
+   "papierPunkte": [],
+   "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, warm natural colors, simplified shapes, no outlines. One long narrow enclosed monastery berry garden in early summer, seen from high above at a 45 degree angle, shown as a complete miniature diorama isolated on a plain flat light cream paper background with nothing else around it. The garden is a long rectangle, three times as long as it is wide, seen straight from its short front side, and it stretches from near the bottom of the picture to near the top. A low white wooden picket fence encloses it on all four sides. There is an open white wooden gate exactly in the middle of the short front fence at the bottom and another open white wooden gate exactly in the middle of the short back fence at the top. A wide sandy footpath of even width runs from the front gate in gentle S-curves up to the back gate and continues a short way beyond the front gate onto the paper. Along the path, alternating left and right, seven small rectangular raised wooden beds full of ripe berries, all the same size, with short green grass between them: strawberries, red currant bushes, gooseberries, raspberry canes, blueberry bushes, blackberries, white currants. Seen from far away, everything small and to scale. No trees, no people, no animals, no text.",
+   "bild": {
+    "groesse": [
+     1024,
+     1795
+    ],
+    "vorn": 1445,
+    "hinten": 192.3
+   }
+  },
+  {
+   "id": "bienengarten",
+   "thema": "ziffern",
+   "ort": "Bienengarten",
+   "hinten": [
+    512,
+    368
+   ],
+   "vorn": [
+    519,
+    1272
+   ],
+   "papierPunkte": [
+    [
+     512,
+     300
+    ]
+   ],
+   "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, warm natural colors, simplified shapes, no outlines. One long narrow enclosed monastery bee garden in high summer, seen from high above at a 45 degree angle, shown as a complete miniature diorama isolated on a plain flat light cream paper background with nothing else around it. The garden is a long rectangle, three times as long as it is wide, seen straight from its short front side, and it stretches from near the bottom of the picture to near the top. A low wall of pale yellow sandstone encloses it on all four sides, with a few round straw beehive skeps standing inside along the side walls. There is an open gateway exactly in the middle of the short front wall at the bottom and another open gateway exactly in the middle of the short back wall at the top. A wide sandy footpath of even width runs from the front gateway in gentle S-curves up to the back gateway and continues a short way beyond the front gateway onto the paper. Along the path, alternating left and right, seven small rectangular raised wooden beds full of flowers for bees, all the same size, with short green grass between them: sunflowers, blue cornflowers, red poppies, purple phacelia, white clover, yellow coneflowers, blue borage. Seen from far away, everything small and to scale. No trees, no people, no animals, no text.",
+   "bild": {
+    "groesse": [
+     1024,
+     1688
+    ],
+    "vorn": 1338,
+    "hinten": 233.2
+   }
+  },
+  {
+   "id": "rosengarten",
+   "thema": "zeichen",
+   "ort": "Rosengarten",
+   "hinten": [
+    486,
+    429
+   ],
+   "vorn": [
+    514,
+    1270
+   ],
+   "papierPunkte": [
+    [
+     486,
+     330
+    ]
+   ],
+   "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, warm natural colors, simplified shapes, no outlines. One long narrow enclosed monastery rose garden in summer, seen from high above at a 45 degree angle, shown as a complete miniature diorama isolated on a plain flat light cream paper background with nothing else around it. The garden is a long rectangle, three times as long as it is wide, seen straight from its short front side, and it stretches from near the bottom of the picture to near the top. A low wooden trellis fence covered with climbing pink roses encloses it on all four sides. There is an open rose arch exactly in the middle of the short front fence at the bottom and another open rose arch exactly in the middle of the short back fence at the top. A wide pale gravel footpath of even width runs from the front arch in gentle S-curves up to the back arch and continues a short way beyond the front arch onto the paper. Along the path, alternating left and right, seven small rectangular raised wooden beds full of roses in bloom, all the same size, with short green grass between them: red roses, pink roses, white roses, yellow roses, apricot roses, deep crimson roses, lilac roses. Seen from far away, everything small and to scale. No trees, no people, no animals, no text.",
+   "bild": {
+    "groesse": [
+     1024,
+     1789
+    ],
+    "vorn": 1439,
+    "hinten": 411.8
+   }
+  },
+  {
+   "id": "wassergarten",
+   "thema": "intervalle",
+   "ort": "Wassergarten",
+   "hinten": [
+    527,
+    352
+   ],
+   "vorn": [
+    512,
+    1235
+   ],
+   "papierPunkte": [
+    [
+     527,
+     290
+    ]
+   ],
+   "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, warm natural colors, simplified shapes, no outlines. One long narrow enclosed monastery water garden in summer, seen from high above at a 45 degree angle, shown as a complete miniature diorama isolated on a plain flat light cream paper background with nothing else around it. The garden is a long rectangle, three times as long as it is wide, seen straight from its short front side, and it stretches from near the bottom of the picture to near the top. A low wall of grey fieldstone with small ferns encloses it on all four sides. There is an open stone gateway exactly in the middle of the short front wall at the bottom and another open stone gateway exactly in the middle of the short back wall at the top. A wide flat grey flagstones footpath of even width runs from the front gateway in gentle S-curves up to the back gateway and continues a short way beyond the front gateway onto the paper. Along the path, alternating left and right, seven small rectangular stone-rimmed ponds with clear blue water, all the same size, with short green grass between them, each pond with different water plants: white water lilies, pink water lilies, blue irises, yellow irises, reeds and cattails, round lotus leaves, marsh marigolds. Seen from far away, everything small and to scale. No trees, no people, no animals, no text.",
+   "bild": {
+    "groesse": [
+     1024,
+     1681
+    ],
+    "vorn": 1331,
+    "hinten": 281.5
+   }
+  },
+  {
+   "id": "sommerblumen",
+   "thema": "punktierung",
+   "ort": "Sommerblumengarten",
+   "hinten": [
+    496,
+    420
+   ],
+   "vorn": [
+    519,
+    1320
+   ],
+   "papierPunkte": [],
+   "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, warm natural colors, simplified shapes, no outlines. One long narrow enclosed monastery cottage flower garden in late summer, seen from high above at a 45 degree angle, shown as a complete miniature diorama isolated on a plain flat light cream paper background with nothing else around it. The garden is a long rectangle, three times as long as it is wide, seen straight from its short front side, and it stretches from near the bottom of the picture to near the top. A low rustic split-rail wooden fence encloses it on all four sides. There is an open wooden gate exactly in the middle of the short front fence at the bottom and another open wooden gate exactly in the middle of the short back fence at the top. A wide sandy footpath of even width runs from the front gate in gentle S-curves up to the back gate and continues a short way beyond the front gate onto the paper. Along the path, alternating left and right, seven small rectangular raised wooden beds full of summer flowers, all the same size, with short green grass between them: orange dahlias, pink zinnias, white cosmos, red snapdragons, purple sweet peas on small twig trellises, yellow marigolds, magenta gladioli. Seen from far away, everything small and to scale. No trees, no people, no animals, no text.",
+   "bild": {
+    "groesse": [
+     1024,
+     1669
+    ],
+    "vorn": 1319,
+    "hinten": 270.5
+   }
+  },
+  {
+   "id": "kreuzgang",
+   "thema": "zusammenklang",
+   "ort": "Kreuzgang",
+   "hinten": [
+    506,
+    484
+   ],
+   "vorn": [
+    512,
+    1290
+   ],
+   "papierPunkte": [],
+   "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, warm natural colors, simplified shapes, no outlines. One long narrow enclosed monastery cloister garden in late summer, seen from high above at a 45 degree angle, shown as a complete miniature diorama isolated on a plain flat light cream paper background with nothing else around it. The garden is a long rectangle, three times as long as it is wide, seen straight from its short front side, and it stretches from near the bottom of the picture to near the top. A low arcade of pale stone with small round arches and a narrow red tiled roof encloses it on all four sides. There is an open arched passage exactly in the middle of the short front arcade at the bottom and another open arched passage exactly in the middle of the short back arcade at the top. A wide pale stone paving footpath of even width runs from the front passage in gentle S-curves up to the back passage and continues a short way beyond the front passage onto the paper. Along the path, alternating left and right, seven small rectangular beds edged with low clipped boxwood, full of flowers, all the same size, with short green grass between them: white lilies, blue irises, pink roses, purple lavender, white daisies, red peonies, blue delphiniums. A small round stone well in the middle. Seen from far away, everything small and to scale. No trees, no people, no animals, no text.",
+   "bild": {
+    "groesse": [
+     1024,
+     1567
+    ],
+    "vorn": 1217,
+    "hinten": 303.6
+   }
+  },
+  {
+   "id": "herbstgarten",
+   "thema": "tonarten",
+   "ort": "Herbstgarten",
+   "hinten": [
+    506,
+    433
+   ],
+   "vorn": [
+    506,
+    1247
+   ],
+   "papierPunkte": [
+    [
+     506,
+     330
+    ]
+   ],
+   "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, warm natural colors, simplified shapes, no outlines. One long narrow enclosed monastery autumn garden in golden October light, seen from high above at a 45 degree angle, shown as a complete miniature diorama isolated on a plain flat light cream paper background with nothing else around it. The garden is a long rectangle, three times as long as it is wide, seen straight from its short front side, and it stretches from near the bottom of the picture to near the top. A low dry-stone wall overgrown with red autumn Virginia creeper encloses it on all four sides. There is an open gateway exactly in the middle of the short front wall at the bottom and another open gateway exactly in the middle of the short back wall at the top. A wide sandy footpath of even width runs from the front gateway in gentle S-curves up to the back gateway and continues a short way beyond the front gateway onto the paper. Along the path, alternating left and right, seven small rectangular raised wooden beds full of autumn plants, all the same size, with short green grass between them: orange pumpkins and squashes, purple asters, golden chrysanthemums, pink sedum, purple ornamental kale, orange lantern physalis, yellow rudbeckia. Seen from far away, everything small and to scale. No trees, no people, no animals, no text.",
+   "bild": {
+    "groesse": [
+     1024,
+     1539
+    ],
+    "vorn": 1189,
+    "hinten": 275.9
+   }
+  },
+  {
+   "id": "weinberg",
+   "thema": "rhythmus-fein",
+   "ort": "Weinberg",
+   "hinten": [
+    519,
+    395
+   ],
+   "vorn": [
+    512,
+    1295
+   ],
+   "papierPunkte": [
+    [
+     519,
+     320
+    ]
+   ],
+   "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, warm natural colors, simplified shapes, no outlines. One long narrow enclosed small monastery monastery vineyard at harvest time in golden autumn light, seen from high above at a 45 degree angle, shown as a complete miniature diorama isolated on a plain flat light cream paper background with nothing else around it. The garden is a long rectangle, three times as long as it is wide, seen straight from its short front side, and it stretches from near the bottom of the picture to near the top. A low wall of warm golden stone encloses it on all four sides. There is an open gateway exactly in the middle of the short front wall at the bottom and another open gateway exactly in the middle of the short back wall at the top. A wide sandy footpath of even width runs from the front gateway in gentle S-curves up to the back gateway and continues a short way beyond the front gateway onto the paper. Along the path, alternating left and right, seven short rows of grapevines on low wooden posts, all the same size, heavy with bunches of purple and green grapes, the vine leaves turning yellow and red, with short grass between the rows, and a few wicker baskets of grapes beside the path. Seen from far away, everything small and to scale. No trees, no buildings, no people, no animals, no text.",
+   "bild": {
+    "groesse": [
+     1024,
+     1775
+    ],
+    "vorn": 1425,
+    "hinten": 291.4
+   }
+  },
+  {
+   "id": "kapelle",
+   "thema": null,
+   "ort": "Die Kapelle",
+   "ziel": true,
+   "hinten": [
+    517,
+    560
+   ],
+   "vorn": [
+    514,
+    1278
+   ],
+   "papierPunkte": [],
+   "eingabe": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, warm natural colors, simplified shapes, no outlines. One long narrow enclosed monastery chapel garden in warm late afternoon light, seen from high above at a 45 degree angle, shown as a complete miniature diorama isolated on a plain flat light cream paper background with nothing else around it. The garden is a long rectangle, three times as long as it is wide, seen straight from its short front side, and it stretches from near the bottom of the picture to near the top. A low dry-stone wall encloses it on all four sides. There is an open gateway exactly in the middle of the short front wall at the bottom. At the back end of the garden, filling its whole width, stands a small white chapel with a red tiled roof and a small bell tower, its arched wooden door open and facing the path. A wide sandy footpath of even width runs from the front gateway straight up to the chapel door and continues a short way beyond the front gateway onto the paper. Along the path, alternating left and right, small beds of white lilies and roses with a wooden bench, and short green grass with wildflowers. Seen from far away, everything small and to scale. No people, no animals, no text.",
+   "bild": {
+    "groesse": [
+     1024,
+     1788
+    ],
+    "vorn": 1438,
+    "hinten": 621.7
+   }
+  }
+ ]
+}

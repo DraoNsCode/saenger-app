@@ -183,3 +183,14 @@ Zwei Konzepte wurden gleich als Bildprobe gebaut, weil die Technik über die Mac
 3. Frisch und jung entstehen als Bearbeitung desselben Musters mit kahlen oder jungen Beeten. Übernommen wird nur die Zone des Beets. Der Papiergrund wird durchsichtig gemacht.
 
 Zusätzliche Punkte im Prüfmaßstab für B: Jeder Raum ist ganz zu sehen; vom Bildrand ist nichts zu sehen; die Tore liegen in allen Räumen an derselben Stelle (höchstens 2 % der Breite versetzt); Einfassung und Beete sind in allen Räumen gleich groß; die Räume unterscheiden sich deutlich in Einfassung, Pflanzen und Farben.
+
+### Schritt 4: Probe zweier Bereiche (11.12.2026, nachts)
+
+- **Räume aus der Vorlage:** Qwen-Image-Edit hält den Grundriss des Musterraums genau, malt aber glatter und digitaler. Z-Image mit derselben Eingabe und demselben Seed malt Räume mit fast gleichem Umriss (Tore an derselben Stelle, Abweichung unter 2 % der Breite) und im Gouache-Stil. Alle zwölf Räume entstanden so (`garten/neu/roh/`, Eingaben in `garten/neu/raeume.json`).
+- **Daniel zur Probe mit drei Räumen untereinander:** „Die Räume untereinander passen doch gar nicht. Wenn man das in Fluchtperspektive machen will, müssten nachfolgende Räume immer kleiner werden, um die selbe Breite zu vermitteln.“ Jeder Raum wird nach hinten schmaler, der nächste fängt wieder breit an.
+- **Daniel:** „Oder man setzt es halt anders um, also bspw. nicht als ganzes Bild.“
+- Proben dazu: Z-Image malt auch mit „no perspective“ oder „von direkt oben“ mit Fluchtpunkt. Einzeln gemalte Teile auf weißem Grund werden glatte Clipart (Hochbeet mit Kohl), eine Sandfläche sperrt der Filter. Herausrechnen geht: `garten/neu/raum.py` vergrößert jede Bildzeile, bis die Seitenmauern parallel stehen (hinten bis 1,8-fach). Danach sind Breite, Weg und Beete in allen Räumen gleich groß.
+- **Daniel zur entzerrten Probe:** „Das sieht mit den Kästen aber schon sehr statisch aus jetzt.“
+- **Daniel:** „Ich möchte auch mal versuchen, das ganze mit Ideogram zu machen. Dazu müsstest du mich aber einmal anleiten.“ Anleitung: [GARTEN-IDEOGRAM.md](GARTEN-IDEOGRAM.md). Ideogram erlaubt Bilder bis zum Seitenverhältnis 1:6 und kann im Editor verlängern (Extend). Damit wäre ein langer Garten aus einem Bild denkbar.
+
+Stand: Konzept B (Räume als Kästen) ist nach Daniels Urteil zu statisch. Weiter mit Daniels Ideogram-Versuchen.
