@@ -133,6 +133,8 @@ Ergebnis in `garten/buehne/obstwiese/`, Eingaben in `garten/entwurf/entwurf.json
 
 **Dateigröße:** Ein Bereich hat heute etwa 4 bis 5 MB. Vor dem Einbau die Ebenen auf ihre Zonen zuschneiden, damit nicht je Beet ein ganzes Bild geladen wird.
 
+**Grundregel (11.12.2026, nach Daniels Kritik):** Nie Stücke einzeln von der KI malen lassen und dann zusammensetzen, auch nicht mit übermalter Naht oder mit dem Rand des vorigen Stücks als Vorlage. Die KI wählt bei jedem Stück Maßstab und Winkel neu (Wege doppelt so breit, Beete größer). Das scheiterte an den alten Bereichen, an den Gartenräumen und an Ideogram-Ausschnitten. Gleich groß und gleich gesehen ist nur, was in einem Bild entsteht oder was eine vom Code gezeichnete Vorlage festlegt. Einzelheiten: GARTEN-NEUSTART.md, Abschnitt 8, Schritt 4.
+
 **Fallen:** Kleine Früchte und junge Pflanzen sieht man auf dem Handy nicht. Eine Leiste am Rand und Namensschilder verdecken Beete. Üppiges von Anfang an macht einen frischen Bereich fertig. Viele Formen in der Seite bremsen, ein zusammengesetztes Bild läuft flüssig. Das Bild ist Schmuck: Namen und Tippflächen (mindestens 44 Pixel) sind HTML darüber.
 
 **Nicht geprüft:** echte Handys, Safari, Firefox.

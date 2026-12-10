@@ -194,3 +194,17 @@ Zusätzliche Punkte im Prüfmaßstab für B: Jeder Raum ist ganz zu sehen; vom B
 - **Daniel:** „Ich möchte auch mal versuchen, das ganze mit Ideogram zu machen. Dazu müsstest du mich aber einmal anleiten.“ Anleitung: [GARTEN-IDEOGRAM.md](GARTEN-IDEOGRAM.md). Ideogram erlaubt Bilder bis zum Seitenverhältnis 1:6 und kann im Editor verlängern (Extend). Damit wäre ein langer Garten aus einem Bild denkbar.
 
 Stand: Konzept B (Räume als Kästen) ist nach Daniels Urteil zu statisch. Weiter mit Daniels Ideogram-Versuchen.
+
+### Schritt 4, Fortsetzung: Ideogram 4 über Hugging Face (11.12.2026)
+
+Daniel fand das offene Modell Ideogram 4 (github.com/ideogram-oss/ideogram4, Modell nur nichtkommerziell). Es läuft nicht auf seinem PC, aber über den Hugging-Face-Space `RioShiina/ImageGen` (Werkzeuge `ImageGen_run` und `ImageGen_get_task_status`, Modell `ideogram-ai/ideogram-4`, Eingabe als JSON-Beschreibung mit `bbox` je Element). Bilder und Masken liegen in `garten/neu/ideogram/hf/`.
+
+- **Ganzer Garten in einem Bild (512 × 2048):** Ein Blickwinkel, oben so groß wie unten, kein Fluchtpunkt, Gouache. Ohne Vorgabe läuft der Weg gerade und Querwege bilden wieder Kästen (`v1-a`). Mit Teilstücken des Weges als `bbox`, abwechselnd links und rechts, schwingt er in lebendigen Kurven, die Beete liegen in den Bögen (`v1-b`, bisher das beste Bild). Ideogram 4.6 malt glatter und gleichförmiger (`v1-c`). Grenze: In der App hätte so jeder Bereich nur etwa 130 Pixel Höhe, zu wenig für sechs Stationen.
+- **Ausschnitte mit zwei Bereichen (768 × 1536):** in Handygröße gut lesbar (`v2-b`). Personen und Tiere malt das Modell trotz „no people, no animals“ manchmal hinein.
+- **Ein Beet kahl machen (Maske):** klappt sauber, der Rest bleibt gleich (`beet-kahl-vergleich`). Das wäre der Weg für frisch, jung und voll.
+- **Getrennt gemalte Stücke verbinden: gescheitert, wie alle Versuche davor.** Verlängern über den Space ergibt eine harte Kante mit Querweg. Zwei Ausschnitte untereinander haben verschiedene Wegbreiten (etwa doppelt) und Beetgrößen. Die Naht zu übermalen ändert daran nichts. Weitermalen mit dem oberen Rand des vorigen Bilds als Vorlage verbindet den Weg, aber direkt darüber ist er wieder doppelt so breit, und eine Farbkante bleibt (`weiter-naht`).
+- **Daniel dazu:** „Was bringt es denn, den Schnitt zu übermalen, wenn das ganze zweite Bild einen anderen Winkel und andere Maßstäbe hat??“ und „Warum versuchst du es dann immer und immer wieder??“
+
+**Lehre (Claude):** Jedes Verfahren, bei dem die KI Stücke einzeln malt, lässt sie bei jedem Stück Maßstab und Winkel neu wählen. Das galt für die alten Bereiche, die Räume, die Ausschnitte und das Weitermalen. Nicht noch einmal versuchen. Gleich groß und gleich gesehen ist nur, was in einem einzigen Bild entsteht oder was eine vom Code gezeichnete Vorlage festlegt, die die KI nur ausmalt (Konzept A, dort flach und digital).
+
+Stand: Offen ist, wie der Garten aus einem Bild entsteht, obwohl ein Bild höchstens 2048 Pixel lang ist. Das entscheidet Daniel (siehe Gespräch vom 11.12.2026).
