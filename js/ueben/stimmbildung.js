@@ -990,10 +990,9 @@ export const ERKLAERUNGEN = [
 
 // Abläufe (Daniel, 27.11.2026: Beide soll es geben). Aufbau: Vorschlag von Claude.
 // Je Schritt wählt die App reihum eine der Möglichkeiten (wahl), von Mal zu Mal die nächste.
-// Der Strohhalm kommt in den Abläufen nicht vor, seit die Frage danach aus den Einstellungen weg ist (Daniel, 10.12.2026,
-// ENTSCHEIDUNGEN.md „Kein Trinkhalm in den Einstellungen“). Die Übung „Singen durch den Strohhalm“ bleibt in der Liste.
-// In „Nach dem Singen“ steht an seiner Stelle das Lippenflattern „Gleiten“, das wie der Strohhalm leise wie eine
-// Sirene gleitet (Claudes Wahl, 10.12.2026).
+// Der Strohhalm gehört für alle zu den Abläufen. Bis 10.12.2026 kam er nur vor, wenn in den Einstellungen „Ich habe einen
+// Strohhalm“ an war; die Frage ist weg, die Übung bleibt (Daniel, 10.12.2026: „Du solltest die Frage löschen, nicht die
+// Übung“, ENTSCHEIDUNGEN.md „Kein Gartenplan, kein Trinkhalm in den Einstellungen, Ton“).
 export const ABLAEUFE = [
   {
     id: 'einsingen',
@@ -1002,7 +1001,7 @@ export const ABLAEUFE = [
     schritte: [
       { name: 'Körper', wahl: [{ uebung: 'nacken' }, { uebung: 'nacken', variante: 0 }, { uebung: 'nacken', variante: 1 }] },
       { name: 'Atem', wahl: [{ uebung: 'flanken' }, { uebung: 'ausatmen' }, { uebung: 'stoesse' }] },
-      { name: 'Stimme in Gang bringen', wahl: [{ uebung: 'summen' }, { uebung: 'flattern' }] },
+      { name: 'Stimme in Gang bringen', wahl: [{ uebung: 'summen' }, { uebung: 'flattern' }, { uebung: 'strohhalm' }] },
       { name: 'Von oben', wahl: [{ uebung: 'abwaerts' }, { uebung: 'abwaerts', variante: 0 }] },
       { name: 'Klang oder Beweglichkeit', wahl: [{ uebung: 'vokalreihe' }, { uebung: 'kurze-ha' }] },
     ],
@@ -1013,7 +1012,7 @@ export const ABLAEUFE = [
     kurz: 'Etwa drei Minuten, nach der Probe oder nach langem Singen.',
     schritte: [
       { name: 'Stimme abkühlen', wahl: [{ uebung: 'abkuehlen' }] },
-      { name: 'Flattern wie eine Sirene', wahl: [{ uebung: 'flattern', variante: 0 }] },
+      { name: 'Strohhalm', wahl: [{ uebung: 'strohhalm', variante: 1 }] },
     ],
     schluss: 'Sprich jetzt ruhig weiter, nicht flüsternd und nicht laut, und trink etwas.',
   },

@@ -963,7 +963,7 @@ Konsonanten kommen kurz vor dem Schlag, damit der Vokal pünktlich ist (Übung �
 
 ## Abläufe
 
-Daniel: Beide Abläufe soll es geben (27.11.2026). Wie sie aufgebaut sind, ist Vorschlag. Je Schritt wählt die App von Mal zu Mal die nächste Möglichkeit. Bei Übungen mit Begleitung erscheint „Weiter“ nach zwei Durchgängen, bei Übungen ohne Begleitung gleich. Den Strohhalm wählt die App in den Abläufen nicht, weil ihn nicht jeder zur Hand hat (die Frage danach ist seit 10.12.2026 nicht mehr in den Einstellungen).
+Daniel: Beide Abläufe soll es geben (27.11.2026). Wie sie aufgebaut sind, ist Vorschlag. Je Schritt wählt die App von Mal zu Mal die nächste Möglichkeit. Bei Übungen mit Begleitung erscheint „Weiter“ nach zwei Durchgängen, bei Übungen ohne Begleitung gleich. Den Strohhalm wählt die App für alle; die Frage danach in den Einstellungen gibt es seit 10.12.2026 nicht mehr.
 
 ### Einsingen zu Hause
 
@@ -973,7 +973,7 @@ Daniel: Beide Abläufe soll es geben (27.11.2026). Wie sie aufgebaut sind, ist V
 | --- | --- |
 | Körper | Nacken und Schultern lösen · Nacken und Schultern lösen: Strecken und gähnen · Nacken und Schultern lösen: Ausschütteln |
 | Atem | In die Flanken atmen · Langes Ausatmen auf „s“ · Kurze Stöße: sch – sch – sch |
-| Stimme in Gang bringen | Vom Summen ins „a“ · Lippenflattern |
+| Stimme in Gang bringen | Vom Summen ins „a“ · Lippenflattern · Singen durch den Strohhalm |
 | Von oben | Fünf Töne abwärts · Fünf Töne abwärts: Auf „no“ und „na“ |
 | Klang oder Beweglichkeit | Vokale auf einem Ton · Kurze Töne auf „ha“ |
 
@@ -984,6 +984,6 @@ Daniel: Beide Abläufe soll es geben (27.11.2026). Wie sie aufgebaut sind, ist V
 | Schritt | Möglichkeiten, von Mal zu Mal die nächste |
 | --- | --- |
 | Stimme abkühlen | Stimme abkühlen |
-| Flattern wie eine Sirene | Lippenflattern: Gleiten |
+| Strohhalm | Singen durch den Strohhalm: Nach dem Singen |
 
 Zum Schluss: „Sprich jetzt ruhig weiter, nicht flüsternd und nicht laut, und trink etwas.“

@@ -80,7 +80,7 @@ export function stimmbildungMarkdown() {
     z.push(`### ${e.titel}`, '', `*Für die App: ${meta.join(' · ')}*`, '', `**Kurz:** ${e.kurz}`, '');
     for (const a of e.absaetze) z.push(a, '');
   }
-  z.push('---', '', '## Abläufe', '', 'Daniel: Beide Abläufe soll es geben (27.11.2026). Wie sie aufgebaut sind, ist Vorschlag. Je Schritt wählt die App von Mal zu Mal die nächste Möglichkeit. Bei Übungen mit Begleitung erscheint „Weiter“ nach zwei Durchgängen, bei Übungen ohne Begleitung gleich. Den Strohhalm wählt die App in den Abläufen nicht, weil ihn nicht jeder zur Hand hat (die Frage danach ist seit 10.12.2026 nicht mehr in den Einstellungen).', '');
+  z.push('---', '', '## Abläufe', '', 'Daniel: Beide Abläufe soll es geben (27.11.2026). Wie sie aufgebaut sind, ist Vorschlag. Je Schritt wählt die App von Mal zu Mal die nächste Möglichkeit. Bei Übungen mit Begleitung erscheint „Weiter“ nach zwei Durchgängen, bei Übungen ohne Begleitung gleich. Den Strohhalm wählt die App für alle; die Frage danach in den Einstellungen gibt es seit 10.12.2026 nicht mehr.', '');
   for (const a of ABLAEUFE) {
     z.push(`### ${a.titel}`, '', `**Kurz:** ${a.kurz}`, '', '| Schritt | Möglichkeiten, von Mal zu Mal die nächste |', '| --- | --- |');
     for (const s of a.schritte) {
