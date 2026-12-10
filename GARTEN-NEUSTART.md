@@ -118,3 +118,68 @@ Der Entwurf stammt aus Daniels Kritik vom 10.12.2026. In Schritt 2 wird er ergä
 ## 7. Nächster Schritt
 
 Wenn Daniel diesem Prozess zustimmt, bereitet Claude Schritt 1 vor: zwei Listen, keine Bilder, kein Code.
+
+## 8. Nachtarbeit (10./11.12.2026): Protokoll
+
+Daniel, 10.12.2026, nach dem Vorschlag oben: „Du sollst alles ändern können, schränke dich nicht durch frühere Entscheidungen ein. Warte nicht auf mich, ich gehe schlafen. Arbeite, bis du das Limit ausgeschöpft hast.“
+
+So geht Claude damit um (Claudes Wahl):
+
+- Der Ablauf oben gilt. An den Toren entscheidet Claude statt Daniel, aber erst nach der Prüfung durch eine frische Sitzung. Jede Wahl steht hier mit Grund, damit Daniel sie morgen nachvollziehen und umwerfen kann.
+- Frühere Festlegungen binden nicht. Was bleibt und was fällt, steht unter „Schritt 1“.
+- Der neue Garten entsteht unter einer eigenen Adresse. `#/weg` zeigt ihn erst, wenn Schritt 6 fertig ist und die frische Sitzung bestätigt, dass er den Prüfmaßstab erfüllt und besser ist als der alte. Sonst bleibt der alte Garten live, und Daniel findet den neuen unter der eigenen Adresse.
+
+### Schritt 1: Aufgaben und Festlegungen (Claudes Wahl, 10.12.2026)
+
+**Aufgaben des Gartens (bleiben, sie betreffen nicht das Aussehen):**
+
+- Der Garten zeigt den Weg durch elf Etappen bis zum Ziel. Man beginnt unten und steigt nach oben, das Ziel liegt oben.
+- Die 49 nötigen Stationen liegen auf dem Weg, wer ihm folgt, kommt an allen vorbei. Antippen öffnet das Blatt der Station.
+- Freiwillige Stationen erscheinen nicht als Punkte. Man sieht sie am Bewuchs, und die Liste der Etappe ist mit einem Tippen erreichbar.
+- Das Pflege-Zeichen, „Zu mir“, „Weiter“ und „Heute üben“ bleiben.
+- Handy, Tablet und PC. Der ganze Garten wiegt höchstens etwa so viel wie heute (5 MB) und scrollt flüssig.
+- Kosten 0, freie Lizenzen.
+- Pflege über Jahre: Ändern sich Reihenfolge oder Zahl der Stationen, soll der Garten mit einem Skript neu entstehen, nicht in Handarbeit.
+
+**Frühere Festlegungen zum Aussehen:**
+
+| Festlegung | Wahl | Grund |
+|---|---|---|
+| Klostergarten, Kapelle als Ziel | bleibt | Das Thema trägt und passt zu einem Gemeindechor. |
+| Gemaltes Bilderbuch (deckende Farbe, sichtbare Pinselstriche) | bleibt | Zweimal von Daniel gewählt. Am Stil lag es nie. |
+| Schräg von oben | bleibt, aber für alles gleich, auch für die Kapelle | Ein Blickwinkel ist die Grundlage dafür, dass alles zusammenpasst. |
+| Ein KI-Bild je Bereich | fällt | Hauptursache der Brüche (Abschnitt 1, Punkte 1 und 5). |
+| Eigene Farbwelt je Bereich | abgeschwächt | Bereiche unterscheiden sich durch Pflanzen und Bauten. Die Farben wandern allmählich durch das Gartenjahr, von Frühling unten bis Abendlicht oben, ohne Sprung. |
+| Eigene Grenze je Bereich | offen | Wird mit dem Konzept entschieden (Schritt 3). |
+| Kapelle von der Seite vor dem Abendhimmel | fällt in dieser Form | Sie widerspricht dem einen Blickwinkel. Die Kapelle steht oben auf der Kuppe, im selben Blickwinkel, der Himmel erscheint erst ganz oben. |
+| Stationen als Steine im Weg, Namensschilder im Bild | offen | Wird in Schritt 6 neu entworfen. |
+| Bereiche tauschbar, ohne neu zu malen | fällt | Widerspricht einem durchgehenden Garten. Ersetzt durch die Aufgabe „mit einem Skript neu entstehen“. |
+| Man sieht einen Bereich und ein Stück vom nächsten | bleibt sinngemäß | Auf dem Handy etwa eine Bildschirmhöhe je Etappe. |
+
+### Schritt 2: Vorbilder und Prüfmaßstab (Claudes Wahl, 11.12.2026)
+
+Vorbilder (nur zur Orientierung):
+
+- Lernpfad von Duolingo ([Blog](https://blog.duolingo.com/new-duolingo-home-screen-design)): runde Punkte auf einem geschwungenen Pfad, der aktuelle deutlich hervorgehoben, Abschnitte mit Überschrift. Lehre: Der Pfad muss sofort lesbar sein, die nächste Station springt ins Auge, Namen stehen als Überschrift neben dem Bild, nicht im Bild.
+- Senkrechte Levelkarten in Handyspielen ([Game Developer, Kartenformate](https://gamedeveloper.com/production/mobile-game-maps-which-format-is-right-for-you), [Karten eines Match-3-Spiels](https://gamedeveloper.com/design/how-we-design-maps-for-our-match-3-game)): Themenbereiche übereinander. Wo sie nahtlos sein sollen, wird jede Naht eigens gestaltet; das Team eines Match-3-Spiels gab jedem Abschnitt feste, gleiche Ein- und Ausgänge. Lehre: entweder wirklich aus einem Guss oder klar getrennte Abschnitte mit festen Ein- und Ausgängen. Halbe Lösungen sieht man.
+- Bilderbücher mit Vignetten: Bilder stehen frei auf dem Papier, ohne Rahmen, ein Weg oder eine Figur verbindet sie. Lehre: Freistehende Bilder auf Papier wirken einheitlich, wenn Blickwinkel, Maßstab und Malweise gleich sind. Ihre Ränder müssen dann nicht zusammenpassen.
+
+Der Prüfmaßstab bleibt wie in Abschnitt 4. Ergänzt wird er nach der Wahl des Konzepts um dessen eigene Punkte (siehe Schritt 3).
+
+### Schritt 3: Gesamtkonzepte (11.12.2026)
+
+Zwei Konzepte wurden gleich als Bildprobe gebaut, weil die Technik über die Machbarkeit entscheidet:
+
+- **A, durchgehender Hang:** Der ganze Garten ist eine im Code gezeichnete Lageskizze (`garten/neu/skizze.py`): ein Blickwinkel, ein Maßstab, ein Weg gleicher Breite. Qwen-Image-Edit malt sie aus. Ergebnis: Die Lage hält exakt. Aussehen: flach und digital wie eine Spielkarte. Mit einem Stilvorbild als zweitem Bild wird es malerischer, verliert aber die Lage. Ein zweiter Malgang macht es körnig. Je genauer die Skizze, desto mehr wirkt es wie Clipart.
+- **B, Gartenräume auf Papier:** Jede Etappe ist ein geschlossener Gartenraum (Mauer, Zaun oder Hecke ringsum), gemalt von Z-Image als kleines Diorama auf hellem Papier, im Malstil der bisherigen Bilder. Die Räume stehen untereinander auf dem Papier der App, ein Weg verbindet das hintere Tor eines Raums mit dem vorderen Tor des nächsten. Nichts muss an einem Rand zusammenpassen, nichts wird abgeschnitten. Mit einer strengen Vorlage (langer Raum, frontal, Tor genau unten und oben in der Mitte, alles klein und maßstabsgerecht) bleiben Blickwinkel und Ausrichtung gleich.
+- C (Gartenräume mit gemalter Schwelle über den alten Bildern) und D (Bausteine im Code) wurden nicht als Probe gebaut: C behält die unterschiedlichen Blickwinkel der alten Bilder, D lehnte Daniel am 26.11.2026 schon ab („Das KI-Bild sieht natürlich viel besser“).
+
+**Prüfung durch eine frische Sitzung (11.12.2026):** Sie bewertete beide Proben am Prüfmaßstab, ohne Claudes Meinung zu kennen. Ergebnis: B, weil Daniel Malqualität und Stimmung wichtig sind und B Nähte grundsätzlich vermeidet. A sei technisch sauber, wirke aber „steril und gleichförmig“, „eher Baukasten als Klostergarten“. Ihre Warnung: Die Probe von B verfehlt noch Blickwinkel und Maßstab (ein Raum übers Eck gedreht, Kohlköpfe so groß wie Kürbisse) und hat nicht überall Tore. „Ohne Korrektur käme dasselbe Urteil.“ Die drei Schwächen, die vor dem Ausbau behoben werden müssen: (1) gleicher Grundriss, Blickwinkel und Maßstab für jeden Raum, (2) feste Tore und ein freier Weg mit Platz für bis zu sieben Stationen, gemalte Verbindungswege, (3) Wachstum nur in den Beeten, Papiergrund ohne sichtbare Rechtecke.
+
+**Tor 3, Claudes Wahl: Konzept B, Gartenräume auf Papier.** So werden die drei Schwächen behoben:
+
+1. Z-Image malt einen einzigen Musterraum: langer Raum, frontal, Tor unten und oben genau in der Mitte, ein freier Weg, sieben Beetplätze am Weg. Jeder andere Raum ist eine einzelne Bearbeitung genau dieses Musters (Qwen-Image-Edit): andere Einfassung, andere Pflanzen, andere Farben, gleicher Grundriss. So sind Blickwinkel, Maßstab, Tore und Wegverlauf in allen Räumen gleich, und die Malweise bleibt die von Z-Image.
+2. Die Verbindungswege zwischen den Räumen sind ein gemaltes Stück Weg auf Papier, für alle Nähte dasselbe.
+3. Frisch und jung entstehen als Bearbeitung desselben Musters mit kahlen oder jungen Beeten. Übernommen wird nur die Zone des Beets. Der Papiergrund wird durchsichtig gemacht.
+
+Zusätzliche Punkte im Prüfmaßstab für B: Jeder Raum ist ganz zu sehen; vom Bildrand ist nichts zu sehen; die Tore liegen in allen Räumen an derselben Stelle (höchstens 2 % der Breite versetzt); Einfassung und Beete sind in allen Räumen gleich groß; die Räume unterscheiden sich deutlich in Einfassung, Pflanzen und Farben.
