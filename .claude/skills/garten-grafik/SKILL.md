@@ -5,6 +5,8 @@ description: Stand, Werkzeuge und Erfahrungen für die Grafik des Klostergartens
 
 # Garten-Grafik
 
+**Neustart (10.12.2026):** Daniel lässt den Garten neu aufrollen, ohne Rücksicht auf die bisherige Umsetzung (ENTSCHEIDUNGEN.md, „Garten: Neustart“). Der Prozess steht als Vorschlag in GARTEN-NEUSTART.md. Was unten steht, beschreibt den bisherigen Weg. Es gilt als Erfahrung über die Werkzeuge, nicht als Vorgabe für den neuen Garten. Wichtigste Lehre: Einzeln gemalte Bereiche passen nicht zusammen (Blickwinkel, Maßstab, Weg, Farben); Nähte nachträglich zu flicken hilft nicht.
+
 **Stand (26.11.2026):** Stil gewählt: gemaltes Bilderbuch (ENTSCHEIDUNGEN.md, „Stilrunde 2“, Bild `geruest/stil2/b-geruest.webp`). Technik als Vorarbeit: ein KI-Bild je Bereich, die Beete wachsen Station für Station (ENTSCHEIDUNGEN.md, „Ein Bild je Bereich“, Daniel: „Richtung passt vorerst“). Bereich 1 und 2 liegen als Bildlauf vor (`geruest/garten-lauf.html`), Daniel: „Optik passt grundsätzlich“, aber zu ähnlich. Laut Plan (FAHRPLAN.md, Vorschlag) wird das Aussehen in Phase 3 zuerst in Worten festgelegt, gemalt wird in Phase 4. Seit dem 29.11.2026 läuft Phase 3 als „Worte mit Bildprobe“ (OPTIK.md): Das Gesamtbild aller Bereiche liegt als Vorschlag mit Probebildern vor und wartet auf Daniels Antworten. Festgelegt ist nur, was in `ENTSCHEIDUNGEN.md` steht. Alles andere auf dieser Seite ist Vorschlag und Erfahrung von Claude.
 
 ## So arbeiten
