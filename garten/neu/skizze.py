@@ -85,41 +85,43 @@ class Skizze:
         d.rectangle([x + breite / 2, y0 - 8, x + breite / 2 + 8, y1 + 4], fill=(110, 76, 44))
 
     def beet(self, cx, cy, w, h, art, farben=()):
-        d = self.d
-        self.schatten(cx + 14, cy + h / 2 + 6, w / 2 + 10, 16)
-        d.rectangle([cx - w / 2 - 8, cy - h / 2 - 8, cx + w / 2 + 8, cy + h / 2 + 14], fill=(118, 80, 46))   # Rahmen
-        d.rectangle([cx - w / 2 - 8, cy + h / 2, cx + w / 2 + 8, cy + h / 2 + 14], fill=(96, 62, 34))        # Vorderbrett
-        d.rectangle([cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2 - 2], fill=(104, 70, 42))                # Erde
-        self.tupfer(cx - w / 2 + 4, cy - h / 2 + 4, cx + w / 2 - 4, cy + h / 2 - 6, [(92, 60, 36), (120, 82, 50)], int(w * h / 300), (6, 12), (3, 5))
-        r = self.rnd
-        if art == 'reihen':
-            n = len(farben)
-            for i, f in enumerate(farben):
-                ry = cy - h / 2 + (i + 0.6) * (h - 6) / n
-                for x in range(int(cx - w / 2 + 14), int(cx + w / 2 - 8), 20):
-                    x += r.uniform(-3, 3)
-                    d.ellipse([x - 9, ry - 6, x + 9, ry + 8], fill=(66, 118, 52))
-                    d.ellipse([x - 7, ry - 14, x + 7, ry - 2], fill=f)
-                    d.ellipse([x - 4, ry - 13, x + 1, ry - 8], fill=mische(f, (255, 255, 255), 0.4))
-        elif art == 'kohl':
-            for x in range(int(cx - w / 2 + 28), int(cx + w / 2 - 12), 46):
-                for y in range(int(cy - h / 2 + 26), int(cy + h / 2 - 12), 44):
-                    d.ellipse([x - 20, y - 16, x + 20, y + 16], fill=(80, 132, 98))
-                    d.ellipse([x - 12, y - 12, x + 10, y + 8], fill=(140, 184, 136))
-                    d.ellipse([x - 7, y - 9, x + 2, y - 2], fill=(186, 214, 170))
-        elif art == 'moehren':
-            for i in range(4):
-                ry = cy - h / 2 + (i + 0.6) * (h - 6) / 4
-                for x in range(int(cx - w / 2 + 12), int(cx + w / 2 - 8), 14):
-                    d.line([x, ry + 6, x - 5, ry - 12], fill=(84, 150, 60), width=3)
-                    d.line([x, ry + 6, x + 5, ry - 12], fill=(110, 170, 70), width=3)
+        # Schräg von oben: Oberseite verkürzt (h ist die Tiefe auf dem Boden), Vorderbrett sichtbar, Pflanzen aufrecht.
+        d, r = self.d, self.rnd
+        t = h * 0.62
+        self.schatten(cx + 16, cy + t / 2 + 18, w / 2 + 12, 14)
+        d.rectangle([cx - w / 2 - 9, cy - t / 2 - 7, cx + w / 2 + 9, cy + t / 2 + 4], fill=(128, 88, 52))   # Rand oben
+        d.rectangle([cx - w / 2 - 9, cy + t / 2 + 4, cx + w / 2 + 9, cy + t / 2 + 26], fill=(98, 64, 36))   # Vorderbrett
+        for xx in range(int(cx - w / 2 - 9), int(cx + w / 2 + 9), 40):
+            d.line([xx, cy + t / 2 + 4, xx, cy + t / 2 + 26], fill=(80, 52, 30), width=2)
+        d.rectangle([cx - w / 2, cy - t / 2, cx + w / 2, cy + t / 2], fill=(104, 70, 42))                     # Erde
+        self.tupfer(cx - w / 2 + 4, cy - t / 2 + 3, cx + w / 2 - 4, cy + t / 2 - 3, [(92, 60, 36), (120, 82, 50)], int(w * t / 300), (6, 12), (3, 5))
+        reihen = len(farben) if art == 'reihen' else (3 if art == 'kohl' else 4)
+        for i in range(reihen):
+            ry = cy - t / 2 + (i + 0.75) * t / reihen
+            schritt = {'reihen': 22, 'kohl': 46, 'moehren': 15}[art]
+            for x in range(int(cx - w / 2 + 16), int(cx + w / 2 - 8), schritt):
+                x += r.uniform(-3, 3)
+                if art == 'reihen':
+                    f = farben[i]
+                    d.line([x, ry, x, ry - 22], fill=(70, 120, 52), width=3)
+                    d.ellipse([x - 9, ry - 10, x + 2, ry + 2], fill=(76, 132, 58))
+                    d.ellipse([x - 8, ry - 36, x + 8, ry - 20], fill=f)
+                    d.ellipse([x - 5, ry - 34, x, ry - 28], fill=mische(f, (255, 255, 255), 0.45))
+                elif art == 'kohl':
+                    d.ellipse([x - 21, ry - 26, x + 21, ry + 4], fill=(80, 132, 98))
+                    d.ellipse([x - 13, ry - 24, x + 10, ry - 4], fill=(140, 184, 136))
+                    d.ellipse([x - 8, ry - 22, x + 1, ry - 14], fill=(186, 214, 170))
+                else:
+                    d.line([x, ry, x - 6, ry - 24], fill=(84, 150, 60), width=3)
+                    d.line([x, ry, x + 6, ry - 24], fill=(110, 170, 70), width=3)
+                    d.line([x, ry, x, ry - 28], fill=(96, 160, 64), width=3)
 
     def baum(self, cx, cy, r, frucht=None, bluete=None):
         d = self.d
         self.schatten(cx + r * 0.45, cy + 6, r * 1.05, r * 0.32)
-        d.rectangle([cx - 10, cy - r * 0.95, cx + 10, cy + 4], fill=(92, 62, 40))
-        d.rectangle([cx - 10, cy - r * 0.95, cx - 3, cy + 4], fill=(122, 88, 58))
-        ky = cy - r * 1.25
+        d.rectangle([cx - 11, cy - r * 1.3, cx + 11, cy + 4], fill=(92, 62, 40))
+        d.rectangle([cx - 11, cy - r * 1.3, cx - 4, cy + 4], fill=(122, 88, 58))
+        ky = cy - r * 1.7
         d.ellipse([cx - r, ky - r * 0.85, cx + r, ky + r * 0.85], fill=(64, 112, 52))
         self.tupfer(cx - r * 0.85, ky - r * 0.75, cx + r * 0.85, ky + r * 0.7, [(58, 104, 48), (76, 128, 58), (92, 146, 66)], int(r * 4), (8, 16), (5, 9))
         self.tupfer(cx - r * 0.8, ky - r * 0.8, cx + r * 0.2, ky - r * 0.05, [(120, 170, 80), (138, 186, 90)], int(r * 1.6), (8, 14), (5, 8))
