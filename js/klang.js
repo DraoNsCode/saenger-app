@@ -26,6 +26,10 @@ function freischalten() {
     /* ältere Browser */
   }
   if (ctx && (ctx.state === 'interrupted' || ctx.state === 'closed')) abschalten();
+  // Außer auf dem iPhone öffnet eine Berührung den Klang nicht: Android zeigt sonst schon beim ersten Antippen der App
+  // den Player (Daniel, 10.12.2026: „Der Player wird nach wie vor angezeigt, sobald ich die App öffne“). Dort darf der
+  // Klang nach einer Berührung auch später beginnen, er geht also erst beim ersten Ton auf (audio()).
+  if (!ctx && !IOS) return;
   const c = audio();
   if (c.state !== 'running') c.resume().catch(() => {});
   if (!freigeschaltet) {
@@ -47,7 +51,7 @@ function wecken() {
 // nichts berührt worden, oder geht die App ohne Klang in den Hintergrund, wird der Klang geschlossen; der nächste Ton
 // öffnet ihn neu. Auf dem iPhone nur angehalten: Dort darf ein neuer Klang nur in einer Berührung beginnen, und ein
 // Ton, der beim Antippen startet (Klaviertaste), bliebe sonst stumm.
-const RUHE_MS = 15000;
+const RUHE_MS = 10000;
 let ruheZeitgeber = null;
 function ruheAb() {
   clearTimeout(ruheZeitgeber);
@@ -101,6 +105,11 @@ export function audio() {
   if (ctx.state !== 'running' && ctx.state !== 'closed') ctx.resume().catch(() => {});
   ruheAb();
   return ctx;
+}
+
+// Für den Klick-Test und die Fehlersuche: 'zu', wenn kein Klang offen ist, sonst sein Zustand ('running' usw.)
+export function klangZustand() {
+  return ctx ? ctx.state : 'zu';
 }
 
 export function setzeLautstaerke(wert) {

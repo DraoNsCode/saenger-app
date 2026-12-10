@@ -233,6 +233,13 @@ async function pruefeGeraet(browser, basis, geraet) {
     });
   }
 
+  // Bis hierher kam kein Ton: Der Klang muss zu sein, sonst zeigt Android schon beim Öffnen der App den Player
+  // (Daniel, 10.12.2026). Gilt nicht fürs iPhone, dort öffnet ihn jede Berührung (js/klang.js).
+  await schritt('klang-zu', async () => {
+    const z = await seite.evaluate(async () => (await import('./js/klang.js')).klangZustand());
+    if (z !== 'zu') probleme.push(`${geraet.name}, klang-zu: Der Klang ist offen („${z}“), obwohl noch kein Ton kam`);
+  });
+
   // Übe-Teil „Besser singen“ (Baustein D): Übersicht, jede Übung (schnell: nur einige), Begleitung kurz anspielen,
   // eine Variante, eine Erklärung, beide Abläufe und die Seite „Chorlieder üben“.
   await schritt('ueben-singen', async () => {
