@@ -107,6 +107,65 @@ def rebstoecke(kt, maske, seed):
                     x += rnd.uniform(26, 32)
     return d_bild
 
+def kahle_straeucher(d, m, anzahl, seed, baum=False):
+    """Kahle Sträucher (oder ein kleiner kahler Baum) in der Zone m fürs Steuerbild. Ohne Gerüst malte die KI
+    in „frisch“ eine flache olivgrüne Fläche oder ließ das Laub stehen (Heidelbeeren, Johannisbeere)."""
+    rnd = random.Random(seed)
+    ys, xs = np.where(m)
+    x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
+    if baum:
+        kahler_baum(d, (x0 + x1) / 2, (y0 + y1) / 2, min(x1 - x0, y1 - y0) / 2 * 0.85, seed); return
+    r = math.sqrt(m.sum() / anzahl / math.pi) * 0.75
+    def drin(x, y): return 0 <= y < m.shape[0] and 0 <= x < m.shape[1] and m[int(y), int(x)]
+    mitten = []
+    for _ in range(4000):
+        if len(mitten) == anzahl: break
+        i = rnd.randrange(len(xs)); x, y = xs[i], ys[i]
+        if not all(drin(x + dx * r * 0.6, y + dy * r * 0.6) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))): continue
+        if all((x - a) ** 2 + (y - b) ** 2 > (1.4 * r) ** 2 for a, b in mitten): mitten.append((x, y))
+    for cx, cy in mitten:
+        fuss = cy + r * 0.45
+        for w in np.linspace(-65, 65, 7):
+            aeste(d, cx + rnd.uniform(-4, 4), fuss, r * rnd.uniform(0.7, 0.9), w + rnd.uniform(-8, 8), 1, rnd, 3)
+
+def junges_gerust(d, m, art, seed):
+    """Gerüst für „jung“, wo die KI sonst einen flachen grünen Klecks malt: Schwertblätter (Iris), runde Büsche
+    (Rosen) oder ein Ring kleiner Büsche um die Mitte (Sonnenuhrhof, die Mitte bleibt frei)."""
+    rnd = random.Random(seed)
+    ys, xs = np.where(m)
+    x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    def drin(x, y): return 0 <= y < m.shape[0] and 0 <= x < m.shape[1] and m[int(y), int(x)]
+    if art == "schwerter":
+        for i, y in enumerate(np.arange(y0 + 26, y1 + 1, 26)):
+            for x in np.arange(x0 + 18 + (i % 2) * 18, x1 - 10, 36):
+                if not (drin(x, y - 2) and drin(x, y - 14)): continue
+                for w in rnd.sample([-28, -14, 0, 14, 28], 4):
+                    lx = x + 30 * math.sin(math.radians(w)); ly = y - 30 * math.cos(math.radians(w))
+                    d.line([(x, y), ((x + lx) / 2 + rnd.uniform(-2, 2), (y + ly) / 2), (lx, ly)], fill=255, width=3)
+        return
+    if art == "ring":
+        R = min(x1 - x0, y1 - y0) / 2
+        for i in range(9):
+            a = 2 * math.pi * i / 9 + rnd.uniform(-0.1, 0.1)
+            bx, by = cx + 0.66 * R * math.cos(a), cy + 0.66 * R * math.sin(a); r = R * 0.17
+            d.ellipse([bx - r, by - r, bx + r, by + r], outline=255, width=3)
+            for _ in range(3):
+                w = rnd.uniform(0, 2 * math.pi); d.arc([bx - r * 0.6, by - r * 0.6, bx + r * 0.6, by + r * 0.6],
+                                                     math.degrees(w), math.degrees(w) + 70, fill=255, width=2)
+        return
+    r = min(x1 - x0, y1 - y0) * 0.2                                      # buesche
+    mitten = []
+    for _ in range(3000):
+        i = rnd.randrange(len(xs)); x, y = xs[i], ys[i]
+        if not all(drin(x + dx * r, y + dy * r) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))): continue
+        if all((x - a) ** 2 + (y - b) ** 2 > (1.7 * r) ** 2 for a, b in mitten): mitten.append((x, y))
+    for bx, by in mitten:
+        rr = r * rnd.uniform(0.85, 1.0)
+        d.ellipse([bx - rr, by - rr, bx + rr, by + rr], outline=255, width=3)
+        for _ in range(4):
+            w = rnd.uniform(0, 360); d.arc([bx - rr * 0.6, by - rr * 0.6, bx + rr * 0.6, by + rr * 0.6], w, w + 60, fill=255, width=2)
+
 # Haupttext je Zustand. Er beschreibt nur, was neu gemalt wird; die Umgebung bleibt ja stehen. (Erster
 # Versuch mit der Beschreibung des ganzen Fensters: „blühende Obstbäume“ färbte auf den kahlen Baum und
 # auf junge Beete ab. Ein Negativtext wirkt bei Z-Image-Turbo nicht, es rechnet mit CFG 1.)
@@ -194,6 +253,24 @@ if __name__ == "__main__":
                     kahler_baum(ImageDraw.Draw(gerust), f.get("stamm_x", f["cx"]), f["cy"] - y0, r, f["seed"],
                                 fuss=f["stamm_bis"] - y0 - 10 if "stamm_bis" in f else None)
                     kt = Image.fromarray(np.maximum(np.asarray(kt), np.asarray(gerust.filter(ImageFilter.GaussianBlur(1.2)))))
+                t = text(f["station"]) or ""
+                if zustand == "frisch" and f["art"] != "baum" and "leafless" in t and ("shrub" in t or "tree" in t):
+                    wegrand = np.asarray(Image.fromarray((weg[y0:y0 + FH] * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(13))) > 0
+                    a = np.asarray(kt).copy(); a[(np.asarray(zonenmaske(f, y0, FH, rand=4)) > 0) & ~wegrand] = 0; kt = Image.fromarray(a)
+                    gerust = Image.new("L", (1024, FH), 0)
+                    kahle_straeucher(ImageDraw.Draw(gerust), (np.asarray(zonenmaske(f, y0, FH)) > 0) & ~wegrand,
+                                     f.get("anzahl", 3) + 1, f["seed"], baum="tree" in t)
+                    kt = Image.fromarray(np.maximum(np.asarray(kt), np.asarray(gerust.filter(ImageFilter.GaussianBlur(1.2)))))
+                if zustand == "jung" and f.get("gerust_jung"):
+                    wegrand = np.asarray(Image.fromarray((weg[y0:y0 + FH] * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(13))) > 0
+                    innen = np.asarray(zonenmaske(f, y0, FH, rand=0)) > 0
+                    a = np.asarray(kt).copy()
+                    rand_weg = innen & ~np.asarray(Image.fromarray((innen * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(9))) > 0
+                    a[innen & ~rand_weg & ~wegrand] = 0; kt = Image.fromarray(a)     # Inneres leeren, Beetrand bleibt
+                    gerust = Image.new("L", (1024, FH), 0)
+                    junges_gerust(ImageDraw.Draw(gerust), np.asarray(Image.fromarray((innen & ~wegrand).astype(np.uint8) * 255)
+                                  .filter(ImageFilter.MinFilter(9))) > 0, f["gerust_jung"], f["seed"])
+                    kt = Image.fromarray(np.maximum(np.asarray(kt), np.asarray(gerust.filter(ImageFilter.GaussianBlur(1.0)))))
                 if f.get("bereich") == "weinberg" and f.get("form") == "band" and zustand == "frisch":
                     kt = rebstoecke(kt, zonenmaske(f, y0, FH), f["seed"])
             for x0f, y0f, x1f, y1f in flaechen:
