@@ -29,6 +29,8 @@ def umriss(f):
         stamm = [(sx - r * 0.14, f["cy"] + r * 0.2), (sx + r * 0.14, f["cy"] + r * 0.2),
                  (sx + r * 0.14, sb), (sx - r * 0.14, sb)]
         return [krone, stamm], 26
+    if f.get("zone"):              # aus zonen.json: Fläche so, wie die KI das Beet wirklich gemalt hat
+        return [[tuple(p) for p in t] for t in f["zone"]], 14
     if f.get("teile") and (len(f["teile"]) > 1 or f.get("form") in ("band", "bogen", "laube")):
         return [[tuple(p) for p in t] for t in f["teile"]], 14
     return [form_punkte(f)], 14
@@ -80,9 +82,32 @@ def kahler_baum(d, cx, cy, r, seed, fuss=None):
 # Haupttext je Zustand. Er beschreibt nur, was neu gemalt wird; die Umgebung bleibt ja stehen. (Erster
 # Versuch mit der Beschreibung des ganzen Fensters: „blühende Obstbäume“ färbte auf den kahlen Baum und
 # auf junge Beete ab. Ein Negativtext wirkt bei Z-Image-Turbo nicht, es rechnet mit CFG 1.)
-KOPF = {"frisch": "Early spring, nothing is growing or blooming yet in these garden beds, freshly prepared bare brown soil: ",
+KOPF = {"frisch": "Early spring, nothing is growing or blooming yet, the trees have no leaves: ",
         "jung": "Late spring, these garden beds show only fresh green leaves, not a single flower has opened yet: ",
         "voll": "Summer, these garden beds are lush and in full bloom: "}
+
+# Reihenfolge im Haupttext: von oben nach unten, in einer Zeile von links nach rechts, mit Seitenangabe.
+# Die KI verteilt die aufgezählten Beete in Leserichtung, auch gegen die Bereichstexte (Kreuzgang,
+# 11.12.2026: Lilien, Rosen, Mischung, Rittersporn landeten oben links, oben rechts, unten links, unten rechts).
+def haupttext(zustand, regionen, dazu=""):
+    rs = sorted(regionen, key=lambda r: r["y"] + r["h"] / 2)
+    zeilen = []
+    for r in rs:
+        if zeilen and abs(r["y"] + r["h"] / 2 - (zeilen[-1][0]["y"] + zeilen[-1][0]["h"] / 2)) < 110:
+            zeilen[-1].append(r)
+        else:
+            zeilen.append([r])
+    teile = []
+    for i, z in enumerate(zeilen):
+        z.sort(key=lambda r: r["x"])
+        hoehe = "at the top" if i == 0 and len(zeilen) > 1 else ("at the bottom" if i == len(zeilen) - 1 and len(zeilen) > 1 else "")
+        for r in z:
+            mx = r["x"] + r["w"] / 2
+            seite = "left" if mx < 440 else ("right" if mx > 584 else "middle")
+            wo = (hoehe + " " + seite).strip() if hoehe else ("on the " + seite)
+            teile.append(wo + ", " + r["text"].replace(", gouache storybook painting", ""))
+    return (KOPF[zustand] + "from top to bottom: " + "; ".join(teile) + (("; " + dazu) if dazu else "") +
+            ". Around them the garden stays exactly as it is. No people, no animals, no text.")
 
 def fenster_waehlen(beete, H, gemalt_ab=0):
     """Fenster so legen, dass jedes Beet ganz in einem liegt (von unten nach oben), nur im schon gemalten Teil."""
@@ -162,17 +187,34 @@ if __name__ == "__main__":
                                  "y": max(0, int(ya - y0)) // 8 * 8, "w": int(min(1024, x1) - max(0, x0)) // 8 * 8,
                                  "h": int(min(FH, yb - y0) - max(0, ya - y0)) // 8 * 8, "staerke": 1.0})
             auftrag = {"aufgabe": "inpaint", "bild_datei": f"steuer/{name}-z{k}-bild.png", "seed": 11 + k, "anzahl": 2,
-                       "text": KOPF[zustand] + "; ".join(text(f["station"]) for f in drin) +
-                               (("; " + dazu) if dazu else "") +
-                               ". Around them the garden stays exactly as it is. No people, no animals, no text.",
+                       "text": haupttext(zustand, regionen, dazu),
                        "steuer": [{"art": "HED", "datei": f"steuer/{name}-z{k}-kanten.png", "staerke": 0.7}],
                        "bereiche": regionen[:10]}
             json.dump(auftrag, open(f"roh/{name}-z{k}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             json.dump({"y0": y0, "zustand": zustand, "stationen": [f["station"] for f in drin]},
                       open(f"roh/{name}-z{k}.meta.json", "w"))
             print(k, y0, zustand, [f["station"] for f in drin])
+    elif cmd == "neutext":
+        # python zustand.py neutext <plan> <name> <k> <seed> <ziel>: gleicher Auftrag, Haupttext in Leserichtung
+        # [bereiche.json]: Beettexte neu von dort holen (Reihenfolge der Bereiche = Stationen im Auftrag)
+        name, k, seed, ziel = sys.argv[3], int(sys.argv[4]), int(sys.argv[5]), sys.argv[6]
+        a = json.load(open(f"roh/{name}-z{k}.json", encoding="utf-8"))
+        meta = json.load(open(f"roh/{name}-z{k}.meta.json"))
+        dazu = a["text"].split(". Around them")[0].split(": ", 1)[1].split("; ")
+        texte = [r["text"].replace(", gouache storybook painting", "") for r in a["bereiche"]]
+        dazu = "; ".join(t for t in dazu if t not in texte and not t.startswith("from top to bottom"))
+        if len(sys.argv) > 7:
+            tx = {bt["station"]: bt for b in json.load(open(sys.argv[7], encoding="utf-8"))["bereiche"] for bt in b["beete"]}
+            for r, st in zip(a["bereiche"], meta["stationen"]):
+                t = tx[st]["text"] if meta["zustand"] == "voll" else tx[st].get(meta["zustand"])
+                r["text"] = t + ", gouache storybook painting"
+        a["text"] = haupttext(meta["zustand"], a["bereiche"], dazu); a["seed"] = seed
+        json.dump(a, open(ziel, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(a["text"])
     elif cmd == "einsetzen":
+        # [--nur st1,st2]: nur diese Beete aus dem Bild nehmen (je Beet die bessere Variante wählen)
         name, k, bild = sys.argv[3], int(sys.argv[4]), sys.argv[5]
+        nur = sys.argv[sys.argv.index("--nur") + 1].split(",") if "--nur" in sys.argv else None
         meta = json.load(open(f"roh/{name}-z{k}.meta.json"))
         y0, zustand = meta["y0"], meta["zustand"]
         neu = Image.open(bild).convert("RGB").resize((1024, FH), Image.LANCZOS)
@@ -185,7 +227,7 @@ if __name__ == "__main__":
         lagen_pfad = f"{ordner}/zustand/lagen.json"
         lagen = json.load(open(lagen_pfad)) if os.path.exists(lagen_pfad) else {}
         for f in plan["beete"]:
-            if f["station"] not in meta["stationen"]: continue
+            if f["station"] not in meta["stationen"] or (nur and f["station"] not in nur): continue
             m = zonenmaske(f, y0, FH).filter(ImageFilter.GaussianBlur(5))
             m = Image.fromarray(np.minimum(np.asarray(m), np.asarray(zonenmaske(f, y0, FH)))).filter(ImageFilter.GaussianBlur(2))
             x0, ya, x1, yb = [int(v) for v in kasten(f)]
@@ -198,11 +240,18 @@ if __name__ == "__main__":
         json.dump(lagen, open(lagen_pfad, "w"), indent=1)
     elif cmd == "einbacken":
         name, k, bild = sys.argv[3], int(sys.argv[4]), sys.argv[5]
+        nur = sys.argv[sys.argv.index("--nur") + 1].split(",") if "--nur" in sys.argv else None
         meta = json.load(open(f"roh/{name}-z{k}.meta.json"))
         y0 = meta["y0"]
         neu = Image.open(bild).convert("RGB").resize((1024, FH), Image.LANCZOS)
         maske = Image.open(f"roh/{name}-z{k}-maske.png").convert("L")
         neu = ton_angleich(neu, Image.open(f"{ordner}/gemalt.png").crop((0, y0, 1024, y0 + FH)), maske)
+        if nur:                                    # nur die Zonen dieser Beete (mit etwas Rand) übernehmen
+            z = Image.new("L", (1024, FH), 0)
+            for f in plan["beete"]:
+                if f["station"] in nur:
+                    z = Image.fromarray(np.maximum(np.asarray(z), np.asarray(zonenmaske(f, y0, FH, extra=10))))
+            maske = Image.fromarray(np.minimum(np.asarray(maske), np.asarray(z)))
         # weicher Rand nach innen: außen bleibt das alte Bild genau stehen
         m = Image.fromarray(np.minimum(np.asarray(maske.filter(ImageFilter.GaussianBlur(5))), np.asarray(maske)))
         m = m.filter(ImageFilter.GaussianBlur(2))

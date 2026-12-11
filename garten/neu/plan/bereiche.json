@@ -135,7 +135,7 @@
      ],
      "farbe": "#f6dbe3",
      "text": "a big old apple tree in full white and pink blossom",
-     "frisch": "a bare old apple tree in early spring, without leaves or blossoms, only brown branches"
+     "frisch": "a bare old apple tree without leaves or blossoms, only brown branches, standing in green grass"
     }
    ],
    "beschreibung": "a spring orchard meadow: fresh light green grass with tiny white and yellow wildflowers, small blossoming white and pink fruit trees",
@@ -247,7 +247,7 @@
      ],
      "reihen": 4,
      "farbe": "#e07b2e",
-     "text": "a vegetable plot of carrots with feathery green tops",
+     "text": "a vegetable plot densely full of carrots with lush feathery green tops",
      "frisch": "a vegetable plot of bare brown tilled soil with tiny green seedlings in rows",
      "jung": "a vegetable plot with rows of feathery green carrot tops only, brown soil between the rows"
     },
@@ -260,7 +260,7 @@
      ],
      "reihen": 2,
      "farbe": "#7d3c78",
-     "text": "a vegetable plot of red and white cabbages alternating",
+     "text": "a vegetable plot densely full of round green and red cabbages",
      "frisch": "a vegetable plot of bare brown tilled soil with tiny green seedlings in rows",
      "jung": "a vegetable plot with small young red and white cabbages alternating in rows, brown soil between them"
     },
@@ -273,7 +273,7 @@
      ],
      "reihen": 4,
      "farbe": "#9fbf5a",
-     "text": "a vegetable plot of leeks and red onions in rows",
+     "text": "a vegetable plot densely full of leeks and red onions in rows",
      "frisch": "a vegetable plot of bare brown tilled soil with tiny green seedlings in rows",
      "jung": "a vegetable plot with thin green leek and onion shoots in rows, brown soil between them"
     },
@@ -285,8 +285,8 @@
       190
      ],
      "farbe": "#e8892c",
-     "text": "a patch of big orange pumpkins with a wooden wheelbarrow",
-     "frisch": "a patch of bare brown soil with a wooden wheelbarrow"
+     "text": "an oval bed full of big red and white cabbages",
+     "frisch": "an oval bed of bare brown soil with a few tiny green seedlings"
     }
    ],
    "beschreibung": "the monastery vegetable garden in early summer: dark brown tilled soil, neat rectangular vegetable plots with low woven willow edging, a few small green shrubs",
@@ -358,9 +358,9 @@
      ],
      "rand": "#9a9488",
      "farbe": "#a7b8a0",
-     "text": "a raised bed of weathered grey wood full of silvery green sage bushes",
-     "frisch": "a raised bed of weathered grey wood with bare brown soil and a few tiny seedlings",
-     "jung": "a raised bed of weathered grey wood with small young sage plants, brown soil between them"
+     "text": "a raised bed of weathered grey wood full of bushy green mint",
+     "frisch": "a narrow bed of brown soil with a few tiny green seedlings, framed by a low wooden edge",
+     "jung": "small young mint plants growing in brown soil, framed by a low wooden edge"
     },
     {
      "station": "nn-finden",
@@ -372,9 +372,9 @@
      ],
      "rand": "#9a9488",
      "farbe": "#7fb04a",
-     "text": "a raised bed of weathered grey wood full of dense bright green lemon balm",
-     "frisch": "a raised bed of weathered grey wood with bare brown soil and a few tiny seedlings",
-     "jung": "a raised bed of weathered grey wood with small young lemon balm plants, brown soil between them"
+     "text": "a raised bed of weathered grey wood full of silvery green sage bushes",
+     "frisch": "a narrow bed of brown soil with a few tiny green seedlings, framed by a low wooden edge",
+     "jung": "small young sage plants growing in brown soil, framed by a low wooden edge"
     },
     {
      "station": "nn-zaehlen",
@@ -386,9 +386,9 @@
      ],
      "rand": "#9a9488",
      "farbe": "#efedd6",
-     "text": "a raised bed of weathered grey wood full of chamomile with many small white flowers with yellow centres",
-     "frisch": "a raised bed of weathered grey wood with bare brown soil and a few tiny seedlings",
-     "jung": "a raised bed of weathered grey wood with feathery green chamomile plants without any flowers, brown soil between them"
+     "text": "a raised bed of weathered grey wood full of dense bright green lemon balm",
+     "frisch": "a narrow bed of brown soil with a few tiny green seedlings, framed by a low wooden edge",
+     "jung": "small young lemon balm plants growing in brown soil, framed by a low wooden edge"
     },
     {
      "station": "nn-klavier",
@@ -400,9 +400,9 @@
      ],
      "rand": "#9a9488",
      "farbe": "#9a86c8",
-     "text": "a raised bed of weathered grey wood full of purple lavender in bloom",
-     "frisch": "a raised bed of weathered grey wood with bare brown soil and a few tiny seedlings",
-     "jung": "a raised bed of weathered grey wood with silvery green lavender bushes without flowers, brown soil between them"
+     "text": "a raised bed of weathered grey wood full of chamomile with many small white flowers with yellow centres",
+     "frisch": "a narrow bed of brown soil with a few tiny green seedlings, framed by a low wooden edge",
+     "jung": "small feathery green chamomile plants without flowers growing in brown soil, framed by a low wooden edge"
     },
     {
      "station": "nn-abschluss",
@@ -482,9 +482,9 @@
       170
      ],
      "farbe": "#3f7a35",
-     "text": "a big currant bush with long hanging strings of shiny red currants",
-     "jung": "a big green currant bush with leaves and long strings of small green unripe berries",
-     "frisch": "a bare currant bush with thin leafless brown twigs on brown soil"
+     "text": "a small currant tree with a round leafy green crown and many hanging strings of shiny red currants",
+     "jung": "a small currant tree with a round leafy green crown and tiny green unripe berries",
+     "frisch": "a small currant tree with thin bare brown leafless branches, standing in green grass"
     },
     {
      "station": "ac-auftakt",
@@ -507,9 +507,9 @@
      ],
      "reihen": 2,
      "farbe": "#4e8a3c",
-     "text": "raspberry canes on a wooden trellis heavy with red raspberries",
-     "jung": "green raspberry canes on a wooden trellis, no berries yet",
-     "frisch": "a wooden trellis with short bare brown raspberry canes on bare soil"
+     "text": "a long low wooden frame filled with tall green raspberry canes full of small red raspberries",
+     "jung": "a long low wooden frame filled with green leafy raspberry canes, no berries yet",
+     "frisch": "a long low wooden frame with brown soil and short bare brown raspberry canes"
     },
     {
      "station": "ac-klopfen",
@@ -521,8 +521,8 @@
      ],
      "farbe": "#3c6e3c",
      "text": "a group of round blueberry bushes full of dark blue berries",
-     "jung": "a group of round green blueberry bushes without berries",
-     "frisch": "a group of small bare leafless blueberry shrubs on brown soil"
+     "jung": "a group of round leafy green bushes without any berries",
+     "frisch": "a group of small bare leafless shrubs with thin brown twigs, standing in green grass"
     },
     {
      "station": "ac-abschluss",
@@ -533,7 +533,7 @@
      ],
      "farbe": "#3f7a35",
      "text": "an old cherry tree full of pairs of red cherries, a wooden ladder leaning against it and a basket of cherries in the grass",
-     "frisch": "a bare old cherry tree without leaves, only brown branches"
+     "frisch": "a bare old cherry tree without leaves, only brown branches, standing in green grass"
     }
    ],
    "beschreibung": "an early summer berry garden on a meadow slope: bright green grass, berry bushes and young cherry trees",
@@ -743,7 +743,7 @@
       "art": "brunnen",
       "r": 40
      },
-     "text": "a small round courtyard of white gravel with a little stone fountain full of clear water and white flowers around it",
+     "text": "a small round courtyard of white gravel with a little stone fountain full of clear water",
      "frisch": "a small round courtyard of white gravel with a dry empty stone fountain and bare soil around it"
     }
    ],
@@ -829,9 +829,9 @@
       160
      ],
      "farbe": "#5f9440",
-     "text": "a bed of yellow and blue irises at the pond bank",
-     "jung": "a bed of tall green sword-shaped iris leaves without flowers",
-     "frisch": "a bed of bare brown soil with a few short green shoots"
+     "text": "a small oval flower bed in the green lawn, densely full of yellow and blue iris flowers with tall sword-shaped leaves",
+     "jung": "a small oval flower bed in the green lawn with many tall green sword-shaped iris leaves, no flowers",
+     "frisch": "a small oval flower bed in the green lawn with bare brown soil and a few short green shoots"
     },
     {
      "station": "iv-abschluss",
@@ -842,7 +842,7 @@
      ],
      "farbe": "#9cbf4a",
      "text": "a big weeping willow with long hanging pale green branches",
-     "frisch": "a young bare weeping willow with thin leafless hanging twigs"
+     "frisch": "a young weeping willow with thin bare brown hanging twigs, no green leaves at all, the grass and the pond water under it stay as they are"
     }
    ],
    "beschreibung": "a calm pond garden with soft green grassy banks",
@@ -909,8 +909,8 @@
      ],
      "farbe": "#e58fb0",
      "text": "a wooden rose arch spanning the path, covered in pink climbing roses",
-     "jung": "a wooden rose arch spanning the path with green climbing stems and leaves, no flowers",
-     "frisch": "a bare wooden rose arch spanning the path, no plants on it"
+     "jung": "a wooden rose arch over the path with thin green climbing stems and leaves, no flowers",
+     "frisch": "a bare wooden rose arch over the path, no plants on it, the path under it stays"
     },
     {
      "station": "pk-schlaege",
@@ -920,9 +920,9 @@
       170
      ],
      "farbe": "#9b59b6",
-     "text": "a bed of tall purple foxgloves",
-     "jung": "a bed of green foxglove leaf rosettes without flowers",
-     "frisch": "a bed of bare brown soil with a few tiny green seedlings"
+     "text": "a round bed of bushy pink shrub roses in bloom",
+     "jung": "a round bed of bushy green rose bushes with leaves and closed green buds, no flowers",
+     "frisch": "a round bed of bare brown soil with a few small pruned rose stems"
     },
     {
      "station": "pk-hoeren",
@@ -933,7 +933,7 @@
      ],
      "farbe": "#e48fb3",
      "text": "a bed of big pink and purple peonies",
-     "jung": "a bed of green peony bushes with round closed green buds",
+     "jung": "a bed of many small bushy green peony plants with round closed green buds, no flowers",
      "frisch": "a bed of bare brown soil with a few tiny green seedlings"
     },
     {
@@ -986,10 +986,10 @@
      ],
      "rand": "#4d7a3a",
      "farbe": "#7fae55",
-     "text": "a square bed edged with a low box hedge, full of tall white Madonna lilies",
+     "text": "a square bed edged with a low box hedge, full of tall blue delphiniums",
      "frisch": "a square bed edged with a low box hedge, bare brown soil with a few tiny seedlings",
      "station_dy": 42,
-     "jung": "a square bed edged with a low box hedge, with green lily stems with leaves, no flowers"
+     "jung": "a square bed edged with a low box hedge, with green delphinium leaves, no flowers"
     },
     {
      "station": "zk-durmoll",
@@ -1024,10 +1024,10 @@
      ],
      "rand": "#4d7a3a",
      "farbe": "#7fae55",
-     "text": "a square bed edged with a low box hedge, full of tall blue delphiniums",
+     "text": "a square bed edged with a low box hedge, full of tall white Madonna lilies",
      "frisch": "a square bed edged with a low box hedge, bare brown soil with a few tiny seedlings",
      "station_dy": 42,
-     "jung": "a square bed edged with a low box hedge, with green delphinium leaves, no flowers",
+     "jung": "a square bed edged with a low box hedge, with green lily stems with leaves, no flowers",
      "beet_dy": -175
     },
     {
@@ -1120,7 +1120,7 @@
      ],
      "farbe": "#3c6e3c",
      "text": "a lush bed of big green ferns and hostas in the shade",
-     "jung": "a bed of half-grown green ferns in the shade",
+     "jung": "a round bed with many small half-grown green fern fronds on dark soil",
      "frisch": "a bed of bare dark soil with small curled young fern shoots"
     },
     {
@@ -1132,7 +1132,7 @@
      ],
      "farbe": "#f2c12e",
      "text": "a bed of golden yellow flowers in a patch of warm sunlight",
-     "jung": "a bed of green leafy plants without flowers in a patch of sunlight",
+     "jung": "a round bed with many small green leafy plants without flowers, in a patch of sunlight",
      "frisch": "a bed of bare brown soil with a few tiny green seedlings in a patch of sunlight"
     },
     {
@@ -1146,7 +1146,7 @@
      ],
      "farbe": "#5b86c9",
      "text": "a group of big round blue hydrangea bushes in full bloom",
-     "frisch": "a group of small bare leafless hydrangea shrubs with brown twigs"
+     "frisch": "a group of small bare leafless shrubs with thin brown twigs on dark soil"
     }
    ],
    "beschreibung": "a cool woodland garden under old beech trees: deep shade and moss on the left, warm sunlight on the grass on the right",
@@ -1192,7 +1192,7 @@
      "farbe": "#c7a33a",
      "rand": "#c2955c",
      "text": "the lowest vine rows with golden autumn leaves and bunches of grapes",
-     "frisch": "the lowest vine rows with bare brown vine stocks on bare earth, no leaves",
+     "frisch": "the lowest vine rows: short gnarled dark brown leafless vine trunks tied to wooden posts and wires, on bare earth",
      "jung": "the lowest vine rows with fresh green leaves, no grapes yet"
     },
     {
@@ -1206,7 +1206,7 @@
      "farbe": "#8f4a6e",
      "rand": "#c2955c",
      "text": "the middle vine terrace with pale green grapes on the left and dark purple grapes on the right",
-     "frisch": "the middle vine terrace with bare brown vine stocks on bare earth, no leaves",
+     "frisch": "the middle vine terrace: short gnarled dark brown leafless vine trunks tied to wooden posts and wires, on bare earth",
      "jung": "the middle vine terrace with fresh green leaves, no grapes yet"
     },
     {
@@ -1220,7 +1220,7 @@
      "farbe": "#a8742e",
      "rand": "#c2955c",
      "text": "the top vine terrace with ripe dark grapes and wicker harvest baskets full of grapes",
-     "frisch": "the top vine terrace with bare brown vine stocks on bare earth, no leaves"
+     "frisch": "the top vine terrace: short gnarled dark brown leafless vine trunks tied to wooden posts and wires, on bare earth"
     }
    ],
    "beschreibung": "a steep vineyard in early autumn: rows of vines on terraces held by dry stone walls, warm golden afternoon light",
