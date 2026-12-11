@@ -1,33 +1,256 @@
 {
- "_hinweis": "Eingabe für lageplan.py. Vorschlag von Claude, 11.12.2026. Je Bereich von unten nach oben: Beete in der Reihenfolge der nötigen Stationen (js/lernweg.js), Art der Fläche, Text für das Ausmalen. seite 1 = rechts vom Weg, -1 = links. kulisse: [x, Höhe über der Unterkante des Bereichs, Radius, Farbe].",
+ "_hinweis": "Eingabe für lageplan.py. Vorschlag von Claude, 11.12.2026. Je Bereich von unten nach oben die Beete in der Reihenfolge der nötigen Stationen (js/lernweg.js). seite 1 = rechts vom Weg, -1 = links (ohne Angabe abwechselnd). abstand: mittlerer Abstand der Stationen, unruhe: wie stark Abstände, Schwung und Größen schwanken. kulisse.arten: [Art, Anzahl, kleinster Radius, größter Radius], frei verteilt, wo Platz ist. dinge: feste Dinge, u = Höhe über der Unterkante des Bereichs.",
  "bereiche": [
   {
-   "id": "obstwiese", "ort": "Obstwiese am Bach", "weg": "kurven", "schwung": 150, "unten": 330, "abstand": 280, "oben": 170,
-   "grund": "#9ccb62", "grenze": "hecke", "grenzfarbe": "#eef0e2",
-   "wasser": [{"unten": 40, "hoehe": 120}],
-   "kulisse": [[120, 560, 70, "#f3dfe6"], [930, 900, 64, "#f6f1ef"], [110, 1380, 58, "#f6f1ef"], [915, 1620, 72, "#f3dfe6"]],
+   "id": "obstwiese",
+   "ort": "Obstwiese am Bach",
+   "weg": "kurven",
+   "schwung": 150,
+   "abstand": 285,
+   "unruhe": 0.16,
+   "unten": 300,
+   "oben": 190,
+   "eingang": 150,
+   "grund": "#9ccb62",
+   "grenze": {
+    "art": "hecke",
+    "farbe": "#eef0e2",
+    "dicke": 54
+   },
+   "wasser": [
+    {
+     "unten": 40,
+     "hoehe": 110
+    }
+   ],
+   "kulisse": {
+    "arten": [
+     [
+      "baum",
+      5,
+      52,
+      74
+     ],
+     [
+      "strauch",
+      6,
+      18,
+      30
+     ]
+    ],
+    "farben": {
+     "baum": [
+      "#f6f1ef",
+      "#f3dfe6",
+      "#f8e8ec"
+     ],
+     "strauch": [
+      "#7fb04a",
+      "#f2d04b",
+      "#ffffff"
+     ]
+    }
+   },
+   "dinge": [
+    {
+     "art": "kasten",
+     "x": 930,
+     "u": 1240,
+     "r": 20,
+     "farbe": "#d9b45a"
+    },
+    {
+     "art": "kasten",
+     "x": 980,
+     "u": 1290,
+     "r": 20,
+     "farbe": "#d9b45a"
+    }
+   ],
    "beete": [
-    {"station": "nb-linie", "art": "beet", "form": "rechteck", "groesse": [330, 190], "reihen": 5, "farbe": "#d9534f", "text": "a rectangular bed with exactly five straight rows of tulips, red, yellow and white"},
-    {"station": "nb-hoeher", "art": "beet", "groesse": [300, 190], "farbe": "#f2d04b", "text": "an oval bed full of yellow daffodils"},
-    {"station": "nb-schritt", "art": "beet", "groesse": [310, 180], "farbe": "#f4f4ee", "text": "an oval bed full of white daisies"},
-    {"station": "nb-hoeren", "art": "beet", "groesse": [300, 180], "farbe": "#8e6bbf", "text": "an oval bed full of purple bellflowers"},
-    {"station": "nb-chorsatz", "art": "beet", "groesse": [250, 200], "farbe": "#6fa8d6", "text": "a round bed in four quarters of flowers, white, yellow, blue and pink"},
-    {"station": "nb-abschluss", "art": "baum", "groesse": [300, 300], "farbe": "#f6dbe3", "text": "a big old apple tree in full white and pink blossom"}
-   ]
+    {
+     "station": "nb-linie",
+     "form": "eckig",
+     "groesse": [
+      310,
+      190
+     ],
+     "reihen": 5,
+     "farbe": "#d9534f",
+     "text": "a rectangular bed with exactly five long straight rows of tulips, red, yellow and white"
+    },
+    {
+     "station": "nb-hoeher",
+     "groesse": [
+      290,
+      175
+     ],
+     "farbe": "#f2d04b",
+     "text": "a bed of yellow daffodils"
+    },
+    {
+     "station": "nb-schritt",
+     "groesse": [
+      300,
+      170
+     ],
+     "farbe": "#f4f4ee",
+     "text": "a bed of white daisies"
+    },
+    {
+     "station": "nb-hoeren",
+     "groesse": [
+      290,
+      170
+     ],
+     "farbe": "#8e6bbf",
+     "text": "a bed of purple bellflowers"
+    },
+    {
+     "station": "nb-chorsatz",
+     "form": "oval",
+     "rau": 0.02,
+     "groesse": [
+      230,
+      200
+     ],
+     "farbe": "#6fa8d6",
+     "text": "a round bed divided into four quarters of flowers, white, yellow, blue and pink"
+    },
+    {
+     "station": "nb-abschluss",
+     "art": "baum",
+     "groesse": [
+      250,
+      250
+     ],
+     "farbe": "#f6dbe3",
+     "text": "a big old apple tree in full white and pink blossom"
+    }
+   ],
+   "beschreibung": "a spring orchard meadow: fresh light green grass with tiny white and yellow wildflowers, small blossoming white and pink fruit trees, a clear blue brook with a wooden footbridge at the bottom, two straw beehives, a low blossoming white hawthorn hedge at its upper end",
+   "wegtext": "a sandy footpath"
   },
   {
-   "id": "gemuesegarten", "ort": "Gemüsegarten", "weg": "gerade", "unten": 190, "abstand": 230, "oben": 200,
-   "grund": "#8a6a45", "grenze": "zaun", "grenzfarbe": "#9b7a52",
-   "kulisse": [],
+   "id": "gemuesegarten",
+   "ort": "Gemüsegarten",
+   "weg": "kurven",
+   "schwung": 95,
+   "abstand": 255,
+   "unruhe": 0.18,
+   "unten": 190,
+   "oben": 200,
+   "grund": "#8a6a45",
+   "grenze": {
+    "art": "zaun",
+    "farbe": "#9b7a52"
+   },
+   "kulisse": {
+    "arten": [
+     [
+      "strauch",
+      7,
+      20,
+      34
+     ],
+     [
+      "baum",
+      2,
+      50,
+      60
+     ]
+    ],
+    "farben": {
+     "strauch": [
+      "#6d9c3c",
+      "#8cc063",
+      "#b5a04a"
+     ],
+     "baum": [
+      "#5f9440"
+     ]
+    }
+   },
    "beete": [
-    {"station": "st-schlag", "art": "beet", "form": "rechteck", "seite": -1, "groesse": [360, 170], "reihen": 3, "farbe": "#6d9c3c", "text": "a rectangular plot with bean poles in even rows"},
-    {"station": "st-werte", "art": "beet", "form": "rechteck", "seite": 1, "groesse": [360, 170], "reihen": 3, "farbe": "#7fb04a", "text": "a rectangular plot of green peas"},
-    {"station": "st-welcher", "art": "beet", "form": "rechteck", "seite": -1, "groesse": [360, 170], "reihen": 3, "farbe": "#8cc063", "text": "a rectangular plot of cabbages and lettuces"},
-    {"station": "st-ergaenzen", "art": "beet", "form": "rechteck", "seite": 1, "groesse": [360, 170], "reihen": 4, "farbe": "#e07b2e", "text": "a rectangular plot of carrots"},
-    {"station": "st-erkennen", "art": "beet", "form": "rechteck", "seite": 1, "groesse": [360, 170], "reihen": 3, "farbe": "#7d3c78", "text": "a rectangular plot of alternating red and white cabbages"},
-    {"station": "st-klopfen", "art": "beet", "form": "rechteck", "seite": -1, "groesse": [360, 170], "reihen": 4, "farbe": "#9fbf5a", "text": "a rectangular plot of leeks and onions"},
-    {"station": "st-abschluss", "art": "beet", "form": "rechteck", "seite": 1, "groesse": [360, 190], "farbe": "#e8892c", "text": "a plot of big orange pumpkins with a wheelbarrow"}
-   ]
+    {
+     "station": "st-schlag",
+     "form": "eckig",
+     "groesse": [
+      330,
+      170
+     ],
+     "reihen": 3,
+     "farbe": "#6d9c3c",
+     "text": "a vegetable plot with bean poles in three straight rows"
+    },
+    {
+     "station": "st-werte",
+     "form": "eckig",
+     "groesse": [
+      320,
+      160
+     ],
+     "reihen": 3,
+     "farbe": "#7fb04a",
+     "text": "a vegetable plot of green peas"
+    },
+    {
+     "station": "st-welcher",
+     "form": "eckig",
+     "groesse": [
+      320,
+      170
+     ],
+     "reihen": 3,
+     "farbe": "#8cc063",
+     "text": "a vegetable plot of round cabbages and lettuces"
+    },
+    {
+     "station": "st-ergaenzen",
+     "form": "eckig",
+     "groesse": [
+      320,
+      160
+     ],
+     "reihen": 4,
+     "farbe": "#e07b2e",
+     "text": "a vegetable plot of carrots with feathery green tops"
+    },
+    {
+     "station": "st-erkennen",
+     "form": "eckig",
+     "groesse": [
+      330,
+      170
+     ],
+     "reihen": 2,
+     "farbe": "#7d3c78",
+     "text": "a vegetable plot of red and white cabbages alternating"
+    },
+    {
+     "station": "st-klopfen",
+     "form": "eckig",
+     "groesse": [
+      320,
+      160
+     ],
+     "reihen": 4,
+     "farbe": "#9fbf5a",
+     "text": "a vegetable plot of leeks and red onions in rows"
+    },
+    {
+     "station": "st-abschluss",
+     "form": "oval",
+     "groesse": [
+      320,
+      190
+     ],
+     "farbe": "#e8892c",
+     "text": "a patch of big orange pumpkins with a wooden wheelbarrow"
+    }
+   ],
+   "beschreibung": "the monastery vegetable garden in early summer: dark brown tilled soil, neat vegetable plots with low woven willow edging, small green shrubs, a woven willow fence with a gap at its upper end",
+   "wegtext": "a path of pale trodden earth"
   }
  ]
 }
