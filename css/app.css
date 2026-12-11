@@ -2082,7 +2082,7 @@ a {
 }
 .gn .gb-schild {
   left: 10px;
-  max-width: 52%;
+  max-width: 44%;
   transform: translateY(-50%);
   text-align: left;
 }
@@ -2090,7 +2090,7 @@ a {
    Tippfläche 48 Punkte, sichtbarer Stein 32 (padding) */
 .gn .gb-station {
   padding: 8px;
-  background: radial-gradient(circle at 38% 32%, #f4ead2 0, #d9c59c 45%, #a88a5c 100%) content-box;
+  background: radial-gradient(circle at 38% 32%, #f4ead2 0, #d9c59c 45%, #a88a5c 82%, #6b5332 100%) content-box;
   filter: drop-shadow(0 1.5px 1.5px rgba(40, 30, 10, 0.45));
 }
 .gn .gb-station.abschluss {
@@ -2113,7 +2113,7 @@ a {
   left: calc(100% + 6px);
 }
 .gn .gb-station.zu {
-  background-image: radial-gradient(circle at 38% 32%, #f3efe6 0, #d8d0bf 42%, #a89c86 100%);
+  background-image: radial-gradient(circle at 38% 32%, #f3efe6 0, #d8d0bf 42%, #a89c86 82%, #625a4c 100%);
 }
 .garten-laden {
   padding: 40px 18px;

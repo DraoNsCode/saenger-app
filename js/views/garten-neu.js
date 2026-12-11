@@ -154,7 +154,11 @@ export function zeigeGartenNeu(wurzel) {
     requestAnimationFrame(() => { springeZuMir(false); knoepfe(); });
     window.addEventListener('scroll', knoepfe, { passive: true });
   }).catch(() => {
-    if (!aus) weg.replaceChildren(h('p', { class: 'garten-laden' }, 'Der Garten konnte nicht geladen werden.'));
+    if (aus) return;
+    // Ohne Bild bleibt der Weg zur nächsten Station offen (frische Prüfung, 11.12.2026)
+    weg.replaceChildren(h('p', { class: 'garten-laden' }, 'Der Garten konnte nicht geladen werden. Dein Fortschritt ist gespeichert. Prüfe die Internetverbindung und lade die Seite neu.'));
+    if (weiter) weiter.hidden = false;
+    leiste.hidden = !weiter && !heuteUeben;
   });
 
   return aufraeumen;

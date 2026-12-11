@@ -10,12 +10,13 @@ from PIL import Image
 KACHEL, UEBER, QUALI = 1024, 2, 82
 
 # Platz für das Schild eines Bereichs: am unteren Ende (man kommt von unten), links oder rechts, ohne ein Beet
-# oder einen Stationsstein zu verdecken. Maße fürs Handy (375 Punkte breit, 1 Punkt = 2,73 Bildpunkte): Das Schild
-# ist höchstens 52 % breit (lange Namen brechen um, css/app.css .gn .gb-schild) und bis 58 Punkte hoch. Auf breiteren
-# Schirmen ist es im Verhältnis kleiner. Ergebnis: Mitte des Schilds (y) und Seite.
+# oder einen Stationsstein zu verdecken und ohne den Weg (sonst verdeckt es den Übergang). Maße fürs Handy (375 Punkte
+# breit, 1 Punkt = 2,73 Bildpunkte): Das Schild ist höchstens 44 % breit (lange Namen brechen um, css/app.css
+# .gn .gb-schild) und bis 58 Punkte hoch. Auf breiteren Schirmen ist es im Verhältnis kleiner. Ergebnis: Mitte des
+# Schilds (y) und Seite.
 def schildplatz(b, plan, zonen, stationen):
     k = 1024 / 375
-    hoch, breit = 58 * k, 0.52 * 1024
+    hoch, breit = 58 * k, 0.44 * 1024
     hindernisse = []
     for f in plan["beete"]:
         for umriss in (f.get("umriss"), zonen.get(f["station"], {}).get("zone")):
@@ -25,10 +26,16 @@ def schildplatz(b, plan, zonen, stationen):
             hindernisse.append((min(xs) - 8, min(ys) - 8, max(xs) + 8, max(ys) + 8))
     for s in stationen:
         hindernisse.append((s["x"] - 70, s["y"] - 70, s["x"] + 70, s["y"] + 70))
+    rand = plan["wegbreite"] / 2 + 12
+    for x, y in plan["weg"][::3]:
+        hindernisse.append((x - rand, y - 14, x + rand, y + 14))
     frei = lambda r: all(r[2] <= h[0] or r[0] >= h[2] or r[3] <= h[1] or r[1] >= h[3] for h in hindernisse)
     y0, y1 = b["y"]
-    # zuerst auf der Grenze zum Bereich darunter (am Eingang), dann weiter hinauf
-    for y in range(int(min(y1 + 20, plan["hoehe"] - hoch / 2 - 10)), int(y0 + hoch), -10):
+    # zuerst im eigenen Bereich direkt über der Grenze (am Eingang), dann auf der Grenze, dann weiter hinauf
+    unten = int(min(y1, plan["hoehe"]) - hoch / 2 - 10)
+    reihe = list(range(unten, int(y1 - 0.4 * (y1 - y0)), -10)) + [int(y1 + 20)] + list(range(int(y1 - 0.4 * (y1 - y0)), int(y0 + hoch), -10))
+    for y in reihe:
+        if y + hoch / 2 > plan["hoehe"]: continue
         for seite, x0 in (("links", 10 * k), ("rechts", 1024 - 10 * k - breit)):
             if frei((x0, y - hoch / 2, x0 + breit, y + hoch / 2)):
                 return {"y": y, "seite": seite}

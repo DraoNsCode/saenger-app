@@ -9,6 +9,21 @@ description: Stand, Werkzeuge und Erfahrungen für die Grafik des Klostergartens
 
 **Stand (26.11.2026):** Stil gewählt: gemaltes Bilderbuch (ENTSCHEIDUNGEN.md, „Stilrunde 2“, Bild `geruest/stil2/b-geruest.webp`). Technik als Vorarbeit: ein KI-Bild je Bereich, die Beete wachsen Station für Station (ENTSCHEIDUNGEN.md, „Ein Bild je Bereich“, Daniel: „Richtung passt vorerst“). Bereich 1 und 2 liegen als Bildlauf vor (`geruest/garten-lauf.html`), Daniel: „Optik passt grundsätzlich“, aber zu ähnlich. Laut Plan (FAHRPLAN.md, Vorschlag) wird das Aussehen in Phase 3 zuerst in Worten festgelegt, gemalt wird in Phase 4. Seit dem 29.11.2026 läuft Phase 3 als „Worte mit Bildprobe“ (OPTIK.md): Das Gesamtbild aller Bereiche liegt als Vorschlag mit Probebildern vor und wartet auf Daniels Antworten. Festgelegt ist nur, was in `ENTSCHEIDUNGEN.md` steht. Alles andere auf dieser Seite ist Vorschlag und Erfahrung von Claude.
 
+## Garten aus dem Lageplan (11.12.2026, Vorschlag und Erfahrung von Claude)
+
+Daniels Vorgabe: Das Gerüst entsteht per Rechnung, die KI malt nur aus (ENTSCHEIDUNGEN.md, „Garten: Neustart“, 11.12.2026). Werkzeuge in `garten/neu/plan/`, Probe in der App unter `#/garten-neu`.
+
+- **Ablauf:** `lageplan.py` (Weg, Stationen, Beete, Grenzen, Kulisse; feste Seeds) → `fenster.py` (Fenster 1024 x 1536, 576 Zeilen Überlappung, Z-Image-Turbo mit ControlNet HED „alibaba-pai Controlnet Union 2.1 8steps“, Stärke 0,7, über den Space `RioShiina/ImageGen`, `dynamic_space`, Werkzeug `ImageGen_run`) → `naht.py` (Naht durch Boden und Weg, nie durch ein Ding) → `zustand.py` (je Beet frisch und jung als Inpaint nur in der Zone; voll ausbessern mit `einbacken`) → `ausgabe.py` (WebP-Kacheln, Ebenen, `garten/neu/web/garten.json`).
+- **Eingaben holt der Space per URL:** Steuerbilder erst committen und pushen, dann über raw.githubusercontent.com mit der vollen Commit-Kennung angeben.
+- **Space-Neustart:** Ergebnisse und Auftragsnummern verschwinden (TASK_NOT_FOUND, 403 auf Dateien). Ergebnisse sofort laden. Direkt nach einem Neustart scheitern gleichzeitige Aufträge (FileNotFoundError, „Errno 17 File exists“), während das Modell lädt: erst einen schicken, dann den Rest.
+- **cfg ist 1:** Der Negativtext wirkt nicht. Was nicht im Bild sein soll, muss der positive Text oder das Steuerbild ausschließen.
+- **Leserichtung:** Die KI legt die Beete in der Reihenfolge des Textes an. Den Text deshalb von oben nach unten mit Lagewörtern ordnen (`haupttext` in `zustand.py`). Malt sie ein Beet trotzdem woanders hin, den Text an das Gemalte anpassen statt neu zu würfeln (`bereiche.json`).
+- **Zonen nach dem Bild:** Weicht ein gemaltes Ding von seiner Planstelle ab, in `garten1/zonen.json` die Fläche so eintragen, wie sie gemalt ist (`zone`, Polygone). Der Schlüssel heißt nicht `umriss`, den haben die Beete im Plan schon.
+- **Gerüste vom Code statt Kleckse:** Kahle und junge Zustände malt die KI auf glattem Grund als flache grüne Kleckse oder als Bretter. Hilft: das Gerüst ins Steuerbild zeichnen. Rebpfähle mit Drähten und Stöcken (`rebstoecke`), kahle Sträucher und Bäume als Astgerüst (`kahle_straeucher`, `kahler_baum`), junge Beete als Schwertblätter, Buschkreise oder Ring (`junges_gerust`, in `zonen.json` `gerust_jung`). Den Wegrand dabei aussparen, sonst wachsen Büsche auf dem Weg.
+- **Je Beet die beste Variante:** Zwei Varianten je Auftrag, je Beet wählen (`einsetzen … --nur st1,st2`). Gute Teile aus zwei Varianten lassen sich in der Maske mischen (Lilienbeet: Buchsrand aus der einen, Gras darüber aus der anderen).
+- **Bekannte Schwäche:** Um kahle Bäume bleibt oft ein glatter heller Hof, wo die Krone war. Ein Farbabgleich der Zone an den Rasen rundherum färbte den Weg mit, nicht übernommen.
+- **Station sichtbar machen:** Im Bild liegt an der Station nur Weg. Der Stein kommt aus dem CSS (`.gn .gb-station`). Zwei Stationen dürfen höchstens eine Tippfläche (48 Punkte, auf dem Handy etwa 131 Bildpunkte) nah beieinander liegen, sonst in `zonen.json` `stelle` setzen.
+
 ## So arbeiten
 
 1. In `ENTSCHEIDUNGEN.md` die Abschnitte „Der Weg als Klostergarten“, „Garten neu“ und „Plan und Aufräumen“ lesen.
