@@ -1,0 +1,137 @@
+# Zustände der Beete (frisch, jung, voll) auf dem fertig gemalten Garten (Vorschlag von Claude, 11.12.2026).
+#
+# Der Garten wird einmal ganz gemalt (fenster.py). Danach wird je Zustand nur die Fläche der Beete neu
+# gemalt (Inpaint), alles drumherum bleibt Bild für Bild gleich: Weg, Wiese, Nachbarbeete. ControlNet hält
+# auch hier die Kanten des Lageplans fest, so bleibt jedes Beet an Ort und Größe. Ergebnis je Beet und
+# Zustand: eine Ebene mit weichem Rand, die die App über das Grundbild legt.
+#
+#   python zustand.py vorbereiten <plan> <bereiche.json> <zustand> <name> [station ...]
+#        -> steuer/<name>-z<k>-bild.png, -kanten.png, roh/<name>-z<k>.json (Auftrag) und .meta.json
+#   python zustand.py einsetzen <plan> <name> <k> <bild.png>   -> <plan>/zustand/<station>-<zustand>.png
+#   python zustand.py vorschau <plan> <zustand> [<zustand> je Station als station=zustand ...]
+import json, sys, os
+from PIL import Image, ImageDraw, ImageFilter
+import numpy as np
+from lageplan import form_punkte
+import fenster
+
+FH = 1536
+
+def umriss(f):
+    """Fläche eines Beets oder Baums (Krone und Stamm) in Bildpunkten des ganzen Gartens."""
+    if f["art"] == "baum":
+        r = f["rx"]
+        krone = form_punkte({"cx": f["cx"], "cy": f["cy"], "rx": r, "ry": r * 0.88, "seed": f["seed"], "rau": 0.1})
+        stamm = [(f["cx"] - r * 0.14, f["cy"] + r * 0.2), (f["cx"] + r * 0.14, f["cy"] + r * 0.2),
+                 (f["cx"] + r * 0.14, f["cy"] + r * 0.8), (f["cx"] - r * 0.14, f["cy"] + r * 0.8)]
+        return [krone, stamm], 26
+    return [form_punkte(f)], 14
+
+def zonenmaske(f, y0, h, rand=None, extra=0):
+    teile, r = umriss(f)
+    r = (rand if rand is not None else r) + extra
+    m = Image.new("L", (1024, h), 0); d = ImageDraw.Draw(m)
+    for p in teile:
+        p = [(x, y - y0) for x, y in p]
+        d.polygon(p, fill=255)
+        if r > 0:            # Rand nach außen: Linie mittig auf dem Umriss (polygon(width=) zeichnet nur nach innen)
+            d.line(p + [p[0]], fill=255, width=2 * r, joint="curve")
+    return m
+
+def kasten(f):
+    teile, r = umriss(f)
+    xs = [x for p in teile for x, _ in p]; ys = [y for p in teile for _, y in p]
+    return min(xs) - r, min(ys) - r, max(xs) + r, max(ys) + r
+
+def fenster_waehlen(beete, H, gemalt_ab=0):
+    """Fenster so legen, dass jedes Beet ganz in einem liegt (von unten nach oben), nur im schon gemalten Teil."""
+    rest = sorted(beete, key=lambda f: -kasten(f)[3])
+    out = []
+    while rest:
+        unten = min(H, kasten(rest[0])[3] + 60)
+        y0 = min(max(gemalt_ab, unten - FH), H - FH)
+        drin = [f for f in rest if kasten(f)[1] >= y0 + 30 and kasten(f)[3] <= y0 + FH - 30]
+        out.append((int(y0), drin))
+        rest = [f for f in rest if f not in drin]
+    return out
+
+if __name__ == "__main__":
+    cmd, ordner = sys.argv[1], sys.argv[2]
+    plan = json.load(open(f"{ordner}/plan.json", encoding="utf-8"))
+    H = plan["hoehe"]
+    if cmd == "vorbereiten":
+        bereiche = json.load(open(sys.argv[3], encoding="utf-8"))["bereiche"]
+        zustand, name, nur = sys.argv[4], sys.argv[5], sys.argv[6:]
+        texte = {bt["station"]: bt for b in bereiche for bt in b["beete"]}
+        def text(st): return texte[st]["text"] if zustand == "voll" else texte[st].get(zustand)
+        beete = [f for f in plan["beete"] if text(f["station"]) and (not nur or f["station"] in nur)]
+        gemalt = Image.open(f"{ordner}/gemalt.png").convert("RGB")
+        kanten = Image.open(f"{ordner}/kanten.png").convert("L")
+        os.makedirs("steuer", exist_ok=True); os.makedirs("roh", exist_ok=True)
+        alpha = np.asarray(Image.open(f"{ordner}/gemalt.png").convert("RGBA"))[:, :, 3]
+        gemalt_ab = int(np.argmax(alpha.max(1) > 0))
+        for k, (y0, drin) in enumerate(fenster_waehlen(beete, H, gemalt_ab)):
+            maske = Image.new("L", (1024, FH), 0)
+            kt = kanten.crop((0, y0, 1024, y0 + FH))
+            for f in drin:
+                maske = Image.fromarray(np.maximum(np.asarray(maske), np.asarray(zonenmaske(f, y0, FH))))
+                if f["art"] == "baum" and zustand != "voll":
+                    # kahler Baum: Kronenumriss weg, nur Stamm und Äste ohne Laub
+                    krone = zonenmaske(f, y0, FH, rand=4)
+                    stamm = Image.new("L", (1024, FH), 0)
+                    r = f["rx"]; ImageDraw.Draw(stamm).rectangle(
+                        [f["cx"] - r * 0.2, f["cy"] + r * 0.15 - y0, f["cx"] + r * 0.2, f["cy"] + r * 0.85 - y0], fill=255)
+                    weg = np.asarray(krone) > 0
+                    weg &= ~(np.asarray(stamm) > 0)
+                    a = np.asarray(kt).copy(); a[weg] = 0; kt = Image.fromarray(a)
+            bild = gemalt.crop((0, y0, 1024, y0 + FH)).convert("RGBA")
+            bild.putalpha(Image.fromarray(255 - np.asarray(maske)))
+            bild.save(f"steuer/{name}-z{k}-bild.png"); kt.save(f"steuer/{name}-z{k}-kanten.png")
+            # Eingabe: das Fenster wie beim Malen, nur die Beete im neuen Zustand
+            p2 = dict(plan)
+            p2["beete"] = [dict(f, text=text(f["station"]) if f in drin else texte[f["station"]]["text"]) for f in plan["beete"]]
+            regionen = []
+            for f in drin:
+                x0, ya, x1, yb = kasten(f)
+                regionen.append({"text": text(f["station"]) + ", gouache storybook painting", "x": max(0, int(x0)) // 8 * 8,
+                                 "y": max(0, int(ya - y0)) // 8 * 8, "w": int(min(1024, x1) - max(0, x0)) // 8 * 8,
+                                 "h": int(min(FH, yb - y0) - max(0, ya - y0)) // 8 * 8, "staerke": 1.0})
+            auftrag = {"aufgabe": "inpaint", "bild_datei": f"steuer/{name}-z{k}-bild.png", "seed": 7 + k, "anzahl": 2,
+                       "text": fenster.text_fuer(p2, bereiche, y0, y0 + FH),
+                       "steuer": [{"art": "HED", "datei": f"steuer/{name}-z{k}-kanten.png", "staerke": 0.7}],
+                       "bereiche": regionen[:10]}
+            json.dump(auftrag, open(f"roh/{name}-z{k}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            json.dump({"y0": y0, "zustand": zustand, "stationen": [f["station"] for f in drin]},
+                      open(f"roh/{name}-z{k}.meta.json", "w"))
+            print(k, y0, zustand, [f["station"] for f in drin])
+    elif cmd == "einsetzen":
+        name, k, bild = sys.argv[3], int(sys.argv[4]), sys.argv[5]
+        meta = json.load(open(f"roh/{name}-z{k}.meta.json"))
+        y0, zustand = meta["y0"], meta["zustand"]
+        neu = Image.open(bild).convert("RGB").resize((1024, FH), Image.LANCZOS)
+        os.makedirs(f"{ordner}/zustand", exist_ok=True)
+        lagen_pfad = f"{ordner}/zustand/lagen.json"
+        lagen = json.load(open(lagen_pfad)) if os.path.exists(lagen_pfad) else {}
+        for f in plan["beete"]:
+            if f["station"] not in meta["stationen"]: continue
+            m = zonenmaske(f, y0, FH).filter(ImageFilter.GaussianBlur(5))
+            m = Image.fromarray(np.minimum(np.asarray(m), np.asarray(zonenmaske(f, y0, FH)))).filter(ImageFilter.GaussianBlur(2))
+            x0, ya, x1, yb = [int(v) for v in kasten(f)]
+            x0, x1 = max(0, x0), min(1024, x1); ya, yb = max(y0, ya), min(y0 + FH, yb)
+            ebene = neu.crop((x0, ya - y0, x1, yb - y0)).convert("RGBA")
+            ebene.putalpha(m.crop((x0, ya - y0, x1, yb - y0)))
+            ebene.save(f"{ordner}/zustand/{f['station']}-{zustand}.png")
+            lagen.setdefault(f["station"], {})[zustand] = [x0, ya, x1 - x0, yb - ya]
+            print(f["station"], zustand, [x0, ya, x1 - x0, yb - ya])
+        json.dump(lagen, open(lagen_pfad, "w"), indent=1)
+    elif cmd == "vorschau":
+        standard, einzeln = sys.argv[3], dict(a.split("=") for a in sys.argv[4:])
+        g = Image.open(f"{ordner}/gemalt.png").convert("RGBA")
+        lagen = json.load(open(f"{ordner}/zustand/lagen.json"))
+        for st, z in lagen.items():
+            want = einzeln.get(st, standard)
+            if want not in z: want = "frisch" if want == "jung" and "frisch" in z else want
+            if want in z:
+                x, y, w, h = z[want]
+                g.alpha_composite(Image.open(f"{ordner}/zustand/{st}-{want}.png"), (x, y))
+        g.convert("RGB").save(f"{ordner}/vorschau-{standard}.png"); print("vorschau", standard)

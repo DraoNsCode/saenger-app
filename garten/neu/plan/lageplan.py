@@ -9,7 +9,8 @@
 # Bäume und Sträucher werden frei verteilt, wo Platz ist. Jede Zufallszahl hat einen festen Seed: Der
 # Plan ist bei jedem Lauf gleich.
 #
-# Ausgabe: farbplan.png (zum Ansehen), kanten.png (Steuerbild für ControlNet), plan.json (alle Lagen).
+# Ausgabe: farbplan.png (zum Ansehen), kanten.png (Steuerbild für ControlNet), plan.json (alle Lagen),
+# objekte.png (wo Dinge stehen; die Nähte zwischen den Malfenstern weichen ihnen aus).
 #   python lageplan.py <bereiche.json> <ausgabeordner>
 #
 # Koordinaten: Bildpunkte bei 1024 Breite, y von oben. Der Garten beginnt unten (Bereich 1).
@@ -208,7 +209,7 @@ class Plan:
                 df.ellipse([x - r * 0.8, y + r * 0.45, x + r * 0.8, y + r * 0.85], fill="#6f9a45")
         # Weg
         r = WEG / 2
-        kw = neu()
+        kw = self.kenn_weg = neu()
         for (x, y) in self.weg:
             df.ellipse([x - r, y - r, x + r, y + r], fill="#e3cfa0")
             de.ellipse([x - r, y - r, x + r, y + r], fill=kw)
@@ -278,6 +279,14 @@ class Plan:
         pts = form_punkte({"cx": x, "cy": y, "rx": r, "ry": r * 0.88, "seed": seed, "rau": 0.1})
         df.polygon(pts, fill=farbe); de.polygon(pts, fill=neu())
 
+    def objekte(self):
+        """Karte für die Nähte: 0 Boden, 100 Weg, 255 Ding (Beet, Baum, Strauch, Grenze, Wasser, Steg).
+        fenster.py führt jede Naht nur durch Boden und Weg, nie durch ein Ding."""
+        e = np.asarray(self.etik).astype(np.int32)
+        m = np.where(e == 0, 0, np.where(e == self.kenn_weg, 100, 255)).astype(np.uint8)
+        m = np.maximum(m, np.where(np.asarray(self.linien) > 0, 255, 0).astype(np.uint8))   # Stämme, Pfosten
+        return Image.fromarray(m)
+
     def kanten(self):
         e = np.asarray(self.etik).astype(np.int32)
         k = np.zeros(e.shape, bool)
@@ -307,6 +316,7 @@ if __name__ == "__main__":
     p = Plan(bereiche); p.rechnen(); p.zeichnen()
     p.farbe.save(f"{aus}/farbplan.png"); p.kanten().save(f"{aus}/kanten.png")
     json.dump(p.json(), open(f"{aus}/plan.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    p.objekte().save(f"{aus}/objekte.png")
     print("Hoehe", p.H, "Stationen", len(p.stationen), "Kulisse", len(p.dinge))
     for f in p.flaechen:
         print(f"  {f['station']:14s} Abstand zum Weg {f['abstand_weg']:5.1f}  Groesse {2*f['rx']:.0f}x{2*f['ry']:.0f}")

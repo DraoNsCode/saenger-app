@@ -1,5 +1,5 @@
 {
- "_hinweis": "Eingabe für lageplan.py. Vorschlag von Claude, 11.12.2026. Je Bereich von unten nach oben die Beete in der Reihenfolge der nötigen Stationen (js/lernweg.js). seite 1 = rechts vom Weg, -1 = links (ohne Angabe abwechselnd). abstand: mittlerer Abstand der Stationen, unruhe: wie stark Abstände, Schwung und Größen schwanken. kulisse.arten: [Art, Anzahl, kleinster Radius, größter Radius], frei verteilt, wo Platz ist. dinge: feste Dinge, u = Höhe über der Unterkante des Bereichs.",
+ "_hinweis": "Eingabe für lageplan.py. Vorschlag von Claude, 11.12.2026. Je Bereich von unten nach oben die Beete in der Reihenfolge der nötigen Stationen (js/lernweg.js). seite 1 = rechts vom Weg, -1 = links (ohne Angabe abwechselnd). abstand: mittlerer Abstand der Stationen, unruhe: wie stark Abstände, Schwung und Größen schwanken. kulisse.arten: [Art, Anzahl, kleinster Radius, größter Radius], frei verteilt, wo Platz ist. dinge: feste Dinge, u = Höhe über der Unterkante des Bereichs. beschreibung: nur Boden und Art des Bereichs (gilt für jedes Fenster). merkmale: kommen nur in die Eingabe eines Fensters, in dem sie liegen (wo: grenze = oben am Bereich, wasser = Bach, u: [von, bis] über der Unterkante). text: Beet voll (Station mit allem geschafft), jung: nötige Station geschafft, freiwillige offen (nur wenn es freiwillige gibt), frisch: noch nicht geschafft.",
  "bereiche": [
   {
    "id": "obstwiese",
@@ -77,7 +77,9 @@
      ],
      "reihen": 5,
      "farbe": "#d9534f",
-     "text": "a rectangular bed with exactly five long straight rows of tulips, red, yellow and white"
+     "text": "a rectangular bed with exactly five long straight rows of tulips, red, yellow and white",
+     "frisch": "a rectangular bed of bare brown soil with five straight rows of tiny green seedlings",
+     "jung": "a rectangular bed with exactly five straight rows of green tulip leaves, no flowers yet, brown soil between the rows"
     },
     {
      "station": "nb-hoeher",
@@ -86,7 +88,9 @@
       175
      ],
      "farbe": "#f2d04b",
-     "text": "a bed of yellow daffodils"
+     "text": "a bed of yellow daffodils",
+     "frisch": "a bed of bare brown soil with a few tiny green seedlings",
+     "jung": "a bed with clumps of long narrow upright green daffodil leaves, all green, no flowers, brown soil between the clumps"
     },
     {
      "station": "nb-schritt",
@@ -95,7 +99,9 @@
       170
      ],
      "farbe": "#f4f4ee",
-     "text": "a bed of white daisies"
+     "text": "a bed of white daisies",
+     "frisch": "a bed of bare brown soil with a few tiny green seedlings",
+     "jung": "a bed of bushy green daisy plants with leaves only, all green, no flowers, brown soil between them"
     },
     {
      "station": "nb-hoeren",
@@ -104,7 +110,9 @@
       170
      ],
      "farbe": "#8e6bbf",
-     "text": "a bed of purple bellflowers"
+     "text": "a bed of purple bellflowers",
+     "frisch": "a bed of bare brown soil with a few tiny green seedlings",
+     "jung": "a bed of low green bellflower plants with leaves only, all green, no flowers, brown soil between them"
     },
     {
      "station": "nb-chorsatz",
@@ -115,7 +123,8 @@
       200
      ],
      "farbe": "#6fa8d6",
-     "text": "a round bed divided into four quarters of flowers, white, yellow, blue and pink"
+     "text": "a round bed divided into four quarters of flowers, white, yellow, blue and pink",
+     "frisch": "a round bed of bare brown soil divided into four quarters, with a few tiny green seedlings"
     },
     {
      "station": "nb-abschluss",
@@ -125,11 +134,29 @@
       250
      ],
      "farbe": "#f6dbe3",
-     "text": "a big old apple tree in full white and pink blossom"
+     "text": "a big old apple tree in full white and pink blossom",
+     "frisch": "a bare old apple tree in early spring, without leaves or blossoms, only brown branches"
     }
    ],
-   "beschreibung": "a spring orchard meadow: fresh light green grass with tiny white and yellow wildflowers, small blossoming white and pink fruit trees, a clear blue brook with a wooden footbridge at the bottom, two straw beehives, a low blossoming white hawthorn hedge at its upper end",
-   "wegtext": "a sandy footpath"
+   "beschreibung": "a spring orchard meadow: fresh light green grass with tiny white and yellow wildflowers, small blossoming white and pink fruit trees",
+   "wegtext": "a sandy footpath",
+   "merkmale": [
+    {
+     "wo": "wasser",
+     "text": "a clear blue brook flows straight across the whole picture, the path crosses it on a small wooden footbridge"
+    },
+    {
+     "u": [
+      1210,
+      1320
+     ],
+     "text": "exactly two small straw beehives side by side near the right edge"
+    },
+    {
+     "wo": "grenze",
+     "text": "a low hedge of blossoming white hawthorn runs straight across the whole picture, the path passes through a gap in it"
+    }
+   ]
   },
   {
    "id": "gemuesegarten",
@@ -181,7 +208,9 @@
      ],
      "reihen": 3,
      "farbe": "#6d9c3c",
-     "text": "a vegetable plot with bean poles in three straight rows"
+     "text": "a vegetable plot with bean poles in three straight rows",
+     "frisch": "a vegetable plot of bare brown soil with three rows of bare wooden bean poles, no plants on them",
+     "jung": "a vegetable plot with three rows of wooden bean poles, young green bean vines climbing only halfway up the poles"
     },
     {
      "station": "st-werte",
@@ -192,7 +221,9 @@
      ],
      "reihen": 3,
      "farbe": "#7fb04a",
-     "text": "a vegetable plot of green peas"
+     "text": "a vegetable plot of green peas",
+     "frisch": "a vegetable plot of bare brown tilled soil with tiny green seedlings in rows",
+     "jung": "a vegetable plot with low young green pea plants in rows, brown soil between them"
     },
     {
      "station": "st-welcher",
@@ -203,7 +234,9 @@
      ],
      "reihen": 3,
      "farbe": "#8cc063",
-     "text": "a vegetable plot of round cabbages and lettuces"
+     "text": "a vegetable plot of round cabbages and lettuces",
+     "frisch": "a vegetable plot of bare brown tilled soil with tiny green seedlings in rows",
+     "jung": "a vegetable plot with small young cabbages and lettuces in rows, brown soil between them"
     },
     {
      "station": "st-ergaenzen",
@@ -214,7 +247,9 @@
      ],
      "reihen": 4,
      "farbe": "#e07b2e",
-     "text": "a vegetable plot of carrots with feathery green tops"
+     "text": "a vegetable plot of carrots with feathery green tops",
+     "frisch": "a vegetable plot of bare brown tilled soil with tiny green seedlings in rows",
+     "jung": "a vegetable plot with rows of feathery green carrot tops only, brown soil between the rows"
     },
     {
      "station": "st-erkennen",
@@ -225,7 +260,9 @@
      ],
      "reihen": 2,
      "farbe": "#7d3c78",
-     "text": "a vegetable plot of red and white cabbages alternating"
+     "text": "a vegetable plot of red and white cabbages alternating",
+     "frisch": "a vegetable plot of bare brown tilled soil with tiny green seedlings in rows",
+     "jung": "a vegetable plot with small young red and white cabbages alternating in rows, brown soil between them"
     },
     {
      "station": "st-klopfen",
@@ -236,7 +273,9 @@
      ],
      "reihen": 4,
      "farbe": "#9fbf5a",
-     "text": "a vegetable plot of leeks and red onions in rows"
+     "text": "a vegetable plot of leeks and red onions in rows",
+     "frisch": "a vegetable plot of bare brown tilled soil with tiny green seedlings in rows",
+     "jung": "a vegetable plot with thin green leek and onion shoots in rows, brown soil between them"
     },
     {
      "station": "st-abschluss",
@@ -246,11 +285,18 @@
       190
      ],
      "farbe": "#e8892c",
-     "text": "a patch of big orange pumpkins with a wooden wheelbarrow"
+     "text": "a patch of big orange pumpkins with a wooden wheelbarrow",
+     "frisch": "a patch of bare brown soil with a wooden wheelbarrow"
     }
    ],
-   "beschreibung": "the monastery vegetable garden in early summer: dark brown tilled soil, neat vegetable plots with low woven willow edging, small green shrubs, a woven willow fence with a gap at its upper end",
-   "wegtext": "a path of pale trodden earth"
+   "beschreibung": "the monastery vegetable garden in early summer: dark brown tilled soil, neat rectangular vegetable plots with low woven willow edging, a few small green shrubs",
+   "wegtext": "a path of pale trodden earth",
+   "merkmale": [
+    {
+     "wo": "grenze",
+     "text": "a low woven willow fence runs straight across the whole picture, the path passes through a gap in it"
+    }
+   ]
   }
  ]
 }
