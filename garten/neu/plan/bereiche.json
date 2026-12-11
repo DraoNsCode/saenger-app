@@ -1008,9 +1008,9 @@
      "jung": "a square bed edged with a low box hedge, with green rose bushes without flowers",
      "paar": true,
      "brunnen": {
-      "dx": -150,
+      "dx": -219,
       "dy": -170,
-      "r": 58
+      "r": 44
      }
     },
     {
@@ -1027,7 +1027,8 @@
      "text": "a square bed edged with a low box hedge, full of tall blue delphiniums",
      "frisch": "a square bed edged with a low box hedge, bare brown soil with a few tiny seedlings",
      "station_dy": 42,
-     "jung": "a square bed edged with a low box hedge, with green delphinium leaves, no flowers"
+     "jung": "a square bed edged with a low box hedge, with green delphinium leaves, no flowers",
+     "beet_dy": -175
     },
     {
      "station": "zk-abschluss",
@@ -1043,7 +1044,8 @@
      "text": "a square bed edged with a low box hedge, full of white lilies, white roses and blue delphiniums mixed together",
      "frisch": "a square bed edged with a low box hedge, bare brown soil with a few tiny seedlings",
      "station_dy": -42,
-     "paar": true
+     "paar": true,
+     "beet_dy": -175
     }
    ],
    "beschreibung": "the quiet cloister garth of the monastery: a lawn enclosed by pale limestone arcades with terracotta roofs, a stone fountain in the middle",

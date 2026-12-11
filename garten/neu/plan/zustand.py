@@ -7,7 +7,10 @@
 #
 #   python zustand.py vorbereiten <plan> <bereiche.json> <zustand> <name> [station ...]
 #        -> steuer/<name>-z<k>-bild.png, -kanten.png, roh/<name>-z<k>.json (Auftrag) und .meta.json
+#        Optionen: --flaeche x0 y0 x1 y1 (zusätzlich neu malen, ohne den Weg), --dazu "Text" (an den Auftrag)
 #   python zustand.py einsetzen <plan> <name> <k> <bild.png>   -> <plan>/zustand/<station>-<zustand>.png
+#   python zustand.py einbacken <plan> <name> <k> <bild.png>   -> neu Gemaltes direkt ins Grundbild (Zustand
+#        voll: falsch gemalte Beete und Planänderungen ausbessern)
 #   python zustand.py vorschau <plan> <zustand> [<zustand> je Station als station=zustand ...]
 import json, sys, os, math, random
 from PIL import Image, ImageDraw, ImageFilter
@@ -22,9 +25,12 @@ def umriss(f):
     if f["art"] == "baum":
         r = f["rx"]
         krone = form_punkte({"cx": f["cx"], "cy": f["cy"], "rx": r, "ry": r * 0.88, "seed": f["seed"], "rau": 0.1})
-        stamm = [(f["cx"] - r * 0.14, f["cy"] + r * 0.2), (f["cx"] + r * 0.14, f["cy"] + r * 0.2),
-                 (f["cx"] + r * 0.14, f["cy"] + r * 0.8), (f["cx"] - r * 0.14, f["cy"] + r * 0.8)]
+        sx, sb = f.get("stamm_x", f["cx"]), f.get("stamm_bis", f["cy"] + r * 0.8)
+        stamm = [(sx - r * 0.14, f["cy"] + r * 0.2), (sx + r * 0.14, f["cy"] + r * 0.2),
+                 (sx + r * 0.14, sb), (sx - r * 0.14, sb)]
         return [krone, stamm], 26
+    if f.get("teile") and (len(f["teile"]) > 1 or f.get("form") in ("band", "bogen", "laube")):
+        return [[tuple(p) for p in t] for t in f["teile"]], 14
     return [form_punkte(f)], 14
 
 def zonenmaske(f, y0, h, rand=None, extra=0):
@@ -37,6 +43,18 @@ def zonenmaske(f, y0, h, rand=None, extra=0):
         if r > 0:            # Rand nach außen: Linie mittig auf dem Umriss (polygon(width=) zeichnet nur nach innen)
             d.line(p + [p[0]], fill=255, width=2 * r, joint="curve")
     return m
+
+def ton_angleich(neu, alt, zone, grenze=25):
+    """Neu gemaltes Fenster im Ton an das Grundbild angleichen: Median des Unterschieds in einem Ring um die
+    Zone (dort hat die KI nur die Umgebung nachgemalt). Ein Wert je Farbkanal."""
+    z = np.asarray(zone) > 0
+    aussen = np.asarray(zone.filter(ImageFilter.MaxFilter(61))) > 0
+    innen = np.asarray(zone.filter(ImageFilter.MaxFilter(17))) > 0
+    ring = aussen & ~innen
+    if ring.sum() < 500: return neu
+    d = np.asarray(alt.convert("RGB")).astype(float) - np.asarray(neu).astype(float)
+    off = np.clip(np.median(d[ring], 0), -grenze, grenze)
+    return Image.fromarray(np.clip(np.asarray(neu).astype(float) + off, 0, 255).astype(np.uint8))
 
 def kasten(f):
     teile, r = umriss(f)
@@ -51,10 +69,10 @@ def aeste(d, x, y, laenge, winkel, tiefe, rnd, breite):
     for seite in (-1, 1):
         aeste(d, x2, y2, laenge * rnd.uniform(0.62, 0.75), winkel + seite * rnd.uniform(22, 38), tiefe - 1, rnd, breite * 0.65)
 
-def kahler_baum(d, cx, cy, r, seed):
+def kahler_baum(d, cx, cy, r, seed, fuss=None):
     """Stamm von unten bis zur Kronenmitte, dort drei Hauptäste, die sich zweimal teilen."""
     rnd = random.Random(seed)
-    fuss, gabel = cy + r * 0.72, cy + r * 0.05
+    fuss, gabel = (fuss if fuss is not None else cy + r * 0.72), cy + r * 0.05
     d.line([(cx, fuss), (cx, gabel)], fill=255, width=max(3, int(r * 0.16)))
     for w in (-55 + rnd.uniform(-8, 8), rnd.uniform(-10, 10), 55 + rnd.uniform(-8, 8)):
         aeste(d, cx, gabel, r * 0.42, w, 2, rnd, r * 0.09)
@@ -82,9 +100,20 @@ if __name__ == "__main__":
     cmd, ordner = sys.argv[1], sys.argv[2]
     plan = json.load(open(f"{ordner}/plan.json", encoding="utf-8"))
     H = plan["hoehe"]
+    if os.path.exists(f"{ordner}/zonen.json"):           # Zonen nach dem Bild statt nach dem Plan
+        zonen = json.load(open(f"{ordner}/zonen.json", encoding="utf-8"))
+        for f in plan["beete"]:
+            f.update(zonen.get(f["station"], {}))
     if cmd == "vorbereiten":
         bereiche = json.load(open(sys.argv[3], encoding="utf-8"))["bereiche"]
-        zustand, name, nur = sys.argv[4], sys.argv[5], sys.argv[6:]
+        zustand, name, rest = sys.argv[4], sys.argv[5], sys.argv[6:]
+        flaechen, dazu, nur = [], "", []
+        while rest:
+            a = rest.pop(0)
+            if a == "--flaeche": flaechen.append([int(rest.pop(0)) for _ in range(4)])
+            elif a == "--dazu": dazu = rest.pop(0)
+            else: nur.append(a)
+        weg = np.asarray(Image.open(f"{ordner}/objekte.png")) == 100
         texte = {bt["station"]: bt for b in bereiche for bt in b["beete"]}
         def text(st): return texte[st]["text"] if zustand == "voll" else texte[st].get(zustand)
         beete = [f for f in plan["beete"] if text(f["station"]) and (not nur or f["station"] in nur)]
@@ -102,17 +131,30 @@ if __name__ == "__main__":
                     # kahler Baum: Kronenumriss weg, nur Stamm und Äste ohne Laub
                     krone = zonenmaske(f, y0, FH, rand=4)
                     stamm = Image.new("L", (1024, FH), 0)
-                    r = f["rx"]; ImageDraw.Draw(stamm).rectangle(
-                        [f["cx"] - r * 0.2, f["cy"] + r * 0.15 - y0, f["cx"] + r * 0.2, f["cy"] + r * 0.85 - y0], fill=255)
+                    r = f["rx"]; sx = f.get("stamm_x", f["cx"])
+                    ImageDraw.Draw(stamm).rectangle(
+                        [sx - r * 0.2, f["cy"] + r * 0.15 - y0, sx + r * 0.2, f.get("stamm_bis", f["cy"] + r * 0.85) - y0], fill=255)
                     weg = np.asarray(krone) > 0
                     weg &= ~(np.asarray(stamm) > 0)
                     a = np.asarray(kt).copy(); a[weg] = 0; kt = Image.fromarray(a)
                     gerust = Image.new("L", (1024, FH), 0)
-                    kahler_baum(ImageDraw.Draw(gerust), f["cx"], f["cy"] - y0, r, f["seed"])
+                    kahler_baum(ImageDraw.Draw(gerust), f.get("stamm_x", f["cx"]), f["cy"] - y0, r, f["seed"],
+                                fuss=f["stamm_bis"] - y0 - 10 if "stamm_bis" in f else None)
                     kt = Image.fromarray(np.maximum(np.asarray(kt), np.asarray(gerust.filter(ImageFilter.GaussianBlur(1.2)))))
+            for x0f, y0f, x1f, y1f in flaechen:
+                if y0f >= y0 and y1f <= y0 + FH:
+                    m = np.asarray(maske).copy()
+                    feld = np.zeros_like(m, dtype=bool); feld[y0f - y0:y1f - y0, x0f:x1f] = True
+                    feld &= ~weg[y0:y0 + FH]                     # den Weg nie neu malen
+                    m[feld] = 255; maske = Image.fromarray(m)
+            Image.fromarray(np.asarray(maske)).save(f"roh/{name}-z{k}-maske.png")
             bild = gemalt.crop((0, y0, 1024, y0 + FH)).convert("RGBA")
             bild.putalpha(Image.fromarray(255 - np.asarray(maske)))
-            bild.save(f"steuer/{name}-z{k}-bild.png"); kt.save(f"steuer/{name}-z{k}-kanten.png")
+            # 256 Farben: ein Sechstel der Dateigröße (die Bilder liegen im Repository, der Space lädt sie
+            # von dort). Es ist nur Umgebung, die Abweichung (etwa 5 Stufen) gleicht ton_angleich aus.
+            bild.quantize(256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.FLOYDSTEINBERG).save(
+                f"steuer/{name}-z{k}-bild.png", optimize=True)
+            kt.save(f"steuer/{name}-z{k}-kanten.png")
             regionen = []
             for f in drin:
                 x0, ya, x1, yb = kasten(f)
@@ -121,6 +163,7 @@ if __name__ == "__main__":
                                  "h": int(min(FH, yb - y0) - max(0, ya - y0)) // 8 * 8, "staerke": 1.0})
             auftrag = {"aufgabe": "inpaint", "bild_datei": f"steuer/{name}-z{k}-bild.png", "seed": 11 + k, "anzahl": 2,
                        "text": KOPF[zustand] + "; ".join(text(f["station"]) for f in drin) +
+                               (("; " + dazu) if dazu else "") +
                                ". Around them the garden stays exactly as it is. No people, no animals, no text.",
                        "steuer": [{"art": "HED", "datei": f"steuer/{name}-z{k}-kanten.png", "staerke": 0.7}],
                        "bereiche": regionen[:10]}
@@ -133,6 +176,11 @@ if __name__ == "__main__":
         meta = json.load(open(f"roh/{name}-z{k}.meta.json"))
         y0, zustand = meta["y0"], meta["zustand"]
         neu = Image.open(bild).convert("RGB").resize((1024, FH), Image.LANCZOS)
+        alle = Image.new("L", (1024, FH), 0)
+        for f in plan["beete"]:
+            if f["station"] in meta["stationen"]:
+                alle = Image.fromarray(np.maximum(np.asarray(alle), np.asarray(zonenmaske(f, y0, FH))))
+        neu = ton_angleich(neu, Image.open(f"{ordner}/gemalt.png").crop((0, y0, 1024, y0 + FH)), alle)
         os.makedirs(f"{ordner}/zustand", exist_ok=True)
         lagen_pfad = f"{ordner}/zustand/lagen.json"
         lagen = json.load(open(lagen_pfad)) if os.path.exists(lagen_pfad) else {}
@@ -148,6 +196,22 @@ if __name__ == "__main__":
             lagen.setdefault(f["station"], {})[zustand] = [x0, ya, x1 - x0, yb - ya]
             print(f["station"], zustand, [x0, ya, x1 - x0, yb - ya])
         json.dump(lagen, open(lagen_pfad, "w"), indent=1)
+    elif cmd == "einbacken":
+        name, k, bild = sys.argv[3], int(sys.argv[4]), sys.argv[5]
+        meta = json.load(open(f"roh/{name}-z{k}.meta.json"))
+        y0 = meta["y0"]
+        neu = Image.open(bild).convert("RGB").resize((1024, FH), Image.LANCZOS)
+        maske = Image.open(f"roh/{name}-z{k}-maske.png").convert("L")
+        neu = ton_angleich(neu, Image.open(f"{ordner}/gemalt.png").crop((0, y0, 1024, y0 + FH)), maske)
+        # weicher Rand nach innen: außen bleibt das alte Bild genau stehen
+        m = Image.fromarray(np.minimum(np.asarray(maske.filter(ImageFilter.GaussianBlur(5))), np.asarray(maske)))
+        m = m.filter(ImageFilter.GaussianBlur(2))
+        pfad = f"{ordner}/gemalt.png"
+        g = Image.open(pfad).convert("RGBA")
+        alt = g.crop((0, y0, 1024, y0 + FH))
+        teil = Image.composite(neu.convert("RGBA"), alt, m)
+        g.paste(teil, (0, y0)); g.save(pfad)
+        print("eingebacken", name, k, y0, meta["stationen"])
     elif cmd == "vorschau":
         standard, einzeln = sys.argv[3], dict(a.split("=") for a in sys.argv[4:])
         g = Image.open(f"{ordner}/gemalt.png").convert("RGBA")

@@ -41,6 +41,8 @@ def merkmale_im_fenster(b, q, y0, y1):
             w = q["wasser"][0]; a, z = by1 - w["unten"] - w["hoehe"], by1 - w["unten"]
         else: a, z = by1 - m["u"][1], by1 - m["u"][0]
         if z < y0 + 30 or a > y1 - 30: continue
+        # Flächen (Teich, Bach, Himmel) nur nennen, wenn genug davon im Bild ist, sonst bläht die KI sie auf
+        if m.get("wo") in ("teich", "wasser", "himmel", "ganz") and min(z, y1) - max(a, y0) < 150: continue
         mitte = ((a + z) / 2 - y0) / (y1 - y0)
         lage = "near the top of the picture" if mitte < 0.3 else "near the bottom of the picture" if mitte > 0.7 else "in the middle of the picture"
         out.append(f"{lage.capitalize()} {m['text']}.")
@@ -93,7 +95,8 @@ def bereiche_fuer(plan, bereiche, y0, y1):
                     "w": 1024, "h": (z - a) // 8 * 8, "staerke": 0.9})
     for f in plan["beete"]:
         if not (y0 < f["cy"] < y1): continue
-        xs = [p[0] for p in f["umriss"]]; ys = [p[1] for p in f["umriss"]]
+        pts = [q for t in f.get("teile", [f["umriss"]]) for q in t]     # alle Teilstücke (Doppelbeet, Gruppe, Band)
+        xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
         x = max(0, min(xs) - 8); yy = max(0, min(ys) - y0 - 8)
         w = min(1024, max(xs) + 8) - x; h = min(y1 - y0, max(ys) - y0 + 8) - yy
         if f["art"] == "baum": h += f["rx"] * 0.8
@@ -129,8 +132,9 @@ if __name__ == "__main__":
         g = Image.open(pfad).convert("RGBA") if os.path.exists(pfad) else Image.new("RGBA", (1024, H), (0, 0, 0, 0))
         neu = np.asarray(Image.open(bild).convert("RGB").resize((1024, FH), Image.LANCZOS))
         if k > 0:
-            alt = np.asarray(g)[y1 - UEB:y1, :, :3]
-            obj = np.asarray(Image.open(f"{ordner}/objekte.png"))[y1 - UEB:y1]
+            ue = y1 - F[k - 1][0]          # Überlappung, beim obersten Fenster kleiner als UEB
+            alt = np.asarray(g)[y1 - ue:y1, :, :3]
+            obj = np.asarray(Image.open(f"{ordner}/objekte.png"))[y1 - ue:y1]
             neu, linie, werte = naht.zusammensetzen(alt, neu, obj)
             json.dump([int(v) + y0 for v in linie], open(f"{ordner}/naht-{k}.json", "w"))
             print("Naht", werte)

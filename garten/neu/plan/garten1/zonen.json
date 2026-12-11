@@ -1,0 +1,5 @@
+{
+ "_hinweis": "Zonen für die Zustände, wo die KI ein Ding neben seine Planstelle gemalt hat (am Bild gemessen, 11.12.2026). Der Plan bleibt, nur Masken und kahles Astgerüst folgen dem Bild.",
+ "ac-abschluss": {"cx": 820, "cy": 11560, "rx": 215, "stamm_x": 880, "stamm_bis": 11860},
+ "iv-abschluss": {"cx": 780, "cy": 7250, "rx": 235, "stamm_x": 855, "stamm_bis": 7470}
+}

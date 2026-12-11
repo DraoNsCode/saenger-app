@@ -2,8 +2,8 @@
 #
 # Beide Fenster malen in der Überlappung dasselbe Stück Lageplan (ControlNet), also stehen Weg, Beete
 # und Bäume an derselben Stelle. Anders sind nur Pinselstrich und Farbton. Deshalb:
-#   1. Farbangleich: der Unterschied alt minus neu in der Überlappung, stark weichgezeichnet, wird auf das
-#      neue Fenster gerechnet (in der Überlappung voll, darüber langsam auslaufend).
+#   1. Farbangleich: ein Wert je Farbkanal (Median alt minus neu auf Boden und Weg der Überlappung,
+#      höchstens 20), auf das neue Fenster gerechnet (in der Überlappung voll, darüber langsam auslaufend).
 #   2. Naht: ein Pfad von links nach rechts durch die Überlappung, wo alt und neu am ähnlichsten sind
 #      (wie beim „Image Quilting“). Dinge aus dem Plan (Beete, Bäume, Hecken, Wasser) darf er nicht
 #      schneiden, jedes Ding kommt ganz aus einem Fenster.
@@ -28,9 +28,16 @@ def weich(a, s):
             num, den = kasten(num, ax), kasten(den, ax)
     return num / den
 
-def angleich(alt, neu, s=45):
-    """Feld (h, w, 3): wie viel zum neuen Bild addiert werden muss, damit es im Ton zum alten passt."""
-    return weich(alt.astype(float) - neu.astype(float), s)
+def angleich(alt, neu, boden=None, grenze=20):
+    """Wie viel zum neuen Fenster addiert werden muss, damit es im Ton zum alten passt: ein Wert je
+    Farbkanal (Median der Unterschiede auf Boden und Weg), höchstens grenze. Ein örtlich wechselnder
+    Angleich (erste Fassung) färbte Dinge um, wo die Fenster Verschiedenes malen: Wasser wurde lila,
+    Beeren geisterhaft hell. Ein Wert je Fenster gleicht nur den Gesamtton an, den Rest macht die Naht."""
+    d = alt.astype(float) - neu.astype(float)
+    sel = d.reshape(-1, 3) if boden is None else d[boden]
+    if len(sel) < 1000: sel = d.reshape(-1, 3)
+    D = np.clip(np.median(sel, 0), -grenze, grenze)
+    return np.broadcast_to(D, d.shape).copy()
 
 def nahtpfad(kosten, sprung=3, glaette=0.6):
     """Billigster Pfad von links nach rechts durch kosten (h, w): je Spalte eine Zeile."""
@@ -59,7 +66,7 @@ def zusammensetzen(alt, neu, objekte, rand=70, weichrand=7, auslauf=500, oben=No
     Gibt (Fenster fertig, Naht je Spalte in Fensterzeilen, Kennzahlen) zurück."""
     h, w, _ = neu.shape; u = alt.shape[0]; o = h - u
     neu = neu.astype(float); alt = alt.astype(float)
-    D = angleich(alt, neu[o:])
+    D = angleich(alt, neu[o:], boden=objekte < 200)
     korr = np.zeros_like(neu)
     korr[o:] = D
     # über der Überlappung: Korrektur der obersten Überlappungszeilen, linear auslaufend

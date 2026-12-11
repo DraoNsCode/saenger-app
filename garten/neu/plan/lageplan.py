@@ -122,6 +122,20 @@ def teile(f, wa):
         return [[(x - f["rx"], y - f["ry"]), (x + f["rx"], y - f["ry"]), (x + f["rx"], y + f["ry"]), (x - f["rx"], y + f["ry"])]]
     return [form_punkte(f)]
 
+def huelle(pts):
+    """Konvexe Hülle (monotone Kette) einer Punktmenge, für Gruppen in der Nahtkarte."""
+    pts = sorted(set((round(x, 1), round(y, 1)) for x, y in pts))
+    if len(pts) < 3: return pts
+    def kreuz(o, a, b): return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    unten, oben = [], []
+    for p in pts:
+        while len(unten) >= 2 and kreuz(unten[-2], unten[-1], p) <= 0: unten.pop()
+        unten.append(p)
+    for p in reversed(pts):
+        while len(oben) >= 2 and kreuz(oben[-2], oben[-1], p) <= 0: oben.pop()
+        oben.append(p)
+    return unten[:-1] + oben[:-1]
+
 class Plan:
     def __init__(self, bereiche):
         self.bereiche = bereiche
@@ -185,6 +199,9 @@ class Plan:
                     f["cx"] = wx + seite * (WEG / 2 + FREI + f["rx"]); f["cy"] = yy + rnd.uniform(-18, 18)
                 if f["form"] in ("band", "bogen", "laube"):
                     f["cx"], f["cy"] = MITTE, yy
+                # Nur das Beet verschieben, nicht den Weg: Wegpunkte, Trittsteine und Stufen weiter oben
+                # hängen an der Weglänge und blieben sonst nicht, wo sie gemalt sind (Kreuzgang, 11.12.2026).
+                f["cy"] += bt.get("beet_dy", 0)
                 f["_rand"] = b.get("arkaden", 0) + 24
                 self.flaechen.append(f)
                 self.stationen.append({"bereich": b["id"], "station": bt["station"], "x": wx, "y": yy,
@@ -672,7 +689,14 @@ class Plan:
         e = np.asarray(self.etik).astype(np.int32)
         m = np.where(e == 0, 0, np.where(e == self.kenn_weg, 100, 255)).astype(np.uint8)
         m = np.maximum(m, np.where(np.asarray(self.linien) > 0, 255, 0).astype(np.uint8))   # Stämme, Pfosten
-        return Image.fromarray(m)
+        # Beete aus mehreren Teilen (Gruppe, Doppelbeet) als ein Ding: die Naht geht um die ganze Gruppe herum,
+        # sonst malen zwei Fenster die Teile einer Gruppe verschieden.
+        bild = Image.fromarray(m); d = ImageDraw.Draw(bild)
+        for f in self.flaechen:
+            tl = teile(f, self.wa)
+            if len(tl) > 1 and f["form"] not in ("band",):
+                d.polygon(huelle([p for t in tl for p in t]), fill=255)
+        return bild
 
     def kanten(self):
         e = np.asarray(self.etik).astype(np.int32)
