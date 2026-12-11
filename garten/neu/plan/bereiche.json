@@ -1,0 +1,33 @@
+{
+ "_hinweis": "Eingabe für lageplan.py. Vorschlag von Claude, 11.12.2026. Je Bereich von unten nach oben: Beete in der Reihenfolge der nötigen Stationen (js/lernweg.js), Art der Fläche, Text für das Ausmalen. seite 1 = rechts vom Weg, -1 = links. kulisse: [x, Höhe über der Unterkante des Bereichs, Radius, Farbe].",
+ "bereiche": [
+  {
+   "id": "obstwiese", "ort": "Obstwiese am Bach", "weg": "kurven", "schwung": 150, "unten": 330, "abstand": 280, "oben": 170,
+   "grund": "#9ccb62", "grenze": "hecke", "grenzfarbe": "#eef0e2",
+   "wasser": [{"unten": 40, "hoehe": 120}],
+   "kulisse": [[120, 560, 70, "#f3dfe6"], [930, 900, 64, "#f6f1ef"], [110, 1380, 58, "#f6f1ef"], [915, 1620, 72, "#f3dfe6"]],
+   "beete": [
+    {"station": "nb-linie", "art": "beet", "form": "rechteck", "groesse": [330, 190], "reihen": 5, "farbe": "#d9534f", "text": "a rectangular bed with exactly five straight rows of tulips, red, yellow and white"},
+    {"station": "nb-hoeher", "art": "beet", "groesse": [300, 190], "farbe": "#f2d04b", "text": "an oval bed full of yellow daffodils"},
+    {"station": "nb-schritt", "art": "beet", "groesse": [310, 180], "farbe": "#f4f4ee", "text": "an oval bed full of white daisies"},
+    {"station": "nb-hoeren", "art": "beet", "groesse": [300, 180], "farbe": "#8e6bbf", "text": "an oval bed full of purple bellflowers"},
+    {"station": "nb-chorsatz", "art": "beet", "groesse": [250, 200], "farbe": "#6fa8d6", "text": "a round bed in four quarters of flowers, white, yellow, blue and pink"},
+    {"station": "nb-abschluss", "art": "baum", "groesse": [300, 300], "farbe": "#f6dbe3", "text": "a big old apple tree in full white and pink blossom"}
+   ]
+  },
+  {
+   "id": "gemuesegarten", "ort": "Gemüsegarten", "weg": "gerade", "unten": 190, "abstand": 230, "oben": 200,
+   "grund": "#8a6a45", "grenze": "zaun", "grenzfarbe": "#9b7a52",
+   "kulisse": [],
+   "beete": [
+    {"station": "st-schlag", "art": "beet", "form": "rechteck", "seite": -1, "groesse": [360, 170], "reihen": 3, "farbe": "#6d9c3c", "text": "a rectangular plot with bean poles in even rows"},
+    {"station": "st-werte", "art": "beet", "form": "rechteck", "seite": 1, "groesse": [360, 170], "reihen": 3, "farbe": "#7fb04a", "text": "a rectangular plot of green peas"},
+    {"station": "st-welcher", "art": "beet", "form": "rechteck", "seite": -1, "groesse": [360, 170], "reihen": 3, "farbe": "#8cc063", "text": "a rectangular plot of cabbages and lettuces"},
+    {"station": "st-ergaenzen", "art": "beet", "form": "rechteck", "seite": 1, "groesse": [360, 170], "reihen": 4, "farbe": "#e07b2e", "text": "a rectangular plot of carrots"},
+    {"station": "st-erkennen", "art": "beet", "form": "rechteck", "seite": 1, "groesse": [360, 170], "reihen": 3, "farbe": "#7d3c78", "text": "a rectangular plot of alternating red and white cabbages"},
+    {"station": "st-klopfen", "art": "beet", "form": "rechteck", "seite": -1, "groesse": [360, 170], "reihen": 4, "farbe": "#9fbf5a", "text": "a rectangular plot of leeks and onions"},
+    {"station": "st-abschluss", "art": "beet", "form": "rechteck", "seite": 1, "groesse": [360, 190], "farbe": "#e8892c", "text": "a plot of big orange pumpkins with a wheelbarrow"}
+   ]
+  }
+ ]
+}
