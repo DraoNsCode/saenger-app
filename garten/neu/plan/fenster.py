@@ -83,15 +83,23 @@ def text_fuer(plan, bereiche, y0, y1):
         teile += merkmale_im_fenster(b, q, y0, y1)
     return " ".join(teile) + " Calm and uncluttered, no people, no animals, no text."
 
+# Blickwinkel und Maßstab in jeder Region (frische Prüfung 11.12.2026: ohne das malte die KI je Bereich einen eigenen
+# Winkel, Wiese und Rosen schräg von vorn, Terrassen und Irrgarten senkrecht von oben, Früchte und Gemüse riesig)
+ANSICHT = (", seen from high above like a bird at the same steep angle as the whole garden: the tops of all things and a "
+           "little of their front side, trees as round crowns with a short trunk, everything small and far away, "
+           "gouache storybook painting")
+# Regionen der Bereiche reichen um UEBERGANG Zeilen in den Nachbarbereich, damit Boden und Farben ineinander laufen
+UEBERGANG = 160
+
 def bereiche_fuer(plan, bereiche, y0, y1):
     """Regionale Beschreibung: je Gartenbereich sein Boden, je Beet sein Inhalt (Rechtecke im Fenster)."""
     out = []
     for b in plan["bereiche"]:
         by0, by1 = b["y"]
-        a, z = max(by0, y0), min(by1, y1)
-        if z - a < 120: continue
+        a, z = max(by0 - UEBERGANG, y0), min(by1 + UEBERGANG, y1)
+        if z - a < 120 + 2 * UEBERGANG and (min(by1, y1) - max(by0, y0)) < 120: continue
         q = next(x for x in bereiche if x["id"] == b["id"])
-        out.append({"text": q["beschreibung"] + ", gouache storybook painting", "x": 0, "y": (a - y0) // 8 * 8,
+        out.append({"text": q["beschreibung"] + ANSICHT, "x": 0, "y": (a - y0) // 8 * 8,
                     "w": 1024, "h": (z - a) // 8 * 8, "staerke": 0.9})
     for f in plan["beete"]:
         if not (y0 < f["cy"] < y1): continue
@@ -100,7 +108,7 @@ def bereiche_fuer(plan, bereiche, y0, y1):
         x = max(0, min(xs) - 8); yy = max(0, min(ys) - y0 - 8)
         w = min(1024, max(xs) + 8) - x; h = min(y1 - y0, max(ys) - y0 + 8) - yy
         if f["art"] == "baum": h += f["rx"] * 0.8
-        out.append({"text": f["text"] + ", gouache storybook painting", "x": int(x) // 8 * 8, "y": int(yy) // 8 * 8,
+        out.append({"text": f["text"] + ANSICHT, "x": int(x) // 8 * 8, "y": int(yy) // 8 * 8,
                     "w": int(w) // 8 * 8, "h": int(h) // 8 * 8, "staerke": 0.8})
     return out[:10]
 
