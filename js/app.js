@@ -7,6 +7,7 @@ import { icon, blatt, h } from './ui.js';
 import { starteRunde } from './runde.js';
 import { zeigeWeg } from './views/weg.js';
 import { zeigeGarten } from './views/garten.js';
+import { zeigeGartenNeu } from './views/garten-neu.js';
 import { zeigeThemen, zeigeThema } from './views/themen.js';
 import { zeigeAbzeichen } from './views/abzeichen.js';
 import { zeigeUeben, seitenTitel } from './views/ueben.js';
@@ -104,6 +105,11 @@ function zeige() {
       aufraeumen = zeigeGarten(inhalt);
       if (gesperrt) zeigeGesperrt(gesperrt);
       gesperrt = null;
+      break;
+    case 'garten-neu':
+      // PROBE des neuen Gartens (GARTEN-NEUSTART.md), nicht verlinkt, bis Daniel zustimmt (11.12.2026)
+      seite('Garten', 'garten');
+      aufraeumen = zeigeGartenNeu(inhalt);
       break;
     case 'notenzeile':
       seite('Weg', 'garten');

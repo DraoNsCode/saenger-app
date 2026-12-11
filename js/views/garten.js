@@ -39,7 +39,7 @@ function bereichLaden(meta, k) {
 }
 
 // Pflege je Thema: Ids der Stationen zum Wiederholen und der nötigen Stationen, an deren Stein das Zeichen steht
-function pflegeIn(t) {
+export function pflegeIn(t) {
   const pflege = t ? themaStand(t).pflege : [];
   const stationen = new Set(pflege.map((p) => p.station.id));
   const steine = new Set(pflege.map((p) => (p.station.freiwillig ? noetigeStationVon(p.station)?.id : p.station.id)));
@@ -47,7 +47,7 @@ function pflegeIn(t) {
 }
 
 // Etappe als Liste: nötige Stationen mit ihren freiwilligen (Runde 7, A)
-function etappenBlatt(t, ti) {
+export function etappenBlatt(t, ti) {
   const naechste = naechsteStation();
   const erreicht = etappeErreicht(t.id);
   const zeichen = (s) => (stationGeschafft(s.id) ? 'geschafft' : naechste && naechste.id === s.id ? 'dran' : stationOffen(s.id) ? 'offen' : 'zu');

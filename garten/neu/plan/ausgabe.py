@@ -1,0 +1,78 @@
+# Ausgabe für die App: das gemalte Bild in WebP-Kacheln, die Ebenen „frisch“ und „jung“ je Beet als WebP und eine
+# garten.json mit Lage der Kacheln, Stationen, Ebenen und Bereiche (Vorschlag von Claude, 11.12.2026).
+#   python ausgabe.py <plan> <ziel> [--daten]   etwa: python ausgabe.py garten1 ../web
+#   --daten: nur garten.json neu schreiben, die Bilder bleiben (nach Änderungen an zonen.json oder plan.json)
+# „voll“ ist ins Bild eingebacken. Die App legt je Beet „frisch“ oder „jung“ darüber (js/views/garten-neu.js).
+# Kacheln überlappen um UEBER Pixel, damit beim Skalieren keine Haarlinie zwischen zwei Kacheln bleibt.
+import json, os, sys
+from PIL import Image
+
+KACHEL, UEBER, QUALI = 1024, 2, 82
+
+# Platz für das Schild eines Bereichs: am unteren Ende (man kommt von unten), links oder rechts, ohne ein Beet
+# oder einen Stationsstein zu verdecken. Maße fürs Handy (375 Punkte breit, 1 Punkt = 2,73 Bildpunkte): Das Schild
+# ist höchstens 52 % breit (lange Namen brechen um, css/app.css .gn .gb-schild) und bis 58 Punkte hoch. Auf breiteren
+# Schirmen ist es im Verhältnis kleiner. Ergebnis: Mitte des Schilds (y) und Seite.
+def schildplatz(b, plan, zonen, stationen):
+    k = 1024 / 375
+    hoch, breit = 58 * k, 0.52 * 1024
+    hindernisse = []
+    for f in plan["beete"]:
+        for umriss in (f.get("umriss"), zonen.get(f["station"], {}).get("zone")):
+            if not umriss: continue
+            teile = umriss if isinstance(umriss[0][0], (list, tuple)) else [umriss]
+            xs = [q[0] for t in teile for q in t]; ys = [q[1] for t in teile for q in t]
+            hindernisse.append((min(xs) - 8, min(ys) - 8, max(xs) + 8, max(ys) + 8))
+    for s in stationen:
+        hindernisse.append((s["x"] - 70, s["y"] - 70, s["x"] + 70, s["y"] + 70))
+    frei = lambda r: all(r[2] <= h[0] or r[0] >= h[2] or r[3] <= h[1] or r[1] >= h[3] for h in hindernisse)
+    y0, y1 = b["y"]
+    # zuerst auf der Grenze zum Bereich darunter (am Eingang), dann weiter hinauf
+    for y in range(int(min(y1 + 20, plan["hoehe"] - hoch / 2 - 10)), int(y0 + hoch), -10):
+        for seite, x0 in (("links", 10 * k), ("rechts", 1024 - 10 * k - breit)):
+            if frei((x0, y - hoch / 2, x0 + breit, y + hoch / 2)):
+                return {"y": y, "seite": seite}
+    return {"y": int(y1 - hoch), "seite": "links"}
+
+def main(ordner, ziel, nur_daten=False):
+    os.makedirs(ziel, exist_ok=True)
+    for alt in ([] if nur_daten else os.listdir(ziel)):                      # alte Ausgabe weg, sonst bleiben verwaiste Ebenen liegen
+        if alt.endswith(".webp") or alt == "garten.json": os.remove(os.path.join(ziel, alt))
+    plan = json.load(open(f"{ordner}/plan.json", encoding="utf-8"))
+    bild = Image.open(f"{ordner}/gemalt.png").convert("RGB")
+    B, H = bild.size
+    kacheln, groesse = [], 0
+    for i, y in enumerate(range(0, H, KACHEL)):
+        h = min(KACHEL + UEBER, H - y)
+        name = f"kachel-{i:02d}.webp"
+        if not nur_daten: bild.crop((0, y, B, y + h)).save(os.path.join(ziel, name), quality=QUALI, method=6)
+        kacheln.append({"datei": name, "y": y, "h": h}); groesse += os.path.getsize(os.path.join(ziel, name))
+    lagen = json.load(open(f"{ordner}/zustand/lagen.json"))
+    ebenen = {}
+    for st, je in sorted(lagen.items()):
+        for zustand, lage in je.items():
+            quelle = f"{ordner}/zustand/{st}-{zustand}.png"
+            if not os.path.exists(quelle): continue
+            name = f"{st}-{zustand}.webp"
+            if not nur_daten: Image.open(quelle).save(os.path.join(ziel, name), quality=QUALI, method=6)
+            ebenen.setdefault(st, {})[zustand] = {"datei": name, "lage": lage}
+            groesse += os.path.getsize(os.path.join(ziel, name))
+    zonen = json.load(open(f"{ordner}/zonen.json", encoding="utf-8"))
+    stationen = []
+    for s in plan["stationen"]:
+        x, y = zonen.get(s["station"], {}).get("stelle", (s["x"], s["y"]))
+        stationen.append({"id": s["station"], "x": round(x), "y": round(y)})
+    daten = {
+        "_hinweis": "Erzeugt von garten/neu/plan/ausgabe.py, nicht von Hand ändern.",
+        "breite": B, "hoehe": H, "kacheln": kacheln,
+        "stationen": stationen,
+        "ebenen": ebenen,
+        "bereiche": [dict(id=b["id"], ort=b["ort"], y=b["y"], schild=schildplatz(b, plan, zonen, stationen)) for b in plan["bereiche"]],
+    }
+    json.dump(daten, open(os.path.join(ziel, "garten.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    fehlt = [s["station"] for s in plan["stationen"] if "frisch" not in ebenen.get(s["station"], {})]
+    print(len(kacheln), "Kacheln,", sum(len(v) for v in ebenen.values()), "Ebenen,", round(groesse / 1e6, 2), "MB")
+    print("ohne frisch:", fehlt)
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2], "--daten" in sys.argv)

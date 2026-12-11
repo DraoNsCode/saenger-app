@@ -1,5 +1,5 @@
 {
- "_hinweis": "Zonen für die Zustände, wo die KI ein Ding neben seine Planstelle gemalt hat (am Bild gemessen, 11.12.2026). Der Plan bleibt, nur Masken und kahles Astgerüst folgen dem Bild. „zone“: Fläche so, wie die KI das Beet gemalt hat (Polygone). „gerust_jung“: vom Code gezeichnetes Gerüst für „jung“ (schwerter, buesche, ring), wo die KI sonst Kleckse malt.",
+ "_hinweis": "Zonen für die Zustände, wo die KI ein Ding neben seine Planstelle gemalt hat (am Bild gemessen, 11.12.2026). Der Plan bleibt, nur Masken und kahles Astgerüst folgen dem Bild. „zone“: Fläche so, wie die KI das Beet gemalt hat (Polygone). „gerust_jung“: vom Code gezeichnetes Gerüst für „jung“ (schwerter, buesche, ring), wo die KI sonst Kleckse malt. „stelle“: Lage des Stationssteins in der App, wo zwei Stationen im Plan näher als eine Tippfläche (48 Punkte) beieinander liegen (Kreuzgang).",
  "ac-abschluss": {
   "cx": 820,
   "cy": 11560,
@@ -206,6 +206,10 @@
      4545
     ]
    ]
+  ],
+  "stelle": [
+   497,
+   4740
   ]
  },
  "iv-hoeren": {
@@ -216,5 +220,23 @@
  },
  "zc-zeichen": {
   "gerust_jung": "ring"
+ },
+ "zk-dreiklang": {
+  "stelle": [
+   496,
+   5060
+  ]
+ },
+ "zk-durmoll": {
+  "stelle": [
+   528,
+   4925
+  ]
+ },
+ "zk-abschluss": {
+  "stelle": [
+   529,
+   4600
+  ]
  }
 }
