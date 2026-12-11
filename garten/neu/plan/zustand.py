@@ -9,7 +9,7 @@
 #        -> steuer/<name>-z<k>-bild.png, -kanten.png, roh/<name>-z<k>.json (Auftrag) und .meta.json
 #   python zustand.py einsetzen <plan> <name> <k> <bild.png>   -> <plan>/zustand/<station>-<zustand>.png
 #   python zustand.py vorschau <plan> <zustand> [<zustand> je Station als station=zustand ...]
-import json, sys, os
+import json, sys, os, math, random
 from PIL import Image, ImageDraw, ImageFilter
 import numpy as np
 from lageplan import form_punkte
@@ -42,6 +42,25 @@ def kasten(f):
     teile, r = umriss(f)
     xs = [x for p in teile for x, _ in p]; ys = [y for p in teile for _, y in p]
     return min(xs) - r, min(ys) - r, max(xs) + r, max(ys) + r
+
+def aeste(d, x, y, laenge, winkel, tiefe, rnd, breite):
+    """Kahles Astgerüst für das Steuerbild: jeder Ast teilt sich in zwei kürzere, weit gespreizt."""
+    x2 = x + laenge * math.sin(math.radians(winkel)); y2 = y - laenge * math.cos(math.radians(winkel))
+    d.line([(x, y), (x2, y2)], fill=255, width=max(2, int(breite)))
+    if tiefe == 0: return
+    for seite in (-1, 1):
+        aeste(d, x2, y2, laenge * rnd.uniform(0.62, 0.75), winkel + seite * rnd.uniform(22, 38), tiefe - 1, rnd, breite * 0.65)
+
+def kahler_baum(d, cx, cy, r, seed):
+    """Stamm von unten bis zur Kronenmitte, dort drei Hauptäste, die sich zweimal teilen."""
+    rnd = random.Random(seed)
+    fuss, gabel = cy + r * 0.72, cy + r * 0.05
+    d.line([(cx, fuss), (cx, gabel)], fill=255, width=max(3, int(r * 0.16)))
+    for w in (-55 + rnd.uniform(-8, 8), rnd.uniform(-10, 10), 55 + rnd.uniform(-8, 8)):
+        aeste(d, cx, gabel, r * 0.42, w, 2, rnd, r * 0.09)
+
+# Was in einem Zustand nicht zu sehen sein darf (wirkt nur auf die neu gemalten Flächen)
+NEIN = {"frisch": "flowers, blossoms, petals, buds, leaves on trees", "jung": "flowers, blossoms, petals, buds", "voll": ""}
 
 def fenster_waehlen(beete, H, gemalt_ab=0):
     """Fenster so legen, dass jedes Beet ganz in einem liegt (von unten nach oben), nur im schon gemalten Teil."""
@@ -84,6 +103,9 @@ if __name__ == "__main__":
                     weg = np.asarray(krone) > 0
                     weg &= ~(np.asarray(stamm) > 0)
                     a = np.asarray(kt).copy(); a[weg] = 0; kt = Image.fromarray(a)
+                    gerust = Image.new("L", (1024, FH), 0)
+                    kahler_baum(ImageDraw.Draw(gerust), f["cx"], f["cy"] - y0, r, f["seed"])
+                    kt = Image.fromarray(np.maximum(np.asarray(kt), np.asarray(gerust.filter(ImageFilter.GaussianBlur(1.2)))))
             bild = gemalt.crop((0, y0, 1024, y0 + FH)).convert("RGBA")
             bild.putalpha(Image.fromarray(255 - np.asarray(maske)))
             bild.save(f"steuer/{name}-z{k}-bild.png"); kt.save(f"steuer/{name}-z{k}-kanten.png")
@@ -97,6 +119,7 @@ if __name__ == "__main__":
                                  "y": max(0, int(ya - y0)) // 8 * 8, "w": int(min(1024, x1) - max(0, x0)) // 8 * 8,
                                  "h": int(min(FH, yb - y0) - max(0, ya - y0)) // 8 * 8, "staerke": 1.0})
             auftrag = {"aufgabe": "inpaint", "bild_datei": f"steuer/{name}-z{k}-bild.png", "seed": 7 + k, "anzahl": 2,
+                       "nein_extra": NEIN[zustand],
                        "text": fenster.text_fuer(p2, bereiche, y0, y0 + FH),
                        "steuer": [{"art": "HED", "datei": f"steuer/{name}-z{k}-kanten.png", "staerke": 0.7}],
                        "bereiche": regionen[:10]}

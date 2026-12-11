@@ -16,7 +16,7 @@ if len(sys.argv) > 2:
         if "datei" in k: k["url"] = ROH.format(sys.argv[2], k["datei"])
     if "bild_datei" in a: a["bild"] = ROH.format(sys.argv[2], a["bild_datei"])
 p = {"task_type": a.get("aufgabe", "txt2img"), "model": "Tongyi-MAI/Z Image Turbo",
-     "prompt": STIL + a["text"], "negative_prompt": NEIN, "seed": a.get("seed", 42),
+     "prompt": STIL + a["text"], "negative_prompt": NEIN + (", " + a["nein_extra"] if a.get("nein_extra") else ""), "seed": a.get("seed", 42),
      "batch_size": a.get("anzahl", 1), "async_execution": True,
      "zero_gpu_duration": a.get("gpu", 40 + 25 * a.get("anzahl", 1))}
 if p["task_type"] == "txt2img":
