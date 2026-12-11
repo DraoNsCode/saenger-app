@@ -34,6 +34,9 @@ def merkmale_im_fenster(b, q, y0, y1):
     out = []
     for m in q.get("merkmale", []):
         if m.get("wo") == "grenze": a, z = by0 - 30, by0 + 30
+        elif m.get("wo") == "ganz": a, z = max(by0, y0) + 40, min(by1, y1) - 40
+        elif m.get("wo") == "teich": a, z = by1 - q["teich"]["oben"], by1 - q["teich"]["unten"]
+        elif m.get("wo") == "himmel": a, z = by0, by0 + q["himmel"]
         elif m.get("wo") == "wasser":
             w = q["wasser"][0]; a, z = by1 - w["unten"] - w["hoehe"], by1 - w["unten"]
         else: a, z = by1 - m["u"][1], by1 - m["u"][0]
@@ -68,8 +71,12 @@ def text_fuer(plan, bereiche, y0, y1):
         by0, by1 = b["y"]
         q = next(x for x in bereiche if x["id"] == b["id"])
         beete = [f for f in plan["beete"] if f["bereich"] == b["id"] and y0 + 40 < f["cy"] < y1 - 40]
-        bt = "; ".join(f"{'right' if f['seite'] > 0 else 'left'} of the path {f['text']}" for f in beete)
-        teile.append(f"{lagewort(by0, by1, y0, y1).capitalize()} {q['beschreibung']}. {q['wegtext'].capitalize()} of even width winds through it" +
+        def wo(f):
+            if f.get("form") == "band": return "on both sides of the path "
+            if f.get("form") in ("bogen", "laube"): return "over the path "
+            return f"{'right' if f['seite'] > 0 else 'left'} of the path "
+        bt = "; ".join(wo(f) + f["text"] for f in beete)
+        teile.append(f"{lagewort(by0, by1, y0, y1).capitalize()} {q['beschreibung']}. {q['wegtext'].capitalize()}, always of the same width, leads through it" +
                      (f", beside it from bottom to top: {bt}." if bt else "."))
         teile += merkmale_im_fenster(b, q, y0, y1)
     return " ".join(teile) + " Calm and uncluttered, no people, no animals, no text."
@@ -110,6 +117,9 @@ if __name__ == "__main__":
                    "text": text_fuer(plan, bereiche, y0, y1),
                    "steuer": [{"art": "HED", "datei": f"steuer/{name}-f{k}-kanten.png", "staerke": 0.75}],
                    "bereiche": bereiche_fuer(plan, bereiche, y0, y1)}
+        if any(next(x for x in bereiche if x["id"] == b["id"]).get("himmel") and b["y"][0] < y1 and b["y"][0] + 400 > y0
+               for b in plan["bereiche"]):
+            auftrag["himmel"] = True
         json.dump(auftrag, open(f"roh/{name}-f{k}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(f"Fenster {k}: y {y0}..{y1}, {len(auftrag['bereiche'])} Regionen")
     elif cmd == "einsetzen":
