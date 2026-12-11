@@ -79,6 +79,34 @@ def kahler_baum(d, cx, cy, r, seed, fuss=None):
     for w in (-55 + rnd.uniform(-8, 8), rnd.uniform(-10, 10), 55 + rnd.uniform(-8, 8)):
         aeste(d, cx, gabel, r * 0.42, w, 2, rnd, r * 0.09)
 
+def rebstoecke(kt, maske, seed):
+    """Kahle Rebzeilen für das Steuerbild: an jedem Draht (lange waagrechte Linie im Plan) Pfähle und kurze
+    knorrige Stöcke mit zwei Armen am Draht. Ohne das malte die KI leere Bretter oder einzelne tote Bäumchen."""
+    rnd = random.Random(seed)
+    a = np.asarray(kt).copy(); m = np.asarray(maske) > 0
+    d_bild = Image.fromarray(a); d = ImageDraw.Draw(d_bild)
+    ys = [y for y in range(16, a.shape[0] - 16) if m[y].sum() > 150 and ((a[y] > 120) & m[y]).sum() > 0.5 * m[y].sum()
+          and min(m[y - 16].sum(), m[y + 16].sum()) > 0.8 * m[y].sum()]      # Ränder der Terrasse sind keine Drähte
+    draehte = [y for i, y in enumerate(ys) if i == 0 or y - ys[i - 1] > 3]
+    for y in draehte:
+        xs = np.where(m[y])[0]
+        if len(xs) == 0: continue
+        for x0, x1 in [(xs[0], xs[-1])] if np.all(np.diff(xs) == 1) else [(xs[0], xs[np.argmax(np.diff(xs) > 1)]), (xs[np.argmax(np.diff(xs) > 1) + 1], xs[-1])]:
+            x = x0 + rnd.uniform(8, 20)
+            while x < x1 - 8:
+                d.line([(x, y + 14), (x, y - 10)], fill=255, width=4)               # Pfahl
+                x += rnd.uniform(30, 36)
+                for _ in range(3):                                                    # drei Stöcke je Feld
+                    if x > x1 - 8: break
+                    fuss = y + rnd.uniform(16, 22); mitte = x + rnd.uniform(-3, 3)
+                    d.line([(x, fuss), (mitte, (fuss + y) / 2), (x + rnd.uniform(-2, 2), y)], fill=255, width=3)
+                    for seite in (-1, 1):                                             # Arme am Draht, kurze Zapfen
+                        ende = x + seite * rnd.uniform(11, 15)
+                        d.line([(x, y), (ende, y - 2)], fill=255, width=2)
+                        d.line([(ende, y - 2), (ende + seite * 2, y - rnd.uniform(5, 8))], fill=255, width=2)
+                    x += rnd.uniform(26, 32)
+    return d_bild
+
 # Haupttext je Zustand. Er beschreibt nur, was neu gemalt wird; die Umgebung bleibt ja stehen. (Erster
 # Versuch mit der Beschreibung des ganzen Fensters: „blühende Obstbäume“ färbte auf den kahlen Baum und
 # auf junge Beete ab. Ein Negativtext wirkt bei Z-Image-Turbo nicht, es rechnet mit CFG 1.)
@@ -166,6 +194,8 @@ if __name__ == "__main__":
                     kahler_baum(ImageDraw.Draw(gerust), f.get("stamm_x", f["cx"]), f["cy"] - y0, r, f["seed"],
                                 fuss=f["stamm_bis"] - y0 - 10 if "stamm_bis" in f else None)
                     kt = Image.fromarray(np.maximum(np.asarray(kt), np.asarray(gerust.filter(ImageFilter.GaussianBlur(1.2)))))
+                if f.get("bereich") == "weinberg" and f.get("form") == "band" and zustand == "frisch":
+                    kt = rebstoecke(kt, zonenmaske(f, y0, FH), f["seed"])
             for x0f, y0f, x1f, y1f in flaechen:
                 if y0f >= y0 and y1f <= y0 + FH:
                     m = np.asarray(maske).copy()
