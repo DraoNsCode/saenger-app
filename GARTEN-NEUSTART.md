@@ -216,4 +216,30 @@ Auftrag von Daniel: „Gib mir einen sauberen Gartenbereich bis morgen.“ Ziele
 - Runde 1 (`garten/neu/obst/runde1-1` bis `-4`, Seed 42): ein Blickwinkel, kein Fluchtpunkt, alles aus dem Steckbrief da. 1 und 4 haben Bänke und Abzweige. Alle stehen als starres Raster gleicher Ovale, zu statisch.
 - Runde 2 (Variante `c`, Seed 7: unregelmäßige Beete, Obstbäume, Bienenstöcke) lief beim Erreichen des Nutzungslimits noch, das Ergebnis ist nicht gesichert.
 
-Nächste Schritte: Runde 2 neu erzeugen, bestes Grundbild wählen (Z1 bis Z5), Zonen messen, je Beet frisch und jung per Maske (`beet.py`), Format wie `garten/buehne/obstwiese/bereich.json`, damit `garten/buehne.js` und `geruest/garten-stichprobe.html` es zeigen. Dann frische Prüfung (Z8) und Daniel zeigen.
+(Abgelöst am 11.12.2026 durch „Der Garten aus dem Lageplan“, unten.) Nächste Schritte damals: Runde 2 neu erzeugen, bestes Grundbild wählen (Z1 bis Z5), Zonen messen, je Beet frisch und jung per Maske (`beet.py`), Format wie `garten/buehne/obstwiese/bereich.json`, damit `garten/buehne.js` und `geruest/garten-stichprobe.html` es zeigen. Dann frische Prüfung (Z8) und Daniel zeigen.
+
+### Der Garten aus dem Lageplan (11.12.2026, Claudes Wahl)
+
+Auftrag von Daniel: „Entwickle den Gartenbereich eigenständig neu. Höre erst auf, wenn du ein ordentliches Ergebnis hast.“ Dazu: Das Gerüst soll per Rechnung entstehen, der Bildgenerator nur ausmalen, und der Lageplan darf nicht starr und langweilig geometrisch werden (ENTSCHEIDUNGEN.md, „Garten: Neustart“). Das folgt der Lehre oben: Gleich groß und gleich gesehen ist nur, was eine vom Code gezeichnete Vorlage festlegt.
+
+**Wie der Garten entsteht** (`garten/neu/plan/`, Erfahrungen im Skill `garten-grafik`):
+
+1. `lageplan.py` rechnet den Plan für den ganzen Garten (1024 x 19034 Bildpunkte): einen Weg von unten bis zur Kapelle, überall 84 Bildpunkte breit, 49 Stationen auf dem Weg, je Station ein Beet daneben, Grenzen mit Lücke für den Weg, frei verteilte Bäume und Sträucher. Abstände, Schwung, Größe, Drehung und Form schwanken in Grenzen, die Seeds sind fest.
+2. `fenster.py` lässt Z-Image-Turbo den Plan in 19 überlappenden Fenstern ausmalen. Die Kanten des Plans (ControlNet HED) halten Weg, Beete und Maßstab fest. `naht.py` legt die Naht durch Boden und Weg.
+3. `zustand.py` malt je Beet „frisch“ und „jung“ neu, nur in der Fläche des Beets. Wo die KI kahle oder junge Pflanzen als Kleckse malte, zeichnet der Code ein Gerüst ins Steuerbild (Rebstöcke, kahle Sträucher, Schwertblätter, Buschkreise).
+4. `ausgabe.py` schreibt `garten/neu/web/`: 19 WebP-Kacheln und 85 Ebenen, zusammen 4,1 MB.
+5. Die App zeigt das als Probe unter `#/garten-neu` (`js/views/garten-neu.js`), nicht verlinkt. Die Stationen sind Trittsteine aus dem CSS, Schilder und Knöpfe wie im alten Garten. `#/weg` zeigt weiter den alten Garten.
+
+**Prüfung durch eine frische Sitzung (11.12.2026, abends):** Ergebnis: Der Prüfmaßstab ist nicht erfüllt. Erfüllt sind nur Punkt 7 (Stationen erkennbar, Tippfläche 48 Punkte) und 8 (geschafft ohne Farbe erkennbar). Nicht erfüllt: ein Blickwinkel, gleicher Maßstab, durchlaufender Weg, allmähliche Farben, Gesamteindruck „ein Garten“, Bildfehler. Ihr Urteil: als Bedienung besser als der alte Garten (alle Bereiche gemalt, Stationen deutlich), als Bild ein „Stapel aus elf Einzelbildern“ mit geraden Nähten, dazu Fehler wie ein Weg durchs Wasser ohne Steg, eine Bank quer im Durchgang, ein Zaun ohne Tor, ein Baum ohne Krone, Gesichter in Baumkronen, übergroße Früchte. Bericht ungekürzt: [garten/neu/pruefung/2026-12-11-lageplan.md](garten/neu/pruefung/2026-12-11-lageplan.md).
+
+**Danach behoben (in der App):** Steine im Kreuzgang weiter auseinander (Ring, Häkchen und Name verdecken keinen Nachbarn mehr), Schilder im eigenen Bereich und neben dem Weg, Steine mit dunklerem Rand, Fehlertext mit Hinweis, „Weiter“ bleibt bei einem Ladefehler sichtbar.
+
+**Probe gegen die harten Nähte (11.12.2026):** Fenster 9 (Irrgarten → Terrassen) neu gemalt, mit Blickwinkel und Maßstab in jeder Region und Regionen, die 160 Zeilen in den Nachbarbereich reichen (`fenster.py`, `ANSICHT`, `UEBERGANG`). Ergebnis: fast dasselbe Bild. Der Kiesweg im Irrgarten bleibt etwa doppelt so breit wie die Treppe, Hecke und Mauer stoßen hart aneinander. Der Blickwinkel war in diesem Fenster schon ähnlich (Hecken und Mauern zeigen beide ihre Vorderseite).
+
+**Einschätzung von Claude:** Die harten Nähte kommen aus dem Konzept, nicht aus der Malerei: Jeder Bereich hat eigenen Boden, eigenen Weg und eine eigene Grenze (Leitidee vom 29.11.2026). Das widerspricht Punkt 3 und 4 des Prüfmaßstabs. Ein besserer Text ändert daran wenig. Zwei Wege:
+
+- **A, Übergänge im Plan:** Zwischen zwei Bereichen ein Streifen gemeinsamer Wiese (etwa eine halbe Bildschirmhöhe), Grenzen als Tor in Hecke, Mauer oder Zaun mitten in diesem Streifen, ein Weg mit überall gleicher Breite und gleichem Belag (die Bereiche unterscheiden sich dann nur über Beete, Pflanzen und Grenzen). Danach den ganzen Garten neu malen, alle 85 Ebenen neu. Aufwand: etwa ein Arbeitstag Claude.
+- **B, Konzept behalten:** nur die Bildfehler ausbessern (Steg, Tor, Zaun, Baum, Gesichter, Figur, Früchte). Die Nähte bleiben. Aufwand: einige Stunden.
+
+Stand: wartet auf Daniels Wahl zwischen A und B. Bis dahin bleibt `#/weg` der alte Garten, die Probe steht unter `#/garten-neu`.
+
