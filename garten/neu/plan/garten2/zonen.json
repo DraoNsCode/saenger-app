@@ -1,0 +1,43 @@
+{
+ "_hinweis": "Zonen für garten2 (12.12.2026, Vorschlag von Claude). Übernommen aus garten1: „stelle“ (Lage der Stationssteine im Kreuzgang) und „gerust_jung“ (vom Code gezeichnetes Gerüst für „jung“). Nicht übernommen: die Zonen aus garten1, sie galten für das alte Bild. Neu am Bild von garten2 gemessen: die Trauerweide (iv-abschluss), gemalt größer und weiter rechts als im Plan. „zone“: Fläche so, wie die KI das Beet gemalt hat. „stelle“: Lage des Stationssteins in der App.",
+ "zk-einsatz": {
+  "stelle": [
+   496,
+   4740
+  ]
+ },
+ "iv-hoeren": {
+  "gerust_jung": "schwerter"
+ },
+ "pk-schlaege": {
+  "gerust_jung": "buesche"
+ },
+ "zc-zeichen": {
+  "gerust_jung": "ring"
+ },
+ "zk-dreiklang": {
+  "stelle": [
+   496,
+   5240
+  ]
+ },
+ "zk-durmoll": {
+  "stelle": [
+   528,
+   4990
+  ]
+ },
+ "zk-abschluss": {
+  "stelle": [
+   528,
+   4490
+  ]
+ },
+ "iv-abschluss": {
+  "cx": 795,
+  "cy": 7215,
+  "rx": 235,
+  "stamm_x": 790,
+  "stamm_bis": 7470
+ }
+}

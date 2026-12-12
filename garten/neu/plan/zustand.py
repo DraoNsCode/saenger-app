@@ -246,9 +246,9 @@ if __name__ == "__main__":
                     r = f["rx"]; sx = f.get("stamm_x", f["cx"])
                     ImageDraw.Draw(stamm).rectangle(
                         [sx - r * 0.2, f["cy"] + r * 0.15 - y0, sx + r * 0.2, f.get("stamm_bis", f["cy"] + r * 0.85) - y0], fill=255)
-                    weg = np.asarray(krone) > 0
-                    weg &= ~(np.asarray(stamm) > 0)
-                    a = np.asarray(kt).copy(); a[weg] = 0; kt = Image.fromarray(a)
+                    leer = np.asarray(krone) > 0   # nicht „weg“: das ist der Weg (Fehler bis 12.12.2026)
+                    leer &= ~(np.asarray(stamm) > 0)
+                    a = np.asarray(kt).copy(); a[leer] = 0; kt = Image.fromarray(a)
                     gerust = Image.new("L", (1024, FH), 0)
                     kahler_baum(ImageDraw.Draw(gerust), f.get("stamm_x", f["cx"]), f["cy"] - y0, r, f["seed"],
                                 fuss=f["stamm_bis"] - y0 - 10 if "stamm_bis" in f else None)

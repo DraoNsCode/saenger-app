@@ -42,7 +42,8 @@ def merkmale_im_fenster(b, q, y0, y1):
         else: a, z = by1 - m["u"][1], by1 - m["u"][0]
         if z < y0 + 30 or a > y1 - 30: continue
         # Flächen (Teich, Bach, Himmel) nur nennen, wenn genug davon im Bild ist, sonst bläht die KI sie auf
-        if m.get("wo") in ("teich", "wasser", "himmel", "ganz") and min(z, y1) - max(a, y0) < 150: continue
+        # (ganz im Fenster, etwa der schmale Bach ganz unten, wird immer genannt)
+        if m.get("wo") in ("teich", "wasser", "himmel", "ganz") and min(z, y1) - max(a, y0) < 150 and (a < y0 or z > y1): continue
         mitte = ((a + z) / 2 - y0) / (y1 - y0)
         lage = "near the top of the picture" if mitte < 0.3 else "near the bottom of the picture" if mitte > 0.7 else "in the middle of the picture"
         out.append(f"{lage.capitalize()} {m['text']}.")
