@@ -210,7 +210,7 @@
      "farbe": "#6d9c3c",
      "text": "a vegetable plot with bean poles in three straight rows",
      "frisch": "a vegetable plot of bare brown soil with three rows of bare wooden bean poles, no plants on them",
-     "jung": "a vegetable plot with three rows of wooden bean poles, young green bean vines climbing only halfway up the poles"
+     "jung": "a vegetable plot inside a low woven wicker frame, with three rows of wooden bean poles, young green bean vines climbing only halfway up the poles"
     },
     {
      "station": "st-werte",
@@ -223,7 +223,7 @@
      "farbe": "#7fb04a",
      "text": "a vegetable plot of green peas",
      "frisch": "a vegetable plot of bare brown tilled soil with tiny green seedlings in rows",
-     "jung": "a vegetable plot with low young green pea plants in rows, brown soil between them"
+     "jung": "a vegetable plot inside a low woven wicker frame, with low young green pea plants in rows, brown soil between them"
     },
     {
      "station": "st-welcher",
@@ -236,7 +236,7 @@
      "farbe": "#8cc063",
      "text": "a vegetable plot with rows of small round cabbages and lettuces",
      "frisch": "a vegetable plot of bare brown tilled soil with tiny green seedlings in rows",
-     "jung": "a vegetable plot with small young cabbages and lettuces in rows, brown soil between them"
+     "jung": "a vegetable plot inside a low woven wicker frame, with small young cabbages and lettuces in rows, brown soil between them"
     },
     {
      "station": "st-ergaenzen",
@@ -249,7 +249,7 @@
      "farbe": "#e07b2e",
      "text": "a vegetable plot densely full of carrots with lush feathery green tops",
      "frisch": "a vegetable plot of bare brown tilled soil with tiny green seedlings in rows",
-     "jung": "a vegetable plot with rows of feathery green carrot tops only, brown soil between the rows"
+     "jung": "a vegetable plot inside a low woven wicker frame, with rows of feathery green carrot tops only, brown soil between the rows"
     },
     {
      "station": "st-erkennen",
@@ -262,7 +262,7 @@
      "farbe": "#7d3c78",
      "text": "a vegetable plot with rows of small round green and red cabbages",
      "frisch": "a vegetable plot of bare brown tilled soil with tiny green seedlings in rows",
-     "jung": "a vegetable plot with small young red and white cabbages alternating in rows, brown soil between them"
+     "jung": "a vegetable plot inside a low woven wicker frame, with small young red and white cabbages alternating in rows, brown soil between them"
     },
     {
      "station": "st-klopfen",
@@ -275,7 +275,7 @@
      "farbe": "#9fbf5a",
      "text": "a vegetable plot densely full of leeks and red onions in rows",
      "frisch": "a vegetable plot of bare brown tilled soil with tiny green seedlings in rows",
-     "jung": "a vegetable plot with thin green leek and onion shoots in rows, brown soil between them"
+     "jung": "a vegetable plot inside a low woven wicker frame, with thin green leek and onion shoots in rows, brown soil between them"
     },
     {
      "station": "st-abschluss",
@@ -358,8 +358,8 @@
      "rand": "#9a9488",
      "farbe": "#a7b8a0",
      "text": "a raised bed of weathered grey wood full of bushy green mint",
-     "frisch": "a narrow bed of brown soil with a few tiny green seedlings, framed by a low wooden edge",
-     "jung": "small young mint plants growing in brown soil, framed by a low wooden edge"
+     "frisch": "a raised bed of weathered grey wood, the same grey wood as before, filled with bare brown soil and a few tiny green seedlings",
+     "jung": "a raised bed of weathered grey wood, the same grey wood as before, with small young mint plants growing in brown soil"
     },
     {
      "station": "nn-finden",
@@ -372,8 +372,8 @@
      "rand": "#9a9488",
      "farbe": "#7fb04a",
      "text": "a raised bed of weathered grey wood full of silvery green sage bushes",
-     "frisch": "a narrow bed of brown soil with a few tiny green seedlings, framed by a low wooden edge",
-     "jung": "small young sage plants growing in brown soil, framed by a low wooden edge"
+     "frisch": "a raised bed of weathered grey wood, the same grey wood as before, filled with bare brown soil and a few tiny green seedlings",
+     "jung": "a raised bed of weathered grey wood, the same grey wood as before, with small young sage plants growing in brown soil"
     },
     {
      "station": "nn-zaehlen",
@@ -386,8 +386,8 @@
      "rand": "#9a9488",
      "farbe": "#efedd6",
      "text": "a raised bed of weathered grey wood full of dense bright green lemon balm",
-     "frisch": "a narrow bed of brown soil with a few tiny green seedlings, framed by a low wooden edge",
-     "jung": "small young lemon balm plants growing in brown soil, framed by a low wooden edge"
+     "frisch": "a raised bed of weathered grey wood, the same grey wood as before, filled with bare brown soil and a few tiny green seedlings",
+     "jung": "a raised bed of weathered grey wood, the same grey wood as before, with small young lemon balm plants growing in brown soil"
     },
     {
      "station": "nn-klavier",
@@ -400,8 +400,8 @@
      "rand": "#9a9488",
      "farbe": "#9a86c8",
      "text": "a raised bed of weathered grey wood full of chamomile with many small white flowers with yellow centres",
-     "frisch": "a narrow bed of brown soil with a few tiny green seedlings, framed by a low wooden edge",
-     "jung": "small feathery green chamomile plants without flowers growing in brown soil, framed by a low wooden edge"
+     "frisch": "a raised bed of weathered grey wood, the same grey wood as before, filled with bare brown soil and a few tiny green seedlings",
+     "jung": "a raised bed of weathered grey wood, the same grey wood as before, with small young feathery green chamomile, no flowers yet, plants growing in brown soil"
     },
     {
      "station": "nn-abschluss",
