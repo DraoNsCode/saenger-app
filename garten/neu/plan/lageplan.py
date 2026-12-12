@@ -27,7 +27,19 @@ B = 1024          # Bildbreite
 WEG = 84          # Wegbreite, überall gleich (bei 390 Punkten Breite etwa 32 Punkte)
 MITTE = B // 2
 FREI = 26         # Abstand Beet zum Wegrand mindestens
-STEIN = 34        # Halbmesser eines Trittsteins
+STEIN = 40        # Halbmesser eines Trittsteins (Steine fast so breit wie der Weg, frische Prüfung 11.12.2026)
+WEGFARBE = "#e3cfa0"   # derselbe Sandweg im ganzen Garten (garten2, 12.12.2026)
+
+def grenze_y(g, x, xg=None):
+    """Höhe einer Grenze an der Stelle x: leicht geschwungen und etwas schräg (Daniel, 11.12.2026: nicht starr
+    geometrisch; frische Prüfung: gerade Nähte wirken wie gestapelte Einzelbilder). Am Tor (xg) genau g["y"].
+    Gebäude (Arkade) bleiben gerade."""
+    if g["art"] in ("arkade", "keine", "baeume"):
+        return g["y"]
+    rnd = random.Random(g["bereich"] + "gy")
+    ph, per, tilt = rnd.uniform(0, 6.3), rnd.uniform(420, 620), rnd.uniform(-1, 1) * 34
+    f = lambda xx: 28 * math.sin(2 * math.pi * xx / per + ph) + tilt * (xx - MITTE) / MITTE
+    return g["y"] + f(x) - (f(xg) if xg is not None else 0)
 
 def glatt(punkte, schritt=2.0):
     """Catmull-Rom durch die Stützpunkte, gleichmäßig nach Bogenlänge abgetastet."""
@@ -291,7 +303,7 @@ class Plan:
                     versuche += 1
                     r = rnd.uniform(rmin, rmax)
                     x = rnd.uniform(rand - r * 0.3, B - rand + r * 0.3)
-                    y = rnd.uniform(y1 + r + 40, y0 - r - (b.get("eingang", 0) + 60 if b.get("wasser") else 30))
+                    y = rnd.uniform(y1 + r + 90, y0 - r - (b.get("eingang", 0) + 60 if b.get("wasser") else 80))
                     if b.get("himmel") and y < y1 + b["himmel"] + r: continue
                     # Abstand zum Weg (Baumkrone sitzt über dem Stamm, der Fuß zählt mit)
                     fuss = y + (r * 0.75 if art == "baum" else 0)
@@ -324,6 +336,14 @@ class Plan:
         y0 = b["_y"][1]
         ya, yb = y0 - t["oben"], y0 - t["unten"]
         rnd = random.Random(b["id"] + "t"); a, c = rnd.uniform(0, 6), rnd.uniform(0, 6)
+        if t.get("rund"):                       # runder Teich, links und rechts Ufer (garten2)
+            cy, ry, rx = (ya + yb) / 2, (yb - ya) / 2, t["rund"]
+            pts = []
+            for i in range(90):
+                w = 2 * math.pi * i / 90
+                r = 1 + 0.045 * math.sin(3 * w + a) + 0.03 * math.sin(5 * w + c)
+                pts.append((MITTE + rx * r * math.cos(w), cy + ry * r * math.sin(w)))
+            return pts
         return [(x, ya + 30 * math.sin(x / 140 + a) + 14 * math.sin(x / 61)) for x in range(-20, B + 21, 12)] + \
                [(x, yb + 26 * math.sin(x / 120 + c)) for x in range(B + 20, -21, -12)]
 
@@ -331,6 +351,9 @@ class Plan:
         t = b.get("teich")
         if not t: return False
         y0 = b["_y"][1]
+        if t.get("rund"):
+            ya, yb = y0 - t["oben"], y0 - t["unten"]
+            return ((x - MITTE) / (t["rund"] + 50 + r)) ** 2 + ((y - (ya + yb) / 2) / ((yb - ya) / 2 + 50 + r)) ** 2 < 1
         return y0 - t["oben"] - 50 - r < y < y0 - t["unten"] + 40 + r
 
     def steine(self):
@@ -383,6 +406,7 @@ class Plan:
         linien = Image.new("L", (B, H), 0)      # zusätzliche Linien (Reihen, Stämme, Pfosten)
         df, de, dl = ImageDraw.Draw(farbe), ImageDraw.Draw(etik), ImageDraw.Draw(linien)
         self.kenn = 10
+        self.mauern = {}                        # Bereich -> Höhen der Mauern, die der Weg kreuzt (Stufen)
         def neu():
             self.kenn += 1; return self.kenn
         for b in self.bereiche:
@@ -414,6 +438,7 @@ class Plan:
                         x = weg_x(self.wa, yy)
                         for a, z in ((14, x - WEG / 2 - 18), (x + WEG / 2 + 18, B - 14)):
                             if n % rw.get("mauer_alle", 4) == rw.get("mauer_alle", 4) - 1:
+                                if a == 14: self.mauern.setdefault(b["id"], []).append(yy)
                                 df.rectangle([a - 14, yy - 7, z + 4, yy + 7], fill=rw.get("mauerfarbe", "#c2955c"))
                                 de.rectangle([a - 14, yy - 7, z + 4, yy + 7], fill=neu())
                             else:
@@ -435,8 +460,7 @@ class Plan:
         stein_strecken = self.stein_idx
         for i, (x, y) in enumerate(self.weg):
             if any(a <= i <= z for a, z in stein_strecken): continue
-            b = self.bereich_bei(y)
-            df.ellipse([x - r, y - r, x + r, y + r], fill=b.get("wegfarbe", "#e3cfa0"))
+            df.ellipse([x - r, y - r, x + r, y + r], fill=WEGFARBE)
             de.ellipse([x - r, y - r, x + r, y + r], fill=kw)
         for x, y, rr, s in steine:
             p = kreis(x, y, rr, 20, s, 0.06)
@@ -445,7 +469,13 @@ class Plan:
         for b in self.bereiche:
             if b.get("weg") != "treppe": continue
             y1, y0 = b["_y"]
-            for yy in range(int(y0 - b.get("treppe_ab", 60)), int(y1 + 30), -24):
+            if b.get("stufen_nur_an_mauern"):    # drei Stufen, wo der Weg eine Mauer kreuzt, sonst Sandweg
+                wy = self.mauern.get(b["id"], []) + [f["cy"] + f["ry"] + 18 for f in self.flaechen
+                                                      if f["bereich"] == b["id"] and f["form"] == "band"]
+                ys = [yw + d for yw in wy for d in (-18, 0, 18)]
+            else:
+                ys = range(int(y0 - b.get("treppe_ab", 60)), int(y1 + 30), -24)
+            for yy in ys:
                 x = weg_x(self.wa, yy)
                 dl.line([x - r + 4, yy, x + r - 4, yy], fill=255, width=3)
                 df.line([x - r + 4, yy, x + r - 4, yy], fill="#9b8463", width=3)
@@ -474,28 +504,37 @@ class Plan:
                     df.ellipse([innen - 9, yy - 9, innen + 9, yy + 9], fill="#f4eee0")
                     dl.ellipse([innen - 9, yy - 9, innen + 9, yy + 9], outline=255, width=3)
                     dl.arc([innen - 46, yy, innen + 46, yy + 92], 90 if s < 0 else 270, 270 if s < 0 else 90, fill=200, width=3)
-        # Hecken des Labyrinths: Fugen parallel zum Weg, Höfe bleiben frei
+        # Hecken des Labyrinths: Bänder parallel zum Weg auf der Wiese, Höfe bleiben frei. Äußere Reihen beginnen
+        # später und enden früher, so wächst der Irrgarten aus der Wiese heraus (garten2, 12.12.2026)
         for b in self.bereiche:
             if not b.get("hecken"): continue
             y1, y0 = b["_y"]
             hoefe = [f for f in self.flaechen if f["bereich"] == b["id"]]
-            seg = [(i, x, y) for i, (x, y) in enumerate(self.weg) if y1 + 20 < y < y0 - 20]
-            for abst in b["hecken"]:
+            breit = b.get("heckenbreite", 40)
+            for ki, abst in enumerate(b["hecken"]):
+                rand = 70 + ki * 150
+                seg = [(i, x, y) for i, (x, y) in enumerate(self.weg) if y1 + rand < y < y0 - rand]
                 for s in (-1, 1):
-                    zug = []
+                    zuege, zug = [], []
                     for i, x, y in seg[::3]:
                         j = min(i + 3, len(self.weg) - 1); k = max(i - 3, 0)
                         tx, ty = self.weg[j][0] - self.weg[k][0], self.weg[j][1] - self.weg[k][1]
                         n = math.hypot(tx, ty) or 1
                         px, py = x + s * abst * ty / n, y - s * abst * tx / n
-                        frei = 0 <= px <= B and all(math.hypot((px - f["cx"]) / (f["rx"] + 36), (py - f["cy"]) / (f["ry"] + 36)) > 1 for f in hoefe)
+                        frei = 0 - breit <= px <= B + breit and all(
+                            math.hypot((px - f["cx"]) / (f["rx"] + 30 + breit), (py - f["cy"]) / (f["ry"] + 30 + breit)) > 1 for f in hoefe)
                         frei = frei and np.hypot(self.wa[:, 0] - px, self.wa[:, 1] - py).min() > abst - 8
                         if frei: zug.append((px, py))
-                        elif len(zug) > 3:
-                            dl.line(zug, fill=255, width=5); df.line(zug, fill="#1f3d22", width=9); zug = []
-                        else: zug = []
-                    if len(zug) > 3:
-                        dl.line(zug, fill=255, width=5); df.line(zug, fill="#1f3d22", width=9)
+                        else:
+                            if len(zug) > 3: zuege.append(zug)
+                            zug = []
+                    if len(zug) > 3: zuege.append(zug)
+                    for zug in zuege:                   # als Kette von Kreisen: glatte Ränder, runde Enden
+                        kk = neu(); h = breit / 2
+                        dicht = glatt(zug, 3.0)
+                        for ex, ey in dicht:
+                            df.ellipse([ex - h, ey - h, ex + h, ey + h], fill="#2f5a2e")
+                            de.ellipse([ex - h, ey - h, ex + h, ey + h], fill=kk)
         # Beete und Bäume der Stationen
         for f in self.flaechen:
             self._beet(f, df, de, dl, neu)
@@ -509,37 +548,47 @@ class Plan:
         self.farbe, self.etik, self.linien = farbe, etik, linien
 
     def _grenze(self, g, df, de, dl, neu):
+        """Grenze quer über das Bild, leicht geschwungen (grenze_y), mit Lücke für den Weg. An der Lücke stehen
+        zwei Pfosten (frische Prüfung 11.12.2026: ein Zaun ohne Tor quer über dem Weg)."""
         y = g["y"]; r = WEG / 2
         art = g["art"]
         if art in ("keine", "baeume"): return
         x = weg_x(self.wa, y)
         luecke = (x - r - 30, x + r + 30)
         rnd = random.Random(g["bereich"] + "g")
+        gy = lambda xx: grenze_y(g, xx, x)
+        if art == "mauer": self.mauern.setdefault(g["bereich"], []).append(y)
+        def band(a, bb, oben, unten, welle=0.0):
+            xs = list(np.arange(a, bb, 6)) + [bb]
+            return [(xx, gy(xx) - oben - welle * math.sin(xx / 33 + 1.7)) for xx in xs] + \
+                   [(xx, gy(xx) + unten + welle * 0.6 * math.sin(xx / 27)) for xx in reversed(xs)]
         for a, bb in ((-10, luecke[0]), (luecke[1], B + 10)):
             if art in ("zaun", "lattenzaun"):   # Flechtzaun / Lattenzaun: Pfosten und Riegel
-                df.rectangle([a, y - 7, bb, y + 7], fill=g.get("farbe", "#9b7a52")); de.rectangle([a, y - 7, bb, y + 7], fill=neu())
+                p = band(a, bb, 7, 7)
+                df.polygon(p, fill=g.get("farbe", "#9b7a52")); de.polygon(p, fill=neu())
                 schritt = 18 if art == "lattenzaun" else 34
                 for k in range(int(a) + 12, int(bb) - 4, schritt):
-                    dl.line([k, y - 30, k, y + 8], fill=255, width=4 if art == "zaun" else 3)
-                    if art == "lattenzaun": df.line([k, y - 30, k, y + 8], fill=g.get("farbe", "#f4f1ea"), width=6)
+                    yk = gy(k)
+                    dl.line([k, yk - 30, k, yk + 8], fill=255, width=4 if art == "zaun" else 3)
+                    if art == "lattenzaun": df.line([k, yk - 30, k, yk + 8], fill=g.get("farbe", "#f4f1ea"), width=6)
             elif art == "mauer":
-                pts = [(a, y - 16), (bb, y - 16), (bb, y + 16), (a, y + 16)]
-                df.polygon(pts, fill=g.get("farbe", "#cbb89a")); de.polygon(pts, fill=neu())
+                p = band(a, bb, 16, 16)
+                df.polygon(p, fill=g.get("farbe", "#cbb89a")); de.polygon(p, fill=neu())
             elif art == "arkade":               # Gebäudeband mit Bogen über dem Weg
                 dk = g.get("dicke", 90)
                 pts = [(a, y - dk / 2), (bb, y - dk / 2), (bb, y + dk / 2), (a, y + dk / 2)]
                 df.polygon(pts, fill=g.get("farbe", "#c9785a")); de.polygon(pts, fill=neu())
             else:                       # Hecke, Schilf: wellige Bänder
                 dk = g.get("dicke", 50)
-                pts = [(xx, y - dk / 2 - 8 * math.sin(xx / 33 + rnd.random())) for xx in range(int(a), int(bb) + 1, 6)] + \
-                      [(xx, y + dk / 2 + 5 * math.sin(xx / 27)) for xx in range(int(bb), int(a) - 1, -6)]
-                df.polygon(pts, fill=g.get("farbe", "#5e8a3a")); de.polygon(pts, fill=neu())
+                p = band(a, bb, dk / 2, dk / 2, 8)
+                df.polygon(p, fill=g.get("farbe", "#5e8a3a")); de.polygon(p, fill=neu())
                 if art == "schilf":
                     for xx in range(int(a) + 4, int(bb), 11):
-                        dl.line([xx, y - dk / 2 - 6, xx + rnd.uniform(-5, 5), y + dk / 2], fill=150, width=2)
-        if art == "lattenzaun":                 # Torpfosten
+                        dl.line([xx, gy(xx) - dk / 2 - 6, xx + rnd.uniform(-5, 5), gy(xx) + dk / 2], fill=150, width=2)
+        if art in ("zaun", "lattenzaun", "mauer", "hecke"):   # Torpfosten links und rechts der Lücke
             for xx in luecke:
-                df.rectangle([xx - 8, y - 34, xx + 8, y + 10], fill="#f4f1ea"); de.rectangle([xx - 8, y - 34, xx + 8, y + 10], fill=neu())
+                pf = [xx - 9, y - 34, xx + 9, y + 12]
+                df.rectangle(pf, fill="#d8cfbf" if art != "lattenzaun" else "#f4f1ea"); de.rectangle(pf, fill=neu())
         if art == "arkade":                     # Bogen: dunkler Durchgang
             dk = g.get("dicke", 90)
             dl.arc([luecke[0], y - dk / 2, luecke[1], y + dk / 2 + 30], 180, 360, fill=255, width=4)

@@ -2,3 +2,5 @@ probe*/
 roh/
 garten1/*
 !garten1/zonen.json
+garten2/*
+!garten2/zonen.json

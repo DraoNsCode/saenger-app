@@ -78,10 +78,14 @@ def text_fuer(plan, bereiche, y0, y1):
             if f.get("form") in ("bogen", "laube"): return "over the path "
             return f"{'right' if f['seite'] > 0 else 'left'} of the path "
         bt = "; ".join(wo(f) + f["text"] for f in beete)
-        teile.append(f"{lagewort(by0, by1, y0, y1).capitalize()} {q['beschreibung']}. {q['wegtext'].capitalize()}, always of the same width, leads through it" +
-                     (f", beside it from bottom to top: {bt}." if bt else "."))
+        teile.append(f"{lagewort(by0, by1, y0, y1).capitalize()} {q['beschreibung']}" +
+                     (f"; beside the path from bottom to top: {bt}." if bt else "."))
         teile += merkmale_im_fenster(b, q, y0, y1)
-    return " ".join(teile) + " Calm and uncluttered, no people, no animals, no text."
+    # garten2 (12.12.2026): ein Boden und ein Weg für alle Bereiche, zuerst genannt
+    return (GANZ + " ".join(teile) + " Calm and uncluttered, no people, no animals, no text.")
+
+GANZ = ("One long monastery garden on a green meadow hillside: the same soft green meadow grass covers the ground "
+        "everywhere, and the same sandy footpath of the same width winds up through all of it. ")
 
 # Blickwinkel und Maßstab in jeder Region (frische Prüfung 11.12.2026: ohne das malte die KI je Bereich einen eigenen
 # Winkel, Wiese und Rosen schräg von vorn, Terrassen und Irrgarten senkrecht von oben, Früchte und Gemüse riesig)

@@ -1,5 +1,5 @@
 {
- "_hinweis": "Eingabe für lageplan.py. Vorschlag von Claude, 11.12.2026. Je Bereich von unten nach oben die Beete in der Reihenfolge der nötigen Stationen (js/lernweg.js). seite 1 = rechts vom Weg, -1 = links (ohne Angabe abwechselnd). abstand: mittlerer Abstand der Stationen, unruhe: wie stark Abstände, Schwung und Größen schwanken. kulisse.arten: [Art, Anzahl, kleinster Radius, größter Radius], frei verteilt, wo Platz ist. dinge: feste Dinge, u = Höhe über der Unterkante des Bereichs. beschreibung: nur Boden und Art des Bereichs (gilt für jedes Fenster). merkmale: kommen nur in die Eingabe eines Fensters, in dem sie liegen (wo: grenze = oben am Bereich, wasser = Bach, u: [von, bis] über der Unterkante). text: Beet voll (Station mit allem geschafft), jung: nötige Station geschafft, freiwillige offen (nur wenn es freiwillige gibt), frisch: noch nicht geschafft.",
+ "_hinweis": "Eingabe für lageplan.py. Vorschlag von Claude, 11.12.2026. Je Bereich von unten nach oben die Beete in der Reihenfolge der nötigen Stationen (js/lernweg.js). seite 1 = rechts vom Weg, -1 = links (ohne Angabe abwechselnd). abstand: mittlerer Abstand der Stationen, unruhe: wie stark Abstände, Schwung und Größen schwanken. kulisse.arten: [Art, Anzahl, kleinster Radius, größter Radius], frei verteilt, wo Platz ist. dinge: feste Dinge, u = Höhe über der Unterkante des Bereichs. beschreibung: nur Boden und Art des Bereichs (gilt für jedes Fenster). merkmale: kommen nur in die Eingabe eines Fensters, in dem sie liegen (wo: grenze = oben am Bereich, wasser = Bach, u: [von, bis] über der Unterkante). text: Beet voll (Station mit allem geschafft), jung: nötige Station geschafft, freiwillige offen (nur wenn es freiwillige gibt), frisch: noch nicht geschafft. Ab 12.12.2026 (garten2, Claudes Wahl nach Daniels „Mach das, was am Ende ein gutes Ergebnis ergibt“): eine Wiese als Boden im ganzen Garten und derselbe Sandweg überall, die Bereiche unterscheiden sich über Beete, Pflanzen, Dinge und Grenzen. Grenzen laufen leicht geschwungen und haben ein offenes Tor oder eine Lücke mit Pfosten.",
  "bereiche": [
   {
    "id": "obstwiese",
@@ -11,7 +11,7 @@
    "unten": 300,
    "oben": 190,
    "eingang": 150,
-   "grund": "#9ccb62",
+   "grund": "#8dbe5a",
    "grenze": {
     "art": "hecke",
     "farbe": "#eef0e2",
@@ -138,8 +138,8 @@
      "frisch": "a bare old apple tree without leaves or blossoms, only brown branches, standing in green grass"
     }
    ],
-   "beschreibung": "a spring orchard meadow: fresh light green grass with tiny white and yellow wildflowers, small blossoming white and pink fruit trees",
-   "wegtext": "a sandy footpath",
+   "beschreibung": "a spring orchard on the green meadow slope: small blossoming white and pink fruit trees and tiny white and yellow wildflowers in the grass",
+   "wegtext": "the same sandy footpath",
    "merkmale": [
     {
      "wo": "wasser",
@@ -154,7 +154,7 @@
     },
     {
      "wo": "grenze",
-     "text": "a low hedge of blossoming white hawthorn runs straight across the whole picture, the path passes through a gap in it"
+     "text": "a low hedge of blossoming white hawthorn runs across the whole picture in a gentle curve, the path passes through an opening in it between two small stone posts"
     }
    ]
   },
@@ -167,7 +167,7 @@
    "unruhe": 0.18,
    "unten": 190,
    "oben": 200,
-   "grund": "#8a6a45",
+   "grund": "#8dbe5a",
    "grenze": {
     "art": "zaun",
     "farbe": "#9b7a52"
@@ -234,7 +234,7 @@
      ],
      "reihen": 3,
      "farbe": "#8cc063",
-     "text": "a vegetable plot of round cabbages and lettuces",
+     "text": "a vegetable plot with rows of small round cabbages and lettuces",
      "frisch": "a vegetable plot of bare brown tilled soil with tiny green seedlings in rows",
      "jung": "a vegetable plot with small young cabbages and lettuces in rows, brown soil between them"
     },
@@ -260,7 +260,7 @@
      ],
      "reihen": 2,
      "farbe": "#7d3c78",
-     "text": "a vegetable plot densely full of round green and red cabbages",
+     "text": "a vegetable plot with rows of small round green and red cabbages",
      "frisch": "a vegetable plot of bare brown tilled soil with tiny green seedlings in rows",
      "jung": "a vegetable plot with small young red and white cabbages alternating in rows, brown soil between them"
     },
@@ -285,16 +285,16 @@
       190
      ],
      "farbe": "#e8892c",
-     "text": "an oval bed full of big red and white cabbages",
+     "text": "an oval vegetable bed with rows of small red and white cabbages",
      "frisch": "an oval bed of bare brown soil with a few tiny green seedlings"
     }
    ],
-   "beschreibung": "the monastery vegetable garden in early summer: dark brown tilled soil, neat rectangular vegetable plots with low woven willow edging, a few small green shrubs",
-   "wegtext": "a path of pale trodden earth",
+   "beschreibung": "the monastery vegetable garden on the green meadow slope: neat rectangular vegetable plots of dark brown soil with low woven willow edging, set into the green grass, a few small shrubs",
+   "wegtext": "the same sandy footpath",
    "merkmale": [
     {
      "wo": "grenze",
-     "text": "a low woven willow fence runs straight across the whole picture, the path passes through a gap in it"
+     "text": "a low woven willow fence runs across the whole picture in a gentle curve, the path passes through an open wooden gate in it"
     }
    ]
   },
@@ -307,8 +307,7 @@
    "unruhe": 0.14,
    "unten": 190,
    "oben": 200,
-   "grund": "#cfc6b0",
-   "wegfarbe": "#f0e9d6",
+   "grund": "#8dbe5a",
    "grenze": {
     "art": "hecke",
     "farbe": "#4d7a3a",
@@ -418,16 +417,16 @@
      "frisch": "a round herb spiral of stacked grey stones with bare empty soil, no plants"
     }
    ],
-   "beschreibung": "the monastery herb garden: pale gravel ground with many small raised beds of weathered grey wood, silvery green and soft lilac herbs, calm and tidy",
-   "wegtext": "a straight path of light gravel edged with small stones",
+   "beschreibung": "the monastery herb garden on the green meadow slope: small raised beds of weathered grey wood standing in the green grass, silvery green and soft lilac herbs, calm and tidy",
+   "wegtext": "the same sandy footpath",
    "merkmale": [
     {
      "wo": "grenze",
-     "text": "a low clipped box hedge runs straight across the whole picture, the path passes through a gap in it"
+     "text": "a low clipped box hedge runs across the whole picture in a gentle curve, the path passes through an opening in it between two small stone posts"
     },
     {
      "wo": "ganz",
-     "text": "left of the path a neat grid of small raised wooden herb boxes"
+     "text": "left of the path a neat grid of small raised wooden herb boxes standing in the green grass"
     }
    ]
   },
@@ -440,8 +439,7 @@
    "unruhe": 0.16,
    "unten": 200,
    "oben": 200,
-   "grund": "#8cbf55",
-   "wegfarbe": "#b97b56",
+   "grund": "#8dbe5a",
    "grenze": {
     "art": "lattenzaun",
     "farbe": "#f4f1ea"
@@ -482,7 +480,7 @@
       170
      ],
      "farbe": "#3f7a35",
-     "text": "a small currant tree with a round leafy green crown and many hanging strings of shiny red currants",
+     "text": "a small currant bush with a round leafy green crown dotted with many tiny strings of red currants",
      "jung": "a small currant tree with a round leafy green crown and tiny green unripe berries",
      "frisch": "a small currant tree with thin bare brown leafless branches, standing in green grass"
     },
@@ -494,7 +492,7 @@
       140
      ],
      "farbe": "#4f8a3c",
-     "text": "two small strawberry beds side by side, full of ripe red strawberries among green leaves",
+     "text": "two small strawberry beds side by side, low green leaves dotted with tiny red strawberries",
      "jung": "two small strawberry beds side by side with green leaves and small white flowers, no red berries",
      "frisch": "two small beds of bare brown soil side by side with a few tiny seedlings"
     },
@@ -507,7 +505,7 @@
      ],
      "reihen": 2,
      "farbe": "#4e8a3c",
-     "text": "a long low wooden frame filled with tall green raspberry canes full of small red raspberries",
+     "text": "a long low wooden frame filled with green raspberry canes dotted with tiny red raspberries",
      "jung": "a long low wooden frame filled with green leafy raspberry canes, no berries yet",
      "frisch": "a long low wooden frame with brown soil and short bare brown raspberry canes"
     },
@@ -520,7 +518,7 @@
       175
      ],
      "farbe": "#3c6e3c",
-     "text": "a group of round blueberry bushes full of dark blue berries",
+     "text": "a group of round blueberry bushes dotted with tiny dark blue berries",
      "jung": "a group of round leafy green bushes without any berries",
      "frisch": "a group of small bare leafless shrubs with thin brown twigs, standing in green grass"
     },
@@ -532,16 +530,16 @@
       250
      ],
      "farbe": "#3f7a35",
-     "text": "an old cherry tree full of pairs of red cherries, a wooden ladder leaning against it and a basket of cherries in the grass",
+     "text": "an old cherry tree with a round green crown dotted with tiny red cherries, a small wooden ladder leaning against its trunk",
      "frisch": "a bare old cherry tree without leaves, only brown branches, standing in green grass"
     }
    ],
-   "beschreibung": "an early summer berry garden on a meadow slope: bright green grass, berry bushes and young cherry trees",
-   "wegtext": "a path of red-brown earth",
+   "beschreibung": "an early summer berry garden on the green meadow slope: round berry bushes and young cherry trees standing in the green grass",
+   "wegtext": "the same sandy footpath",
    "merkmale": [
     {
      "wo": "grenze",
-     "text": "a white wooden picket fence runs straight across the whole picture, the path passes through an open wooden gate in it"
+     "text": "a white wooden picket fence runs across the whole picture in a gentle curve, the path passes through an open wooden gate in it"
     }
    ]
   },
@@ -554,8 +552,7 @@
    "unruhe": 0.1,
    "unten": 200,
    "oben": 170,
-   "grund": "#d6b27c",
-   "wegfarbe": "#ead6aa",
+   "grund": "#8dbe5a",
    "grenze": {
     "art": "mauer",
     "farbe": "#c79a5e"
@@ -641,14 +638,15 @@
      "frisch": "a long terrace bed of bare brown soil with a few tiny seedlings"
     }
    ],
-   "beschreibung": "a steep south slope of warm sandstone terraces rising like a great staircase, low sandstone retaining walls between them, a few terracotta pots",
-   "wegtext": "a wide straight sandstone staircase",
+   "beschreibung": "low terraces on the green meadow slope, each held by a low sandstone wall, long flower beds on the terraces, green grass at their ends, a few small terracotta pots",
+   "wegtext": "the same sandy footpath",
    "merkmale": [
     {
      "wo": "grenze",
-     "text": "a low sandstone wall runs straight across the whole picture, the stairs pass through a gap in it"
+     "text": "a low sandstone wall runs across the whole picture in a gentle curve, the path passes through an opening in it between two stone pillars, with three low steps"
     }
-   ]
+   ],
+   "stufen_nur_an_mauern": true
   },
   {
    "id": "labyrinth",
@@ -659,8 +657,7 @@
    "unruhe": 0.12,
    "unten": 210,
    "oben": 210,
-   "grund": "#2f5a2e",
-   "wegfarbe": "#f1efe6",
+   "grund": "#8dbe5a",
    "hecken": [
     118,
     220,
@@ -725,7 +722,7 @@
       "r": 26,
       "farbe": "#8a6440"
      },
-     "text": "a small round courtyard of white gravel with a wooden bench under a rose arch covered in white climbing roses",
+     "text": "a small round courtyard of white gravel with a small wooden bench under a rose arch covered in white climbing roses",
      "frisch": "a small round courtyard of white gravel with a wooden bench under a bare wooden rose arch, no plants",
      "jung": "a small round courtyard of white gravel with a wooden bench under a rose arch with green climbing stems and leaves, no flowers"
     },
@@ -747,12 +744,12 @@
      "frisch": "a small round courtyard of white gravel with a dry empty stone fountain and bare soil around it"
     }
    ],
-   "beschreibung": "a formal maze garden of tall dark green yew hedges with narrow dark gaps between them, quiet and a little mysterious",
-   "wegtext": "a winding path of white gravel between the hedges",
+   "beschreibung": "a small maze garden of clipped dark green yew hedges standing on the green meadow, strips of green grass between the hedges",
+   "wegtext": "the same sandy footpath",
    "merkmale": [
     {
      "wo": "grenze",
-     "text": "a tall dark yew hedge runs straight across the whole picture, the path passes through an arched opening in it"
+     "text": "a tall clipped yew hedge runs across the whole picture in a gentle curve, the path passes through an arched opening in it"
     }
    ]
   },
@@ -765,12 +762,12 @@
    "unruhe": 0.12,
    "unten": 230,
    "oben": 220,
-   "grund": "#8fc25e",
-   "wegfarbe": "#e3cfa0",
+   "grund": "#8dbe5a",
    "teich": {
     "unten": 150,
     "oben": 600,
-    "farbe": "#5d9fd0"
+    "farbe": "#5d9fd0",
+    "rund": 440
    },
    "lücken": [
     12,
@@ -845,16 +842,16 @@
      "frisch": "a young weeping willow with thin bare brown hanging twigs, no green leaves at all, the grass and the pond water under it stay as they are"
     }
    ],
-   "beschreibung": "a calm pond garden with soft green grassy banks",
-   "wegtext": "a sandy path",
+   "beschreibung": "a calm round pond in the green meadow with soft grassy banks",
+   "wegtext": "the same sandy footpath",
    "merkmale": [
     {
      "wo": "teich",
-     "text": "a wide calm blue pond fills the whole width of the picture, round grey stepping stones with different gaps between them lead across it"
+     "text": "a calm round blue pond fills most of the width of the picture, green grassy banks around it, a line of big round flat grey stepping stones leads straight across the water from the bottom bank to the top bank"
     },
     {
      "wo": "grenze",
-     "text": "a band of tall green reeds runs straight across the whole picture, the path passes through a gap in it"
+     "text": "a band of tall green reeds runs across the whole picture in a gentle curve, the path passes through a gap in it"
     }
    ]
   },
@@ -867,11 +864,11 @@
    "unruhe": 0.15,
    "unten": 200,
    "oben": 230,
-   "grund": "#7fae55",
-   "wegfarbe": "#b5654a",
+   "grund": "#8dbe5a",
    "grenze": {
-    "art": "mauer",
-    "farbe": "#cbb89a"
+    "art": "arkade",
+    "farbe": "#c9785a",
+    "dicke": 100
    },
    "kulisse": {
     "arten": [
@@ -932,7 +929,7 @@
       170
      ],
      "farbe": "#e48fb3",
-     "text": "a bed of big pink and purple peonies",
+     "text": "a bed of pink and purple peonies",
      "jung": "a bed of many small bushy green peony plants with round closed green buds, no flowers",
      "frisch": "a bed of bare brown soil with a few tiny green seedlings"
     },
@@ -948,12 +945,12 @@
      "frisch": "a bare wooden arbor over the path with two benches inside, no plants on it"
     }
    ],
-   "beschreibung": "an early summer rose garden: soft green lawn, rose bushes and lilac shrubs, warm and romantic",
-   "wegtext": "a path of old red bricks",
+   "beschreibung": "an early summer rose garden on the green meadow: rose bushes and lilac shrubs in the green grass, warm and romantic",
+   "wegtext": "the same sandy footpath",
    "merkmale": [
     {
      "wo": "grenze",
-     "text": "a low stone wall runs straight across the whole picture, the path passes through a gap in it"
+     "text": "the pale limestone arcade of the cloister with a terracotta roof runs straight across the whole picture, the path passes through its central arch"
     }
    ]
   },
@@ -966,8 +963,7 @@
    "unruhe": 0.05,
    "unten": 200,
    "oben": 230,
-   "grund": "#9cc26a",
-   "wegfarbe": "#e6ddc8",
+   "grund": "#8dbe5a",
    "arkaden": 96,
    "grenze": {
     "art": "arkade",
@@ -1048,12 +1044,12 @@
      "beet_dy": -175
     }
    ],
-   "beschreibung": "the quiet cloister garth of the monastery: a lawn enclosed by pale limestone arcades with terracotta roofs, a stone fountain in the middle",
-   "wegtext": "a straight path of pale stone slabs",
+   "beschreibung": "the quiet cloister of the monastery: a green lawn enclosed by pale limestone arcades with terracotta roofs",
+   "wegtext": "the same sandy footpath",
    "merkmale": [
     {
      "wo": "ganz",
-     "text": "along the left and right edges of the picture run pale limestone arcades with terracotta roofs"
+     "text": "along the left and right edges of the picture run pale limestone arcades with terracotta roofs, closing the cloister lawn"
     },
     {
      "wo": "grenze",
@@ -1065,20 +1061,12 @@
    "id": "schatten",
    "ort": "Schattengarten unter Buchen",
    "weg": "kurven",
-   "steine": true,
    "schwung": 110,
    "abstand": 310,
    "unruhe": 0.12,
    "unten": 200,
    "oben": 240,
-   "grund": "#86b558",
-   "schatten": "#466e44",
-   "wegfarbe": "#a9a49a",
-   "lücken": [
-    10,
-    18,
-    28
-   ],
+   "grund": "#8dbe5a",
    "grenze": {
     "art": "baeume",
     "r": 110,
@@ -1145,12 +1133,12 @@
       185
      ],
      "farbe": "#5b86c9",
-     "text": "a group of big round blue hydrangea bushes in full bloom",
+     "text": "a group of round blue hydrangea bushes in full bloom",
      "frisch": "a group of small bare leafless shrubs with thin brown twigs on dark soil"
     }
    ],
-   "beschreibung": "a cool woodland garden under old beech trees: deep shade and moss on the left, warm sunlight on the grass on the right",
-   "wegtext": "round grey stepping stones",
+   "beschreibung": "a cool woodland garden on the green meadow under a few old beech trees: soft shade and moss under the trees, sunlit grass between them",
+   "wegtext": "the same sandy footpath",
    "merkmale": [
     {
      "wo": "grenze",
@@ -1167,8 +1155,7 @@
    "unruhe": 0.1,
    "unten": 230,
    "oben": 240,
-   "grund": "#c99b5a",
-   "wegfarbe": "#d9c7a4",
+   "grund": "#8dbe5a",
    "reihen": {
     "abstand": 42,
     "mauer_alle": 5,
@@ -1191,7 +1178,7 @@
      "reihen": 3,
      "farbe": "#c7a33a",
      "rand": "#c2955c",
-     "text": "the lowest vine rows with golden autumn leaves and bunches of grapes",
+     "text": "the lowest vine rows with golden autumn leaves and tiny bunches of grapes",
      "frisch": "the lowest vine rows: short gnarled dark brown leafless vine trunks tied to wooden posts and wires, on bare earth",
      "jung": "the lowest vine rows with fresh green leaves, no grapes yet"
     },
@@ -1205,7 +1192,7 @@
      "reihen": 3,
      "farbe": "#8f4a6e",
      "rand": "#c2955c",
-     "text": "the middle vine terrace with pale green grapes on the left and dark purple grapes on the right",
+     "text": "the middle vine terrace with tiny pale green grapes on the left and tiny dark purple grapes on the right",
      "frisch": "the middle vine terrace: short gnarled dark brown leafless vine trunks tied to wooden posts and wires, on bare earth",
      "jung": "the middle vine terrace with fresh green leaves, no grapes yet"
     },
@@ -1219,18 +1206,19 @@
      "reihen": 3,
      "farbe": "#a8742e",
      "rand": "#c2955c",
-     "text": "the top vine terrace with ripe dark grapes and wicker harvest baskets full of grapes",
+     "text": "the top vine terrace with tiny bunches of ripe dark grapes and a few small wicker baskets",
      "frisch": "the top vine terrace: short gnarled dark brown leafless vine trunks tied to wooden posts and wires, on bare earth"
     }
    ],
-   "beschreibung": "a steep vineyard in early autumn: rows of vines on terraces held by dry stone walls, warm golden afternoon light",
-   "wegtext": "a straight stone staircase",
+   "beschreibung": "a small vineyard on the green meadow slope in late summer: rows of vines on low terraces held by dry stone walls, green grass between the rows, warm golden afternoon light",
+   "wegtext": "the same sandy footpath",
    "merkmale": [
     {
      "wo": "grenze",
-     "text": "a dry stone wall runs straight across the whole picture, the stairs pass through a gap in it"
+     "text": "a dry stone wall runs across the whole picture in a gentle curve, the path passes through an opening in it between two stone pillars, with three low steps"
     }
-   ]
+   ],
+   "stufen_nur_an_mauern": true
   },
   {
    "id": "kapelle",
@@ -1239,8 +1227,7 @@
    "schwung": 100,
    "unten": 0,
    "oben": 1400,
-   "grund": "#9cc26a",
-   "wegfarbe": "#e3cfa0",
+   "grund": "#8dbe5a",
    "wegpunkte": [
     [
      -110,
@@ -1302,8 +1289,8 @@
     }
    },
    "beete": [],
-   "beschreibung": "the top of the monastery hill in the evening: a meadow, a big old linden tree with a round wooden bench",
-   "wegtext": "a sandy path",
+   "beschreibung": "the top of the monastery hill in the evening: a green meadow, a big old linden tree with a round wooden bench",
+   "wegtext": "the same sandy footpath",
    "merkmale": [
     {
      "wo": "himmel",
