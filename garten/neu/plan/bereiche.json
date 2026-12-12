@@ -249,7 +249,7 @@
      "farbe": "#e07b2e",
      "text": "a vegetable plot densely full of carrots with lush feathery green tops",
      "frisch": "a vegetable plot of bare brown tilled soil with tiny green seedlings in rows",
-     "jung": "a vegetable plot inside a low woven wicker frame, with rows of feathery green carrot tops only, brown soil between the rows"
+     "jung": "a vegetable plot inside a low woven wicker frame, with rows of small feathery green leaf tufts only, no carrots visible, brown soil between the rows"
     },
     {
      "station": "st-erkennen",
@@ -942,7 +942,7 @@
      ],
      "farbe": "#7b5a3a",
      "text": "a wooden arbor over the path covered in hanging purple wisteria, with two benches inside",
-     "frisch": "a bare wooden arbor over the path with two benches inside, no plants on it"
+     "frisch": "an open wooden pergola of a few thin separate beams over the path, between the beams the sandy path and two wooden benches are clearly visible, no plants on it"
     }
    ],
    "beschreibung": "an early summer rose garden on the green meadow: rose bushes and lilac shrubs in the green grass, warm and romantic",

@@ -1,5 +1,5 @@
 {
- "_hinweis": "Zonen für garten2 (12.12.2026, Vorschlag von Claude). Übernommen aus garten1: „stelle“ (Lage der Stationssteine im Kreuzgang) und „gerust_jung“ (vom Code gezeichnetes Gerüst für „jung“). Nicht übernommen: die Zonen aus garten1, sie galten für das alte Bild. Neu am Bild von garten2 gemessen: die Trauerweide (iv-abschluss), gemalt größer und weiter rechts als im Plan. „zone“: Fläche so, wie die KI das Beet gemalt hat. „stelle“: Lage des Stationssteins in der App. Heidelbeeren (ac-klopfen): Zone um alle gemalten Büsche, acht kahle Sträucher. Iris (iv-hoeren): aus dem ersten Bild an die Planstelle versetzt (70 %), Zone und Steuerkanten folgen (roh/g2-kanten-plan.png ist der Plan vorher).",
+ "_hinweis": "Zonen für garten2 (12.12.2026, Vorschlag von Claude). Übernommen aus garten1: „stelle“ (Lage der Stationssteine im Kreuzgang) und „gerust_jung“ (vom Code gezeichnetes Gerüst für „jung“). Nicht übernommen: die Zonen aus garten1, sie galten für das alte Bild. Neu am Bild von garten2 gemessen: die Trauerweide (iv-abschluss), gemalt größer und weiter rechts als im Plan. „zone“: Fläche so, wie die KI das Beet gemalt hat. „stelle“: Lage des Stationssteins in der App. Heidelbeeren (ac-klopfen): Zone um alle gemalten Büsche, acht kahle Sträucher. Iris (iv-hoeren): aus dem ersten Bild an die Planstelle versetzt (70 %), Zone und Steuerkanten folgen (roh/g2-kanten-plan.png ist der Plan vorher). Hortensien (tn-abschluss): Zone um die gemalte Gruppe (liegt tiefer und weiter links als im Plan).",
  "zk-einsatz": {
   "stelle": [
    496,
@@ -178,5 +178,47 @@
    ]
   ],
   "anzahl": 8
+ },
+ "tn-abschluss": {
+  "zone": [
+   [
+    [
+     180,
+     3248
+    ],
+    [
+     300,
+     3180
+    ],
+    [
+     405,
+     3212
+    ],
+    [
+     470,
+     3268
+    ],
+    [
+     470,
+     3405
+    ],
+    [
+     405,
+     3465
+    ],
+    [
+     290,
+     3470
+    ],
+    [
+     185,
+     3425
+    ],
+    [
+     145,
+     3340
+    ]
+   ]
+  ]
  }
 }
