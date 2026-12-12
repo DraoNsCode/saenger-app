@@ -43,7 +43,7 @@ export function zeigeGartenNeu(wurzel) {
   const vorschlag = naechste ? null : naechsterVorschlag();
   const heuteUeben = vorschlag ? h('a', { class: 'knopf haupt', href: `#/heute/${vorschlag.station.id}` }, 'Heute üben') : null;
   const leiste = h('div', { class: 'weiter-leiste garten-leiste', hidden: !heuteUeben }, h('div', { class: 'garten-knoepfe' }, zuMir, weiter, heuteUeben));
-  wurzel.replaceChildren(h('section', { class: 'seite seite-garten' }, kopf, weg), leiste);
+  wurzel.replaceChildren(h('section', { class: 'seite seite-garten gn-seite' }, kopf, weg), leiste);
 
   let aus = false;
   let bild = null;

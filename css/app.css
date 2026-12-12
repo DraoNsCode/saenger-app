@@ -2069,6 +2069,12 @@ a {
   width: 100%;
   background: #8fae5f;
 }
+/* Auf Tablet und PC höchstens 512 Punkte breit (Bild 1024 Pixel: auf Retina 1:1 scharf statt 1,5-fach hochgezogen),
+   so sieht man auch mehr vom Weg auf einmal (zweite frische Prüfung, 12.12.2026). 476 + 2 x 18 Rand = 512 */
+#inhalt > .seite.gn-seite {
+  max-width: 476px;
+  margin-inline: auto;
+}
 .gn-kachel,
 .gn-ebene {
   position: absolute;

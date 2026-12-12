@@ -278,3 +278,15 @@ Daniels Antwort (12.12.2026): „Mach das, was am Ende ein gutes Ergebnis ergibt
 - Stein der Laube (pk-punkt) neben den Rosenbogen gesetzt. Schilder: liegt kein Platz ganz frei, deckt das Schild am Eingang möglichst wenig Beet, nie einen Stein (`ausgabe.py`, `schildplatz`). Sind alle Stationen geschafft, öffnet der Garten oben bei der Kapelle.
 
 **Falle:** `scipy.ndimage.binary_erosion` und `binary_dilation` mit `iterations=0` wiederholen, bis sich nichts mehr ändert (die Fläche verschwindet ganz). Werte aus der Befehlszeile deshalb vorher prüfen.
+
+**Zweite frische Prüfung von garten2 (12.12.2026):** Prüfmaßstab nicht erfüllt (erfüllt 7, 8, 12; nicht 2 Maßstab im Labyrinth und 15 Bildfehler; übrige teilweise), für Sänger deutlich besser als der alte Garten. Vor dem Austausch empfahl sie, Labyrinth, Weinberg frisch, Heidelbeeren und Zierbeete nachzubessern. Bericht ungekürzt: [pruefung/2026-12-12-garten2-zweite.md](garten/neu/pruefung/2026-12-12-garten2-zweite.md).
+
+**Nachgebessert nach der zweiten Prüfung** (alles per Rechnung außer Weinberg frisch, Sicherungen in `roh/vor-nachbessern/`):
+- Labyrinth (`irrgarten.py`, geht immer von den ungeänderten Bildern aus, beliebig oft wiederholbar): Die vier Kiesplätze sind in echter Größe neu aufgebaut. Platz um 1,2 vergrößert, Bank um 1,6, Bogen mit Bank, Bäumchen und Brunnen als Ausschnitte vergrößert, Lücken aus der Umgebung gefüllt. Der Platz mit der Sonnenuhr zeigt in allen Zuständen denselben Heckenring mit Bank (aus voll übernommen), nur der Bewuchs wechselt.
+- Weinberg frisch neu gemalt: Spalier von der Seite von Hand in die Steuerkanten gezeichnet (zwei Latten, Pfosten, Stämme), Text „bare grapevines … seen from the side“. Jung per Rechnung aus voll (`weinberg.py`: goldenes Laub wird grün, Trauben verschwinden), weil die KI die jungen Reben auf braune Erde stellte.
+- Heidelbeeren: neun Büsche als Kreise gefunden, blaugraue Kugeln mit schwarzen Punkten zu grünen Büschen mit blauen Beeren umgefärbt.
+- Teichausgang: Heckenkeil zwischen letztem Trittstein und Heckenbogen durch Wiese und einen Sandweg ersetzt.
+- Kreuzgang: Im Torbogen, durch den der Weg führt, lag eine grüne Fläche über dunklem Boden. Jetzt läuft der Sandweg sichtbar hindurch, im Durchgang im Schatten.
+- Schattengarten frisch (Vorzeichen): Keimlinge wie grüne Raupen durch die Zweiblatt-Keimlinge des Nachbarbeets ersetzt.
+- Zierbeete ohne Blüte (`zierde.py`): Zierreben im Weinberg mit grünem Laub und unreifen Trauben, gelbe Blütenbüsche im Schattengarten als Blattbüsche, Blüten in den Kräutertöpfen als grüne Knospen. Blühen soll nur, was man geschafft hat.
+- PC und Tablet: Der Garten ist höchstens 512 Punkte breit (`css/app.css`, `.gn-seite`). Auf Retina ist das Bild damit 1:1 scharf statt 1,5-fach hochgezogen, und man sieht mehr vom Weg.
