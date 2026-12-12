@@ -73,7 +73,8 @@ export function zeigeGartenNeu(wurzel) {
   }
   function springeZuMir(sanft) {
     const a = aktuellesEl();
-    const ziel = a ? a.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.5 : document.body.scrollHeight;
+    // Alles geschafft: oben bei der Kapelle (am Ziel) öffnen, nicht unten am Anfang (frische Prüfung, 12.12.2026)
+    const ziel = a ? a.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.5 : naechste ? document.body.scrollHeight : 0;
     window.scrollTo({ top: Math.max(0, ziel), behavior: sanft ? 'smooth' : 'instant' });
   }
   zuMir.onclick = () => springeZuMir(true);

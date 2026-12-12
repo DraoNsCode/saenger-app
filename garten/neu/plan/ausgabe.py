@@ -17,28 +17,44 @@ KACHEL, UEBER, QUALI = 1024, 2, 82
 def schildplatz(b, plan, zonen, stationen):
     k = 1024 / 375
     hoch, breit = 58 * k, 0.44 * 1024
-    hindernisse = []
+    beete, steine, weg = [], [], []
     for f in plan["beete"]:
         for umriss in (f.get("umriss"), zonen.get(f["station"], {}).get("zone")):
             if not umriss: continue
             teile = umriss if isinstance(umriss[0][0], (list, tuple)) else [umriss]
             xs = [q[0] for t in teile for q in t]; ys = [q[1] for t in teile for q in t]
-            hindernisse.append((min(xs) - 8, min(ys) - 8, max(xs) + 8, max(ys) + 8))
+            beete.append((min(xs) - 8, min(ys) - 8, max(xs) + 8, max(ys) + 8))
     for s in stationen:
-        hindernisse.append((s["x"] - 70, s["y"] - 70, s["x"] + 70, s["y"] + 70))
+        steine.append((s["x"] - 70, s["y"] - 70, s["x"] + 70, s["y"] + 70))
     rand = plan["wegbreite"] / 2 + 12
     for x, y in plan["weg"][::3]:
-        hindernisse.append((x - rand, y - 14, x + rand, y + 14))
-    frei = lambda r: all(r[2] <= h[0] or r[0] >= h[2] or r[3] <= h[1] or r[1] >= h[3] for h in hindernisse)
+        weg.append((x - rand, y - 14, x + rand, y + 14))
     y0, y1 = b["y"]
     # zuerst im eigenen Bereich direkt über der Grenze (am Eingang), dann auf der Grenze, dann weiter hinauf
     unten = int(min(y1, plan["hoehe"]) - hoch / 2 - 10)
-    reihe = list(range(unten, int(y1 - 0.4 * (y1 - y0)), -10)) + [int(y1 + 20)] + list(range(int(y1 - 0.4 * (y1 - y0)), int(y0 + hoch), -10))
-    for y in reihe:
-        if y + hoch / 2 > plan["hoehe"]: continue
-        for seite, x0 in (("links", 10 * k), ("rechts", 1024 - 10 * k - breit)):
-            if frei((x0, y - hoch / 2, x0 + breit, y + hoch / 2)):
-                return {"y": y, "seite": seite}
+    eingang = list(range(unten, int(y1 - 0.4 * (y1 - y0)), -10)) + list(range(int(y1 + 20), int(y1 + 70), 10))
+    weiter_oben = list(range(int(y1 - 0.4 * (y1 - y0)), int(y0 + hoch), -10))
+    def deckt(r, hs):
+        return sum(max(0, min(r[2], h[2]) - max(r[0], h[0])) * max(0, min(r[3], h[3]) - max(r[1], h[1])) for h in hs)
+    def suche(reihe, muss_frei, moeglichst_frei):
+        bester = None
+        for y in reihe:
+            if y + hoch / 2 > plan["hoehe"]: continue
+            for seite, x0 in (("links", 10 * k), ("rechts", 1024 - 10 * k - breit)):
+                r = (x0, y - hoch / 2, x0 + breit, y + hoch / 2)
+                if deckt(r, muss_frei): continue
+                d = deckt(r, moeglichst_frei)
+                if bester is None or d < bester[0]: bester = (d, {"y": y, "seite": seite})
+                if d == 0: return bester[1]
+        return bester and bester[1]
+    # Erst ein ganz freier Platz (Eingang, dann weiter oben). Gibt es keinen (Kreuzgang: Beete und Steine dicht), am
+    # Eingang der Platz, der am wenigsten Beet deckt, zur Not auch Weg, nie einen Stein (frische Prüfung, 12.12.2026:
+    # „9 Zusammenklang“ lag über der Tippfläche eines Steins).
+    for reihe, muss_frei, moeglichst_frei in ((eingang + weiter_oben, steine + weg + beete, []),
+                                              (eingang, steine + weg, beete), (eingang, steine, weg + beete),
+                                              (weiter_oben, steine, weg + beete)):
+        platz = suche(reihe, muss_frei, moeglichst_frei)
+        if platz: return platz
     return {"y": int(y1 - hoch), "seite": "links"}
 
 def main(ordner, ziel, nur_daten=False):

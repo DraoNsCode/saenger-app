@@ -262,3 +262,19 @@ Daniels Antwort (12.12.2026): „Mach das, was am Ende ein gutes Ergebnis ergibt
 
 **Erfahrung mit dem Space:** Er startet gelegentlich neu und verliert dabei laufende Aufträge (`TASK_NOT_FOUND`), am 12.12.2026 dreimal. Direkt nach dem Neustart scheitern gleichzeitige Aufträge (Fehler beim Laden des Modells, `File exists`), der erste Auftrag braucht ein bis zwei Minuten. Deshalb höchstens zwei gleichzeitig, nach einem Neustart erst einen, und Ergebnisse sofort laden.
 
+
+**Erste frische Prüfung von garten2 (12.12.2026):** Prüfmaßstab nicht erfüllt (erfüllt 5, 7, 8, 11, 12; teils 1, 3, 4, 6, 9, 10, 13, 14; nicht 2 Maßstab und 15 Bildfehler), für Sänger besser als der alte Garten. Bericht ungekürzt: [pruefung/2026-12-12-garten2.md](garten/neu/pruefung/2026-12-12-garten2.md).
+
+**Nachgebessert, meist per Rechnung** (`garten/neu/plan/nachbessern.py`, Sicherungen in `roh/vor-nachbessern/`):
+- `innen` und `rahmen`: Hochbeete und Tröge tragen ihren Rahmen in jedem Zustand gleich (Ebene nur im Inneren, überhängende Blätter auf dem Holzrand ersetzt). Vorher wechselten Rahmen mit dem Zustand.
+- `klein`: junge Gemüsepflanzen um ihre Mitte verkleinert auf die Erde des frischen Beets gesetzt (wirkten erntereif); frische Seerosen als kleine Blätter auf Wasser (`wasser=1`).
+- `trog`: Notentröge frisch mit sauberem Erdinneren statt Pflanzen am Rand.
+- `hof`: heller Rasenhof um kahle Bäume an die Wiese drumherum angeglichen. `rasen`: unter der kahlen Weide grobe Farbe aus der Wiese, feine Striche aus der KI-Ebene.
+- `groesser`: Inhalt der Kiesplätze im Irrgarten vergrößert (Bäumchen 1,25, Bogen mit Bank 1,2, Bank im Blumenring 1,35, Brunnen 1,6), in allen Zuständen gleich. Der Rand der Plätze bleibt, Weg und Hecken wandern nicht.
+- Junge Ebenen ohne Blüten per `entbluehen.py` (Lilien, Zeichen, Einsatz, Dreiklang); mit `QUELLE=jung` säubert es eine vorhandene junge Ebene.
+- Im Grundbild per Kopie von daneben: zwei geschlossene Tore über dem Weg geöffnet, Drähte über dem Weg und ein oranger Ring im Kreuzgang entfernt.
+- Hortensien frisch: die schwarzen Strichgerüste der KI als hellbraune zurückgeschnittene Stiele umgefärbt, eine grüne Kugel entfernt.
+- Neu gemalt (KI): Laube frisch als kahles Holzgerüst von vorn mit zwei Bänken (Steuerkanten von Hand im Plan gezeichnet), Weide frisch kahl. Erster Weide-Versuch malte einen Teich, weil der Text „pond water“ nannte: Im Text nur nennen, was zu sehen sein soll. Zwei Versuche verworfen: „pruned stumps“ ergab Baumstümpfe, „border of flowers“ um den Brunnen ein großes Becken.
+- Stein der Laube (pk-punkt) neben den Rosenbogen gesetzt. Schilder: liegt kein Platz ganz frei, deckt das Schild am Eingang möglichst wenig Beet, nie einen Stein (`ausgabe.py`, `schildplatz`). Sind alle Stationen geschafft, öffnet der Garten oben bei der Kapelle.
+
+**Falle:** `scipy.ndimage.binary_erosion` und `binary_dilation` mit `iterations=0` wiederholen, bis sich nichts mehr ändert (die Fläche verschwindet ganz). Werte aus der Befehlszeile deshalb vorher prüfen.
