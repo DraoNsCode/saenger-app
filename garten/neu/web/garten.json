@@ -351,10 +351,10 @@
    "frisch": {
     "datei": "ac-abschluss-frisch.webp",
     "lage": [
-     573,
-     11340,
-     451,
-     546
+     457,
+     11450,
+     278,
+     262
     ]
    }
   },
@@ -399,42 +399,42 @@
    }
   },
   "ac-klopfen": {
-   "jung": {
-    "datei": "ac-klopfen-jung.webp",
-    "lage": [
-     0,
-     11636,
-     549,
-     393
-    ]
-   },
    "frisch": {
     "datei": "ac-klopfen-frisch.webp",
     "lage": [
-     0,
-     11636,
-     549,
-     393
+     148,
+     11734,
+     374,
+     328
+    ]
+   },
+   "jung": {
+    "datei": "ac-klopfen-jung.webp",
+    "lage": [
+     148,
+     11734,
+     374,
+     328
     ]
    }
   },
   "ac-zaehlen": {
-   "jung": {
-    "datei": "ac-zaehlen-jung.webp",
-    "lage": [
-     486,
-     12506,
-     383,
-     353
-    ]
-   },
    "frisch": {
     "datei": "ac-zaehlen-frisch.webp",
     "lage": [
-     486,
-     12506,
-     383,
-     353
+     531,
+     12558,
+     237,
+     196
+    ]
+   },
+   "jung": {
+    "datei": "ac-zaehlen-jung.webp",
+    "lage": [
+     531,
+     12558,
+     237,
+     196
     ]
    }
   },
@@ -442,10 +442,10 @@
    "frisch": {
     "datei": "iv-abschluss-frisch.webp",
     "lage": [
-     512,
-     7015,
-     512,
-     481
+     527,
+     6980,
+     497,
+     516
     ]
    }
   },
@@ -453,19 +453,19 @@
    "frisch": {
     "datei": "iv-hoeren-frisch.webp",
     "lage": [
-     241,
-     7445,
-     291,
-     169
+     288,
+     7402,
+     212,
+     194
     ]
    },
    "jung": {
     "datei": "iv-hoeren-jung.webp",
     "lage": [
-     241,
-     7445,
-     291,
-     169
+     288,
+     7402,
+     212,
+     194
     ]
    }
   },
@@ -603,8 +603,8 @@
    }
   },
   "nn-finden": {
-   "frisch": {
-    "datei": "nn-finden-frisch.webp",
+   "jung": {
+    "datei": "nn-finden-jung.webp",
     "lage": [
      571,
      13956,
@@ -612,8 +612,8 @@
      181
     ]
    },
-   "jung": {
-    "datei": "nn-finden-jung.webp",
+   "frisch": {
+    "datei": "nn-finden-frisch.webp",
     "lage": [
      571,
      13956,
@@ -623,8 +623,8 @@
    }
   },
   "nn-klavier": {
-   "frisch": {
-    "datei": "nn-klavier-frisch.webp",
+   "jung": {
+    "datei": "nn-klavier-jung.webp",
     "lage": [
      595,
      13497,
@@ -632,8 +632,8 @@
      179
     ]
    },
-   "jung": {
-    "datei": "nn-klavier-jung.webp",
+   "frisch": {
+    "datei": "nn-klavier-frisch.webp",
     "lage": [
      595,
      13497,
@@ -643,8 +643,8 @@
    }
   },
   "nn-name": {
-   "frisch": {
-    "datei": "nn-name-frisch.webp",
+   "jung": {
+    "datei": "nn-name-jung.webp",
     "lage": [
      551,
      14173,
@@ -652,8 +652,8 @@
      194
     ]
    },
-   "jung": {
-    "datei": "nn-name-jung.webp",
+   "frisch": {
+    "datei": "nn-name-frisch.webp",
     "lage": [
      551,
      14173,
@@ -663,8 +663,8 @@
    }
   },
   "nn-zaehlen": {
-   "frisch": {
-    "datei": "nn-zaehlen-frisch.webp",
+   "jung": {
+    "datei": "nn-zaehlen-jung.webp",
     "lage": [
      534,
      13721,
@@ -672,8 +672,8 @@
      188
     ]
    },
-   "jung": {
-    "datei": "nn-zaehlen-jung.webp",
+   "frisch": {
+    "datei": "nn-zaehlen-frisch.webp",
     "lage": [
      534,
      13721,
@@ -717,19 +717,19 @@
    "frisch": {
     "datei": "pk-punkt-frisch.webp",
     "lage": [
-     256,
-     6456,
-     418,
-     358
+     315,
+     6499,
+     172,
+     93
     ]
    },
    "jung": {
     "datei": "pk-punkt-jung.webp",
     "lage": [
-     256,
-     6456,
-     418,
-     358
+     315,
+     6499,
+     172,
+     93
     ]
    }
   },
@@ -765,8 +765,8 @@
    }
   },
   "rf-gruppen": {
-   "jung": {
-    "datei": "rf-gruppen-jung.webp",
+   "frisch": {
+    "datei": "rf-gruppen-frisch.webp",
     "lage": [
      0,
      2083,
@@ -774,8 +774,8 @@
      179
     ]
    },
-   "frisch": {
-    "datei": "rf-gruppen-frisch.webp",
+   "jung": {
+    "datei": "rf-gruppen-jung.webp",
     "lage": [
      0,
      2083,
@@ -785,8 +785,8 @@
    }
   },
   "rf-synkope": {
-   "jung": {
-    "datei": "rf-synkope-jung.webp",
+   "frisch": {
+    "datei": "rf-synkope-frisch.webp",
     "lage": [
      0,
      2424,
@@ -794,8 +794,8 @@
      185
     ]
    },
-   "frisch": {
-    "datei": "rf-synkope-frisch.webp",
+   "jung": {
+    "datei": "rf-synkope-jung.webp",
     "lage": [
      0,
      2424,
@@ -939,10 +939,10 @@
    "frisch": {
     "datei": "tn-abschluss-frisch.webp",
     "lage": [
-     66,
-     3176,
-     448,
-     333
+     131,
+     3166,
+     353,
+     318
     ]
    }
   },
@@ -1194,19 +1194,19 @@
    "frisch": {
     "datei": "zk-einsatz-frisch.webp",
     "lage": [
-     130,
-     4516,
-     330,
-     274
+     131,
+     4549,
+     328,
+     240
     ]
    },
    "jung": {
     "datei": "zk-einsatz-jung.webp",
     "lage": [
-     130,
-     4516,
-     330,
-     274
+     131,
+     4549,
+     328,
+     240
     ]
    }
   }
@@ -1304,8 +1304,8 @@
     6875
    ],
    "schild": {
-    "y": 5549,
-    "seite": "links"
+    "y": 6695,
+    "seite": "rechts"
    }
   },
   {

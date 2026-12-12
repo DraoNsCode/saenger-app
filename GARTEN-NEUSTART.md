@@ -241,5 +241,24 @@ Auftrag von Daniel: „Entwickle den Gartenbereich eigenständig neu. Höre erst
 - **A, Übergänge im Plan:** Zwischen zwei Bereichen ein Streifen gemeinsamer Wiese (etwa eine halbe Bildschirmhöhe), Grenzen als Tor in Hecke, Mauer oder Zaun mitten in diesem Streifen, ein Weg mit überall gleicher Breite und gleichem Belag (die Bereiche unterscheiden sich dann nur über Beete, Pflanzen und Grenzen). Danach den ganzen Garten neu malen, alle 85 Ebenen neu. Aufwand: etwa ein Arbeitstag Claude.
 - **B, Konzept behalten:** nur die Bildfehler ausbessern (Steg, Tor, Zaun, Baum, Gesichter, Figur, Früchte). Die Nähte bleiben. Aufwand: einige Stunden.
 
-Stand: wartet auf Daniels Wahl zwischen A und B. Bis dahin bleibt `#/weg` der alte Garten, die Probe steht unter `#/garten-neu`.
+Daniels Antwort (12.12.2026): „Mach das, was am Ende ein gutes Ergebnis ergibt, von mir aus probiere alles. Arbeite eigenständig, warte nicht auf mich.“ Claude wählt A (unten, „garten2“).
+
+### garten2: eine Wiese, ein Weg (12.12.2026, Claudes Wahl)
+
+**Was anders ist als garten1** (`garten/neu/plan/bereiche.json`, alte Fassung in `roh/bereiche-garten1.json`, nicht im Repository):
+
+- Boden ist überall dieselbe Wiese, der Weg überall derselbe Sandweg (`WEGFARBE` in `lageplan.py`). Jeder Fenstertext beginnt mit diesem Satz (`GANZ` in `fenster.py`). Die Bereiche unterscheiden sich durch Beete, Pflanzen, Dinge und Grenzen.
+- Grenzen laufen in einer leichten Welle quer übers Bild (`grenze_y`), mit Torpfosten, wo der Weg durchgeht. Der Kreuzgang ist rundum geschlossen (Arkade unten, oben und an den Seiten).
+- Teich rund mit Ufern, Trittsteine größer. Irrgarten: Heckenbänder auf Wiese statt Linien. Schattengarten ohne Schattenfläche und Steine. Terrassen und Weinberg: Stufen nur an den Mauern.
+- Die Stationen liegen an denselben Stellen wie in garten1.
+
+**Malen:** alle 19 Fenster neu, je zwei Varianten, von unten nach oben zusammengesetzt (Naht durch die Überlappung, um Dinge herum). Gewählt wurde je Fenster nach Plantreue (Beete an ihrer Stelle, richtige Pflanzen) und Naht. Danach fünf Beete ausgebessert, die die KI falsch gemalt hatte (Kamille ohne Blüten, Iris neben ihrer Stelle, gemischtes Beet im Kreuzgang nur weiße Rosen, gelbe Blumen als Funkie, Bohnenstangen im Kohl). Vier davon per Ausbessern (Inpaint mit Steuerbild), die Iris nicht: Beide Versuche malten an der Planstelle eine leere grüne Scheibe. Stattdessen wurde das gemalte Irisbeet aus dem ersten Bild auf 70 % verkleinert an die Planstelle am Teich gesetzt, seine alte Stelle am Bildrand als Wiese neu gemalt (dort steht jetzt ein Busch), Zone und Steuerkanten folgen der neuen Lage (`garten2/zonen.json`).
+
+**Zustände frisch und jung (12.12.2026):** je Fenster zwei Varianten, je Beet die bessere (Protokoll in `roh/g2-auftraege.txt`, nicht im Repository). Maßstab: frisch = kahle Erde oder kahle Zweige, jung = Blätter ohne Blüte und ohne Frucht, beide mit derselben Einfassung wie voll. Nachgearbeitet:
+- Zonen an das Gemalte angepasst, wo die gemalten Pflanzen über die Planzone hinausreichen (Heidelbeeren, Hortensien), sonst blieben Beeren und Blüten im frischen Zustand stehen.
+- Texte für Hochbeete und Gemüsebeete nennen die Einfassung („the same grey wood as before“, „low woven wicker frame“), sonst wechselt die KI das Material.
+- Neu gemalt, weil die erste Fassung danebenlag: Laube frisch (Bretterwand über dem Weg statt offener Balken), Möhren jung (größer als voll), gelbes Beet im Schattengarten frisch (verschmiert).
+- **Jung per Rechnung statt per KI** (`entbluehen.py`): Bei acht Beeten traf die KI „jung“ nicht (Rosenbogen ohne Bogen, Ringe statt Rosen, Iris als grüne Dreiecke, Blätter wie Funkien). Dort ist „jung“ das volle Bild, in dem die Blüten durch Blätter von daneben ersetzt sind: Tulpen, Narzissen, Margeriten, Glockenblumen, Iris, Rosenbogen, Rosenbeet, gelbes Beet im Schattengarten. Ergebnis: dieselben Pflanzen und dieselbe Einfassung, nur ohne Blüte. Das wirkt so dicht wie voll, unterscheidet sich aber klar über die Farbe der Blüten.
+
+**Erfahrung mit dem Space:** Er startet gelegentlich neu und verliert dabei laufende Aufträge (`TASK_NOT_FOUND`), am 12.12.2026 dreimal. Direkt nach dem Neustart scheitern gleichzeitige Aufträge (Fehler beim Laden des Modells, `File exists`), der erste Auftrag braucht ein bis zwei Minuten. Deshalb höchstens zwei gleichzeitig, nach einem Neustart erst einen, und Ergebnisse sofort laden.
 
