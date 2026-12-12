@@ -1,5 +1,5 @@
 {
- "_hinweis": "Zonen für garten2 (12.12.2026, Vorschlag von Claude). Übernommen aus garten1: „stelle“ (Lage der Stationssteine im Kreuzgang) und „gerust_jung“ (vom Code gezeichnetes Gerüst für „jung“). Nicht übernommen: die Zonen aus garten1, sie galten für das alte Bild. Neu am Bild von garten2 gemessen: die Trauerweide (iv-abschluss), gemalt größer und weiter rechts als im Plan. „zone“: Fläche so, wie die KI das Beet gemalt hat. „stelle“: Lage des Stationssteins in der App.",
+ "_hinweis": "Zonen für garten2 (12.12.2026, Vorschlag von Claude). Übernommen aus garten1: „stelle“ (Lage der Stationssteine im Kreuzgang) und „gerust_jung“ (vom Code gezeichnetes Gerüst für „jung“). Nicht übernommen: die Zonen aus garten1, sie galten für das alte Bild. Neu am Bild von garten2 gemessen: die Trauerweide (iv-abschluss), gemalt größer und weiter rechts als im Plan. „zone“: Fläche so, wie die KI das Beet gemalt hat. „stelle“: Lage des Stationssteins in der App. Heidelbeeren (ac-klopfen): Zone um alle gemalten Büsche, acht kahle Sträucher. Iris (iv-hoeren): aus dem ersten Bild an die Planstelle versetzt (70 %), Zone und Steuerkanten folgen (roh/g2-kanten-plan.png ist der Plan vorher).",
  "zk-einsatz": {
   "stelle": [
    496,
@@ -7,6 +7,106 @@
   ]
  },
  "iv-hoeren": {
+  "zone": [
+   [
+    [
+     486,
+     7500
+    ],
+    [
+     483,
+     7521
+    ],
+    [
+     474,
+     7541
+    ],
+    [
+     459,
+     7558
+    ],
+    [
+     440,
+     7571
+    ],
+    [
+     418,
+     7580
+    ],
+    [
+     394,
+     7582
+    ],
+    [
+     370,
+     7580
+    ],
+    [
+     348,
+     7571
+    ],
+    [
+     329,
+     7558
+    ],
+    [
+     314,
+     7541
+    ],
+    [
+     305,
+     7521
+    ],
+    [
+     302,
+     7500
+    ],
+    [
+     305,
+     7478
+    ],
+    [
+     314,
+     7458
+    ],
+    [
+     329,
+     7441
+    ],
+    [
+     348,
+     7428
+    ],
+    [
+     370,
+     7419
+    ],
+    [
+     394,
+     7416
+    ],
+    [
+     418,
+     7419
+    ],
+    [
+     440,
+     7428
+    ],
+    [
+     459,
+     7441
+    ],
+    [
+     474,
+     7458
+    ],
+    [
+     483,
+     7478
+    ]
+   ]
+  ],
   "gerust_jung": "schwerter"
  },
  "pk-schlaege": {
@@ -39,5 +139,44 @@
   "rx": 235,
   "stamm_x": 790,
   "stamm_bis": 7470
+ },
+ "ac-klopfen": {
+  "zone": [
+   [
+    [
+     172,
+     11758
+    ],
+    [
+     350,
+     11748
+    ],
+    [
+     472,
+     11762
+    ],
+    [
+     508,
+     11900
+    ],
+    [
+     462,
+     11995
+    ],
+    [
+     322,
+     12048
+    ],
+    [
+     198,
+     12005
+    ],
+    [
+     162,
+     11880
+    ]
+   ]
+  ],
+  "anzahl": 8
  }
 }
