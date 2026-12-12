@@ -1179,8 +1179,8 @@
      "farbe": "#c7a33a",
      "rand": "#c2955c",
      "text": "the lowest vine rows with golden autumn leaves and tiny bunches of grapes",
-     "frisch": "the lowest vine rows: short gnarled dark brown leafless vine trunks tied to wooden posts and wires, on bare earth",
-     "jung": "the lowest vine rows with fresh green leaves, no grapes yet"
+     "frisch": "a row of bare grapevines in early spring on a wooden trellis, seen from the side: gnarled brown vine trunks with a few short bare brown canes, two long horizontal wooden rails, a wooden post at the end, no leaves and no grapes, green grass behind",
+     "jung": "a row of young grapevines on a wooden trellis, seen from the side: brown vine trunks with small fresh light green leaves along the two horizontal wooden rails, a wooden post at the end, no grapes, green grass behind"
     },
     {
      "station": "rf-gruppen",
@@ -1193,8 +1193,8 @@
      "farbe": "#8f4a6e",
      "rand": "#c2955c",
      "text": "the middle vine terrace with tiny pale green grapes on the left and tiny dark purple grapes on the right",
-     "frisch": "the middle vine terrace: short gnarled dark brown leafless vine trunks tied to wooden posts and wires, on bare earth",
-     "jung": "the middle vine terrace with fresh green leaves, no grapes yet"
+     "frisch": "a row of bare grapevines in early spring on a wooden trellis, seen from the side: gnarled brown vine trunks with a few short bare brown canes, two long horizontal wooden rails, a wooden post at the end, no leaves and no grapes, green grass behind",
+     "jung": "a row of young grapevines on a wooden trellis, seen from the side: brown vine trunks with small fresh light green leaves along the two horizontal wooden rails, a wooden post at the end, no grapes, green grass behind"
     },
     {
      "station": "rf-abschluss",
@@ -1207,7 +1207,7 @@
      "farbe": "#a8742e",
      "rand": "#c2955c",
      "text": "the top vine terrace with tiny bunches of ripe dark grapes and a few small wicker baskets",
-     "frisch": "the top vine terrace: short gnarled dark brown leafless vine trunks tied to wooden posts and wires, on bare earth"
+     "frisch": "a row of bare grapevines in early spring on a wooden trellis, seen from the side: gnarled brown vine trunks with a few short bare brown canes, two long horizontal wooden rails, a wooden post at the end, no leaves and no grapes, green grass behind"
     }
    ],
    "beschreibung": "a small vineyard on the green meadow slope in late summer: rows of vines on low terraces held by dry stone walls, green grass between the rows, warm golden afternoon light",
