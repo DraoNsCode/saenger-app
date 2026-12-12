@@ -1,5 +1,5 @@
 {
- "_hinweis": "Zonen für garten2 (12.12.2026, Vorschlag von Claude). Übernommen aus garten1: „stelle“ (Lage der Stationssteine im Kreuzgang) und „gerust_jung“ (vom Code gezeichnetes Gerüst für „jung“). Nicht übernommen: die Zonen aus garten1, sie galten für das alte Bild. Neu am Bild von garten2 gemessen: die Trauerweide (iv-abschluss), gemalt größer und weiter rechts als im Plan. „zone“: Fläche so, wie die KI das Beet gemalt hat. „stelle“: Lage des Stationssteins in der App. Heidelbeeren (ac-klopfen): Zone um alle gemalten Büsche, acht kahle Sträucher. Iris (iv-hoeren): aus dem ersten Bild an die Planstelle versetzt (70 %), Zone und Steuerkanten folgen (roh/g2-kanten-plan.png ist der Plan vorher). Hortensien (tn-abschluss): Zone um die gemalte Gruppe (liegt tiefer und weiter links als im Plan). Rosen (pk-schlaege): ohne Gerüst für jung, die Kreise wurden als Ringe gemalt.",
+ "_hinweis": "Zonen für garten2 (12.12.2026, Vorschlag von Claude). Übernommen aus garten1: „stelle“ (Lage der Stationssteine im Kreuzgang) und „gerust_jung“ (vom Code gezeichnetes Gerüst für „jung“). Nicht übernommen: die Zonen aus garten1, sie galten für das alte Bild. Neu am Bild von garten2 gemessen: die Trauerweide (iv-abschluss), gemalt größer und weiter rechts als im Plan. „zone“: Fläche so, wie die KI das Beet gemalt hat. „stelle“: Lage des Stationssteins in der App. Heidelbeeren (ac-klopfen): Zone um alle gemalten Büsche, acht kahle Sträucher. Iris (iv-hoeren): aus dem ersten Bild an die Planstelle versetzt (70 %), Zone und Steuerkanten folgen (roh/g2-kanten-plan.png ist der Plan vorher). Hortensien (tn-abschluss): Zone um die gemalte Gruppe (liegt tiefer und weiter links als im Plan). Rosen (pk-schlaege): ohne Gerüst für jung, die Kreise wurden als Ringe gemalt. pk-abschluss: Zone um die gemalte Laube samt Laub; Steuerkanten der Laube von vorn (Pfosten, Balken, Bänke) per Code in kanten.png, statt Rechteck von oben (12.12.2026). pk-punkt: Stein unter den kleinen Rosenbogen gelegt, sonst verdeckt er ihn (frische Prüfung 12.12.2026).",
  "zk-einsatz": {
   "stelle": [
    496,
@@ -137,7 +137,7 @@
   "cx": 795,
   "cy": 7215,
   "rx": 235,
-  "stamm_x": 790,
+  "stamm_x": 852,
   "stamm_bis": 7470
  },
  "ac-klopfen": {
@@ -219,6 +219,46 @@
      3340
     ]
    ]
+  ]
+ },
+ "pk-abschluss": {
+  "zone": [
+   [
+    [
+     430,
+     5603
+    ],
+    [
+     812,
+     5603
+    ],
+    [
+     818,
+     5700
+    ],
+    [
+     812,
+     5848
+    ],
+    [
+     445,
+     5848
+    ],
+    [
+     440,
+     5740
+    ],
+    [
+     428,
+     5700
+    ]
+   ]
+  ]
+ },
+ "pk-punkt": {
+  "stelle": [
+   414,
+   6645
   ]
  }
 }
