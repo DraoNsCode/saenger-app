@@ -242,7 +242,7 @@ def trauben(a):
     return ndimage.binary_dilation(ndimage.binary_opening(t, iterations=1), iterations=2)
 
 
-def krone(name, x0, y0, x1, y1, schutz=None, verbinden=0, rand=2, gross=1.25):
+def krone(name, x0, y0, x1, y1, schutz=None, verbinden=0, rand=2, gross=1.25, aeste_weg=False):
     """Obstbaum: die Blüten werden eine getupfte Blätterkrone (Hülle der Blüten), Stamm und untere Äste bleiben."""
     a = NEU[y0:y1, x0:x1].copy(); v = a.astype(int); hsv = hsv_von(a); S, V = hsv[..., 1], hsv[..., 2]
     bl = ((V > 185) & (S < 75)) | ((v[..., 0] > v[..., 1] + 25) & (v[..., 2] > v[..., 1]) & (V > 150))
@@ -270,7 +270,36 @@ def krone(name, x0, y0, x1, y1, schutz=None, verbinden=0, rand=2, gross=1.25):
     form = ndimage.binary_closing(hoehe > 0, iterations=3)
     a = gras_fuellen(a, ndimage.binary_dilation(bl, iterations=rand) & ~form, r=4)
     a, g = malen(a, form, 12, farben=LAUB, schatten=0.25, hoehe=hoehe, dichte=7, r=(2, 5), streu=0.16, licht_min=0.22)
+    if aeste_weg:
+        # fünfte Prüfung (15.12.2026): Äste, die neben der neuen Krone herausragen, wirkten wie verschwommene rotbraune
+        # Stümpfe, dazu gelbe Wischer vom Füllen der Blüten. Alles außerhalb der Krone wird Rasen, nur der Stamm bleibt.
+        v2 = a.astype(int); hs = hsv_von(a)
+        braun = (v2[..., 0] > v2[..., 1] + 5) & (v2[..., 0] > v2[..., 2] + 15) & (hs[..., 2] < 200)
+        gelb = (hs[..., 0] >= 15) & (hs[..., 0] <= 30) & (hs[..., 1] > 50) & (hs[..., 2] > 160)
+        ys_, xs_ = np.nonzero(form)
+        stamm = (np.abs(X - xs_.mean()) < 0.17 * (xs_.max() - xs_.min())) & (Y > ys_.mean() + 0.3 * (ys_.max() - ys_.mean()))
+        rest = (braun | gelb) & ~ndimage.binary_dilation(form, iterations=2) & ~stamm
+        if schutz is not None: rest &= ~ndimage.binary_dilation(schutz, iterations=12)
+        rest = ndimage.binary_dilation(ndimage.binary_opening(rest, iterations=1), iterations=9) & ~form
+        t0 = G[1080:1260, 620:800]; t0 = t0 - cv2.GaussianBlur(t0, (0, 0), 5)      # feine Rasenstruktur (Kapellenwiese)
+        hh_, ww_ = a.shape[:2]
+        t0 = np.concatenate([t0, t0[::-1]] * (hh_ // 360 + 1))[:hh_]; t0 = np.concatenate([t0, t0[:, ::-1]] * (ww_ // 360 + 1), axis=1)[:, :ww_]
+        a = poisson_fuellen(a, rest, t0, rand_glatt=15); g |= rest
     setzen(name, x0, y0, x1, y1, a, g | bl)
+
+
+def bluete_weg(name, x0, y0, x1, y1, frei=()):
+    """Weiße Blüten in einer Hecke werden Laub: Farbe des nächsten Blattpunkts (bleibt scharf), etwas abgedunkelt.
+    frei: Spalten (von, bis, absolut), die bleiben (Weg, Pfosten)."""
+    a = NEU[y0:y1, x0:x1].copy(); hsv = hsv_von(a)
+    bl = (hsv[..., 2] > 180) & (hsv[..., 1] < 80)
+    for f0, f1 in frei: bl[:, f0 - x0:f1 - x0] = False
+    bl = ndimage.binary_dilation(bl, iterations=2)
+    blatt = ~bl & (hsv[..., 0] >= 35) & (hsv[..., 0] <= 90) & (hsv[..., 1] > 70)
+    _, (iy, ix) = ndimage.distance_transform_edt(~blatt, return_indices=True)
+    neu = a.copy(); neu[bl] = a[iy[bl], ix[bl]] * 0.92
+    weich = cv2.GaussianBlur(bl.astype(np.float32), (0, 0), 1.0)[..., None]
+    setzen(name, x0, y0, x1, y1, a * (1 - weich) + neu * weich, bl)
 
 
 def topf_bepflanzen(name, ziel, quelle, oben):
@@ -389,6 +418,48 @@ def flicken(name, x0, y0, x1, y1, ellipsen):
     setzen(name, x0, y0, x1, y1, rasen_klon(a, m > 0), m > 0)
 
 
+def poisson_fuellen(a, maske, fuehrung, rand_glatt=0):
+    """Füllt die Maske mit der Pinselstruktur (Gradienten) von fuehrung; die Farbe kommt vom Rand der Stelle (eigener
+    Poisson-Löser je Stück, wie glatt_klon in gehoelz.py; cv2.seamlessClone ließ Altes halb durchscheinen)."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.linalg import spsolve
+    out = np.clip(a, 0, 255).astype(np.float64).copy(); f = fuehrung.astype(np.float64); Hh, Ww = maske.shape
+    # Randwerte wahlweise median-geglättet: Reste am Rand (Aststümpfe, Blümchen) färben die Füllung nicht
+    rb = cv2.medianBlur(np.clip(a, 0, 255).astype(np.uint8), rand_glatt).astype(np.float64) if rand_glatt else out.copy()
+    m = maske.copy(); m[0, :] = m[-1, :] = m[:, 0] = m[:, -1] = False
+    lab, n = ndimage.label(m)
+    for i in range(1, n + 1):
+        ys, xs = np.nonzero(lab == i); k = len(ys)
+        idx = -np.ones((Hh, Ww), np.int64); idx[ys, xs] = np.arange(k)
+        rows, cols, vals = [np.arange(k)], [np.arange(k)], [np.full(k, 4.0)]
+        rhs = np.zeros((k, 3))
+        for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            qy, qx = ys + dy, xs + dx; qi = idx[qy, qx]; innen = qi >= 0
+            rows.append(np.arange(k)[innen]); cols.append(qi[innen]); vals.append(np.full(innen.sum(), -1.0))
+            rhs[~innen] += rb[qy[~innen], qx[~innen]]
+            rhs += f[ys, xs] - f[qy, qx]
+        A = coo_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(k, k)).tocsr()
+        for c in range(3): out[ys, xs, c] = spsolve(A, rhs[:, c])
+    return np.clip(out, 0, 255).astype(np.float32)
+
+
+def toepfe_weg(name, x0, y0, x1, y1, kaesten, ki):
+    """Zier-Töpfe ganz weg (fünfte Prüfung, 15.12.2026: 22 Buchstöpfe wirken wie Beete). Fußabdruck (Kasten bis zur
+    Oberkante der Pflanze, mit Schatten) wird Rasen: Struktur aus dem KI-Grund ohne Töpfe (grund/ki-<ki>.png, Ausschnitt
+    wie in grund.py; Lage egal, es zählt nur die Pinselstruktur), Farbe vom Rand."""
+    a = NEU[y0:y1, x0:x1].copy(); h, w = a.shape[:2]
+    q = np.asarray(Image.open(f"{plan}/grund/ki-{ki}.png").convert("RGB"))
+    kx0_, ky0_, kx1_, ky1_ = {"kraeuter": (0, 13080, 470, 14480)}[ki]
+    fuehr = cv2.resize(q, (kx1_ - kx0_, ky1_ - ky0_), interpolation=cv2.INTER_AREA).astype(np.float32)[y0 - ky0_:y1 - ky0_, x0 - kx0_:x1 - kx0_]
+    fuehr = fuehr - cv2.GaussianBlur(fuehr, (0, 0), 8)          # nur die Pinselstriche, nicht die großen Flecken der KI
+    fuehr = np.concatenate([fuehr[120:], fuehr[::-1][:120]])        # oben im KI-Bild liegt der Heckenfuß (roter Strich)
+    m = np.zeros((h, w), np.uint8)
+    for (kx0, ky0, kx1, ky1), oben in kaesten:                      # mit Rand bis in sauberen Rasen (Schatten der Töpfe)
+        cv2.rectangle(m, (kx0 - x0 - 18, oben - y0 - 12), (kx1 - x0 + 22, ky1 - y0 + 22), 1, -1)
+    m = ndimage.binary_closing(m > 0, iterations=3)
+    setzen(name, x0, y0, x1, y1, poisson_fuellen(a, m, fuehr), m)
+
+
 def toepfe(name, x0, y0, x1, y1, toepfe_, kaesten):
     """Zier-Töpfe (Kasten, Oberkante der Pflanze; absolut) bekommen eine Buchskugel, flache Zier-Kästen ein
     Buchspolster. Was von den Kräutern darüber hinausragt, wird Rasen."""
@@ -473,8 +544,14 @@ hecke("kapelle-reben", 0, 1000, 380, 1320, [(-10, 330, 40, 112), (-10, 330, 150,
 # --- Obstwiese: die zwei blühenden Zierbäume links bekommen eine Blätterkrone; der blühende Lernbaum (nb-abschluss)
 # rechts daneben bleibt, damit er bei „voll“ als einziger blüht
 _Y, _X = np.mgrid[0:400, 0:345]
-krone("obstbaum-5", 0, 17030, 345, 17430, schutz=(_X > 284) & (_Y < 112), verbinden=4, rand=3, gross=1.0)
+krone("obstbaum-5", 0, 17030, 345, 17430, schutz=(_X > 284) & (_Y < 112), verbinden=4, rand=3, gross=1.0, aeste_weg=True)
 krone("obstbaum-6", 20, 17360, 185, 17560)
+
+# --- Gemüsegarten: weiß blühende Zierbäume und die blühende Hecke wirkten bei „nichts geschafft“ fertig (fünfte
+# Prüfung, Punkt 5): Blätterkrone wie auf der Obstwiese, die Hecke ohne Blüten
+for i, k in enumerate([(0, 16380, 140, 16580), (240, 16460, 385, 16620), (880, 15870, 1024, 16060)]):
+    krone(f"gemuese-zierbaum-{i + 1}", *k)
+bluete_weg("gemuese-hecke", 0, 16630, 1024, 16775, frei=[(412, 458), (556, 600)])
 
 # --- Gemüsegarten: Wirbel im Rasen und zwei lose Salatköpfe auf der Wiese (vierte Prüfung, „Dinge ohne Sinn“)
 flicken("gemuese-wirbel", 760, 15440, 1024, 15770, [(915, 15600, 118, 124)])
@@ -485,15 +562,19 @@ flicken("kirsch-scheibe", 690, 11010, 820, 11140, [(755, 11075, 22, 20)])
 # --- Kräutergarten: die zwei leeren Zier-Töpfe bekommen Kräuter (Kästen der grauen Töpfe aus dem Bild gemessen) ----
 # (vierte Prüfung: „rund 20 bepflanzte Töpfe und Kästen links vom Weg“ sehen wie fertige Lernbeete aus) → statt
 # Kräutern Buchskugeln in den Töpfen und Buchspolster in den flachen Kästen. Grobe Kästen aus dem Bild, genau per Farbe.
+# Fünfte Prüfung (15.12.2026): auch als Buchs wirken 22 Töpfe wie Beete. Nur vier runde Töpfe am Weg bleiben, die
+# übrigen werden Rasen (toepfe_weg, Struktur aus dem KI-Grund ohne Töpfe).
+toepfe_weg("kraeuter-toepfe-weg", 0, 13080, 470, 14470,
+           [((45, 13275, 140, 13338), 13165), ((175, 13277, 272, 13340), 13190), ((47, 13477, 137, 13542), 13365),
+            ((173, 13480, 270, 13543), 13405), ((55, 13678, 150, 13738), 13590), ((177, 13675, 265, 13735), 13580),
+            ((303, 13683, 397, 13745), 13670), ((183, 13780, 278, 13843), 13765),
+            ((55, 13980, 142, 14035), 13975), ((180, 13985, 270, 14043), 13980), ((298, 14075, 400, 14135), 14070),
+            ((48, 14180, 137, 14235), 14175), ((182, 14185, 270, 14237), 14180), ((313, 14182, 400, 14235), 14177),
+            ((183, 14290, 272, 14342), 14285), ((312, 14290, 400, 14345), 14285), ((43, 14385, 140, 14445), 14380),
+            ((175, 14388, 265, 14445), 14383)], "kraeuter")
 toepfe("kraeuter-toepfe", 0, 13080, 470, 14470,
-       [((45, 13275, 140, 13338), 13165), ((175, 13277, 272, 13340), 13190), ((318, 13175, 412, 13235), 13160),
-        ((305, 13372, 402, 13437), 13265), ((47, 13477, 137, 13542), 13365), ((173, 13480, 270, 13543), 13405),
-        ((307, 13580, 395, 13638), 13460), ((55, 13678, 150, 13738), 13590), ((177, 13675, 265, 13735), 13580),
-        ((303, 13683, 397, 13745), 13670), ((183, 13780, 278, 13843), 13765), ((303, 13875, 400, 13940), 13795)],
-       [((55, 13980, 142, 14035), 13975), ((180, 13985, 270, 14043), 13980), ((298, 14075, 400, 14135), 14070),
-        ((48, 14180, 137, 14235), 14175), ((182, 14185, 270, 14237), 14180), ((313, 14182, 400, 14235), 14177),
-        ((183, 14290, 272, 14342), 14285), ((312, 14290, 400, 14345), 14285), ((43, 14385, 140, 14445), 14380),
-        ((175, 14388, 265, 14445), 14383)])
+       [((318, 13175, 412, 13235), 13160), ((305, 13372, 402, 13437), 13265), ((307, 13580, 395, 13638), 13460),
+        ((303, 13875, 400, 13940), 13795)], [])
 
 # --- zurückschreiben ------------------------------------------------------------------------------------------------
 for x0, y0, x1, y1 in STELLEN: JETZT[y0:y1, x0:x1, :3] = np.clip(NEU[y0:y1, x0:x1], 0, 255).astype(np.uint8)

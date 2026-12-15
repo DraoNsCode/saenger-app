@@ -113,7 +113,9 @@ export function zeigeGartenNeu(wurzel) {
       const beet = d.ebenen[st.id]?.frisch?.lage;
       const zumBeet = beet && beet[0] + beet[2] / 2 < st.x ? 'l' : 'r';
       const passt = (seite) => (seite === 'l' ? st.x / k - r - luft - w > 0 : (B - st.x) / k - r - luft - w > 0);
-      return ' seite-' + (passt(zumBeet) ? zumBeet : zumBeet === 'l' ? 'r' : 'l');
+      // Name auf die Seite weg vom eigenen Beet (fünfte Prüfung, 15.12.2026: der Name verdeckte das Beet)
+      const wegVomBeet = zumBeet === 'l' ? 'r' : 'l';
+      return ' seite-' + (passt(wegVomBeet) ? wegVomBeet : zumBeet);
     }
     // Stationen
     const pflegeJe = new Map(THEMEN.map((t) => [t.id, pflegeIn(t)]));

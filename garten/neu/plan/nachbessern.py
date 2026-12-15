@@ -431,6 +431,10 @@ if cmd == "staude":
     t = np.concatenate([t, t[::-1]] * 2)[:y1_ - y0_]; t = np.concatenate([t, t[:, ::-1]] * 2, axis=1)[:, :x1_ - x0_]
     src = out.copy(); src[y0_:y1_, x0_:x1_] = np.clip(t, 0, 255).astype(np.uint8)
     grund = cv2.seamlessClone(src, out, (mm * 255).astype(np.uint8), ((x0_ + x1_) // 2, (y0_ + y1_) // 2), cv2.NORMAL_CLONE)[p_:-p_, p_:-p_].astype(np.float32)
+    if os.environ.get("grund") == "bild":
+        # Rasen von der KI ohne die Staude gemalt (grund.py, Daniels Idee 15.12.2026), statt geklontem Rasen
+        grund = np.asarray(Image.open(f"{plan}/grund.png").convert("RGB"))[y:y + h, x:x + w].astype(np.float32)
+        weg = weg | ndimage.binary_dilation(np.abs(grund - V).max(-1) > 8, iterations=2)
     ys, xs = np.where(staude); fy, fx = ys.max(), xs.mean()
     y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
     sp = jung[y0:y1, x0:x1]; sm = cv2.GaussianBlur(staude[y0:y1, x0:x1].astype(np.float32), (0, 0), 1)

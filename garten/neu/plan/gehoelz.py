@@ -10,6 +10,8 @@
 #   Fußpunkt im Grundbild, gemessen) statt Früchte suchen, jung-Faktor 0 (keine Ebene jung), pfahl=1 setzt einen
 #   Stützpfahl neben das Bäumchen. weiss: Blüten werden junges Laub (sonst blieben kahle Äste). grund=frisch: der
 #   Rasen des alten frisch (KI-gemalt), nur Äste entfernt; glatt=1: Rasen per eigenem Poisson-Löser statt Klonen.
+#   grund=bild: Rasen aus grund.py (die KI hat den Grund ohne das Gehölz gemalt), zone="x,y,w,h": Zone der Ebenen,
+#   wenn der Grund über die bisherige Zone hinaus ersetzt wird (Krone oben, Schatten unten).
 #
 # Je Häufchen Früchte ein Gehölz: Krone = Ellipse um die Früchte (etwas größer), darunter der Stamm (stamm: Länge als
 # Anteil der Kronenhöhe; nah: Früchte bis zu diesem Abstand gehören zu einem Gehölz, für Bäume groß; unten: Zone
@@ -29,6 +31,8 @@ unten = int(sys.argv[8]) if len(sys.argv) > 8 else 0
 B = json.load(open(f"roh/vor-nachbessern/gehoelz-lagen-{st}.json")) if os.path.exists(f"roh/vor-nachbessern/gehoelz-lagen-{st}.json") else L[st]
 if not os.path.exists(f"roh/vor-nachbessern/gehoelz-lagen-{st}.json"): json.dump(L[st], open(f"roh/vor-nachbessern/gehoelz-lagen-{st}.json", "w"))
 x, y, w, h = B["frisch"]; h += unten
+if os.environ.get("zone"):
+    x, y, w, h = (int(q) for q in os.environ["zone"].split(","))     # größere Zone, wenn der Grund mehr ersetzt
 ZU = ("frisch", "jung") if fj > 0 else ("frisch",)
 for zu in ZU: L[st][zu] = [x, y, w, h]
 json.dump(L, open(f"{plan}/zustand/lagen.json", "w"), ensure_ascii=False, indent=1)
@@ -84,6 +88,14 @@ for k in geh:
         ref = np.median(labv[ring_], axis=0)
         baum_m = kr & (np.linalg.norm(labv - ref, axis=-1) > 16)
         baum_m = ndimage.binary_opening(ndimage.binary_fill_holes(ndimage.binary_closing(baum_m, iterations=3)), iterations=2)
+        if os.environ.get("grund") == "bild":
+            # mit dem Grund ohne Gehölz: Krone ist nur, was sich vom Grund unterscheidet (sonst trug die junge Weide ein
+            # helles Rasenrechteck mit gerader Unterkante)
+            gb = np.asarray(Image.open(f"{plan}/grund.png").convert("RGB"))[Y0:Y1, X0:X1]
+            labg = cv2.cvtColor(cv2.GaussianBlur(gb, (0, 0), 2), cv2.COLOR_RGB2LAB).astype(float)
+            dg = np.linalg.norm(cv2.GaussianBlur(labv, (0, 0), 2) - labg, axis=-1)
+            baum_m &= ndimage.binary_dilation(dg > 20, iterations=2)
+            baum_m = ndimage.binary_opening(ndimage.binary_fill_holes(ndimage.binary_closing(baum_m, iterations=4)), iterations=2)
         lb_, nb_ = ndimage.label(baum_m)
         if nb_: baum_m = lb_ == (np.argmax(ndimage.sum(baum_m, lb_, range(1, nb_ + 1))) + 1)
         k["maske"] = baum_m | stamm_m; ganz |= stamm_m
@@ -170,6 +182,11 @@ if os.environ.get("grund") == "frisch":
     grund = cv2.inpaint(np.clip(grund, 0, 255).astype(np.uint8), (ast * 255).astype(np.uint8), 6, cv2.INPAINT_TELEA).astype(np.float32)
     if rest.any(): grund = glatt_klon(grund, rest | ndimage.binary_dilation(ast & ndimage.binary_dilation(rest, iterations=4), iterations=2))
     weg = np.zeros((H, W), bool); weg[by:by + bh, bx:bx + bw] = of[..., 3] > 8
+elif os.environ.get("grund") == "bild":
+    # Rasen von der KI ohne das Gehölz gemalt (grund.py, Daniels Idee 15.12.2026: Grund getrennt von den Modulen).
+    # Die Ebene deckt alles, worin sich Grund und volles Bild unterscheiden, sonst scheinen Krone oder Schatten durch
+    grund = np.asarray(Image.open(f"{plan}/grund.png").convert("RGB"))[Y0:Y1, X0:X1].astype(np.float32)
+    weg = weg | ndimage.binary_dilation(np.abs(grund - voll).max(-1) > 8, iterations=2)
 elif os.environ.get("glatt") == "1":
     # Strauch im Schatten (Hortensie): Farbe vom Rand. Helle Farne am Rand gelten beim Lösen als unbekannt (sonst
     # färben sie die Füllung hell), im Bild bleiben sie
