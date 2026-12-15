@@ -2,7 +2,7 @@
 
 > Vorschlag von Claude, 15.12.2026. Erster Durchgang auf Daniels Auftrag („Prüfe und bewerte im ersten Durchgang selbst die Themen und die einzelnen Übungen und mache Verbesserungsvorschläge“). Nichts davon ist entschieden, am Code ist nichts geändert.
 >
-> Daniel will es danach grundsätzlicher angehen: erst die Themen, dann die Übungen neu (15.12.2026). Weiter geht es in [THEMEN-NEU.md](THEMEN-NEU.md). Diese Datei bleibt als Bestandsaufnahme der vorhandenen Übungen.
+> Daniel will es danach grundsätzlicher angehen: erst die Themen, dann die Übungen neu (15.12.2026). Daraus wurde ein ganz neuer Lernplan: [THEMEN-NEU.md](THEMEN-NEU.md). Diese Datei bleibt als Bestandsaufnahme der vorhandenen Übungen.
 
 Geprüft sind die 11 Etappen mit 38 nötigen und 50 freiwilligen Stationen, ohne die Abschlüsse. „Besser singen“ und „Chorlieder üben“ gehören nicht dazu.
 
