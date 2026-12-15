@@ -86,6 +86,21 @@ body {
   -webkit-tap-highlight-color: transparent;
   min-height: 100dvh;
 }
+/* Am Handy und Tablet kein Text markieren (Daniel, 15.12.2026: „meistens nicht sinnvoll und stört“): Langes Drücken oder
+   doppeltes Tippen trifft dort fast immer aus Versehen. Ausgenommen sind Eingabefelder und die Erklärungen zum Lesen
+   unter „Singen“, die man abschreiben oder übersetzen möchte. Am PC bleibt alles markierbar. */
+@media (pointer: coarse) {
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  input,
+  textarea,
+  .sb-absatz {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
 
 #inhalt {
   max-width: 600px;
@@ -489,6 +504,7 @@ a {
   max-width: 600px;
   max-height: 88dvh;
   overflow: auto;
+  overscroll-behavior: contain; /* am Anfang und Ende nicht die Seite dahinter bewegen */
   padding: 8px 22px calc(22px + env(safe-area-inset-bottom));
   border-radius: 20px 20px 0 0;
   background: var(--blatt);
@@ -501,7 +517,7 @@ a {
 .blatt-huelle.zu .blatt {
   transform: translateY(100%);
 }
-/* Kopf des Blatts: Griff zum Herunterziehen und Kreuz. Er bleibt beim Scrollen stehen. */
+/* Kopf des Blatts: Griff (Zeichen, dass man das Blatt herunterziehen kann) und Kreuz. Er bleibt beim Scrollen stehen. */
 .blatt-kopf {
   position: sticky;
   top: -8px; /* hebt den Innenabstand des Blatts oben auf */
@@ -509,8 +525,6 @@ a {
   margin: -8px -22px 0;
   padding: 12px 22px 14px;
   background: var(--blatt);
-  touch-action: none;
-  cursor: grab;
 }
 .blatt-kopf.mit-kreuz {
   min-height: 52px;
@@ -526,6 +540,12 @@ a {
   position: absolute;
   top: 6px;
   right: 10px;
+}
+/* Gezogen wird nur mit dem Finger, mit der Maus gäbe es nichts zu greifen */
+@media (hover: hover) and (pointer: fine) {
+  .blatt-griff {
+    visibility: hidden;
+  }
 }
 .blatt-ueber {
   margin: 0;
@@ -2952,9 +2972,6 @@ body.ohne-reiter #inhalt {
     visibility: hidden;
     height: 0;
   }
-  .blatt-kopf {
-    cursor: auto;
-  }
 }
 
 /* ---------- Köpfe der Seiten ---------- */
@@ -4104,6 +4121,69 @@ a.themen-eintrag:hover {
   .runde-body > .optionen:not(.klaviatur) .option.mit-bild {
     min-height: 0;
   }
+
+  /* Zu wenig Platz: passeEin (js/runde.js) setzt die Stufen nur, wenn die Seite sonst rollen würde */
+  .runde.eng .runde-titel,
+  .runde.eng .frage {
+    margin-bottom: 8px;
+  }
+  .runde.eng .frage-hinweis {
+    margin: -4px 0 8px;
+    line-height: 1.35;
+  }
+  .runde.eng .anhoeren {
+    margin-bottom: 8px;
+  }
+  .runde.eng .runde-body {
+    padding-bottom: 8px;
+  }
+  .runde.eng .runde-body > .noten-karte {
+    padding-block: 8px;
+  }
+  .runde.eng .runde-body > .optionen {
+    gap: 8px;
+    padding-top: 8px;
+  }
+  .runde.eng .runde-body > .optionen:not(.klaviatur) .option:not(.mit-bild) {
+    min-height: 48px;
+    padding-block: 5px;
+  }
+  .runde.eng .runde-fuss {
+    gap: 8px;
+    margin-top: 6px;
+    padding-top: 10px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    line-height: 1.4;
+  }
+  /* Ab hier ist die Aufgabe beantwortet: Was man nur zum Lösen brauchte, fällt weg */
+  .runde.enger .runde-titel,
+  .runde.enger .aufgabe-art,
+  .runde.enger .frage-hinweis,
+  .runde.enger .tipp-status,
+  .runde.enger .tipp-flaeche {
+    display: none;
+  }
+  .runde.enger .frage {
+    font-size: 1.1rem;
+  }
+  .runde.enger .runde-body > .optionen:not(.klaviatur) .option:not(.mit-bild) {
+    min-height: 38px;
+    font-size: 1.05rem;
+  }
+  .runde.enger .runde-body > .optionen.klaviatur {
+    height: 150px;
+  }
+  .runde.enger .runde-body > .noten-karte .noten-huelle {
+    width: 84%;
+  }
+  .runde.engst .optionen.beantwortet .option:not(.richtig):not(.falsch):not(.loesung) {
+    display: none;
+  }
+}
+/* In einer Runde rollt die Seite nicht nach und lädt nicht neu, wenn man sie herunterzieht: Die Runde wäre weg */
+html:has(body.in-runde),
+body.in-runde {
+  overscroll-behavior-y: none;
 }
 .medaillon.jetzt:not(.gross) {
   box-shadow: 0 0 0 2px var(--blatt), 0 0 0 4px var(--gold);

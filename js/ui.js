@@ -66,8 +66,8 @@ export function hatTastatur() {
 }
 
 // Blatt von unten (Bottom Sheet). Schließen (Daniel, 15.12.2026: „einige Hilfefenster lassen sich schlecht wieder
-// schließen“): Das Kreuz oben rechts bleibt auch beim Scrollen stehen. Am Griff lässt sich das Blatt nach unten ziehen,
-// dazu wie bisher ein Tipp daneben und Escape. kreuz: false für Fragen, die schon einen Knopf „Abbrechen“ haben.
+// schließen“): Das Kreuz oben rechts bleibt auch beim Scrollen stehen. Mit dem Finger lässt sich das Blatt nach unten
+// ziehen, dazu wie bisher ein Tipp daneben und Escape. kreuz: false für Fragen, die schon einen Knopf „Abbrechen“ haben.
 export function blatt(inhalt, { beiSchliessen, kreuz = true } = {}) {
   const huelle = h('div', { class: 'blatt-huelle' });
   const flaeche = h('div', { class: 'blatt', role: 'dialog', 'aria-modal': 'true' });
@@ -88,7 +88,7 @@ export function blatt(inhalt, { beiSchliessen, kreuz = true } = {}) {
   document.addEventListener('keydown', taste);
   const zuKnopf = kreuz ? h('button', { class: 'icon-knopf blatt-zu', type: 'button', 'aria-label': 'Schließen', onclick: schliessen }, icon('schliessen')) : null;
   const kopf = h('div', { class: 'blatt-kopf' + (kreuz ? ' mit-kreuz' : '') }, h('div', { class: 'blatt-griff', 'aria-hidden': 'true' }), zuKnopf);
-  ziehbar(kopf, flaeche, schliessen);
+  ziehbar(huelle, flaeche, schliessen);
   flaeche.append(kopf, inhalt);
   huelle.appendChild(flaeche);
   document.body.appendChild(huelle);
@@ -98,31 +98,55 @@ export function blatt(inhalt, { beiSchliessen, kreuz = true } = {}) {
   return schliessen;
 }
 
-// Am Kopf des Blatts nach unten ziehen schließt es; ein kurzes Stück federt zurück
-function ziehbar(kopf, flaeche, schliessen) {
-  let ab = null;
+// Mit dem Finger nach unten ziehen schließt das Blatt; ein kurzes Stück federt zurück. Das geht überall, auch neben dem
+// Griff und knapp über dem Blatt (Daniel, 15.12.2026: „wenn man den Strich nicht ganz trifft, zieht man stattdessen die
+// Ansicht dahinter runter“). Langer Inhalt rollt wie gewohnt, gezogen wird erst, wenn er ganz oben steht.
+// Touch statt Pointer: Nur dort lässt sich während der Geste entscheiden, ob der Browser rollen darf.
+function ziehbar(huelle, flaeche, schliessen) {
+  let ab = null; // Höhe, an der der Finger aufgesetzt hat; null: diese Geste gehört dem Browser
   let weg = 0;
-  kopf.addEventListener('pointerdown', (e) => {
-    if (e.button || e.target.closest('button')) return;
-    ab = e.clientY;
-    weg = 0;
-    kopf.setPointerCapture(e.pointerId);
-    flaeche.style.transition = 'none';
-  });
-  kopf.addEventListener('pointermove', (e) => {
-    if (ab == null) return;
-    weg = Math.max(0, e.clientY - ab);
-    flaeche.style.transform = `translateY(${weg}px)`;
-  });
+  let zieht = false;
+  huelle.addEventListener(
+    'touchstart',
+    (e) => {
+      ab = e.touches.length === 1 ? e.touches[0].clientY : null;
+      weg = 0;
+      zieht = false;
+    },
+    { passive: true }
+  );
+  huelle.addEventListener(
+    'touchmove',
+    (e) => {
+      if (ab == null) return;
+      const dy = e.touches[0].clientY - ab;
+      if (!zieht) {
+        if (!dy) return;
+        const imInhalt = flaeche.contains(e.target) && !e.target.closest('.blatt-kopf');
+        const rollt = imInhalt && flaeche.scrollHeight > flaeche.clientHeight && (dy < 0 || flaeche.scrollTop > 0);
+        if (rollt || !e.cancelable) {
+          ab = null;
+          return;
+        }
+        zieht = true;
+        flaeche.style.transition = 'none';
+      }
+      e.preventDefault(); // sonst bewegt sich die Seite dahinter
+      weg = Math.max(0, dy);
+      flaeche.style.transform = `translateY(${weg}px)`;
+    },
+    { passive: false }
+  );
   const los = (e) => {
-    if (ab == null) return;
+    if (!zieht) return;
     ab = null;
+    zieht = false;
     flaeche.style.transition = '';
     flaeche.style.transform = '';
-    if (e.type === 'pointerup' && weg > 60) schliessen();
+    if (e.type === 'touchend' && weg > 60) schliessen();
   };
-  kopf.addEventListener('pointerup', los);
-  kopf.addEventListener('pointercancel', los);
+  huelle.addEventListener('touchend', los);
+  huelle.addEventListener('touchcancel', los);
 }
 
 export function bestaetigen(frage, jaText, neinText = 'Abbrechen') {

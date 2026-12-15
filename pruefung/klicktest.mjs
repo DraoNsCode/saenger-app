@@ -136,6 +136,13 @@ async function pruefeGeraet(browser, basis, geraet) {
     if (zuBreit) probleme.push(`${geraet.name}, ${wo}: Seite ist breiter als der Bildschirm (seitlich verschiebbar)`);
   }
 
+  // Eine Übungsseite passt am Handy auf den Bildschirm, ohne zu rollen (Daniel, 15.12.2026, passeEin in js/runde.js)
+  async function passtAufDenBildschirm(wann) {
+    if (geraet.name !== 'handy') return;
+    const zuHoch = await seite.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
+    if (zuHoch > 0) probleme.push(`${geraet.name}, ${wo}: Übungsseite rollt ${wann} (${zuHoch} Punkte zu hoch)`);
+  }
+
   async function geheZu(hash) {
     await seite.evaluate((h) => (location.hash = h), hash);
     await seite.waitForTimeout(150);
@@ -157,6 +164,7 @@ async function pruefeGeraet(browser, basis, geraet) {
       }
       const tipp = (await seite.locator('.runde-body .tipp-flaeche').count()) > 0;
       if (aufgabe === 1) await bild(`${name}-aufgabe`);
+      await passtAufDenBildschirm('bei der Aufgabe');
       if (!ganz) return;
       if (tipp) await seite.locator('.runde-body .knopf.haupt', { hasText: 'Start' }).click();
       else {
@@ -167,6 +175,7 @@ async function pruefeGeraet(browser, basis, geraet) {
       }
       await seite.waitForSelector('.runde-fuss:not([hidden]) .knopf.haupt', { timeout: tipp ? 60000 : 5000 });
       if (aufgabe === 1) await bild(`${name}-rueckmeldung`);
+      await passtAufDenBildschirm('nach der Antwort');
       // Tipp-Übungen dauern lange: dort reicht die erste Aufgabe, außer in gemischten Runden.
       if (tipp && !name.startsWith('mix')) return;
       await seite.locator('.runde-fuss .knopf.haupt').click();

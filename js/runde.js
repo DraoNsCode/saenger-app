@@ -246,6 +246,11 @@ function plane(uebungIds, stufe, paare) {
   return mischPlan(mitArt).map((p) => ({ u: UEBUNGEN[p.uebung], stufe: p.stufe }));
 }
 
+// Eine Aufgabe soll auf den Bildschirm passen, ohne dass die Seite rollt (Daniel, 15.12.2026). Passt sie nicht, rückt sie
+// stufenweise zusammen (css/app.css, „Zu wenig Platz“): zuerst kleinere Abstände, nach der Antwort auch ohne Hinweise und
+// zuletzt ohne die Antworten, um die es nicht mehr geht.
+const ENG = ['eng', 'enger', 'engst'];
+
 export function starteRunde(wurzel, opt) {
   // ausThemen, zurueckText, naechster: Runden aus dem Reiter „Themen“ (Baustein J, js/app.js)
   const { titel, themaId, stationId = null, uebungen, paare = null, stufe, zurueck, weiter, ausThemen = false, zurueckText = null, naechster = null } = opt;
@@ -295,7 +300,18 @@ export function starteRunde(wurzel, opt) {
     aufraeumen = null;
     if (fussTaste) document.removeEventListener('keydown', fussTaste);
     fussTaste = null;
+    window.removeEventListener('resize', passeEin);
+    seite.classList.remove(...ENG);
     stopAlles();
+  }
+
+  function passeEin() {
+    seite.classList.remove(...ENG);
+    const platz = parseFloat(getComputedStyle(seite).minHeight); // 100dvh in Pixeln, auch mit Bruchteilen
+    for (const stufeEng of fuss.hidden ? ENG.slice(0, 1) : ENG) {
+      if (seite.getBoundingClientRect().height <= platz + 0.1) return;
+      seite.classList.add(stufeEng);
+    }
   }
 
   function zeigeAufgabe() {
@@ -310,6 +326,8 @@ export function starteRunde(wurzel, opt) {
     // Tipp-Übungen würfeln ihren Rhythmus selbst, alle anderen werden ausgewogen gewählt
     const a = u.tippen ? u.neu(s, k) : waehleAufgabe(artVon(plan[i]), () => u.neu(s, k));
     aufraeumen = a.eigene ? a.eigene(body, fertig) : auswahl(body, a, fertig);
+    passeEin();
+    window.addEventListener('resize', passeEin);
     window.scrollTo({ top: 0 });
   }
 
@@ -329,6 +347,7 @@ export function starteRunde(wurzel, opt) {
       knopf
     );
     fuss.hidden = false;
+    passeEin();
     knopf.addEventListener('click', weiterZurNaechsten);
     fussTaste = (e) => {
       if (e.key === 'Enter') {
@@ -340,7 +359,7 @@ export function starteRunde(wurzel, opt) {
       if (fussTaste) document.addEventListener('keydown', fussTaste);
     }, 150);
     knopf.focus({ preventScroll: true });
-    // Die Leiste klebt unten über der Seite: so weit schieben, dass die letzte Antwort darüber steht.
+    // Passt es trotzdem nicht, klebt die Leiste unten über der Seite: so weit schieben, dass die letzte Antwort darüber steht.
     const letztes = body.lastElementChild;
     if (letztes) {
       const verdeckt = letztes.getBoundingClientRect().bottom - (window.innerHeight - fuss.offsetHeight) + 8;
