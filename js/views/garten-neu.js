@@ -1,5 +1,5 @@
-// Der neue Klostergarten (Neustart, GARTEN-NEUSTART.md). PROBE unter #/garten-neu, nicht verlinkt: #/weg zeigt ihn erst,
-// wenn Daniel zustimmt (GARTEN-NEUSTART.md, Abschnitt „Ablauf“). Vorschlag von Claude, 11.12.2026.
+// Der neue Klostergarten (Neustart, GARTEN-NEUSTART.md), Vorschlag von Claude ab 11.12.2026. Seit 15.12.2026 zeigt ihn
+// #/weg (Daniel: „Ja, umschalten“, ENTSCHEIDUNGEN.md „Garten: Neustart“); der alte Garten (garten.js) liegt unter #/garten-alt.
 // Ein durchgehendes gemaltes Bild (garten/neu/web/kachel-*.webp, aus garten/neu/plan/ausgabe.py). „voll“ ist eingebacken;
 // je Beet liegt darüber die Ebene „frisch“ (Station nicht geschafft) oder „jung“ (geschafft, aber noch nicht alle
 // freiwilligen). Stationen, Schilder und Knöpfe sind HTML über dem Bild wie im bisherigen Garten (js/views/garten.js):

@@ -122,6 +122,13 @@ async function pruefeGeraet(browser, basis, geraet) {
   // ganz = false: nur was auf dem Bildschirm zu sehen ist (etwa mit fester Leiste unten)
   async function bild(name, { ganz = true } = {}) {
     await seite.waitForTimeout(350); // Notenbild und Schriften fertig zeichnen lassen
+    // Garten (#/weg): nur der Bildschirm beim Öffnen, wenn die Bilder dort geladen sind. Eine ganze Seite von rund
+    // 7500 Punkten Höhe zeichnet Chromium nicht vollständig (Kacheln bleiben leer), feste Knöpfe stünden mitten im Bild.
+    if (await seite.$('.gn')) {
+      ganz = false;
+      await seite.waitForFunction(() => [...document.querySelectorAll('.gn img[loading="eager"]')].every((i) => i.complete), null, { timeout: 15000 });
+      await seite.waitForTimeout(300);
+    }
     nr++;
     await seite.screenshot({ path: path.join(ordner, `${String(nr).padStart(3, '0')}-${name}.png`), fullPage: ganz });
     bilder++;

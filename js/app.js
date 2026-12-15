@@ -100,16 +100,21 @@ function zeige() {
   switch (name) {
     case undefined:
     case 'weg':
-      // Der Garten ersetzt die Notenzeile (Phase 4, 07.12.2026). Die Notenzeile bleibt unter #/notenzeile erreichbar.
+      // Seit 15.12.2026 (Daniel, ENTSCHEIDUNGEN.md „Garten: Neustart“) zeigt #/weg den neuen Garten aus dem Lageplan
+      // (js/views/garten-neu.js). Der alte Garten bleibt unter #/garten-alt, die Notenzeile unter #/notenzeile erreichbar.
       seite('Garten', 'garten');
-      aufraeumen = zeigeGarten(inhalt);
+      aufraeumen = zeigeGartenNeu(inhalt);
       if (gesperrt) zeigeGesperrt(gesperrt);
       gesperrt = null;
       break;
     case 'garten-neu':
-      // PROBE des neuen Gartens (GARTEN-NEUSTART.md), nicht verlinkt, bis Daniel zustimmt (11.12.2026)
+      // Frühere Probe-Adresse des neuen Gartens (11. bis 15.12.2026)
+      location.replace('#/weg');
+      return;
+    case 'garten-alt':
+      // ABGELÖST: der Garten aus einzeln gemalten Bereichen (07. bis 15.12.2026), nur noch zum Vergleich, nicht verlinkt
       seite('Garten', 'garten');
-      aufraeumen = zeigeGartenNeu(inhalt);
+      aufraeumen = zeigeGarten(inhalt);
       break;
     case 'notenzeile':
       seite('Weg', 'garten');

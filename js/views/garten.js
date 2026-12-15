@@ -1,3 +1,5 @@
+// ABGELÖST: Seit 15.12.2026 zeigt #/weg den neuen Garten (js/views/garten-neu.js). Dieser Garten ist nur noch unter
+// #/garten-alt erreichbar; etappenBlatt und pflegeIn nutzt der neue Garten weiter.
 // Der Weg als Klostergarten (Baustein B, Phase 4). Vorschlag von Claude, 07.12.2026, nach den Regeln in ENTSCHEIDUNGEN.md:
 // Man beginnt unten und scrollt nach oben zur Kapelle (Fest und frei, 25.11.2026). Man sieht nur die nötigen Stationen,
 // sie liegen auf dem Weg (Ebene 1, Runden 1 und 2), Freiwilliges sieht man am Bewuchs der Beete. „Zu mir“ erscheint nur,
