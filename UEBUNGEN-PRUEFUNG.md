@@ -1,13 +1,15 @@
 # Prüfung der Übungen im Lernweg
 
 > Vorschlag von Claude, 15.12.2026. Erster Durchgang auf Daniels Auftrag („Prüfe und bewerte im ersten Durchgang selbst die Themen und die einzelnen Übungen und mache Verbesserungsvorschläge“). Nichts davon ist entschieden, am Code ist nichts geändert.
+>
+> Daniel will es danach grundsätzlicher angehen: erst die Themen, dann die Übungen neu (15.12.2026). Weiter geht es in [THEMEN-NEU.md](THEMEN-NEU.md). Diese Datei bleibt als Bestandsaufnahme der vorhandenen Übungen.
 
 Geprüft sind die 11 Etappen mit 38 nötigen und 50 freiwilligen Stationen, ohne die Abschlüsse. „Besser singen“ und „Chorlieder üben“ gehören nicht dazu.
 
 ## 1. Ergebnis
 
 1. **Knapp die Hälfte trägt.** 17 der 38 nötigen Stationen würde ich im Kern so lassen, 8 brauchen bessere Aufgaben, 7 einen anderen Ansatz. 4 sollten nur noch freiwillig sein, 2 gehören zusammengelegt.
-2. **Es wird zu viel angesehen und zu wenig gehört.** 27 der 38 nötigen Stationen löst man nur mit den Augen. Bei 8 hört man, bei 3 tippt man. Nach der Antwort erklingen die Noten oft, zum Lösen braucht man das Ohr aber nicht.
+2. **Man muss zu selten hinhören.** 27 der 38 nötigen Stationen kann man auch mit stumm geschaltetem Handy lösen: Man sieht Noten und tippt eine Antwort an. Nur bei 8 muss man etwas hören, bei 3 einen Rhythmus tippen. Beim Singen im Chor braucht man aber Auge und Ohr zusammen.
 3. **Das Wichtigste aus der Probe fehlt:** in den Noten mitlesen, während die Musik läuft, nach Pausen richtig einsetzen und hören, ob Klang und Noten übereinstimmen.
 4. **Dreimal dieselbe Höraufgabe:** „Ziffern hören“, „Intervalle hören“ und „Der Einsatzton“ fragen in der nötigen Station alle fast nur nach 1, 3 oder 5 (bei den Intervallen nach Terz, Quinte oder Oktave von der 1 aus).
 5. **Ein Teil passt nicht zu euren Liedern.** Synkopen und Triolen sind nötige Stationen, die viel häufigere punktierte Achtel mit Sechzehntel kommt in keiner Übung vor.
