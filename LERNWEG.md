@@ -61,7 +61,7 @@ Begründungen in Kürze:
 - Bei „Höher oder tiefer“ und „Schritt oder Sprung“ gehören kleine Abstände zum Kern. Eine Melodie bewegt sich meist in Schritten, und die Regel „von Linie zu Linie ist schon ein Sprung“ zeigt sich erst bei kleinen Sprüngen.
 - Bei „Im Schlag tippen“ übt man den Kern erst mit langen Noten: Der Schlag läuft weiter, auch wenn die Note länger klingt. Nur mit Vierteln tippt man einfach jede Note.
 - Bei „Auf welchem Schlag?“ und „Takt ergänzen“ gehören Pausen und der 3/4-Takt zum Kern. Beides steht in ihrer Erklärung und im Inhalt der Etappe.
-- Bei den Übungen zum Hören und Tippen ist die nötige Station eher leicht gewählt. Hören und Tippen im Takt sind für Ungeübte die größte Hürde, und bei den Tipp-Übungen müssen alle 4 Aufgaben stimmen.
+- Bei den Übungen zum Hören und Tippen ist die nötige Station eher leicht gewählt. Hören und Tippen im Takt sind für Ungeübte die größte Hürde, und bei den Tipp-Übungen müssen 3 von 4 Aufgaben stimmen (bis 15.12.2026 alle 4).
 - Zusammen decken die nötigen Stationen von Etappe 2 Grundschlag, Ganze, Halbe, Viertel, Pausen, 4/4- und 3/4-Takt ab.
 
 **Spätblüher:** Bei den vorhandenen Übungen braucht keine freiwillige Station Wissen aus einer späteren Etappe. Grenzfall sind die Hilfslinien: Sie stehen im Inhalt von Etappe 3, für die Übungen hier braucht man aber keine Notennamen, und die Erklärung der Übung beschreibt Hilfslinien schon. Der Mechanismus ist trotzdem eingebaut (`abThema` in `js/lernweg.js`) und durch einen Test abgesichert.
@@ -112,7 +112,7 @@ Vorschlag von Claude vom 26.11.2026. **Nicht entschieden.** Daniel war unterwegs
 | Mitzählen mit „und“ | ein Takt mit Vierteln, Halben und Achteln, 4/4 oder 3/4: Auf welche Zählzeit (1, 1 und, 2 …) fällt die farbige Note? | auch mit Achtelpausen und einzelnen Achteln |
 | Der Auftakt | eine Melodie mit Auftakt aus ganzen Schlägen: Auf welche Zählzeit fällt die erste Note? | auch Auftakte mit Achteln (etwa auf „4 und“) |
 | Achtel hören | ein 4/4-Takt erklingt, zwei Bilder zur Wahl | mit Achtelpausen, auch 3/4, drei ähnliche Bilder |
-| Achtel klopfen | ein 4/4-Takt mit Achteln tippen, mit Klick und Mitlese-Hilfe (Runde mit 4 Aufgaben, alle 4 nötig) | zwei Takte ohne Klick, mit Achtelpausen, auch 3/4 |
+| Achtel klopfen | ein 4/4-Takt mit Achteln tippen, mit Klick und Mitlese-Hilfe (Runde mit 4 Aufgaben, 3 nötig) | zwei Takte ohne Klick, mit Achtelpausen, auch 3/4 |
 | Abschluss | gemischt aus den nötigen Stationen | – |
 
 Begründungen in Kürze:
@@ -252,7 +252,7 @@ Begründungen in Kürze:
 So ist es derzeit umgesetzt. Die Grenze von 6 aus 8 hat Daniel bestätigt.
 
 - Eine Runde hat 8 Aufgaben, bei den Übungen zum Tippen 4.
-- Eine Runde gilt als geschafft ab 6 von 8 richtigen Aufgaben. Bei Runden mit 4 Aufgaben müssen alle 4 richtig sein (ENTSCHEIDUNGEN.md, 19.11.2026).
+- Eine Runde gilt als geschafft ab 6 von 8 richtigen Aufgaben. Bei Runden mit 4 Aufgaben reichen 3 (ENTSCHEIDUNGEN.md, 15.12.2026; vorher alle 4).
 - Eine Station ist geschafft, wenn eine Runde dort geschafft ist. Ist es eine nötige Station, öffnet sich die nächste nötige Station und die freiwilligen derselben Übung. Geschaffte Stationen bleiben offen.
 - Eine Etappe ist geschafft, wenn ihre nötigen Stationen geschafft sind. Für das Abzeichen „Etappe geschafft“ zählen nur die nötigen Stationen.
 - Im Reiter „Themen“ ist ein Thema frei, sobald seine Etappe geschafft ist, und Runden dort zählen wie auf dem Weg (seit 07.12.2026, Baustein J).

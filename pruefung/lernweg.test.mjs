@@ -46,19 +46,19 @@ test('Themen: eindeutige ids', () => {
   assert.equal(new Set(ids).size, ids.length);
 });
 
-// Entscheidungen vom 19.11.2026 (ENTSCHEIDUNGEN.md): Eine Runde gilt ab 6 von 8 richtigen als geschafft,
-// bei Runden mit 4 Aufgaben müssen alle 4 richtig sein.
-test('Runde: 6 von 8, bei 4 Aufgaben alle 4', () => {
+// Entscheidungen (ENTSCHEIDUNGEN.md): Eine Runde gilt ab 6 von 8 richtigen als geschafft (19.11.2026),
+// bei Runden mit 4 Aufgaben ab 3 (15.12.2026, vorher alle 4).
+test('Runde: 6 von 8, bei 4 Aufgaben 3', () => {
   assert.equal(noetigeRichtige(8), 6);
-  assert.equal(noetigeRichtige(4), 4);
+  assert.equal(noetigeRichtige(4), 3);
   const station = alleStationen()[0];
   const runde = { themaId: station.themaId, uebungId: station.uebung, stufe: station.stufe, stationId: station.id, gesamt: 8 };
 
   zuruecksetzen();
   assert.equal(ergebnisErfassen({ ...runde, richtig: 5 }).geschafft, false, '5 von 8 darf nicht reichen');
   assert.equal(ergebnisErfassen({ ...runde, richtig: 6 }).geschafft, true, '6 von 8 muss reichen');
-  assert.equal(ergebnisErfassen({ ...runde, gesamt: 4, richtig: 3 }).geschafft, false, '3 von 4 darf nicht reichen');
-  assert.equal(ergebnisErfassen({ ...runde, gesamt: 4, richtig: 4 }).geschafft, true, '4 von 4 muss reichen');
+  assert.equal(ergebnisErfassen({ ...runde, gesamt: 4, richtig: 2 }).geschafft, false, '2 von 4 darf nicht reichen');
+  assert.equal(ergebnisErfassen({ ...runde, gesamt: 4, richtig: 3 }).geschafft, true, '3 von 4 muss reichen');
   zuruecksetzen();
 });
 

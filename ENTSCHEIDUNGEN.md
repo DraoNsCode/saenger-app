@@ -51,7 +51,7 @@ Hier steht nur, was Daniel selbst festgelegt hat, jeweils mit Datum. Widersprech
 - Die Notennamen kommen erst einmal vor den Ziffern.
 - Die Abzeichen bleiben erst einmal so. Später kann das Thema Abzeichen ganz neu angegangen werden. (Abgelöst am 07.12.2026 durch die Gartenscheune, siehe „Selbstständig weiter“.)
 - Eine Runde gilt ab 6 von 8 richtigen Aufgaben als geschafft.
-- Bei Runden mit 4 Aufgaben (die Tipp-Übungen „Im Schlag tippen“ und „Rhythmus klopfen“) müssen alle 4 richtig sein. Für andere Rundenlängen ist nichts entschieden.
+- Bei Runden mit 4 Aufgaben (die Tipp-Übungen „Im Schlag tippen“ und „Rhythmus klopfen“) müssen alle 4 richtig sein. (Abgelöst am 15.12.2026: 3 von 4 reichen, siehe „Drei Korrekturen“.) Für andere Rundenlängen ist nichts entschieden.
 - Das Bild des Leitfadens als Notenzeile mit Notenköpfen als Stationen passt. (Am selben Tag abgelöst, siehe „Der Weg als Klostergarten“.)
 - Die App spricht die Sängerinnen und Sänger mit „du“ an.
 
@@ -371,7 +371,7 @@ Chorlieder anhören und Zettel-Lieder (28.11.2026, abends):
 - **Claudes Wahl (08.12.2026), Etappe 9 „die eigene Stimme im Satz hören“:** eine eigene Übung „Deine Stimme im Satz“ mit zwei freiwilligen Stationen. Ein kurzer vierstimmiger Satz (vier Akkorde, C-Dur oder a-Moll) erklingt zweimal, beim zweiten Mal singt die eigene Stimme bei einem Akkord einen Nachbarton. Gefragt ist, bei welchem. Zuerst klingt die eigene Stimme lauter (als Klavier), in der zweiten Station alle gleich laut. Die Stationen hängen an „Der Einsatzton“ (neues Feld `an` in `js/lernweg.js`): Eine nötige Station hätte ein neues Beet im gemalten Kreuzgang gebraucht. Die Lieder aus dem Chorliederbuch eignen sich dafür noch nicht (zu wenige übertragen, nur für Angemeldete im Netz).
 - **Claudes Wahl (08.12.2026), Etappe 6:** „Mit Coda“ (D.C. al Coda, D.S. al Coda) als freiwillige Station bei „Welche Reihenfolge?“. Coda kommt im Chorliederbuch vor (R 45). Wie bei Fine: Den Takt unter dem ersten Coda-Zeichen singt man noch, dann geht es zur Coda; nach D.C. oder D.S. wird nicht mehr wiederholt.
 - **Claudes Wahl (08.12.2026), nach der unabhängigen Bewertung** (BEWERTUNG.md; Stand je Punkt in NACHTARBEIT.md):
-  - Klopfen: Jeder zusätzliche Tipper macht die Aufgabe falsch (ein Prellen innerhalb von 0,1 s zählt nicht). 4 von 4 bleibt.
+  - Klopfen: Jeder zusätzliche Tipper macht die Aufgabe falsch (ein Prellen innerhalb von 0,1 s zählt nicht). 4 von 4 bleibt. (4 von 4 abgelöst am 15.12.2026: 3 von 4 reichen, siehe „Drei Korrekturen“.)
   - Selbst singen: „Getroffen“ und „Daneben“ erst nach „Lösung hören“. Beides zählt. Die Runde ist geschafft, wenn alle Aufgaben verglichen sind (statt ab 6 von 8).
   - Tenor: Auf „Leicht“ gehen die Noten nur bis zur Position über der ersten Hilfslinie (d'). Der Tonraum selbst bleibt c bis f'.
   - Aufgaben ausgewogen (js/auswahl.js). Im Abschluss kommt jede Station mindestens einmal vor, in „Schlag und Takt“ deshalb auch beide Tipp-Übungen.
@@ -464,3 +464,10 @@ Auftrag: „Stelle den Bereich Chorlieder üben fertig. Frage mich nicht nach me
 - **Umsetzung (Claudes Wahl, 12.12.2026, keine Entscheidung von Daniel):** A, als „garten2“: eine Wiese als Boden überall, derselbe Sandweg überall, die Bereiche unterscheiden sich durch Beete, Pflanzen, Dinge und Grenzen. Grenzen leicht geschwungen, mit Tor. Alle 19 Fenster neu gemalt. Einzelheiten: GARTEN-NEUSTART.md, „garten2“.
 - **Umschalten (Daniel, 15.12.2026):** Nach der fünften frischen Prüfung (8 von 15 Punkten erfüllt, 6 teilweise, 1 nicht erfüllt, keine schweren Befunde, für Sänger deutlich besser als der alte Garten) auf die Frage „Soll der Reiter „Garten“ jetzt den neuen Garten zeigen?“: „Ja, umschalten“. Seit 15.12.2026 zeigt `#/weg` den Garten aus dem Lageplan (`js/views/garten-neu.js`, Bilder in `garten/neu/web/`).
 - **Claudes Wahl dazu (15.12.2026):** Der alte Garten bleibt zum Vergleich unter `#/garten-alt` erreichbar, nicht verlinkt. Die frühere Probe-Adresse `#/garten-neu` führt zu `#/weg`. Die offenen Befunde der fünften Prüfung werden weiter behoben.
+
+## Drei Korrekturen: Knacken, 3 von 4, Hilfefenster (15.12.2026)
+
+- **3 von 4 reichen (Daniel, 15.12.2026):** „Wenn ein Level 4 Aufgaben hat, sollen 3 richtige reichen, um zu bestehen.“ Das betrifft die Runden zum Tippen und Klopfen. Löst „alle 4 richtig“ (19.11.2026) ab. 6 von 8 bleibt.
+- **Claudes Wahl dazu:** Die Regel gilt ab jetzt. Wer früher 3 von 4 hatte, spielt die Station noch einmal.
+- **Knacken (Daniel, 15.12.2026):** „Wenn man einen Klang vorzeitig abbricht oder pausiert, gibt es meist ein knackendes Geräusch. Versuche, das zu lösen.“ **Claudes Wahl, Behebung** (`js/klang.js`): Die Töne endeten mitten in der Schwingung. Jetzt blendet „Stopp“ alles in etwa einer Zehntelsekunde aus, wie beim normalen Ende eines Orgeltons. Ein neuer Klang beginnt trotzdem sofort. Gemessen am PC: Die hohen Anteile beim Abbruch sind 45 bis 60 dB leiser und nicht stärker als im laufenden Klang. Ob es auf dem Handy wirklich weg ist, hört Daniel.
+- **Hilfefenster (Daniel, 15.12.2026):** „Außerdem lassen sich einige Hilfefenster schlecht wieder schließen.“ Ursache: Es gab keinen Knopf zum Schließen, nur den Tipp daneben. Auf einem kleinen Handy füllen 16 von 39 Erklärungen fast den ganzen Bildschirm, daneben blieb nur ein schmaler Streifen. **Claudes Wahl, Behebung** (`blatt` in `js/ui.js`): oben rechts ein Kreuz, das beim Scrollen stehen bleibt; am Griff lässt sich das Fenster nach unten ziehen; liegen zwei Fenster übereinander, schließt Escape nur das obere. Rückfragen mit „Abbrechen“ oder „Weiter üben“ haben kein Kreuz.

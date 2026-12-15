@@ -501,12 +501,31 @@ a {
 .blatt-huelle.zu .blatt {
   transform: translateY(100%);
 }
+/* Kopf des Blatts: Griff zum Herunterziehen und Kreuz. Er bleibt beim Scrollen stehen. */
+.blatt-kopf {
+  position: sticky;
+  top: -8px; /* hebt den Innenabstand des Blatts oben auf */
+  z-index: 1;
+  margin: -8px -22px 0;
+  padding: 12px 22px 14px;
+  background: var(--blatt);
+  touch-action: none;
+  cursor: grab;
+}
+.blatt-kopf.mit-kreuz {
+  min-height: 52px;
+}
 .blatt-griff {
   width: 42px;
   height: 5px;
-  margin: 4px auto 14px;
+  margin: 0 auto;
   border-radius: 3px;
   background: var(--linie);
+}
+.blatt-zu {
+  position: absolute;
+  top: 6px;
+  right: 10px;
 }
 .blatt-ueber {
   margin: 0;
@@ -2932,7 +2951,9 @@ body.ohne-reiter #inhalt {
   .blatt-griff {
     visibility: hidden;
     height: 0;
-    margin-bottom: 10px;
+  }
+  .blatt-kopf {
+    cursor: auto;
   }
 }
 

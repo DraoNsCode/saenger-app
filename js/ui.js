@@ -65,30 +65,64 @@ export function hatTastatur() {
   return typeof matchMedia === 'function' && matchMedia('(hover: hover) and (pointer: fine)').matches;
 }
 
-// Blatt von unten (Bottom Sheet)
-export function blatt(inhalt, { beiSchliessen } = {}) {
+// Blatt von unten (Bottom Sheet). Schließen (Daniel, 15.12.2026: „einige Hilfefenster lassen sich schlecht wieder
+// schließen“): Das Kreuz oben rechts bleibt auch beim Scrollen stehen. Am Griff lässt sich das Blatt nach unten ziehen,
+// dazu wie bisher ein Tipp daneben und Escape. kreuz: false für Fragen, die schon einen Knopf „Abbrechen“ haben.
+export function blatt(inhalt, { beiSchliessen, kreuz = true } = {}) {
   const huelle = h('div', { class: 'blatt-huelle' });
   const flaeche = h('div', { class: 'blatt', role: 'dialog', 'aria-modal': 'true' });
   const schliessen = () => {
+    if (huelle.classList.contains('zu')) return;
     huelle.classList.add('zu');
     setTimeout(() => huelle.remove(), 180);
     document.removeEventListener('keydown', taste);
     if (beiSchliessen) beiSchliessen();
   };
   const taste = (e) => {
-    if (e.key === 'Escape') schliessen();
+    // Liegen zwei Blätter übereinander, schließt Escape nur das obere
+    if (e.key === 'Escape' && huelle === [...document.querySelectorAll('.blatt-huelle:not(.zu)')].at(-1)) schliessen();
   };
   huelle.addEventListener('click', (e) => {
     if (e.target === huelle) schliessen();
   });
   document.addEventListener('keydown', taste);
-  flaeche.append(h('div', { class: 'blatt-griff', 'aria-hidden': 'true' }), inhalt);
+  const zuKnopf = kreuz ? h('button', { class: 'icon-knopf blatt-zu', type: 'button', 'aria-label': 'Schließen', onclick: schliessen }, icon('schliessen')) : null;
+  const kopf = h('div', { class: 'blatt-kopf' + (kreuz ? ' mit-kreuz' : '') }, h('div', { class: 'blatt-griff', 'aria-hidden': 'true' }), zuKnopf);
+  ziehbar(kopf, flaeche, schliessen);
+  flaeche.append(kopf, inhalt);
   huelle.appendChild(flaeche);
   document.body.appendChild(huelle);
   requestAnimationFrame(() => huelle.classList.add('auf'));
-  const erstes = flaeche.querySelector('button');
+  const erstes = inhalt.querySelector('button') || zuKnopf;
   if (erstes) setTimeout(() => erstes.focus({ preventScroll: true }), 50);
   return schliessen;
+}
+
+// Am Kopf des Blatts nach unten ziehen schließt es; ein kurzes Stück federt zurück
+function ziehbar(kopf, flaeche, schliessen) {
+  let ab = null;
+  let weg = 0;
+  kopf.addEventListener('pointerdown', (e) => {
+    if (e.button || e.target.closest('button')) return;
+    ab = e.clientY;
+    weg = 0;
+    kopf.setPointerCapture(e.pointerId);
+    flaeche.style.transition = 'none';
+  });
+  kopf.addEventListener('pointermove', (e) => {
+    if (ab == null) return;
+    weg = Math.max(0, e.clientY - ab);
+    flaeche.style.transform = `translateY(${weg}px)`;
+  });
+  const los = (e) => {
+    if (ab == null) return;
+    ab = null;
+    flaeche.style.transition = '';
+    flaeche.style.transform = '';
+    if (e.type === 'pointerup' && weg > 60) schliessen();
+  };
+  kopf.addEventListener('pointerup', los);
+  kopf.addEventListener('pointercancel', los);
 }
 
 export function bestaetigen(frage, jaText, neinText = 'Abbrechen') {
@@ -106,7 +140,7 @@ export function bestaetigen(frage, jaText, neinText = 'Abbrechen') {
           h('button', { class: 'knopf warnung', onclick: () => { entschieden = true; zu(); ok(true); } }, jaText)
         )
       ),
-      { beiSchliessen: () => !entschieden && ok(false) }
+      { beiSchliessen: () => !entschieden && ok(false), kreuz: false }
     );
   });
 }

@@ -208,10 +208,10 @@ export const THEMEN = [
 export const STUFEN = ['leicht', 'mittel', 'schwer'];
 export const STUFEN_NAME = { leicht: 'Leicht', mittel: 'Mittel', schwer: 'Schwer', gemischt: 'Gemischt' };
 
-// Wie viele richtige Aufgaben eine Runde braucht (ENTSCHEIDUNGEN.md, 19.11.2026):
-// 6 von 8; bei Runden mit 4 Aufgaben (Tipp-Übungen) alle 4.
+// Wie viele richtige Aufgaben eine Runde braucht (ENTSCHEIDUNGEN.md, 19.11.2026 und 15.12.2026):
+// 6 von 8; bei Runden mit 4 Aufgaben (Tipp-Übungen) 3, bis 15.12.2026 alle 4.
 // Andere Rundenlängen gibt es nicht. Für sie ist nichts entschieden, deshalb hier ein Fehler statt einer Annahme.
-const NOETIG = { 8: 6, 4: 4 };
+const NOETIG = { 8: 6, 4: 3 };
 
 export function noetigeRichtige(gesamt) {
   if (!(gesamt in NOETIG)) throw new Error(`Für Runden mit ${gesamt} Aufgaben ist nicht festgelegt, wie viele richtig sein müssen.`);

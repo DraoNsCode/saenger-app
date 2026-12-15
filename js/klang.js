@@ -2,7 +2,8 @@
 // Alles wird mit der Web-Audio-Schnittstelle erzeugt, ohne Klangdateien.
 
 let ctx = null;
-let ausgang = null;
+let ausgang = null; // Lautstärke der ganzen App
+let gruppe = null; // alles, was gerade klingt oder geplant ist (siehe stopAlles)
 let lautstaerke = 0.8;
 const laufend = new Set();
 
@@ -70,6 +71,7 @@ function abschalten() {
   const alt = ctx;
   ctx = null;
   ausgang = null;
+  gruppe = null;
   freigeschaltet = false;
   clearTimeout(ruheZeitgeber);
   laufend.clear();
@@ -100,6 +102,7 @@ export function audio() {
     ausgang.gain.value = lautstaerke;
     ausgang.connect(komp);
     komp.connect(ctx.destination);
+    neueGruppe();
   }
   // „interrupted“ gibt es unter iOS nach Anrufen oder App-Wechsel
   if (ctx.state !== 'running' && ctx.state !== 'closed') ctx.resume().catch(() => {});
@@ -129,15 +132,37 @@ function merke(quelle) {
   };
 }
 
+function neueGruppe() {
+  gruppe = ctx.createGain();
+  gruppe.connect(ausgang);
+}
+
+// Blendet einen Regler in einer Zehntelsekunde aus und liefert die Audio-Zeit, ab der nichts mehr zu hören ist.
+// Die 10 ms Vorlauf: Beginnt das Ausblenden in der Vergangenheit, springt der Klang doch wieder.
+const VORLAUF = 0.01;
+const ABKLINGEN = 0.02; // wie beim normalen Ende eines Orgeltons
+export function ausblenden(regler) {
+  // Die Uhr des Reglers, nicht ctx: Nach einem Anruf kann der Klang schon neu aufgesetzt sein (freischalten)
+  const start = regler.context.currentTime + VORLAUF;
+  regler.gain.setTargetAtTime(0, start, ABKLINGEN);
+  setTimeout(() => regler.disconnect(), 400);
+  return start + ABKLINGEN * 7;
+}
+
+// Alles anhalten. Ein Ton, der mitten in der Schwingung endet, knackt (Daniel, 15.12.2026). Deshalb wird die ganze
+// Gruppe kurz ausgeblendet, erst danach enden die Töne. Was gleich danach beginnt, läuft über eine neue Gruppe und
+// klingt sofort in voller Stärke. Die Töne bleiben in „laufend“, bis sie wirklich zu Ende sind (merke()).
 export function stopAlles() {
+  if (!ctx || !laufend.size) return;
+  const ende = ausblenden(gruppe);
+  neueGruppe();
   for (const q of laufend) {
     try {
-      q.stop(0);
+      q.stop(ende);
     } catch (e) {
       /* schon beendet */
     }
   }
-  laufend.clear();
 }
 
 const TEILTOENE = {
@@ -150,7 +175,7 @@ export function kanal(wert = 1) {
   const c = audio();
   const g = c.createGain();
   g.gain.value = wert;
-  g.connect(ausgang);
+  g.connect(gruppe);
   return g;
 }
 
@@ -159,7 +184,7 @@ export function ton(m, start, dauer, { art = 'klavier', staerke = 0.55, ziel = n
   const c = audio();
   const f = 440 * 2 ** ((m - 69) / 12);
   const huelle = c.createGain();
-  huelle.connect(ziel || ausgang);
+  huelle.connect(ziel || gruppe);
   const spitze = staerke * 0.3;
   const anschlag = art === 'orgel' ? 0.012 : 0.004;
   huelle.gain.setValueAtTime(0, start);
@@ -202,7 +227,7 @@ export function klick(t, betont = false) {
   g.gain.linearRampToValueAtTime(betont ? 0.45 : 0.28, t + 0.002);
   g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
   o.connect(g);
-  g.connect(ausgang);
+  g.connect(gruppe);
   o.start(t);
   o.stop(t + 0.07);
   merke(o);
@@ -250,7 +275,7 @@ function leiserKlick(t) {
   g.gain.linearRampToValueAtTime(0.1, t + 0.002);
   g.gain.exponentialRampToValueAtTime(0.0001, t + 0.04);
   o.connect(g);
-  g.connect(ausgang);
+  g.connect(gruppe);
   o.start(t);
   o.stop(t + 0.05);
   merke(o);
