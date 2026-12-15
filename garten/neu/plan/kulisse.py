@@ -64,6 +64,31 @@ def gras_fuellen(a, maske, r=5):
     return cv2.GaussianBlur(grob, (0, 0), 2) * maske[..., None] + grob * (1 - maske[..., None]) + tex
 
 
+RASEN = [(875, 6055), (700, 6160), (875, 16555)]   # saubere Rasenstücke 140 x 140 (gesucht: über 97 % Rasenfarbe)
+RASEN_GROSS = (700, 6160, 244)                     # das einzige saubere große Stück (Laubengang rechts)
+
+
+def rasen_klon(a, maske):
+    """Größere Stellen mit echter gemalter Rasenstruktur füllen (Poisson-Klonen, cv2.seamlessClone): die Struktur kommt
+    von einem sauberen Rasenstück, die Farbe passt sich am Rand der Stelle an. Glätten allein ergab verwaschene Flecken."""
+    if not maske.any(): return a
+    p = 6
+    out = cv2.copyMakeBorder(np.clip(a, 0, 255).astype(np.uint8), p, p, p, p, cv2.BORDER_REFLECT)
+    m = np.pad(ndimage.binary_dilation(maske, iterations=2), p)
+    lab, n = ndimage.label(m)
+    for i, sl in enumerate(ndimage.find_objects(lab)):
+        h, w = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+        rx, ry, k = (*RASEN[i % len(RASEN)], 140) if max(h, w) <= 140 else RASEN_GROSS
+        t = G[ry:ry + k, rx:rx + k]           # größer als das Stück: gespiegelt anfügen (sichtbare Naht, selten)
+        t = np.concatenate([t, t[::-1]] * (h // (2 * k) + 1))[:h] if h > k else t[:h]
+        t = np.concatenate([t, t[:, ::-1]] * (w // (2 * k) + 1), axis=1)[:, :w] if w > k else t[:, :w]
+        src = out.copy(); src[sl] = np.clip(t, 0, 255).astype(np.uint8)
+        mm = ((lab == i + 1) * 255).astype(np.uint8)
+        mitte = (sl[1].start + w // 2, sl[0].start + h // 2)
+        out = cv2.seamlessClone(src, out, mm, mitte, cv2.NORMAL_CLONE)
+    return out[p:-p, p:-p].astype(np.float32)
+
+
 def licht(maske, wölbung, hoehe=None):
     """Helligkeit 0..1 einer gewölbten Form: Normale aus der Höhenkarte, Licht von links oben."""
     if hoehe is None:
@@ -177,7 +202,7 @@ def rabatte(name, x0, y0, x1, y1, polygone, schutz=None, wölbung=16):
     setzen(name, x0, y0, x1, y1, a, geaendert)
 
 
-def hecke(name, x0, y0, x1, y1, stuecke, entfernen, wölbung=24):
+def hecke(name, x0, y0, x1, y1, stuecke, entfernen, wölbung=24, fuellen=None):
     """Buchshecken als Bänder (links, rechts, oben, unten im Ausschnitt) mit welliger Oberkante und runden Enden;
     'entfernen': was außerhalb der Hecken verschwinden soll (Pfosten, hängende Trauben)."""
     a = NEU[y0:y1, x0:x1].copy(); h, w = a.shape[:2]
@@ -193,7 +218,7 @@ def hecke(name, x0, y0, x1, y1, stuecke, entfernen, wölbung=24):
                 s &= ~(((X - cx) * richtung < 0) & (((X - cx) / hh) ** 2 + ((Y - (oben + hh)) / hh) ** 2 > 1))
         m |= s
     weg = ndimage.binary_dilation(entfernen & ~m, iterations=2)
-    a = gras_fuellen(a, weg, r=4)
+    a = gras_fuellen(a, weg, r=4) if fuellen is None else fuellen(a, weg)
     a, g = malen(a, m, wölbung, schatten=0.4)
     setzen(name, x0, y0, x1, y1, a, g | weg)
 
@@ -217,11 +242,12 @@ def trauben(a):
     return ndimage.binary_dilation(ndimage.binary_opening(t, iterations=1), iterations=2)
 
 
-def krone(name, x0, y0, x1, y1):
+def krone(name, x0, y0, x1, y1, schutz=None, verbinden=0, rand=2, gross=1.25):
     """Obstbaum: die Blüten werden eine getupfte Blätterkrone (Hülle der Blüten), Stamm und untere Äste bleiben."""
     a = NEU[y0:y1, x0:x1].copy(); v = a.astype(int); hsv = hsv_von(a); S, V = hsv[..., 1], hsv[..., 2]
     bl = ((V > 185) & (S < 75)) | ((v[..., 0] > v[..., 1] + 25) & (v[..., 2] > v[..., 1]) & (V > 150))
     bl = ndimage.binary_opening(bl, iterations=1)
+    if schutz is not None: bl &= ~schutz      # z. B. Blüten des Lernbaums daneben
     lab, n = ndimage.label(bl)
     gr = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
     hh = bl.shape[0]
@@ -236,12 +262,13 @@ def krone(name, x0, y0, x1, y1):
     # dazwischen bleiben Äste sichtbar wie bei den gemalten Bäumen
     Y, X = np.mgrid[0:hh, 0:bl.shape[1]]
     hoehe = np.zeros(bl.shape, np.float32)
-    lab2, n2 = ndimage.label(bl)
-    for (cy, cx), g2 in zip(ndimage.center_of_mass(bl, lab2, range(1, n2 + 1)), ndimage.sum(np.ones_like(lab2), lab2, range(1, n2 + 1))):
-        rr = 1.25 * np.sqrt(g2 / np.pi) + 4
+    blv = ndimage.binary_closing(bl, iterations=verbinden) if verbinden else bl   # nahe Blüten zu einer Krone
+    lab2, n2 = ndimage.label(blv)
+    for (cy, cx), g2 in zip(ndimage.center_of_mass(blv, lab2, range(1, n2 + 1)), ndimage.sum(np.ones_like(lab2), lab2, range(1, n2 + 1))):
+        rr = gross * np.sqrt(g2 / np.pi) + 4
         hoehe = np.maximum(hoehe, np.sqrt(np.clip(rr ** 2 - (X - cx) ** 2 - (Y - cy) ** 2, 0, None)).astype(np.float32))
     form = ndimage.binary_closing(hoehe > 0, iterations=3)
-    a = gras_fuellen(a, ndimage.binary_dilation(bl, iterations=2) & ~form, r=4)
+    a = gras_fuellen(a, ndimage.binary_dilation(bl, iterations=rand) & ~form, r=4)
     a, g = malen(a, form, 12, farben=LAUB, schatten=0.25, hoehe=hoehe, dichte=7, r=(2, 5), streu=0.16, licht_min=0.22)
     setzen(name, x0, y0, x1, y1, a, g | bl)
 
@@ -304,20 +331,90 @@ def rasen(name, x0, y0, x1, y1, kasten, rand=6):
     setzen(name, x0, y0, x1, y1, gras_fuellen(a, m, r=8), m)
 
 
-def block(name, x0, y0, x1, y1, kasten, alt, r=18):
-    """Rechteckiger Buchsblock mit runden Ecken im Kasten (absolut); was vom alten Ding im Kasten alt übrig bleibt,
-    wird aus der Umgebung gefüllt."""
+def block(name, x0, y0, x1, y1, kasten=None, alt=None, r=18, ecken=None, rand=10, hoch=0):
+    """Buchsblock mit runden Ecken: im Kasten (absolut) oder im Viereck ecken (vier Punkte, absolut, für schräge
+    Kästen). Was vom alten Ding im Kasten alt (absolut) oder rand Pixel um das Viereck und hoch Pixel darüber übrig
+    bleibt, wird Rasen."""
     a = NEU[y0:y1, x0:x1].copy(); h, w = a.shape[:2]
     form = np.zeros((h, w), np.uint8)
-    cv2.rectangle(form, (kasten[0] - x0 + r, kasten[1] - y0), (kasten[2] - x0 - r, kasten[3] - y0), 1, -1)
-    cv2.rectangle(form, (kasten[0] - x0, kasten[1] - y0 + r), (kasten[2] - x0, kasten[3] - y0 - r), 1, -1)
-    for cx, cy in ((kasten[0] + r, kasten[1] + r), (kasten[2] - r, kasten[1] + r), (kasten[0] + r, kasten[3] - r), (kasten[2] - r, kasten[3] - r)):
-        cv2.circle(form, (cx - x0, cy - y0), r, 1, -1)
-    form = form > 0
-    m = np.zeros((h, w), bool); m[alt[1] - y0:alt[3] - y0, alt[0] - x0:alt[2] - x0] = True
-    a = gras_fuellen(a, m & ~ndimage.binary_erosion(form, iterations=3), r=6)
+    if ecken is None:
+        cv2.rectangle(form, (kasten[0] - x0 + r, kasten[1] - y0), (kasten[2] - x0 - r, kasten[3] - y0), 1, -1)
+        cv2.rectangle(form, (kasten[0] - x0, kasten[1] - y0 + r), (kasten[2] - x0, kasten[3] - y0 - r), 1, -1)
+        for cx, cy in ((kasten[0] + r, kasten[1] + r), (kasten[2] - r, kasten[1] + r), (kasten[0] + r, kasten[3] - r), (kasten[2] - r, kasten[3] - r)):
+            cv2.circle(form, (cx - x0, cy - y0), r, 1, -1)
+        form = form > 0
+        m = np.zeros((h, w), bool); m[alt[1] - y0:alt[3] - y0, alt[0] - x0:alt[2] - x0] = True
+    else:
+        cv2.fillPoly(form, [np.array([(px - x0, py - y0) for px, py in ecken], np.int32)], 1)
+        scheibe = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
+        form = cv2.morphologyEx(form, cv2.MORPH_OPEN, scheibe) > 0
+        m = ndimage.binary_dilation(form, iterations=rand)
+        for d in range(1, hoch + 1, 4): m |= np.roll(form, -d, 0)
+    a = rasen_klon(a, m & ~ndimage.binary_erosion(form, iterations=3))
     a, g = malen(a, form, 20)
     setzen(name, x0, y0, x1, y1, a, g | m)
+
+
+def topf_finden(a, kasten):
+    """Topf im groben Kasten (im Ausschnitt) genau finden: Rand grau, rosa oder Terrakotta, dazu die Erde."""
+    x0, y0, x1, y1 = kasten; e = 14
+    t = a[max(0, y0 - e):y1 + e, max(0, x0 - e):x1 + e]; v = t.astype(int); hsv = hsv_von(t)
+    m = ((hsv[..., 1] < 75) & (hsv[..., 2] > 95)) | ((hsv[..., 0] <= 22) & (hsv[..., 1] > 70) & (hsv[..., 2] > 60)) \
+        | ((hsv[..., 2] < 115) & (v[..., 0] >= v[..., 1]))
+    m = ndimage.binary_opening(m, iterations=2)
+    lab, n = ndimage.label(m)
+    if n == 0: return kasten
+    gr = ndimage.sum(m, lab, range(1, n + 1)); sl = ndimage.find_objects(lab)[int(np.argmax(gr))]
+    ox, oy = max(0, x0 - e), max(0, y0 - e)
+    r = (sl[1].start + ox, sl[0].start + oy, sl[1].stop + ox, sl[0].stop + oy)
+    # Kräuter über dem Rand zerteilen ihn manchmal: dann gilt der grobe Kasten
+    if r[2] - r[0] < 0.7 * (x1 - x0) or r[3] - r[1] < 0.7 * (y1 - y0): return kasten
+    return r
+
+
+def fruechte_weg(name, x0, y0, x1, y1):
+    """Rote Früchte an Zierbäumen (vierte Prüfung: „Bäumchen mit roten Früchten“ wirkt wie ein fertiges Lernbeet)
+    werden Laub: kräftiges Rot aus der Umgebung füllen."""
+    a = NEU[y0:y1, x0:x1].copy(); v = a.astype(int)
+    m = (v[..., 0] > v[..., 1] + 60) & (v[..., 0] > v[..., 2] + 45) & (v[..., 0] > 110)
+    m = ndimage.binary_dilation(m, iterations=3)
+    setzen(name, x0, y0, x1, y1, cv2.inpaint(np.clip(a, 0, 255).astype(np.uint8), m.astype(np.uint8) * 255, 4, cv2.INPAINT_TELEA).astype(np.float32), m)
+
+
+def flicken(name, x0, y0, x1, y1, ellipsen):
+    """Dinge ohne Sinn (Wirbel im Rasen, lose Salatköpfe) werden Rasen: Ellipsen (Mitte, Halbachsen; absolut)."""
+    a = NEU[y0:y1, x0:x1].copy(); h, w = a.shape[:2]
+    m = np.zeros((h, w), np.uint8)
+    for cx, cy, rx, ry in ellipsen: cv2.ellipse(m, (cx - x0, cy - y0), (rx, ry), 0, 0, 360, 1, -1)
+    setzen(name, x0, y0, x1, y1, rasen_klon(a, m > 0), m > 0)
+
+
+def toepfe(name, x0, y0, x1, y1, toepfe_, kaesten):
+    """Zier-Töpfe (Kasten, Oberkante der Pflanze; absolut) bekommen eine Buchskugel, flache Zier-Kästen ein
+    Buchspolster. Was von den Kräutern darüber hinausragt, wird Rasen."""
+    a = NEU[y0:y1, x0:x1].copy(); h, w = a.shape[:2]
+    weg = np.zeros((h, w), bool); formen = []
+    for (kx0, ky0, kx1, ky1), oben in toepfe_:
+        tx0, ty0, tx1, ty1 = topf_finden(a, (kx0 - x0, ky0 - y0, kx1 - x0, ky1 - y0))
+        cx = (tx0 + tx1) // 2; rx = int((tx1 - tx0) * 0.43); ry = int(rx * 0.93)
+        cy = int(ty0 + 0.55 * (ty1 - ty0) - ry)
+        weg[oben - y0:ty0 + 2, tx0 - 22:tx1 + 22] = True
+        f = np.zeros((h, w), np.uint8); cv2.ellipse(f, (cx, cy), (rx, ry), 0, 0, 360, 1, -1); formen.append((f > 0, rx))
+    for (kx0, ky0, kx1, ky1), oben in kaesten:
+        tx0, ty0, tx1, ty1 = topf_finden(a, (kx0 - x0, ky0 - y0, kx1 - x0, ky1 - y0))
+        weg[oben - y0:ty0 + 8, tx0 - 6:tx1 + 6] = True
+        f = np.zeros((h, w), np.uint8); r = 12
+        k = (tx0 + 5, ty0 - 12, tx1 - 5, int(ty0 + 0.68 * (ty1 - ty0)))
+        cv2.rectangle(f, (k[0] + r, k[1]), (k[2] - r, k[3]), 1, -1); cv2.rectangle(f, (k[0], k[1] + r), (k[2], k[3] - r), 1, -1)
+        for qx, qy in ((k[0] + r, k[1] + r), (k[2] - r, k[1] + r), (k[0] + r, k[3] - r), (k[2] - r, k[3] - r)): cv2.circle(f, (qx, qy), r, 1, -1)
+        formen.append((f > 0, 12))
+    alle = np.zeros((h, w), bool)
+    for f, _ in formen: alle |= f
+    a = rasen_klon(a, weg & ~ndimage.binary_erosion(alle, iterations=4))
+    geaendert = weg.copy()
+    for f, wb in sorted(formen, key=lambda t: np.where(t[0])[0].mean()):      # von hinten nach vorn
+        a, g = malen(a, f, wb, schatten=0.3); geaendert |= g
+    setzen(name, x0, y0, x1, y1, a, geaendert)
 
 
 # --- Weinberg: Zier-Reben werden Buchshecken --------------------------------------------------------------------
@@ -355,9 +452,48 @@ fleck("kreuzgang-ring", 242, 5256, 286, 5299)                                   
 # Buchsblock in derselben Lage (Rasen allein wurde auf dieser Fläche ein verwaschener Fleck)
 block("hochbeet-schild", 640, 12740, 980, 12990, (708, 12800, 902, 12910), alt=(700, 12790, 935, 12924))
 
+# --- Gemüsegarten oben: Zierkästen mit Lauch und mit Radieschen/Salat (vierte Prüfung: wie fertige Lernbeete) werden
+# Buchsblöcke in derselben schrägen Lage
+block("gemuese-lauch", 0, 14610, 400, 14870, ecken=[(20, 14690), (336, 14668), (341, 14790), (25, 14822)], rand=12, hoch=30)
+block("gemuese-salat", 560, 14590, 1000, 14870, ecken=[(598, 14632), (952, 14692), (934, 14830), (583, 14765)], rand=12, hoch=14)
+
+# --- Kirschgarten: Zier-Kräuterkästen (silbrig, Salbei) und der Kasten mit violetten Blüten werden Buchsblöcke, die
+# Zierbäume verlieren ihre roten Früchte (vierte Prüfung). Die zwei halb von Bäumen verdeckten Kästen darunter bleiben.
+block("kirsch-silber", 0, 12550, 190, 12740, (-30, 12600, 145, 12712), alt=(0, 12570, 152, 12720))
+block("kirsch-salbei", 160, 12560, 300, 12740, (180, 12600, 278, 12712), alt=(172, 12585, 286, 12720))
+block("kirsch-violett", 800, 12590, 1024, 12770, (836, 12617, 1060, 12742), alt=(826, 12600, 1024, 12752))
+fruechte_weg("kirsch-baum", 790, 12260, 970, 12480)
+fruechte_weg("kirsch-zweig", 905, 12755, 1012, 12895)
+
+# --- Kapelle: Zier-Reben links am Hang (über den kahlen Lernreben des Weinbergs) werden zwei Buchshecken
+_a = NEU[1000:1320, 0:380]; _Y, _X = np.mgrid[0:320, 0:380]
+hecke("kapelle-reben", 0, 1000, 380, 1320, [(-10, 330, 40, 112), (-10, 330, 150, 232)],
+      (_X < 338) & (_Y > 30) & (_Y < 298), wölbung=20, fuellen=rasen_klon)
+
+# --- Obstwiese: die zwei blühenden Zierbäume links bekommen eine Blätterkrone; der blühende Lernbaum (nb-abschluss)
+# rechts daneben bleibt, damit er bei „voll“ als einziger blüht
+_Y, _X = np.mgrid[0:400, 0:345]
+krone("obstbaum-5", 0, 17030, 345, 17430, schutz=(_X > 284) & (_Y < 112), verbinden=4, rand=3, gross=1.0)
+krone("obstbaum-6", 20, 17360, 185, 17560)
+
+# --- Gemüsegarten: Wirbel im Rasen und zwei lose Salatköpfe auf der Wiese (vierte Prüfung, „Dinge ohne Sinn“)
+flicken("gemuese-wirbel", 760, 15440, 1024, 15770, [(915, 15600, 118, 124)])
+flicken("gemuese-salat-lose", 680, 16170, 950, 16390, [(764, 16252, 44, 41), (852, 16297, 52, 44)])
+# Gelbe Scheibe im Rasen des Kirschgartens (vierte Prüfung, Punkt 12)
+flicken("kirsch-scheibe", 690, 11010, 820, 11140, [(755, 11075, 22, 20)])
+
 # --- Kräutergarten: die zwei leeren Zier-Töpfe bekommen Kräuter (Kästen der grauen Töpfe aus dem Bild gemessen) ----
-topf_bepflanzen("topf-oben", (319, 13174, 412, 13236), (173, 13479, 271, 13545), oben=170)
-topf_bepflanzen("topf-unten", (184, 13779, 277, 13845), (303, 13683, 398, 13747), oben=74)   # darüber steht ein Topf
+# (vierte Prüfung: „rund 20 bepflanzte Töpfe und Kästen links vom Weg“ sehen wie fertige Lernbeete aus) → statt
+# Kräutern Buchskugeln in den Töpfen und Buchspolster in den flachen Kästen. Grobe Kästen aus dem Bild, genau per Farbe.
+toepfe("kraeuter-toepfe", 0, 13080, 470, 14470,
+       [((45, 13275, 140, 13338), 13165), ((175, 13277, 272, 13340), 13190), ((318, 13175, 412, 13235), 13160),
+        ((305, 13372, 402, 13437), 13265), ((47, 13477, 137, 13542), 13365), ((173, 13480, 270, 13543), 13405),
+        ((307, 13580, 395, 13638), 13460), ((55, 13678, 150, 13738), 13590), ((177, 13675, 265, 13735), 13580),
+        ((303, 13683, 397, 13745), 13670), ((183, 13780, 278, 13843), 13765), ((303, 13875, 400, 13940), 13795)],
+       [((55, 13980, 142, 14035), 13975), ((180, 13985, 270, 14043), 13980), ((298, 14075, 400, 14135), 14070),
+        ((48, 14180, 137, 14235), 14175), ((182, 14185, 270, 14237), 14180), ((313, 14182, 400, 14235), 14177),
+        ((183, 14290, 272, 14342), 14285), ((312, 14290, 400, 14345), 14285), ((43, 14385, 140, 14445), 14380),
+        ((175, 14388, 265, 14445), 14383)])
 
 # --- zurückschreiben ------------------------------------------------------------------------------------------------
 for x0, y0, x1, y1 in STELLEN: JETZT[y0:y1, x0:x1, :3] = np.clip(NEU[y0:y1, x0:x1], 0, 255).astype(np.uint8)
@@ -371,10 +507,21 @@ for st, zs in L.items():
         sich = f"roh/vor-nachbessern/kulisse-{st}-{zu}.png"
         if not g.any() and not os.path.exists(sich): continue
         if not os.path.exists(sich): shutil.copy(f"{plan}/zustand/{st}-{zu}.png", sich)
-        e = np.asarray(Image.open(sich).convert("RGBA")).copy()
-        frei = g & (e[..., 3] > 0)
-        if st in SCHUTZ: frei &= ~ndimage.binary_dilation(SCHUTZ[st](e), iterations=2)
-        weich = cv2.GaussianBlur(frei.astype(np.float32), (0, 0), 1.5)
-        e[..., 3] = (e[..., 3] * (1 - weich)).astype(np.uint8)
-        Image.fromarray(e, "RGBA").save(f"{plan}/zustand/{st}-{zu}.png")
+
+        def freistellen(quelle):
+            e = np.asarray(Image.open(quelle).convert("RGBA")).copy()
+            frei = g & (e[..., 3] > 0)
+            if st in SCHUTZ: frei &= ~ndimage.binary_dilation(SCHUTZ[st](e), iterations=2)
+            weich = cv2.GaussianBlur(frei.astype(np.float32), (0, 0), 1.5)
+            e[..., 3] = (e[..., 3] * (1 - weich)).astype(np.uint8)
+            return e, frei
+        # Fingerabdruck (15.12.2026): weicht die Ebene von dem ab, was kulisse.py zuletzt geschrieben hat, hat ein anderes
+        # Werkzeug sie neu gerechnet (weinberg.py, gehoelz.py). Dann ist sie der neue Ausgangspunkt, nicht die alte Sicherung.
+        jetzt_e = np.asarray(Image.open(f"{plan}/zustand/{st}-{zu}.png").convert("RGBA"))
+        aus = f"roh/vor-nachbessern/kulisse-aus-{st}-{zu}.png"
+        zuletzt = np.asarray(Image.open(aus).convert("RGBA")) if os.path.exists(aus) else freistellen(sich)[0]
+        if zuletzt.shape != jetzt_e.shape or not np.array_equal(zuletzt, jetzt_e):
+            shutil.copy(f"{plan}/zustand/{st}-{zu}.png", sich); print("Ebene", st, zu, "neu als Ausgangspunkt")
+        e, frei = freistellen(sich)
+        Image.fromarray(e, "RGBA").save(f"{plan}/zustand/{st}-{zu}.png"); Image.fromarray(e, "RGBA").save(aus)
         print("Ebene", st, zu, "frei", int(frei.sum()))

@@ -2069,6 +2069,19 @@ a {
   width: 100%;
   background: #8fae5f;
 }
+/* Unten läuft das Bild weich ins Papier aus, statt mit einer harten Kante zu enden (vierte Prüfung, 15.12.2026:
+   „die Brücke führt ins Leere“). Wie eine Vignette im Bilderbuch; der erste Stein liegt weit darüber. */
+.gn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 70px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(238, 240, 229, 0), var(--papier) 92%);
+}
 /* Auf Tablet und PC höchstens 512 Punkte breit (Bild 1024 Pixel: auf Retina 1:1 scharf statt 1,5-fach hochgezogen),
    so sieht man auch mehr vom Weg auf einmal (zweite frische Prüfung, 12.12.2026). 476 + 2 x 18 Rand = 512 */
 #inhalt > .seite.gn-seite {

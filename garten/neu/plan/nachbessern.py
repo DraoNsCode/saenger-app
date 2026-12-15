@@ -9,6 +9,22 @@
 #       und für Seerosen (frisch: kleine Blätter auf Wasser, mit wasser=1 als Umgebungsvariable statt Erde).
 #       Dichte Beete, deren Pflanzen sich berühren: teilen=<Abstand> trennt sie (Gemüse und Kräuter, 12.12.2026).
 #
+#   python nachbessern.py <plan> dichter <station> <abstand>
+#       Volles Beet dichter: Pflanzen des Beets werden in die größten freien Erdstellen kopiert, bis keine Lücke
+#       größer als <abstand> bleibt (vierte Prüfung, 15.12.2026: volle Gemüsebeete waren meist kahle Erde). Ändert
+#       gemalt.png in der Zone (Sicherung roh/vor-nachbessern/gemalt-vor-dichter-<station>.png, gerechnet wird von dort).
+#
+#   python nachbessern.py <plan> bluete <station> <farbe r,g,b> <abstand> [mitte r,g,b]
+#       Volle Kräuter blühen: kleine gemalte Blüten (fünf Blätter, Mitte, Schatten) auf den Pflanzen des vollen
+#       Bilds, höchstens alle <abstand> Bildpunkte (vierte Prüfung: voll zeigte nur Blätter, wirkte wie jung).
+#       Nur wo frisch und jung das Beet decken. Ändert gemalt.png (Sicherung gemalt-vor-bluete-<station>.png).
+#       Mit ziel=jung (Umgebungsvariable) blüht stattdessen die junge Ebene (Erdbeeren: jung blüht, voll trägt).
+#
+#   python nachbessern.py <plan> staude <station> <frisch-Faktor>
+#       Blühende Staude im Rasen (Teich-Iris): jung = voll ohne Blüten, frisch = dieselben Blätter verkleinert um
+#       ihren Fuß, im Rasen (Poisson-Klonen). Kein Holzring mehr, der bei voll fehlte (vierte Prüfung: Geister-Iris
+#       in jung, Rand verschwand).
+#
 # Jede Änderung legt die vorige Ebene unter roh/vor-nachbessern/ ab und schreibt roh/nachbessern-<station>.png
 # (frisch | jung | voll) zum Ansehen.
 import json, os, sys
@@ -273,3 +289,160 @@ if cmd == "rasen":
     print(st, "rasen", staerke, "Holz", int(holz.sum()))
 
 ansicht()
+
+if cmd == "dichter":
+    ab = int(sys.argv[4])
+    z = L[st]; x, y, w, h = z.get("frisch") or z.get("jung")
+    G = Image.open(f"{plan}/gemalt.png").convert("RGBA")
+    sich = f"roh/vor-nachbessern/gemalt-vor-dichter-{st}.png"
+    if not os.path.exists(sich): G.crop((x, y, x + w, y + h)).save(sich)
+    voll = np.asarray(Image.open(sich).convert("RGBA")).copy()
+    v = voll[..., :3].astype(int); r, g, b = v[..., 0], v[..., 1], v[..., 2]
+    erde = (r > g + 8) & (g > b) & (r > b + 20) & (v.max(-1) < 150)
+    lab, n = ndimage.label(ndimage.binary_closing(erde, iterations=4))
+    gr = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
+    innen = ndimage.binary_fill_holes(lab == np.argmax(gr) + 1)
+    pflanze = ndimage.binary_opening(innen & ~erde, iterations=1)
+    pflanze = ndimage.binary_fill_holes(ndimage.binary_closing(pflanze, iterations=2)) & innen
+    plab, pn = ndimage.label(pflanze)
+    stuecke = []
+    for i, sl in enumerate(ndimage.find_objects(plab)):
+        m = plab[sl] == i + 1
+        gruen = ((g[sl] > r[sl] + 5) & (g[sl] > b[sl] + 5))[m].mean()     # helle Erdkrümel sind keine Pflanzen
+        if 150 <= m.sum() <= 0.08 * innen.sum() and gruen >= 0.3: stuecke.append((sl, m))
+    deckt = ndimage.binary_erosion(np.asarray(lade("frisch"))[..., 3] > 200, iterations=3)
+    platz = ndimage.binary_erosion(innen & deckt, iterations=max(8, ab // 3))
+    belegt = ndimage.binary_dilation(pflanze, iterations=3)
+    rng = np.random.default_rng(sum(map(ord, st)))
+    out = voll.copy(); neu = 0
+    for _ in range(80):
+        d = ndimage.distance_transform_edt(~belegt) * platz
+        if d.max() < ab / 2: break                            # keine Lücke mehr breiter als ab
+        py, px = np.unravel_index(np.argmax(d), d.shape)
+        sl, m = stuecke[rng.integers(len(stuecke))]
+        sh, sw = m.shape; oy, ox = int(py - sh / 2), int(px - sw / 2)
+        ys, xs = np.where(m); ty, tx = ys + oy, xs + ox
+        ok = (ty >= 0) & (ty < h) & (tx >= 0) & (tx < w)
+        ys, xs, ty, tx = ys[ok], xs[ok], ty[ok], tx[ok]
+        ok = erde[ty, tx] & innen[ty, tx] & deckt[ty, tx]       # nur auf Erde: vorhandene Pflanzen bleiben vorn;
+                                                                # nur unter der frischen Ebene (sonst schaut es bei frisch hervor)
+        # Schatten nach rechts unten auf die Erde
+        sy, sx = np.clip(ty + 4, 0, h - 1), np.clip(tx + 3, 0, w - 1)
+        sch = erde[sy, sx] & innen[sy, sx] & deckt[sy, sx]
+        out[sy[sch], sx[sch], :3] = (out[sy[sch], sx[sch], :3] * 0.72).astype(np.uint8)
+        out[ty[ok], tx[ok], :3] = voll[sl[0].start + ys[ok], sl[1].start + xs[ok], :3]
+        mb = np.zeros((h, w), bool); mb[ty, tx] = True
+        belegt |= ndimage.binary_dilation(mb, iterations=3)
+        neu += 1
+    G.paste(Image.fromarray(out, "RGBA"), (x, y)); G.save(f"{plan}/gemalt.png")
+    print(st, "dichter", ab, "vorher", len(stuecke), "Pflanzen, dazu", neu)
+    ansicht()
+
+if cmd == "bluete":
+    import cv2
+    farbe = np.array([int(t) for t in sys.argv[4].split(",")], float); ab = int(sys.argv[5])
+    mitte_f = np.array([int(t) for t in sys.argv[6].split(",")], float) if len(sys.argv) > 6 else np.array([236, 196, 70.])
+    z = L[st]; x, y, w, h = z.get("frisch") or z.get("jung")
+    G = Image.open(f"{plan}/gemalt.png").convert("RGBA")
+    ziel_jung = os.environ.get("ziel") == "jung"
+    if ziel_jung:
+        sich = f"roh/vor-nachbessern/bluete-{st}-jung.png"
+        if not os.path.exists(sich): lade("jung").save(sich)
+        jl = np.asarray(Image.open(sich).convert("RGBA")).copy()
+        k_ = G.crop((x, y, x + w, y + h)); k_.alpha_composite(Image.fromarray(jl, "RGBA")); voll = np.asarray(k_).copy()
+        deckt = ndimage.binary_erosion(jl[..., 3] > 200, iterations=3)
+    else:
+        sich = f"roh/vor-nachbessern/gemalt-vor-bluete-{st}.png"
+        if not os.path.exists(sich): G.crop((x, y, x + w, y + h)).save(sich)
+        voll = np.asarray(Image.open(sich).convert("RGBA")).copy()
+        deckt = np.ones((h, w), bool)
+        for zu in ("frisch", "jung"):
+            if zu in z: deckt &= np.asarray(lade(zu))[..., 3] > 200
+        deckt = ndimage.binary_erosion(deckt, iterations=6)
+    v = voll[..., :3].astype(int); r, g, b = v[..., 0], v[..., 1], v[..., 2]
+    pflanze = (g > r + 10) & (g > b + 10) & deckt
+    pflanze = ndimage.binary_opening(pflanze, iterations=2)
+    # Blüten oben auf den Pflanzen: hellere Stellen bevorzugt, Abstand mindestens ab
+    hell = ndimage.gaussian_filter(np.where(pflanze, v.mean(-1), 0).astype(float), 3)
+    rng = np.random.default_rng(sum(map(ord, st)) + 1)
+    ys, xs = np.where(pflanze)
+    reihen = np.argsort(-(hell[ys, xs] + rng.uniform(0, 40, len(ys))))
+    orte = []
+    for k in reihen:
+        py, px = ys[k], xs[k]
+        if all((py - qy) ** 2 + (px - qx) ** 2 >= ab * ab for qy, qx in orte): orte.append((py, px))
+    bild = voll[..., :3].astype(np.float32).copy()
+    for py, px in sorted(orte):
+        rr = rng.uniform(3.2, 4.4)
+        cv2.circle(bild, (int(px) + 2, int(py) + 3), int(rr * 2), (bild[py, px] * 0.6).tolist(), -1, cv2.LINE_AA)   # Schatten
+        dreh = rng.uniform(0, 2 * np.pi)
+        for i in range(5):
+            wi = dreh + i * 2 * np.pi / 5
+            c = np.clip(farbe * rng.uniform(0.9, 1.06) + rng.normal(0, 5, 3), 0, 255)
+            cv2.ellipse(bild, (int(px + 1.25 * rr * np.cos(wi)), int(py + 1.25 * rr * np.sin(wi))),
+                        (int(rr), max(2, int(rr * 0.75))), float(np.degrees(wi)), 0, 360, c.tolist(), -1, cv2.LINE_AA)
+        cv2.circle(bild, (int(px), int(py)), max(2, int(rr * 0.6)), mitte_f.tolist(), -1, cv2.LINE_AA)
+    if ziel_jung:
+        out = jl.copy(); geaendert = np.abs(bild - voll[..., :3]).max(-1) > 3
+        out[geaendert, :3] = np.clip(bild[geaendert], 0, 255).astype(np.uint8)
+        Image.fromarray(out, "RGBA").save(f"{plan}/zustand/{st}-jung.png")
+    else:
+        out = voll.copy(); out[..., :3] = np.clip(bild, 0, 255).astype(np.uint8)
+        G.paste(Image.fromarray(out, "RGBA"), (x, y)); G.save(f"{plan}/gemalt.png")
+    print(st, "bluete", "jung" if ziel_jung else "voll", len(orte), "Blüten")
+    ansicht()
+
+if cmd == "staude":
+    import cv2
+    ff = float(sys.argv[4])
+    z = L[st]; x, y, w, h = z["frisch"]
+    for zu in ("frisch", "jung"): sichern(zu)
+    G = np.asarray(Image.open(f"{plan}/gemalt.png").convert("RGB"))
+    V = G[y:y + h, x:x + w].astype(np.float32)
+    hsv = cv2.cvtColor(G[y:y + h, x:x + w], cv2.COLOR_RGB2HSV).astype(int); Hh, Ss, Vv = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    blatt = (Hh >= 55) & (Hh <= 95) & (Ss > 60) & (Vv < 205)
+    bluete = ((Hh >= 18) & (Hh <= 34) & (Ss > 110) & (Vv > 150)) | ((Ss < 45) & (Vv > 205)) | ((Hh >= 100) & (Hh <= 175) & (Ss > 25) & (G[y:y + h, x:x + w, 2].astype(int) > G[y:y + h, x:x + w, 1].astype(int)))
+    m = ndimage.binary_closing(ndimage.binary_opening(blatt | bluete, iterations=1), iterations=5)
+    lab, n = ndimage.label(m); gr = ndimage.sum(m, lab, range(1, n + 1))
+    staude = ndimage.binary_fill_holes(lab == np.argmax(gr) + 1)
+    staude = ndimage.binary_fill_holes(ndimage.binary_closing(staude | ((blatt | bluete) & ndimage.binary_dilation(staude, iterations=25)), iterations=4))
+    bl = ndimage.binary_dilation(bluete & staude, iterations=3)
+    # jung: Blüten werden Blatt (Farbe des nächsten Blattpunkts, bleibt scharf) mit einer kleinen grünen Knospe
+    blatt_da = blatt & staude & ~bl
+    _, (iy, ix) = ndimage.distance_transform_edt(~blatt_da, return_indices=True)
+    jung = V.copy(); jung[bl] = V[iy[bl], ix[bl]]
+    blab, bn = ndimage.label(ndimage.binary_opening(bluete & staude, iterations=1))
+    for cy_, cx_ in ndimage.center_of_mass(bluete, blab, range(1, bn + 1)):
+        if np.isnan(cy_): continue
+        cv2.ellipse(jung, (int(cx_), int(cy_)), (3, 7), 0, 0, 360, (96, 150, 60), -1, cv2.LINE_AA)
+        cv2.ellipse(jung, (int(cx_) - 1, int(cy_) - 3), (1, 3), 0, 0, 360, (150, 196, 92), -1, cv2.LINE_AA)
+    # Rasen statt Staude (Poisson-Klonen eines sauberen Rasenstücks, wie kulisse.py)
+    # dazu der dunkle Hof (Schatten) der vollen Staude im Rasen, sonst färbt er die Füllung dunkel
+    Lk = cv2.cvtColor(G[y:y + h, x:x + w], cv2.COLOR_RGB2LAB)[..., 0].astype(float)
+    ring_ = ndimage.binary_dilation(staude, iterations=45) & ~ndimage.binary_dilation(staude, iterations=30)
+    hof = ndimage.binary_dilation(staude, iterations=30) & (Lk < np.median(Lk[ring_]) - 8)
+    lab_h, _ = ndimage.label(hof | staude); hof = (lab_h == lab_h[staude].max()) if staude.any() else hof
+    weg = ndimage.binary_dilation(staude | hof, iterations=6)
+    p_ = 6; out = cv2.copyMakeBorder(np.clip(V, 0, 255).astype(np.uint8), p_, p_, p_, p_, cv2.BORDER_REFLECT)
+    mm = np.pad(weg, p_); ys, xs = np.where(mm); y0_, y1_, x0_, x1_ = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    # Rasenquelle ohne grobe Bänder (Kapellenwiese, gesucht: wenig grobe, etwas feine Helligkeitsschwankung); die
+    # Quelle am Laubengang hat dunkle Bänder, die beim Klonen wie ein Schatten der Iris wirkten
+    t = G[1080:1080 + 180, 620:620 + 180].astype(np.float32)
+    t = np.concatenate([t, t[::-1]] * 2)[:y1_ - y0_]; t = np.concatenate([t, t[:, ::-1]] * 2, axis=1)[:, :x1_ - x0_]
+    src = out.copy(); src[y0_:y1_, x0_:x1_] = np.clip(t, 0, 255).astype(np.uint8)
+    grund = cv2.seamlessClone(src, out, (mm * 255).astype(np.uint8), ((x0_ + x1_) // 2, (y0_ + y1_) // 2), cv2.NORMAL_CLONE)[p_:-p_, p_:-p_].astype(np.float32)
+    ys, xs = np.where(staude); fy, fx = ys.max(), xs.mean()
+    y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    sp = jung[y0:y1, x0:x1]; sm = cv2.GaussianBlur(staude[y0:y1, x0:x1].astype(np.float32), (0, 0), 1)
+    sw, sh = max(2, int((x1 - x0) * ff)), max(2, int((y1 - y0) * ff))
+    sp = cv2.resize(sp, (sw, sh), interpolation=cv2.INTER_AREA); sm = cv2.resize(sm, (sw, sh), interpolation=cv2.INTER_AREA)[..., None]
+    ox, oy = int(fx - (fx - x0) * ff), int(fy - (fy - y0) * ff)
+    frisch = grund.copy()
+    frisch[oy:oy + sh, ox:ox + sw] = frisch[oy:oy + sh, ox:ox + sw] * (1 - sm) + sp * sm
+    alpha = (cv2.GaussianBlur(ndimage.binary_dilation(weg, iterations=3).astype(np.float32), (0, 0), 2.5) * 255).astype(np.uint8)
+    for zu, bild in (("frisch", frisch), ("jung", jung)):
+        e = np.zeros((h, w, 4), np.uint8); e[..., :3] = np.clip(bild, 0, 255).astype(np.uint8)
+        e[..., 3] = alpha if zu == "frisch" else (cv2.GaussianBlur(ndimage.binary_dilation(bl, iterations=3).astype(np.float32), (0, 0), 1.5) * 255).astype(np.uint8)
+        Image.fromarray(e, "RGBA").save(f"{plan}/zustand/{st}-{zu}.png")
+    print(st, "staude: Fläche", int(staude.sum()), "Blüten", int(bl.sum()))
+    ansicht()

@@ -68,8 +68,9 @@ for st in stationen:
     latte = np.zeros(H.shape, bool); latte[59:70, :] = True; latte[117:128, :] = True
     latte &= S < 140                                           # sichtbare helle Latte bleibt
     # Trauben: rote bis violette Trauben haben fast die Farbe der Stämme; sie sind aber breite Büschel, Stämme dünn
-    rot = (v[..., 0] > v[..., 1] + 25) & (V < 170) & ((H <= 13) | (H >= 140)) & band   # Trauben rot bis violett, Laub orange (H um 20)
-    rot[:68, :] = False; rot[128:, :] = False
+    band_t = band.copy(); band_t[140:178, :] = band[100, :][None, :]   # Spalten wie band, Zeilen bis 178 (tief hängende Trauben)
+    rot = (v[..., 0] > v[..., 1] + 25) & (V < 170) & ((H <= 13) | (H >= 140)) & band_t   # Trauben rot bis violett, Laub orange (H um 20)
+    rot[:68, :] = False; rot[178:, :] = False      # bis 178: auch tief hängende Trauben (vierte Prüfung: jung trug Trauben)
     # Stämme: das einzige Rotbraune unter der unteren Latte; ihre Spalten bleiben, alles andere Rote ist Traube
     unten = (v[..., 0] > v[..., 1] + 20) & (V < 170)
     spalte = ndimage.binary_dilation(unten[132:158].mean(0) > 0.5, iterations=4)
@@ -77,8 +78,19 @@ for st in stationen:
     traube = ndimage.binary_opening(traube, iterations=2)
     kreis = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))
     traube |= cv2.morphologyEx(ndimage.binary_closing(rot, iterations=2).astype(np.uint8), cv2.MORPH_OPEN, kreis) > 0
-    traube |= (v[..., 2] > v[..., 0]) & (v[..., 2] > v[..., 1]) & (V < 130) & band
-    traube = ndimage.binary_dilation(traube, iterations=4) & band
+    traube |= (v[..., 2] > v[..., 0]) & (v[..., 2] > v[..., 1]) & (V < 130) & band_t
+    # Dunkle Traubenbüschel, die in einer Stammspalte hängen (vierte Prüfung: rf-gruppen jung trug Trauben): Farbton
+    # rot bis violett (Stämme sind orangebraun, Farbton 14 bis 17); was bis zum Boden reicht (ab Zeile 163), ist Stamm
+    dunkel = ((H <= 11) | (H >= 140)) & (S > 90) & (V < 200) & (v[..., 0] > v[..., 1] + 25) & band_t
+    dunkel |= (((V < 80) & ((H <= 17) | (H >= 105))) | ((H >= 105) & (V < 130) & (S > 40))) & band_t   # fast schwarze
+    # und blauviolette Beeren (rechte Reihe)
+    dunkel = ndimage.binary_opening(ndimage.binary_closing(dunkel, iterations=2), iterations=1)
+    lab_d, n_d = ndimage.label(ndimage.binary_dilation(dunkel, structure=np.ones((17, 3), bool)))
+    unten_d = {int(i) for i in np.unique(lab_d[163:]) if i}
+    for i in range(1, n_d + 1):
+        t_ = (lab_d == i) & dunkel
+        if i not in unten_d and t_.sum() >= 25: traube |= t_
+    traube = ndimage.binary_dilation(traube, iterations=4) & band_t
     # Laub golden bis orange (Gras darüber ist gelbgrüner, Farbton ab 33); Stämme (rotbraun, dunkel) bleiben
     stamm = (H < 14) & (V < 130)
     laub = (S > 120) & (V > 90) & (H >= 8) & (H <= 29) & ~stamm & band & ~latte & ~traube

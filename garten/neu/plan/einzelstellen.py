@@ -2,12 +2,15 @@
 # zweiten frischen Prüfung). Jede Stelle rechnet von ihrer Sicherung in roh/vor-nachbessern/ aus und schreibt nur ihren
 # Ausschnitt zurück, also beliebig oft wiederholbar.
 #
-#   python einzelstellen.py <plan> [beeren] [keil] [bogen] [keimlinge]     (ohne Namen: alle)
+#   python einzelstellen.py <plan> [beeren] [keil] [ausgang] [bogen] [keimlinge]     (ohne Namen: alle)
 #
 #   beeren     Heidelbeeren: neun blaugraue Kugeln mit schwarzen Punkten („Bowlingkugeln“) werden grüne Büsche mit
 #              blauen Beeren. Die Büsche berühren sich über ihre Schatten, deshalb als Kreise gefunden (Hough).
 #   keil       Teichausgang: Der Weg lief vom letzten Trittstein unter einem Heckenkeil zum Heckenbogen. Der Keil wird
 #              Wiese (grobe Farbe aus der Umgebung, Feinstruktur aus einem Graspatch), dazu ein Sandweg zum Bogen.
+#   ausgang    Teichausgang (vierte Prüfung 15.12.2026: der Weg war im Heckenbogen etwa 30 % schmaler): Der Bogen
+#              samt Pfeilern wird waagerecht geweitet, die Öffnung von etwa 64 auf etwa 84 Bildpunkte (Wegbreite);
+#              zur Seite und nach oben und unten läuft die Dehnung weich aus. Nach keil.
 #   bogen      Kreuzgang: Im Torbogen, durch den der Weg führt, lag eine grüne Fläche über dunklem Boden. Jetzt läuft der
 #              Sandweg hindurch, dahinter im Licht, im Durchgang im Schatten.
 #   keimlinge  Schattengarten frisch (tn-vorzeichen): Keimlinge wie grüne Raupen werden die Zweiblatt-Keimlinge aus dem
@@ -19,7 +22,7 @@ from scipy import ndimage
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 plan = sys.argv[1]
-wahl = set(sys.argv[2:]) or {"beeren", "keil", "bogen", "keimlinge"}
+wahl = set(sys.argv[2:]) or {"beeren", "keil", "ausgang", "bogen", "keimlinge"}
 R = "roh/vor-nachbessern/"
 JETZT = np.asarray(Image.open(f"{plan}/gemalt.png").convert("RGBA")).copy()
 
@@ -86,6 +89,9 @@ def keil():
     bogen = ((X - 142) / 60.0) ** 2 + ((Y - 192) / 62.0) ** 2 <= 1
     bogen |= (Y >= 192) & (X >= 82) & (X <= 202)
     links = (X < 80) & (Y >= 147); rechts = (X >= 198) & (Y >= 99)
+    # nur die Hecke selbst ist fest, das Gras darüber wird mit überblendet (vierte Prüfung: gerade Kanten im Rasen)
+    dunkelgruen = ndimage.binary_dilation(hsv[..., 2] < 115, iterations=2)
+    links &= dunkelgruen; rechts &= dunkelgruen
     grau = (hsv[..., 1] < 45) & (hsv[..., 2] > 110)
     stein = ndimage.binary_dilation(ndimage.binary_fill_holes(ndimage.binary_opening(grau & (Y < 90), iterations=2)), iterations=1)
     fest = bogen | links | rechts | stein
@@ -97,7 +103,10 @@ def keil():
     gras = grob + hp[spiegel(Y, 70), spiegel(X, 260)]
     schatten = cv2.GaussianBlur((bogen | links | rechts).astype(np.float32), (0, 0), 7)
     gras *= (1 - 0.25 * schatten[..., None])
-    wk = cv2.GaussianBlur(ersetzen.astype(np.float32), (0, 0), 2.0); wk[ersetzen] = np.maximum(wk[ersetzen], 0.97); wk[fest] = 0
+    # nach außen weich auslaufen (16 Bildpunkte), innen voll: sonst bleibt am Rand des Trapezes eine gerade Kante
+    t_ = np.clip(ndimage.distance_transform_edt(~ersetzen) / 16.0, 0, 1)
+    wk = np.where(ersetzen, 1.0, 1 - t_ * t_ * (3 - 2 * t_)).astype(np.float32); wk[fest] = 0
+    wk = cv2.GaussianBlur(wk, (0, 0), 1.0); wk[fest] = 0
     b = a * (1 - wk[..., None]) + gras * wk[..., None]
     sb = np.where(stein.any(0), H - 1 - np.argmax(stein[::-1], axis=0), 0)
     weg = np.zeros((H, W), bool)
@@ -115,6 +124,27 @@ def keil():
     b *= (1 - 0.2 * ss[..., None])
     JETZT[Y0:Y0 + H, X0:X0 + W, :3] = np.clip(b, 0, 255).astype(np.uint8)
     print("keil", int(ersetzen.sum()), "Bildpunkte")
+
+
+def ausgang():
+    sicherung("gemalt-vor-ausgang.png", f"{plan}/gemalt.png")
+    G = np.asarray(Image.open(R + "gemalt-vor-ausgang.png").convert("RGBA")).copy()
+    if os.path.getmtime(R + "gemalt-vor-ausgang.png") < os.path.getmtime(R + "gemalt-vor-keil.png"): raise SystemExit("ausgang: Sicherung älter als keil")
+    G[8020:8240, 360:620] = JETZT[8020:8240, 360:620]          # Stand nach keil
+    X0, Y0, X1, Y1 = 300, 8080, 700, 8320
+    a = G[Y0:Y1, X0:X1, :3].astype(np.float32); H, W = a.shape[:2]
+    cx = 495 - X0; s = 84 / 64.0
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    def rampe(t): t = np.clip(t, 0, 1); return t * t * (3 - 2 * t)
+    y_ = yy + Y0
+    wy = rampe((y_ - 8095) / 60) * (1 - rampe((y_ - 8262) / 34))            # voll von 8155 bis 8262 (Pfeilerfuß)
+    dx = np.abs(xx - cx)
+    wx = 1 - rampe((dx - 70) / 110)                                         # voll bis 70 neben der Mitte, aus bei 180
+    k = (s - 1) * wy * wx
+    mx = (cx + (xx - cx) / (1 + k)).astype(np.float32)
+    b = cv2.remap(a, mx, yy, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    JETZT[Y0:Y1, X0:X1, :3] = np.clip(b, 0, 255).astype(np.uint8)
+    print("ausgang: Bogen geweitet um", round(s, 2))
 
 
 def bogen():
@@ -184,6 +214,6 @@ def keimlinge():
     print("keimlinge", len(zentren), "ersetzt")
 
 
-for name in ("beeren", "keil", "bogen", "keimlinge"):
+for name in ("beeren", "keil", "ausgang", "bogen", "keimlinge"):
     if name in wahl: globals()[name]()
 Image.fromarray(JETZT, "RGBA").save(f"{plan}/gemalt.png")

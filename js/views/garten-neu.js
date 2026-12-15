@@ -152,7 +152,23 @@ export function zeigeGartenNeu(wurzel) {
       );
     }
     weg.replaceChildren(bild);
-    requestAnimationFrame(() => { springeZuMir(false); knoepfe(); });
+    // Der Name am aktuellen Stein darf kein Bereichsschild und keinen Stein überdecken (vierte Prüfung: am Anfang
+    // überlappten Name und Schild). Gemessen an der fertigen Seite; sonst die nächste Lage, sonst wie gerechnet.
+    function nameFrei() {
+      const n = bild.querySelector('.gb-station-name');
+      if (!n) return;
+      const andere = [...bild.querySelectorAll('.gb-schild, .gb-station')].filter((e) => !e.contains(n)).map((e) => e.getBoundingClientRect());
+      const frei = () => { const r = n.getBoundingClientRect(); return andere.every((s) => r.right <= s.left || r.left >= s.right || r.bottom <= s.top || r.top >= s.bottom); };
+      if (frei()) return;
+      const vorher = n.className;
+      const rand = [...n.classList].filter((c) => c === 'links' || c === 'rechts');
+      for (const lage of [[], ['oben'], ['seite-l'], ['seite-r']]) {
+        n.className = ['gb-station-name', ...lage, ...(lage[0]?.startsWith('seite') ? [] : rand)].join(' ');
+        if (frei()) return;
+      }
+      n.className = vorher;
+    }
+    requestAnimationFrame(() => { nameFrei(); springeZuMir(false); knoepfe(); });
     window.addEventListener('scroll', knoepfe, { passive: true });
   }).catch(() => {
     if (aus) return;
