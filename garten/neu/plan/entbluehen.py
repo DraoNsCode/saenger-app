@@ -2,7 +2,7 @@
 # nur innerhalb der Zone der frischen Ebene. Ergebnis: dieselben Pflanzen, dieselbe Einfassung, keine Blüte.
 # Seit 12.12.2026 für Beete, bei denen die KI „jung“ nicht traf (Rosenbogen ohne Bogen, Ringe statt Rosen, Blätter wie Funkien).
 #   python entbluehen.py <plan> <station> <art> [weichzeichnen] [nähe zu Blättern]
-#   art: weiss | rot | gelb | gelb2 (gelb und orange, ohne Terrakotta) | lila | bunt (alles, was nicht grün und nicht dunkel ist)
+#   art: weiss | rot | beere (nur kräftiges Rot) | gelb | gelb2 (gelb und orange, ohne Terrakotta) | lila | bunt (alles, was nicht grün und nicht dunkel ist)
 # Bewährt: weiss 7 11 (Rosenbogen), sonst 9 41. Schreibt <plan>/zustand/<station>-jung.png und den Eintrag in lagen.json.
 # Mit der Umgebungsvariable QUELLE=jung wird statt des vollen Bilds die vorhandene junge Ebene bereinigt (Rittersporn).
 import json, os, sys
@@ -28,6 +28,7 @@ gruen = (g > r + 15) & (g > b + 15)
 nah = np.asarray(Image.fromarray((gruen * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(int(sys.argv[4]) if len(sys.argv) > 4 else 11))) > 0
 if art == "weiss": bl = (hell > 150) & (np.abs(r - b) < 55) & ~((g > r + 25) & (hell < 170))
 if art == "rot": bl = (r > g + 10) & (r > 110)
+if art == "beere": bl = (r > g + 70) & (r > b + 60) & (r > 120)   # nur kräftiges Rot (Erdbeeren), kein Holz
 if art == "lila": bl = (b > g + 15) & (r > g - 10)
 if art == "bunt": bl = (~gruen & (hell > 105)) | (r > g + 30)
 if art == "gelb2": bl = (r > 170) & (g > 120) & (r > b + 80)

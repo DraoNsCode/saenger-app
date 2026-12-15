@@ -5,7 +5,8 @@
 #   python zierde.py <plan>
 #
 # Rechnet immer von der Sicherung roh/vor-nachbessern/gemalt-vor-zierde.png aus (beim ersten Lauf angelegt) und schreibt
-# nur die eigenen Stellen ins Grundbild zurück, also beliebig oft wiederholbar, ohne spätere Änderungen anderswo zu löschen. Ansicht vorher | nachher je Stelle in roh/zierde-<name>.png.
+# nur die eigenen Stellen ins Grundbild zurück, also beliebig oft wiederholbar, ohne spätere Änderungen anderswo zu löschen.
+# Reihenfolge der Skripte: zierde.py, weinberg.py, kulisse.py (jedes rechnet von seiner eigenen Sicherung). Ansicht vorher | nachher je Stelle in roh/zierde-<name>.png.
 import os, sys, shutil
 import numpy as np, cv2
 from PIL import Image
@@ -96,9 +97,11 @@ def topfbluemchen(name, x0, y0, x1, y1):
     setzen(name, x0, y0, x1, y1, neu, bl, weich=0.7)
 
 
-reben("weinberg-unten-l", 0, 2660, 462, 2775)
-reben("weinberg-unten-r", 562, 2660, 1024, 2775)
-reben("weinberg-oben", 565, 2280, 1024, 2424)
+# Zier-Reben im Weinberg: seit 15.12.2026 Buchshecken (kulisse.py, nach der dritten frischen Prüfung: grüne Zier-Reben
+# sahen aus wie Lernreihen „jung“). Hier nicht mehr schreiben, sonst überdeckt ein neuer Lauf die Hecken.
+# reben("weinberg-unten-l", 0, 2660, 462, 2775)
+# reben("weinberg-unten-r", 562, 2660, 1024, 2775)
+# reben("weinberg-oben", 565, 2280, 1024, 2424)
 bluetenbusch("schatten-oben", 650, 3150, 920, 3345)
 bluetenbusch("schatten-unten", 650, 3700, 1024, 3920)
 topfbluemchen("kraeutertoepfe", 20, 13130, 430, 14480)

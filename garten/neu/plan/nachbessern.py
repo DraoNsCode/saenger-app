@@ -7,6 +7,7 @@
 #       Junge Pflanzen kleiner: jede grüne Pflanze der jungen Ebene (oder des vollen Bilds, quelle=voll) wird um ihre Mitte
 #       auf <faktor> verkleinert und auf den Boden der frischen Ebene gesetzt. Für junge Beete, die schon erntereif wirken,
 #       und für Seerosen (frisch: kleine Blätter auf Wasser, mit wasser=1 als Umgebungsvariable statt Erde).
+#       Dichte Beete, deren Pflanzen sich berühren: teilen=<Abstand> trennt sie (Gemüse und Kräuter, 12.12.2026).
 #
 # Jede Änderung legt die vorige Ebene unter roh/vor-nachbessern/ ab und schreibt roh/nachbessern-<station>.png
 # (frisch | jung | voll) zum Ansehen.
@@ -83,6 +84,16 @@ if cmd == "klein":
     pflanze = ndimage.binary_closing(pflanze, iterations=3)
     pflanze = ndimage.binary_fill_holes(pflanze)
     lab, n = ndimage.label(pflanze)
+    if os.environ.get("teilen"):
+        # Dichte Beete: Pflanzen berühren sich im vollen Bild. Je Pflanze eine Spitze des Abstands zum Rand,
+        # Fläche geteilt: jeder Punkt gehört zur nächsten Spitze (teilen=<Mindestabstand der Pflanzen in Bildpunkten>).
+        # Spitzen: hellste Stellen der geglätteten Pflanzenfläche (Köpfe und Büsche sind in der Mitte heller als am Rand)
+        k = int(os.environ["teilen"])
+        hell = ndimage.gaussian_filter(np.where(pflanze, s.mean(-1), 0).astype(float), k / 5)
+        spitzen = (hell == ndimage.maximum_filter(hell, size=k)) & pflanze & (hell > 0.5 * hell[pflanze].mean())
+        mk, n = ndimage.label(ndimage.binary_dilation(spitzen, iterations=1))
+        _, (iy, ix) = ndimage.distance_transform_edt(mk == 0, return_indices=True)
+        lab = np.where(pflanze, mk[iy, ix], 0)
     # Grund: frisch (Erde mit Keimlingen) oder Wasser (Pflanzen durch Wasser von daneben ersetzt)
     if wasser:
         import cv2
@@ -98,7 +109,7 @@ if cmd == "klein":
     gross = 0
     for i in range(1, n + 1):
         m = lab == i
-        if m.sum() < 60 or m.sum() > (0.4 if wasser else 0.08) * zone.sum(): continue
+        if m.sum() < 60 or m.sum() > (0.4 if wasser else 0.25 if os.environ.get("teilen") else 0.08) * zone.sum(): continue
         ys, xs = np.where(m); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
         cy, cx = (y0 + y1) / 2, (x0 + x1) / 2
         stueck = np.asarray(src_rgba).copy()[y0:y1, x0:x1]

@@ -2075,6 +2075,10 @@ a {
   max-width: 476px;
   margin-inline: auto;
 }
+/* Knöpfe nicht breiter als das Bild (dritte frische Prüfung, 12.12.2026: am PC war der Knopf breiter als der Garten) */
+.gn-leiste .garten-knoepfe {
+  max-width: 476px;
+}
 .gn-kachel,
 .gn-ebene {
   position: absolute;

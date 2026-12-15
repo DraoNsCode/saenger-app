@@ -21,6 +21,41 @@ G = np.asarray(Image.open(f"{plan}/gemalt.png").convert("RGB"))
 weg = np.array(P["weg"]); wb = P["wegbreite"]
 os.makedirs("roh/vor-nachbessern", exist_ok=True)
 
+# Voll angleichen (dritte frische Prüfung, 12.12.2026): bei rf-synkope war die linke Reihe im vollen Bild grün, also
+# jung = voll. Ihr grünes Laub bekommt Farbton, Sättigung und Helligkeit des goldenen Laubs der rechten Reihe.
+# Geht von der Sicherung aus und schreibt nur diesen Streifen, ein zweiter Lauf ändert nichts.
+GOLD = {"rf-synkope": "links"}
+SICH = "roh/vor-nachbessern/gemalt-vor-weinberg-gold.png"
+if any(st in GOLD for st in stationen):
+    if not os.path.exists(SICH): shutil.copy(f"{plan}/gemalt.png", SICH)
+    alt_g = np.asarray(Image.open(SICH).convert("RGB"))
+    G = G.copy()
+    for st in stationen:
+        if st not in GOLD: continue
+        x, y, w, h = L[st]["jung"]
+        b = alt_g[y:y + h, x:x + w].copy()
+        hsv = cv2.cvtColor(b, cv2.COLOR_RGB2HSV).astype(float)
+        H, S, V = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+        nah = weg[(weg[:, 1] >= y) & (weg[:, 1] < y + h)]
+        wl, wr = int(nah[:, 0].min() - wb / 2 - 12) - x, int(nah[:, 0].max() + wb / 2 + 12) - x
+        band = np.zeros(H.shape, bool); band[15:140, :] = True
+        links, rechts = band.copy(), band.copy(); links[:, wl:] = False; rechts[:, :wr] = False
+        gold = rechts & (S > 120) & (V > 90) & (H >= 8) & (H <= 29)
+        laubzeilen = np.zeros(H.shape, bool); laubzeilen[60:122, :] = True   # rechts liegt das Laub in diesen Zeilen, darüber Gras
+        gruen = links & laubzeilen & (S > 90) & (V > 80) & (H >= 30) & (H <= 60)
+        gruen = ndimage.binary_opening(gruen, iterations=1)
+        hg, sg, vg = (np.median(c[gold]) for c in (H, S, V))
+        hq, sq, vq = (np.median(c[gruen]) for c in (H, S, V))
+        hsv[..., 0] = np.where(gruen, np.clip(hg + (H - hq) * 0.6, 0, 179), H)
+        hsv[..., 1] = np.where(gruen, np.clip(S * sg / sq, 0, 255), S)
+        hsv[..., 2] = np.where(gruen, np.clip(V * vg / vq, 0, 255), V)
+        neu_b = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2RGB)
+        a = cv2.GaussianBlur(gruen.astype(np.float32), (0, 0), 0.8)[..., None]
+        jetzt = G[y:y + h, x:x + w].astype(np.float32)
+        G[y:y + h, x:x + w] = np.where(a > 0.001, b * (1 - a) + neu_b * a, jetzt).astype(np.uint8)   # nur das Laub schreiben
+        print(st, "gold", int(gruen.sum()), "Farbton grün", hq, "-> gold", hg)
+    Image.fromarray(G).save(f"{plan}/gemalt.png")
+
 for st in stationen:
     x, y, w, h = L[st]["jung"]
     voll = G[y:y + h, x:x + w].copy()

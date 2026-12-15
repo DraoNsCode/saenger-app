@@ -9,7 +9,8 @@
 #   zc-strophen  Rosenbogen mit Bank um die eigene Mitte vergrößert
 #   zc-zeichen   Bank im Blumenring vergrößert; frisch und jung bekommen dieselbe Bank auf Kies (vorher frisch eine
 #                Sonnenuhr, die später zur Bank wurde)
-#   zc-ablauf    drei Bäumchen einzeln vergrößert und im Dreieck gestellt (in einer Reihe passen sie nicht)
+#   zc-ablauf    drei Bäumchen einzeln vergrößert und im Dreieck gestellt (in einer Reihe passen sie nicht);
+#                jung zeigt die Bäume von voll kleiner
 #   zc-abschluss Brunnen um die Mitte vergrößert
 # Ebenen, deren Dinge über den alten Kasten hinausragen, bekommen einen größeren Kasten (lagen.json).
 import json, os, sys
@@ -169,8 +170,11 @@ def zeichen(f=2.0):
 
 
 # --- Drei Bäumchen: einzeln vergrößern und im Dreieck stellen -----------------------------------------------------
-def ablauf(f=1.75):
+def ablauf(f=1.75, fj=0.6):
+    # jung: dieselben Bäume wie voll, kleiner (fj) am selben Fußpunkt (dritte frische Prüfung, 12.12.2026:
+    # die gemalten jungen Büsche wirkten voller als voll)
     st = "zc-ablauf"; s, k = staende(st)
+    vorlage = {}
     P = platz_von(s["voll"][0])
     ys, xs = np.where(P); pcx, pcy = xs.mean(), ys.mean()
     pw, ph = xs.max() - xs.min(), ys.max() - ys.min()
@@ -186,14 +190,18 @@ def ablauf(f=1.75):
         grund = cv2.inpaint(np.clip(b, 0, 255).astype(np.uint8), (weg & P).astype(np.uint8) * 255, 9, cv2.INPAINT_TELEA).astype(np.float32)
         aus = b * (1 - weich(P, 1)) + grund * weich(P, 1)
         geaendert |= weg & P
+        if zu == "voll": leer = aus.copy()
+        if zu == "jung": aus = leer.copy(); geaendert |= P   # jung auf dem Kies von voll (ohne die Schatten der alten Büsche)
         # hinten zuerst (das obere Bäumchen), dann die vorderen
-        for i, (tx, ty) in sorted(zip(drei, ziele), key=lambda p: p[1][1]):
-            m = ndimage.binary_dilation(lab == i, iterations=1)
+        if zu == "voll": vorlage = {"b": b, "lab": lab, "drei": drei}
+        qb, qlab, qdrei, qf = (vorlage["b"], vorlage["lab"], vorlage["drei"], f * fj) if zu == "jung" else (b, lab, drei, f)
+        for i, (tx, ty) in sorted(zip(qdrei, ziele), key=lambda p: p[1][1]):
+            m = ndimage.binary_dilation(qlab == i, iterations=1)
             yy, xx = np.where(m)
             ax, ay = (xx.min() + xx.max()) / 2, yy.max()          # Fußpunkt
-            M = np.float32([[f, 0, tx - f * ax], [0, f, ty - f * ay]])
+            M = np.float32([[qf, 0, tx - qf * ax], [0, qf, ty - qf * ay]])
             hh, ww = b.shape[:2]
-            spr = cv2.warpAffine(b, M, (ww, hh), flags=cv2.INTER_LANCZOS4)
+            spr = cv2.warpAffine(qb, M, (ww, hh), flags=cv2.INTER_LANCZOS4)
             mm = cv2.warpAffine(m.astype(np.float32), M, (ww, hh), flags=cv2.INTER_LINEAR)
             mm = cv2.GaussianBlur(mm, (0, 0), 1.0)[..., None]
             aus = aus * (1 - mm) + spr * mm

@@ -103,7 +103,9 @@ def keil():
     weg = np.zeros((H, W), bool)
     for yy in range(40, 140):
         t = (yy - 60) / 79.0
-        l = 84 + 24 * t + 2.5 * np.sin(yy / 7.0); r = 146 + 26 * t + 2.5 * np.sin(yy / 9.0 + 1)
+        # etwa 78 breit wie der Stein darüber und die Öffnung des Bogens darunter (dritte Prüfung: 60 gegen 90 nach
+        # dem Bogen, mehr als ein Fünftel Unterschied)
+        l = 76 + 29 * t + 2.5 * np.sin(yy / 7.0); r = 154 + 27 * t + 2.5 * np.sin(yy / 9.0 + 1)
         xs = np.arange(int(l), int(r)); xs = xs[yy >= sb[xs] - 2]
         weg[yy, xs] = True
     sand = a[160:190, 115:160].reshape(-1, 3).mean(0) + sandmuster(G, Y, X)
