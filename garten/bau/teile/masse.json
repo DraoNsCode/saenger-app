@@ -1,0 +1,37 @@
+{
+ "rosen-rot": {
+  "breite": 640,
+  "hoehe": 323,
+  "zustaende": [
+   "leer",
+   "blueht",
+   "voll"
+  ]
+ },
+ "rosen-gelb": {
+  "breite": 620,
+  "hoehe": 356,
+  "zustaende": [
+   "leer",
+   "blueht",
+   "voll"
+  ]
+ },
+ "rosen-rosa": {
+  "breite": 640,
+  "hoehe": 363,
+  "zustaende": [
+   "leer",
+   "blueht",
+   "voll"
+  ]
+ },
+ "rosenbogen": {
+  "breite": 600,
+  "hoehe": 437,
+  "zustaende": [
+   "leer",
+   "voll"
+  ]
+ }
+}

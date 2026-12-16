@@ -1,0 +1,6 @@
+{
+ "rosen-rot": {"blatt": "rosen-rot.webp", "zeilen": [[40, 505], [525, 985], [1010, 1500]], "zustaende": ["leer", "blueht", "voll"], "breite": 640},
+ "rosen-gelb": {"blatt": "rosen-gelb.webp", "zeilen": [[30, 500], [502, 975], [980, 1500]], "zustaende": ["leer", "blueht", "voll"], "breite": 620},
+ "rosen-rosa": {"blatt": "rosen-rosa.webp", "zeilen": [[80, 460], [480, 945], [948, 1500]], "zustaende": ["leer", "blueht", "voll"], "breite": 640},
+ "rosenbogen": {"blatt": "rosenbogen.webp", "zeilen": [[60, 705], [735, 1475]], "zustaende": ["leer", "voll"], "breite": 600, "gleich": true, "fuss": 60}
+}
