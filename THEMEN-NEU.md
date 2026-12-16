@@ -1,18 +1,18 @@
 # Neuer Lernplan: Themen und Übungen
 
-> Vorschlag von Claude, 16.12.2026 (dritte Fassung), überarbeitet nach Daniels Bewertung und seinen Präzisierungen vom selben Tag ([ENTSCHEIDUNGEN.md](ENTSCHEIDUNGEN.md)). Nichts davon ist umgesetzt. Entschieden ist nur, was in ENTSCHEIDUNGEN.md steht. Daniel bewertet die neuen und geänderten Übungen und die Aufteilung in Pflicht und freiwillig auf einer privaten Seite.
+> Zusammengestellt von Claude, 16.12.2026 (vierte Fassung). **Von Daniel bestätigt** (16.12.2026, [ENTSCHEIDUNGEN.md](ENTSCHEIDUNGEN.md)): die 14 Themen, die Aufteilung in Pflicht und freiwillig in jedem Thema und die Hilfe nach zwei misslungenen Runden. Noch offen sind drei Übungen, die nach seinen Anmerkungen geändert sind: „Im Schlag bleiben“, „Angekommen?“ und „Spannung oder Ruhe?“. Wortlaut, Beispiele und der Abschnitt „Für die Umsetzung“ sind Vorschläge. In der App ist noch nichts davon umgesetzt.
 
-Frühere Fassungen stehen in der Git-Geschichte: die erste (11 Themen nach dem Ablauf der Probe) in Commit `78a55a7`, die zweite (17 Themen, 70 Übungen) in Commit `88e3c4e`.
+Frühere Fassungen stehen in der Git-Geschichte: die erste (11 Themen nach dem Ablauf der Probe) in Commit `78a55a7`, die zweite (17 Themen, 70 Übungen) in Commit `88e3c4e`, die dritte in Commit `c6c02a6`.
 
 ## Überblick
 
-14 Themen mit 48 Pflichtstationen und 95 freiwilligen, dazu je Thema der gemischte Abschluss. Heute sind es 11 Themen mit 38 Pflichtstationen und 50 freiwilligen.
+14 Themen mit 48 Pflichtstationen und 94 freiwilligen, dazu je Thema der gemischte Abschluss. Heute sind es 11 Themen mit 38 Pflichtstationen und 50 freiwilligen.
 
 - **Das Notenblatt verstehen:** 1 Hoch und tief · 2 Der Schlag · 3 Der Takt · 4 Das Chorblatt · 5 Notennamen. Danach kannst du deine Stimme mitlesen, ihre Noten benennen und im Schlag bleiben.
 - **Töne und Rhythmen:** 6 Achtel · 7 Grundton und Ziffern · 8 Punkt und Bogen · 9 Halbton, Kreuz und Be · 10 Sprünge. Danach hast du Tonleiter, Sprünge und die häufigsten Rhythmen im Ohr.
 - **Sicher im Chor:** 11 Schnelle Noten und 6/8-Takt · 12 Dreiklang, Dur und Moll · 13 Deine Stimme im Chor · 14 Ein neues Lied. Danach findest du deinen Ton, hältst deine Stimme und bereitest ein neues Lied selbst vor.
 
-## Was sich an den Themen geändert hat
+## Warum die Themen so geordnet sind
 
 - **17 Themen werden 14.** Nach dem Streichen hatten fünf Themen nur noch zwei Übungen. Sie sind mit passenden zusammengelegt.
 - **Tonleiter entlastet.** Zuerst nur Grundton und Ziffern. Der Halbton kommt zusammen mit Kreuz und Be, weil man ihn erst dort braucht.
@@ -23,14 +23,11 @@ Frühere Fassungen stehen in der Git-Geschichte: die erste (11 Themen nach dem A
 ## Wie Pflicht und freiwillig aufgehen
 
 - **Pflicht** ist eine Übung, wenn spätere Themen sie voraussetzen oder wenn fast jeder sie in den meisten Liedern braucht. Sie muss ohne Singen und ohne Mikrofon prüfbar und für Anfänger zu schaffen sein. Keine zwei Pflichtstationen üben dasselbe.
-- **Freiwillig** sind schwerere Fassungen derselben Übung, eigene Übungen mit höherem Anspruch und jedes Selbersingen (8 Stationen).
+- **Freiwillig** sind schwerere Fassungen derselben Übung, eigene Übungen mit höherem Anspruch und jedes Selbersingen (7 Stationen).
 - **Beete im Garten:** Jede Pflichtstation ist ein Beet. Nach der Pflicht ist es jung, nach allen freiwilligen Stationen in voller Blüte. Deshalb hat jede Pflichtstation mindestens eine freiwillige.
 - **Spätblüher:** 5 freiwillige Stationen erscheinen erst mit einem späteren Thema und führen in ein früheres Beet zurück.
-
-Offen für Daniel:
-
-- **14 Themen oder 11?** Der Garten hat 11 gemalte Bereiche. Claude schlägt 14 vor: Für 11 müsste man Themen zusammenlegen, die dann sechs oder sieben Pflichtstationen hätten. Zusätzliche Beete sind in beiden Fällen nötig.
-- **Hilfe, wenn die Pflicht nicht gelingt?** Vorschlag: Nach zwei misslungenen Runden bietet die App dieselbe Station mit weniger Antworten und einem Tipp an. Auch damit ist die Pflicht geschafft.
+- **Hilfe:** Wer eine Pflichtstation zweimal nicht schafft, bekommt dieselbe Station mit weniger Antworten und einem Tipp angeboten. Auch damit ist die Pflicht geschafft.
+- **Garten:** Er hat heute 11 gemalte Bereiche mit 38 Beeten. Für den neuen Plan kommen drei Bereiche dazu, und die Zahl der Beete je Bereich ändert sich.
 
 ## Das Notenblatt verstehen
 
@@ -74,12 +71,12 @@ Das wird erklärt:
 
 Stationen:
 
-- **Im Schlag bleiben** (Pflicht, Tippen, geändert). Zwölf Punkte stehen für zwölf Schläge. Die App zählt vier Schläge ein, dann tippst du bei jedem Punkt einmal. Bei den vier hellen Punkten schweigt die Musik, und die Punkte leuchten nicht mehr mit. Du tippst einfach gleichmäßig weiter. Wenn die Musik zurückkommt, hörst du, ob du noch passt. *Wozu:* Der innere Schlag ist die Grundlage für jeden Rhythmus. Die stille Stelle zeigt, ob man ihn wirklich hat.
+- **Im Schlag bleiben** (Pflicht, Tippen, noch offen). Du tippst bei jedem Schlag einmal. Mittendrin wird die Musik kurz still, und du tippst einfach weiter. *Wozu:* Der innere Schlag ist die Grundlage für jeden Rhythmus. Die stille Stelle zeigt, ob man ihn wirklich hat.
   - Acht Schläge Stille: Die Musik bleibt doppelt so lange weg.
   - Langsam: Im langsamen Tempo ist es schwerer, gleichmäßig zu bleiben.
 - **Wie lang ist die Note?** (Pflicht, Sehen und hören). Ein Ton erklingt, dazu leise Schläge. Du wählst das passende Notenzeichen. Umgekehrt siehst du ein Zeichen und sagst, wie viele Schläge es dauert. Pausen gehören dazu. *Wozu:* Man lernt das Zeichen zusammen mit der Dauer, nicht als Vokabel.
   - Die Namen dazu: Viertel, Halbe, Ganze: Welche Note heißt wie?
-  - Den Ton aushalten (angepasst): Du siehst Noten und legst bei jeder den Finger auf, solange der Ton dauern soll. Am Ende hebst du ihn im richtigen Moment ab.
+  - Den Ton aushalten: Du siehst Noten und legst bei jeder den Finger auf, solange der Ton dauern soll. Am Ende hebst du ihn im richtigen Moment ab.
 - **Welcher Rhythmus erklingt?** (Pflicht, Sehen und hören). Ein Rhythmus erklingt, du wählst aus drei Bildern. Alle drei haben gleich viele Noten, damit Zählen allein nicht reicht. *Wozu:* Man muss wirklich auf lang und kurz hören.
   - Mit Pausen: In den Rhythmen kommen auch Pausen vor.
   - Längere Rhythmen: Acht statt vier Schläge.
@@ -131,14 +128,14 @@ Das wird erklärt:
 
 Stationen:
 
-- **Mitlesen mit allen Stimmen** (Pflicht, Sehen und hören, angepasst). Der ganze Chor erklingt, du liest deine Stimme mit, auch über das Ende der Zeile hinweg. Die Musik hält an, und du tippst auf die Note deiner Stimme, die du zuletzt gehört hast. *Wozu:* Wie „Wo sind wir?“, aber so, wie es in der Probe wirklich ist.
+- **Mitlesen mit allen Stimmen** (Pflicht, Sehen und hören). Der ganze Chor erklingt, du liest deine Stimme mit, auch über das Ende der Zeile hinweg. Die Musik hält an, und du tippst auf die Note deiner Stimme, die du zuletzt gehört hast. *Wozu:* Wie „Wo sind wir?“, aber so, wie es in der Probe wirklich ist.
   - Alle gleich laut: Deine Stimme wird nicht mehr hervorgehoben.
   - Mitten im Lied dazukommen: Die Musik läuft schon. Du hörst zu und suchst die Stelle im Notenblatt.
 - **Der Weg durchs Lied** (Pflicht, Sehen). Du siehst Takte mit Buchstaben, Wiederholungszeichen und Klammern. In welcher Reihenfolge singst du sie? *Wozu:* In etwa jedem dritten eurer Lieder muss man springen oder wiederholen.
   - Zurück zum Anfang oder zum Zeichen: D.C. und D.S., mit eigener Erklärung.
   - Mit Coda: Der Sprung zum Schlussteil, mit eigener Erklärung.
 - **Was bedeutet das Zeichen?** (Pflicht, Sehen). Du siehst ein Zeichen in einer kurzen Melodie und wählst, was du tust. *Wozu:* Grundwissen, das man in jedem Lied braucht.
-  - Welches Zeichen hörst du? (geändert): Ein Ton wird mehrmals gespielt und verändert sich dabei. Du wählst das Zeichen, das dazu passt.
+  - Welches Zeichen hörst du?: Ein Ton wird mehrmals gespielt und verändert sich dabei. Du wählst das Zeichen, das dazu passt.
   - Seltenere Zeichen: Punkt, Strich und Akzent über der Note, mit eigener Erklärung.
 
 ### 5 Notennamen
@@ -159,7 +156,7 @@ Stationen:
 - **Wie heißt die Note?** (Pflicht, Sehen). Du siehst eine Note und nennst ihren Namen. Zuerst kommen nur die zwei Merknoten und ihre Nachbarn, nach und nach alle anderen. *Wozu:* Bisher kamen gleich alle auf einmal. In kleinen Schritten bleibt mehr hängen.
   - Das ganze Notensystem: Auch Noten, die deine Stimme selten singt.
   - Notenwörter: Die Noten ergeben ein Wort, zum Beispiel „Gehege“.
-  - Note und Taste (angepasst): Du siehst eine Note und tippst die passende Taste. Sie erklingt.
+  - Note und Taste: Du siehst eine Note und tippst die passende Taste. Sie erklingt.
   - Schwarze Tasten (ab Thema 9): Kreuz und Be auf dem Klavier finden.
 - **„Ab dem a, bitte“** (Pflicht, Sehen). In einer ganzen Zeile suchst du die genannte Note und tippst sie an. *Wozu:* So braucht man Notennamen in der Probe: Der Dirigent nennt eine Stelle, alle finden sie.
   - Mit allen vier Stimmen: Du suchst die Note in deiner Stimme, zwischen den anderen.
@@ -180,11 +177,11 @@ Stationen:
 
 - **Eins und zwei und** (Pflicht, Sehen). Eine Note ist farbig. Beginnt sie auf einem Schlag oder auf einem „und“? *Wozu:* Wer mitzählen kann, braucht niemanden, der den Rhythmus vorsingt.
   - Mit Achtelpausen: Auch die kurze Pause hat ihren Platz beim Zählen.
-  - Wann kommt der nächste Ton? (ab Thema 8, angepasst): Nach einer langen Note ist die nächste farbig. Auf welchem Schlag oder „und“ beginnt sie?
+  - Wann kommt der nächste Ton? (ab Thema 8): Nach einer langen Note ist die nächste farbig. Auf welchem Schlag oder „und“ beginnt sie?
 - **Welcher Rhythmus mit Achteln?** (Pflicht, Sehen und hören). Wie bei „Der Schlag“, jetzt mit Achteln. Wieder haben alle drei Bilder gleich viele Noten. *Wozu:* Man hört, an welcher Stelle es schneller wird.
   - Mit Achtelpausen: Die Pause trifft einen Schlag oder ein „und“.
   - Welcher Schlag klang anders?: Du siehst nur ein Notenbild. An einem Schlag hörst du etwas anderes, den tippst du an.
-- **Achtel klopfen** (Pflicht, Tippen, angepasst). Du siehst den Rhythmus und klopfst ihn zum Schlag, auch im 3/4-Takt und mit Auftakt. *Wozu:* Übt den Wechsel zwischen Vierteln und Achteln, ohne dabei schneller zu werden.
+- **Achtel klopfen** (Pflicht, Tippen). Du siehst den Rhythmus und klopfst ihn zum Schlag, auch im 3/4-Takt und mit Auftakt. *Wozu:* Übt den Wechsel zwischen Vierteln und Achteln, ohne dabei schneller zu werden.
   - Mit Pausen: Auch kurze Achtelpausen. In der Pause nicht klopfen, aber weiterzählen.
   - Ohne hörbaren Schlag: Nach dem Einzählen hältst du den Schlag selbst.
 
@@ -201,16 +198,15 @@ Das wird erklärt:
 
 Stationen:
 
-- **Angekommen?** (Pflicht, Hören, geändert). Du hörst dieselbe Melodie zweimal, nur der Schluss ist verschieden. Einer klingt fertig, der andere bleibt in der Luft hängen. Welcher ist fertig? *Wozu:* Wer den Grundton spürt, findet von dort alle anderen Töne.
-  - Nur ein Schluss: Du hörst die Melodie einmal: fertig oder nicht?
+- **Angekommen?** (Pflicht, Hören, noch offen). Du hörst zweimal dasselbe Stück einer bekannten Melodie, nur der Schluss ist anders. Einmal klingt er angekommen, einmal so, als müsste noch etwas kommen. *Wozu:* Wer den Grundton spürt, findet von dort alle anderen Töne.
+  - Nur ein Schluss: Du hörst eine Melodie nur einmal und ohne Begleitung: angekommen oder nicht?
   - Den Schlusston summen (Singen): Die Melodie bricht kurz vor dem Ende ab. Du summst den Ton, der fehlt, und vergleichst.
-- **Welche Ziffer?** (Pflicht, Sehen, angepasst). Die 1 ist eingezeichnet, jedes Mal an einer anderen Stelle. Welche Ziffer hat die zweite Note? Sie kann auch unter der 1 stehen. *Wozu:* So geht es in jedem Lied, ohne etwas über Tonarten zu wissen. Bisher stand die 1 immer auf dem c.
+- **Welche Ziffer?** (Pflicht, Sehen). Die 1 ist eingezeichnet, jedes Mal an einer anderen Stelle. Welche Ziffer hat die zweite Note? Sie kann auch unter der 1 stehen. *Wozu:* So geht es in jedem Lied, ohne etwas über Tonarten zu wissen. Bisher stand die 1 immer auf dem c.
   - Eine ganze Zeile: Du gibst allen Noten einer Zeile ihre Ziffer.
-- **Ziffern hören** (Pflicht, Hören, angepasst). Du hörst 1 3 5 3 1, damit du weißt, wo die 1 liegt. Dann kommt ein Ton. Welche Ziffer war es? *Wozu:* Der Kern der Gehörbildung: Man erkennt Töne an ihrer Rolle im Lied.
+- **Ziffern hören** (Pflicht, Hören). Du hörst 1 3 5 3 1, damit du weißt, wo die 1 liegt. Dann kommt ein Ton. Welche Ziffer war es? *Wozu:* Der Kern der Gehörbildung: Man erkennt Töne an ihrer Rolle im Lied.
   - Von 1 bis 5: Jetzt können es auch die 2 und die 4 sein.
   - Alle Ziffern: Von der 1 bis zur oberen 1.
-  - Ziffern singen (Singen, geändert): Du singst den Anfang eines bekannten Lieds in Ziffern. Eine Ziffer steht in Klammern: Die denkst du nur. Dann hörst du die ganze Reihe und vergleichst.
-- **Stimmt die Melodie?** (Pflicht, Sehen und hören, angepasst). Du siehst eine Zeile und hörst sie. Ein Ton klingt anders als notiert. Welcher? *Wozu:* Verlangt beides zugleich: genau hinsehen und genau hinhören.
+- **Stimmt die Melodie?** (Pflicht, Sehen und hören). Du siehst eine Zeile und hörst sie. Ein Ton klingt anders als notiert. Welcher? *Wozu:* Verlangt beides zugleich: genau hinsehen und genau hinhören.
   - Knapp daneben: Der falsche Ton liegt nur einen Schritt neben dem richtigen.
   - Längere Zeile: Vier Takte statt zwei.
   - Mit Sprüngen (ab Thema 10): Der falsche Ton versteckt sich in einem Sprung.
@@ -248,12 +244,12 @@ Das wird erklärt:
 
 Stationen:
 
-- **Ganzton oder Halbton?** (Pflicht, Sehen und hören, geändert). Du hörst zwei Schritte nacheinander, beide vom selben Ton aus. Welcher ist kleiner? Danach siehst du den kleineren auf den Tasten. *Wozu:* Kreuz und Be verschieben einen Ton um genau diesen kleinen Schritt. Wer ihn hört, versteht sie.
+- **Ganzton oder Halbton?** (Pflicht, Sehen und hören). Du hörst zwei Schritte nacheinander, beide vom selben Ton aus. Welcher ist kleiner? Danach siehst du den kleineren auf den Tasten. *Wozu:* Kreuz und Be verschieben einen Ton um genau diesen kleinen Schritt. Wer ihn hört, versteht sie.
   - Nur ein Schritt: Du hörst einen einzigen Schritt: Ganzton oder Halbton?
   - Wo war der kleine Schritt?: Vier Töne aus der Tonleiter. Zwischen welchen beiden lag der Halbton?
 - **Wie heißt die Note jetzt?** (Pflicht, Sehen). Du siehst eine Note mit Kreuz oder Be und nennst den neuen Namen. *Wozu:* Fünf von sechs eurer Lieder haben Vorzeichen.
   - Mit Auflösungszeichen: Ein drittes Zeichen kommt dazu.
-  - Mit oder ohne Kreuz? (angepasst): Eine kurze Stelle erklingt. Zwei Bilder unterscheiden sich nur durch ein Vorzeichen. Welches hast du gehört?
+  - Mit oder ohne Kreuz?: Eine kurze Stelle erklingt. Zwei Bilder unterscheiden sich nur durch ein Vorzeichen. Welches hast du gehört?
 - **Welche Noten ändern sich?** (Pflicht, Sehen). Am Anfang der Zeile steht ein Vorzeichen. Du tippst alle Noten an, für die es gilt. *Wozu:* Vorzeichen am Anfang werden leicht übersehen, weil sie weit weg stehen.
   - Mehrere Vorzeichen: Am Anfang der Zeile stehen zwei oder drei.
   - Gilt es hier noch?: Ein Vorzeichen steht mitten im Takt. Welche Noten danach betrifft es?
@@ -275,10 +271,10 @@ Stationen:
 - **Wie groß ist der Sprung?** (Pflicht, Sehen). Du siehst zwei Noten und zählst ab. *Wozu:* Man weiß vor dem Singen, was kommt.
   - Bis zur Oktave: Auch Sexte, Septime und Oktave, auch zwei Noten übereinander.
   - Große und kleine Terz: Zwei Terzen im Vergleich: Eine ist einen Halbton größer.
-- **Von welcher Ziffer zu welcher?** (Pflicht, Sehen und hören, neu). In einer kurzen Zeile ist die 1 eingezeichnet und ein Sprung farbig. Welche zwei Ziffern verbindet er? Danach hörst du ihn und erfährst, wie der Abstand heißt. *Wozu:* Hier kommen Ziffern und Intervalle zusammen. Man weiß dann nicht nur, wie groß ein Sprung ist, sondern auch, wo er im Lied liegt.
+- **Von welcher Ziffer zu welcher?** (Pflicht, Sehen und hören). In einer kurzen Zeile ist die 1 eingezeichnet und ein Sprung farbig. Welche zwei Ziffern verbindet er? Danach hörst du ihn und erfährst, wie der Abstand heißt. *Wozu:* Hier kommen Ziffern und Intervalle zusammen. Man weiß dann nicht nur, wie groß ein Sprung ist, sondern auch, wo er im Lied liegt.
   - Abwärts: Der Sprung geht nach unten, zum Beispiel von der 5 zur 3.
   - Finde den Sprung: Gefragt ist zum Beispiel 1–5. Du suchst die Stelle in einer ganzen Zeile.
-- **Welcher Sprung war das?** (Pflicht, Hören, geändert). Du hörst 1 3 5 3 1, damit du weißt, wo die 1 liegt. Dann kommt ein Sprung von der 1 aus. Welcher war es? *Wozu:* Mit den Ziffern kann man jeden Sprung im Kopf abzählen und muss nicht raten.
+- **Welcher Sprung war das?** (Pflicht, Hören). Du hörst 1 3 5 3 1, damit du weißt, wo die 1 liegt. Dann kommt ein Sprung von der 1 aus. Welcher war es? *Wozu:* Mit den Ziffern kann man jeden Sprung im Kopf abzählen und muss nicht raten.
   - Nicht nur von der 1: Auch von der tiefen 5 zur 1 und abwärts, zum Beispiel von der 5 zur 3.
   - Bis zur Oktave: Auch die großen Sprünge.
   - Sprünge singen (Singen): Du singst erst alle Töne dazwischen, dann nur noch den ersten und den letzten.
@@ -302,9 +298,9 @@ Stationen:
 - **Zwei, drei oder vier?** (Pflicht, Hören). Der Schlag läuft, dazu Töne. Wie viele kommen auf einen Schlag? *Wozu:* Ersetzt die alte Übung, bei der man nur Notenköpfe unter dem Balken zählte.
   - Wechsel im Takt: Auf welchem Schlag kommen plötzlich mehr Töne?
 - **Lang, kurz** (Pflicht, Sehen und hören). Ein Rhythmus mit punktierten Achteln und Sechzehnteln erklingt. Welches Bild passt? *Wozu:* Eine der häufigsten schnellen Figuren in euren Liedern. In der App fehlt sie bisher.
-  - Schnelle Noten klopfen (angepasst): Unter dem Rhythmus stehen Wörter. Du sprichst sie und klopfst dazu.
+  - Schnelle Noten klopfen: Unter dem Rhythmus stehen Wörter. Du sprichst sie und klopfst dazu.
   - Gegen den Schlag: Manche Töne beginnen zwischen zwei Schlägen und klingen über den nächsten hinweg. Das heißt Synkope. Du klopfst so einen Rhythmus, während der Schlag weiterläuft.
-- **Wo fällt der Schlag hin?** (Pflicht, Sehen, angepasst). In einem 6/8-Takt tippst du auf die Noten, bei denen die zwei Schläge liegen. *Wozu:* Ersetzt die Frage „Wie viele Schläge?“, bei der man nur die Taktangabe ablas.
+- **Wo fällt der Schlag hin?** (Pflicht, Sehen). In einem 6/8-Takt tippst du auf die Noten, bei denen die zwei Schläge liegen. *Wozu:* Ersetzt die Frage „Wie viele Schläge?“, bei der man nur die Taktangabe ablas.
   - Mit langen Noten: Zwei Takte, und ein Schlag fällt mitten in eine lange Note.
   - Andere Taktarten: 6/4, 9/8, 12/8 und 2/2, mit eigener Erklärung.
 - **Die zwei Schläge tippen** (Pflicht, Tippen). Die App zählt ein. Dann läuft eine Melodie im 6/8-Takt, und du tippst zwei Schläge je Takt. *Wozu:* Das Wiegen kommt in den Körper, nicht nur in den Kopf.
@@ -323,13 +319,13 @@ Das wird erklärt:
 
 Stationen:
 
-- **Dur oder Moll?** (Pflicht, Hören, angepasst). Zuerst hörst du einmal Dur und einmal Moll zum Vergleich. Dann erklingt ein anderer Dreiklang, erst nacheinander, dann zusammen. Dur oder Moll? *Wozu:* Der deutlichste Klangunterschied in der Musik, die ihr singt.
+- **Dur oder Moll?** (Pflicht, Hören). Zuerst hörst du einmal Dur und einmal Moll zum Vergleich. Dann erklingt ein anderer Dreiklang, erst nacheinander, dann zusammen. Dur oder Moll? *Wozu:* Der deutlichste Klangunterschied in der Musik, die ihr singt.
   - Nur der Klang: Alle drei Töne erklingen gleich zusammen.
-  - Klingt die Zeile nach Dur oder Moll? (angepasst): Eine kurze Zeile erklingt. Dur oder Moll?
+  - Klingt die Zeile nach Dur oder Moll?: Eine kurze Zeile erklingt. Dur oder Moll?
 - **Ziffern in Moll** (Pflicht, Hören). Wie „Ziffern hören“, aber in Moll: erst 1 3 5 3 1, dann ein Ton. *Wozu:* Bisher gab es das nur in Dur.
   - Von 1 bis 5 in Moll: Jetzt können es auch die 2 und die 4 sein.
-  - In Moll singen (Singen): Ziffernreihen wie 1 2 3 2 1, aber in Moll.
-- **Finde deinen Einsatzton** (Pflicht, Sehen und hören, angepasst). Der erste Akkord eines Lieds erklingt, danach 1 3 5 nacheinander. Im Notenbild ist die 1 eingezeichnet und dein Ton farbig. Zähl ab, welche Ziffer er hat. Dann hörst du drei Töne: Welcher ist deiner? *Wozu:* Das passiert vor jedem Lied. Die alte Übung dazu war fast dieselbe wie „Ziffern hören“.
+  - In Moll singen (Singen): Du hörst den Grundton und singst von dort 1 2 3 2 1 in Moll, also mit der tieferen 3. Danach spielt die App es vor, und du vergleichst.
+- **Finde deinen Einsatzton** (Pflicht, Sehen und hören). Der erste Akkord eines Lieds erklingt, danach 1 3 5 nacheinander. Im Notenbild ist die 1 eingezeichnet und dein Ton farbig. Zähl ab, welche Ziffer er hat. Dann hörst du drei Töne: Welcher ist deiner? *Wozu:* Das passiert vor jedem Lied. Die alte Übung dazu war fast dieselbe wie „Ziffern hören“.
   - Nur der Akkord: Ohne 1 3 5 danach. Du hörst deinen Ton gleich aus dem Akkord heraus.
   - Nur die 1: Statt des ganzen Akkords hörst du nur die 1 und suchst deinen Ton von dort aus.
   - Den Einsatzton summen (Singen): Erst summen, dann vergleichen.
@@ -341,24 +337,24 @@ Du hältst deine Stimme, auch wenn die anderen etwas anderes singen.
 Das wird erklärt:
 
 - Meist singt der Sopran die Melodie. Die anderen Stimmen machen daraus Akkorde und klingen allein oft ungewohnt.
-- Manchmal reiben sich zwei Stimmen. Das ist meist Absicht und löst sich gleich auf. Bleib bei deinem Ton.
+- Manchmal entsteht zwischen zwei Stimmen eine Spannung. Das ist meist Absicht. Sie löst sich, sobald eine der beiden weitergeht. Sing deine Stimme so, wie sie dasteht.
 - Dein Einsatzton ist oft kurz vorher schon in einer anderen Stimme zu hören.
 - Singen zwei genau denselben Ton, klingt er ruhig. Liegen sie knapp daneben, flattert der Klang.
 
 Stationen:
 
-- **Den Ton behalten** (Pflicht, Hören, angepasst). Du hörst deinen Ton. Dann kommt einige Sekunden lang andere Musik. Danach erklingt ein Ton: Ist es noch deiner, oder ist er höher oder tiefer? *Wozu:* Zwischen Tonangabe und Einsatz geht der Ton leicht verloren.
+- **Den Ton behalten** (Pflicht, Hören). Du hörst deinen Ton. Dann kommt einige Sekunden lang andere Musik. Danach erklingt ein Ton: Ist es noch deiner, oder ist er höher oder tiefer? *Wozu:* Zwischen Tonangabe und Einsatz geht der Ton leicht verloren.
   - Längere Ablenkung: Dazwischen kommt mehr und fremdere Musik, und der Unterschied ist kleiner.
   - Den Ton summen (Singen): Du summst deinen Ton nach der Ablenkung und vergleichst.
-- **Woher kommt mein Ton?** (Pflicht, Sehen und hören, angepasst). Deine Stimme hat Pause und setzt gleich ein. Welche andere Stimme singt kurz davor denselben Ton? Die Namen der Töne stehen dabei. *Wozu:* Ein alter Trick im Chor: Man holt sich den Ton bei jemandem, der ihn schon hat.
+- **Woher kommt mein Ton?** (Pflicht, Sehen und hören). Deine Stimme hat Pause und setzt gleich ein. Welche andere Stimme singt kurz davor denselben Ton? Die Namen der Töne stehen dabei. *Wozu:* Ein alter Trick im Chor: Man holt sich den Ton bei jemandem, der ihn schon hat.
   - Ohne Namen: Du liest die Töne der anderen Stimmen selbst, auch im anderen Schlüssel.
   - Der Nachbarton: Dein Ton war vorher nicht da, aber einer direkt daneben. Wer hat ihn gesungen?
-- **Hörst du deine Stimme?** (Pflicht, Sehen und hören, angepasst). Eine kurze vierstimmige Zeile erklingt zweimal. Beim zweiten Mal singt deine Stimme an einer Stelle einen anderen Ton. Bei welchem Akkord? *Wozu:* Die eigene Stimme aus dem Ganzen heraushören. Heute ist die Übung nur freiwillig, sie gehört zum Kern.
+- **Hörst du deine Stimme?** (Pflicht, Sehen und hören). Eine kurze vierstimmige Zeile erklingt zweimal. Beim zweiten Mal singt deine Stimme an einer Stelle einen anderen Ton. Bei welchem Akkord? *Wozu:* Die eigene Stimme aus dem Ganzen heraushören. Heute ist die Übung nur freiwillig, sie gehört zum Kern.
   - Alle gleich laut: Deine Stimme wird nicht mehr hervorgehoben.
   - Welche Stimme war es?: Diesmal kann jede der vier Stimmen den anderen Ton singen.
-- **Reibung oder Ruhe?** (Pflicht, Hören, geändert). Du hörst zwei Klänge aus je zwei Tönen. Einer klingt ruhig, beim anderen reiben sich die Töne. Welcher reibt sich? *Wozu:* Wer eine Reibung kennt, erschrickt nicht, wenn sie im Lied kommt, und bleibt bei seinem Ton.
-  - Mit vier Stimmen: Jetzt sind es ganze Akkorde. Reibt sich etwas oder nicht?
-  - Genau gleich? (angepasst): Zwei fast gleiche Töne erklingen nacheinander. Ist der zweite gleich, etwas höher oder etwas tiefer?
+- **Spannung oder Ruhe?** (Pflicht, Hören, noch offen). Du hörst zwei Klänge aus je zwei Tönen. Einer klingt ruhig. Der andere klingt gespannt, als müsste es gleich weitergehen. Welcher ist das? *Wozu:* Wer solche Spannung kennt, erschrickt nicht, wenn sie im Lied kommt, und bleibt bei seiner Stimme.
+  - Mit vier Stimmen: Jetzt sind es ganze Akkorde: gespannt oder ruhig?
+  - Genau gleich?: Zwei fast gleiche Töne erklingen nacheinander. Ist der zweite gleich, etwas höher oder etwas tiefer?
   - Ruhig oder flatternd?: Zwei fast gleiche Töne erklingen zugleich. Passen sie genau, ist der Klang ruhig.
 
 ### 14 Ein neues Lied
@@ -375,19 +371,19 @@ Das wird erklärt:
 
 Stationen:
 
-- **Erst schauen** (Pflicht, Sehen, angepasst). Du siehst eine Zeile aus einem neuen Lied und beantwortest vier Fragen nacheinander. *Wozu:* Alles Gelernte an einer einzigen Zeile. Das macht man vor jedem neuen Lied.
+- **Erst schauen** (Pflicht, Sehen). Du siehst eine Zeile aus einem neuen Lied und beantwortest vier Fragen nacheinander. *Wozu:* Alles Gelernte an einer einzigen Zeile. Das macht man vor jedem neuen Lied.
   - Mit allen vier Stimmen: Dieselben Fragen an deine Stimme, jetzt im ganzen Chorblatt.
-- **Erst der Rhythmus** (Pflicht, Tippen, neu). Du siehst eine Zeile, die du noch nie gehört hast. Sprich den Text und klopf bei jeder Silbe. Danach hörst du die Melodie. *Wozu:* Hier kommen die Rhythmen des Lernwegs gemischt vor, so wie in einem echten Lied.
+- **Erst der Rhythmus** (Pflicht, Tippen). Du siehst eine Zeile, die du noch nie gehört hast. Sprich den Text und klopf bei jeder Silbe. Danach hörst du die Melodie. *Wozu:* Hier kommen die Rhythmen des Lernwegs gemischt vor, so wie in einem echten Lied.
   - Mit schnellen Noten: Jetzt kommen auch Sechzehntel vor.
   - Ohne hörbaren Schlag: Nach dem Einzählen hältst du den Schlag selbst.
-- **Still lesen** (Pflicht, Sehen und hören, geändert). Eine Zeile erklingt, aber der letzte Ton fehlt. Du liest mit und denkst ihn dir dazu. Dann spielt die App einen Ton: Ist es der richtige? *Wozu:* Zeigt ohne Mikrofon, ob man sich eine Note wirklich vorstellen kann. Das ist der Schritt vom Nachsingen zum Lesen.
+- **Still lesen** (Pflicht, Sehen und hören). Eine Zeile erklingt, aber der letzte Ton fehlt. Du liest mit und denkst ihn dir dazu. Dann spielt die App einen Ton: Ist es der richtige? *Wozu:* Zeigt ohne Mikrofon, ob man sich eine Note wirklich vorstellen kann. Das ist der Schritt vom Nachsingen zum Lesen.
   - Die zweite Hälfte fehlt: Nur der Anfang erklingt, den Rest liest du im Kopf.
   - Nur der erste Ton: Danach liest du die ganze Zeile still.
   - Den letzten Ton summen (Singen): Erst denken, dann summen, dann vergleichen.
 
 ## Weggefallen
 
-- **Von Daniel gestrichen:** elf Übungen, einzeln in ENTSCHEIDUNGEN.md.
+- **Von Daniel gestrichen:** zwölf Übungen, einzeln in ENTSCHEIDUNGEN.md, zuletzt „Ziffern singen“.
 - **Doppelt:** „Unten, Mitte oder oben?“, weil „Ziffern hören“ fast dasselbe übt (Daniel: „Entscheide dich für eine von beiden“).
 
 ## Für die Umsetzung

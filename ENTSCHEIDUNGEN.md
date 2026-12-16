@@ -47,7 +47,7 @@ Hier steht nur, was Daniel selbst festgelegt hat, jeweils mit Datum. Widersprech
 
 ## Rückmeldung zum neuen Lernweg-Vorschlag in LERNWEG.md (19.11.2026, vorläufig)
 
-- Die Idee „eine Etappe, ein Thema“ und die Reihenfolge der elf Etappen passen erst einmal. Wenn alle Inhalte stehen, wird über die Reihenfolge noch einmal nachgedacht.
+- Die Idee „eine Etappe, ein Thema“ und die Reihenfolge der elf Etappen passen erst einmal. Wenn alle Inhalte stehen, wird über die Reihenfolge noch einmal nachgedacht. (Abgelöst am 16.12.2026: 14 Themen in neuer Ordnung, siehe „Daniels Bewertung der zweiten Runde“. Die App zeigt bis zur Umsetzung noch die elf Etappen.)
 - Die Notennamen kommen erst einmal vor den Ziffern.
 - Die Abzeichen bleiben erst einmal so. Später kann das Thema Abzeichen ganz neu angegangen werden. (Abgelöst am 07.12.2026 durch die Gartenscheune, siehe „Selbstständig weiter“.)
 - Eine Runde gilt ab 6 von 8 richtigen Aufgaben als geschafft.
@@ -506,7 +506,7 @@ Auftrag: „Stelle den Bereich Chorlieder üben fertig. Frage mich nicht nach me
 - **Ändern:**
   - „Im Schlag bleiben“: „Übung war mir zuerst nicht ganz klar“
   - „Welches Zeichen hörst du?“: „Wenn, dann würde ich als Antwortmöglichkeiten die Zeichen nehmen, nicht die ausgeschriebene Bedeutung. Und die Audio muss klarer sein“
-  - „Ziffern singen“: „Das Prinzip ist in Ordnung, aber besser mit anderen Beispielen“
+  - „Ziffern singen“: „Das Prinzip ist in Ordnung, aber besser mit anderen Beispielen“ (abgelöst am selben Tag: gestrichen, siehe unten)
   - „Still lesen“: „Gute Aufgabe, aber besser erklären oder aufbauen“
 - **Gut, mit Anmerkung:**
   - „Nachsummen“: „Evtl. Überprüfung durch Mikro. Ansonsten nur optional“
@@ -526,3 +526,17 @@ Auftrag: „Stelle den Bereich Chorlieder üben fertig. Frage mich nicht nach me
 - **„Auf welchem Schlag?“ und „Der Auftakt“ bleiben** (auf die Frage, ob sie bleiben sollen: „Warum nicht?“).
 - **Noch nichts umsetzen:** „Setze noch nichts um, sondern plane weiter.“ Zweite Runde: erst die Themen und ihre Ordnung neu bewerten und verbessern, dann die Übungen, auch im Zusammenhang der App.
 - **Pflicht und freiwillig müssen im Garten aufgehen:** Danach „noch eine Runde, um die Übungen so anzupassen, dass dieses Konzept aufgeht. Füge evtl. neue freiwillige Übungen hinzu, oder schwierigere Varianten bereits abgeschlossener Pflichtübungen“.
+
+### Daniels Bewertung der zweiten Runde (16.12.2026)
+
+Grundlage ist die dritte Fassung von [THEMEN-NEU.md](THEMEN-NEU.md) (Commit `c6c02a6`).
+
+- **14 Themen:** „Bei 14 bleiben“, auch wenn der Garten dafür drei neue Bereiche braucht.
+- **Hilfe bei der Pflicht:** „Ja, mit Hilfe“. Nach zwei misslungenen Runden bietet die App dieselbe Station mit weniger Antworten und einem Tipp an, und auch damit ist die Pflicht geschafft.
+- **Aufteilung in Pflicht und freiwillig:** in allen 14 Themen „Passt so“.
+- **Gut, ohne Anmerkung:** „Welches Zeichen hörst du?“, „Ganzton oder Halbton?“, „Von welcher Ziffer zu welcher?“, „Welcher Sprung war das?“, „Erst der Rhythmus“, „Still lesen“.
+- **Gut, mit Anmerkung:**
+  - „Im Schlag bleiben“: „Die Übung muss vereinfacht werden, es ist zu viel drum herum.“
+  - „Reibung oder Ruhe?“: „Formulierung reibt sich geht besser“
+- **Ändern:** „Angekommen?“: „Mit einer klareren Melodie ist das in Ordnung, sonst lieber weglassen.“
+- **Streichen:** „Ziffern singen“ (in der App heute die freiwillige Station `zf-singen`)
