@@ -14,7 +14,7 @@ import { chromium } from 'playwright-core';
 import { THEMEN, alleStationen } from '../js/lernweg.js';
 import { UEBUNGEN as SB_UEBUNGEN, ERKLAERUNGEN as SB_ERKLAERUNGEN } from '../js/ueben/stimmbildung.js';
 import { testnotenPdf } from './testnoten.mjs';
-import { WURZEL, starteServer, findeBrowser } from './browser.mjs';
+import { WURZEL, starteServer, findeBrowser, eingeblendet } from './browser.mjs';
 
 const AUSGABE = path.join(WURZEL, 'pruefung', 'ausgabe');
 
@@ -87,6 +87,7 @@ async function pruefeGeraet(browser, basis, geraet) {
   // Eine Übungsseite passt am Handy auf den Bildschirm, ohne zu rollen (Daniel, 15.12.2026, passeEin in js/runde.js)
   async function passtAufDenBildschirm(wann) {
     if (geraet.name !== 'handy') return;
+    await eingeblendet(seite);
     const zuHoch = await seite.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
     if (zuHoch > 0) probleme.push(`${geraet.name}, ${wo}: Übungsseite rollt ${wann} (${zuHoch} Punkte zu hoch)`);
   }

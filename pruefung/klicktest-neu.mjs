@@ -10,7 +10,7 @@ import { rm, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
 import { PLAN, alleStationenNeu } from '../js/lernplan/plan.js';
-import { WURZEL, starteServer, findeBrowser } from './browser.mjs';
+import { WURZEL, starteServer, findeBrowser, eingeblendet } from './browser.mjs';
 
 const AUSGABE = path.join(WURZEL, 'pruefung', 'ausgabe-neu');
 const KURZ = process.argv.includes('--kurz');
@@ -117,8 +117,7 @@ async function spiele(browser, basis, auftrag) {
   seite.on('console', (m) => m.type() === 'error' && melde(`Konsole: ${m.text()}`));
   seite.on('pageerror', (e) => melde(`Fehler im Skript: ${e.message}`));
   const passt = async (wann) => {
-    // Erst wenn die Leiste unten eingeblendet ist
-    await seite.waitForFunction(() => document.getAnimations().every((x) => x.playState !== 'running' || x.effect.getTiming().iterations === Infinity), null, { timeout: 3000 }).catch(() => {});
+    await eingeblendet(seite);
     const zu = await seite.evaluate(() => [document.documentElement.scrollHeight - window.innerHeight, document.documentElement.scrollWidth - window.innerWidth]);
     if (zu[0] > 0) melde(`Seite rollt ${wann}, ${zu[0]} Punkte zu hoch`);
     if (zu[1] > 1) melde(`Seite ist ${wann} zu breit`);

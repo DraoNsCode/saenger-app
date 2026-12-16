@@ -53,3 +53,11 @@ export function findeBrowser() {
   ];
   return kandidaten.find((p) => p && existsSync(p));
 }
+
+// Warten, bis nichts mehr eingeblendet wird. Die Leiste mit der Antwort schiebt sich von unten herein, solange ist die
+// Seite 12 Punkte höher. Wer sofort misst, meldet jede Seite als rollend (so am 16.12.2026 mit 670 Meldungen).
+export async function eingeblendet(seite) {
+  await seite
+    .waitForFunction(() => document.getAnimations().every((x) => x.playState !== 'running' || x.effect.getTiming().iterations === Infinity), null, { timeout: 3000 })
+    .catch(() => {});
+}
