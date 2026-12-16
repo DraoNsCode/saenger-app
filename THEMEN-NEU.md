@@ -1,6 +1,6 @@
 # Neuer Lernplan: Themen und Übungen
 
-> Vorschlag von Claude, 16.12.2026 (zweite Fassung), auf Daniels Auftrag vom 15.12.2026: Grundlagen für musikalisch ungebildete Sänger gleichwertig zur Chorprobe, unabhängig vom heutigen Garten, „als ob du es von neu machen würdest“. Nichts davon ist entschieden oder umgesetzt. Daniel bewertet jede Übung auf einer privaten Seite mit Beispielen zum Ausprobieren.
+> Vorschlag von Claude, 16.12.2026 (zweite Fassung), auf Daniels Auftrag vom 15.12.2026: Grundlagen für musikalisch ungebildete Sänger gleichwertig zur Chorprobe, unabhängig vom heutigen Garten, „als ob du es von neu machen würdest“. Nichts davon ist entschieden oder umgesetzt. Daniel hat die Übungen am 16.12.2026 bewertet, das Ergebnis steht in [ENTSCHEIDUNGEN.md](ENTSCHEIDUNGEN.md). **Diese Fassung ist danach noch nicht überarbeitet:** 11 Übungen fallen weg, 4 ändern sich, und Sprünge werden über Ziffern erklärt.
 
 Die erste Fassung (11 Themen nach dem Ablauf der Probe, 73 gesammelte Ideen, Quellen) steht in der Git-Geschichte, Commit `78a55a7`.
 

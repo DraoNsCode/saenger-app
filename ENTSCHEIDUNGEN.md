@@ -485,4 +485,36 @@ Auftrag: „Stelle den Bereich Chorlieder üben fertig. Frage mich nicht nach me
 - **Nötige Stationen dürfen ersetzt werden (Daniel, 15.12.2026):** auf die Frage, ob nötige Übungen durch andere ersetzt werden dürfen: „ja“.
 - **Merklieder (Daniel, 15.12.2026):** Claude soll an geeigneter Stelle sagen, für welche Intervalle Lieder gebraucht werden.
 - **Grundlagen gehören gleichwertig dazu (Daniel, 15.12.2026):** „Du hast dich bei den Themen an dem Verlauf der Chorprobe orientiert. Das ist nicht falsch, aber es geht auch nicht ausschließlich darum. Die Übungen sollen auch dazu dienen, musikalisch ungebildeten Sängern die wichtigen Grundlagen beizubringen.“
-- **Neu zusammenstellen, unabhängig vom Garten (Daniel, 15.12.2026):** Claude soll „eigenständig eine aktualisierte Struktur, Themen und Übungen“ zusammenstellen, „unabhängig von dem aktuellen Garten und den Zeichnungen in der App, also so, als ob du es von neu machen würdest“. Daniel will sie danach durchlesen und bewerten. Claudes Vorschlag steht in [THEMEN-NEU.md](THEMEN-NEU.md) (16.12.2026) und wartet auf Daniels Bewertung.
+- **Neu zusammenstellen, unabhängig vom Garten (Daniel, 15.12.2026):** Claude soll „eigenständig eine aktualisierte Struktur, Themen und Übungen“ zusammenstellen, „unabhängig von dem aktuellen Garten und den Zeichnungen in der App, also so, als ob du es von neu machen würdest“. Daniel will sie danach durchlesen und bewerten. Claudes Vorschlag steht in [THEMEN-NEU.md](THEMEN-NEU.md) (16.12.2026).
+
+### Daniels Bewertung des neuen Lernplans (16.12.2026)
+
+68 von 70 Übungen bewertet: 53 gut, 4 ändern, 11 streichen. Nicht bewertet: „Auf welchem Schlag?“ und „Der Auftakt“. Alle hier nicht genannten Übungen sind „gut“ ohne Anmerkung.
+
+- **Sprünge über Ziffern, nicht über Intervalle:** „Wir haben bisher meist versucht, Sprünge nicht mit Hilfe von Intervallen, sondern im Kontext von Ziffern zu erklären. Diesen Fokus würde ich nicht verschieben.“
+- **Streichen:**
+  - „Was zeigt der Dirigent?“ und „Dem Dirigenten folgen“ (ohne Anmerkung)
+  - „Wo steht deine Stimme?“: „Das ist überflüssig, zu einfach“
+  - „Silben und Noten“: „Die Silbe steht doch direkt unter der Note“
+  - „Deine schwersten Stellen“: „Das passt nicht wirklich zum Konzept der Übeapp“
+  - „Halte deine Stimme“: „Gut, aber passt nicht zum Konzept“
+  - „Erster Durchlauf“: „Passt nicht in das Konzept. Evtl. in den Singübungen Teil“
+  - „Wo ist die 1?“: „Das ist eher zu schwer.“
+  - „Schau auf den Schluss“: „Zu schwer“
+  - „Der Ton, der nach Hause zieht“ (ohne Anmerkung)
+  - „3/4 oder 6/8?“: „Das ist nicht ganz korrekt“
+- **Ändern:**
+  - „Im Schlag bleiben“: „Übung war mir zuerst nicht ganz klar“
+  - „Welches Zeichen hörst du?“: „Wenn, dann würde ich als Antwortmöglichkeiten die Zeichen nehmen, nicht die ausgeschriebene Bedeutung. Und die Audio muss klarer sein“
+  - „Ziffern singen“: „Das Prinzip ist in Ordnung, aber besser mit anderen Beispielen“
+  - „Still lesen“: „Gute Aufgabe, aber besser erklären oder aufbauen“
+- **Gut, mit Anmerkung:**
+  - „Nachsummen“: „Evtl. Überprüfung durch Mikro. Ansonsten nur optional“
+  - „Mitlesen mit allen Stimmen“: „Hier die eigene Stimme etwas lauter“
+  - „Note und Taste“: „Am besten optional“
+  - „Angekommen?“: „Hier werden unsere Sänger Schwierigkeiten haben. Entweder diese Übung leicht gestalten, oder besser heranführen.“
+  - „Ganzton oder Halbton?“: „Auch hier haben die meisten Sänger große Schwierigkeiten.“
+  - „Unten, Mitte oder oben?“: „Wir hatten eine sehr ähnliche Übung schon mit Ziffern. Entscheide dich für eine von beiden“
+  - „Wann kommt der nächste Ton?“: „Es gab schon eine sehr ähnliche Aufgabe“
+  - „Reibung oder Ruhe?“: „An diese Aufgabe muss gut herangeführt werden“
+- **Merklieder:** Für die Quarte aufwärts hat Daniel Lieder genannt (auf der privaten Bewertungsseite).
