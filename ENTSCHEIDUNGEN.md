@@ -538,5 +538,6 @@ Grundlage ist die dritte Fassung von [THEMEN-NEU.md](THEMEN-NEU.md) (Commit `c6c
 - **Gut, mit Anmerkung:**
   - „Im Schlag bleiben“: „Die Übung muss vereinfacht werden, es ist zu viel drum herum.“
   - „Reibung oder Ruhe?“: „Formulierung reibt sich geht besser“
-- **Ändern:** „Angekommen?“: „Mit einer klareren Melodie ist das in Ordnung, sonst lieber weglassen.“
+- **Ändern:** „Angekommen?“: „Mit einer klareren Melodie ist das in Ordnung, sonst lieber weglassen.“ (Abgelöst am selben Tag: gestrichen, siehe unten.)
 - **Streichen:** „Ziffern singen“ (in der App heute die freiwillige Station `zf-singen`)
+- **Letzte drei Übungen (Daniel, 16.12.2026, nach der Überarbeitung):** „Im Schlag bleiben“ (nur noch eine Tippfläche): „Gut“. „Spannung oder Ruhe?“ (vorher „Reibung oder Ruhe?“): „Gut“. „Angekommen?“: „Streichen“, damit auch die zwei freiwilligen Stationen dazu. Das Thema „Grundton und Ziffern“ hat dadurch drei Pflichtstationen, der ganze Plan 47.

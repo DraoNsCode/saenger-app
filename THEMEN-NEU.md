@@ -1,12 +1,12 @@
 # Neuer Lernplan: Themen und Übungen
 
-> Zusammengestellt von Claude, 16.12.2026 (vierte Fassung). **Von Daniel bestätigt** (16.12.2026, [ENTSCHEIDUNGEN.md](ENTSCHEIDUNGEN.md)): die 14 Themen, die Aufteilung in Pflicht und freiwillig in jedem Thema und die Hilfe nach zwei misslungenen Runden. Noch offen sind drei Übungen, die nach seinen Anmerkungen geändert sind: „Im Schlag bleiben“, „Angekommen?“ und „Spannung oder Ruhe?“. Wortlaut, Beispiele und der Abschnitt „Für die Umsetzung“ sind Vorschläge. In der App ist noch nichts davon umgesetzt.
+> Zusammengestellt von Claude, 16.12.2026 (fünfte Fassung). **Von Daniel bestätigt** (16.12.2026, [ENTSCHEIDUNGEN.md](ENTSCHEIDUNGEN.md)): die 14 Themen, die Aufteilung in Pflicht und freiwillig in jedem Thema, die Hilfe nach zwei misslungenen Runden und alle Übungen. Wortlaut, Beispiele und der Abschnitt „Für die Umsetzung“ sind Vorschläge. In der App ist noch nichts davon umgesetzt.
 
 Frühere Fassungen stehen in der Git-Geschichte: die erste (11 Themen nach dem Ablauf der Probe) in Commit `78a55a7`, die zweite (17 Themen, 70 Übungen) in Commit `88e3c4e`, die dritte in Commit `c6c02a6`.
 
 ## Überblick
 
-14 Themen mit 48 Pflichtstationen und 94 freiwilligen, dazu je Thema der gemischte Abschluss. Heute sind es 11 Themen mit 38 Pflichtstationen und 50 freiwilligen.
+14 Themen mit 47 Pflichtstationen und 92 freiwilligen, dazu je Thema der gemischte Abschluss. Heute sind es 11 Themen mit 38 Pflichtstationen und 50 freiwilligen.
 
 - **Das Notenblatt verstehen:** 1 Hoch und tief · 2 Der Schlag · 3 Der Takt · 4 Das Chorblatt · 5 Notennamen. Danach kannst du deine Stimme mitlesen, ihre Noten benennen und im Schlag bleiben.
 - **Töne und Rhythmen:** 6 Achtel · 7 Grundton und Ziffern · 8 Punkt und Bogen · 9 Halbton, Kreuz und Be · 10 Sprünge. Danach hast du Tonleiter, Sprünge und die häufigsten Rhythmen im Ohr.
@@ -23,7 +23,7 @@ Frühere Fassungen stehen in der Git-Geschichte: die erste (11 Themen nach dem A
 ## Wie Pflicht und freiwillig aufgehen
 
 - **Pflicht** ist eine Übung, wenn spätere Themen sie voraussetzen oder wenn fast jeder sie in den meisten Liedern braucht. Sie muss ohne Singen und ohne Mikrofon prüfbar und für Anfänger zu schaffen sein. Keine zwei Pflichtstationen üben dasselbe.
-- **Freiwillig** sind schwerere Fassungen derselben Übung, eigene Übungen mit höherem Anspruch und jedes Selbersingen (7 Stationen).
+- **Freiwillig** sind schwerere Fassungen derselben Übung, eigene Übungen mit höherem Anspruch und jedes Selbersingen (6 Stationen).
 - **Beete im Garten:** Jede Pflichtstation ist ein Beet. Nach der Pflicht ist es jung, nach allen freiwilligen Stationen in voller Blüte. Deshalb hat jede Pflichtstation mindestens eine freiwillige.
 - **Spätblüher:** 5 freiwillige Stationen erscheinen erst mit einem späteren Thema und führen in ein früheres Beet zurück.
 - **Hilfe:** Wer eine Pflichtstation zweimal nicht schafft, bekommt dieselbe Station mit weniger Antworten und einem Tipp angeboten. Auch damit ist die Pflicht geschafft.
@@ -71,7 +71,7 @@ Das wird erklärt:
 
 Stationen:
 
-- **Im Schlag bleiben** (Pflicht, Tippen, noch offen). Du tippst bei jedem Schlag einmal. Mittendrin wird die Musik kurz still, und du tippst einfach weiter. *Wozu:* Der innere Schlag ist die Grundlage für jeden Rhythmus. Die stille Stelle zeigt, ob man ihn wirklich hat.
+- **Im Schlag bleiben** (Pflicht, Tippen). Du tippst bei jedem Schlag einmal. Mittendrin wird die Musik kurz still, und du tippst einfach weiter. *Wozu:* Der innere Schlag ist die Grundlage für jeden Rhythmus. Die stille Stelle zeigt, ob man ihn wirklich hat.
   - Acht Schläge Stille: Die Musik bleibt doppelt so lange weg.
   - Langsam: Im langsamen Tempo ist es schwerer, gleichmäßig zu bleiben.
 - **Wie lang ist die Note?** (Pflicht, Sehen und hören). Ein Ton erklingt, dazu leise Schläge. Du wählst das passende Notenzeichen. Umgekehrt siehst du ein Zeichen und sagst, wie viele Schläge es dauert. Pausen gehören dazu. *Wozu:* Man lernt das Zeichen zusammen mit der Dauer, nicht als Vokabel.
@@ -187,7 +187,7 @@ Stationen:
 
 ### 7 Grundton und Ziffern
 
-Du hörst den Grundton heraus und findest von dort die anderen Töne.
+Du findest von der 1 aus die anderen Töne, auf dem Blatt und mit dem Ohr.
 
 Das wird erklärt:
 
@@ -198,9 +198,6 @@ Das wird erklärt:
 
 Stationen:
 
-- **Angekommen?** (Pflicht, Hören, noch offen). Du hörst zweimal dasselbe Stück einer bekannten Melodie, nur der Schluss ist anders. Einmal klingt er angekommen, einmal so, als müsste noch etwas kommen. *Wozu:* Wer den Grundton spürt, findet von dort alle anderen Töne.
-  - Nur ein Schluss: Du hörst eine Melodie nur einmal und ohne Begleitung: angekommen oder nicht?
-  - Den Schlusston summen (Singen): Die Melodie bricht kurz vor dem Ende ab. Du summst den Ton, der fehlt, und vergleichst.
 - **Welche Ziffer?** (Pflicht, Sehen). Die 1 ist eingezeichnet, jedes Mal an einer anderen Stelle. Welche Ziffer hat die zweite Note? Sie kann auch unter der 1 stehen. *Wozu:* So geht es in jedem Lied, ohne etwas über Tonarten zu wissen. Bisher stand die 1 immer auf dem c.
   - Eine ganze Zeile: Du gibst allen Noten einer Zeile ihre Ziffer.
 - **Ziffern hören** (Pflicht, Hören). Du hörst 1 3 5 3 1, damit du weißt, wo die 1 liegt. Dann kommt ein Ton. Welche Ziffer war es? *Wozu:* Der Kern der Gehörbildung: Man erkennt Töne an ihrer Rolle im Lied.
@@ -352,7 +349,7 @@ Stationen:
 - **Hörst du deine Stimme?** (Pflicht, Sehen und hören). Eine kurze vierstimmige Zeile erklingt zweimal. Beim zweiten Mal singt deine Stimme an einer Stelle einen anderen Ton. Bei welchem Akkord? *Wozu:* Die eigene Stimme aus dem Ganzen heraushören. Heute ist die Übung nur freiwillig, sie gehört zum Kern.
   - Alle gleich laut: Deine Stimme wird nicht mehr hervorgehoben.
   - Welche Stimme war es?: Diesmal kann jede der vier Stimmen den anderen Ton singen.
-- **Spannung oder Ruhe?** (Pflicht, Hören, noch offen). Du hörst zwei Klänge aus je zwei Tönen. Einer klingt ruhig. Der andere klingt gespannt, als müsste es gleich weitergehen. Welcher ist das? *Wozu:* Wer solche Spannung kennt, erschrickt nicht, wenn sie im Lied kommt, und bleibt bei seiner Stimme.
+- **Spannung oder Ruhe?** (Pflicht, Hören). Du hörst zwei Klänge aus je zwei Tönen. Einer klingt ruhig. Der andere klingt gespannt, als müsste es gleich weitergehen. Welcher ist das? *Wozu:* Wer solche Spannung kennt, erschrickt nicht, wenn sie im Lied kommt, und bleibt bei seiner Stimme.
   - Mit vier Stimmen: Jetzt sind es ganze Akkorde: gespannt oder ruhig?
   - Genau gleich?: Zwei fast gleiche Töne erklingen nacheinander. Ist der zweite gleich, etwas höher oder etwas tiefer?
   - Ruhig oder flatternd?: Zwei fast gleiche Töne erklingen zugleich. Passen sie genau, ist der Klang ruhig.
@@ -383,7 +380,7 @@ Stationen:
 
 ## Weggefallen
 
-- **Von Daniel gestrichen:** zwölf Übungen, einzeln in ENTSCHEIDUNGEN.md, zuletzt „Ziffern singen“.
+- **Von Daniel gestrichen:** 13 Übungen, einzeln in ENTSCHEIDUNGEN.md, zuletzt „Ziffern singen“ und „Angekommen?“.
 - **Doppelt:** „Unten, Mitte oder oben?“, weil „Ziffern hören“ fast dasselbe übt (Daniel: „Entscheide dich für eine von beiden“).
 
 ## Für die Umsetzung
