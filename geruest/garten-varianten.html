@@ -106,13 +106,13 @@ const VARIANTEN = [
 ];
 const URTEIL = {
   a: { gut: ['Jede Station ist ein eigenes Ding. Man sieht sofort, was man sich erarbeitet hat.', 'Passt für jeden Bereich, auch mit Bäumen, Töpfen oder Teichen.', 'Misslingt ein Bild, wird nur dieses eine neu gemalt. Eine neue Station ist ein neues Beet.'],
-       schlecht: ['Viel freier Boden. Am Anfang wirkt der Bereich noch leer.', 'Die Beete stehen einzeln da, weniger wie eine zusammenhängende Anlage.', 'Braucht die meisten Ideen: für jede Station ein eigenes Motiv.'],
+       schlecht: ['Nach der Pflicht sind die Beete noch ziemlich kahl. Das würde ich dichter malen.', 'Viel freier Boden. Am Anfang wirkt der Bereich noch leer.', 'Die Beete stehen einzeln da, weniger wie eine zusammenhängende Anlage.', 'Braucht die meisten Ideen: für jede Station ein eigenes Motiv.'],
        zahl: '4 Bilder für den Bereich, 360 KB' },
-  b: { gut: ['Das stärkste Gesamtbild. Den Bereich erkennt man auch im Vorbeiscrollen wieder.', 'Alle Zustände passen genau, weil die KI dreimal dasselbe Netz ausmalt.'],
+  b: { gut: ['Das stärkste Gesamtbild. Den Bereich erkennt man auch im Vorbeiscrollen wieder.', 'Alle Zustände passen genau, weil die KI dreimal dasselbe Netz ausmalt.', 'Blüht schon nach der Pflicht kräftig.'],
        schlecht: ['Jeder Bereich braucht ein eigenes Netz. Kommt eine Station dazu, entsteht der ganze Bereich neu.', 'Wirkt steiler von oben und etwas härter gemalt als A und C. Die gelben Rosen wechseln den Farbton.', 'Die Reihenfolge der Stationen ist weniger klar, weil sie um den Brunnen liegen.', 'Passt nur zu angelegten Gärten, nicht zu Weinberg oder Teich.'],
        zahl: '3 Bilder und ein gerechnetes Netz, 440 KB' },
   c: { gut: ['Am meisten Farbe. Der Bereich sticht beim Scrollen am deutlichsten hervor.', 'Die Reihenfolge ist eindeutig: Band für Band nach oben.', 'Einfach zu bauen und zu erweitern.'],
-       schlecht: ['Am Anfang nur breite braune Streifen.', 'Der geschwungene Weg fehlt, es wirkt eher wie Stufen als wie ein Spaziergang.', 'Vierzehnmal hintereinander würde es eintönig.'],
+       schlecht: ['Am Anfang nur breite braune Streifen. Auch nach der Pflicht ist noch viel Erde zu sehen.', 'Der geschwungene Weg fehlt, es wirkt eher wie Stufen als wie ein Spaziergang.', 'Vierzehnmal hintereinander würde es eintönig.'],
        zahl: '4 Bilder für den Bereich, dazu einmal die Treppe, 440 KB' },
 };
 const el = (tag, attr = {}, ...kinder) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attr)) k === 'html' ? e.innerHTML = v : e.setAttribute(k, v); e.append(...kinder); return e; };

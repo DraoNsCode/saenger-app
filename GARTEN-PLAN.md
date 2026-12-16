@@ -53,6 +53,8 @@ Werkzeuge in `garten/bau/`: `schneiden.py` (Bausteine), `boden.py` (Boden und We
 | Bilder | 4 | 3 und ein Netz | 4, dazu einmal die Treppe |
 | Größe | 360 KB | 440 KB | 440 KB |
 
+**Auffällig:** Nach der Pflicht sind die Beete in A und C noch ziemlich kahl, B blüht da schon kräftig. Für die endgültigen Bilder den mittleren Zustand dichter malen lassen.
+
 **Empfehlung:** mischen. Boden, Weg und Mauern sind gleich, deshalb passen die Formen in einen Garten. A als Grundform, C für Felder und Terrassen, B für wenige besondere Anlagen.
 
 ## 5. Die 14 Bereiche
