@@ -1,4 +1,4 @@
-// Prüft den neuen Lernweg (js/lernplan/) ohne Browser: Umfang laut Daniels Entscheidung vom 16.12.2026, und für jede
+// Prüft den Lernweg (js/lernplan/) ohne Browser: Umfang laut Daniels Entscheidung vom 16.12.2026, und für jede
 // Station, Stimme und Hilfestufe viele gewürfelte Aufgaben.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,17 +10,15 @@ globalThis.localStorage = {
   removeItem: (k) => delete speicher[k],
 };
 
-const { PLAN, alleStationenNeu, planThema, pflichtStationen, freieZu, aufgabenZahl, danach } = await import('../js/lernplan/plan.js');
+const { THEMEN, alleStationen, thema, pflichtStationen, freieZu, aufgabenZahl, danach } = await import('../js/lernplan/plan.js');
 const { aufgabenPlan, aufgabenGeber, wissenKarten } = await import('../js/lernplan/runde.js');
 const { toene, raster, taktLaenge, dauer, alteration } = await import('../js/lernplan/zeile.js');
 const { schlagUrteil, klopfUrteil, einsatzUrteil, halteUrteil } = await import('../js/lernplan/klopfen.js');
-const { planErgebnis, planStand } = await import('../js/speicher.js');
-const { mische } = await import('../js/abgleich.js');
 const { STIMMEN } = await import('../js/musik.js');
 
 const ROLLEN = ['S', 'A', 'T', 'B'];
-const mitVorzeichen = PLAN.findIndex((t) => t.id === 'kreuz-be');
-const themaNr = (s) => PLAN.findIndex((t) => t.id === s.themaId);
+const mitVorzeichen = THEMEN.findIndex((t) => t.id === 'kreuz-be');
+const themaNr = (s) => THEMEN.findIndex((t) => t.id === s.themaId);
 // Diese Stationen zeigen mit Absicht auch den anderen Schlüssel
 const OHNE_DATEN = new Set(['weg-durchs-lied', 'da-capo', 'coda']);
 const BEIDE_SCHLUESSEL = new Set(['anderer-schluessel', 'ganzes-system']);
@@ -28,30 +26,30 @@ const BEIDE_SCHLUESSEL = new Set(['anderer-schluessel', 'ganzes-system']);
 // ---------- Aufbau ----------
 
 test('14 Themen, 47 Pflichtstationen, 92 freiwillige', () => {
-  assert.equal(PLAN.length, 14);
-  const alle = alleStationenNeu().filter((s) => !s.mischung);
+  assert.equal(THEMEN.length, 14);
+  const alle = alleStationen().filter((s) => !s.mischung);
   assert.equal(alle.filter((s) => !s.freiwillig).length, 47);
   assert.equal(alle.filter((s) => s.freiwillig).length, 92);
 });
 
 test('Jede Station hat eigene Kennung, Titel und Beschreibung, jede Pflichtstation mindestens eine freiwillige', () => {
-  const alle = alleStationenNeu();
+  const alle = alleStationen();
   assert.equal(new Set(alle.map((s) => s.id)).size, alle.length);
   for (const s of alle) assert.ok(s.titel && s.was && s.was.endsWith('.') | s.was.endsWith('?') | s.was.endsWith('“'), `${s.id}: ${s.was}`);
-  for (const t of PLAN) {
+  for (const t of THEMEN) {
     assert.ok(t.ziel && t.titel && ['A', 'B', 'C'].includes(t.teil), t.id);
     for (const s of pflichtStationen(t)) assert.ok(freieZu(s).length >= 1, s.id);
   }
 });
 
 test('Spätblüher erscheinen erst mit einem späteren Thema, es sind fünf', () => {
-  const spaet = alleStationenNeu().filter((s) => s.ab);
+  const spaet = alleStationen().filter((s) => s.ab);
   assert.equal(spaet.length, 5);
-  for (const s of spaet) assert.ok(PLAN.indexOf(planThema(s.ab)) > themaNr(s), s.id);
+  for (const s of spaet) assert.ok(THEMEN.indexOf(thema(s.ab)) > themaNr(s), s.id);
 });
 
 test('Der Weg führt durch alle Pflichtstationen und Abschlüsse', () => {
-  let s = PLAN[0].stationen[0];
+  let s = THEMEN[0].stationen[0];
   const weg = [s.id];
   while ((s = danach(s))) weg.push(s.id);
   assert.equal(weg.length, 47 + 14);
@@ -104,7 +102,7 @@ function pruefeBild(bild, k, s, wo, eigenerSchluessel = true) {
   for (const x of st) {
     pruefeTakte(x.takte, quelle.takt, wo);
     if (eigenerSchluessel && bild.zeile && x.schluessel !== 'none' && !BEIDE_SCHLUESSEL.has(s.id)) assert.equal(x.schluessel, STIMMEN[k.stimme].schluessel, `${wo}: Schlüssel`);
-    if (Math.max(themaNr(s), s.ab ? PLAN.findIndex((t) => t.id === s.ab) : 0) < mitVorzeichen) {
+    if (Math.max(themaNr(s), s.ab ? THEMEN.findIndex((t) => t.id === s.ab) : 0) < mitVorzeichen) {
       assert.ok(!quelle.vz, `${wo}: Vorzeichen vor Thema 9`);
       assert.ok(x.takte.flat().every((n) => n.vorz == null), `${wo}: Vorzeichen vor Thema 9`);
     }
@@ -185,7 +183,7 @@ function pruefeAufgabe(a, k, s, hilfe) {
 }
 
 const RUNDEN = 2;
-for (const t of PLAN)
+for (const t of THEMEN)
   test(`Aufgaben: ${t.titel}`, () => {
     for (const s of t.stationen)
       for (const stimme of ROLLEN)
@@ -206,7 +204,7 @@ for (const t of PLAN)
   });
 
 test('In einer Runde kommt dieselbe Aufgabe nicht zweimal hintereinander', () => {
-  for (const s of alleStationenNeu().filter((x) => !x.mischung && !x.tippen && !x.reihe))
+  for (const s of alleStationen().filter((x) => !x.mischung && !x.tippen && !x.reihe))
     for (const stimme of ROLLEN) {
       const plan = aufgabenPlan(s);
       const gib = aufgabenGeber(plan, { stimme }, false);
@@ -216,7 +214,7 @@ test('In einer Runde kommt dieselbe Aufgabe nicht zweimal hintereinander', () =>
 });
 
 test('Die richtige Antwort steht nicht immer an derselben Stelle', () => {
-  for (const s of alleStationenNeu().filter((x) => !x.mischung && !x.tippen && !x.reihe)) {
+  for (const s of alleStationen().filter((x) => !x.mischung && !x.tippen && !x.reihe)) {
     const plan = aufgabenPlan(s);
     const orte = new Set();
     for (let r = 0; r < 2; r++) {
@@ -234,7 +232,7 @@ test('Die richtige Antwort steht nicht immer an derselben Stelle', () => {
 // ---------- Erklärungen ----------
 
 test('Erklärkarten: je Stimme lesbar, Bild und Klang passen zusammen', () => {
-  for (const s of alleStationenNeu())
+  for (const s of alleStationen())
     for (const stimme of ROLLEN)
       for (const w of wissenKarten(s, { stimme })) {
         const wo = `Erklärung ${s.id} ${stimme}`;
@@ -247,7 +245,7 @@ test('Erklärkarten: je Stimme lesbar, Bild und Klang passen zusammen', () => {
 });
 
 test('Vor jeder ersten Pflichtstation eines Themas steht eine Erklärung', () => {
-  for (const t of PLAN) assert.ok(t.stationen[0].wissen?.length, t.id);
+  for (const t of THEMEN) assert.ok(t.stationen[0].wissen?.length, t.id);
 });
 
 // ---------- Urteile beim Tippen ----------
@@ -274,28 +272,6 @@ test('Klopfen, Einsatz und Halten', () => {
   const toene = [{ t: 0, d: 2 }, { t: 2, d: 1 }];
   assert.ok(halteUrteil([[0, 1.9], [2, 3]], toene, 1).richtig);
   assert.match(halteUrteil([[0, 1], [2, 3]], toene, 1).text, /zu früh losgelassen/);
-});
-
-// ---------- Fortschritt ----------
-
-test('Misslungene Runden zählen bis zur Hilfe, geschafft bleibt geschafft', () => {
-  planErgebnis({ id: 'takt-probe', richtig: 3, gesamt: 8, geschafft: false });
-  planErgebnis({ id: 'takt-probe', richtig: 4, gesamt: 8, geschafft: false });
-  assert.equal(planStand('takt-probe').daneben, 2);
-  assert.equal(planErgebnis({ id: 'takt-probe', richtig: 7, gesamt: 8, geschafft: true }), true);
-  assert.equal(planErgebnis({ id: 'takt-probe', richtig: 2, gesamt: 8, geschafft: false }), false);
-  const st = planStand('takt-probe');
-  assert.ok(st.geschafft && st.beste === 7 && st.versuche === 4 && !st.daneben);
-});
-
-test('Gerät und Konto: der Stand im neuen Lernweg geht nicht verloren', () => {
-  const a = { stimme: 'A', stationen: {}, plan: { stationen: { x: { geschafft: true, beste: 6, versuche: 1 } }, gesehen: { x: true } } };
-  const b = { stimme: 'A', stationen: {}, plan: { stationen: { x: { geschafft: false, beste: 4, versuche: 3, daneben: 2 }, y: { geschafft: false, beste: 2, versuche: 2, daneben: 2 } }, gesehen: { y: true } } };
-  const m = mische(a, b).plan;
-  assert.ok(m.stationen.x.geschafft && !m.stationen.x.daneben);
-  assert.equal(m.stationen.y.daneben, 2);
-  assert.deepEqual(m.gesehen, { x: true, y: true });
-  assert.ok(mische(a, { stimme: 'A', stationen: {} }).plan.stationen.x.geschafft, 'Konto ohne neuen Lernweg');
 });
 
 // alteration wird oben über toene benutzt; hier nur ein Anker für die Namen der Vorzeichen

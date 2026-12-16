@@ -534,7 +534,7 @@ export const ARTEN = { wahl, noten, beschriften, taste, singen, ...KLOPFARTEN };
 
 // Eine Aufgabe zeigen. Liefert die Funktion zum Aufräumen.
 export function zeigeArt(el, a, fertig) {
-  document.dispatchEvent(new CustomEvent('lernplan:aufgabe', { detail: a })); // für den Klick-Test (pruefung/klicktest-neu.mjs)
+  document.dispatchEvent(new CustomEvent('lernplan:aufgabe', { detail: a })); // für den Klick-Test (pruefung/klicktest-uebungen.mjs)
   const abbau = ARTEN[a.art || 'wahl'](el, a, fertig);
   return () => {
     if (abbau) abbau();

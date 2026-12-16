@@ -1,5 +1,7 @@
 # Lernweg – Vorschlag
 
+> **Abgelöst am 17.12.2026.** Der Lernweg der App steht in [THEMEN-NEU.md](THEMEN-NEU.md), die Stationen in `js/lernplan/`. Diese Seite beschreibt den früheren Weg mit elf Etappen und bleibt nur zum Nachlesen.
+
 Stand 19.11.2026. Diese Seite enthält Vorschläge von Claude. Was Daniel davon bestätigt oder geändert hat, steht in [ENTSCHEIDUNGEN.md](ENTSCHEIDUNGEN.md); bei Widersprüchen gilt ENTSCHEIDUNGEN.md.
 
 ## Die Idee

@@ -5,9 +5,10 @@ import { h, ichUmschalter, seitenKopf, abschnitt } from '../ui.js';
 import { alleFunde, neueFunde, BILDER } from '../abzeichen.js';
 import { zustand, aendere } from '../speicher.js';
 
-// Lage der Bretter im Regalbild (garten/fundstuecke/regal.webp) in Prozent: Oberkante jedes Bretts, Mitte jeder Spalte
+// Lage der Bretter im Regalbild (garten/fundstuecke/regal.webp) in Prozent: Oberkante jedes Bretts, Mitte jeder Spalte.
+// Auf einem Brett stehen drei, bei mehr als zwölf Fundstücken vier (14 Themen und die Glocke).
 const BODEN = [33.2, 51.5, 70, 88.6];
-const SPALTE = [29, 50, 71];
+const SPALTEN = { 3: [29, 50, 71], 4: [23, 41, 59, 77] };
 
 export function datumText(iso) {
   const [j, m, t] = iso.split('-');
@@ -59,6 +60,7 @@ function karteInhalt(f) {
 }
 
 function regalAnsicht(r, karte, neu) {
+  const spalten = SPALTEN[r.funde.length > 12 ? 4 : 3];
   const plaetze = r.funde.map((f, i) => {
     const gefunden = f.anzahl > 0;
     const knopf = h(
@@ -66,7 +68,7 @@ function regalAnsicht(r, karte, neu) {
       {
         type: 'button',
         class: 'fund-platz' + (gefunden ? '' : ' leer') + (neu.has(f.id) ? ' neu' : ''),
-        style: { left: `${SPALTE[i % 3]}%`, top: `${BODEN[Math.floor(i / 3)] - 13}%` },
+        style: { left: `${spalten[i % spalten.length]}%`, top: `${BODEN[Math.floor(i / spalten.length)] - 13}%` },
         'aria-label': gefunden ? `${f.name}${f.stufen.length > 1 ? `, ${f.anzahl} von ${f.stufen.length}` : ''}` : 'Leerer Platz, noch nicht gefunden',
         onclick: () => {
           karte.replaceChildren(...karteInhalt(f));
@@ -79,7 +81,7 @@ function regalAnsicht(r, karte, neu) {
     );
     return knopf;
   });
-  return h('div', { class: 'regal', style: { backgroundImage: `url("${BILDER}regal.webp")` } }, ...plaetze);
+  return h('div', { class: 'regal' + (spalten.length === 4 ? ' eng' : ''), style: { backgroundImage: `url("${BILDER}regal.webp")` } }, ...plaetze);
 }
 
 export function zeigeAbzeichen(wurzel) {

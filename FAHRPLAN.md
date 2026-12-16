@@ -22,9 +22,9 @@ Daniel testet die ganze Zeit mit. Was fertig und geprüft ist, geht mit Daniels 
 
 Antwort auf Daniels Frage „Was muss jetzt noch gemacht werden?“. Reihenfolge und Wege sind Vorschläge von Claude.
 
-1. **Neuer Lernweg ersetzt den bisherigen:** Die 14 Themen werden der Weg der App, mit Freischalten der Reihe nach. „Themen“, „Heute üben“, Pflege und Fundstücke hängen noch am alten Weg (`js/lernweg.js`) und werden umgestellt. Danach fallen die alten Übungen weg. Bis der Garten passt, steht auf dem ersten Reiter die Liste der Themen. Der Fortschritt im alten Weg lässt sich nicht übertragen, betroffen ist nur Daniel.
+1. ~~**Neuer Lernweg ersetzt den bisherigen.**~~ Erledigt am 17.12.2026 (Daniel: „Baue den neuen Lernweg ein.“). Auf dem ersten Reiter steht bis zum neuen Garten eine Liste.
 2. **Daniel probiert in der App aus** (Klang, Tempo, Tippen, Schwierigkeit), Claude arbeitet die Anmerkungen ein.
-3. **Garten für 14 Themen:** heute 11 Bereiche mit 38 Beeten, gebraucht werden 14 Bereiche mit 47 Beeten, dazu je Bereich ein Abschluss und drei neue Fundstücke. Daniel entscheidet, ob der Garten erweitert oder neu gezeichnet wird. Erst nach Schritt 2, weil jede gestrichene oder neue Station ein Beet ändert.
+3. **Garten für 14 Themen:** Daniel hat am 17.12.2026 entschieden, ihn neu zu planen und zu zeichnen. Claude bewertet die bisherigen Wege, plant und zeigt drei Varianten eines Bereichs. Nach Daniels Wahl folgen die übrigen Bereiche, die Kapelle und der Einbau.
 4. **Lieder:** Acht fehlen noch, die meisten der 152 anhörbaren sind automatisch gelesen und ungeprüft.
 5. **Geräte:** Probe auf einem iPhone, dazu Ton und Benachrichtigung auf Android (beides ungeprüft).
 6. **Einführung im Chor.** Das Mikrofon bleibt ein Zusatz für später.

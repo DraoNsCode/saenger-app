@@ -5,7 +5,7 @@ description: Stand, Werkzeuge und Erfahrungen für die Grafik des Klostergartens
 
 # Garten-Grafik
 
-**Umgeschaltet (15.12.2026):** `#/weg` zeigt den Garten aus dem Lageplan (`garten/neu/plan/`, Ausgabe `garten/neu/web/`, Ansicht `js/views/garten-neu.js`); der alte liegt unter `#/garten-alt` (ENTSCHEIDUNGEN.md, „Umschalten“). Änderungen am Garten sind damit sofort für alle Sänger live.
+**Neu geplant (17.12.2026):** Daniel lässt den Garten für die 14 Themen neu planen und zeichnen (ENTSCHEIDUNGEN.md, „Neuer Lernweg eingebaut, Garten neu planen und zeichnen“). Plan und Vorgehen: GARTEN-PLAN.md. Stil und Perspektive des Gartens aus dem Lageplan passen; es störten viele kleine Details, in denen die erarbeiteten Beete untergehen, und zu viel Grün. Alles Weitere auf dieser Seite ist Erfahrung aus den früheren Anläufen.
 
 **Grund und Module (15.12.2026):** Die KI malt Ausschnitte ohne Modul (Baum, Beet, Pflanzen), `grund.py` richtet sie aus und übernimmt nur Geändertes; darauf setzen `gehoelz.py grund=bild`, `module.py` (Kreuzgang) und `beete.py` (Rahmen aus dem vollen Bild). Bewährt: Ausschnitt mit etwa 70 Pixeln Rand (sonst zoomt die KI), „Keep … exactly the same“, Ausrichten mit ECC, bei Zoom erst SIFT. Einzelheiten: GARTEN-NEUSTART.md, „Grund und Module“.
 

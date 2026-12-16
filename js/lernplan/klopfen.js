@@ -1,4 +1,4 @@
-// Neuer Lernweg: Aufgaben, bei denen man im Takt tippt. Alle haben dieselbe Bedienung: eine einzige große Fläche.
+// Aufgaben, bei denen man im Takt tippt. Alle haben dieselbe Bedienung: eine einzige große Fläche.
 // Antippen startet, dann zählt die App ein, dann tippt man auf dieselbe Fläche (Daniel, 16.12.2026, zu „Im Schlag
 // bleiben“: „Die Übung muss vereinfacht werden, es ist zu viel drum herum“). Danach ein Satz Rückmeldung.
 //   schlag:  bei jedem Schlag einmal tippen, auch wenn es still wird. { anzahl, still: [von, bis) in Schlägen }
@@ -9,7 +9,7 @@
 import { h, text, hatTastatur } from '../ui.js';
 import { zeichne, notenElemente } from '../noten.js';
 import { audio, zeitAusEreignis, ton, kanal, ausblenden, jetzt } from '../klang.js';
-import { vergleiche, halteHinweis } from '../uebungen/tippen.js';
+import { vergleiche, halteHinweis } from './tippen.js';
 import { spiele, halt, um } from './spielen.js';
 
 function buehne(el, a, { sagt, waehrend, fertigIn, beiEnde, druck = null }) {

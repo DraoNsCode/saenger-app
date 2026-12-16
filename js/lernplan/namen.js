@@ -1,14 +1,10 @@
-// Gemeinsame Hilfen für Etappe 3 „Notennamen“ (ENTSCHEIDUNGEN.md, „Etappe 3“, 26.11.2026).
+// Notennamen im System: Positionen, Orte in Worten, Merknoten, Notenwörter und Tasten.
 // Positionen im Notensystem: 0 = unterste Linie, 1 = erster Zwischenraum … 8 = oberste Linie,
 // darunter und darüber geht es mit Hilfslinien weiter (-2 = erste Hilfslinie unten, 10 = erste Hilfslinie oben).
-import { STIMMEN, UNTEN, NAMEN, notenname, zufall } from '../musik.js';
+// Aus den Übungen des früheren Lernwegs übernommen (bis 17.12.2026 js/uebungen/namen.js, notenname.js, klavier.js).
+import { STIMMEN, UNTEN, notenname, waehle, mische } from '../musik.js';
 
-export { NAMEN, notenname };
-
-// Bis zu drei Hilfslinien unter und über dem System (freiwillige Stationen)
-export const WEIT = [-6, 14];
-
-export const ORDNUNG = ['ersten', 'zweiten', 'dritten', 'vierten', 'fünften'];
+const ORDNUNG = ['ersten', 'zweiten', 'dritten', 'vierten', 'fünften'];
 
 export function diaAusPosIn(schluessel, pos) {
   return UNTEN[schluessel] + pos;
@@ -18,12 +14,12 @@ export function posAusDiaIn(schluessel, dia) {
 }
 
 // Positionen des Tonraums einer Stimme (ENTSCHEIDUNGEN.md, „Etappe 3“)
-// Auf „leicht“ höchstens bis zur ersten Hilfslinie über dem System und dem Ton darüber. Das trifft nur den Tenor,
+// eng: höchstens bis zur ersten Hilfslinie über dem System und dem Ton darüber. Das trifft nur den Tenor,
 // dessen Tonraum bis zum f' reicht (BEWERTUNG.md, W2; Claudes Wahl vom 08.12.2026).
-export function bereichPos(stimme, stufe) {
+export function bereichPos(stimme, eng = false) {
   const st = STIMMEN[stimme];
   const bis = posAusDiaIn(st.schluessel, st.bereich[1]);
-  return [posAusDiaIn(st.schluessel, st.bereich[0]), stufe === 'leicht' ? Math.min(bis, 11) : bis];
+  return [posAusDiaIn(st.schluessel, st.bereich[0]), eng ? Math.min(bis, 11) : bis];
 }
 
 // Tonraum, wenn man die Noten im anderen Schlüssel liest: die beiden Stimmen, die dort zu Hause sind
@@ -63,14 +59,8 @@ export const MERKNOTEN = {
   ],
 };
 
-export function schluesselSatz(schluessel) {
-  return schluessel === 'treble'
-    ? 'Die runde Schnecke des Violinschlüssels kreist um die zweite Linie von unten: Dort steht das g.'
-    : 'Die zwei Punkte des Bassschlüssels stehen über und unter der vierten Linie von unten: Dort steht das f.';
-}
-
 // Namen von einer Position zur anderen, beide eingeschlossen: g, a, h …
-export function reihe(schluessel, von, bis) {
+function reihe(schluessel, von, bis) {
   const schritt = bis >= von ? 1 : -1;
   const liste = [];
   for (let p = von; p !== bis + schritt; p += schritt) liste.push(notenname(diaAusPosIn(schluessel, p)));
@@ -88,7 +78,7 @@ function naechsteMerknote(schluessel, pos) {
 
 // Wie man von der nächsten Merknote aus auf die Note kommt. Steht die Note selbst auf einer Merknote,
 // nur deren Hinweis (oder nichts).
-export function zaehlHilfe(schluessel, pos) {
+function zaehlHilfe(schluessel, pos) {
   const anker = naechsteMerknote(schluessel, pos);
   if (anker.pos === pos) return anker.hinweis || '';
   const aName = notenname(diaAusPosIn(schluessel, anker.pos));
@@ -105,20 +95,43 @@ export function zaehlText(schluessel, pos) {
   return `Das ist das ${name}. ${hilfe}`;
 }
 
-// Eine Position im Bereich [von, bis], nicht dieselbe wie die letzte
-export function zufallsPos([von, bis], letzte = null) {
-  let p;
-  do p = zufall(von, bis);
-  while (p === letzte && bis > von);
-  return p;
+// Wörter nur aus c d e f g a h. Anzeige und Buchstaben getrennt.
+export const WOERTER = ['Ade', 'Ehe', 'Fee', 'Gag', 'Hefe', 'Affe', 'Dach', 'Fach', 'Chef', 'Egge', 'Gehege'];
+
+// Für jedes Wort die Noten im Tonraum der Stimme, möglichst nah an der vorigen Note
+export function wortPositionen(stimme, wort) {
+  const [von, bis] = bereichPos(stimme);
+  const s = STIMMEN[stimme].schluessel;
+  const kandidaten = (buchstabe) => {
+    const liste = [];
+    for (let p = von; p <= bis; p++) if (notenname(diaAusPosIn(s, p)) === buchstabe) liste.push(p);
+    return liste;
+  };
+  const pos = [];
+  for (const b of wort.toLowerCase()) {
+    const k = kandidaten(b);
+    if (!pos.length) pos.push(waehle(k));
+    else {
+      const vorher = pos[pos.length - 1];
+      pos.push(k.reduce((x, y) => (Math.abs(y - vorher) < Math.abs(x - vorher) ? y : x)));
+    }
+  }
+  return pos;
 }
 
-// Die sieben Namen als Antworten
-export function namensOptionen() {
-  return NAMEN.map((n) => ({ text: n, wert: n }));
+export function ablenkungen(wort) {
+  const andere = mische(WOERTER.filter((w) => w !== wort));
+  const punkte = (w) => (w[0] === wort[0] ? 2 : 0) + (w.length === wort.length ? 1 : 0);
+  return andere.sort((a, b) => punkte(b) - punkte(a)).slice(0, 2);
 }
 
-// Eine einzelne Note als ABC-Bild
-export function einzelnote(kopfText, abc) {
-  return `${kopfText}x2 ${abc}4 x2 |]`;
-}
+// Wo eine weiße Taste liegt, an den Gruppen der schwarzen Tasten erklärt
+export const TASTEN_ORT = {
+  c: 'Das c liegt links neben den zwei schwarzen Tasten.',
+  d: 'Das d liegt zwischen den zwei schwarzen Tasten.',
+  e: 'Das e liegt rechts neben den zwei schwarzen Tasten.',
+  f: 'Das f liegt links neben den drei schwarzen Tasten.',
+  g: 'Das g liegt zwischen der ersten und der zweiten der drei schwarzen Tasten, von links gezählt.',
+  a: 'Das a liegt zwischen der zweiten und der dritten der drei schwarzen Tasten, von links gezählt.',
+  h: 'Das h liegt rechts neben den drei schwarzen Tasten.',
+};

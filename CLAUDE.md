@@ -16,8 +16,8 @@ Dieses Repository enthält die Choristen-App (Sänger-App) für Daniels Gemeinde
 - Vor einem Push mit Codeänderung: `npm test` (ohne Installation, wenige Sekunden).
 - Der Klick-Test läuft nur selten (einmal vorher `npm install`):
   - `npm run klicktest:schnell` (unter einer Minute) nur, wenn sich Ansichten oder Abläufe sichtbar ändern. Bei Texten, Zahlen und Übungsinhalten reicht `npm test`.
-  - `npm run klicktest` (voll, etwa 11 Minuten, länger als die Standardzeit eines Befehls, also im Hintergrund starten) nur vor dem Abschluss eines Bausteins oder nach größeren Umbauten.
-  - `npm run klicktest:neu` prüft den neuen Lernweg (`#/neu`), auch einzelne Themen: `npm run klicktest:neu -- takt`.
+  - `npm run klicktest` (voll, einige Minuten, länger als die Standardzeit eines Befehls, also im Hintergrund starten) nur vor dem Abschluss eines Bausteins oder nach größeren Umbauten.
+  - `npm run klicktest:uebungen` löst jede Station des Lernwegs, auch einzelne Themen: `npm run klicktest:uebungen -- takt`.
   - Die Screenshots in `pruefung/ausgabe/` ansehen, bevor die Änderung als fertig gilt.
 - Daniel Belege zeigen statt nur „fertig“ zu melden: Testausgabe, Bericht, Screenshots der geänderten Stellen.
 - Claude kann nichts hören. Klang, musikalischen Inhalt und wie sich das Üben anfühlt, prüft Daniel. Bei Änderungen daran sagen, was er ausprobieren soll.

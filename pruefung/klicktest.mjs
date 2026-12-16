@@ -1,8 +1,9 @@
 // Klick-Test: startet die App in einem echten Browser (ohne Fenster), klickt sie durch,
 // macht Screenshots in Handy- und PC-Größe und sammelt Fehler aus der Konsole.
+// Die Übungen des Lernwegs spielt ein eigener Test durch: pruefung/klicktest-uebungen.mjs.
 //
-// Start: npm install (einmal), dann npm run klicktest (voll, etwa 4 Minuten)
-// oder npm run klicktest:schnell (nur Handy, je Übung und Stufe nur die erste Aufgabe, unter einer Minute)
+// Start: npm install (einmal), dann npm run klicktest (voll, Handy und PC)
+// oder npm run klicktest:schnell (nur Handy, von den Runden nur die erste Aufgabe, unter einer Minute)
 // Ergebnis: pruefung/ausgabe/ (Screenshots und bericht.txt, nicht im Repository)
 // Braucht Chrome, Chromium oder Edge. Anderer Pfad: Umgebungsvariable CHROME_PATH setzen.
 //
@@ -11,10 +12,11 @@
 import { rm, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
-import { THEMEN, alleStationen } from '../js/lernweg.js';
+import { THEMEN, wegStationen, pflichtStationen, freieZu } from '../js/lernplan/plan.js';
 import { UEBUNGEN as SB_UEBUNGEN, ERKLAERUNGEN as SB_ERKLAERUNGEN } from '../js/ueben/stimmbildung.js';
 import { testnotenPdf } from './testnoten.mjs';
 import { WURZEL, starteServer, findeBrowser, eingeblendet } from './browser.mjs';
+import { loese, merkeAufgabe } from './loesen.mjs';
 
 const AUSGABE = path.join(WURZEL, 'pruefung', 'ausgabe');
 
@@ -24,8 +26,8 @@ const PC = { name: 'pc', viewport: { width: 1280, height: 800 }, stimme: 'Tenor'
 // Voll: auf dem Handy werden die Runden ganz durchgespielt, am PC nur die erste Aufgabe gezeigt.
 // Schnell: nur das Handy und nur die erste Aufgabe, keine ganzen und keine gemischten Runden.
 const GERAETE = SCHNELL ? [{ ...HANDY, ganzeRunden: false }] : [HANDY, PC];
-// Die Themenseiten sind erst frei, wenn ihre Etappe geschafft ist (Baustein J); sie kommen weiter unten mit Fortschritt.
-// Seit 10.12.2026 (Claudes Wahl) die Reiter Garten, Themen, Lieder, Singen, Ich; „Lieder“ und „Singen“ kommen unten.
+// Die Themenseiten sind erst frei, wenn das Thema geschafft ist (Baustein J); sie kommen weiter unten mit Fortschritt.
+// Die Reiter heißen Lernweg, Themen, Lieder, Singen, Ich; „Lieder“ und „Singen“ kommen unten.
 const ANSICHTEN = ['weg', 'themen', 'abzeichen', 'einstellungen'];
 
 // Ausgedachte Klangfassung für „Anhören“ (Format: js/lieder/musicxml.js): vier Takte 3/4, Takt 1 und 2 werden wiederholt
@@ -70,13 +72,6 @@ async function pruefeGeraet(browser, basis, geraet) {
   // ganz = false: nur was auf dem Bildschirm zu sehen ist (etwa mit fester Leiste unten)
   async function bild(name, { ganz = true } = {}) {
     await seite.waitForTimeout(350); // Notenbild und Schriften fertig zeichnen lassen
-    // Garten (#/weg): nur der Bildschirm beim Öffnen, wenn die Bilder dort geladen sind. Eine ganze Seite von rund
-    // 7500 Punkten Höhe zeichnet Chromium nicht vollständig (Kacheln bleiben leer), feste Knöpfe stünden mitten im Bild.
-    if (await seite.$('.gn')) {
-      ganz = false;
-      await seite.waitForFunction(() => [...document.querySelectorAll('.gn img[loading="eager"]')].every((i) => i.complete), null, { timeout: 15000 });
-      await seite.waitForTimeout(300);
-    }
     nr++;
     await seite.screenshot({ path: path.join(ordner, `${String(nr).padStart(3, '0')}-${name}.png`), fullPage: ganz });
     bilder++;
@@ -84,7 +79,7 @@ async function pruefeGeraet(browser, basis, geraet) {
     if (zuBreit) probleme.push(`${geraet.name}, ${wo}: Seite ist breiter als der Bildschirm (seitlich verschiebbar)`);
   }
 
-  // Eine Übungsseite passt am Handy auf den Bildschirm, ohne zu rollen (Daniel, 15.12.2026, passeEin in js/runde.js)
+  // Eine Übungsseite passt am Handy auf den Bildschirm, ohne zu rollen (Daniel, 15.12.2026, passeEin in js/lernplan/runde.js)
   async function passtAufDenBildschirm(wann) {
     if (geraet.name !== 'handy') return;
     await eingeblendet(seite);
@@ -97,36 +92,29 @@ async function pruefeGeraet(browser, basis, geraet) {
     await seite.waitForTimeout(150);
   }
 
-  // Eine Runde spielen: Antworten werden der Reihe nach mit der ersten Möglichkeit gegeben,
-  // Tipp-Aufgaben laufen ohne Tippen durch.
-  async function spieleRunde(name, ganz) {
-    const los = seite.locator('.runde-body .knopf.haupt', { hasText: 'Los geht' });
-    if (await los.count()) {
-      await bild(`${name}-erklaerung`);
-      await los.click();
+  // Eine Runde spielen. richtig: alle Aufgaben richtig lösen, sonst immer die erste Antwort (nur bei Aufgaben zum Wählen).
+  async function spieleRunde(name, ganz, richtig = true) {
+    const vor = seite.locator('.lp-wissen-knoepfe .haupt');
+    await seite.waitForSelector('.lp-wissen, .runde-body .frage', { timeout: 10000 });
+    for (let n = 1; await vor.count(); n++) {
+      await bild(`${name}-erklaerung-${n}`);
+      await vor.click();
     }
     for (let aufgabe = 1; ; aufgabe++) {
-      await seite.waitForSelector('.runde-body .optionen, .runde-body .tipp-flaeche, .ergebnis', { timeout: 10000 });
+      await seite.waitForSelector('.runde-body .frage, .ergebnis', { timeout: 10000 });
       if (await seite.locator('.ergebnis').count()) {
+        await seite.waitForTimeout(300);
         await bild(`${name}-ergebnis`);
         return;
       }
-      const tipp = (await seite.locator('.runde-body .tipp-flaeche').count()) > 0;
       if (aufgabe === 1) await bild(`${name}-aufgabe`);
       await passtAufDenBildschirm('bei der Aufgabe');
       if (!ganz) return;
-      if (tipp) await seite.locator('.runde-body .knopf.haupt', { hasText: 'Start' }).click();
-      else {
-        // Selbsteinschätzung beim Singen: Die Antworten sind erst nach „Lösung hören“ frei
-        const hoeren = seite.locator('.runde-body .loesung-hoeren');
-        if (await hoeren.count()) await hoeren.click();
-        await seite.locator('.runde-body .optionen button').first().click();
-      }
-      await seite.waitForSelector('.runde-fuss:not([hidden]) .knopf.haupt', { timeout: tipp ? 60000 : 5000 });
+      if (richtig) await loese(seite);
+      else await seite.locator('.runde-body .option').first().click();
+      await seite.waitForSelector('.runde-fuss:not([hidden]) .knopf.haupt', { timeout: 60000 });
       if (aufgabe === 1) await bild(`${name}-rueckmeldung`);
       await passtAufDenBildschirm('nach der Antwort');
-      // Tipp-Übungen dauern lange: dort reicht die erste Aufgabe, außer in gemischten Runden.
-      if (tipp && !name.startsWith('mix')) return;
       await seite.locator('.runde-fuss .knopf.haupt').click();
     }
   }
@@ -140,6 +128,8 @@ async function pruefeGeraet(browser, basis, geraet) {
       await bild(`${name}-haengt`).catch(() => {});
     }
   }
+
+  await seite.addInitScript(merkeAufgabe);
 
   // Supabase ohne Netz: Konto, Fortschritt und Liederliste werden gespielt (kein echtes Konto, nichts wird gesendet)
   await seite.route('**/rest/v1/fortschritt**', (r) =>
@@ -319,120 +309,111 @@ async function pruefeGeraet(browser, basis, geraet) {
     await bild('ueben-lieder-zuletzt');
   });
 
-  const erste = alleStationen()[0];
-  await schritt(`station-${erste.id}`, async () => {
-    await geheZu(`#/station/${erste.id}`);
-    await spieleRunde(`station-${erste.id}`, geraet.ganzeRunden);
+  // Der Weg: erste Station ganz spielen, erst zweimal daneben (dann gibt es Hilfe), dann geschafft.
+  const [thema1, thema2] = THEMEN;
+  const weg1 = wegStationen(thema1);
+  const erste = weg1[0];
+  await schritt('weg-erste-station', async () => {
+    await geheZu('#/weg');
+    await seite.locator('.weiter-leiste .knopf').click();
+    await spieleRunde('weg-erste', geraet.ganzeRunden);
+    if (geraet.ganzeRunden && !(await seite.locator('.ergebnis.geschafft').count())) probleme.push(`${geraet.name}, ${wo}: Runde mit richtigen Antworten nicht geschafft`);
   });
 
-  // Nötige und freiwillige Stationen (ENTSCHEIDUNGEN.md, 19.11.2026): Fortschritt bis vor den Abschluss
-  // der ersten Etappe setzen, dann das Blatt mit den freiwilligen Stationen, eine freiwillige Station und den Abschluss.
-  const [etappe1, etappe2] = THEMEN.filter((t) => t.stationen);
-  const noetig1 = etappe1.stationen.filter((s) => !s.freiwillig);
-  const abschluss1 = noetig1[noetig1.length - 1];
-  const erstesFreiwillig = etappe1.stationen.find((s) => s.freiwillig);
-  await schritt('leitfaden', async () => {
-    await seite.evaluate((ids) => {
-      const z = JSON.parse(localStorage.getItem('choristen-app/v1'));
-      z.stationen = {};
-      ids.forEach((id) => (z.stationen[id] = { geschafft: true, beste: 8, gesamt: 8, versuche: 1 }));
-      localStorage.setItem('choristen-app/v1', JSON.stringify(z));
-    }, noetig1.slice(0, -1).map((s) => s.id));
+  // Fortschritt setzen: geschaffte Stationen, dazu was sonst im Stand stehen soll. Danach neu laden.
+  async function setze(ids, mehr = {}, zusatz = {}) {
+    await seite.evaluate(
+      ({ ids, mehr, zusatz }) => {
+        const z = JSON.parse(localStorage.getItem('choristen-app/v1'));
+        const heute = new Date().toISOString().slice(0, 10);
+        z.plan.stationen = {};
+        ids.forEach((id) => (z.plan.stationen[id] = { geschafft: true, beste: 8, gesamt: 8, versuche: 1, zuletzt: heute }));
+        for (const [id, st] of Object.entries(mehr)) z.plan.stationen[id] = { ...z.plan.stationen[id], ...st };
+        Object.assign(z, zusatz);
+        localStorage.setItem('choristen-app/v1', JSON.stringify(z));
+      },
+      { ids, mehr, zusatz }
+    );
     await seite.reload({ waitUntil: 'networkidle' });
+  }
+
+  await schritt('weg-hilfe', async () => {
+    const s = weg1[1];
+    await setze([erste.id], { [s.id]: { geschafft: false, beste: 4, gesamt: 8, versuche: 2, daneben: 2 } });
     await geheZu('#/weg');
-    await bild('leitfaden-weg');
-    await seite.getByRole('button', { name: new RegExp(`^${noetig1[0].titel}, geschafft`) }).click();
+    await bild('weg-angefangen');
+    await seite.locator('.weg-station.geschafft').first().click();
     await seite.waitForSelector('.freiwillig-liste');
-    await bild('leitfaden-blatt-freiwillig');
+    await bild('weg-blatt-freiwillig');
     await seite.keyboard.press('Escape');
-    await seite.waitForTimeout(200);
+    await seite.waitForTimeout(300);
+    await seite.locator('.weg-station.jetzt').click();
+    await bild('weg-blatt-hilfe');
+    await seite.locator('.blatt-inhalt a', { hasText: 'Mit Hilfe üben' }).click();
+    await spieleRunde('weg-hilfe', geraet.ganzeRunden);
   });
-  await schritt(`station-${erstesFreiwillig.id}`, async () => {
-    await geheZu(`#/station/${erstesFreiwillig.id}`);
-    await spieleRunde(`station-${erstesFreiwillig.id}`, geraet.ganzeRunden);
-  });
-  await schritt(`station-${abschluss1.id}`, async () => {
-    await geheZu(`#/station/${abschluss1.id}`);
-    await spieleRunde(`station-${abschluss1.id}`, geraet.ganzeRunden);
-  });
-  await schritt('leitfaden-blatt-offen', async () => {
-    // Blatt einer offenen nötigen Station, die noch nicht geschafft ist: Hinweis auf die freiwilligen Stationen
-    await seite.evaluate((ids) => {
-      const z = JSON.parse(localStorage.getItem('choristen-app/v1'));
-      ids.forEach((id) => (z.stationen[id] = { geschafft: true, beste: 8, gesamt: 8, versuche: 1 }));
-      localStorage.setItem('choristen-app/v1', JSON.stringify(z));
-    }, noetig1.map((s) => s.id));
-    await seite.reload({ waitUntil: 'networkidle' });
-    const s = etappe2.stationen[0];
+  await schritt('weg-gesperrt', async () => {
     await geheZu('#/weg');
-    await seite.getByRole('button', { name: new RegExp(`^${s.titel},`) }).first().click();
+    await geheZu(`#/station/${freieZu(pflichtStationen(thema2)[0])[0].id}`);
     await seite.waitForSelector('.blatt-inhalt');
-    await bild('leitfaden-blatt-offen');
+    await bild('weg-gesperrt');
     await seite.keyboard.press('Escape');
-    await seite.waitForTimeout(200);
+    await seite.waitForTimeout(300);
+  });
+  await schritt('abschluss', async () => {
+    const letzte = weg1.at(-1);
+    await setze(weg1.slice(0, -1).map((s) => s.id));
+    await geheZu(`#/station/${letzte.id}`);
+    await spieleRunde('abschluss', geraet.ganzeRunden);
+    if (!geraet.ganzeRunden) return;
+    if (!(await seite.locator('.neue-abzeichen').count())) probleme.push(`${geraet.name}, ${wo}: kein Fundstück nach dem geschafften Thema`);
+    await geheZu('#/themen');
+    await bild('themen-eins-frei');
+    await geheZu('#/abzeichen');
+    await bild('abzeichen-eins');
   });
 
-  // Gezielt üben (Baustein J): alle Etappen geschafft, dazu Pflege (eine Station mit Fehler, Etappe 1 lange nicht
-  // geübt) und eine geschaffte freiwillige Station. Dann Themenliste, jede Themenseite, Garten mit Gießkannen,
-  // „Heute üben“ und jede Station einmal über den Reiter.
+  // Gezielt üben (Baustein J): alle Themen geschafft, dazu Pflege (eine Station mit Fehler, Thema 1 lange nicht geübt),
+  // dann Themenliste, jede Themenseite, der Weg mit Gießkannen und „Heute üben“.
   await schritt('themen-frei', async () => {
-    await seite.evaluate(({ alle, alt, wackelt, frei }) => {
-      const z = JSON.parse(localStorage.getItem('choristen-app/v1'));
-      const heute = new Date().toISOString().slice(0, 10);
-      z.stationen = {};
-      alle.forEach((id) => (z.stationen[id] = { geschafft: true, beste: 8, gesamt: 8, versuche: 1, zuletzt: heute }));
-      alt.forEach((id) => (z.stationen[id].zuletzt = '2026-01-01'));
-      z.stationen[wackelt].wackelt = true;
-      z.stationen[frei] = { geschafft: true, beste: 8, gesamt: 8, versuche: 1, zuletzt: heute };
-      localStorage.setItem('choristen-app/v1', JSON.stringify(z));
-    }, {
-      alle: alleStationen().filter((s) => !s.freiwillig).map((s) => s.id),
-      alt: noetig1.map((s) => s.id),
-      wackelt: etappe2.stationen[0].id,
-      frei: etappe2.stationen.find((s) => s.freiwillig).id,
-    });
-    await seite.reload({ waitUntil: 'networkidle' });
+    const alt = Object.fromEntries(weg1.map((s) => [s.id, { zuletzt: '2026-01-01' }]));
+    await setze(wegStationen().map((s) => s.id), { ...alt, [wegStationen(thema2)[1].id]: { wackelt: true } });
     await geheZu('#/themen');
     await bild('themen-frei');
+    await geheZu('#/abzeichen');
+    await bild('abzeichen-voll');
+    await geheZu('#/weg');
+    await bild('weg-fertig');
+    await seite.locator('.weg-thema summary').first().click();
+    await bild('weg-pflege');
   });
-  for (const t of THEMEN.filter((t) => t.stationen)) {
+  for (const t of THEMEN) {
     await schritt(`thema-${t.id}`, async () => {
       await geheZu(`#/thema/${t.id}`);
       await bild(`thema-${t.id}`);
     });
   }
-  await schritt('garten-pflege', async () => {
-    await geheZu('#/weg');
-    await seite.waitForSelector('.gb-station.pflege', { timeout: 15000 });
-    await bild('garten-pflege');
-    await seite.locator('.gb-schild', { has: seite.locator('.gb-schild-pflege') }).first().click();
-    await seite.waitForSelector('.gb-pflege-hinweis');
-    await bild('garten-pflege-liste');
-    await seite.keyboard.press('Escape');
-    await seite.waitForTimeout(200);
-  });
   await schritt('heute-ueben', async () => {
     await geheZu('#/themen');
     await seite.locator('.heute-karte .knopf.haupt').click();
-    await seite.waitForSelector('.runde');
-    await spieleRunde('heute-ueben', geraet.ganzeRunden);
+    await spieleRunde('heute-ueben', false);
   });
-
-  for (const s of alleStationen().filter((s) => !s.mischung)) {
-    await schritt(`frei-${s.id}`, async () => {
-      await geheZu(`#/frei/${s.id}`);
-      await spieleRunde(`frei-${s.id}`, geraet.ganzeRunden);
-    });
-  }
-
-  if (geraet.ganzeRunden) {
-    for (const s of alleStationen().filter((s) => s.mischung)) {
-      await schritt(`mix-${s.themaId}`, async () => {
-        await geheZu(`#/frei/${s.id}`);
-        await spieleRunde(`mix-${s.themaId}`, true);
-      });
-    }
-  }
+  // Ein einzelnes freiwilliges Stück, absichtlich mit der ersten Antwort: Rückblick auf die falschen Aufgaben
+  await schritt('rueckblick', async () => {
+    await geheZu(`#/frei/${freieZu(erste)[0].id}`);
+    await spieleRunde('rueckblick', geraet.ganzeRunden, false);
+  });
+  await schritt('alles-offen', async () => {
+    await setze([], {});
+    await geheZu('#/einstellungen');
+    await seite.locator('.schalter-zeile', { hasText: 'Alle Stationen öffnen' }).click();
+    await bild('alles-offen-einstellungen');
+    await geheZu('#/weg');
+    await seite.locator('.weg-thema summary').last().click();
+    await bild('alles-offen-weg');
+    await geheZu(`#/station/${THEMEN.at(-1).stationen[0].id}`);
+    await seite.waitForSelector('.runde');
+  });
 
   await kontext.close();
 }

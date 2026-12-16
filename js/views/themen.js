@@ -1,37 +1,21 @@
 // Themen: gezielt üben nach dem Weg (Baustein J). Festgelegt (ENTSCHEIDUNGEN.md, „Gezielt üben nach dem Weg“, 19.11.2026):
-// Richtung 3 (Ausbau und Pflege), keine Auswahl nach Leicht, Mittel und Schwer, Üben hier zählt für den Garten.
-// Claudes Wahl (19.11.2026): Ein Thema ist frei, sobald seine Etappe geschafft ist. Umgesetzt am 07.12.2026, dazu
-// Claudes Wahl (ENTSCHEIDUNGEN.md, „Gezielt üben: Umsetzung“):
-// - Oben „Heute üben“: ein Vorschlag der App über alle freien Themen (Reihenfolge in js/gezielt.js).
-// - Je Thema der Fortschritt (jede Station zählt gleich) und je Übung ihre Stationen, benannt nach ihrem Inhalt.
-//   Man wählt selbst eine Station; die Runde zählt wie auf dem Weg (#/frei/<station>).
-// Neu aufgebaut am 10.12.2026 (Daniel: „Ja, alle fünf“, ENTSCHEIDUNGEN.md „Fünf Störungen“, Aufbau Claudes Wahl):
-// - Oben, was gerade dran ist: „Heute üben“ (nur wenn es einen Vorschlag gibt) und das Thema, an dessen Etappe man
-//   im Garten gerade ist. Für Anfänger ist das die Hauptsache statt elf Themen mit Schloss.
-// - Die freien Themen mit dem runden Bild ihres Gartenbereichs, je eine Zeile Stand.
-// - Die gesperrten Themen in einer aufklappbaren Zeile. Erklärungen stehen hinter dem „?“ oben.
+// Richtung 3 (Ausbau und Pflege), keine Auswahl nach Leicht, Mittel und Schwer, Üben hier zählt für den Weg.
+// Claudes Wahl: Ein Thema ist frei, sobald es auf dem Weg geschafft ist (19.11.2026). Aufbau (10.12.2026, „Fünf Störungen“):
+// - Oben, was gerade dran ist: „Heute üben“ (nur wenn es einen Vorschlag gibt, Reihenfolge in js/gezielt.js) und das
+//   Thema, an dem man auf dem Weg gerade ist. Für Anfänger ist das die Hauptsache statt 14 Themen mit Schloss.
+// - Die freien Themen, je eine Zeile Stand. Die gesperrten in einer aufklappbaren Zeile. Erklärungen hinter dem „?“.
+// - Auf der Seite eines Themas jede Pflichtstation mit ihren freiwilligen; man wählt selbst, die Runde zählt wie auf
+//   dem Weg (#/frei/<station>).
 import { h, icon, seitenKopf, abschnitt } from '../ui.js';
-import { THEMEN, thema, verfuegbar, uebungenImThema } from '../lernweg.js';
-import { zustand, stationSichtbar, naechsteStation } from '../speicher.js';
+import { THEMEN, thema, pflichtStationen, freieZu, HILFE_AB } from '../lernplan/plan.js';
+import { wissenBlatt, wissenKarten } from '../lernplan/runde.js';
+import { zustand, stationStand, stationSichtbar, naechsteStation, wegFortschritt, themaGeschafft } from '../speicher.js';
 import { themaFrei, themaFortschritt, themaStand, vorschlaege, GRUND } from '../gezielt.js';
-import { fundDerEtappe } from '../abzeichen.js';
-import { UEBUNGEN } from '../uebungen/index.js';
-import { zeigeErklaerung } from '../runde.js';
-import { medaillon } from '../bereiche.js';
+import { fundDesThemas } from '../abzeichen.js';
 import { fundBild, stufenListe } from './abzeichen.js';
+import { balken, themaNummer, pflegeIn } from './weg.js';
 
-function balken(f, beschriftung) {
-  return h(
-    'span',
-    { class: 'themen-balken', role: 'img', 'aria-label': beschriftung },
-    h('span', { style: `width:${f.gesamt ? Math.round((f.geschafft / f.gesamt) * 100) : 0}%` })
-  );
-}
-
-// Pflege gilt je Übung und schlägt je Übung eine Station vor, gezählt werden also Stationen (wie in der Themenseite)
-function wiederholenText(n) {
-  return n === 1 ? '1 Station zum Wiederholen' : `${n} Stationen zum Wiederholen`;
-}
+const wiederholenText = (n) => (n === 1 ? '1 Übung zum Wiederholen' : `${n} Übungen zum Wiederholen`);
 
 // „Heute üben“: der erste Vorschlag der App, ein Knopf, darunter, was danach noch ansteht.
 // Gibt es keinen Vorschlag, steht statt einer großen leeren Karte nur eine ruhige Zeile (10.12.2026).
@@ -39,12 +23,11 @@ function heuteKarte() {
   const v = vorschlaege();
   if (!v.length) {
     const text = naechsteStation()
-      ? 'In deinen freien Themen ist alles geschafft und nichts ist lange her. Auf dem Weg im Garten geht es weiter.'
+      ? 'In deinen geschafften Themen ist nichts mehr offen und nichts ist lange her. Auf dem Weg geht es weiter.'
       : 'Gerade steht nichts an: Alles ist geschafft und nichts ist lange her. Schau in ein paar Tagen wieder vorbei.';
     return h('p', { class: 'heute-ruhig' }, icon('haken', 20), h('span', {}, text));
   }
   const s = v[0].station;
-  const u = UEBUNGEN[s.uebung];
   const offen = v.filter((x) => x.grund === 'ausbau').length;
   const pflege = v.length - offen;
   const teile = [];
@@ -54,88 +37,54 @@ function heuteKarte() {
     'div',
     { class: 'heute-karte' },
     h('h2', {}, 'Heute üben'),
-    h('p', { class: 'heute-was' }, h('strong', {}, s.titel), h('span', {}, u.stufen[s.stufe])),
+    h('p', { class: 'heute-was' }, h('strong', {}, s.titel), h('span', {}, s.was)),
     h('p', { class: 'heute-grund' }, `${thema(s.themaId).titel} · ${GRUND[v[0].grund]}`),
     h('a', { class: 'knopf haupt breit', href: `#/heute/${s.id}` }, 'Los'),
     h('p', { class: 'heute-mehr' }, `Insgesamt: ${teile.join(', ')}.`)
   );
 }
 
-// Das Thema, an dessen Etappe man gerade im Garten ist (noch nicht frei): Bild, Stand auf dem Weg, Weg dorthin.
-// Als große Karte nur, solange noch kein Thema frei ist (für Anfänger die Hauptsache der Seite).
-function wegKarte(t, erstes) {
-  const z = zustand();
-  const aufDemWeg = t.stationen.filter((s) => !s.freiwillig);
-  const f = { geschafft: aufDemWeg.filter((s) => z.stationen[s.id]?.geschafft).length, gesamt: aufDemWeg.length };
-  const stand = `${f.geschafft} von ${f.gesamt} Stationen auf dem Weg geschafft`;
+const wegText = (f) => `${f.geschafft} von ${f.gesamt} Stationen auf dem Weg geschafft`;
+
+// Das Thema, an dem man gerade auf dem Weg ist (noch nicht frei), als große Karte, solange noch kein Thema frei ist
+function wegKarte(t) {
+  const f = wegFortschritt(t);
   return h(
     'div',
     { class: 'weg-karte' },
-    h(
-      'div',
-      { class: 'weg-karte-kopf' },
-      medaillon(t.id, { art: 'gross', zustand: 'jetzt' }),
-      h('div', {}, h('p', { class: 'weg-karte-ueber' }, erstes ? 'Dein erstes Thema' : 'Gerade auf deinem Weg'), h('h2', {}, t.titel))
-    ),
-    h('p', { class: 'weg-karte-stand' }, stand),
-    balken(f, stand),
-    h('p', { class: 'weg-karte-wann' }, 'Das Thema wird frei, sobald du diese Stationen im Garten geschafft hast.'),
-    h('a', { class: 'knopf haupt breit', href: '#/weg' }, 'Im Garten weiter')
+    h('div', { class: 'weg-karte-kopf' }, themaNummer(t, 'jetzt'), h('div', {}, h('p', { class: 'weg-karte-ueber' }, 'Dein erstes Thema'), h('h2', {}, t.titel))),
+    h('p', { class: 'weg-karte-stand' }, wegText(f)),
+    balken(f, wegText(f)),
+    h('p', { class: 'weg-karte-wann' }, 'Das Thema wird hier frei, sobald du diese Stationen auf dem Weg geschafft hast.'),
+    h('a', { class: 'knopf haupt breit', href: '#/weg' }, 'Auf dem Weg weiter')
   );
 }
 
-// Sind schon Themen frei, ist „Heute üben“ die Hauptsache. Das Thema auf dem Weg steht dann als schlichte Zeile darunter.
-function wegZeile(t) {
-  const z = zustand();
-  const aufDemWeg = t.stationen.filter((s) => !s.freiwillig);
-  const f = { geschafft: aufDemWeg.filter((s) => z.stationen[s.id]?.geschafft).length, gesamt: aufDemWeg.length };
-  const stand = `${f.geschafft} von ${f.gesamt} Stationen auf dem Weg geschafft`;
-  return h(
-    'ol',
-    { class: 'themen-liste' },
-    h(
-      'li',
-      {},
-      h(
-        'a',
-        { class: 'themen-eintrag naechstes', href: '#/weg' },
-        medaillon(t.id, { zustand: 'jetzt' }),
-        h('span', { class: 'themen-text' }, h('strong', {}, t.titel), h('span', {}, stand), balken(f, stand)),
-        h('span', { class: 'themen-pfeil', 'aria-hidden': 'true' }, icon('weiter', 20))
-      )
-    )
-  );
-}
-
-function freiZeile(t) {
-  const f = themaFortschritt(t);
-  const pflege = themaStand(t).pflege.length;
-  // Das Fundstück der Etappe aus der Gartenscheune, so oft wie gefunden (Baustein F)
-  const fund = fundDerEtappe(t.id);
-  // „freiwillige mitgezählt“: sonst springt die Zahl unerklärt, sobald das Thema frei ist (auf dem Weg 6, hier 12)
-  const stand = `${f.geschafft} von ${f.gesamt} Stationen geschafft, freiwillige mitgezählt`;
+// Eine Zeile der Liste: Nummer, Titel, Stand, dazu Pflege und Fundstück
+function zeile(t, { href, art, f, stand, pflege = 0, fund = null }) {
   return h(
     'li',
     {},
     h(
       'a',
-      { class: 'themen-eintrag', href: `#/thema/${t.id}` },
-      medaillon(t.id),
-      h(
-        'span',
-        { class: 'themen-text' },
-        h('strong', {}, t.titel),
-        h('span', {}, stand),
-        balken(f, stand),
-        pflege ? h('span', { class: 'themen-pflege' }, icon('giesskanne', 18), wiederholenText(pflege)) : null
-      ),
-      fund && fund.anzahl ? h('span', { class: 'themen-metall' }, fundBild(fund)) : null,
+      { class: 'themen-eintrag', href },
+      themaNummer(t, art),
+      h('span', { class: 'themen-text' }, h('strong', {}, t.titel), h('span', {}, stand), balken(f, stand), pflege ? h('span', { class: 'themen-pflege' }, icon('giesskanne', 18), wiederholenText(pflege)) : null),
+      fund?.anzahl ? h('span', { class: 'themen-metall' }, fundBild(fund)) : null,
       h('span', { class: 'themen-pfeil', 'aria-hidden': 'true' }, icon('weiter', 20))
     )
   );
 }
 
-// Die gesperrten Themen in einer Zeile mit ihren Bildern, aufklappbar zu den Namen
+// „freiwillige mitgezählt“: sonst springt die Zahl unerklärt, sobald das Thema frei ist
+const freiText = (f) => `${f.geschafft} von ${f.gesamt} Stationen geschafft, freiwillige mitgezählt`;
+
+function freiZeile(t) {
+  const f = themaFortschritt(t);
+  return zeile(t, { href: `#/thema/${t.id}`, art: themaGeschafft(t.id) ? 'geschafft' : 'zu', f, stand: freiText(f), pflege: themaStand(t).pflege.length, fund: fundDesThemas(t.id) });
+}
+
+// Die gesperrten Themen in einer Zeile, aufklappbar zu den Namen
 function gesperrtListe(themen) {
   return h(
     'details',
@@ -143,117 +92,92 @@ function gesperrtListe(themen) {
     h(
       'summary',
       {},
-      h('span', { class: 'gesperrt-bilder', 'aria-hidden': 'true' }, ...themen.slice(0, 3).map((t) => medaillon(t.id, { art: 'winzig', zustand: 'gesperrt' }))),
-      h(
-        'span',
-        { class: 'gesperrt-text' },
-        h('strong', {}, themen.length === 1 ? 'Noch 1 Thema gesperrt' : `Noch ${themen.length} Themen gesperrt`),
-        h('span', {}, 'Sie werden frei, wenn du ihre Etappe im Garten schaffst.')
-      )
+      h('span', { class: 'themen-schloss', 'aria-hidden': 'true' }, icon('schloss', 22)),
+      h('span', { class: 'gesperrt-text' }, h('strong', {}, themen.length === 1 ? 'Noch 1 Thema gesperrt' : `Noch ${themen.length} Themen gesperrt`), h('span', {}, 'Sie werden frei, wenn du sie auf dem Weg schaffst.'))
     ),
-    h(
-      'ol',
-      { class: 'gesperrt-liste' },
-      ...themen.map((t) =>
-        h(
-          'li',
-          {},
-          medaillon(t.id, { art: 'winzig', zustand: 'gesperrt' }),
-          h('span', {}, t.titel),
-          verfuegbar(t) ? null : h('small', {}, 'In Vorbereitung'),
-          h('span', { class: 'themen-schloss', role: 'img', 'aria-label': 'noch gesperrt' }, icon('schloss', 18))
-        )
-      )
-    )
+    h('ol', { class: 'gesperrt-liste' }, ...themen.map((t) => h('li', {}, themaNummer(t, 'zu'), h('span', {}, t.titel))))
   );
 }
 
 const THEMEN_HILFE = {
   titel: 'Themen',
   absaetze: [
-    'Hier wiederholst du und baust aus, was du auf dem Weg im Garten gelernt hast. Jede Runde hier zählt auch im Garten.',
-    'Ein Thema wird frei, sobald du seine Etappe im Garten geschafft hast. Das runde Bild zeigt den Bereich des Gartens, zu dem das Thema gehört.',
-    'Gezählt werden alle Stationen eines Themas, auch die freiwilligen.',
+    'Hier wiederholst du und baust aus, was du auf dem Weg gelernt hast. Jede Runde hier zählt auch auf dem Weg.',
+    'Ein Thema wird frei, sobald du es auf dem Weg geschafft hast. Gezählt werden alle Stationen eines Themas, auch die freiwilligen.',
     '**Heute üben** schlägt dir vor, was gerade dran ist. Nach jeder Runde schlägt die App das Nächste vor. Die Gießkanne zeigt, was du wiederholen kannst.',
   ],
 };
 
 export function zeigeThemen(wurzel) {
-  const freie = THEMEN.filter((t) => verfuegbar(t) && themaFrei(t.id));
-  const jetztId = naechsteStation()?.themaId || null;
-  const jetzt = THEMEN.find((t) => t.id === jetztId && verfuegbar(t) && !themaFrei(t.id)) || null;
+  const freie = THEMEN.filter((t) => themaFrei(t.id));
+  const jetzt = THEMEN.find((t) => t.id === naechsteStation()?.themaId && !freie.includes(t)) || null;
   const gesperrte = THEMEN.filter((t) => !freie.includes(t) && t !== jetzt);
+  const fJetzt = jetzt && wegFortschritt(jetzt);
   wurzel.replaceChildren(
     h(
       'section',
       { class: 'seite seite-themen' },
       ...seitenKopf({ titel: 'Themen', hilfe: THEMEN_HILFE }),
-      freie.length ? heuteKarte() : null,
-      !freie.length && jetzt ? wegKarte(jetzt, true) : null,
+      freie.length ? heuteKarte() : wegKarte(jetzt),
       freie.length ? abschnitt('Frei zum Üben') : null,
       freie.length ? h('ol', { class: 'themen-liste' }, ...freie.map(freiZeile)) : null,
       freie.length && jetzt ? abschnitt('Als Nächstes frei') : null,
-      freie.length && jetzt ? wegZeile(jetzt) : null,
+      freie.length && jetzt ? h('ol', { class: 'themen-liste' }, zeile(jetzt, { href: '#/weg', art: 'jetzt', f: fJetzt, stand: wegText(fJetzt) })) : null,
       gesperrte.length ? gesperrtListe(gesperrte) : null
     )
   );
 }
 
+// Eine Station als Zeile auf der Seite ihres Themas. Rechts ein Haken für geschafft, ein leerer Kreis für offen.
+function stationZeile(s, nr, grund) {
+  const st = stationStand(s.id);
+  return h(
+    'a',
+    { class: `lp-station ${s.freiwillig ? 'frei' : 'pflicht'}${st.geschafft ? ' geschafft' : ''}`, href: `#/frei/${s.id}` },
+    nr ? h('span', { class: 'lp-nr', 'aria-hidden': 'true' }, nr) : null,
+    h(
+      'span',
+      { class: 'lp-station-text' },
+      h('strong', {}, s.titel),
+      h('span', {}, s.was),
+      st.versuche && !st.geschafft ? h('small', {}, `Bisher ${st.beste} von ${st.gesamt} richtig`) : null,
+      // Geschafft bleibt geschafft: Zum Wiederholen kommt die Gießkanne zum Haken dazu
+      grund ? h('small', { class: 'station-pflege' }, icon('giesskanne', 16), `Wiederholen: ${GRUND[grund]}`) : null
+    ),
+    h('span', { class: 'station-marke' }, st.geschafft ? icon('haken', 18) : null, h('span', { class: 'sr' }, st.geschafft ? 'Geschafft' : 'Noch offen'))
+  );
+}
+
 export function zeigeThema(wurzel, id) {
   const t = thema(id);
-  if (!t || !verfuegbar(t) || !themaFrei(t.id)) {
+  if (!t || !themaFrei(t.id)) {
     location.replace('#/themen');
     return;
   }
-  const z = zustand();
+  const k = { stimme: zustand().stimme };
   const f = themaFortschritt(t);
-  const stand = `${f.geschafft} von ${f.gesamt} Stationen geschafft, freiwillige mitgezählt`;
-  const pflege = new Map(themaStand(t).pflege.map((p) => [p.station.id, p.grund]));
-  // Das Fundstück dieser Etappe mit seinen Stufen (Baustein F, statt Bronze, Silber und Gold)
-  const fund = fundDerEtappe(id);
-  const medaillen = fund
-    ? h(
-        'div',
-        { class: 'thema-fund' },
-        fund.anzahl ? fundBild(fund) : h('span', { class: 'fund-leer', 'aria-hidden': 'true' }),
-        h('div', { class: 'fund-text' }, h('h3', {}, fund.anzahl ? fund.name : 'Fundstück dieser Etappe'), stufenListe(fund))
-      )
-    : null;
-  const abschluss = t.stationen.find((s) => s.mischung);
-  const uebungen = uebungenImThema(t).map((uid) => {
-    const u = UEBUNGEN[uid];
-    // Je Station eine Zeile, benannt nach ihrem Inhalt (statt Leicht, Mittel und Schwer).
-    // Rechts nur ein Zeichen: Haken für geschafft, leerer Kreis für offen (10.12.2026, statt „Geschafft“/„Noch offen“).
-    const zeilen = t.stationen
-      .filter((s) => s.uebung === uid && stationSichtbar(s.id))
-      .map((s) => {
-        const geschafft = !!z.stationen[s.id]?.geschafft;
-        const grund = pflege.get(s.id);
-        const klein = [];
-        if (s.freiwillig) klein.push(h('small', {}, 'Freiwillig'));
-        // Geschafft bleibt geschafft: Zum Wiederholen kommt die Gießkanne zum Haken dazu
-        if (grund) klein.push(h('small', { class: 'station-pflege' }, icon('giesskanne', 16), `Wiederholen: ${GRUND[grund]}`));
-        return h(
-          'li',
-          {},
-          h(
-            'a',
-            { class: `station-zeile ${geschafft ? 'geschafft' : 'offen'}${grund ? ' pflege' : ''}`, href: `#/frei/${s.id}` },
-            h('span', { class: 'station-inhalt' }, u.stufen[s.stufe], ...klein),
-            h('span', { class: 'station-marke' }, geschafft ? icon('haken', 18) : null, h('span', { class: 'sr' }, geschafft ? 'Geschafft' : 'Noch offen'))
-          )
-        );
-      });
+  const pflege = pflegeIn(t);
+  const fund = fundDesThemas(id);
+  const karten = pflichtStationen(t).map((s, i) => {
+    const st = stationStand(s.id);
+    const erklaert = wissenKarten(s, k).length > 0;
+    const hilfe = !st.geschafft && st.daneben >= HILFE_AB;
     return h(
       'li',
-      { class: 'uebung-karte' },
-      h(
-        'div',
-        { class: 'uebung-kopf' },
-        h('h3', {}, u.titel),
-        h('button', { class: 'text-knopf', type: 'button', onclick: () => zeigeErklaerung(u) }, 'Kurz erklärt')
-      ),
-      h('ul', { class: 'station-zeilen' }, ...zeilen)
+      { class: 'lp-gruppe' },
+      stationZeile(s, String(i + 1), pflege.get(s.id)),
+      erklaert || hilfe
+        ? h(
+            'div',
+            { class: 'lp-neben' },
+            erklaert ? h('button', { class: 'text-knopf', type: 'button', onclick: () => wissenBlatt(s, k) }, 'Kurz erklärt') : null,
+            hilfe ? h('a', { class: 'text-knopf', href: `#/hilfe/${s.id}` }, 'Mit Hilfe üben') : null
+          )
+        : null,
+      h('p', { class: 'lp-frei-titel' }, 'Freiwillig'),
+      ...freieZu(s)
+        .filter((x) => stationSichtbar(x.id))
+        .map((x) => stationZeile(x, null, pflege.get(x.id)))
     );
   });
   wurzel.replaceChildren(
@@ -263,24 +187,24 @@ export function zeigeThema(wurzel, id) {
       ...seitenKopf({
         titel: t.titel,
         zurueck: ['#/themen', 'Themen'],
-        zeile: stand,
-        bild: medaillon(t.id, { art: 'gross' }),
+        zeile: freiText(f),
         hilfe: {
           titel: t.titel,
           absaetze: [
-            `Darum geht es: ${t.kurz}`,
-            'Tippe auf eine Zeile, um sie zu üben. Jede Runde hier zählt auch im Garten. Geschafft bleibt geschafft.',
+            `Darum geht es: ${t.ziel}`,
+            'Tippe auf eine Zeile, um sie zu üben. Jede Runde hier zählt auch auf dem Weg. Geschafft bleibt geschafft.',
             'Ein Haken zeigt, was du geschafft hast, ein leerer Kreis, was noch offen ist. Die Gießkanne zeigt, was du wiederholen kannst.',
-            'Gezählt werden alle Stationen, auch die freiwilligen. **Kurz erklärt** zeigt dir die Erklärung zu einer Übung noch einmal.',
           ],
         },
       }),
-      h('div', { class: 'thema-stand' }, balken(f, stand)),
-      h('ul', { class: 'uebungen-liste' }, ...uebungen),
-      abschluss
-        ? h('div', { class: 'thema-gemischt' }, h('a', { class: 'knopf zweit breit', href: `#/frei/${abschluss.id}` }, 'Gemischte Runde aus allen Übungen'))
-        : null,
-      medaillen
+      h('div', { class: 'thema-stand' }, balken(f, freiText(f))),
+      h('ol', { class: 'lp-gruppen' }, ...karten, h('li', { class: 'lp-gruppe' }, stationZeile(t.stationen.at(-1), icon('haken', 18)))),
+      h(
+        'div',
+        { class: 'thema-fund' },
+        fund.anzahl ? fundBild(fund) : h('span', { class: 'fund-leer', 'aria-hidden': 'true' }),
+        h('div', { class: 'fund-text' }, h('h3', {}, fund.anzahl ? fund.name : 'Fundstück dieses Themas'), stufenListe(fund))
+      )
     )
   );
 }

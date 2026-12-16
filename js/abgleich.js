@@ -26,7 +26,7 @@ function mischeStationen(a, b) {
     if (zx || zy) stationen[id].zuletzt = zx > zy ? zx : zy;
     const wackelt = zx === zy ? !!(x.wackelt || y.wackelt) : !!(zx > zy ? x : y).wackelt;
     if (wackelt) stationen[id].wackelt = true;
-    // Neuer Lernweg: misslungene Runden hintereinander zählen nur, solange die Station auf keinem Gerät geschafft ist
+    // Misslungene Runden hintereinander zählen nur, solange die Station auf keinem Gerät geschafft ist
     const daneben = max(x.daneben, y.daneben);
     if (daneben && !stationen[id].geschafft) stationen[id].daneben = daneben;
   }
@@ -37,36 +37,17 @@ function mischeStationen(a, b) {
 export function mische(a, b) {
   if (!b) return a;
   if (!a) return b;
-  const neuesGeraet = !a.stimme && !Object.keys(a.stationen || {}).length;
+  const neuesGeraet = !a.stimme && !Object.keys(a.plan?.stationen || {}).length;
   const ergebnis = { ...b, ...a };
   ergebnis.stimme = a.stimme || b.stimme || null;
 
-  ergebnis.stationen = mischeStationen(a.stationen, b.stationen);
-  // Neuer Lernweg (js/lernplan/): eigene Stationen, nach denselben Regeln
+  const runden = { ...(b.plan?.runden || {}) };
+  for (const [id, n] of Object.entries(a.plan?.runden || {})) runden[id] = max(runden[id], n);
   ergebnis.plan = {
     stationen: mischeStationen(a.plan?.stationen, b.plan?.stationen),
     gesehen: { ...(b.plan?.gesehen || {}), ...(a.plan?.gesehen || {}) },
+    runden,
   };
-
-  const runden = {};
-  for (const id of new Set([...Object.keys(a.runden || {}), ...Object.keys(b.runden || {})])) {
-    const x = a.runden?.[id] || {};
-    const y = b.runden?.[id] || {};
-    runden[id] = {};
-    for (const s of new Set([...Object.keys(x), ...Object.keys(y)])) runden[id][s] = max(x[s], y[s]);
-  }
-  ergebnis.runden = runden;
-
-  const uebungen = {};
-  for (const id of new Set([...Object.keys(a.uebungen || {}), ...Object.keys(b.uebungen || {})])) {
-    const x = a.uebungen?.[id] || {};
-    const y = b.uebungen?.[id] || {};
-    uebungen[id] = {};
-    for (const s of new Set([...Object.keys(x), ...Object.keys(y)])) {
-      uebungen[id][s] = (y[s]?.runden || 0) > (x[s]?.runden || 0) ? { ...y[s] } : { ...(x[s] || y[s]) };
-    }
-  }
-  ergebnis.uebungen = uebungen;
 
   ergebnis.tage = [...new Set([...(a.tage || []), ...(b.tage || [])])].sort();
   ergebnis.fehlerfrei = max(a.fehlerfrei, b.fehlerfrei);

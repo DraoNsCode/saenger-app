@@ -15,6 +15,10 @@ Am 26.11.2026 hat Claude auf Daniels Wunsch aufgeräumt („Räume auf“). Was 
 | `garten/boegen/`, `garten/bereiche/`, `garten/zeichner.js`, `garten/werkstatt/werkstatt.html`, `freistellen.js`, `garten/teile/` (bis auf die Trittsteine) | der Baukasten aus freigestellten Einzelteilen, am 26.11.2026 durch „ein Bild je Bereich“ abgelöst |
 | `garten/buehne/schlag-takt/jung.webp` | Versuch, das ganze Bild auf einmal in „jung“ zu verwandeln (die Beete wanderten) |
 
+## Nachtrag 17.12.2026
+
+Mit dem Einbau des neuen Lernwegs sind der frühere Lernweg (`js/lernweg.js`, `js/uebungen/`, `js/runde.js`), die Ansichten der alten Gärten (`js/views/garten.js`, `js/views/garten-neu.js`, `garten/garten.js`, `garten/buehne.js`) und die Probeseiten dazu (`geruest/garten-lauf.html`, `garten-bereiche.html`, `garten-stichprobe.html`) weggefallen. Letzter Stand: Commit `2dcca61`.
+
 ## Wiederherstellen
 
 Einzelne Dateien:

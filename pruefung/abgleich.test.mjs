@@ -5,9 +5,11 @@ import { mische } from '../js/abgleich.js';
 
 const geraet = {
   stimme: 'T',
-  stationen: { a: { geschafft: true, beste: 7, gesamt: 8, versuche: 2 }, b: { geschafft: false, beste: 4, gesamt: 8, versuche: 1 } },
-  runden: { notenbild: { leicht: 3, schwer: 1 } },
-  uebungen: { x: { leicht: { runden: 2, richtig: 14, aufgaben: 16 } } },
+  plan: {
+    stationen: { a: { geschafft: true, beste: 7, gesamt: 8, versuche: 2 }, b: { geschafft: false, beste: 4, gesamt: 8, versuche: 1 } },
+    gesehen: { a: true },
+    runden: { takt: 3, schlag: 1 },
+  },
   tage: ['2026-11-20', '2026-11-27'],
   fehlerfrei: 1,
   abzeichen: { erste: '2026-11-21' },
@@ -17,9 +19,12 @@ const geraet = {
 };
 const konto = {
   stimme: 'T',
-  stationen: { b: { geschafft: true, beste: 6, gesamt: 8, versuche: 3 }, c: { geschafft: true, beste: 8, gesamt: 8, versuche: 1 } },
-  runden: { notenbild: { leicht: 5 } },
-  uebungen: { x: { leicht: { runden: 5, richtig: 36, aufgaben: 40 } }, y: { schwer: { runden: 1, richtig: 7, aufgaben: 8 } } },
+  stationen: { alt: { geschafft: true, beste: 8, gesamt: 8, versuche: 1 } },
+  plan: {
+    stationen: { b: { geschafft: true, beste: 6, gesamt: 8, versuche: 3 }, c: { geschafft: true, beste: 8, gesamt: 8, versuche: 1 } },
+    gesehen: { b: true },
+    runden: { takt: 5 },
+  },
   tage: ['2026-11-19', '2026-11-20'],
   fehlerfrei: 4,
   abzeichen: { erste: '2026-11-19', zweite: '2026-11-22' },
@@ -30,14 +35,14 @@ const konto = {
 
 test('Nichts Geschafftes geht verloren', () => {
   const m = mische(geraet, konto);
-  assert.deepEqual(Object.keys(m.stationen).sort(), ['a', 'b', 'c']);
-  assert.equal(m.stationen.b.geschafft, true);
-  assert.equal(m.stationen.b.beste, 6);
-  assert.equal(m.stationen.b.versuche, 3);
-  assert.equal(m.runden.notenbild.leicht, 5);
-  assert.equal(m.runden.notenbild.schwer, 1);
-  assert.equal(m.uebungen.x.leicht.runden, 5);
-  assert.ok(m.uebungen.y);
+  const { stationen, runden, gesehen } = m.plan;
+  assert.deepEqual(Object.keys(stationen).sort(), ['a', 'b', 'c']);
+  assert.equal(stationen.b.geschafft, true);
+  assert.equal(stationen.b.beste, 6);
+  assert.equal(stationen.b.versuche, 3);
+  assert.deepEqual(runden, { takt: 5, schlag: 1 });
+  assert.deepEqual(gesehen, { a: true, b: true });
+  assert.ok(m.stationen.alt, 'Angaben des früheren Lernwegs bleiben im Konto liegen');
   assert.deepEqual(m.tage, ['2026-11-19', '2026-11-20', '2026-11-27']);
   assert.equal(m.fehlerfrei, 4);
   assert.deepEqual(m.abzeichen, { erste: '2026-11-19', zweite: '2026-11-22' });
@@ -47,7 +52,7 @@ test('Nichts Geschafftes geht verloren', () => {
 
 test('Einstellungen: dieses Gerät, auf einem neuen Gerät die aus dem Konto', () => {
   assert.equal(mische(geraet, konto).einstellungen.lautstaerke, 0.5);
-  const neu = { stimme: null, stationen: {}, einstellungen: { lautstaerke: 0.8 } };
+  const neu = { stimme: null, plan: { stationen: {} }, einstellungen: { lautstaerke: 0.8 } };
   const m = mische(neu, konto);
   assert.equal(m.einstellungen.lautstaerke, 0.9);
   assert.equal(m.einstellungen.strohhalm, true);
@@ -65,4 +70,13 @@ test('Runden von heute: am selben Tag die größere Zahl, sonst der spätere Tag
   assert.deepEqual(mische(a, { ...konto, heute: { tag: '2026-12-07', runden: 5 } }).heute, { tag: '2026-12-07', runden: 5 });
   assert.deepEqual(mische(a, { ...konto, heute: { tag: '2026-12-06', runden: 9 } }).heute, { tag: '2026-12-07', runden: 3 });
   assert.deepEqual(mische(geraet, { ...konto, heute: { tag: '2026-12-06', runden: 9 } }).heute, { tag: '2026-12-06', runden: 9 });
+});
+
+test('Misslungene Runden hintereinander gelten nur, solange die Station nirgends geschafft ist', () => {
+  const a = { stimme: 'A', plan: { stationen: { x: { geschafft: true, beste: 6, versuche: 1 } } } };
+  const b = { stimme: 'A', plan: { stationen: { x: { geschafft: false, beste: 4, versuche: 3, daneben: 2 }, y: { geschafft: false, beste: 2, versuche: 2, daneben: 2 } } } };
+  const m = mische(a, b).plan.stationen;
+  assert.ok(m.x.geschafft && !m.x.daneben);
+  assert.equal(m.y.daneben, 2);
+  assert.ok(mische(a, { stimme: 'A', stationen: {} }).plan.stationen.x.geschafft, 'Konto ohne neuen Lernweg');
 });

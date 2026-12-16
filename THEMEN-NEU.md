@@ -1,6 +1,6 @@
 # Neuer Lernplan: Themen und Übungen
 
-> Zusammengestellt von Claude, 16.12.2026 (fünfte Fassung). **Von Daniel bestätigt** (16.12.2026, [ENTSCHEIDUNGEN.md](ENTSCHEIDUNGEN.md)): die 14 Themen, die Aufteilung in Pflicht und freiwillig in jedem Thema, die Hilfe nach zwei misslungenen Runden und alle Übungen. Wortlaut, Beispiele und der Abschnitt „Für die Umsetzung“ sind Vorschläge. **Umgesetzt** am 16.12.2026 als Vorschau unter `#/neu` (`js/lernplan/`). Wo Texte dort leicht abweichen, gilt die App.
+> Zusammengestellt von Claude, 16.12.2026 (fünfte Fassung). **Von Daniel bestätigt** (16.12.2026, [ENTSCHEIDUNGEN.md](ENTSCHEIDUNGEN.md)): die 14 Themen, die Aufteilung in Pflicht und freiwillig in jedem Thema, die Hilfe nach zwei misslungenen Runden und alle Übungen. Wortlaut, Beispiele und der Abschnitt „Für die Umsetzung“ sind Vorschläge. **Umgesetzt** in `js/lernplan/`, seit 17.12.2026 der Weg der App. Wo Texte dort leicht abweichen, gilt die App.
 
 Frühere Fassungen stehen in der Git-Geschichte: die erste (11 Themen nach dem Ablauf der Probe) in Commit `78a55a7`, die zweite (17 Themen, 70 Übungen) in Commit `88e3c4e`, die dritte in Commit `c6c02a6`.
 

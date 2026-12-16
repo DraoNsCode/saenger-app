@@ -130,6 +130,12 @@ export function zeigeEinstellungen(wurzel) {
           'Abmelden'
         )
       ),
+      // Nur solange Daniel die App prüft (Claudes Wahl, 17.12.2026). Vor der Einführung im Chor entfernen.
+      gruppe(
+        'Zum Ausprobieren',
+        h('label', { class: 'schalter-zeile' }, h('input', { type: 'checkbox', checked: !!z.einstellungen.allesOffen, onchange: (e) => aendere((s) => (s.einstellungen.allesOffen = e.target.checked)) }), h('span', {}, 'Alle Stationen öffnen')),
+        h('p', { class: 'unterzeile' }, 'Damit kannst du jede Übung gleich ansehen. Was du schaffst, zählt wie sonst.')
+      ),
       gruppe(
         'Fortschritt',
         h('p', { class: 'unterzeile' }, 'Dein Fortschritt wird auf diesem Gerät und in deinem Konto gespeichert.'),
@@ -139,7 +145,7 @@ export function zeigeEinstellungen(wurzel) {
             class: 'knopf warnung-text',
             type: 'button',
             onclick: async () => {
-              const ja = await bestaetigen('Fortschritt und Abzeichen löschen, auf diesem Gerät und im Konto? Das lässt sich nicht rückgängig machen.', 'Löschen');
+              const ja = await bestaetigen('Fortschritt und Fundstücke löschen, auf diesem Gerät und im Konto? Das lässt sich nicht rückgängig machen.', 'Löschen');
               if (ja) {
                 zuruecksetzen();
                 sichern().catch(() => {});

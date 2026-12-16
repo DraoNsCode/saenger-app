@@ -1,21 +1,16 @@
 // Einstieg und Navigation (Hash-Adressen, damit GitHub Pages ohne Server-Regeln reicht)
-import { zustand, stationOffen, stationGeschafft } from './speicher.js';
-import { station, thema, mischungsPaare, noetigeStationVon } from './lernweg.js';
+import { zustand, stationOffen, stationGeschafft, naechsteStation, allesOffen } from './speicher.js';
+import { station, thema, danach } from './lernplan/plan.js';
+import { starteStation } from './lernplan/runde.js';
 import { themaFrei, naechsterVorschlag } from './gezielt.js';
 import { setzeLautstaerke, stopAlles, klangFreischalten } from './klang.js';
 import { icon, blatt, h } from './ui.js';
-import { starteRunde } from './runde.js';
 import { zeigeWeg } from './views/weg.js';
-import { zeigeGarten } from './views/garten.js';
-import { zeigeGartenNeu } from './views/garten-neu.js';
 import { zeigeThemen, zeigeThema } from './views/themen.js';
 import { zeigeAbzeichen } from './views/abzeichen.js';
 import { zeigeUeben, seitenTitel } from './views/ueben.js';
 import { zeigeEinstellungen, zeigeStart } from './views/einstellungen.js';
 import { zeigeAnmeldung } from './views/anmeldung.js';
-import { zeigeLernplan, zeigeLernplanThema } from './views/lernplan.js';
-import { planStation, planThema, danach } from './lernplan/plan.js';
-import { starteStation } from './lernplan/runde.js';
 import { angemeldetAls } from './konto.js';
 import { starteAbgleich } from './abgleich.js';
 
@@ -37,8 +32,7 @@ function reiterMarkieren(name) {
 
 // Gemalter Streifen: seit 10.12.2026 nur noch auf Anmelden und Start, als Titelbild der App (die Obstwiese, der Eingang
 // des Gartens). Über den übrigen Seiten stand bis dahin ein Streifen je Ansicht; er hatte mit dem Inhalt nichts zu tun
-// und kostete ein Viertel des Bildschirms (Daniel: „Ja, alle fünf“, ENTSCHEIDUNGEN.md „Fünf Störungen“). Der Garten
-// erscheint jetzt als rundes Bild seines Bereichs neben dem Thema (js/bereiche.js).
+// und kostete ein Viertel des Bildschirms (Daniel: „Ja, alle fünf“, ENTSCHEIDUNGEN.md „Fünf Störungen“).
 function setzeStreifen(an) {
   const wurzel = document.documentElement;
   if (!an) {
@@ -61,11 +55,11 @@ function seite(titel, reiter, inRunde = false, ohneReiter = false) {
 // Wer über einen Link auf eine noch nicht offene Station kommt, erfährt, warum er auf dem Weg landet (N3).
 let gesperrt = null;
 function zeigeGesperrt(s) {
-  const davor = s.freiwillig ? noetigeStationVon(s) : null;
+  const davor = s.freiwillig ? s.zuStation : null;
   const wann = !davor
     ? 'Sie öffnet sich, wenn du die Stationen davor geschafft hast.'
     : stationGeschafft(davor.id)
-      ? 'Sie öffnet sich erst, wenn du auf dem Weg eine spätere Etappe erreicht hast.'
+      ? `Sie öffnet sich erst, wenn du auf dem Weg beim Thema „${thema(s.ab).titel}“ bist.`
       : `Sie öffnet sich, wenn du „${davor.titel}“ geschafft hast.`;
   blatt(h('div', { class: 'blatt-inhalt' }, h('p', { class: 'blatt-frage' }, `„${s.titel}“ ist noch nicht offen.`), h('p', {}, wann)));
 }
@@ -103,50 +97,11 @@ function zeige() {
   switch (name) {
     case undefined:
     case 'weg':
-      // Seit 15.12.2026 (Daniel, ENTSCHEIDUNGEN.md „Garten: Neustart“) zeigt #/weg den neuen Garten aus dem Lageplan
-      // (js/views/garten-neu.js). Der alte Garten bleibt unter #/garten-alt, die Notenzeile unter #/notenzeile erreichbar.
-      seite('Garten', 'garten');
-      aufraeumen = zeigeGartenNeu(inhalt);
+      seite('Dein Weg', 'weg');
+      zeigeWeg(inhalt);
       if (gesperrt) zeigeGesperrt(gesperrt);
       gesperrt = null;
       break;
-    case 'garten-neu':
-      // Frühere Probe-Adresse des neuen Gartens (11. bis 15.12.2026)
-      location.replace('#/weg');
-      return;
-    case 'garten-alt':
-      // ABGELÖST: der Garten aus einzeln gemalten Bereichen (07. bis 15.12.2026), nur noch zum Vergleich, nicht verlinkt
-      seite('Garten', 'garten');
-      aufraeumen = zeigeGarten(inhalt);
-      break;
-    case 'notenzeile':
-      seite('Weg', 'garten');
-      zeigeWeg(inhalt);
-      break;
-    // Der neue Lernweg zum Ausprobieren (16.12.2026, js/lernplan/): nicht verlinkt, alles ist offen.
-    // #/neu, #/neu/thema/<thema>, #/neu/station/<station>, #/neu/hilfe/<station> (mit Hilfe)
-    case 'neu': {
-      const s = a === 'station' || a === 'hilfe' ? planStation(b) : null;
-      if (s) {
-        seite(s.titel, 'garten', true);
-        aufraeumen = starteStation(inhalt, {
-          station: s,
-          hilfe: a === 'hilfe',
-          zurueck: () => (location.hash = `#/neu/thema/${s.themaId}`),
-          weiter: () => {
-            const n = danach(s);
-            return n ? { titel: n.titel, los: () => (location.hash = `#/neu/station/${n.id}`) } : null;
-          },
-        });
-      } else if (a === 'thema') {
-        seite(planThema(b)?.titel || 'Thema', 'garten');
-        zeigeLernplanThema(inhalt, b);
-      } else {
-        seite('Der neue Lernweg', 'garten');
-        zeigeLernplan(inhalt);
-      }
-      break;
-    }
     case 'themen':
       seite('Themen', 'themen');
       zeigeThemen(inhalt);
@@ -175,23 +130,25 @@ function zeige() {
       seite('Einstellungen', 'ich');
       zeigeEinstellungen(inhalt);
       break;
-    case 'station': {
+    // Eine Station auf dem Weg; #/hilfe/<station> beginnt mit Hilfe (nach zwei misslungenen Runden)
+    case 'station':
+    case 'hilfe': {
       const s = station(a);
       if (!s || !stationOffen(s.id)) {
-        if (s) gesperrt = s;
+        gesperrt = s;
         location.replace('#/weg');
         return;
       }
-      seite(s.titel, 'garten', true);
-      aufraeumen = starteRunde(inhalt, {
-        titel: s.titel,
-        themaId: s.themaId,
-        stationId: s.id,
-        uebungen: s.mischung ? [] : [s.uebung],
-        paare: s.mischung ? mischungsPaare(thema(s.themaId)) : null,
-        stufe: s.stufe,
+      seite(s.titel, 'weg', true);
+      aufraeumen = starteStation(inhalt, {
+        station: s,
+        hilfe: name === 'hilfe',
         zurueck: () => (location.hash = '#/weg'),
-        weiter: (n) => (location.hash = `#/station/${n.id}`),
+        // Ist zum Ausprobieren alles offen, geht es in der Reihenfolge weiter, sonst zur nächsten offenen Station
+        weiter: () => {
+          const n = allesOffen() ? danach(s) : naechsteStation();
+          return n && { text: `Weiter: ${n.titel}`, los: () => (location.hash = `#/station/${n.id}`) };
+        },
       });
       break;
     }
@@ -205,26 +162,17 @@ function zeige() {
         location.replace('#/themen');
         return;
       }
-      const t = thema(s.themaId);
       const vonHeute = name === 'heute';
-      const rundenTitel = s.mischung ? `Gemischt: ${t.titel}` : s.titel;
-      seite(rundenTitel, 'themen', true);
-      aufraeumen = starteRunde(inhalt, {
-        titel: rundenTitel,
-        themaId: s.themaId,
-        stationId: s.id,
+      seite(s.titel, 'themen', true);
+      aufraeumen = starteStation(inhalt, {
+        station: s,
         ausThemen: true,
-        uebungen: s.mischung ? [] : [s.uebung],
-        paare: s.mischung ? mischungsPaare(t) : null,
-        stufe: s.stufe,
         zurueck: () => (location.hash = vonHeute ? '#/themen' : `#/thema/${s.themaId}`),
         zurueckText: vonHeute ? 'Zu den Themen' : 'Zum Thema',
-        naechster: vonHeute
-          ? () => {
-              const v = naechsterVorschlag(s.id);
-              return v ? () => (location.hash = `#/heute/${v.station.id}`) : null;
-            }
-          : null,
+        weiter: () => {
+          const v = vonHeute ? naechsterVorschlag(s.id) : null;
+          return v && { text: 'Nächster Vorschlag', los: () => (location.hash = `#/heute/${v.station.id}`) };
+        },
       });
       break;
     }

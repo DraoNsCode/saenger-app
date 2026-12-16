@@ -1,134 +1,125 @@
 // Prüft das gezielte Üben (js/gezielt.js, Baustein J): Freischalten, Ausbau und Pflege.
-// Festgelegt von Daniel (19.11.2026): frei mit geschaffter Etappe, geschafft bleibt geschafft, Pflege für lange nicht
+// Festgelegt von Daniel (19.11.2026): frei mit geschafftem Thema, geschafft bleibt geschafft, Pflege für lange nicht
 // Geübtes und Fehler. Schwellen und Reihenfolge sind Claudes Wahl vom 07.12.2026 (ENTSCHEIDUNGEN.md).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { THEMEN, noetigeStationen } from '../js/lernweg.js';
+import { THEMEN, wegStationen, pflichtStationen, freieZu } from '../js/lernplan/plan.js';
 import { ersetzeZustand, zustand, ergebnisErfassen } from '../js/speicher.js';
 import { themaFrei, themaFortschritt, themaStand, vorschlaege, naechsterVorschlag, PFLEGE_TAGE } from '../js/gezielt.js';
 import { mische } from '../js/abgleich.js';
 
-const leer = () => ({ stationen: {}, runden: {}, uebungen: {}, tage: [], fehlerfrei: 0, abzeichen: {}, gesehen: {}, ueben: { ablauf: {} } });
+const leer = () => ({ plan: { stationen: {}, gesehen: {}, runden: {} }, tage: [], fehlerfrei: 0, abzeichen: {}, gesehen: {}, einstellungen: {}, ueben: { ablauf: {} } });
 const [t1, t2] = THEMEN;
+const [erste, zweite] = pflichtStationen(t1);
+const [frei] = freieZu(erste);
 const geschafft = (zuletzt) => ({ geschafft: true, beste: 8, gesamt: 8, versuche: 1, ...(zuletzt ? { zuletzt } : {}) });
 const JETZT = '2027-03-01';
 const vor = (tage) => new Date(Date.parse(JETZT) - tage * 86400000).toISOString().slice(0, 10);
 
-// Etappe 1 geschafft, alles am selben Tag
-function etappe1(zuletzt = vor(1)) {
+// Thema 1 geschafft, alles am selben Tag
+function thema1(zuletzt = vor(1)) {
   const z = leer();
-  for (const s of noetigeStationen(t1)) z.stationen[s.id] = geschafft(zuletzt);
+  for (const s of wegStationen(t1)) z.plan.stationen[s.id] = geschafft(zuletzt);
   return z;
 }
 
-test('Frei ist ein Thema erst mit geschaffter Etappe', () => {
+test('Frei ist ein Thema erst, wenn es auf dem Weg geschafft ist, oder zum Ausprobieren', () => {
   ersetzeZustand(leer());
   assert.equal(themaFrei(t1.id), false);
-  const z = etappe1();
-  delete z.stationen[noetigeStationen(t1).at(-1).id];
+  const z = thema1();
+  delete z.plan.stationen[wegStationen(t1).at(-1).id];
   ersetzeZustand(z);
   assert.equal(themaFrei(t1.id), false, 'ohne Abschluss noch nicht frei');
-  ersetzeZustand(etappe1());
+  ersetzeZustand(thema1());
   assert.equal(themaFrei(t1.id), true);
   assert.equal(themaFrei(t2.id), false);
   assert.deepEqual(themaStand(t2, JETZT), { ausbau: [], pflege: [] }, 'gesperrtes Thema: nichts vorschlagen');
   assert.equal(vorschlaege(JETZT).every((v) => v.station.themaId === t1.id), true);
+  ersetzeZustand({ ...leer(), einstellungen: { allesOffen: true } });
+  assert.equal(themaFrei(t2.id), true);
+  assert.deepEqual(vorschlaege(JETZT), [], 'alles offen: trotzdem kein Vorschlag für Ungeschafftes');
 });
 
-test('Fortschritt: jede Station zählt gleich, mit Abschluss (Etappe 1: 6 von 12)', () => {
-  ersetzeZustand(etappe1());
-  const f = themaFortschritt(t1);
-  assert.equal(f.geschafft, noetigeStationen(t1).length);
-  assert.equal(f.gesamt, t1.stationen.length);
+test('Fortschritt: jede sichtbare Station zählt gleich, mit Abschluss', () => {
+  ersetzeZustand(thema1());
+  const spaet = t1.stationen.filter((s) => s.ab).length;
+  assert.deepEqual(themaFortschritt(t1), { geschafft: wegStationen(t1).length, gesamt: t1.stationen.length - spaet });
 });
 
 test('Ausbau: die freiwilligen Stationen eines freien Themas', () => {
-  ersetzeZustand(etappe1());
+  ersetzeZustand(thema1());
   const ausbau = themaStand(t1, JETZT).ausbau.map((v) => v.station.id);
-  assert.deepEqual(ausbau, t1.stationen.filter((s) => s.freiwillig).map((s) => s.id));
+  assert.deepEqual(ausbau, t1.stationen.filter((s) => s.freiwillig && !s.ab).map((s) => s.id));
   assert.deepEqual(themaStand(t1, JETZT).pflege, [], 'gestern geübt: keine Pflege');
 });
 
-test('Pflege: lange nicht geübt, ab PFLEGE_TAGE, je Übung die schwerste geschaffte Station', () => {
-  const z = etappe1(vor(PFLEGE_TAGE - 1));
-  z.stationen['nb-linie-hilfslinien'] = geschafft(vor(PFLEGE_TAGE - 1));
+test('Pflege: lange nicht geübt, ab PFLEGE_TAGE, je Übung die letzte geschaffte Station', () => {
+  const z = thema1(vor(PFLEGE_TAGE - 1));
+  z.plan.stationen[frei.id] = geschafft(vor(PFLEGE_TAGE - 1));
   ersetzeZustand(z);
   assert.deepEqual(themaStand(t1, JETZT).pflege, []);
-  const z2 = etappe1(vor(PFLEGE_TAGE));
-  z2.stationen['nb-linie-hilfslinien'] = geschafft(vor(PFLEGE_TAGE));
+  const z2 = thema1(vor(PFLEGE_TAGE));
+  z2.plan.stationen[frei.id] = geschafft(vor(PFLEGE_TAGE));
   ersetzeZustand(z2);
   const pflege = themaStand(t1, JETZT).pflege;
-  const uebungen = new Set(noetigeStationen(t1).filter((s) => !s.mischung).map((s) => s.uebung));
-  assert.equal(pflege.length, uebungen.size, 'eine je Übung, der Abschluss nicht');
-  assert.equal(pflege.find((p) => p.station.uebung === 'linie-zwischenraum').station.id, 'nb-linie-hilfslinien');
+  assert.equal(pflege.length, pflichtStationen(t1).length, 'eine je Übung, der Abschluss nicht');
+  assert.equal(pflege[0].station.id, frei.id);
   assert.ok(pflege.every((p) => p.grund === 'lange'));
   // Eine Runde an irgendeiner Station der Übung zählt als geübt
-  z2.stationen['nb-linie-aussen'] = { geschafft: false, beste: 4, gesamt: 8, versuche: 1, zuletzt: vor(2) };
+  z2.plan.stationen[freieZu(erste).at(-1).id] = { geschafft: false, beste: 4, gesamt: 8, versuche: 1, zuletzt: vor(2) };
   ersetzeZustand(z2);
-  assert.equal(themaStand(t1, JETZT).pflege.some((p) => p.station.uebung === 'linie-zwischenraum'), false);
-});
-
-test('Pflege: Stationen ohne Datum zählen ab dem 07.12.2026', () => {
-  const z = etappe1();
-  for (const s of Object.values(z.stationen)) delete s.zuletzt;
-  ersetzeZustand(z);
-  assert.deepEqual(themaStand(t1, '2026-12-20').pflege, []);
-  assert.ok(themaStand(t1, '2026-12-28').pflege.length > 0);
+  assert.equal(themaStand(t1, JETZT).pflege.length, pflichtStationen(t1).length - 1);
 });
 
 test('Pflege nach Fehler: geschafft bleibt geschafft, eine geschaffte Runde nimmt das Zeichen weg', () => {
-  ersetzeZustand(etappe1());
-  const s = noetigeStationen(t1)[0];
-  ergebnisErfassen({ themaId: t1.id, uebungId: s.uebung, stufe: s.stufe, stationId: s.id, richtig: 3, gesamt: 8 });
-  assert.equal(zustand().stationen[s.id].geschafft, true, 'geschafft bleibt geschafft');
-  assert.equal(zustand().stationen[s.id].wackelt, true);
-  const p = themaStand(t1).pflege;
-  assert.equal(p.length, 1);
-  assert.equal(p[0].station.id, s.id);
-  assert.equal(p[0].grund, 'fehler');
-  ergebnisErfassen({ themaId: t1.id, uebungId: s.uebung, stufe: s.stufe, stationId: s.id, richtig: 8, gesamt: 8 });
-  assert.equal(zustand().stationen[s.id].wackelt, undefined);
-  assert.deepEqual(themaStand(t1).pflege, []);
+  ersetzeZustand(thema1());
+  const runde = (richtig) => ergebnisErfassen({ station: zweite.id, richtig, gesamt: 8 });
+  runde(3);
+  assert.equal(zustand().plan.stationen[zweite.id].geschafft, true, 'geschafft bleibt geschafft');
+  assert.equal(zustand().plan.stationen[zweite.id].wackelt, true);
+  const p = themaStand(t1, JETZT).pflege.filter((x) => x.grund === 'fehler');
+  assert.deepEqual(p.map((x) => x.station.id), [zweite.id]);
+  runde(8);
+  assert.equal(zustand().plan.stationen[zweite.id].wackelt, undefined);
 });
 
 test('Eine nicht geschaffte Runde an einer offenen Station ist Ausbau, keine Pflege', () => {
-  ersetzeZustand(etappe1());
-  const f = t1.stationen.find((s) => s.freiwillig);
-  ergebnisErfassen({ themaId: t1.id, uebungId: f.uebung, stufe: f.stufe, stationId: f.id, richtig: 2, gesamt: 8 });
-  assert.equal(zustand().stationen[f.id].wackelt, undefined);
-  assert.ok(themaStand(t1).ausbau.some((v) => v.station.id === f.id));
+  ersetzeZustand(thema1());
+  ergebnisErfassen({ station: frei.id, richtig: 2, gesamt: 8 });
+  assert.equal(zustand().plan.stationen[frei.id].wackelt, undefined);
+  assert.ok(themaStand(t1).ausbau.some((v) => v.station.id === frei.id));
 });
 
 test('Heute üben: zuerst Fehler, dann abwechselnd Ausbau und lange nicht Geübtes, heute Geübtes zuletzt', () => {
-  const z = etappe1(vor(40));
-  z.stationen['nb-chorsatz'] = { ...geschafft(vor(3)), wackelt: true };
-  z.stationen['nb-hoeren-vier'] = { geschafft: false, beste: 3, gesamt: 8, versuche: 1, zuletzt: JETZT };
+  const z = thema1(vor(40));
+  z.plan.stationen[zweite.id] = { ...geschafft(vor(3)), wackelt: true };
+  const heute = t1.stationen.filter((s) => s.freiwillig && !s.ab).at(-1);
+  z.plan.stationen[heute.id] = { geschafft: false, beste: 3, gesamt: 8, versuche: 1, zuletzt: JETZT };
   ersetzeZustand(z);
   const v = vorschlaege(JETZT);
   assert.equal(v[0].grund, 'fehler');
-  assert.equal(v[0].station.id, 'nb-chorsatz');
-  assert.equal(v[1].grund, 'ausbau');
-  assert.equal(v[2].grund, 'lange');
-  assert.equal(v[3].grund, 'ausbau');
-  assert.equal(v.at(-1).station.id, 'nb-hoeren-vier', 'heute schon geübt: ans Ende');
+  assert.equal(v[0].station.id, zweite.id);
+  assert.deepEqual(v.slice(1, 4).map((x) => x.grund), ['ausbau', 'lange', 'ausbau']);
+  assert.equal(v.at(-1).station.id, heute.id, 'heute schon geübt: ans Ende');
   assert.equal(new Set(v.map((x) => x.station.id)).size, v.length, 'keine Station doppelt');
 });
 
 test('Nächster Vorschlag: nicht die Station, die gerade geübt wurde, außer es gibt nur sie', () => {
-  const z = etappe1();
-  for (const s of t1.stationen) z.stationen[s.id] = geschafft(new Date().toISOString().slice(0, 10));
-  delete z.stationen['nb-linie-aussen'];
+  const z = thema1();
+  for (const s of t1.stationen) z.plan.stationen[s.id] = geschafft(new Date().toISOString().slice(0, 10));
+  delete z.plan.stationen[frei.id];
   ersetzeZustand(z);
-  assert.equal(naechsterVorschlag()?.station.id, 'nb-linie-aussen');
-  assert.equal(naechsterVorschlag('nb-linie-aussen'), null);
+  assert.equal(naechsterVorschlag()?.station.id, frei.id);
+  assert.equal(naechsterVorschlag(frei.id), null);
 });
 
 test('Abgleich: der spätere Tag, und ob es wackelt, sagt die spätere Runde', () => {
-  const a = { ...leer(), stimme: 'sopran', stationen: { x: { ...geschafft('2027-01-05'), wackelt: true }, y: geschafft('2027-01-01') } };
-  const b = { ...leer(), stimme: 'sopran', stationen: { x: geschafft('2027-01-09'), y: { ...geschafft('2027-01-01'), wackelt: true } } };
-  const m = mische(a, b);
-  assert.equal(m.stationen.x.zuletzt, '2027-01-09');
-  assert.equal(m.stationen.x.wackelt, undefined);
-  assert.equal(m.stationen.y.wackelt, true, 'am selben Tag: eine von beiden');
-  assert.equal(m.stationen.x.geschafft, true);
+  const mit = (stationen) => ({ ...leer(), stimme: 'S', plan: { stationen, gesehen: {}, runden: {} } });
+  const a = mit({ x: { ...geschafft('2027-01-05'), wackelt: true }, y: geschafft('2027-01-01') });
+  const b = mit({ x: geschafft('2027-01-09'), y: { ...geschafft('2027-01-01'), wackelt: true } });
+  const { x, y } = mische(a, b).plan.stationen;
+  assert.equal(x.zuletzt, '2027-01-09');
+  assert.equal(x.wackelt, undefined);
+  assert.equal(y.wackelt, true, 'am selben Tag: eine von beiden');
+  assert.equal(x.geschafft, true);
 });

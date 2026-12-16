@@ -1,5 +1,5 @@
 // Fortschritt im Browser (localStorage). Mit dem Konto gleicht js/abgleich.js ihn ab (Daniel, 27.11.2026: Die App läuft über Konten).
-import { thema, verfuegbar, THEMEN, noetigeRichtige, noetigeStationen, noetigeStationVon, station } from './lernweg.js';
+import { THEMEN, station, wegStationen, noetigeRichtige } from './lernplan/plan.js';
 
 const SCHLUESSEL = 'choristen-app/v1';
 
@@ -7,20 +7,24 @@ function leer() {
   return {
     version: 1,
     stimme: null,
-    stationen: {}, // id -> { geschafft, beste, gesamt, versuche }
-    runden: {}, // themaId -> { leicht, mittel, schwer } geschaffte Runden
-    uebungen: {}, // uebungId -> { stufe -> { runden, richtig, aufgaben } }
     tage: [], // Tage, an denen geübt wurde (JJJJ-MM-TT)
     fehlerfrei: 0,
     abzeichen: {}, // Fundstücke in der Gartenscheune: „fund-<fundstück>-<stufe>“ -> Datum (js/abzeichen.js)
     heute: null, // { tag, runden }: geschaffte Runden am heutigen Tag (Fundstück „Schubkarre“)
-    gesehen: {}, // Erklärungen, die schon gezeigt wurden
-    einstellungen: { lautstaerke: 0.8 },
+    gesehen: {}, // was schon einmal aufgeleuchtet hat (neue Fundstücke)
+    einstellungen: { lautstaerke: 0.8 }, // dazu allesOffen: zum Ausprobieren alle Stationen frei (js/views/einstellungen.js)
     ueben: { ablauf: {} }, // Übe-Teil: wie oft jeder Ablauf gestartet wurde (für die Auswahl reihum)
-    // Neuer Lernweg (js/lernplan/, seit 16.12.2026 unter #/neu zum Ausprobieren). Getrennt vom bisherigen, weil manche
-    // Themen gleich heißen: id -> { geschafft, beste, gesamt, versuche, zuletzt, daneben } und gesehene Erklärungen
-    plan: { stationen: {}, gesehen: {} },
+    // Lernweg (js/lernplan/): stationen: id -> { geschafft, beste, gesamt, versuche, zuletzt, daneben, wackelt },
+    // gesehen: Erklärungen, die schon gezeigt wurden, runden: Thema -> geschaffte Runden.
+    // Stände von vor dem 17.12.2026 enthalten noch stationen, runden und uebungen der elf Etappen; die App liest sie nicht.
+    plan: { stationen: {}, gesehen: {}, runden: {} },
   };
+}
+
+// Ein gespeicherter Stand, ergänzt um alles, was es damals noch nicht gab
+function vollstaendig(stand) {
+  const l = leer();
+  return { ...l, ...stand, plan: { ...l.plan, ...stand.plan } };
 }
 
 let z = lade();
@@ -28,7 +32,7 @@ let z = lade();
 function lade() {
   try {
     const roh = localStorage.getItem(SCHLUESSEL);
-    if (roh) return { ...leer(), ...JSON.parse(roh) };
+    if (roh) return vollstaendig(JSON.parse(roh));
   } catch (e) {
     /* Speicher nicht verfügbar */
   }
@@ -56,7 +60,7 @@ export function speichere() {
 
 // Ganzen Zustand ersetzen (nach dem Abgleich), ohne erneut einen Abgleich anzustoßen
 export function ersetzeZustand(neu) {
-  z = { ...leer(), ...neu };
+  z = vollstaendig(neu);
   schreibe();
 }
 
@@ -91,129 +95,76 @@ export function heute() {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-// Ergebnis einer Runde eintragen.
-// Üben außerhalb des Weges zählt für den Garten (Daniel, 19.11.2026): Seit 07.12.2026 übt man auch im Reiter „Themen“
-// eine Station (Claudes Wahl, ENTSCHEIDUNGEN.md, „Gezielt üben: Umsetzung“), jede Runde hat also eine stationId.
-// Für die Pflege (js/gezielt.js) merkt sich jede Station den Tag der letzten Runde (zuletzt) und ob die letzte Runde
-// an einer schon geschafften Station nicht geschafft war (wackelt). Geschafft bleibt geschafft.
-export function ergebnisErfassen({ themaId, uebungId, stufe, stationId, richtig, gesamt }) {
+// Ergebnis einer Runde eintragen. Üben unter „Themen“ zählt genauso wie auf dem Weg (Daniel, 19.11.2026).
+// zuletzt und wackelt: für die Pflege (js/gezielt.js), der Tag der letzten Runde und ob sie an einer schon geschafften
+// Station misslang. daneben: misslungene Runden hintereinander, solange die Station offen ist; ab zwei gibt es Hilfe
+// (Daniel, 16.12.2026). Geschafft bleibt geschafft. neu: die Station ist jetzt zum ersten Mal geschafft.
+export function ergebnisErfassen({ station: id, richtig, gesamt }) {
   const geschafft = richtig >= noetigeRichtige(gesamt);
-  let stationNeu = false;
+  let neu = false;
   aendere((s) => {
     const tag = heute();
     if (!s.tage.includes(tag)) s.tage.push(tag);
-
-    const zaehlStufe = stufe === 'gemischt' ? 'leicht' : stufe;
-    if (geschafft) {
-      s.runden[themaId] = s.runden[themaId] || { leicht: 0, mittel: 0, schwer: 0 };
-      s.runden[themaId][zaehlStufe] += 1;
-      s.heute = s.heute && s.heute.tag === tag ? { tag, runden: s.heute.runden + 1 } : { tag, runden: 1 };
-    }
     if (richtig === gesamt) s.fehlerfrei += 1;
-
-    if (uebungId) {
-      s.uebungen[uebungId] = s.uebungen[uebungId] || {};
-      const u = (s.uebungen[uebungId][zaehlStufe] = s.uebungen[uebungId][zaehlStufe] || { runden: 0, richtig: 0, aufgaben: 0 });
-      u.runden += 1;
-      u.richtig += richtig;
-      u.aufgaben += gesamt;
+    if (geschafft) {
+      const themaId = station(id).themaId;
+      s.plan.runden[themaId] = (s.plan.runden[themaId] || 0) + 1;
+      s.heute = { tag, runden: (s.heute?.tag === tag ? s.heute.runden : 0) + 1 };
     }
-
-    if (stationId) {
-      const st = (s.stationen[stationId] = s.stationen[stationId] || { geschafft: false, beste: 0, gesamt, versuche: 0 });
-      st.versuche += 1;
-      st.gesamt = gesamt;
-      st.beste = Math.max(st.beste, richtig);
-      st.zuletzt = tag;
-      if (geschafft) delete st.wackelt;
-      else if (st.geschafft) st.wackelt = true;
-      if (geschafft && !st.geschafft) {
-        st.geschafft = true;
-        stationNeu = true;
-      }
-    }
-  });
-  return { geschafft, stationNeu };
-}
-
-// Neuer Lernweg: Ergebnis einer Runde. daneben zählt die misslungenen Runden hintereinander; ab zwei gibt es Hilfe.
-// Liefert true, wenn die Station jetzt zum ersten Mal geschafft ist.
-export function planErgebnis({ id, richtig, gesamt, geschafft }) {
-  let neu = false;
-  aendere((s) => {
     const st = (s.plan.stationen[id] = s.plan.stationen[id] || { geschafft: false, beste: 0, gesamt, versuche: 0 });
     st.versuche += 1;
     st.gesamt = gesamt;
     st.beste = Math.max(st.beste, richtig);
-    st.zuletzt = heute();
+    st.zuletzt = tag;
     if (geschafft) {
+      neu = !st.geschafft;
+      st.geschafft = true;
       delete st.daneben;
-      if (!st.geschafft) {
-        st.geschafft = true;
-        neu = true;
-      }
-    } else if (!st.geschafft) st.daneben = (st.daneben || 0) + 1;
+      delete st.wackelt;
+    } else if (st.geschafft) st.wackelt = true;
+    else st.daneben = (st.daneben || 0) + 1;
   });
-  return neu;
+  return { geschafft, neu };
 }
 
-export function planStand(id) {
+export function stationStand(id) {
   return z.plan.stationen[id] || { geschafft: false, beste: 0, gesamt: 0, versuche: 0, daneben: 0 };
 }
 
-export function stationGeschafft(id) {
-  return !!(z.stationen[id] && z.stationen[id].geschafft);
-}
+export const stationGeschafft = (id) => stationStand(id).geschafft;
 
-// Die nächste offene nötige Station im Leitfaden (nur gebaute Etappen). Freiwillige Stationen zählen nicht.
+// Zum Ausprobieren alles frei (Einstellungen). Geschafft ist dadurch nichts.
+export const allesOffen = () => !!z.einstellungen.allesOffen;
+
+// Die nächste offene Station auf dem Weg. Freiwillige Stationen zählen nicht.
 export function naechsteStation() {
-  return noetigeStationen().find((s) => !stationGeschafft(s.id)) || null;
+  return wegStationen().find((s) => !stationGeschafft(s.id)) || null;
 }
 
-// Eine Etappe ist erreicht, wenn alle nötigen Stationen der Etappen davor geschafft sind.
-export function etappeErreicht(themaId) {
-  const index = THEMEN.findIndex((t) => t.id === themaId);
-  if (index < 0) return false;
-  return THEMEN.slice(0, index).every((t) => noetigeStationen(t).every((s) => stationGeschafft(s.id)));
-}
+// Ein Thema ist geschafft, wenn seine Pflichtstationen und der Abschluss geschafft sind.
+export const themaGeschafft = (themaId) => THEMEN.find((t) => t.id === themaId).stationen.every((s) => s.freiwillig || stationGeschafft(s.id));
 
-// Spätblüher erscheinen erst, wenn die Etappe erreicht ist, deren Wissen sie brauchen (ENTSCHEIDUNGEN.md, 19.11.2026).
+// Ein Thema ist erreicht, wenn alle Themen davor geschafft sind.
+export const themaErreicht = (themaId) => THEMEN.slice(0, THEMEN.findIndex((t) => t.id === themaId)).every((t) => themaGeschafft(t.id));
+
+// Spätblüher erscheinen erst, wenn das Thema erreicht ist, dessen Wissen sie brauchen (ENTSCHEIDUNGEN.md, 19.11.2026).
 export function stationSichtbar(id) {
   const s = station(id);
-  if (!s) return false;
-  return !s.abThema || etappeErreicht(s.abThema);
+  return !!s && (allesOffen() || !s.ab || themaErreicht(s.ab));
 }
 
-// Nötige Stationen öffnen sich nacheinander. Freiwillige öffnen sich, sobald die nötige Station
-// derselben Übung geschafft ist (Vorschlag in LERNWEG.md); Spätblüher zusätzlich erst, wenn sie sichtbar sind.
+// Auf dem Weg öffnen sich die Stationen nacheinander. Freiwillige öffnen sich, sobald ihre Pflichtstation geschafft ist,
+// Spätblüher zusätzlich erst, wenn sie sichtbar sind.
 export function stationOffen(id) {
   const s = station(id);
   if (!s) return false;
-  if (stationGeschafft(id)) return true;
-  if (s.freiwillig) {
-    const n = noetigeStationVon(s);
-    return !!n && stationGeschafft(n.id) && stationSichtbar(id);
-  }
-  const n = naechsteStation();
-  return !!n && n.id === id;
+  if (allesOffen() || stationGeschafft(id)) return true;
+  if (s.freiwillig) return stationGeschafft(s.zu) && stationSichtbar(id);
+  return naechsteStation()?.id === id;
 }
 
-// Eine Etappe ist geschafft, wenn ihre nötigen Stationen geschafft sind.
-export function etappeGeschafft(themaId) {
-  const t = thema(themaId);
-  return verfuegbar(t) && noetigeStationen(t).every((s) => stationGeschafft(s.id));
-}
-
-// Fortschritt im Leitfaden: nur nötige Stationen
-export function fortschrittGesamt() {
-  const alle = noetigeStationen();
+// Fortschritt auf dem Weg, für ein Thema oder im Ganzen
+export function wegFortschritt(t = null) {
+  const alle = wegStationen(t);
   return { geschafft: alle.filter((s) => stationGeschafft(s.id)).length, gesamt: alle.length };
-}
-
-export function rundenImThema(themaId) {
-  return z.runden[themaId] || { leicht: 0, mittel: 0, schwer: 0 };
-}
-
-export function gebauteThemen() {
-  return THEMEN.filter(verfuegbar);
 }

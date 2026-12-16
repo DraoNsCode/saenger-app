@@ -1,5 +1,6 @@
-// Neuer Lernweg: 14 Themen, 47 Pflichtstationen, 92 freiwillige (Daniel, 16.12.2026, ENTSCHEIDUNGEN.md; Inhalt in
-// THEMEN-NEU.md). Ersetzt den bisherigen Weg noch nicht: zu finden nur unter #/neu. Der heutige Weg steht in js/lernweg.js.
+// Der Lernweg: 14 Themen, 47 Pflichtstationen, 92 freiwillige (Daniel, 16.12.2026, ENTSCHEIDUNGEN.md; Inhalt in
+// THEMEN-NEU.md). Seit 17.12.2026 der Weg der App (Daniel: „Baue den neuen Lernweg ein.“), er ersetzt die elf Etappen.
+// Der Weg führt durch die Pflichtstationen und je Thema einen gemischten Abschluss, freiwillige liegen daneben.
 // Station: { id, titel, was, wissen: [Karten], neu(k, um), tippen?, reihe?, aufgaben?, frei: [freiwillige Stationen] }
 //   was     ein Satz, was man tut; wissen: Erklärung vor der ersten Runde, eine Karte je Gedanke (js/lernplan/runde.js)
 //   neu     liefert eine Aufgabe als Daten (js/lernplan/arten.js). um: { hilfe, nr, anzahl, runde }
@@ -26,6 +27,14 @@ export const TEILE = [
   { id: 'C', titel: 'Sicher im Chor', satz: 'Danach findest du deinen Ton, hältst deine Stimme und bereitest ein neues Lied selbst vor.' },
 ];
 
+// Wie viele richtige Aufgaben eine Runde braucht (ENTSCHEIDUNGEN.md, 19.11.2026 und 15.12.2026): 6 von 8, bei Runden mit
+// 4 Aufgaben 3. Andere Rundenlängen gibt es nicht. Für sie ist nichts entschieden, deshalb ein Fehler statt einer Annahme.
+const NOETIG = { 8: 6, 4: 3 };
+export function noetigeRichtige(gesamt) {
+  if (!(gesamt in NOETIG)) throw new Error(`Für Runden mit ${gesamt} Aufgaben ist nicht festgelegt, wie viele richtig sein müssen.`);
+  return NOETIG[gesamt];
+}
+
 // Ab so vielen misslungenen Runden hintereinander gibt es Hilfe
 export const HILFE_AB = 2;
 
@@ -39,18 +48,21 @@ function ausbauen(t) {
   return { ...t, stationen };
 }
 
-export const PLAN = [hochTief, schlag, takt, chorblatt, notennamen, achtel, ziffern, punktBogen, kreuzBe, spruenge, schnell, dreiklang, stimmeChor, neuesLied].map(ausbauen);
+export const THEMEN = [hochTief, schlag, takt, chorblatt, notennamen, achtel, ziffern, punktBogen, kreuzBe, spruenge, schnell, dreiklang, stimmeChor, neuesLied].map(ausbauen);
 
-export const alleStationenNeu = () => PLAN.flatMap((t) => t.stationen);
-export const planThema = (id) => PLAN.find((t) => t.id === id) || null;
-export const planStation = (id) => alleStationenNeu().find((s) => s.id === id) || null;
+const ALLE = THEMEN.flatMap((t) => t.stationen);
+const JE_ID = new Map(ALLE.map((s) => [s.id, s]));
+const WEG = ALLE.filter((s) => !s.freiwillig);
+
+export const alleStationen = () => ALLE;
+export const thema = (id) => THEMEN.find((t) => t.id === id) || null;
+export const station = (id) => JE_ID.get(id) || null;
 export const pflichtStationen = (t) => t.stationen.filter((s) => !s.freiwillig && !s.mischung);
-export const freieZu = (s) => planThema(s.themaId).stationen.filter((f) => f.zu === s.id);
+export const freieZu = (s) => thema(s.themaId).stationen.filter((f) => f.zu === s.id);
 export const aufgabenZahl = (s) => s.aufgaben || (s.tippen ? 4 : 8);
 
-// Was auf dem Weg nach dieser Station kommt: die nächste Pflichtstation oder der Abschluss
-export function danach(s) {
-  const weg = alleStationenNeu().filter((x) => !x.freiwillig);
-  const i = weg.findIndex((x) => x.id === (s.freiwillig ? s.zu : s.id));
-  return weg[i + 1] || null;
-}
+// Was auf dem Weg liegt: Pflichtstationen und Abschluss, für ein Thema oder alle
+export const wegStationen = (t = null) => (t ? WEG.filter((s) => s.themaId === t.id) : WEG);
+
+// Was auf dem Weg nach dieser Station kommt (nach einer freiwilligen: was nach ihrer Pflichtstation kommt)
+export const danach = (s) => WEG[WEG.findIndex((x) => x.id === (s.freiwillig ? s.zu : s.id)) + 1] || null;

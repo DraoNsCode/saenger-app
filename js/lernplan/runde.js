@@ -1,18 +1,19 @@
-// Neuer Lernweg: eine Runde. Erklärung in kleinen Schritten, dann die Aufgaben, dann das Ergebnis.
-// Geschafft ist sie ab 6 von 8 richtigen Antworten, bei Tipp-Übungen ab 3 von 4 (wie bisher, js/lernweg.js).
+// Eine Runde: Erklärung in kleinen Schritten, dann die Aufgaben, dann das Ergebnis.
+// Geschafft ist sie ab 6 von 8 richtigen Antworten, bei Tipp-Übungen ab 3 von 4 (noetigeRichtige in plan.js).
 // Nach zwei misslungenen Runden gibt es Hilfe: dieselbe Station mit weniger Antworten und einem Tipp, sie zählt auch
 // als geschafft (Daniel, 16.12.2026, ENTSCHEIDUNGEN.md).
 import { h, icon, text, blatt, bestaetigen } from '../ui.js';
 import { audio } from '../klang.js';
-import { zustand, aendere, planErgebnis, planStand } from '../speicher.js';
-import { noetigeRichtige } from '../lernweg.js';
+import { zustand, aendere, ergebnisErfassen, stationStand, stationSichtbar } from '../speicher.js';
+import { neueFunde } from '../abzeichen.js';
+import { fundBild } from '../views/abzeichen.js';
 import { waehler, mischPlan } from '../auswahl.js';
 import { zeigeArt, mitHilfe, notenKarte, klavier } from './arten.js';
 import { spiele, halt } from './spielen.js';
-import { planThema, pflichtStationen, aufgabenZahl, HILFE_AB } from './plan.js';
+import { thema, pflichtStationen, freieZu, aufgabenZahl, noetigeRichtige, HILFE_AB } from './plan.js';
 
 const LOB = ['Richtig.', 'Genau.', 'Stimmt.', 'Gut gemacht.'];
-const ENG = ['eng', 'enger', 'engst']; // wie js/runde.js: rückt zusammen, wenn eine Aufgabe nicht auf den Bildschirm passt
+const ENG = ['eng', 'enger', 'engst']; // rückt zusammen, wenn eine Aufgabe nicht auf den Bildschirm passt
 
 // ---------- Erklärung ----------
 
@@ -115,12 +116,24 @@ function rueckblickEl(fehler, offen) {
   return el;
 }
 
+// Neue Fundstücke für die Gartenscheune (Baustein F): Bild, Name, wofür
+function fundeEl(neu) {
+  const mal = ['', '', ', jetzt zweimal im Regal', ', jetzt dreimal im Regal'];
+  return h(
+    'div',
+    { class: 'neue-abzeichen' },
+    h('h3', {}, neu.length === 1 ? 'Neues Fundstück' : 'Neue Fundstücke'),
+    ...neu.map((n) => h('div', { class: 'abzeichen-neu' }, fundBild(n.fund, 1), h('div', {}, h('strong', {}, n.fund.name + mal[n.fund.anzahl]), h('span', {}, n.stufe.text)))),
+    h('p', { class: 'abzeichen-wo' }, `Du findest ${neu.length === 1 ? 'es' : 'sie'} unter „Ich“ bei den Fundstücken.`)
+  );
+}
+
 // ---------- Runde ----------
 
 // Aufgaben einer Station würfeln. nr: wievielte Aufgabe dieser Station in der Runde, ab 0.
 export function aufgabenPlan(station) {
   if (!station.mischung) return Array.from({ length: aufgabenZahl(station) }, () => station);
-  const paare = pflichtStationen(planThema(station.themaId)).map((s) => ({ uebung: s.id, station: s, tippen: !!s.tippen }));
+  const paare = pflichtStationen(thema(station.themaId)).map((s) => ({ uebung: s.id, station: s, tippen: !!s.tippen }));
   return mischPlan(paare).map((p) => p.station);
 }
 
@@ -142,8 +155,10 @@ export function aufgabenGeber(plan, k, hilfe) {
   };
 }
 
+// opt: { station, hilfe: mit Hilfe beginnen, ausThemen: aus dem Reiter „Themen“, zurueck() und zurueckText,
+//        weiter(): was nach einer geschafften Runde als Nächstes kommt, { text, los } oder null }
 export function starteStation(wurzel, opt) {
-  const { station, zurueck, weiter = null, hilfe = false } = opt;
+  const { station, zurueck, zurueckText = 'Zum Weg', weiter = null, hilfe = false, ausThemen = false } = opt;
   const k = { stimme: zustand().stimme || 'S' };
   audio();
   const plan = aufgabenPlan(station);
@@ -162,7 +177,7 @@ export function starteStation(wurzel, opt) {
   const frage = h('button', { class: 'icon-knopf', type: 'button', 'aria-label': 'Kurz erklärt' }, icon('hilfe'));
   const body = h('div', { class: 'runde-body' });
   const fuss = h('footer', { class: 'runde-fuss', hidden: true, 'aria-live': 'polite' });
-  const ueber = h('p', { class: 'runde-titel' }, station.mischung ? `Alles gemischt: ${planThema(station.themaId).titel}` : station.titel, hilfe ? h('span', { class: 'runde-stufe' }, 'Mit Hilfe') : null);
+  const ueber = h('p', { class: 'runde-titel' }, station.mischung ? `Alles gemischt: ${thema(station.themaId).titel}` : station.titel, hilfe ? h('span', { class: 'runde-stufe' }, 'Mit Hilfe') : null);
   const seite = h('section', { class: 'runde lp-runde' }, h('header', { class: 'runde-kopf' }, schliessen, punkte, frage), ueber, body, fuss);
   wurzel.replaceChildren(seite);
 
@@ -253,15 +268,21 @@ export function starteStation(wurzel, opt) {
   function ende() {
     allesWeg();
     const noetig = noetigeRichtige(anzahl);
-    const geschafft = richtig >= noetig;
-    const neu = planErgebnis({ id: station.id, richtig, gesamt: anzahl, geschafft });
-    const stand = planStand(station.id);
+    const { geschafft, neu } = ergebnisErfassen({ station: station.id, richtig, gesamt: anzahl });
+    const funde = neueFunde({ stunde: new Date().getHours(), themaId: station.themaId, geschafft, ausThemen });
+    const stand = stationStand(station.id);
     const hilfeAnbieten = !geschafft && !station.freiwillig && !stand.geschafft && stand.daneben >= HILFE_AB;
     const nochmal = (mit) => () => starteStation(wurzel, { ...opt, hilfe: mit });
     let satz;
-    if (selbst === anzahl) satz = 'Du hast alles verglichen. Die Runde ist geschafft.';
-    else if (geschafft) satz = neu ? (station.freiwillig ? 'Die freiwillige Station ist geschafft.' : 'Die Station ist geschafft.') : richtig === anzahl ? 'Alles richtig.' : 'Die Runde ist geschafft.';
-    else {
+    if (geschafft) {
+      satz = selbst === anzahl ? 'Du hast alles verglichen. Die Runde ist geschafft.' : neu ? (station.freiwillig ? 'Die freiwillige Station ist geschafft.' : 'Die Station ist geschafft.') : richtig === anzahl ? 'Alles richtig.' : 'Die Runde ist geschafft.';
+      // Nur beim ersten Mal (BEWERTUNG.md, W10)
+      const frei = neu && !ausThemen && !station.freiwillig && !station.mischung && freieZu(station).some((f) => stationSichtbar(f.id));
+      if (frei && !zustand().einstellungen.freiwilligErklaert) {
+        satz += ' Dazu gibt es jetzt freiwillige Übungen. Du findest sie, wenn du auf dem Weg noch einmal auf diese Station tippst.';
+        aendere((z) => (z.einstellungen.freiwilligErklaert = true));
+      }
+    } else {
       satz = `Ab ${noetig} richtigen Antworten ist die Runde geschafft.`;
       if (stand.geschafft) satz += ' Was du schon geschafft hast, bleibt geschafft.';
       else if (hilfeAnbieten) satz += ' Möchtest du Hilfe? Dann gibt es weniger Antworten und zu jeder Aufgabe einen Tipp. Auch so zählt die Station als geschafft.';
@@ -273,10 +294,10 @@ export function starteStation(wurzel, opt) {
       knoepfe.push(h('button', { class: 'knopf haupt', type: 'button', onclick: nochmal(true) }, 'Mit Hilfe üben'));
       knoepfe.push(h('button', { class: 'knopf zweit', type: 'button', onclick: nochmal(false) }, 'Noch einmal ohne Hilfe'));
     } else if (naechste) {
-      knoepfe.push(h('button', { class: 'knopf haupt', type: 'button', onclick: naechste.los }, `Weiter: ${naechste.titel}`));
+      knoepfe.push(h('button', { class: 'knopf haupt', type: 'button', onclick: naechste.los }, naechste.text));
       knoepfe.push(h('button', { class: 'knopf zweit', type: 'button', onclick: nochmal(hilfe && !geschafft) }, 'Noch einmal'));
     } else knoepfe.push(h('button', { class: 'knopf haupt', type: 'button', onclick: nochmal(hilfe && !geschafft) }, 'Noch einmal'));
-    knoepfe.push(h('button', { class: 'knopf text', type: 'button', onclick: zurueck }, 'Zum Thema'));
+    knoepfe.push(h('button', { class: 'knopf text', type: 'button', onclick: zurueck }, zurueckText));
     seite.replaceChildren(
       h(
         'div',
@@ -285,6 +306,7 @@ export function starteStation(wurzel, opt) {
         h('h1', { class: 'ergebnis-zahl' }, selbst === anzahl ? `${anzahl} von ${anzahl}` : `${richtig} von ${anzahl}`),
         h('div', { class: 'ergebnis-punkte', 'aria-hidden': 'true' }, ...ergebnisse.map((ok) => h('span', { class: 'fp ' + (ok ? 'gut' : 'schlecht') }))),
         h('p', { class: 'ergebnis-satz' }, satz),
+        funde.length ? fundeEl(funde) : null,
         h('div', { class: 'knopfspalte' }, ...knoepfe),
         fehler.length ? rueckblickEl(fehler, !geschafft) : null
       )

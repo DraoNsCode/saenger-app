@@ -1,9 +1,8 @@
-// Ausgewogene Aufgaben (BEWERTUNG.md, W4) und Tonraum auf „leicht“ (W2).
+// Ausgewogene Aufgaben (BEWERTUNG.md, W4) und enger Tonraum (W2).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mischPlan, waehler } from '../js/auswahl.js';
-import { bereichPos } from '../js/uebungen/namen.js';
-import { UEBUNGEN } from '../js/uebungen/index.js';
+import { bereichPos } from '../js/lernplan/namen.js';
 
 const zufall = (liste) => liste[Math.floor(Math.random() * liste.length)];
 
@@ -35,18 +34,8 @@ test('keine Antwort deutlich öfter, jede kommt vor, keine Aufgabe zweimal hinte
   }
 });
 
-test('Tenor auf „leicht“ ohne zweite Hilfslinie, sonst bleibt der Tonraum', () => {
-  assert.equal(bereichPos('T', 'leicht')[1], 11);
+test('Tenor im engen Tonraum ohne zweite Hilfslinie, sonst bleibt der Tonraum', () => {
+  assert.equal(bereichPos('T', true)[1], 11);
   assert.equal(bereichPos('T')[1], 13);
-  for (const s of ['S', 'A', 'B']) assert.deepEqual(bereichPos(s, 'leicht'), bereichPos(s));
-});
-
-test('die Auswahl kommt mit jeder Übung zurecht', () => {
-  for (const u of Object.values(UEBUNGEN)) {
-    if (u.tippen) continue;
-    for (const stufe of Object.keys(u.stufen)) {
-      const naechste = waehler(new Map([[u.id, u.aufgaben]]));
-      for (let i = 0; i < u.aufgaben; i++) assert.ok(naechste(u.id, () => u.neu(stufe, { stimme: 'T' })), `${u.id} ${stufe}`);
-    }
-  }
+  for (const s of ['S', 'A', 'B']) assert.deepEqual(bereichPos(s, true), bereichPos(s));
 });

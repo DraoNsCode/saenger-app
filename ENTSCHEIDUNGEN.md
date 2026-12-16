@@ -548,7 +548,7 @@ Antwort auf Claudes Vorschlag, die neuen Themen neben dem heutigen Lernweg unter
 
 - „Ja, baue jetzt alle Themen. Dabei wird es Konflikte mit dem gezeichneten Garten geben. Beachte diesen nicht, evtl. zeichnen wir ihn nachher neu. Konzentriere dich ganz auf eine ideale Umsetzung der Übungen.“
 - Damit ist „Setze noch nichts um“ (oben, Auftrag für die zweite Runde) abgelöst.
-- **Noch nicht entschieden:** wann der neue Lernweg den bisherigen ersetzt und ob der Garten neu gezeichnet wird. (Die Frage nach dem bisherigen Fortschritt der Sänger entfällt, siehe den nächsten Abschnitt.)
+- **Noch nicht entschieden (am 17.12.2026 entschieden, siehe unten):** wann der neue Lernweg den bisherigen ersetzt und ob der Garten neu gezeichnet wird. (Die Frage nach dem bisherigen Fortschritt der Sänger entfällt, siehe den nächsten Abschnitt.)
 - **Claudes Wahl beim Bauen** (Annahmen, keine Entscheidungen): schlichte Listen statt Gartenbild, in der Vorschau ist alles offen, der Fortschritt dort wird getrennt vom Garten gespeichert. Tipp-Übungen und Selbersingen haben 4 Aufgaben je Runde, alle anderen 8. Alle Melodien, Sätze und Liedtexte in den Übungen sind eigene, keine aus dem Chorbuch.
 
 ### Erste Rückmeldung zum gebauten Lernweg (Daniel, 16.12.2026)
@@ -556,3 +556,19 @@ Antwort auf Claudes Vorschlag, die neuen Themen neben dem heutigen Lernweg unter
 - **Vergleich gestrichen:** Zur Erklärung „Hohe Töne klingen hell wie ein Vogel, tiefe dunkel wie ein Bär“ in „Höher, tiefer oder gleich?“: „Das mit dem Vogel und Bär ist Quatsch.“ Die Karte sagt jetzt nur noch „Hör dir beides einmal an“, mit den zwei Tönen darunter.
 - **Prüfung in der fertigen App:** „Ansonsten habe ich die Übungen ja schon alle durchgesehen. Ob die Umsetzung stimmt, kann ich in der fertigen App bewerten.“
 - **Noch keine Sänger in der App:** „Die App wird noch nicht von Sängern genutzt, nur ich habe Zugang. Deswegen kannst du immer direkt pushen.“ Auf Nutzer und ihren Fortschritt muss ein Umbau bis zur Einführung im Chor keine Rücksicht nehmen.
+
+### Neuer Lernweg eingebaut, Garten neu planen und zeichnen (Daniel, 17.12.2026)
+
+- **„Baue den neuen Lernweg ein.“** Die 14 Themen sind der Weg der App, die elf Etappen und ihre Übungen sind damit abgelöst.
+- **Garten neu:** „Ich denke, es ist am sinnvollsten, den Garten neu zu planen und zu zeichnen.“ Der Garten aus dem Lageplan (15.12.2026) ist damit abgelöst.
+  - **Planen:** „Verschiedene, passende Bereiche. Gerne in unterschiedlichen Charaktern und Farben. Die Kirche bleibt am Ende.“
+  - **Stil und Perspektive:** „Fand ich beim aktuellen Garten in Ordnung. Perspektive in Ordnung.“
+  - **Was störte:** „es waren viele kleine Details, unter denen gefühlt die durch Übungen erarbeiteten Module untergingen und sehr viel grüne Farbe, sodass beim Durchscrollen kaum ein Bereich hervorsticht.“
+  - **Vorgehen:** „Die technische Herangehensweise beim Zeichnen war bisher teilsweise kostspielig und fehleranfällig. Bewerte selbst bisherige Herangehensweisen und stelle eine effektive Vorgehensweise auf, bevor du anfängst.“ Als Beispiele nannte er ein von Claude berechnetes Netz, das auf Hugging Face gefüllt wird, oder erst nur die Untergründe und dann Beete und Pflanzen in verschiedenen Zuständen getrennt, modular aufgesetzt.
+  - **Auftrag:** „Das alles sollst du selbst bewerten und eigenständig umsetzen. Wenn du fertig geplant hast, gib mir drei Varianten von einer Ebene fertig generiert. Mit Vor und Nachteilen aus deiner Sicht.“
+- **Claudes Wahl beim Einbau** (Annahmen, keine Entscheidungen):
+  - Bis der neue Garten gezeichnet ist, zeigt der erste Reiter den Weg als Liste und heißt „Lernweg“.
+  - Die Stationen öffnen sich nacheinander wie bisher, freiwillige mit ihrer Pflichtstation, Spätblüher mit ihrem Thema.
+  - In den Einstellungen gibt es „Alle Stationen öffnen“, damit Daniel jede Übung gleich ansehen kann. Vor der Einführung im Chor kommt das weg.
+  - Je Thema ein Fundstück, drei davon neu (Blumentopf, Ähren, Enzian). Fundstücke „Aus dem Garten“ aus dem alten Weg zählen nicht mehr, die unter „Besonderes“ bleiben.
+  - Der Fortschritt aus der Vorschau gilt weiter, der aus den elf Etappen nicht. Die alten Angaben bleiben im Konto liegen.

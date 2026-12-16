@@ -1,225 +1,161 @@
-// Der Leitfaden als geschwungene Notenzeile. Stationen sind Notenköpfe.
-// ABGELÖST: Seit 07.12.2026 zeigt #/weg den Klostergarten (js/views/garten.js). Die Notenzeile ist nur noch unter
-// #/notenzeile erreichbar, nicht weiterentwickeln. stationBlatt nutzt auch der Garten.
-// Bis dahin zeigt die Notenzeile nur die nötigen Stationen; die freiwilligen stehen im Blatt ihrer nötigen Station.
-import { h, icon, blatt } from '../ui.js';
-import { THEMEN, noetigeRichtige, verfuegbar, noetigeStationen, freiwilligeZu } from '../lernweg.js';
-import { stationGeschafft, naechsteStation, fortschrittGesamt, zustand, stationSichtbar, stationOffen } from '../speicher.js';
-import { UEBUNGEN } from '../uebungen/index.js';
-import { zeigeErklaerung } from '../runde.js';
-import { pflegeGrund, GRUND } from '../gezielt.js';
+// Der Weg: alle 14 Themen von oben nach unten, das eigene ist aufgeklappt. Auf dem Weg liegen die Pflichtstationen und
+// „Alles gemischt“, freiwillige stehen im Blatt ihrer Station. Schlichte Liste seit 17.12.2026, bis der neu geplante Garten
+// gezeichnet ist (Daniel: „am sinnvollsten, den Garten neu zu planen und zu zeichnen“, GARTEN-PLAN.md). Der Garten
+// ersetzt dann diese Liste und nutzt stationBlatt weiter.
+import { h, icon, blatt, seitenKopf, abschnitt } from '../ui.js';
+import { THEMEN, TEILE, thema, wegStationen, freieZu, aufgabenZahl, noetigeRichtige, HILFE_AB } from '../lernplan/plan.js';
+import { wissenBlatt, wissenKarten } from '../lernplan/runde.js';
+import { zustand, stationStand, stationGeschafft, stationOffen, stationSichtbar, naechsteStation, wegFortschritt, themaGeschafft } from '../speicher.js';
+import { themaStand, naechsterVorschlag, GRUND } from '../gezielt.js';
 
-const NS = 'http://www.w3.org/2000/svg';
-const B = 380; // Breite in SVG-Einheiten
-const MITTE = B / 2;
-const AUSSCHLAG = 84;
-const ABSTAND = 104; // senkrechter Abstand der Stationen
-const S = 6; // Linienabstand der Notenzeile
-const LS = 1.3; // Linienstärke
-
-function el(tag, attrs = {}) {
-  const e = document.createElementNS(NS, tag);
-  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
-  return e;
+export function balken(f, beschriftung) {
+  return h('span', { class: 'themen-balken', role: 'img', 'aria-label': beschriftung }, h('span', { style: `width:${Math.round((f.geschafft / f.gesamt) * 100)}%` }));
 }
 
-// x-Lage des Weges in Abhängigkeit von y: beginnt und endet in der Mitte
-function xBei(y) {
-  return MITTE + AUSSCHLAG * Math.sin((Math.PI * y) / ABSTAND);
-}
+// Nummer eines Themas. art: 'geschafft', 'jetzt' oder 'zu'
+export const themaNummer = (t, art = 'geschafft') => h('span', { class: `lp-nr ${art}`, 'aria-hidden': 'true' }, String(THEMEN.indexOf(t) + 1));
 
-function notenzeile(svg, hoehe, blass) {
-  const punkte = [];
-  for (let y = 0; y <= hoehe; y += 3) punkte.push(`${xBei(y).toFixed(1)},${y}`);
-  const d = 'M' + punkte.join(' L');
-  const g = el('g', { class: 'notenzeile' + (blass ? ' blass' : ''), fill: 'none', 'stroke-linejoin': 'round' });
-  // Fünf parallele Linien aus übereinandergelegten Strichen
-  [
-    [4 * S + LS, 'linie'],
-    [4 * S - LS, 'grund'],
-    [2 * S + LS, 'linie'],
-    [2 * S - LS, 'grund'],
-    [LS, 'linie'],
-  ].forEach(([breite, art]) => g.appendChild(el('path', { d, 'stroke-width': breite, class: art })));
-  svg.appendChild(g);
-}
+const giesskanne = () => h('span', { class: 'gb-pflege', role: 'img', 'aria-label': 'zum Wiederholen' }, icon('giesskanne', 20));
 
-function abschnitt(t, ti, naechste) {
-  const stationen = noetigeStationen(t);
-  const n = stationen.length;
-  const hoehe = n * ABSTAND;
-  const svg = el('svg', { viewBox: `0 0 ${B} ${hoehe}`, class: 'weg-svg', role: 'list' });
-  notenzeile(svg, hoehe, false);
-  stationen.forEach((s, k) => {
-    const y = ABSTAND / 2 + k * ABSTAND;
-    const x = xBei(y);
-    const geschafft = stationGeschafft(s.id);
-    const istNaechste = naechste && naechste.id === s.id;
-    const zustandName = geschafft ? 'geschafft' : istNaechste ? 'naechste' : 'gesperrt';
-    const g = el('g', {
-      class: `station ${zustandName}${s.mischung ? ' abschluss' : ''}`,
-      role: 'listitem',
-    });
-    const knopf = el('g', {
-      role: 'button',
-      tabindex: '0',
-      'aria-label': `${s.titel}, ${geschafft ? 'geschafft' : istNaechste ? 'als Nächstes' : 'noch nicht offen'}`,
-    });
-    if (istNaechste) knopf.appendChild(el('circle', { cx: x, cy: y, r: 27, class: 'halo' }));
-    knopf.appendChild(el('circle', { cx: x, cy: y, r: 30, class: 'tippziel' }));
-    const rx = s.mischung ? 20 : 17;
-    const ry = s.mischung ? 14 : 12.5;
-    knopf.appendChild(el('ellipse', { cx: x, cy: y, rx, ry, transform: `rotate(-24 ${x} ${y})`, class: 'kopf' }));
-    if (s.mischung && geschafft) {
-      knopf.appendChild(el('ellipse', { cx: x, cy: y, rx: 7.5, ry: 4.6, transform: `rotate(-24 ${x} ${y})`, class: 'loch' }));
-    }
-    const rechts = x < MITTE;
-    const tx = rechts ? x + 32 : x - 32;
-    const anker = rechts ? 'start' : 'end';
-    const titel = el('text', { x: tx, y: y + 1, 'text-anchor': anker, class: 'station-titel' });
-    titel.textContent = s.titel;
-    knopf.appendChild(titel);
-    const unter = el('text', { x: tx, y: y + 21, 'text-anchor': anker, class: 'station-zustand' });
-    unter.textContent = geschafft ? 'geschafft' : istNaechste ? 'als Nächstes' : '';
-    knopf.appendChild(unter);
-    const oeffnen = () => stationBlatt(s, t, ti, zustandName);
-    knopf.addEventListener('click', oeffnen);
-    knopf.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        oeffnen();
-      }
-    });
-    g.appendChild(knopf);
-    svg.appendChild(g);
-  });
-  return svg;
-}
+// Stationen zum Wiederholen in einem Thema: Id -> Grund
+export const pflegeIn = (t) => new Map(themaStand(t).pflege.map((p) => [p.station.id, p.grund]));
 
-function leererAbschnitt() {
-  const hoehe = ABSTAND;
-  const svg = el('svg', { viewBox: `0 0 ${B} ${hoehe}`, class: 'weg-svg', 'aria-hidden': 'true' });
-  notenzeile(svg, hoehe, true);
-  return svg;
-}
-
-export function stationBlatt(s, t, ti, zustandName) {
-  const u = s.uebung ? UEBUNGEN[s.uebung] : null;
-  const st = zustand().stationen[s.id];
-  const aufgaben = u ? u.aufgaben : 8;
-  const noetig = noetigeRichtige(aufgaben);
-  const teile = [
-    h('p', { class: 'blatt-ueber' }, `Etappe ${ti + 1}: ${t.titel}`),
-    h('h2', { class: 'blatt-titel' }, s.titel),
-    h('p', {}, s.mischung ? 'Gemischte Aufgaben aus dieser Etappe.' : `${u.stufen[s.stufe]}. ${aufgaben} Aufgaben.`),
-  ];
+export function stationBlatt(s) {
+  const t = thema(s.themaId);
+  const st = stationStand(s.id);
+  const pflege = pflegeIn(t);
+  const k = { stimme: zustand().stimme };
+  const anzahl = aufgabenZahl(s);
   let zu;
-  if (zustandName === 'gesperrt') {
-    teile.push(h('p', { class: 'blatt-hinweis' }, 'Diese Station öffnet sich, wenn du die Stationen davor geschafft hast.'));
+  const teile = [
+    h('p', { class: 'blatt-ueber' }, `Thema ${THEMEN.indexOf(t) + 1}: ${t.titel}`),
+    h('h2', { class: 'blatt-titel' }, s.titel),
+    h('p', {}, `${s.was} ${anzahl} Aufgaben.`),
+  ];
+  if (!stationOffen(s.id)) {
     const n = naechsteStation();
-    if (n) teile.push(h('div', { class: 'knopfreihe' }, h('a', { class: 'knopf haupt', href: `#/station/${n.id}`, onclick: () => zu() }, 'Zur nächsten offenen Station')));
+    teile.push(
+      h('p', { class: 'blatt-hinweis' }, 'Diese Station öffnet sich, wenn du die Stationen davor geschafft hast.'),
+      h('div', { class: 'knopfreihe' }, h('a', { class: 'knopf haupt', href: `#/station/${n.id}`, onclick: () => zu() }, 'Zur nächsten offenen Station'))
+    );
   } else {
-    if (st && st.geschafft) teile.push(h('p', { class: 'blatt-hinweis' }, `Geschafft. Bestes Ergebnis: ${st.beste} von ${st.gesamt}.`));
-    // Pflege (Baustein J): Gießkanne mit Grund, bei dieser Station oder unten bei ihrer freiwilligen
-    const grund = pflegeGrund(s.id);
-    if (grund) teile.push(h('p', { class: 'blatt-hinweis gb-pflege-hinweis' }, icon('giesskanne', 20), `Zum Wiederholen: ${GRUND[grund]}.`));
-    else teile.push(h('p', { class: 'blatt-hinweis' }, `Ab ${noetig} richtigen Antworten von ${aufgaben} ist die Station geschafft.`));
-    const reihe = h('div', { class: 'knopfreihe' });
-    if (u) reihe.append(h('button', { class: 'knopf zweit', type: 'button', onclick: () => zeigeErklaerung(u, s.stufe) }, 'Kurz erklärt'));
-    reihe.append(h('a', { class: 'knopf haupt', href: `#/station/${s.id}`, onclick: () => zu() }, st && st.geschafft ? 'Nochmal üben' : 'Los geht’s'));
-    teile.push(reihe);
-    const freiwillige = s.mischung ? [] : freiwilligeZu(s).filter((f) => stationSichtbar(f.id));
-    if (freiwillige.length) teile.push(freiwilligAbschnitt(freiwillige, u, () => zu()));
+    if (st.geschafft) teile.push(h('p', { class: 'blatt-hinweis' }, `Geschafft. Bestes Ergebnis: ${st.beste} von ${st.gesamt}.`));
+    else teile.push(h('p', { class: 'blatt-hinweis' }, `Ab ${noetigeRichtige(anzahl)} richtigen Antworten ist die Station geschafft.`));
+    if (pflege.has(s.id)) teile.push(h('p', { class: 'blatt-hinweis gb-pflege-hinweis' }, icon('giesskanne', 20), `Zum Wiederholen: ${GRUND[pflege.get(s.id)]}.`));
+    teile.push(
+      h(
+        'div',
+        { class: 'knopfreihe' },
+        wissenKarten(s, k).length ? h('button', { class: 'knopf zweit', type: 'button', onclick: () => wissenBlatt(s, k) }, 'Kurz erklärt') : null,
+        h('a', { class: 'knopf haupt', href: `#/station/${s.id}`, onclick: () => zu() }, st.geschafft ? 'Noch einmal üben' : 'Los geht’s')
+      )
+    );
+    if (!st.geschafft && st.daneben >= HILFE_AB) teile.push(h('p', { class: 'weg-hilfe' }, h('a', { class: 'text-knopf', href: `#/hilfe/${s.id}`, onclick: () => zu() }, 'Mit Hilfe üben')));
+    const freie = s.mischung ? [] : freieZu(s).filter((f) => stationSichtbar(f.id));
+    if (freie.length) teile.push(freiwilligTeil(freie, pflege, () => zu()));
   }
   zu = blatt(h('div', { class: 'blatt-inhalt' }, ...teile));
 }
 
-// Freiwillige Stationen einer Übung: offen, sobald ihre nötige Station geschafft ist
-function freiwilligAbschnitt(freiwillige, u, schliessen) {
-  const offen = freiwillige.some((f) => stationOffen(f.id));
-  if (!offen) {
-    return h(
-      'div',
-      { class: 'freiwillig' },
-      h('h3', {}, 'Freiwillige Stationen'),
-      h('p', { class: 'blatt-hinweis' }, 'Wenn du diese Station geschafft hast, kannst du die Übung hier auch schwerer üben.')
-    );
-  }
+// Freiwillige Stationen im Blatt ihrer Pflichtstation: offen, sobald diese geschafft ist
+function freiwilligTeil(freie, pflege, schliessen) {
+  const offen = freie.some((f) => stationOffen(f.id));
   return h(
     'div',
     { class: 'freiwillig' },
-    h('h3', {}, 'Freiwillige Stationen'),
-    h(
-      'p',
-      { class: 'blatt-hinweis' },
-      freiwillige.some((f) => f.an)
-        ? 'Hier findest du dieselbe Übung etwas schwerer und eine Übung, die dazu passt. Um auf dem Weg weiterzukommen, brauchst du sie nicht.'
-        : 'Dieselbe Übung, etwas schwerer. Um auf dem Weg weiterzukommen, brauchst du sie nicht.'
-    ),
-    h(
-      'ul',
-      { class: 'freiwillig-liste' },
-      ...freiwillige.map((f) =>
-        h(
-          'li',
-          {},
-          h(
-            'a',
-            { class: 'freiwillig-eintrag', href: `#/station/${f.id}`, onclick: schliessen },
-            h('span', { class: 'stufe-text' }, f.an ? `${f.titel}: ${UEBUNGEN[f.uebung].stufen[f.stufe]}` : u.stufen[f.stufe]),
-            h('span', { class: 'stufe-zahl' }, pflegeGrund(f.id) ? h('span', { class: 'gb-pflege', role: 'img', 'aria-label': 'zum Wiederholen' }, icon('giesskanne', 20)) : null, stationGeschafft(f.id) ? 'geschafft' : '')
+    h('h3', {}, 'Freiwillig'),
+    h('p', { class: 'blatt-hinweis' }, offen ? 'Um auf dem Weg weiterzukommen, brauchst du diese Übungen nicht.' : 'Wenn du diese Station geschafft hast, gibt es hier weitere Übungen dazu.'),
+    offen
+      ? h(
+          'ul',
+          { class: 'freiwillig-liste' },
+          ...freie.map((f) =>
+            h(
+              'li',
+              {},
+              h(
+                'a',
+                { class: 'freiwillig-eintrag', href: `#/station/${f.id}`, onclick: schliessen },
+                h('span', { class: 'lp-station-text' }, h('strong', {}, f.titel), h('span', {}, f.was)),
+                pflege.has(f.id) ? giesskanne() : null,
+                stationGeschafft(f.id) ? h('span', { class: 'weg-fertig' }, icon('haken', 20), h('span', { class: 'sr' }, 'Geschafft')) : null
+              )
+            )
           )
         )
-      )
+      : null
+  );
+}
+
+// Eine Station auf dem Weg: Punkt auf der Linie, Titel, darunter bei geschafften die freiwilligen
+function wegStation(s, naechste, pflege) {
+  const art = stationGeschafft(s.id) ? 'geschafft' : naechste === s ? 'jetzt' : stationOffen(s.id) ? 'offen' : 'zu';
+  const freie = s.mischung ? [] : freieZu(s).filter((f) => stationSichtbar(f.id));
+  const fertig = freie.filter((f) => stationGeschafft(f.id)).length;
+  const zeile = {
+    geschafft: freie.length ? `Freiwillig: ${fertig} von ${freie.length} geschafft` : 'Geschafft',
+    jetzt: 'Als Nächstes',
+    offen: 'Offen',
+    zu: 'Noch nicht offen',
+  }[art];
+  return h(
+    'li',
+    {},
+    h(
+      'button',
+      { class: `weg-station ${art}`, type: 'button', onclick: () => stationBlatt(s) },
+      h('span', { class: 'weg-punkt', 'aria-hidden': 'true' }, art === 'geschafft' ? icon('haken', 18) : null),
+      h('span', { class: 'weg-text' }, h('strong', {}, s.titel), h('small', {}, art === 'geschafft' && freie.length ? h('span', { class: 'sr' }, 'Geschafft. ') : null, zeile)),
+      [s, ...freie].some((x) => pflege.has(x.id)) ? giesskanne() : null
     )
   );
 }
 
+const HILFE = {
+  titel: 'Dein Weg',
+  absaetze: [
+    'Der Weg führt dich durch 14 Themen. Tippe auf eine Station, um zu sehen, worum es geht, und um zu üben.',
+    'Die Stationen öffnen sich nacheinander. Zu jeder gibt es freiwillige Übungen. Du findest sie, wenn du auf eine geschaffte Station tippst.',
+    'Die Gießkanne zeigt, was du wiederholen kannst.',
+  ],
+};
+
 export function zeigeWeg(wurzel) {
   const naechste = naechsteStation();
-  const f = fortschrittGesamt();
-  const kopf = h(
-    'header',
-    { class: 'seiten-kopf' },
-    h('div', {}, h('h1', {}, 'Dein Weg'), h('p', { class: 'unterzeile' }, `${f.geschafft} von ${f.gesamt} Stationen geschafft`))
-  );
-  const weg = h('div', { class: 'weg' });
-  THEMEN.forEach((t, ti) => {
-    const gebaut = verfuegbar(t);
-    const fertig = gebaut && noetigeStationen(t).every((s) => stationGeschafft(s.id));
-    weg.append(
-      h(
-        'div',
-        { class: 'etappe-karte' + (gebaut ? '' : ' kommt') + (fertig ? ' fertig' : '') },
-        h('p', { class: 'etappe-nr' }, `Etappe ${ti + 1}`),
-        h('h2', { class: 'etappe-titel' }, t.titel),
-        gebaut ? null : h('p', { class: 'etappe-kurz' }, t.kurz),
-        gebaut ? null : h('p', { class: 'etappe-bald' }, 'In Vorbereitung')
-      )
-    );
-    weg.append(gebaut ? abschnitt(t, ti, naechste) : leererAbschnitt());
-  });
-  weg.append(
+  const f = wegFortschritt();
+  const teile = TEILE.map((teil) =>
     h(
-      'div',
-      { class: 'etappe-karte ziel' },
-      h('h2', { class: 'etappe-titel' }, 'Am Ziel'),
-      h('p', { class: 'etappe-kurz' }, 'Nach dem Leitfaden geht das Üben weiter: In den Themen kannst du jede Übung gezielt üben, die meisten auch schwerer.')
+      'section',
+      { class: 'lp-teil' },
+      abschnitt(teil.titel),
+      h('p', { class: 'lp-teil-satz' }, teil.satz),
+      ...THEMEN.filter((t) => t.teil === teil.id).map((t) => {
+        const hier = naechste?.themaId === t.id;
+        const stand = wegFortschritt(t);
+        const pflege = pflegeIn(t);
+        const text = `${stand.geschafft} von ${stand.gesamt} Stationen geschafft`;
+        return h(
+          'details',
+          { class: `weg-thema${hier ? ' hier' : ''}`, open: hier },
+          h(
+            'summary',
+            {},
+            themaNummer(t, themaGeschafft(t.id) ? 'geschafft' : hier ? 'jetzt' : 'zu'),
+            h('span', { class: 'themen-text' }, h('strong', {}, t.titel), h('span', {}, t.ziel), stand.geschafft ? balken(stand, text) : null),
+            pflege.size ? giesskanne() : null
+          ),
+          h('ol', { class: 'weg-linie' }, ...wegStationen(t).map((s) => wegStation(s, naechste, pflege)))
+        );
+      })
     )
   );
-
-  const knopfLeiste = naechste
-    ? h('div', { class: 'weiter-leiste' }, h('a', { class: 'knopf haupt breit', href: `#/station/${naechste.id}` }, `Weiter: ${naechste.titel}`))
-    : h('div', { class: 'weiter-leiste' }, h('a', { class: 'knopf haupt breit', href: '#/themen' }, 'In den Themen weiterüben'));
-
-  wurzel.replaceChildren(h('section', { class: 'seite seite-weg' }, kopf, weg), knopfLeiste);
-
-  // Zur nächsten Station scrollen
-  const ziel = wurzel.querySelector('.station.naechste');
-  if (ziel && f.geschafft > 0) {
-    setTimeout(() => {
-      const r = ziel.getBoundingClientRect();
-      window.scrollTo({ top: Math.max(0, window.scrollY + r.top - window.innerHeight / 2.4) });
-    }, 30);
-  }
+  const vorschlag = naechste ? null : naechsterVorschlag();
+  const knopf = naechste ? [`#/station/${naechste.id}`, `Weiter: ${naechste.titel}`] : vorschlag ? [`#/heute/${vorschlag.station.id}`, 'Heute üben'] : ['#/themen', 'Zu den Themen'];
+  wurzel.replaceChildren(
+    h('section', { class: 'seite seite-weg' }, ...seitenKopf({ titel: 'Dein Weg', zeile: `${f.geschafft} von ${f.gesamt} Stationen geschafft`, hilfe: HILFE }), ...teile),
+    h('div', { class: 'weiter-leiste' }, h('a', { class: 'knopf haupt breit', href: knopf[0] }, knopf[1]))
+  );
+  // Zum eigenen Thema springen, sobald man nicht mehr ganz am Anfang ist (nach dem Sprung nach oben in js/app.js)
+  const hier = wurzel.querySelector('.weg-thema.hier');
+  if (hier && f.geschafft) requestAnimationFrame(() => window.scrollTo({ top: Math.max(0, hier.getBoundingClientRect().top + window.scrollY - 16) }));
 }

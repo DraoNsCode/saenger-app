@@ -2,9 +2,7 @@
 import { STIMMEN, midi, notenname, zufall, waehle, mische, B, notenbild, satzbild, zeilenKlang, texte, schluesselVon } from './gemeinsam.js';
 import { NAMEN, SCHLUESSEL_NAME, ANDERER_SCHLUESSEL } from '../../musik.js';
 import { tonname } from '../zeile.js';
-import { diaAusPosIn, posAusDiaIn, bereichPos, bereichImSchluessel, zaehlText as zaehlTextAlt, ortText as ortTextAlt, MERKNOTEN } from '../../uebungen/namen.js';
-import { WOERTER, wortPositionen, ablenkungen } from '../../uebungen/notenname.js';
-import { TASTEN_ORT } from '../../uebungen/klavier.js';
+import { diaAusPosIn, posAusDiaIn, bereichPos, bereichImSchluessel, zaehlText as zaehlTextAlt, ortText as ortTextAlt, MERKNOTEN, WOERTER, wortPositionen, ablenkungen, TASTEN_ORT } from '../namen.js';
 import { WO, ROLLEN } from './chorblatt.js';
 
 // „Notensystem“ wird auf dem neuen Weg nie erklärt, die fünf Linien schon
@@ -59,7 +57,7 @@ function notenAufgabe(schluessel, pos) {
 function wieHeisst(k, um) {
   const s = schluesselVon(k);
   const schon = (um.runde.schon ??= new Set());
-  const [von, bis] = bereichPos(k.stimme, 'leicht');
+  const [von, bis] = bereichPos(k.stimme, true);
   const innen = (p) => p >= von && p <= bis && !schon.has(p);
   const m = merk(k);
   const alle = Array.from({ length: bis - von + 1 }, (_, i) => von + i);
@@ -80,7 +78,7 @@ function wieHeisst(k, um) {
 
 const cUnter = (m) => m - (((m % 12) + 12) % 12);
 function tastenAufgabe(k) {
-  const [von, bis] = bereichPos(k.stimme, 'leicht');
+  const [von, bis] = bereichPos(k.stimme, true);
   const dia = diaAusPosIn(schluesselVon(k), zufall(von, bis));
   const m = midi(dia);
   const takte = [[{ d: 4, dia }]];
