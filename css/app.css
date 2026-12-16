@@ -1684,6 +1684,10 @@ a {
   border-color: var(--gold-tief);
   border-width: 3px;
 }
+.taste.schwarz.markiert {
+  background: var(--gold-tief);
+  box-shadow: 0 0 0 3px #f6ecc8;
+}
 .tasten-name.sichtbar {
   visibility: visible;
 }
@@ -4194,4 +4198,306 @@ body.in-runde {
 /* Unterseiten: der Titel direkt unter dem Rückweg (der Streifen darüber ist weg) */
 .seite > .zurueck-link + .seiten-kopf {
   padding-top: 4px;
+}
+
+/* ---------- 5. Neuer Lernweg (js/lernplan/, Adresse #/neu, seit 16.12.2026 zum Ausprobieren) ---------- */
+.lp-karte {
+  position: relative;
+}
+.lp-karte.antippbar {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.lp-tipp {
+  margin: -4px 0 12px;
+  padding: 8px 12px;
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+  background: #f8f1d9;
+  line-height: 1.4;
+}
+.lp-hoeren {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.lp-hoeren:empty {
+  display: none;
+}
+/* Beim Selbersingen stehen die zwei Knöpfe untereinander, nebeneinander brechen sie am Handy um */
+.lp-runde .singen-knoepfe {
+  flex-direction: column;
+  align-items: center;
+}
+.lp-runde .singen-knoepfe .knopf {
+  flex: none;
+  width: min(100%, 300px);
+  margin: 0;
+}
+.lp-hoeren .anhoeren {
+  margin: 0;
+}
+/* Marken auf dem Notenbild: angetippt, richtig, falsch, gesucht */
+.lp-marken {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.lp-marke {
+  position: absolute;
+  border-radius: 12px;
+  border: 3px solid transparent;
+}
+.lp-marke.moeglich {
+  border: 2px dashed var(--tinte-3);
+}
+.lp-marke.gewaehlt {
+  border-color: var(--gold-tief);
+  background: rgba(214, 168, 48, 0.2);
+}
+.lp-marke.richtig,
+.lp-marke.loesung {
+  border-color: var(--gruen);
+  background: rgba(70, 130, 60, 0.14);
+}
+.lp-marke.loesung {
+  border-style: dashed;
+}
+.lp-marke.falsch {
+  border-color: var(--rot);
+  background: rgba(180, 60, 40, 0.12);
+}
+.lp-ziffer {
+  position: absolute;
+  transform: translateX(-50%);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--gruen);
+}
+.lp-ziffer.daneben {
+  color: var(--rot);
+}
+.lp-ziffern {
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+}
+/* Antworten, die man sich anhört */
+.lp-klangzeile {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 8px;
+}
+.lp-klangknopf {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--linie);
+  border-radius: 12px;
+  background: var(--blatt);
+  color: var(--tinte);
+  cursor: pointer;
+}
+.klingt-gerade .lp-klangknopf,
+.klingt-gerade .option {
+  border-color: var(--gold-tief);
+  background: #f8f1d9;
+}
+/* Eine einzige Fläche zum Tippen */
+.lp-flaeche {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 220px;
+  max-height: 420px;
+  border-style: solid;
+  border-color: var(--moos);
+  touch-action: none;
+}
+.lp-flaeche strong {
+  font-size: 1.6rem;
+}
+.lp-flaeche strong.zahl {
+  font-family: var(--titel);
+  font-size: 4rem;
+  line-height: 1;
+}
+.lp-flaeche small {
+  font-size: 1rem;
+  color: var(--tinte-2);
+}
+.lp-flaeche.laeuft {
+  border-color: var(--gold-tief);
+}
+.lp-flaeche.gedrueckt {
+  border-color: var(--moos);
+  background: var(--moos);
+}
+.lp-flaeche.gedrueckt small {
+  color: #fff;
+}
+.lp-flaeche.puls {
+  animation: lp-puls 0.35s ease-out;
+}
+@keyframes lp-puls {
+  from {
+    box-shadow: 0 0 0 10px rgba(214, 168, 48, 0.45);
+  }
+  to {
+    box-shadow: 0 0 0 0 rgba(214, 168, 48, 0);
+  }
+}
+/* Erklärung vor der ersten Runde: ein Gedanke je Karte */
+.lp-wissen p {
+  margin: 0 0 14px;
+  font-size: 1.12rem;
+  line-height: 1.5;
+}
+.lp-wissen .noten-karte {
+  margin: 0 0 14px;
+}
+.lp-wissen .beispiel-text {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--tinte-2);
+}
+.runde-body > .lp-wissen {
+  margin-block: auto;
+}
+.lp-wissen-knoepfe {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+.lp-wissen-knoepfe .knopf.haupt {
+  flex: 1;
+}
+.blatt-inhalt .lp-wissen + .lp-wissen {
+  padding-top: 14px;
+  border-top: 1px solid var(--linie);
+}
+.lp-was {
+  color: var(--tinte-2);
+}
+/* Listen */
+.lp-teil-satz,
+.lp-ziel {
+  margin: 0 0 12px;
+  color: var(--tinte-2);
+}
+.lp-nr {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--moos);
+  color: #fff;
+  font-weight: 700;
+}
+.lp-gruppen {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.lp-gruppe {
+  border-radius: var(--rad);
+  background: var(--blatt);
+  box-shadow: var(--schatten);
+  overflow: hidden;
+}
+.lp-station {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 14px;
+  color: inherit;
+  text-decoration: none;
+}
+.lp-station:hover {
+  background: rgba(38, 43, 30, 0.04);
+}
+.lp-station.frei {
+  padding-left: 60px;
+  border-top: 1px solid var(--linie);
+}
+.lp-station-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+.lp-station-text span,
+.lp-station-text small {
+  color: var(--tinte-2);
+}
+.lp-station.pflicht strong {
+  font-size: 1.12rem;
+}
+.lp-neben {
+  display: flex;
+  gap: 16px;
+  padding: 0 14px 8px 60px;
+}
+.lp-frei-titel {
+  margin: 0;
+  padding: 6px 14px 4px 60px;
+  border-top: 1px solid var(--linie);
+  font-size: 0.85rem;
+  color: var(--tinte-2);
+}
+.lp-frei-titel + .lp-station.frei {
+  border-top: 0;
+}
+.lp-weiter {
+  margin-top: 20px;
+}
+.runde-body > .optionen + .lp-klavier {
+  margin-top: 14px;
+}
+@media (max-width: 999px) {
+  .runde-body > .lp-hoeren + .optionen,
+  .runde-body > .lp-fertig {
+    margin-top: auto;
+  }
+  .runde-body > .lp-flaeche {
+    margin-top: 12px;
+  }
+  .runde-body > .lp-wissen-knoepfe {
+    margin-top: 12px;
+  }
+  .runde.eng .lp-tipp {
+    margin-bottom: 8px;
+    padding-block: 5px;
+    line-height: 1.35;
+  }
+  .runde.eng .lp-wissen p {
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+  .runde.eng .lp-wissen .noten-karte,
+  .runde.eng .lp-wissen .beispiel-text,
+  .runde.eng .lp-wissen .anhoeren {
+    margin-bottom: 8px;
+  }
+  .runde.eng .lp-wissen-knoepfe {
+    margin-top: 8px;
+  }
+  .runde.eng .lp-hoeren {
+    margin-bottom: 8px;
+  }
+  .runde.eng .lp-flaeche {
+    min-height: 150px;
+  }
+  .runde.enger .lp-tipp {
+    display: none;
+  }
 }

@@ -1,6 +1,6 @@
 # Neuer Lernplan: Themen und Übungen
 
-> Zusammengestellt von Claude, 16.12.2026 (fünfte Fassung). **Von Daniel bestätigt** (16.12.2026, [ENTSCHEIDUNGEN.md](ENTSCHEIDUNGEN.md)): die 14 Themen, die Aufteilung in Pflicht und freiwillig in jedem Thema, die Hilfe nach zwei misslungenen Runden und alle Übungen. Wortlaut, Beispiele und der Abschnitt „Für die Umsetzung“ sind Vorschläge. In der App ist noch nichts davon umgesetzt.
+> Zusammengestellt von Claude, 16.12.2026 (fünfte Fassung). **Von Daniel bestätigt** (16.12.2026, [ENTSCHEIDUNGEN.md](ENTSCHEIDUNGEN.md)): die 14 Themen, die Aufteilung in Pflicht und freiwillig in jedem Thema, die Hilfe nach zwei misslungenen Runden und alle Übungen. Wortlaut, Beispiele und der Abschnitt „Für die Umsetzung“ sind Vorschläge. **Umgesetzt** am 16.12.2026 als Vorschau unter `#/neu` (`js/lernplan/`). Wo Texte dort leicht abweichen, gilt die App.
 
 Frühere Fassungen stehen in der Git-Geschichte: die erste (11 Themen nach dem Ablauf der Probe) in Commit `78a55a7`, die zweite (17 Themen, 70 Übungen) in Commit `88e3c4e`, die dritte in Commit `c6c02a6`.
 
@@ -246,7 +246,7 @@ Stationen:
   - Wo war der kleine Schritt?: Vier Töne aus der Tonleiter. Zwischen welchen beiden lag der Halbton?
 - **Wie heißt die Note jetzt?** (Pflicht, Sehen). Du siehst eine Note mit Kreuz oder Be und nennst den neuen Namen. *Wozu:* Fünf von sechs eurer Lieder haben Vorzeichen.
   - Mit Auflösungszeichen: Ein drittes Zeichen kommt dazu.
-  - Mit oder ohne Kreuz?: Eine kurze Stelle erklingt. Zwei Bilder unterscheiden sich nur durch ein Vorzeichen. Welches hast du gehört?
+  - Mit oder ohne Vorzeichen?: Eine kurze Stelle erklingt. Zwei Bilder unterscheiden sich nur durch ein Vorzeichen. Welches hast du gehört?
 - **Welche Noten ändern sich?** (Pflicht, Sehen). Am Anfang der Zeile steht ein Vorzeichen. Du tippst alle Noten an, für die es gilt. *Wozu:* Vorzeichen am Anfang werden leicht übersehen, weil sie weit weg stehen.
   - Mehrere Vorzeichen: Am Anfang der Zeile stehen zwei oder drei.
   - Gilt es hier noch?: Ein Vorzeichen steht mitten im Takt. Welche Noten danach betrifft es?

@@ -13,7 +13,7 @@ export const WOERTER = ['Ade', 'Ehe', 'Fee', 'Gag', 'Hefe', 'Affe', 'Dach', 'Fac
 let letzte = null;
 
 // Für jedes Wort die Noten im Tonraum der Stimme, möglichst nah an der vorigen Note
-function wortPositionen(stimme, wort) {
+export function wortPositionen(stimme, wort) {
   const [von, bis] = bereichPos(stimme);
   const s = STIMMEN[stimme].schluessel;
   const kandidaten = (buchstabe) => {
@@ -33,7 +33,7 @@ function wortPositionen(stimme, wort) {
   return pos;
 }
 
-function ablenkungen(wort) {
+export function ablenkungen(wort) {
   const andere = mische(WOERTER.filter((w) => w !== wort));
   const punkte = (w) => (w[0] === wort[0] ? 2 : 0) + (w.length === wort.length ? 1 : 0);
   return andere.sort((a, b) => punkte(b) - punkte(a)).slice(0, 2);

@@ -13,6 +13,9 @@ import { zeigeAbzeichen } from './views/abzeichen.js';
 import { zeigeUeben, seitenTitel } from './views/ueben.js';
 import { zeigeEinstellungen, zeigeStart } from './views/einstellungen.js';
 import { zeigeAnmeldung } from './views/anmeldung.js';
+import { zeigeLernplan, zeigeLernplanThema } from './views/lernplan.js';
+import { planStation, planThema, danach } from './lernplan/plan.js';
+import { starteStation } from './lernplan/runde.js';
 import { angemeldetAls } from './konto.js';
 import { starteAbgleich } from './abgleich.js';
 
@@ -120,6 +123,30 @@ function zeige() {
       seite('Weg', 'garten');
       zeigeWeg(inhalt);
       break;
+    // Der neue Lernweg zum Ausprobieren (16.12.2026, js/lernplan/): nicht verlinkt, alles ist offen.
+    // #/neu, #/neu/thema/<thema>, #/neu/station/<station>, #/neu/hilfe/<station> (mit Hilfe)
+    case 'neu': {
+      const s = a === 'station' || a === 'hilfe' ? planStation(b) : null;
+      if (s) {
+        seite(s.titel, 'garten', true);
+        aufraeumen = starteStation(inhalt, {
+          station: s,
+          hilfe: a === 'hilfe',
+          zurueck: () => (location.hash = `#/neu/thema/${s.themaId}`),
+          weiter: () => {
+            const n = danach(s);
+            return n ? { titel: n.titel, los: () => (location.hash = `#/neu/station/${n.id}`) } : null;
+          },
+        });
+      } else if (a === 'thema') {
+        seite(planThema(b)?.titel || 'Thema', 'garten');
+        zeigeLernplanThema(inhalt, b);
+      } else {
+        seite('Der neue Lernweg', 'garten');
+        zeigeLernplan(inhalt);
+      }
+      break;
+    }
     case 'themen':
       seite('Themen', 'themen');
       zeigeThemen(inhalt);

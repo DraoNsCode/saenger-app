@@ -17,6 +17,9 @@ function leer() {
     gesehen: {}, // Erklärungen, die schon gezeigt wurden
     einstellungen: { lautstaerke: 0.8 },
     ueben: { ablauf: {} }, // Übe-Teil: wie oft jeder Ablauf gestartet wurde (für die Auswahl reihum)
+    // Neuer Lernweg (js/lernplan/, seit 16.12.2026 unter #/neu zum Ausprobieren). Getrennt vom bisherigen, weil manche
+    // Themen gleich heißen: id -> { geschafft, beste, gesamt, versuche, zuletzt, daneben } und gesehene Erklärungen
+    plan: { stationen: {}, gesehen: {} },
   };
 }
 
@@ -131,6 +134,31 @@ export function ergebnisErfassen({ themaId, uebungId, stufe, stationId, richtig,
     }
   });
   return { geschafft, stationNeu };
+}
+
+// Neuer Lernweg: Ergebnis einer Runde. daneben zählt die misslungenen Runden hintereinander; ab zwei gibt es Hilfe.
+// Liefert true, wenn die Station jetzt zum ersten Mal geschafft ist.
+export function planErgebnis({ id, richtig, gesamt, geschafft }) {
+  let neu = false;
+  aendere((s) => {
+    const st = (s.plan.stationen[id] = s.plan.stationen[id] || { geschafft: false, beste: 0, gesamt, versuche: 0 });
+    st.versuche += 1;
+    st.gesamt = gesamt;
+    st.beste = Math.max(st.beste, richtig);
+    st.zuletzt = heute();
+    if (geschafft) {
+      delete st.daneben;
+      if (!st.geschafft) {
+        st.geschafft = true;
+        neu = true;
+      }
+    } else if (!st.geschafft) st.daneben = (st.daneben || 0) + 1;
+  });
+  return neu;
+}
+
+export function planStand(id) {
+  return z.plan.stationen[id] || { geschafft: false, beste: 0, gesamt: 0, versuche: 0, daneben: 0 };
 }
 
 export function stationGeschafft(id) {

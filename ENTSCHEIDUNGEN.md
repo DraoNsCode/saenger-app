@@ -541,3 +541,12 @@ Grundlage ist die dritte Fassung von [THEMEN-NEU.md](THEMEN-NEU.md) (Commit `c6c
 - **Ändern:** „Angekommen?“: „Mit einer klareren Melodie ist das in Ordnung, sonst lieber weglassen.“ (Abgelöst am selben Tag: gestrichen, siehe unten.)
 - **Streichen:** „Ziffern singen“ (in der App heute die freiwillige Station `zf-singen`)
 - **Letzte drei Übungen (Daniel, 16.12.2026, nach der Überarbeitung):** „Im Schlag bleiben“ (nur noch eine Tippfläche): „Gut“. „Spannung oder Ruhe?“ (vorher „Reibung oder Ruhe?“): „Gut“. „Angekommen?“: „Streichen“, damit auch die zwei freiwilligen Stationen dazu. Das Thema „Grundton und Ziffern“ hat dadurch drei Pflichtstationen, der ganze Plan 47.
+
+### Auftrag: alle Themen bauen (Daniel, 16.12.2026)
+
+Antwort auf Claudes Vorschlag, die neuen Themen neben dem heutigen Lernweg unter einer eigenen Adresse zu bauen, ohne dass sich für die Sänger etwas ändert:
+
+- „Ja, baue jetzt alle Themen. Dabei wird es Konflikte mit dem gezeichneten Garten geben. Beachte diesen nicht, evtl. zeichnen wir ihn nachher neu. Konzentriere dich ganz auf eine ideale Umsetzung der Übungen.“
+- Damit ist „Setze noch nichts um“ (oben, Auftrag für die zweite Runde) abgelöst.
+- **Noch nicht entschieden:** wann die Sänger auf den neuen Lernweg wechseln, was dabei mit ihrem bisherigen Fortschritt geschieht und ob der Garten neu gezeichnet wird.
+- **Claudes Wahl beim Bauen** (Annahmen, keine Entscheidungen): schlichte Listen statt Gartenbild, in der Vorschau ist alles offen, der Fortschritt dort wird getrennt vom Garten gespeichert. Tipp-Übungen und Selbersingen haben 4 Aufgaben je Runde, alle anderen 8. Alle Melodien, Sätze und Liedtexte in den Übungen sind eigene, keine aus dem Chorbuch.

@@ -1,5 +1,6 @@
 node_modules/
 pruefung/ausgabe/
+pruefung/ausgabe-neu/
 __pycache__/
 # Rohdateien der KI, nicht im Repository (Skill garten-grafik)
 garten/buehne/*/roh/

@@ -8,18 +8,12 @@ import { zustand, ersetzeZustand, setzeBeiAenderung } from './speicher.js';
 
 const max = (x, y) => Math.max(x || 0, y || 0);
 
-// Zwei Stände zusammenführen. a ist der Stand auf diesem Gerät, b der im Konto.
-export function mische(a, b) {
-  if (!b) return a;
-  if (!a) return b;
-  const neuesGeraet = !a.stimme && !Object.keys(a.stationen || {}).length;
-  const ergebnis = { ...b, ...a };
-  ergebnis.stimme = a.stimme || b.stimme || null;
-
+// Stationen zweier Stände: geschafft bleibt geschafft, sonst das bessere Ergebnis
+function mischeStationen(a, b) {
   const stationen = {};
-  for (const id of new Set([...Object.keys(a.stationen || {}), ...Object.keys(b.stationen || {})])) {
-    const x = a.stationen?.[id];
-    const y = b.stationen?.[id];
+  for (const id of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])) {
+    const x = a?.[id];
+    const y = b?.[id];
     if (!x || !y) {
       stationen[id] = { ...(x || y) };
       continue;
@@ -32,8 +26,27 @@ export function mische(a, b) {
     if (zx || zy) stationen[id].zuletzt = zx > zy ? zx : zy;
     const wackelt = zx === zy ? !!(x.wackelt || y.wackelt) : !!(zx > zy ? x : y).wackelt;
     if (wackelt) stationen[id].wackelt = true;
+    // Neuer Lernweg: misslungene Runden hintereinander zählen nur, solange die Station auf keinem Gerät geschafft ist
+    const daneben = max(x.daneben, y.daneben);
+    if (daneben && !stationen[id].geschafft) stationen[id].daneben = daneben;
   }
-  ergebnis.stationen = stationen;
+  return stationen;
+}
+
+// Zwei Stände zusammenführen. a ist der Stand auf diesem Gerät, b der im Konto.
+export function mische(a, b) {
+  if (!b) return a;
+  if (!a) return b;
+  const neuesGeraet = !a.stimme && !Object.keys(a.stationen || {}).length;
+  const ergebnis = { ...b, ...a };
+  ergebnis.stimme = a.stimme || b.stimme || null;
+
+  ergebnis.stationen = mischeStationen(a.stationen, b.stationen);
+  // Neuer Lernweg (js/lernplan/): eigene Stationen, nach denselben Regeln
+  ergebnis.plan = {
+    stationen: mischeStationen(a.plan?.stationen, b.plan?.stationen),
+    gesehen: { ...(b.plan?.gesehen || {}), ...(a.plan?.gesehen || {}) },
+  };
 
   const runden = {};
   for (const id of new Set([...Object.keys(a.runden || {}), ...Object.keys(b.runden || {})])) {
