@@ -5,7 +5,7 @@ Dieses Repository enthält die Choristen-App (Sänger-App) für Daniels Gemeinde
 ## Welche Datei gilt
 
 - **ENTSCHEIDUNGEN.md** ist maßgeblich. Nur dort steht, was Daniel festgelegt hat, jeweils mit Datum. Widersprechen sich zwei Einträge, gilt der jüngere.
-- **LERNWEG.md**, **GEZIELT-UEBEN.md**, **UEBEN.md**, **inhalt/stimmbildung.md**, **OPTIK.md**, **GARTEN-NEUSTART.md**, **FAHRPLAN.md** und der Skill **`garten-grafik`** enthalten Vorschläge von Claude. Sie sind keine Vorgaben, solange sie nicht in ENTSCHEIDUNGEN.md stehen.
+- **LERNWEG.md**, **GEZIELT-UEBEN.md**, **UEBEN.md**, **inhalt/stimmbildung.md**, **OPTIK.md**, **GARTEN-PLAN.md**, **GARTEN-NEUSTART.md**, **FAHRPLAN.md** und der Skill **`garten-grafik`** enthalten Vorschläge von Claude. Sie sind keine Vorgaben, solange sie nicht in ENTSCHEIDUNGEN.md stehen.
 - **Der Code** zeigt den umgesetzten Stand. Er kann hinter den Entscheidungen zurückliegen. Was abgelöst ist, steht in README.md unter „Stand“ und als Kommentar in der betroffenen Datei.
 - **Der Stand** (umgesetzt, abgelöst, vorläufig, nächster Schritt) steht nur in README.md unter „Stand“. Zu Beginn einer Sitzung dort nachlesen.
 - **Das Archiv** (ARCHIV.md, Commit `a904728`) nur lesen, wenn Daniel danach fragt.
@@ -34,9 +34,8 @@ Dieses Repository enthält die Choristen-App (Sänger-App) für Daniels Gemeinde
 
 ## Gartengrafik
 
-- Bild und Optik des Gartens kommen laut Plan (FAHRPLAN.md) erst in Phase 3 (in Worten) und Phase 4 (entwickeln).
 - Vor jeder Arbeit daran den Skill `garten-grafik` lesen: Stand, Werkzeuge, bewährte Eingaben und Fallen.
-- Seit 10.12.2026 wird der Garten neu aufgerollt. Vorher GARTEN-NEUSTART.md lesen und nach dem Ablauf dort arbeiten, sobald Daniel ihn bestätigt hat.
+- Seit 17.12.2026 wird der Garten für die 14 Themen neu geplant und gezeichnet (Daniel, ENTSCHEIDUNGEN.md). Vorher GARTEN-PLAN.md lesen: Bereiche, Vorgehen und drei Varianten als Vorschlag, Daniels Wahl steht aus. GARTEN-NEUSTART.md ist der frühere Anlauf.
 
 ## Regeln für Dokumente
 

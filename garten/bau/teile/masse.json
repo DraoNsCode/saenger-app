@@ -33,5 +33,80 @@
    "leer",
    "voll"
   ]
+ },
+ "band-rot": {
+  "breite": 1024,
+  "hoehe": 402,
+  "zustaende": [
+   "leer",
+   "blueht",
+   "voll"
+  ]
+ },
+ "band-gelb": {
+  "breite": 1024,
+  "hoehe": 402,
+  "zustaende": [
+   "leer",
+   "blueht",
+   "voll"
+  ]
+ },
+ "band-rosa": {
+  "breite": 1024,
+  "hoehe": 402,
+  "zustaende": [
+   "leer",
+   "blueht",
+   "voll"
+  ]
+ },
+ "treppe": {
+  "breite": 236,
+  "hoehe": 300,
+  "zustaende": []
+ },
+ "rondell-eins": {
+  "breite": 469,
+  "hoehe": 648,
+  "x": 538,
+  "y": 858,
+  "zustaende": [
+   "leer",
+   "blueht",
+   "voll"
+  ]
+ },
+ "rondell-zwei": {
+  "breite": 479,
+  "hoehe": 1348,
+  "x": 7,
+  "y": 158,
+  "zustaende": [
+   "leer",
+   "blueht",
+   "voll"
+  ]
+ },
+ "rondell-drei": {
+  "breite": 469,
+  "hoehe": 648,
+  "x": 538,
+  "y": 158,
+  "zustaende": [
+   "leer",
+   "blueht",
+   "voll"
+  ]
+ },
+ "rondell-brunnen": {
+  "breite": 316,
+  "hoehe": 312,
+  "x": 354,
+  "y": 686,
+  "zustaende": [
+   "leer",
+   "voll"
+  ]
  }
 }

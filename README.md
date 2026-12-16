@@ -10,6 +10,7 @@ Eine Lern-App für die Sängerinnen und Sänger des Gemeindechors: Noten lesen, 
 - [GEZIELT-UEBEN.md](GEZIELT-UEBEN.md): Vorschlag für das gezielte Üben und die Verbindung zum Garten (Baustein J)
 - [UEBEN.md](UEBEN.md): Vorschlag für den Inhalt des Übe-Teils: Stimmbildung, Chorlieder üben (Baustein D)
 - [OPTIK.md](OPTIK.md): Vorschlag für die Optik in Worten (Phase 3): Neubewertung der Methode, der Garten als Ganzes
+- [GARTEN-PLAN.md](GARTEN-PLAN.md): Vorschlag für den neuen Garten mit 14 Bereichen: Bewertung der früheren Wege, Vorgehen, drei Varianten eines Bereichs (17.12.2026)
 - [GARTEN-NEUSTART.md](GARTEN-NEUSTART.md): Vorschlag für den Prozess, mit dem der Garten neu entsteht (10.12.2026), mit Protokoll
 - [GARTEN-IDEOGRAM.md](GARTEN-IDEOGRAM.md): Anleitung für Daniels Versuche mit Ideogram (11.12.2026)
 - [inhalt/stimmbildung.md](inhalt/stimmbildung.md): Vorschlag für die Texte der Stimmbildung: 18 Übungen, 7 Erklärungen, 2 Abläufe (Baustein D)
@@ -23,7 +24,7 @@ Der Stand steht nur hier. CLAUDE.md verweist darauf.
 
 **Lernweg (17.12.2026):** Die 14 Themen aus [THEMEN-NEU.md](THEMEN-NEU.md) sind der Weg der App (Daniel: „Baue den neuen Lernweg ein.“): 47 Pflichtstationen, 14 gemischte Abschlüsse, 92 freiwillige Stationen. Themen, „Heute üben“, Pflege und Fundstücke hängen daran. Der frühere Weg mit elf Etappen und seine Übungen sind aus dem Code entfernt (letzter Stand: Commit `2dcca61`). Den Klang, das Tempo und wie sich die Übungen anfühlen, hat noch niemand geprüft; das macht Daniel in der App. Dafür gibt es unter „Ich“, Einstellungen, den Schalter „Alle Stationen öffnen“.
 
-**Garten (17.12.2026):** wird neu geplant und gezeichnet (Daniel, ENTSCHEIDUNGEN.md, „Neuer Lernweg eingebaut, Garten neu planen und zeichnen“). Bis dahin zeigt der erste Reiter den Weg als Liste (`js/views/weg.js`). Der Garten aus dem Lageplan (`garten/neu/`) und der davor (`garten/buehne/`) sind abgelöst, ihre Bilder liegen noch im Repository.
+**Garten (17.12.2026):** wird neu geplant und gezeichnet (Daniel, ENTSCHEIDUNGEN.md, „Neuer Lernweg eingebaut, Garten neu planen und zeichnen“). Bis dahin zeigt der erste Reiter den Weg als Liste (`js/views/weg.js`). Der Garten aus dem Lageplan (`garten/neu/`) und der davor (`garten/buehne/`) sind abgelöst, ihre Bilder liegen noch im Repository. Plan und drei gemalte Varianten des Rosengartens liegen als Vorschlag vor ([GARTEN-PLAN.md](GARTEN-PLAN.md), `geruest/garten-varianten.html`, Werkzeuge in `garten/bau/`), Daniel wählt.
 
 **Nächster Schritt:** Daniel probiert die Übungen in der App aus und wählt beim Garten.
 

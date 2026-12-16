@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Garten neu: drei Varianten für den Rosengarten</title>
+<style>
+/* Vorschlag von Claude, 17.12.2026 (GARTEN-PLAN.md). Nicht Teil der App. */
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('../fonts/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('../fonts/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+@font-face { font-family: 'EB Garamond'; src: url('../fonts/eb-garamond-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
+:root { --papier: #eef0e5; --blatt: #fbfbf5; --tinte: #262b1e; --tinte-2: #545c45; --linie: #d6dbc6; --moos: #3f5a2a; --gold: #8a6416; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papier); color: var(--tinte); font: 17px/1.5 'Atkinson Hyperlegible', system-ui, sans-serif; }
+h1, h2 { font-family: 'EB Garamond', Georgia, serif; font-weight: 500; line-height: 1.2; margin: 0; }
+h1 { font-size: 27px; }
+h2 { font-size: 23px; }
+.kopf { max-width: 1290px; margin: 0 auto; padding: 18px 16px 10px; }
+.kopf p { margin: 6px 0 0; color: var(--tinte-2); max-width: 720px; }
+.leiste { position: sticky; top: 0; z-index: 50; background: var(--papier); border-bottom: 1px solid var(--linie); }
+.leiste div { max-width: 1290px; margin: 0 auto; padding: 8px 12px; display: flex; gap: 6px; }
+.leiste button { flex: 1; min-height: 44px; border: 1px solid var(--linie); border-radius: 12px; background: var(--blatt); color: var(--tinte); font: inherit; font-size: 15px; line-height: 1.15; padding: 4px 6px; cursor: pointer; }
+.leiste button[aria-pressed="true"] { background: var(--moos); border-color: var(--moos); color: #fff; font-weight: 700; }
+.leiste button:focus-visible, .punkt:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.reihe { max-width: 1290px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 34px; }
+.titel { padding: 16px 16px 10px; }
+.titel p { margin: 4px 0 0; color: var(--tinte-2); font-size: 16px; }
+.garten { position: relative; width: 100%; overflow: hidden; container-type: inline-size; background: #dfaa9c; }
+.innen { position: relative; width: 100%; height: calc(var(--h) * 100cqw / 1024); }
+.innen > * { position: absolute; left: calc(var(--x) * 100cqw / 1024); top: calc(var(--y) * 100cqw / 1024); }
+.innen img { width: calc(var(--b) * 100cqw / 1024); display: block; pointer-events: none; }
+.modul { width: calc(var(--b) * 100cqw / 1024); height: calc(var(--hh) * 100cqw / 1024); border: 0; padding: 0; background: none; cursor: pointer; }
+.modul img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .7s ease; }
+.modul img.da { opacity: 1; }
+.punkt { width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 3px solid #fffdf3; background: #cfc6ad; color: #4c4632; display: grid; place-items: center; font: 700 17px/1 'Atkinson Hyperlegible', sans-serif; box-shadow: 0 2px 5px rgba(50, 30, 20, .35); cursor: pointer; padding: 0; }
+.punkt.fertig { background: var(--moos); color: #fff; }
+.punkt.dran { background: #f4c542; color: #33270a; box-shadow: 0 0 0 5px rgba(255, 253, 243, .75), 0 2px 8px rgba(50, 30, 20, .4); }
+.punkt svg { width: 22px; height: 22px; }
+.name { transform: translate(-50%, -50%); background: rgba(255, 253, 243, .94); color: var(--tinte); padding: 3px 11px; border-radius: 999px; font-size: 14.5px; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 3px rgba(50, 30, 20, .25); }
+.schild { transform: translate(-50%, -50%); background: #fffdf3; border: 2px solid #b98a4a; border-radius: 10px; padding: 4px 14px 5px; font: 500 19px/1.15 'EB Garamond', Georgia, serif; white-space: nowrap; box-shadow: 0 2px 5px rgba(50, 30, 20, .3); }
+.urteil { padding: 14px 16px 6px; }
+.urteil ul { margin: 4px 0 12px; padding-left: 20px; }
+.urteil li { margin: 3px 0; }
+.urteil strong { display: block; }
+.zahl { margin: 0; color: var(--tinte-2); font-size: 15px; }
+.mehr { max-width: 800px; margin: 0 auto; padding: 26px 16px 60px; }
+.mehr h2 { margin: 26px 0 4px; }
+.mehr p { margin: 0 0 10px; }
+.bereiche { list-style: none; margin: 12px 0 0; padding: 0; }
+.bereiche li { display: grid; grid-template-columns: 64px 1fr; background: var(--blatt); border: 1px solid var(--linie); border-top: 0; }
+.bereiche li:first-child { border-top: 1px solid var(--linie); }
+.bereiche div { padding: 9px 12px 10px; font-size: 16px; line-height: 1.4; }
+.bereiche div > * { display: block; }
+.bereiche .thema { color: var(--tinte-2); font-size: 15px; }
+.proben { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.proben img { width: 100%; border-radius: 10px; display: block; }
+@media (min-width: 1180px) { .reihe { grid-template-columns: repeat(3, 390px); justify-content: center; gap: 40px; padding: 0 20px 60px; } .titel { min-height: 112px; } .garten { border-radius: 14px; } .leiste div { max-width: 760px; } }
+</style>
+</head>
+<body>
+<header class="kopf">
+<h1>Garten neu: drei Varianten für einen Bereich</h1>
+<p>Der Rosengarten gehört zum Thema 8, „Punkt und Bogen“. Unten und oben siehst du ein Stück der Nachbarn. Mit den vier Knöpfen wächst der Garten, ein Beet wechselt auch beim Antippen.</p>
+</header>
+<nav class="leiste"><div id="stufen"></div></nav>
+<main class="reihe" id="reihe"></main>
+<section class="mehr">
+<h2>Meine Empfehlung: mischen</h2>
+<p>Boden, Weg und Mauern sind in allen drei Varianten gleich. Deshalb lassen sie sich im selben Garten verwenden: A als Grundform, C für Felder und Terrassen, B für wenige besondere Anlagen. So bekommt jeder Bereich einen eigenen Charakter.</p>
+<h2>Plan für alle 14 Bereiche</h2>
+<p>Jeder Bereich hat eine eigene Bodenfarbe, Nachbarn unterscheiden sich stark. Grün ist nur noch in zwei Bereichen die Grundfarbe. Der Weg beginnt unten bei der Obstwiese und endet oben bei der Kapelle.</p>
+<ol class="bereiche" id="bereiche"></ol>
+<h2>Geht das auch mit anderem als Rosen?</h2>
+<p>Drei Proben, jeweils ein einziges Bild der KI mit allen drei Zuständen. Auf der kräftigen Farbe wird der Baustein danach ausgeschnitten. Der Baum brauchte einen zweiten Versuch, Wein und Seerosen gelangen sofort.</p>
+<div class="proben"><img src="../garten/bau/blatt/probe-baum.webp" alt="Obstbaum: kahl, belaubt mit einzelnen Blüten, in voller Blüte"><img src="../garten/bau/blatt/probe-seerosen.webp" alt="Teich: nur Wasser, wenige Seerosen, viele Seerosen"><img src="../garten/bau/blatt/probe-wein.webp" alt="Weinreben: kahl, gelbes Laub mit wenigen Trauben, rotes Laub mit vielen Trauben"></div>
+</section>
+<script>
+const T = '../garten/bau/teile/';
+const NAMEN = { eins: 'Gerade oder punktiert?', zwei: 'Punktiert klopfen', drei: 'Halten oder binden?', ende: 'Alles gemischt' };
+const STUFEN = {
+  'Am Anfang': ['leer', 'leer', 'leer', 'leer'],
+  'Mitten\u00addrin': ['voll', 'blueht', 'leer', 'leer'],
+  'Pflicht geschafft': ['blueht', 'blueht', 'blueht', 'voll'],
+  'Auch Frei\u00adwilliges': ['voll', 'voll', 'voll', 'voll'],
+};
+const O = 520, U = 200; // Höhe der beiden Nachbarstreifen
+const A = (bild, x, y, b, h, zust = ['leer', 'blueht', 'voll']) => ({ bild, x, y, b, h, zust });
+const VARIANTEN = [
+  { id: 'a', titel: 'A: Einzelne Beete am Weg', satz: 'Jede Station ist ein eigenes großes Beet auf ruhigem Boden. Der Rosenbogen am Ende gehört zum gemischten Abschluss und führt in den nächsten Bereich.',
+    hoehe: 1580, schild: [244, 1541],
+    module: { eins: A('rosen-rot', 364, 1105, 640, 323), zwei: A('rosen-gelb', 20, 610, 620, 356), drei: A('rosen-rosa', 364, 110, 640, 363), ende: A('rosenbogen', 212, -405, 600, 437, ['leer', 'voll']) },
+    punkte: { eins: [203, 1290], zwei: [836, 790], drei: [192, 300], ende: [512, -60] },
+    namen: { eins: [684, 1450], zwei: [300, 990], drei: [684, 497], ende: [512, 62] } },
+  { id: 'b', titel: 'B: Ein großes Schmuckbild', satz: 'Der ganze Bereich ist eine einzige Anlage um einen Brunnen. Die Beete sind ihre Teile, beim Abschluss läuft das Wasser.',
+    hoehe: 1664, schild: [244, 1625],
+    module: { eins: A('rondell-eins', 538, 858, 469, 648), zwei: A('rondell-zwei', 7, 158, 479, 1348), drei: A('rondell-drei', 538, 158, 469, 648), ende: A('rondell-brunnen', 354, 686, 316, 312, ['leer', 'voll']) },
+    punkte: { eins: [590, 1110], zwei: [336, 832], drei: [590, 556], ende: [512, 1010] },
+    namen: { eins: [775, 1515], zwei: [205, 1515], drei: [790, 130], ende: [850, 834] } },
+  { id: 'c', titel: 'C: Breite Blütenbänder', satz: 'Jede Station ist ein Streifen über die ganze Breite, eine Farbe je Station. Der Weg geht als Treppe geradeaus nach oben.',
+    hoehe: 1540, schild: [244, 1501],
+    module: { eins: A('band-rot', 0, 948, 1024, 402), zwei: A('band-gelb', 0, 468, 1024, 402), drei: A('band-rosa', 0, -12, 1024, 402), ende: A('rosenbogen', 212, -405, 600, 437, ['leer', 'voll']) },
+    treppen: [100, 580, 1060],
+    punkte: { eins: [532, 1422], zwei: [512, 938], drei: [512, 458], ende: [512, -60] },
+    namen: { eins: [242, 1405], zwei: [200, 925], drei: [222, 445], ende: [790, 42] } },
+];
+const URTEIL = {
+  a: { gut: ['Jede Station ist ein eigenes Ding. Man sieht sofort, was man sich erarbeitet hat.', 'Passt für jeden Bereich, auch mit Bäumen, Töpfen oder Teichen.', 'Misslingt ein Bild, wird nur dieses eine neu gemalt. Eine neue Station ist ein neues Beet.'],
+       schlecht: ['Viel freier Boden. Am Anfang wirkt der Bereich noch leer.', 'Die Beete stehen einzeln da, weniger wie eine zusammenhängende Anlage.', 'Braucht die meisten Ideen: für jede Station ein eigenes Motiv.'],
+       zahl: '4 Bilder für den Bereich, 360 KB' },
+  b: { gut: ['Das stärkste Gesamtbild. Den Bereich erkennt man auch im Vorbeiscrollen wieder.', 'Alle Zustände passen genau, weil die KI dreimal dasselbe Netz ausmalt.'],
+       schlecht: ['Jeder Bereich braucht ein eigenes Netz. Kommt eine Station dazu, entsteht der ganze Bereich neu.', 'Wirkt steiler von oben und etwas härter gemalt als A und C. Die gelben Rosen wechseln den Farbton.', 'Die Reihenfolge der Stationen ist weniger klar, weil sie um den Brunnen liegen.', 'Passt nur zu angelegten Gärten, nicht zu Weinberg oder Teich.'],
+       zahl: '3 Bilder und ein gerechnetes Netz, 440 KB' },
+  c: { gut: ['Am meisten Farbe. Der Bereich sticht beim Scrollen am deutlichsten hervor.', 'Die Reihenfolge ist eindeutig: Band für Band nach oben.', 'Einfach zu bauen und zu erweitern.'],
+       schlecht: ['Am Anfang nur breite braune Streifen.', 'Der geschwungene Weg fehlt, es wirkt eher wie Stufen als wie ein Spaziergang.', 'Vierzehnmal hintereinander würde es eintönig.'],
+       zahl: '4 Bilder für den Bereich, dazu einmal die Treppe, 440 KB' },
+};
+const el = (tag, attr = {}, ...kinder) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attr)) k === 'html' ? e.innerHTML = v : e.setAttribute(k, v); e.append(...kinder); return e; };
+const lage = (e, x, y, b, h) => { e.style.setProperty('--x', x); e.style.setProperty('--y', y); if (b) e.style.setProperty('--b', b); if (h) e.style.setProperty('--hh', h); return e; };
+const bild = (name, x, y, b) => lage(el('img', { src: T + name + '.webp', alt: '' }), x, y, b);
+const HAKEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg>';
+const reihe = document.getElementById('reihe');
+for (const v of VARIANTEN) {
+  v.stand = {};
+  const innen = el('div', { class: 'innen' });
+  innen.style.setProperty('--h', O + v.hoehe + U);
+  innen.append(bild('boden-danach', 0, 0, 1024), bild('boden-rosen-' + v.id, 0, O, 1024), bild('boden-davor', 0, O + v.hoehe, 1024), bild('mauer', 0, O - 78, 1024), bild('mauer', 0, O + v.hoehe - 78, 1024));
+  v.el = {};
+  const folge = v.id === 'c' ? ['drei', 'zwei', 'eins', 'ende'] : ['drei', 'zwei', 'eins', 'ende'];
+  for (const k of folge) {
+    const m = v.module[k];
+    const b = lage(el('button', { class: 'modul', type: 'button', 'aria-label': NAMEN[k] + ', Zustand wechseln' }), m.x, O + m.y, m.b, m.h);
+    for (const z of m.zust) b.append(el('img', { src: `${T}${m.bild}-${z}.webp`, alt: '', 'data-z': z }));
+    b.onclick = () => { v.stand[k] = m.zust[(m.zust.indexOf(v.stand[k]) + 1) % m.zust.length]; zeige(v); };
+    v.el[k] = b;
+    innen.append(b);
+    if (v.treppen && k !== 'ende') innen.append(bild('treppe', 394, O + v.treppen[['drei', 'zwei', 'eins'].indexOf(k)], 236));
+  }
+  v.pkt = {};
+  ['eins', 'zwei', 'drei', 'ende'].forEach((k, i) => {
+    const p = lage(el('button', { class: 'punkt', type: 'button', 'aria-label': NAMEN[k] }), v.punkte[k][0], O + v.punkte[k][1]);
+    p.onclick = () => v.el[k].click();
+    p.dataset.nr = i + 1;
+    v.pkt[k] = p;
+    innen.append(p, lage(el('span', { class: 'name' }, NAMEN[k]), v.namen[k][0], O + v.namen[k][1]));
+  });
+  innen.append(lage(el('span', { class: 'schild' }, '8 · Punkt und Bogen'), v.schild[0], O + v.schild[1]));
+  const teil = el('section', { id: v.id }, el('div', { class: 'titel' }, el('h2', {}, v.titel), el('p', {}, v.satz)), el('div', { class: 'garten' }, innen), el('div', { class: 'urteil', id: 'urteil-' + v.id }));
+  reihe.append(teil);
+}
+function zeige(v) {
+  let dran = true;
+  for (const k of ['eins', 'zwei', 'drei', 'ende']) {
+    for (const b of v.el[k].children) b.classList.toggle('da', b.dataset.z === v.stand[k]);
+    const fertig = v.stand[k] !== 'leer';
+    v.pkt[k].className = 'punkt' + (fertig ? ' fertig' : dran ? ' dran' : '');
+    v.pkt[k].innerHTML = fertig ? HAKEN : v.pkt[k].dataset.nr;
+    if (!fertig) dran = false;
+  }
+}
+function stufe(name) {
+  for (const b of document.querySelectorAll('#stufen button')) b.setAttribute('aria-pressed', b.textContent === name);
+  for (const v of VARIANTEN) { ['eins', 'zwei', 'drei', 'ende'].forEach((k, i) => (v.stand[k] = STUFEN[name][i])); zeige(v); }
+}
+for (const n of Object.keys(STUFEN)) { const b = el('button', { type: 'button' }, n); b.onclick = () => stufe(n); document.getElementById('stufen').append(b); }
+for (const [id, u] of Object.entries(URTEIL)) {
+  const liste = (a) => el('ul', {}, ...a.map((t) => el('li', {}, t)));
+  document.getElementById('urteil-' + id).append(el('strong', {}, 'Spricht dafür'), liste(u.gut), el('strong', {}, 'Spricht dagegen'), liste(u.schlecht), el('p', { class: 'zahl' }, u.zahl));
+}
+const BEREICHE = [
+  ['#b5cc74', 'Hoch und tief', 'Obstwiese im Frühling', 'Kirsche, Apfel, Birne und Pflaume fangen an zu blühen. Abschluss: Holzgatter mit Blütenkranz.', 'A'],
+  ['#d08f6c', 'Der Schlag', 'Klosterhof mit Töpfen', 'Geranien, Zitronenbaum, Oleander und Hortensien. Abschluss: Steinbogen mit wildem Wein.', 'A'],
+  ['#d9b77e', 'Der Takt', 'Gemüsegarten', 'Holzbeete mit Salat, Möhren, Kohl und Kürbis. Abschluss: Bogen aus Stangenbohnen.', 'A'],
+  ['#ddd8c8', 'Das Chorblatt', 'Kräutergarten', 'Ein Kräuterrad mit Kamille, Salbei und Thymian. Abschluss: der Brunnen in der Mitte.', 'B'],
+  ['#e3bd52', 'Notennamen', 'Kornfeld', 'Bänder aus Weizen, Mohn und Kornblumen. Abschluss: Garben am Feldtor.', 'C'],
+  ['#b9a6cf', 'Achtel', 'Lavendelgarten', 'Große Kissen aus Lavendel, Flieder und Veilchen. Abschluss: Bienenkörbe.', 'A'],
+  ['#e0a04f', 'Grundton und Ziffern', 'Sonnenblumen-Terrassen', 'Stufe für Stufe Sonnenblumen, Kapuzinerkresse und Ringelblumen. Abschluss: Pergola.', 'C'],
+  ['#dfaa9c', 'Punkt und Bogen', 'Rosengarten', 'Rote, gelbe und rosa Rosen. Abschluss: Rosenbogen oder Brunnen.', 'A, B oder C'],
+  ['#86ab5c', 'Halbton, Kreuz und Be', 'Heckengarten', 'Geschnittene Hecken, die weiß aufblühen. Abschluss: Heckentor mit Sonnenuhr.', 'A'],
+  ['#6fb3c6', 'Sprünge', 'Seerosenteich', 'Der Weg springt auf Trittsteinen übers Wasser. Weiße, rosa und gelbe Seerosen. Abschluss: Holzbrücke.', 'A'],
+  ['#b4b8b4', 'Schnelle Noten und 6/8-Takt', 'Steingarten am Bach', 'Enzian, Steinnelken, Edelweiß und Alpenrosen. Abschluss: kleiner Wasserfall.', 'A'],
+  ['#eadfc8', 'Dreiklang, Dur und Moll', 'Kreuzgang', 'Weiße Lilien, blaue Iris und Akelei um den Brunnen. Abschluss: Säulenbogen.', 'B'],
+  ['#c4734a', 'Deine Stimme im Chor', 'Weinberg im Herbst', 'Vier Rebzeilen, eine je Station, wie die vier Stimmen. Abschluss: Weinlaube.', 'C'],
+  ['#56688f', 'Ein neues Lied', 'Abendgarten', 'Nachtkerzen, Mondwinden und Farne in der Dämmerung. Abschluss: Die Laternen gehen an.', 'A'],
+  ['#f0b36a', 'Ziel', 'Kapelle', 'Sie bleibt am Ende, vor dem Abendhimmel. Dort hängt die Glocke.', ''],
+];
+BEREICHE.forEach(([farbe, thema, name, text, form], i) => {
+  const z = el('li', {}, el('span', { class: 'farbe' }), el('div', {}, el('strong', {}, (i < 14 ? i + 1 + ' · ' : '') + name), el('span', { class: 'thema' }, thema + (form ? ', Form ' + form : '')), el('span', {}, text)));
+  z.firstChild.style.background = farbe;
+  document.getElementById('bereiche').append(z);
+});
+stufe(Object.keys(STUFEN)[1]);
+window.stufeNr = (i) => stufe(Object.keys(STUFEN)[i]);
+</script>
+</body>
+</html>

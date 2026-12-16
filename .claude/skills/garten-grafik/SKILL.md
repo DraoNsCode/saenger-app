@@ -7,6 +7,14 @@ description: Stand, Werkzeuge und Erfahrungen für die Grafik des Klostergartens
 
 **Neu geplant (17.12.2026):** Daniel lässt den Garten für die 14 Themen neu planen und zeichnen (ENTSCHEIDUNGEN.md, „Neuer Lernweg eingebaut, Garten neu planen und zeichnen“). Plan und Vorgehen: GARTEN-PLAN.md. Stil und Perspektive des Gartens aus dem Lageplan passen; es störten viele kleine Details, in denen die erarbeiteten Beete untergehen, und zu viel Grün. Alles Weitere auf dieser Seite ist Erfahrung aus den früheren Anläufen.
 
+**Bewährtes Vorgehen (17.12.2026, Rosengarten, Vorschlag von Claude):** Werkzeuge in `garten/bau/`, Eingaben in `garten/bau/eingaben.json`.
+- Ein Baustein, ein Bild, alle Zustände untereinander („Three identical … arranged in one vertical column“: leer, blüht, voll). Einfassung, Maßstab und Licht stimmen dann von selbst. Nie einen Zustand nachträglich malen lassen.
+- Auf kräftigem Blau malen lassen („plain flat solid cyan blue background“), bei Wasser auf Orange. `schneiden.py` trennt danach auch hellen Stein und macht den Schatten durchsichtig. Orange kann es noch nicht.
+- Zuerst das Wachstum, dann die Pflanze nennen („a growth chart …, top: a leafless winter tree“). „Cherry trees“ am Anfang ergab drei blühende Bäume.
+- Hohe Dinge (Bogen) als zwei getrennte Szenen beschreiben, sonst stapelt die KI sie ineinander.
+- Boden und Weg rechnet `boden.py` aus einem KI-Bild, in jeder Farbe. Reine Farbflächen sperrt der Filter.
+- Für eine zusammenhängende Anlage ein Netz aus dem Code dreimal ausmalen lassen (`rondell.py`): Die Zustände liegen Punkt für Punkt aufeinander.
+
 **Grund und Module (15.12.2026):** Die KI malt Ausschnitte ohne Modul (Baum, Beet, Pflanzen), `grund.py` richtet sie aus und übernimmt nur Geändertes; darauf setzen `gehoelz.py grund=bild`, `module.py` (Kreuzgang) und `beete.py` (Rahmen aus dem vollen Bild). Bewährt: Ausschnitt mit etwa 70 Pixeln Rand (sonst zoomt die KI), „Keep … exactly the same“, Ausrichten mit ECC, bei Zoom erst SIFT. Einzelheiten: GARTEN-NEUSTART.md, „Grund und Module“.
 
 **Neustart (10.12.2026):** Daniel lässt den Garten neu aufrollen, ohne Rücksicht auf die bisherige Umsetzung (ENTSCHEIDUNGEN.md, „Garten: Neustart“). Der Prozess steht als Vorschlag in GARTEN-NEUSTART.md. Was unten steht, beschreibt den bisherigen Weg. Es gilt als Erfahrung über die Werkzeuge, nicht als Vorgabe für den neuen Garten. Wichtigste Lehre: Einzeln gemalte Bereiche passen nicht zusammen (Blickwinkel, Maßstab, Weg, Farben); Nähte nachträglich zu flicken hilft nicht.
