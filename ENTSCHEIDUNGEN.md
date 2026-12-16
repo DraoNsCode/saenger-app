@@ -489,9 +489,9 @@ Auftrag: „Stelle den Bereich Chorlieder üben fertig. Frage mich nicht nach me
 
 ### Daniels Bewertung des neuen Lernplans (16.12.2026)
 
-68 von 70 Übungen bewertet: 53 gut, 4 ändern, 11 streichen. Nicht bewertet: „Auf welchem Schlag?“ und „Der Auftakt“. Alle hier nicht genannten Übungen sind „gut“ ohne Anmerkung.
+68 von 70 Übungen bewertet: 53 gut, 4 ändern, 11 streichen. Nicht bewertet: „Auf welchem Schlag?“ und „Der Auftakt“ (bleiben, siehe unten). Alle hier nicht genannten Übungen sind „gut“ ohne Anmerkung.
 
-- **Sprünge über Ziffern, nicht über Intervalle:** „Wir haben bisher meist versucht, Sprünge nicht mit Hilfe von Intervallen, sondern im Kontext von Ziffern zu erklären. Diesen Fokus würde ich nicht verschieben.“
+- **Sprünge über Ziffern** (am selben Tag präzisiert: Intervalle sind genauso wichtig, siehe unten): „Wir haben bisher meist versucht, Sprünge nicht mit Hilfe von Intervallen, sondern im Kontext von Ziffern zu erklären. Diesen Fokus würde ich nicht verschieben.“
 - **Streichen:**
   - „Was zeigt der Dirigent?“ und „Dem Dirigenten folgen“ (ohne Anmerkung)
   - „Wo steht deine Stimme?“: „Das ist überflüssig, zu einfach“
@@ -502,7 +502,7 @@ Auftrag: „Stelle den Bereich Chorlieder üben fertig. Frage mich nicht nach me
   - „Wo ist die 1?“: „Das ist eher zu schwer.“
   - „Schau auf den Schluss“: „Zu schwer“
   - „Der Ton, der nach Hause zieht“ (ohne Anmerkung)
-  - „3/4 oder 6/8?“: „Das ist nicht ganz korrekt“
+  - „3/4 oder 6/8?“: „Das ist nicht ganz korrekt“ (Grund siehe unten)
 - **Ändern:**
   - „Im Schlag bleiben“: „Übung war mir zuerst nicht ganz klar“
   - „Welches Zeichen hörst du?“: „Wenn, dann würde ich als Antwortmöglichkeiten die Zeichen nehmen, nicht die ausgeschriebene Bedeutung. Und die Audio muss klarer sein“
@@ -518,3 +518,11 @@ Auftrag: „Stelle den Bereich Chorlieder üben fertig. Frage mich nicht nach me
   - „Wann kommt der nächste Ton?“: „Es gab schon eine sehr ähnliche Aufgabe“
   - „Reibung oder Ruhe?“: „An diese Aufgabe muss gut herangeführt werden“
 - **Merklieder:** Für die Quarte aufwärts hat Daniel Lieder genannt (auf der privaten Bewertungsseite).
+
+### Präzisierungen und Auftrag für die zweite Runde (Daniel, 16.12.2026)
+
+- **Intervalle und Ziffern sind gleich wichtig:** „nicht so prinzipiell. Intervalle zu lernen und zu nutzen ist genauso wichtig. Aber was bspw. Merklieder angeht, haben wir uns bisher auf einfache Ziffernkombinationen beschränkt“. Als Merkhilfe für Sprünge dienen also einfache Ziffernkombinationen wie 1–4.
+- **3/4 und 6/8 lassen sich nicht immer am Klang unterscheiden:** „Der 3/4 Takt könnte theoretisch auch ein langsamer 6/8 sein.“
+- **„Auf welchem Schlag?“ und „Der Auftakt“ bleiben** (auf die Frage, ob sie bleiben sollen: „Warum nicht?“).
+- **Noch nichts umsetzen:** „Setze noch nichts um, sondern plane weiter.“ Zweite Runde: erst die Themen und ihre Ordnung neu bewerten und verbessern, dann die Übungen, auch im Zusammenhang der App.
+- **Pflicht und freiwillig müssen im Garten aufgehen:** Danach „noch eine Runde, um die Übungen so anzupassen, dass dieses Konzept aufgeht. Füge evtl. neue freiwillige Übungen hinzu, oder schwierigere Varianten bereits abgeschlossener Pflichtübungen“.
