@@ -1,6 +1,6 @@
 // Neuer Lernweg zum Ausprobieren (#/neu, seit 16.12.2026). Schlichte Listen ohne Gartenbild: Der gezeichnete Garten
 // passt nicht zu den neuen Themen und wird später vielleicht neu gezeichnet (Daniel, 16.12.2026: „Beachte diesen nicht“).
-// Alles ist offen, damit Daniel jede Station prüfen kann. Für die Sänger gilt weiter der Garten unter #/weg.
+// Alles ist offen, damit Daniel jede Station prüfen kann. Der bisherige Weg mit dem Garten steht weiter unter #/weg.
 import { h, icon, seitenKopf } from '../ui.js';
 import { zustand, planStand } from '../speicher.js';
 import { PLAN, TEILE, planThema, pflichtStationen, freieZu, HILFE_AB } from '../lernplan/plan.js';

@@ -155,7 +155,7 @@ export default {
       was: 'Du hörst zwei Töne und vergleichst sie.',
       wissen: [
         (k) => ({
-          text: 'Töne klingen **hoch** oder **tief**. Hohe Töne klingen hell wie ein Vogel, tiefe dunkel wie ein Bär.',
+          text: 'Töne klingen **hoch** oder **tief**. Hör dir beides einmal an.',
           hoeren: [
             { text: 'Ein hoher Ton', klang: tonfolge([midi(STIMMEN[k.stimme].bereich[1])], { dauern: 2 }) },
             { text: 'Ein tiefer Ton', klang: tonfolge([midi(STIMMEN[k.stimme].bereich[0])], { dauern: 2 }) },

@@ -1,5 +1,5 @@
 // Neuer Lernweg: 14 Themen, 47 Pflichtstationen, 92 freiwillige (Daniel, 16.12.2026, ENTSCHEIDUNGEN.md; Inhalt in
-// THEMEN-NEU.md). Noch nicht der Weg der Sänger: zu finden nur unter #/neu. Der heutige Weg steht in js/lernweg.js.
+// THEMEN-NEU.md). Ersetzt den bisherigen Weg noch nicht: zu finden nur unter #/neu. Der heutige Weg steht in js/lernweg.js.
 // Station: { id, titel, was, wissen: [Karten], neu(k, um), tippen?, reihe?, aufgaben?, frei: [freiwillige Stationen] }
 //   was     ein Satz, was man tut; wissen: Erklärung vor der ersten Runde, eine Karte je Gedanke (js/lernplan/runde.js)
 //   neu     liefert eine Aufgabe als Daten (js/lernplan/arten.js). um: { hilfe, nr, anzahl, runde }

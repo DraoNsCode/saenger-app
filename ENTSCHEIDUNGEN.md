@@ -548,5 +548,11 @@ Antwort auf Claudes Vorschlag, die neuen Themen neben dem heutigen Lernweg unter
 
 - „Ja, baue jetzt alle Themen. Dabei wird es Konflikte mit dem gezeichneten Garten geben. Beachte diesen nicht, evtl. zeichnen wir ihn nachher neu. Konzentriere dich ganz auf eine ideale Umsetzung der Übungen.“
 - Damit ist „Setze noch nichts um“ (oben, Auftrag für die zweite Runde) abgelöst.
-- **Noch nicht entschieden:** wann die Sänger auf den neuen Lernweg wechseln, was dabei mit ihrem bisherigen Fortschritt geschieht und ob der Garten neu gezeichnet wird.
+- **Noch nicht entschieden:** wann der neue Lernweg den bisherigen ersetzt und ob der Garten neu gezeichnet wird. (Die Frage nach dem bisherigen Fortschritt der Sänger entfällt, siehe den nächsten Abschnitt.)
 - **Claudes Wahl beim Bauen** (Annahmen, keine Entscheidungen): schlichte Listen statt Gartenbild, in der Vorschau ist alles offen, der Fortschritt dort wird getrennt vom Garten gespeichert. Tipp-Übungen und Selbersingen haben 4 Aufgaben je Runde, alle anderen 8. Alle Melodien, Sätze und Liedtexte in den Übungen sind eigene, keine aus dem Chorbuch.
+
+### Erste Rückmeldung zum gebauten Lernweg (Daniel, 16.12.2026)
+
+- **Vergleich gestrichen:** Zur Erklärung „Hohe Töne klingen hell wie ein Vogel, tiefe dunkel wie ein Bär“ in „Höher, tiefer oder gleich?“: „Das mit dem Vogel und Bär ist Quatsch.“ Die Karte sagt jetzt nur noch „Hör dir beides einmal an“, mit den zwei Tönen darunter.
+- **Prüfung in der fertigen App:** „Ansonsten habe ich die Übungen ja schon alle durchgesehen. Ob die Umsetzung stimmt, kann ich in der fertigen App bewerten.“
+- **Noch keine Sänger in der App:** „Die App wird noch nicht von Sängern genutzt, nur ich habe Zugang. Deswegen kannst du immer direkt pushen.“ Auf Nutzer und ihren Fortschritt muss ein Umbau bis zur Einführung im Chor keine Rücksicht nehmen.
