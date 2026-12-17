@@ -100,26 +100,28 @@ class Gelaende:
             m = zeilen >= y0[None, :]
             wert = gy * C + np.minimum(hoehe, z[None, :]) * S
             t = tiefe[a:y1]; t[m] = np.broadcast_to(wert, t.shape)[m]
-        lo, hi = np.percentile(tiefe, [.2, 99.8])
-        return np.clip((tiefe - lo) / (hi - lo), 0, 1)
+        lo, hi = tiefe.min(), tiefe.max()             # nie ganz schwarz, sonst malt die KI dort Himmel
+        return .12 + .88 * np.clip((tiefe - lo) / (hi - lo), 0, 1)
 
 def rosen(leer=False):
     g = Gelaende(11)
-    weg = [(512, 1900), (512, 1790), (420, 1650), (280, 1500), (262, 1350), (400, 1200), (560, 1060)]
-    g.pfad(weg); g.pfad([(560, 760), (400, 640), (318, 500), (400, 350), (505, 240), (512, 100), (512, -40)])
-    g.platz(548, 905, 268); g.weg_senken()
-    beete = {"eins": [(585, 1655), (520, 1530), (560, 1400), (720, 1330), (900, 1350), (1060, 1330), (1070, 1690), (900, 1740), (720, 1735)],
-             "zwei": [(-40, 1010), (90, 960), (205, 1010), (236, 1120), (160, 1235), (40, 1290), (-40, 1270)],
-             "drei": [(560, 560), (545, 440), (660, 375), (820, 395), (1060, 350), (1060, 640), (930, 690), (760, 650), (640, 640)]}
+    g.pfad([(512, 1900), (512, 1800), (400, 1690), (318, 1540), (390, 1350), (560, 1200), (590, 1060), (480, 930), (400, 800), (430, 690)])
+    g.pfad([(520, 470), (560, 380), (520, 270), (512, 100), (512, -40)])
+    g.platz(455, 575, 222); g.weg_senken()
+    beete = {"eins": [(520, 1640), (505, 1520), (560, 1390), (700, 1340), (900, 1350), (1060, 1330), (1070, 1720), (900, 1765), (680, 1750)],
+             "zwei": [(-40, 1010), (110, 950), (270, 985), (340, 1100), (290, 1230), (130, 1290), (-40, 1280)],
+             "drei": [(740, 960), (690, 850), (720, 720), (860, 660), (1060, 640), (1060, 1010), (900, 1030)]}
     for i, (n, u) in enumerate(beete.items()): g.erde(u); g.rand(u, 30 + i)
     if not leer:
-        for x, y, r, h, sd in [(690, 1590, 120, 150, 1), (850, 1520, 150, 215, 2), (640, 1480, 80, 95, 3), (985, 1620, 110, 130, 4), (800, 1665, 70, 80, 5), (980, 1430, 90, 120, 6)]: g.busch(x, y, r, h, sd)
-        for x, y, r, h, sd in [(60, 1120, 130, 200, 7), (170, 1100, 70, 110, 8), (60, 1225, 70, 90, 9)]: g.busch(x, y, r, h, sd)
-        for x, y, r, h, sd in [(700, 560, 100, 290, 10), (905, 480, 78, 215, 11), (955, 600, 60, 130, 12), (620, 590, 45, 60, 13), (800, 620, 50, 70, 14)]: g.busch(x, y, r, h, sd)
-    gy = boden_y(905); d = np.hypot(g.xx - 548, g.yy - gy)                              # Brunnen
-    g.h = np.where(d < 122, np.where(d > 94, 46 + rausch(g.f, 30, 5) * 2, 22), g.h); g.h = np.where(d < 17, 92, g.h)
-    g.h = np.where((d < 46) & (d > 17), np.maximum(g.h, 0) + 0, g.h)
-    g.mauer(150); g.tuffs(230, 21)
+        for x, y, r, h, sd in [(650, 1630, 105, 130, 1), (820, 1540, 150, 215, 2), (625, 1480, 80, 95, 3), (975, 1660, 105, 130, 4), (800, 1700, 70, 80, 5), (960, 1440, 95, 130, 6)]: g.busch(x, y, r, h, sd)
+        for x, y, r, h, sd in [(70, 1140, 130, 205, 7), (215, 1110, 85, 125, 8), (110, 1235, 75, 85, 9)]: g.busch(x, y, r, h, sd)
+        for x, y, r, h, sd in [(800, 850, 92, 285, 10), (955, 790, 78, 205, 11), (930, 950, 55, 120, 12), (780, 960, 42, 50, 13)]: g.busch(x, y, r, h, sd)
+    gy = boden_y(575); d = np.hypot(g.xx - 455, g.yy - gy)                              # Brunnen
+    g.h = np.where(d < 112, np.where(d > 84, 46 + rausch(g.f, 30, 5) * 2, 22), g.h); g.h = np.where(d < 16, 92, g.h)
+    bx, by = 95, boden_y(560)                                                            # alte Steinbank links oben
+    bank = (np.abs(g.xx - bx) < 78) & (np.abs(g.yy - by) < 26); g.h = np.where(bank, 40, g.h)
+    g.mauer(150); g.tuffs(250, 21)
+    for x, y, r, h, sd in [(930, 400, 60, 70, 15), (840, 370, 40, 50, 16), (40, 330, 70, 110, 17)]: g.busch(x, y, r, h, sd)
     return g, beete
 
 def teich(leer=False):
@@ -136,6 +138,15 @@ def teich(leer=False):
         gy = boden_y(y); r = z.uniform(58, 72); w = np.arctan2(g.yy - gy, g.xx - x)
         d = np.hypot(g.xx - x - z.normal() * 8, (g.yy - gy) / .8) * (1 + .07 * np.sin(3 * w + z.uniform(0, 6)) + .05 * np.sin(5 * w + z.uniform(0, 6)))
         g.h = np.where(d < r, 2 + rausch(g.f, 30, 4) * 2, g.h)
+    if not leer:                                                                         # Seerosen: flache Blätter, einzelne Blüten
+        for (cx, cy, rx, ry), n, sd in [((840, 1370, 190, 190), 46, 1), ((170, 930, 190, 150), 34, 2), ((900, 610, 130, 160), 26, 3)]:
+            zz = np.random.default_rng(sd); lage = []
+            for _ in range(n * 30):
+                w = zz.uniform(0, 2 * math.pi); q = math.sqrt(zz.uniform(0, 1)); x = cx + rx * q * math.cos(w); y = cy + ry * q * math.sin(w); r = zz.uniform(17, 36)
+                if len(lage) < n and all(math.hypot(x - a, (y - b) / S) > (r + c) * .8 for a, b, c in lage): lage.append((x, y, r))
+            for x, y, r in lage:
+                d = np.hypot(g.xx - x, g.yy - boden_y(y)); g.h = np.where(d < r, -18, g.h)
+            for x, y, r in lage[::4]: g.kugel(x, boden_y(y), 20, 16)
     beete = {"eins": [(520, 1330), (700, 1200), (1040, 1180), (1060, 1560), (760, 1590), (560, 1500)],
              "zwei": [(-40, 860), (120, 780), (330, 820), (400, 960), (260, 1090), (-40, 1120)],
              "drei": [(780, 560), (900, 430), (1060, 440), (1060, 800), (880, 790)]}
