@@ -1,4 +1,4 @@
-// Der Lernweg: 14 Themen, 47 Pflichtstationen, 92 freiwillige (Daniel, 16.12.2026, ENTSCHEIDUNGEN.md; Inhalt in
+// Der Lernweg: 14 Themen, 48 Pflichtstationen, 93 freiwillige (Daniel, 16. und 17.12.2026, ENTSCHEIDUNGEN.md; Inhalt in
 // THEMEN-NEU.md). Seit 17.12.2026 der Weg der App (Daniel: „Baue den neuen Lernweg ein.“), er ersetzt die elf Etappen.
 // Der Weg führt durch die Pflichtstationen und je Thema einen gemischten Abschluss, freiwillige liegen daneben.
 // Station: { id, titel, was, wissen: [Karten], neu(k, um), tippen?, reihe?, aufgaben?, frei: [freiwillige Stationen] }

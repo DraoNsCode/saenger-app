@@ -6,7 +6,7 @@ Frühere Fassungen stehen in der Git-Geschichte: die erste (11 Themen nach dem A
 
 ## Überblick
 
-14 Themen mit 47 Pflichtstationen und 92 freiwilligen, dazu je Thema der gemischte Abschluss. Heute sind es 11 Themen mit 38 Pflichtstationen und 50 freiwilligen.
+14 Themen mit 48 Pflichtstationen und 93 freiwilligen, dazu je Thema der gemischte Abschluss. Am 17.12.2026 kamen auf Daniels Wunsch zwei Übungen zu italienischen Wörtern dazu (Thema 4), bestätigt waren vorher 47 und 92. Der frühere Weg hatte 11 Themen mit 38 Pflichtstationen und 50 freiwilligen. Alle Übungen auf einen Blick, immer passend zur App: `geruest/uebungsliste.html`.
 
 - **Das Notenblatt verstehen:** 1 Hoch und tief · 2 Der Schlag · 3 Der Takt · 4 Das Chorblatt · 5 Notennamen. Danach kannst du deine Stimme mitlesen, ihre Noten benennen und im Schlag bleiben.
 - **Töne und Rhythmen:** 6 Achtel · 7 Grundton und Ziffern · 8 Punkt und Bogen · 9 Halbton, Kreuz und Be · 10 Sprünge. Danach hast du Tonleiter, Sprünge und die häufigsten Rhythmen im Ohr.
@@ -24,10 +24,10 @@ Frühere Fassungen stehen in der Git-Geschichte: die erste (11 Themen nach dem A
 
 - **Pflicht** ist eine Übung, wenn spätere Themen sie voraussetzen oder wenn fast jeder sie in den meisten Liedern braucht. Sie muss ohne Singen und ohne Mikrofon prüfbar und für Anfänger zu schaffen sein. Keine zwei Pflichtstationen üben dasselbe.
 - **Freiwillig** sind schwerere Fassungen derselben Übung, eigene Übungen mit höherem Anspruch und jedes Selbersingen (6 Stationen).
-- **Beete im Garten:** Jede Pflichtstation ist ein Beet. Nach der Pflicht ist es jung, nach allen freiwilligen Stationen in voller Blüte. Deshalb hat jede Pflichtstation mindestens eine freiwillige.
+- **Beete im Garten:** Jede Pflichtstation ist ein Beet. Nach der Pflicht blüht es. Jede freiwillige Station bringt ein kleines Bild dazu, etwa einen Vogel (Daniel, 17.12.2026). Vorher war geplant, dass das Beet durch Freiwilliges voller wird. Jede Pflichtstation hat mindestens eine freiwillige.
 - **Spätblüher:** 5 freiwillige Stationen erscheinen erst mit einem späteren Thema und führen in ein früheres Beet zurück.
 - **Hilfe:** Wer eine Pflichtstation zweimal nicht schafft, bekommt dieselbe Station mit weniger Antworten und einem Tipp angeboten. Auch damit ist die Pflicht geschafft.
-- **Garten:** Er hat heute 11 gemalte Bereiche mit 38 Beeten. Für den neuen Plan kommen drei Bereiche dazu, und die Zahl der Beete je Bereich ändert sich.
+- **Garten:** Er wird für die 14 Themen neu geplant und gezeichnet (GARTEN-PLAN.md).
 
 ## Das Notenblatt verstehen
 
@@ -71,7 +71,7 @@ Das wird erklärt:
 
 Stationen:
 
-- **Im Schlag bleiben** (Pflicht, Tippen). Du tippst bei jedem Schlag einmal. Mittendrin wird die Musik kurz still, und du tippst einfach weiter. *Wozu:* Der innere Schlag ist die Grundlage für jeden Rhythmus. Die stille Stelle zeigt, ob man ihn wirklich hat.
+- **Im Schlag bleiben** (Pflicht, Tippen). Du tippst bei jedem Schlag einmal. Mittendrin wird die Musik kurz still, und du tippst einfach weiter. Jede der vier Aufgaben hat ein anderes Tempo (Daniel, 17.12.2026). *Wozu:* Der innere Schlag ist die Grundlage für jeden Rhythmus. Die stille Stelle zeigt, ob man ihn wirklich hat.
   - Acht Schläge Stille: Die Musik bleibt doppelt so lange weg.
   - Langsam: Im langsamen Tempo ist es schwerer, gleichmäßig zu bleiben.
 - **Wie lang ist die Note?** (Pflicht, Sehen und hören). Ein Ton erklingt, dazu leise Schläge. Du wählst das passende Notenzeichen. Umgekehrt siehst du ein Zeichen und sagst, wie viele Schläge es dauert. Pausen gehören dazu. *Wozu:* Man lernt das Zeichen zusammen mit der Dauer, nicht als Vokabel.
@@ -113,7 +113,7 @@ Stationen:
 
 ### 4 Das Chorblatt
 
-Du findest deine Stimme auf jeder Seite, weißt, wie es weitergeht, und kennst die häufigsten Zeichen.
+Du findest deine Stimme auf jeder Seite, weißt, wo du weitersingst, und kennst die häufigsten Zeichen und italienischen Wörter.
 
 Das wird erklärt:
 
@@ -125,6 +125,7 @@ Das wird erklärt:
 - Die Gabel, die sich öffnet, heißt lauter werden. Die sich schließt, leiser werden. Statt der Gabel steht manchmal cresc. für lauter und dim. für leiser.
 - Ein kleiner Bogen mit Punkt über der Note heißt Fermate: aushalten, bis der Dirigent abwinkt. rit. heißt langsamer werden, a tempo wieder im alten Tempo.
 - Ein Komma über der Zeile heißt: hier atmen.
+- Über dem Anfang eines Liedes steht oft ein italienisches Wort. Von langsam nach schnell: Largo, Adagio, Andante, Moderato, Allegro, Presto.
 
 Stationen:
 
@@ -137,6 +138,8 @@ Stationen:
 - **Was bedeutet das Zeichen?** (Pflicht, Sehen). Du siehst ein Zeichen in einer kurzen Melodie und wählst, was du tust. *Wozu:* Grundwissen, das man in jedem Lied braucht.
   - Welches Zeichen hörst du?: Ein Ton wird mehrmals gespielt und verändert sich dabei. Du wählst das Zeichen, das dazu passt.
   - Seltenere Zeichen: Punkt, Strich und Akzent über der Note, mit eigener Erklärung.
+- **Andante oder Allegro?** (Pflicht, Sehen und hören; 17.12.2026). Italienische Wörter für das Tempo: Du liest sie über den Noten, hörst ein Stück und wählst das passende Wort oder vergleichst drei Wörter. *Wozu:* Das Wort steht über sehr vielen Liedern.
+  - Dolce oder maestoso?: Italienische Wörter dafür, wie es klingen soll, mit eigener Erklärung. Du hörst auch dieselbe Melodie in zwei Fassungen.
 
 ### 5 Notennamen
 

@@ -1,6 +1,7 @@
 // Thema 4: Das Chorblatt
 import { STIMMEN, midi, zufall, waehle, mische, B, notenbild, satzbild, schluesselVon } from './gemeinsam.js';
 import { abcTon } from '../../musik.js';
+import { TEMPO_WOERTER } from './italienisch.js';
 
 export const ROLLEN = ['S', 'A', 'T', 'B'];
 export const WO = {
@@ -284,7 +285,7 @@ export default {
   id: 'chorblatt',
   teil: 'A',
   titel: 'Das Chorblatt',
-  ziel: 'Du findest deine Stimme auf jeder Seite, weißt, wie es weitergeht, und kennst die häufigsten Zeichen.',
+  ziel: 'Du findest deine Stimme auf jeder Seite, weißt, wo du weitersingst, und kennst die häufigsten Zeichen und italienischen Wörter.',
   stationen: [
     {
       id: 'chor-mitlesen',
@@ -442,5 +443,6 @@ export default {
         },
       ],
     },
+    TEMPO_WOERTER,
   ],
 };

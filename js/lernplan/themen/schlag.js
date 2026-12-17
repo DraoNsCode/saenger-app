@@ -1,5 +1,5 @@
 // Thema 2: Der Schlag. Taktstriche und Taktangabe kommen erst in Thema 3, deshalb stehen die Rhythmen hier ohne.
-import { midi, zufall, waehle, mische, B, rhythmusbild, rhythmusKlang, rhythmusWahl, klopfAufgabe, klopfTon, gesamt, schlaege, gross } from './gemeinsam.js';
+import { midi, zufall, waehle, mische, B, rhythmusbild, rhythmusKlang, rhythmusWahl, klopfAufgabe, klopfTon, gesamt, schlaege, gross, reihum } from './gemeinsam.js';
 
 const { r } = B;
 
@@ -25,6 +25,9 @@ function schlagMusik(k, { vorher = 4, still = 4, nachher = 4, tempo }) {
     still: [vorher, vorher + still],
   };
 }
+// Jede der vier Aufgaben einer Runde hat ein anderes Tempo (Daniel, 17.12.2026). Die Zahlen hat Claude gewählt: Von einem
+// zum nächsten sind es 10 bis 20 Prozent. Mit Hilfe liegen sie näher beieinander, ohne ganz langsam und ganz schnell.
+const TEMPI = { normal: [68, 80, 94, 112], hilfe: [72, 80, 90, 102], langsam: [46, 52, 58, 64] };
 function imSchlag(k, um, maß) {
   const m = schlagMusik(k, maß);
   return {
@@ -192,7 +195,7 @@ export default {
     {
       id: 'im-schlag',
       titel: 'Im Schlag bleiben',
-      was: 'Du tippst bei jedem Schlag. Kurz wird es still, und du tippst weiter.',
+      was: 'Du tippst bei jedem Schlag mit. Kurz wird es still, und du tippst weiter. Jede Aufgabe hat ein anderes Tempo.',
       tippen: true,
       wissen: [
         (k) => ({
@@ -204,10 +207,10 @@ export default {
           hoeren: [{ text: 'So klingt das Einzählen', klang: { spuren: [], tempo: 84, ein: 4, takt: 4 } }],
         },
       ],
-      neu: (k, um) => imSchlag(k, um, { tempo: um.hilfe ? 76 : waehle([76, 82, 88, 94]) }),
+      neu: (k, um) => imSchlag(k, um, { tempo: reihum(um, um.hilfe ? TEMPI.hilfe : TEMPI.normal) }),
       frei: [
-        { id: 'acht-still', titel: 'Acht Schläge Stille', was: 'Die Musik bleibt doppelt so lange weg.', tippen: true, neu: (k, um) => imSchlag(k, um, { still: 8, tempo: waehle([80, 86, 92]) }) },
-        { id: 'schlag-langsam', titel: 'Langsam', was: 'Im langsamen Tempo ist es schwerer, gleichmäßig zu bleiben.', tippen: true, neu: (k, um) => imSchlag(k, um, { tempo: waehle([52, 56, 60]) }) },
+        { id: 'acht-still', titel: 'Acht Schläge Stille', was: 'Die Musik bleibt doppelt so lange weg.', tippen: true, neu: (k, um) => imSchlag(k, um, { still: 8, tempo: reihum(um, TEMPI.normal) }) },
+        { id: 'schlag-langsam', titel: 'Langsam', was: 'Im langsamen Tempo ist es schwerer, gleichmäßig zu bleiben.', tippen: true, neu: (k, um) => imSchlag(k, um, { tempo: reihum(um, TEMPI.langsam) }) },
       ],
     },
     {

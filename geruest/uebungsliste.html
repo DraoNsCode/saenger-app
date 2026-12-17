@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Alle Übungen</title>
+<style>
+/* Liste aller Übungen (Daniel, 17.12.2026). Liest js/lernplan/plan.js und stimmt deshalb immer mit der App überein. Nicht Teil der App. */
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('../fonts/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('../fonts/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+@font-face { font-family: 'Ziffern'; src: url('../fonts/figtree-latin-400-normal.woff2') format('woff2'); font-weight: 400; unicode-range: U+0030-0039; }
+@font-face { font-family: 'Ziffern'; src: url('../fonts/figtree-latin-700-normal.woff2') format('woff2'); font-weight: 700; unicode-range: U+0030-0039; }
+@font-face { font-family: 'EB Garamond'; src: url('../fonts/eb-garamond-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
+:root { --papier: #eef0e5; --blatt: #fbfbf5; --tinte: #262b1e; --tinte-2: #545c45; --linie: #d6dbc6; --moos: #3f5a2a; --gold: #8a6416; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 12px; }
+body { margin: 0; background: var(--papier); color: var(--tinte); font: 17px/1.45 'Ziffern', 'Atkinson Hyperlegible', system-ui, sans-serif; }
+main { max-width: 780px; margin: 0 auto; padding: 20px 16px 60px; }
+h1, h2 { font-family: 'EB Garamond', Georgia, serif; font-weight: 500; line-height: 1.15; margin: 0; }
+h1 { font-size: 36px; }
+h2 { font-size: 27px; }
+h3 { font-size: 17px; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+a:focus-visible, label:focus-within { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+.satz { color: var(--tinte-2); margin-top: 8px; max-width: 62ch; }
+.spalte { color: var(--tinte-2); font-size: 15px; text-align: right; margin-top: 10px; }
+.inhalt { columns: 2 260px; column-gap: 28px; margin: 0; padding: 0; list-style: none; }
+.inhalt a { display: flex; justify-content: space-between; gap: 10px; min-height: 40px; align-items: center; border-bottom: 1px solid var(--linie); text-decoration: none; break-inside: avoid; }
+.inhalt a:hover { text-decoration: underline; }
+.inhalt span { color: var(--tinte-2); font-size: 15px; white-space: nowrap; }
+.schalter { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 12px; }
+.schalter input { width: 22px; height: 22px; accent-color: var(--moos); }
+section { margin-top: 40px; }
+.ziel { color: var(--tinte-2); margin-top: 4px; }
+.stationen { margin: 12px 0 0; padding: 0; list-style: none; background: var(--blatt); border: 1px solid var(--linie); border-radius: 14px; }
+.stationen > li { padding: 12px 16px 14px; break-inside: avoid; }
+.stationen > li + li { border-top: 1px solid var(--linie); }
+.titel { font-weight: 700; }
+.art { color: var(--moos); font-size: 14px; font-weight: 700; }
+.frei { margin: 10px 0 0; padding: 0 0 0 14px; list-style: none; border-left: 3px solid var(--linie); display: grid; gap: 8px; }
+.frei .titel { font-weight: 400; }
+.was { color: var(--tinte-2); font-size: 16px; }
+.frei .art { color: var(--tinte-2); }
+.nur-pflicht .frei { display: none; }
+.fehler { color: #a3472f; }
+@media print { body { background: #fff; font-size: 11pt; } .schalter, .inhalt, .app { display: none; } section { margin-top: 16pt; } .stationen { border: 0; } a { text-decoration: none; } }
+</style>
+</head>
+<body>
+<main id="seite">
+<h1>Alle Übungen</h1>
+<p class="satz" id="zahlen">Lädt …</p>
+<p class="satz app">Ein Tipp auf eine Übung öffnet sie in der App. Dafür muss dort unter „Ich“, Einstellungen, der Schalter „Alle Stationen öffnen“ an sein.</p>
+<label class="schalter"><input type="checkbox" id="nur"> Nur die Pflichtübungen zeigen</label>
+<p class="spalte app">Pflicht + freiwillig</p>
+<ol class="inhalt" id="inhalt"></ol>
+</main>
+<script type="module">
+const seite = document.getElementById('seite');
+const zahlen = document.getElementById('zahlen');
+const el = (art, klasse, ...kinder) => {
+  const e = document.createElement(art);
+  if (klasse) e.className = klasse;
+  e.append(...kinder);
+  return e;
+};
+const uebung = (s) => {
+  const a = el('a', 'titel', s.titel);
+  a.href = `../#/station/${s.id}`;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  return a;
+};
+try {
+  const { THEMEN, pflichtStationen, freieZu, thema } = await import('../js/lernplan/plan.js');
+  const pflicht = THEMEN.flatMap(pflichtStationen);
+  const frei = pflicht.flatMap(freieZu);
+  zahlen.textContent = `${THEMEN.length} Themen mit ${pflicht.length} Pflichtübungen und ${frei.length} freiwilligen. Dazu endet jedes Thema mit der Pflichtübung „Alles gemischt“.`;
+  THEMEN.forEach((t, i) => {
+    const p = pflichtStationen(t);
+    const f = p.flatMap(freieZu);
+    const link = el('a', '', `${i + 1}. ${t.titel}`, el('span', '', `${p.length} + ${f.length}`));
+    link.href = `#${t.id}`;
+    link.lastChild.title = `${p.length} Pflichtübungen, ${f.length} freiwillige`;
+    document.getElementById('inhalt').append(el('li', '', link));
+    const liste = el('ol', 'stationen');
+    p.forEach((s) => {
+      const li = el('li', '', el('p', 'art', 'Pflicht'), uebung(s), el('p', 'was', s.was));
+      const g = el('ul', 'frei', el('li', 'art', 'Freiwillig'));
+      freieZu(s).forEach((x) => {
+        const ab = x.ab ? ` Erscheint erst ab Thema ${THEMEN.indexOf(thema(x.ab)) + 1}.` : '';
+        g.append(el('li', '', uebung(x), el('p', 'was', x.was + ab)));
+      });
+      li.append(g);
+      liste.append(li);
+    });
+    const gemischt = t.stationen.find((s) => s.mischung);
+    liste.append(el('li', '', el('p', 'art', 'Pflicht'), uebung(gemischt), el('p', 'was', gemischt.was)));
+    const abschnitt = el('section', '', el('h2', '', `${i + 1}. ${t.titel}`), el('p', 'ziel', t.ziel), liste);
+    abschnitt.id = t.id;
+    seite.append(abschnitt);
+  });
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+} catch (e) {
+  zahlen.textContent = 'Die Liste konnte nicht geladen werden. Bitte die Seite neu laden.';
+  zahlen.classList.add('fehler');
+  console.error(e);
+}
+document.getElementById('nur').addEventListener('change', (e) => seite.classList.toggle('nur-pflicht', e.target.checked));
+</script>
+</body>
+</html>

@@ -41,7 +41,7 @@ test('Die Stationen öffnen sich nacheinander, freiwillige mit ihrer Pflichtstat
   }
   assert.equal(naechsteStation(), null);
   for (const s of alleStationen()) assert.ok(stationOffen(s.id) && stationSichtbar(s.id), s.id);
-  assert.deepEqual(wegFortschritt(), { geschafft: 61, gesamt: 61 });
+  assert.deepEqual(wegFortschritt(), { geschafft: 62, gesamt: 62 });
 });
 
 test('Ein Thema ist geschafft mit Pflichtstationen und Abschluss, freiwillige braucht es nicht', () => {

@@ -14,6 +14,7 @@ const { THEMEN, alleStationen, thema, pflichtStationen, freieZu, aufgabenZahl, d
 const { aufgabenPlan, aufgabenGeber, wissenKarten } = await import('../js/lernplan/runde.js');
 const { toene, raster, taktLaenge, dauer, alteration } = await import('../js/lernplan/zeile.js');
 const { schlagUrteil, klopfUrteil, einsatzUrteil, halteUrteil } = await import('../js/lernplan/klopfen.js');
+const { TEMPO, CHARAKTER } = await import('../js/lernplan/themen/italienisch.js');
 const { STIMMEN } = await import('../js/musik.js');
 
 const ROLLEN = ['S', 'A', 'T', 'B'];
@@ -25,11 +26,11 @@ const BEIDE_SCHLUESSEL = new Set(['anderer-schluessel', 'ganzes-system']);
 
 // ---------- Aufbau ----------
 
-test('14 Themen, 47 Pflichtstationen, 92 freiwillige', () => {
+test('14 Themen, 48 Pflichtstationen, 93 freiwillige', () => {
   assert.equal(THEMEN.length, 14);
   const alle = alleStationen().filter((s) => !s.mischung);
-  assert.equal(alle.filter((s) => !s.freiwillig).length, 47);
-  assert.equal(alle.filter((s) => s.freiwillig).length, 92);
+  assert.equal(alle.filter((s) => !s.freiwillig).length, 48);
+  assert.equal(alle.filter((s) => s.freiwillig).length, 93);
 });
 
 test('Jede Station hat eigene Kennung, Titel und Beschreibung, jede Pflichtstation mindestens eine freiwillige', () => {
@@ -52,7 +53,7 @@ test('Der Weg führt durch alle Pflichtstationen und Abschlüsse', () => {
   let s = THEMEN[0].stationen[0];
   const weg = [s.id];
   while ((s = danach(s))) weg.push(s.id);
-  assert.equal(weg.length, 47 + 14);
+  assert.equal(weg.length, 48 + 14);
 });
 
 // ---------- Gewürfelte Aufgaben ----------
@@ -261,6 +262,38 @@ test('Im Schlag bleiben: gleichmäßig zählt, auch etwas daneben; schneller wer
   assert.ok(!schlagUrteil(gleich(1).slice(0, 4), opt).richtig);
   assert.ok(!schlagUrteil([], opt).richtig);
   assert.ok(schlagUrteil(gleich(1).slice(0, 8), { s, anzahl: 8, still: null }).richtig);
+});
+
+test('„Im Schlag bleiben“: in einer Runde jedes Mal ein anderes Tempo (Daniel, 17.12.2026)', () => {
+  for (const id of ['im-schlag', 'acht-still', 'schlag-langsam'])
+    for (const hilfe of [false, true]) {
+      const s = alleStationen().find((x) => x.id === id);
+      const gib = aufgabenGeber(aufgabenPlan(s), { stimme: 'A' }, hilfe);
+      const tempi = aufgabenPlan(s).map((x) => gib(x).klang.tempo).sort((a, b) => a - b);
+      assert.equal(tempi.length, 4);
+      for (let i = 1; i < 4; i++) assert.ok(tempi[i] / tempi[i - 1] >= 1.1, `${id}: ${tempi}`);
+    }
+});
+
+test('Italienische Wörter: Die richtige Antwort ist eindeutig', () => {
+  const tempo = alleStationen().find((x) => x.id === 'tempo-woerter');
+  const wort = new Map(TEMPO.map((t, i) => [t.wort, i]));
+  for (let i = 1; i < TEMPO.length; i++) assert.ok(TEMPO[i].tempo / TEMPO[i - 1].tempo >= 1.2);
+  for (let r = 0; r < 40; r++) {
+    const plan = aufgabenPlan(tempo);
+    const gib = aufgabenGeber(plan, { stimme: 'T' }, false);
+    for (const x of plan) {
+      const a = gib(x);
+      // Beim Hören und Lesen liegt keine falsche Antwort direkt neben der richtigen
+      if (a.klang || a.bild) for (const o of a.optionen) assert.ok(o.wert === a.loesung || Math.abs(wort.get(o.wert) - wort.get(a.loesung)) >= 2, `${a.loesung}: ${o.wert}`);
+      if (a.klang) assert.equal(a.klang.tempo, TEMPO[wort.get(a.loesung)].tempo);
+    }
+  }
+  for (const c of CHARAKTER) {
+    for (const n of [...c.nah, ...(c.anders || [])]) assert.ok(CHARAKTER.some((x) => x.wort === n), n);
+    for (const n of c.nah) assert.ok(CHARAKTER.find((x) => x.wort === n).nah.includes(c.wort), `${c.wort} und ${n}`);
+    if (c.klang) assert.ok(c.anders.length && c.anders.every((n) => CHARAKTER.find((x) => x.wort === n).klang && !c.nah.includes(n)), c.wort);
+  }
 });
 
 test('Klopfen, Einsatz und Halten', () => {

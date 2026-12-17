@@ -6,6 +6,12 @@ import * as B from '../bauen.js';
 export { STIMMEN, midi, notenname, zufall, waehle, mische, gewichtet, B, lies, toene, raster, gesamt, taktLaenge, schlagLaenge, auftaktVersatz };
 
 export const schluesselVon = (k) => STIMMEN[k.stimme].schluessel;
+// In einer Runde jedes Mal ein anderer Wert der Liste, in gewürfelter Reihenfolge
+export function reihum(um, liste) {
+  const rest = (um.runde.reihum ??= []);
+  if (!rest.length) rest.push(...mische(liste));
+  return rest.pop();
+}
 export const ORDNUNG = ['erste', 'zweite', 'dritte', 'vierte', 'fünfte', 'sechste', 'siebte', 'achte', 'neunte', 'zehnte', 'elfte', 'zwölfte'];
 export const schlaege = (n) => (n === 1 ? 'einen Schlag' : `${{ 2: 'zwei', 3: 'drei', 4: 'vier' }[n] || n} Schläge`);
 
