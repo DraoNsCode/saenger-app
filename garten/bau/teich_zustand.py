@@ -20,8 +20,9 @@ def legen(i, datei, x, fuss, breite, spiegeln=0):
     t = cv2.imread(datei, cv2.IMREAD_UNCHANGED); t = t[:, ::-1] if spiegeln else t
     h = round(t.shape[0] * breite / t.shape[1]); t = cv2.resize(t, (breite, h), interpolation=cv2.INTER_AREA).astype(np.float32)
     y = fuss - h; x0, x1 = max(0, x), min(B, x + breite); t = t[:, x0 - x:x1 - x]; a = t[..., 3:] / 255
-    z = cv2.GaussianBlur(np.roll(t[..., 3], (6, 5), (0, 1)), (0, 0), 5)[..., None] / 255 * .4                    # weicher Schatten im Wasser
-    i[y:fuss, x0:x1] = i[y:fuss, x0:x1] * (1 - z) + np.array([58, 44, 26]) * z
+    z = np.zeros((H, B), np.float32); z[y:fuss, x0:x1] = t[..., 3]                                         # weicher Schatten im Wasser
+    z = cv2.GaussianBlur(np.roll(z, (6, 5), (0, 1)), (0, 0), 5)[..., None] / 255 * .4
+    i[:] = (i * (1 - z) + np.array([58, 44, 26]) * z).astype(np.uint8)
     t[..., :3] = t[..., :3] * .84 + cv2.GaussianBlur(i, (0, 0), 40)[y:fuss, x0:x1] * .16      # etwas Licht der Umgebung
     i[y:fuss, x0:x1] = i[y:fuss, x0:x1] * (1 - a) + t[..., :3] * a
     m = np.zeros((H, B), np.float32); m[y:fuss, x0:x1] = a[..., 0]
