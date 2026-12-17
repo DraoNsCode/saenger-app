@@ -566,7 +566,9 @@ Antwort auf Claudes Vorschlag, die neuen Themen neben dem heutigen Lernweg unter
   - **Was störte:** „es waren viele kleine Details, unter denen gefühlt die durch Übungen erarbeiteten Module untergingen und sehr viel grüne Farbe, sodass beim Durchscrollen kaum ein Bereich hervorsticht.“
   - **Vorgehen:** „Die technische Herangehensweise beim Zeichnen war bisher teilsweise kostspielig und fehleranfällig. Bewerte selbst bisherige Herangehensweisen und stelle eine effektive Vorgehensweise auf, bevor du anfängst.“ Als Beispiele nannte er ein von Claude berechnetes Netz, das auf Hugging Face gefüllt wird, oder erst nur die Untergründe und dann Beete und Pflanzen in verschiedenen Zuständen getrennt, modular aufgesetzt.
   - **Auftrag:** „Das alles sollst du selbst bewerten und eigenständig umsetzen. Wenn du fertig geplant hast, gib mir drei Varianten von einer Ebene fertig generiert. Mit Vor und Nachteilen aus deiner Sicht.“
-- **Stand:** Plan und drei Varianten des Rosengartens liegen als Vorschlag vor (GARTEN-PLAN.md, `geruest/garten-varianten.html`). Daniels Wahl steht aus.
+- **Aufbau der Bereiche (Daniel, 17.12.2026, nach dem Ansehen von `geruest/garten-varianten.html`):** „Du kannst mischen wie empfohlen.“ Also einzelne Beete am Weg als Grundform (A), breite Bänder für Felder und Terrassen (C), zusammenhängende Anlagen für wenige besondere Bereiche (B).
+- **Drei Varianten waren als Zeichenstile gemeint:** „Ich meinte mit drei Varianten drei Zeichenstile von dem selben, und zwar in finaler Qualität“. Das steht noch aus.
+- **Erst die Liste, dann zeichnen:** „Hast du schon eine Liste aller Bereiche, und was sich per Pflicht und optional in dem Garten ändert? Wir müssen das festlegen, bevor wir zeichnen.“ Vorschlag dazu: GARTEN-PLAN.md, „Was wann wächst“. Daniels Bewertung steht aus.
 - **Claudes Wahl beim Einbau** (Annahmen, keine Entscheidungen):
   - Bis der neue Garten gezeichnet ist, zeigt der erste Reiter den Weg als Liste und heißt „Lernweg“.
   - Die Stationen öffnen sich nacheinander wie bisher, freiwillige mit ihrer Pflichtstation, Spätblüher mit ihrem Thema.
