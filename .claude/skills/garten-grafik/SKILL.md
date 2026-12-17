@@ -7,7 +7,18 @@ description: Stand, Werkzeuge und Erfahrungen für die Grafik des Klostergartens
 
 **Neu geplant (17.12.2026):** Daniel lässt den Garten für die 14 Themen neu planen und zeichnen (ENTSCHEIDUNGEN.md, „Neuer Lernweg eingebaut, Garten neu planen und zeichnen“). Plan und Vorgehen: GARTEN-PLAN.md. Stil und Perspektive des Gartens aus dem Lageplan passen; es störten viele kleine Details, in denen die erarbeiteten Beete untergehen, und zu viel Grün. Alles Weitere auf dieser Seite ist Erfahrung aus den früheren Anläufen.
 
-**Bewährtes Vorgehen (17.12.2026, Rosengarten, Vorschlag von Claude):** Werkzeuge in `garten/bau/`, Eingaben in `garten/bau/eingaben.json`.
+**Aktueller Weg (17.12.2026, zuerst lesen, Vorschlag von Claude):** Ein gemaltes Bild je Bereich, als Ebene nur das, was durch Üben dazukommt. Zeichenstil ist das Bilderbuch, Maßstab für die Malerei ist `garten/bau/blatt/massstab-teich.webp` (beides Daniel, ENTSCHEIDUNGEN.md). Ablauf und Bewertung der früheren Wege: GARTEN-PLAN.md, Abschnitte 2 und 3.
+
+- **Space und Modell:** `RioShiina/ImageGen`, Werkzeug `ImageGen_run`, Modell „Tongyi-MAI/Z Image Turbo“, 1024 x 1856. Ergebnis mit `ImageGen_get_task_status` abholen. Nach einem Absturz des Space erst einen Auftrag schicken, dann den Rest.
+- **Anlage:** `txt2img` mit Tiefenbild aus `garten/bau/vorgabe.py` (ControlNet Depth 0,8 bis 0,95, wahlweise HED 0,2). Nur mit Worten, ohne Vorgabe, wird vorn alles riesig und hinten klein.
+- **Flecken kommen von der strengen Vorgabe**, nicht vom Modell oder vom Text. Das Ergebnis der Anlage nie als fertiges Bild nehmen.
+- **Frei malen:** `img2img` ohne ControlNet über die geglättete Grundlage, Stärke 0,6 bis 0,7, Seed 42, ein Bild je Auftrag (das zweite eines Stapels wurde immer flach). Ab 0,8 geht die Anlage verloren.
+- **Ein gutes Bild nicht noch einmal ganz übermalen:** Beim zweiten Mal werden die Steine wieder fleckig. Nur die geänderten Stellen übernehmen (`teich_zustand.py ebenen`).
+- **Kleines grob hineinsetzen, dann leicht übermalen** (0,5): Ringe, Schatten und Licht malt die KI dazu. Tiere unter etwa 150 Pixeln Breite verformt sie (Frösche bekamen Schnäbel, einer verschwand). Dann den Ausschnitt auf 1024 vergrößern und mit 0,38 übermalen.
+- **Textanfang, der trägt:** „Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified rounded shapes, no outlines, soft morning light from the upper left. Seen from high above at a steep angle like a bird, looking down onto one old monastery …; … fill the whole picture edge to edge, no sky, no horizon.“ Am Ende „Natural, irregular, asymmetric, no people, no animals, no text.“
+- **Immer neben dem Maßstabsbild prüfen**, in 390 Punkten Breite und einmal ohne Farbe.
+
+**Baustein-Weg (17.12.2026, verworfen, weil die Bilder zusammengesetzt wirkten; Daniel: „ergibt nicht ein rundes Bild“). Die Hinweise helfen noch, wenn einzelne Dinge als grobe Vorlage gebraucht werden:** Werkzeuge in `garten/bau/`, Eingaben in `garten/bau/eingaben.json`.
 - Ein Baustein, ein Bild, alle Zustände untereinander („Three identical … arranged in one vertical column“: leer, blüht, voll). Einfassung, Maßstab und Licht stimmen dann von selbst. Nie einen Zustand nachträglich malen lassen.
 - Auf kräftigem Blau malen lassen („plain flat solid cyan blue background“), bei Wasser auf Orange. `schneiden.py` trennt danach auch hellen Stein und macht den Schatten durchsichtig. Orange tauscht `stile.py` (`lade`) vorher gegen Blau.
 - Zwei Bereiche in drei Zeichenstilen (`stile.py`, `geruest/garten-stile.html`): Stil-Vorsatz und Motivtext trennen (`eingaben.json`, „stile“). Derselbe Motivtext ergibt in jedem Stil fast denselben Aufbau, so lassen sich Stile wirklich vergleichen. Zwei Zustände je Blatt („Two identical … one above the other with a wide gap“).

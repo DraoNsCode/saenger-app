@@ -1,0 +1,107 @@
+{
+ "ebenen": [
+  {
+   "name": "eins",
+   "x": 549,
+   "y": 1028,
+   "b": 475,
+   "h": 646,
+   "art": "pflicht"
+  },
+  {
+   "name": "zwei",
+   "x": 0,
+   "y": 798,
+   "b": 437,
+   "h": 415,
+   "art": "pflicht"
+  },
+  {
+   "name": "drei",
+   "x": 674,
+   "y": 383,
+   "b": 350,
+   "h": 305,
+   "art": "pflicht"
+  },
+  {
+   "name": "bruecke",
+   "x": 384,
+   "y": 252,
+   "b": 298,
+   "h": 303,
+   "art": "pflicht"
+  },
+  {
+   "name": "klein1",
+   "x": 753,
+   "y": 940,
+   "b": 204,
+   "h": 141,
+   "art": "freiwillig",
+   "ab": 1
+  },
+  {
+   "name": "klein2",
+   "x": 590,
+   "y": 1441,
+   "b": 168,
+   "h": 115,
+   "art": "freiwillig",
+   "ab": 2
+  },
+  {
+   "name": "klein3",
+   "x": 0,
+   "y": 1191,
+   "b": 199,
+   "h": 140,
+   "art": "freiwillig",
+   "ab": 3
+  },
+  {
+   "name": "klein4",
+   "x": 294,
+   "y": 912,
+   "b": 127,
+   "h": 89,
+   "art": "freiwillig",
+   "ab": 4
+  },
+  {
+   "name": "klein5",
+   "x": 0,
+   "y": 1283,
+   "b": 175,
+   "h": 119,
+   "art": "freiwillig",
+   "ab": 5
+  },
+  {
+   "name": "klein6",
+   "x": 786,
+   "y": 1081,
+   "b": 117,
+   "h": 83,
+   "art": "freiwillig",
+   "ab": 6
+  },
+  {
+   "name": "klein7",
+   "x": 393,
+   "y": 1337,
+   "b": 192,
+   "h": 134,
+   "art": "freiwillig",
+   "ab": 7
+  },
+  {
+   "name": "boot",
+   "x": 18,
+   "y": 450,
+   "b": 369,
+   "h": 321,
+   "art": "alles"
+  }
+ ]
+}

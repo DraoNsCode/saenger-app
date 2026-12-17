@@ -1,12 +1,13 @@
 # Zustände des Seerosenteichs aus dem fertigen Bild (17.12.2026, Vorschlag von Claude)
-#   python garten/bau/teich_zustand.py vorlagen            -> vorgabe/teich-z-leer.webp, teich-z-dinge.webp (grob, zum Übermalen)
-#   python garten/bau/teich_zustand.py ebenen <leer> <dinge>  -> geruest-Bilder in teile/teich/
+#   python garten/bau/teich_zustand.py vorlagen   -> vorgabe/teich-z-leer.webp, teich-z-dinge.webp: grob, zum Übermalen (denoise 0,5)
+#   python garten/bau/teich_zustand.py froesche   -> vorgabe/teich-frosch*.webp: vergrößerte Ausschnitte (denoise 0,38)
+#   python garten/bau/teich_zustand.py ebenen     -> teile/teich/: Grundbild, Ebenen und plan.json aus den Übermalungen in blatt/teich/
 # Das fertige Bild bleibt unangetastet. Aus den Übermalungen wird nur die jeweilige Stelle übernommen, mit weichem Rand.
 import json, os, sys
 from grundlage import *
 VOLL = "garten/bau/blatt/teich/voll.webp"
 B, H = 1024, 1856
-ZONEN = {"eins": [(590, 1130), (690, 1085), (1024, 1060), (1024, 1612), (870, 1610), (700, 1640), (580, 1500), (590, 1300)],
+ZONEN = {"eins": [(590, 1130), (690, 1085), (1024, 1060), (1024, 1612), (972, 1608), (948, 1584), (870, 1572), (820, 1640), (700, 1640), (580, 1500), (590, 1300)],
          "zwei": [(0, 835), (110, 830), (330, 855), (405, 950), (400, 1060), (335, 1125), (250, 1172), (90, 1180), (0, 1174)],
          "drei": [(705, 440), (850, 415), (1024, 420), (1024, 650), (860, 655), (720, 610)]}
 # junge Blätter, mit denen der Teich am Anfang schwimmt: x, y, halbe Breite, Richtung des Einschnitts
@@ -60,6 +61,10 @@ def froesche():
         g = (a[..., 0] > 32) & (a[..., 0] < 75) & (a[..., 1] > 150); a[g, 1] *= .82; a[g, 2] *= .92
         cv2.imwrite(f"garten/bau/vorgabe/teich-frosch{n}.webp", cv2.cvtColor(a.astype(np.uint8), cv2.COLOR_HSV2BGR), [cv2.IMWRITE_WEBP_QUALITY, 92])
 
+def licht(i):
+    """Etwas heller und kräftiger, wie im Maßstabsbild. Für Grund und alle Ebenen gleich, damit nichts aufgesetzt wirkt."""
+    a = lab(np.clip(i, 0, 255)); a[..., 0] = a[..., 0] * 1.05 + .5; a[..., 1:] *= 1.16; return bgr(a).astype(np.float32)
+
 def angleichen(neu, voll, gueltig):
     """Grobe Farbe des übermalten Bilds an das fertige angleichen, gemessen nur dort, wo beide dasselbe zeigen."""
     g = gueltig.astype(np.float32); s = 70
@@ -67,31 +72,48 @@ def angleichen(neu, voll, gueltig):
     d = cv2.GaussianBlur((voll.astype(np.float32) - neu.astype(np.float32)) * g[..., None], (0, 0), s) / n
     return np.clip(neu.astype(np.float32) + d, 0, 255)
 
-def ebenen(leerdatei, dingedatei):
-    voll = cv2.imread(VOLL); leer, dinge = cv2.imread(leerdatei), cv2.imread(dingedatei)
+def ebenen():
+    voll = cv2.imread(VOLL); leer, dinge = cv2.imread("garten/bau/blatt/teich/leer.webp"), cv2.imread("garten/bau/blatt/teich/dinge.webp")
     z = np.load("garten/bau/vorgabe/teich-z-masken.npz"); masken = [z[k].astype(np.float32) for k in z.files]
     nass = (np.arange(H)[:, None] > 400) & (pflanzen(voll) == 0)
     steine = cv2.dilate(pflanzen(voll), np.ones((9, 9), np.uint8)) > 0
-    for f in ([(0, 1085), (335, 1085), (335, 1125), (250, 1180), (0, 1185)], [(870, 1470), (1024, 1460), (1024, 1612), (870, 1610)]):
+    for f in ([(0, 1085), (335, 1085), (335, 1125), (250, 1180), (0, 1185)], [(850, 1528), (1024, 1512), (1024, 1612), (968, 1606), (945, 1582), (850, 1572)]):
         leer = wasser(leer, vieleck(leer.shape, f), 8)                  # Reste der großen Blätter
     leer = angleichen(leer, voll, nass & ~steine)
     dinge = angleichen(dinge, voll, nass & ~steine & (cv2.dilate(np.maximum.reduce(masken), np.ones((41, 41), np.uint8)) < .5))
+    frosch = {}
+    for n, (x, y) in FROESCHE.items():
+        a = cv2.resize(cv2.imread(f"garten/bau/blatt/teich/frosch{n}.webp"), (AUS, AUS), interpolation=cv2.INTER_AREA); s = np.s_[y:y + AUS, x:x + AUS]
+        g = (cv2.dilate(masken[n][s], np.ones((31, 31), np.uint8)) < .5) & ~steine[s]; v = voll[s]
+        frosch[n] = np.zeros((H, B, 3), np.float32)
+        frosch[n][s] = a.astype(np.float32) + (np.median(v[g].astype(np.float32), 0) - np.median(a[g].astype(np.float32), 0))
     ziel = "garten/bau/teile/teich"; os.makedirs(ziel, exist_ok=True); plan = {"ebenen": []}
     grund = voll.astype(np.float32); zonen = {}
     for k, f in ZONEN.items():
         m = cv2.GaussianBlur(vieleck(voll.shape, f).astype(np.float32), (0, 0), 14)[..., None]; zonen[k] = m
         grund = grund * (1 - m) + leer * m
+    # das unterste Blatt reicht bis an den Farn: hier genau schneiden statt weich überblenden
+    rest = vieleck(voll.shape, [(850, 1535), (1030, 1520), (1030, 1612), (988, 1614), (952, 1604), (932, 1592), (914, 1578), (880, 1574), (850, 1580)]).astype(np.float32)
+    rest = cv2.GaussianBlur(rest, (0, 0), 3)[..., None]; q = grund.copy(); q[1500:1640] = grund[1290:1430]
+    q += np.median(grund[1520:1575, 760:840].reshape(-1, 3), 0) - np.median(q[1520:1575, 860:1010].reshape(-1, 3), 0)
+    weit = cv2.GaussianBlur(cv2.dilate(rest[..., 0], np.ones((1, 1), np.uint8)), (0, 0), 1); grund = grund * (1 - rest) + q * rest
+    zonen["eins"] = np.maximum(zonen["eins"], np.minimum(weit * 1.6, 1)[..., None])
     def sichern(name, bild, alpha, **mehr):
         alpha = alpha[..., 0] if alpha.ndim == 3 else alpha
         ys, xs = np.where(alpha > .01); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
-        aus = np.dstack([np.clip(bild, 0, 255), alpha * 255])[y0:y1, x0:x1].astype(np.uint8)
+        aus = np.dstack([licht(bild), alpha * 255])[y0:y1, x0:x1].astype(np.uint8)
         cv2.imwrite(f"{ziel}/{name}.webp", aus, [cv2.IMWRITE_WEBP_QUALITY, 88])
         plan["ebenen"].append(dict(name=name, x=int(x0), y=int(y0), b=int(x1 - x0), h=int(y1 - y0), **mehr))
-    cv2.imwrite(f"{ziel}/grund.webp", np.clip(grund, 0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 88])
+    cv2.imwrite(f"{ziel}/grund.webp", licht(grund).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 88])
     for k in ZONEN: sichern(k, voll.astype(np.float32), np.clip(zonen[k] * 1.02, 0, 1), art="pflicht")
     def rand(m, r, w): return cv2.GaussianBlur(cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (r, r))), (0, 0), w)
     sichern("bruecke", dinge, rand(masken[-1], 9, 3), art="pflicht")
-    for n, (st, ab) in enumerate(DINGE): sichern(f"klein{n + 1}", dinge, rand(masken[n], 39, 8), art="freiwillig", ab=ab)
+    for n, (st, ab) in enumerate(DINGE):
+        bild, m = dinge, rand(masken[n], 39, 8)
+        if n in FROESCHE:                                              # knapp ausgeschnitten mit eigenem Schatten, passt so auf leeres und volles Wasser
+            m = rand(masken[n], 5, 1.5); sch = cv2.GaussianBlur(np.roll(masken[n], (7, 5), (0, 1)), (0, 0), 6) * .38; al = m + (1 - m) * sch
+            bild = (frosch[n] * m[..., None] + np.array([54, 40, 22]) * ((1 - m) * sch)[..., None]) / np.maximum(al, 1e-4)[..., None]; m = al
+        sichern(f"klein{n + 1}", bild, m, art="freiwillig", ab=ab)
     sichern("boot", dinge, rand(masken[-2], 45, 9), art="alles")
     json.dump(plan, open(f"{ziel}/plan.json", "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
 
@@ -107,4 +129,4 @@ def bauen(namen):
 if __name__ == "__main__":
     if sys.argv[1] == "vorlagen": vorlagen()
     if sys.argv[1] == "froesche": froesche()
-    if sys.argv[1] == "ebenen": ebenen(*sys.argv[2:4])
+    if sys.argv[1] == "ebenen": ebenen()

@@ -2,7 +2,7 @@
 
 Vorschlag von Claude, 17.12.2026, zu Daniels Auftrag vom selben Tag (ENTSCHEIDUNGEN.md, „Neuer Lernweg eingebaut, Garten neu planen und zeichnen“). Nichts hier ist entschieden, solange es nicht in ENTSCHEIDUNGEN.md steht.
 
-**Zum Ansehen:** `geruest/garten-varianten.html` zeigt einen Bereich, den Rosengarten, in drei fertig gemalten Varianten, in jedem Zustand und in echter Größe. `geruest/garten-stile.html` zeigt Rosengarten und Seerosenteich in drei Zeichenstilen.
+**Zum Ansehen:** `geruest/garten-varianten.html` zeigt einen Bereich, den Rosengarten, in drei fertig gemalten Varianten, in jedem Zustand und in echter Größe. `geruest/garten-stile.html` zeigt Rosengarten und Seerosenteich in drei Zeichenstilen. **`geruest/garten-teich.html` zeigt den Seerosenteich nach dem neuen Vorgehen** (Abschnitt 3), neben dem Bild, das Daniel als Maßstab genannt hat.
 
 ## 1. Was der neue Garten anders machen soll
 
@@ -16,33 +16,41 @@ Aus Daniels Auftrag:
 Daraus folgt (Claudes Wahl):
 
 - **Die Bodenfarbe trägt den Bereich.** Nachbarn unterscheiden sich stark. Grün ist nur noch in zwei von 14 Bereichen die Grundfarbe.
-- **Keine Kulisse.** Auf dem Boden steht nur, was zu einer Station gehört, dazu Weg und Grenzmauer. Ein Beet ist auf dem Handy (390 Punkte breit) rund 240 Punkte breit, im Garten aus dem Lageplan waren es im Mittel etwa 131.
+- **Belebter Boden, ruhig gemalt.** Ufer, Steine, Schilf und Schatten gehören dazu, aber ohne eigene Blüten, damit die Beete auffallen. Die frühere Regel „keine Kulisse“ ist verworfen: Daniel fand den Untergrund „sehr leer und leblos“ (17.12.2026).
 - **Es blüht schon nach der Pflicht.** Im alten Garten war ein geschafftes Beet nur grün, erst Freiwilliges brachte Blüten. Das war ein Grund für das viele Grün. Jetzt hat ein Beet nur zwei Zustände: leer und voll in Blüte.
 - **Freiwilliges bringt eigene kleine Bilder** (Daniel, 17.12.2026), kein volleres Beet: je Übung ein kleines Tier oder einen Gegenstand, dazu etwas Großes, wenn im Bereich alles geschafft ist.
 - **Der gemischte Abschluss ist ein eigenes Bauwerk**, meist das Tor in den nächsten Bereich. Es hat zwei Zustände.
 
 ## 2. Bewertung der bisherigen Wege
 
-| Weg | Ergebnis | Warum |
-|---|---|---|
-| Ein Bild je Bereich, Beete per Bildbearbeitung (26.11. bis 07.12.2026) | gescheitert | Jede Bearbeitung malt das ganze Bild neu. Bereiche passten in Maßstab und Winkel nicht zusammen, je Beet mehrere Versuche. |
-| Gartenräume auf Papier, Ideogram, Weitermalen (10. und 11.12.2026) | gescheitert | Kästen wirkten statisch. Getrennt gemalte Stücke haben verschiedene Wegbreiten. |
-| Lageplan, den die KI in 19 Fenstern ausmalt (11. bis 15.12.2026) | benutzbar, aber teuer | Das gerechnete Netz hielt Lage und Maßstab, das war der große Fortschritt. Teuer waren die Nähte zwischen den Fenstern, 85 nachträglich gemalte Zustände und fünf Runden Ausbessern. Viel Kulisse, viel Grün. |
-| Grund und Module getrennt (Daniels Idee, 15.12.2026) | richtig, aber zu spät | Die Module mussten aus einem fertigen Bild herausgelöst werden. |
+Neu bewertet am 17.12.2026, nachdem Daniel die zusammengesetzten Bilder abgelehnt hatte. Die erste Bewertung sah nur auf Aufwand und Nähte, nicht darauf, welche Bilder gut aussahen. Deshalb führte sie zum falschen Vorgehen.
 
-Das Teure war also nie das Malen selbst, sondern das nachträgliche Ändern: Zustände, Nähte, Ausbesserungen.
+| Weg | Sieht es gut aus? | Stimmen Lage und Größe? | Lehre |
+|---|---|---|---|
+| Ein Bild je Bereich, Beete per Bildbearbeitung (26.11. bis 07.12.2026) | ja, das Probebild wirkt rund und lebendig | nein, jede Bearbeitung malt alles neu, Bereiche passen nicht zusammen | das Bild am Stück malen, aber nie die Bearbeitung der Bearbeitung nehmen |
+| Gartenräume auf Papier, Ideogram (10. und 11.12.2026) | nein, statisch | nein | keine getrennten Stücke |
+| Lageplan, den die KI ausmalt (11. bis 15.12.2026) | mäßig, leerer Boden | ja | eine gerechnete Vorgabe hält Lage und Größe, aber wo sie nichts vorgibt, bleibt es leer |
+| Grund und einzelne Bausteine (15. bis 17.12.2026) | nein, Bausteine wirken aufgesetzt | ja | Licht, Schatten und Spiegelung entstehen nur, wenn alles zusammen gemalt wird |
+| Gerechnetes Höhenbild, streng ausgemalt (17.12.2026) | nein, fleckig | ja | je strenger die Vorgabe beim Malen, desto fleckiger |
+| **Vorgabe nur für die Anlage, danach frei gemalt (17.12.2026)** | nahe am Maßstab | ja | das neue Vorgehen |
+
+**Ist es sinnvoll, alles aus Bausteinen zu bauen? (Daniels Frage)** Nein. Boden, Wasser, Weg, Brücke, Mauer und Steine ändern sich nie und gehören fest ins gemalte Bild. Als eigene Ebene bleibt nur, was durch Üben dazukommt. Auch das wird im Bild gemalt und danach herausgelöst, nicht einzeln gemalt und aufgesetzt. Bei der Brücke sind nur die Blumen am Geländer eine Ebene.
 
 ## 3. Neues Vorgehen
 
-1. **Ein Baustein, ein Bild, alle Zustände.** Die KI malt denselben Baustein untereinander, leer und in voller Blüte (in den Proben dreimal, mit einem Zustand dazwischen, der seit Daniels Idee mit den kleinen Bildern wegfällt). Weil alles in einem Bild entsteht, stimmen Einfassung, Größe, Licht und Blickwinkel überein. Dauer etwa zehn Sekunden.
-2. **Kräftige Grundfarbe statt Weiß.** Gemalt wird auf Blau (bei Wasser auf Orange). So lässt sich alles per Rechnung sauber ausschneiden, auch heller Stein, und der Schatten wird durchsichtig. Auf hellbraunem Grund gingen die Steine verloren.
-3. **Boden und Weg rechnet der Code** aus einem einzigen KI-Bild. Der gemalte Weg darin wird abgerollt und in überall gleicher Breite auf die eigene Kurve gelegt, der Grund bekommt die Farbe des Bereichs. Es gibt keine Nähte, weil jede Grenze eine Mauer mit Durchgang ist.
-4. **Die App setzt zusammen.** Boden, Beet im passenden Zustand, Steine und Namen liegen als einzelne Teile übereinander. Eine neue Station ist ein neues Teil.
-5. **Für besondere Anlagen das Netz** (Daniels erste Idee): Der Code zeichnet die Umrisse, die KI malt dasselbe Netz dreimal aus. Die Zustände passen dann Punkt für Punkt.
+Erprobt am Seerosenteich (17.12.2026), Werkzeuge in `garten/bau/`.
 
-Werkzeuge in `garten/bau/`: `schneiden.py` (Bausteine), `kleines.py` (Tiere und andere einzelne Dinge), `boden.py` (Boden und Weg), `baender.py` (Bänder, Treppe, Mauer), `rondell.py` (Anlage aus dem Netz), `stile.py` (Rosengarten und Seerosenteich in drei Zeichenstilen, alles in einem Lauf), `blaetter.json` und `bereiche.json` (Maße), `eingaben.json` (Texte für die KI), `blatt/` (KI-Bilder), `teile/` (fertige Teile).
+1. **Anlage.** `vorgabe.py` rechnet ein Höhenbild: wo Weg, Brücke, Mauer und Beete liegen und wie groß sie sind. Die KI malt es streng aus. Lage und Größe stimmen, die Malerei ist noch fleckig.
+2. **Grundlage.** `teich_grund.py` glättet die Flecken, ordnet die Pflanzen und gleicht die Farben an das beste Bild an. Das Ergebnis ist nur eine grobe Unterlage.
+3. **Frei malen.** Die KI malt über die Unterlage, ohne strenge Vorgabe (Stärke 0,6 bis 0,7). So entsteht die ruhige Malerei, und die Anlage bleibt.
+4. **Was wächst.** `teich_zustand.py vorlagen` setzt ins fertige Bild grob hinein, was dazukommt (Enten, Boot, Blumen), und nimmt in einer zweiten Fassung die Seerosen heraus. Die KI übermalt beides leicht (0,5). Ringe, Schatten und Licht entstehen dabei von selbst.
+5. **Nur das Geänderte übernehmen.** `teich_zustand.py ebenen` schneidet die geänderten Stellen mit weichem Rand heraus. Das gute Bild bleibt überall sonst unberührt. Die App blendet die Stellen ein.
 
-**Was schon schiefging und wie es geht:** „Cherry trees“ am Anfang des Textes ergab drei voll blühende Bäume. Zuerst das Wachstum, dann die Pflanze beschreiben („a growth chart …, top: a leafless winter tree …“), dann klappt es. Reine Farbflächen sperrt der Filter des Bilddienstes.
+Seerosenteich: Grundbild und 12 Ebenen, zusammen rund 360 KB. Text und Einstellungen stehen im Skill `garten-grafik`.
+
+**Noch nicht erprobt:** ein Bereich mit Beeten statt Wasser (Rosengarten) bis zum Ende, der Übergang zwischen zwei Bereichen, ein iPhone.
+
+Die Werkzeuge des verworfenen Baukastens (`schneiden.py`, `kleines.py`, `boden.py`, `baender.py`, `rondell.py`, `stile.py`) gehören zu den Seiten `garten-varianten.html` und `garten-stile.html`. Einzelne Dinge daraus, etwa Ente, Frosch und Boot, dienen als grobe Vorlage in Schritt 4.
 
 ## 4. Drei Varianten für den Rosengarten
 
@@ -329,7 +337,7 @@ Sie steht am Ende vor dem Abendhimmel. **Am Anfang:** Die Fenster sind dunkel, d
 ## 6. Wie es nach Daniels Wahl weitergeht
 
 1. Daniel legt die Liste oben fest.
-2. Drei Zeichenstile desselben Bereichs in endgültiger Qualität (das meinte Daniel mit „drei Varianten“). **Liegt vor (17.12.2026)** für Rosengarten und Seerosenteich: `geruest/garten-stile.html`. Daniel wählt.
+2. Drei Zeichenstile desselben Bereichs in endgültiger Qualität (das meinte Daniel mit „drei Varianten“). **Liegt vor (17.12.2026)** für Rosengarten und Seerosenteich: `geruest/garten-stile.html`. **Daniel am 17.12.2026: „Halte Bilderbuch als Zeichenstil fest.“** Die zusammengesetzten Bilder selbst hat er abgelehnt, siehe Abschnitt 2.
 
    | | Bilderbuch | Aquarell mit Tusche | Kräuterbuch |
    |---|---|---|---|
@@ -337,10 +345,9 @@ Sie steht am Ende vor dem Abendhimmel. **Am Anfang:** Die Fenster sind dunkel, d
    | Dagegen | am wenigsten besonders, große Flächen etwas glatt | Steine unruhig, blasse Böden trennen die Bereiche weniger, vorhandene Bilder müssten neu gemalt werden, mehr Fehlversuche | dunkel und dicht, rote Rosen und Laub verschwimmen auf dem Handy, vorhandene Bilder müssten neu gemalt werden |
    | Größe je Bereich | etwa 350 KB | 490 bis 590 KB | 670 bis 690 KB |
 
-   Empfehlung (Claude): Bilderbuch, an zweiter Stelle Aquarell.
-3. Bausteine der übrigen Bereiche malen: 48 Beete und 14 Abschlüsse in je zwei Zuständen, 14 große Stücke und 28 kleine Bilder in je einem, dazu die Kapelle. Daniel sieht sie auf einer Seite, bevor sie in den Garten kommen.
+3. **Seerosenteich nach dem neuen Vorgehen liegt vor (17.12.2026):** `geruest/garten-teich.html`. Daniel beurteilt die Malerei. Trifft sie, folgt der Rosengarten auf demselben Weg, dann der Übergang zwischen beiden, dann die übrigen Bereiche und die Kapelle, jeder als ein Bild.
 4. Den Garten in die App einbauen: erster Reiter, nur die sichtbaren Bereiche laden, „Weiter“, Gießkanne für die Pflege, Gartenplan. Die Liste bleibt erreichbar.
 5. Prüfen: echtes Handy, Dateigröße je Bereich höchstens etwa 450 KB, Zustand auch ohne Farbe erkennbar.
 6. Die alten Gartenbilder aus dem Repository nehmen und in ARCHIV.md vermerken.
 
-**Nicht geprüft:** iPhone, schwache Handys, wie der ganze Garten beim Scrollen wirkt. Gemalt sind bisher der Rosengarten und der Seerosenteich.
+**Nicht geprüft:** iPhone, schwache Handys, wie der ganze Garten beim Scrollen wirkt. Nach dem neuen Vorgehen gemalt ist bisher nur der Seerosenteich.
