@@ -1,6 +1,6 @@
 // Prüft liste.json gegen den Lernweg (js/lernplan/plan.js) und schreibt die Tabelle in GARTEN-PLAN.md.
 //   node garten/bau/liste.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { THEMEN, pflichtStationen, freieZu } from '../../js/lernplan/plan.js';
 
 const hier = new URL('.', import.meta.url);
@@ -12,33 +12,31 @@ export function pruefe() {
   for (const [i, b] of liste.bereiche.entries()) {
     const soll = pflichtStationen(THEMEN[i]);
     if (soll.map((s) => s.id).join() !== b.stationen.map((s) => s.id).join()) fehler.push(`${b.thema}: Stationen stimmen nicht`);
-    for (const s of b.stationen) {
-      const st = soll.find((x) => x.id === s.id);
-      if (!st) continue;
-      const n = freieZu(st).length;
-      if (s.tiere.length !== n) fehler.push(`${s.id}: ${n} freiwillige, aber ${s.tiere.length} Tiere`);
-      if (new Set(s.tiere).size !== s.tiere.length) fehler.push(`${s.id}: dasselbe Tier zweimal`);
-    }
+    if (b.klein?.length !== 2) fehler.push(`${b.thema}: Es sollen zwei kleine Bilder sein`);
+    for (const k of b.klein ?? []) if (!existsSync(new URL(`teile/${k.bild}.webp`, hier))) fehler.push(`${b.thema}: teile/${k.bild}.webp fehlt`);
     if (!b.gross) fehler.push(`${b.thema}: Was kommt, wenn alles geschafft ist?`);
   }
   return fehler;
 }
 
-// Freiwillige einer Station mit ihrem Tier. spaet: ab welchem Thema sie erscheint, sonst null
-export function tiere(st, s) {
-  return freieZu(st).map((x, i) => ({ tier: s.tiere[i], titel: x.titel, spaet: x.ab ? THEMEN.findIndex((t) => t.id === x.ab) + 1 : null }));
+// Je Station des Bereichs i: ihre freiwilligen Übungen mit dem kleinen Bild. Die zwei Bilder wechseln sich durch den
+// ganzen Bereich ab. spaet: ab welchem Thema die Übung erscheint, sonst null
+export function kleine(i) {
+  let n = 0;
+  return pflichtStationen(THEMEN[i]).map((st) => freieZu(st).map((x) => ({ ...liste.bereiche[i].klein[n++ % 2], titel: x.titel, spaet: x.ab ? THEMEN.findIndex((t) => t.id === x.ab) + 1 : null })));
 }
 
 export function tabelle() {
   const z = [];
   for (const [i, b] of liste.bereiche.entries()) {
     const t = THEMEN[i];
-    z.push(`### ${i + 1}. ${b.name} (Thema „${t.titel}“)`, '', `${b.bild} Boden: ${b.bodenname} (\`${b.boden}\`). Form ${b.form}.`, '', `**Am Anfang:** ${b.anfang}`, '', '| Station | Was | Nach der Pflicht | Je freiwilliger Übung ein Tier |', '|---|---|---|---|');
-    for (const s of b.stationen) {
-      const st = pflichtStationen(t).find((x) => x.id === s.id);
-      z.push(`| ${st.titel} | ${s.was} | ${s.pflicht} | ${tiere(st, s).map((x) => `${x.titel}: ${x.tier}${x.spaet ? ` (ab Thema ${x.spaet})` : ''}`).join('<br>')} |`);
+    z.push(`### ${i + 1}. ${b.name} (Thema „${t.titel}“)`, '', `${b.bild} Boden: ${b.bodenname} (\`${b.boden}\`). Form ${b.form}.`, '', `**Am Anfang:** ${b.anfang}`, '', '| Station | Was | Nach der Pflicht | Freiwillige Übungen |', '|---|---|---|---|');
+    const frei = kleine(i);
+    for (const [n, s] of b.stationen.entries()) {
+      const st = pflichtStationen(t)[n];
+      z.push(`| ${st.titel} | ${s.was} | ${s.pflicht} | ${frei[n].map((x) => `${x.titel}: ${x.name}${x.spaet ? ` (ab Thema ${x.spaet})` : ''}`).join('<br>')} |`);
     }
-    z.push(`| Alles gemischt | ${b.abschluss.was} | vorher: ${b.abschluss.vorher} Danach: ${b.abschluss.nachher} | – |`, '', `**Alles im Bereich geschafft:** ${b.gross}.`, '');
+    z.push(`| Alles gemischt | ${b.abschluss.was} | vorher: ${b.abschluss.vorher} Danach: ${b.abschluss.nachher} | – |`, '', `**Kleine Bilder:** ${b.klein.map((x) => x.name).join(' und ')}, im Wechsel.`, '', `**Alles im Bereich geschafft:** ${b.gross}.`, '');
   }
   const k = liste.kapelle;
   z.push(`### Ziel: ${k.name}`, '', `${k.bild} **Am Anfang:** ${k.anfang} **Pflicht:** ${k.pflicht} **Freiwillig:** ${k.frei}`);

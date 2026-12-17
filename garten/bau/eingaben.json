@@ -47,10 +47,30 @@
  },
  "probe-tiere": {
   "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. A sheet with eight separate small garden animals in two columns and four rows, evenly spaced, each one whole and complete, seen from slightly above, on a plain flat solid bright blue background, no ground, no grass, no shadow, no text. First row: a black blackbird with a yellow beak, a red squirrel sitting upright with a bushy tail. Second row: a robin with an orange breast, a brown hedgehog. Third row: a blue and yellow tit, a light brown rabbit sitting. Fourth row: a large orange butterfly with open wings, a white duck.",
-  "hinweis": "Beim ersten Versuch gelungen. Ausschneiden: python tiere.py probe-tiere.webp 170 4 amsel eichhoernchen rotkehlchen igel blaumeise hase schmetterling ente"
+  "hinweis": "Beim ersten Versuch gelungen. Ausschneiden: python kleines.py probe-tiere.webp 180 4 amsel eichhoernchen rotkehlchen igel blaumeise - schmetterling ente"
  },
  "probe-gross": {
   "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. A sheet with three separate large garden objects one below the other, evenly spaced, each one whole and complete, high-angle three-quarter view from above at about 45 degrees, on a plain flat solid bright blue background, no ground, no grass, no shadow, no text. Top: a weathered wooden garden bench with a backrest and a red cushion. Middle: a wooden wheelbarrow full of pink and red roses. Bottom: a small wooden garden shed with a warm red tiled roof and an open door.",
   "hinweis": "Bank und Schuppen gut. Die Schubkarre ist falsch gebaut (Griffe am Rad), sie braucht ein eigenes Bild."
+ },
+ "probe-dinge-1": {
+  "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. A sheet with eight separate small garden things in two columns and four rows, evenly spaced, each one whole and complete, seen from slightly above, on a plain flat solid bright blue background, no ground, no grass, no shadow, no text, no letters. First row: a small wooden birdhouse with a red roof on a short wooden post, a terracotta flower pot with a bushy green herb. Second row: a round golden straw bale, a wicker basket full of orange carrots with green tops. Third row: a white hen with a red comb, a colorful toy pinwheel in red, yellow and white on a wooden stick. Fourth row: a light stone ball on a square stone pedestal, a small stack of five dark grey balanced stones.",
+  "hinweis": "python kleines.py probe-dinge-1.webp 180 4 vogelhaus kraeutertopf - moehrenkorb huhn windrad steinkugel steintuermchen"
+ },
+ "probe-tiere-2": {
+  "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. A sheet with six separate small garden animals in two columns and three rows, evenly spaced, each one whole and complete, seen from slightly above, on a plain flat solid bright blue background, no ground, no grass, no shadow, no text. First row: a white dove standing, a black raven standing. Second row: a bright green frog sitting on a round green lily pad, a brown marmot sitting upright. Third row: a light brown and cream owl sitting with big yellow eyes, a light brown rabbit sitting upright.",
+  "hinweis": "Murmeltier sieht aus wie ein Wasserschwein. python kleines.py probe-tiere-2.webp 180 3 - rabe frosch - eule hase"
+ },
+ "probe-tiere-3": {
+  "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. A sheet with four separate small garden things in two columns and two rows, evenly spaced, each one whole and complete, seen from slightly above, on a plain flat solid bright blue background, no ground, no grass, no shadow, no text. First row: an orange tabby cat sitting calmly with its tail around its paws, a round stone birdbath on a short stone foot filled with pale water. Second row: an alpine marmot standing upright on its hind legs like a meerkat, with grey brown fur, short round ears and a bushy tail, and a white dove standing with closed wings, side view.",
+  "hinweis": "1024x1024. python kleines.py probe-tiere-3.webp 180 2 katze vogeltraenke murmeltier taube"
+ },
+ "probe-dinge-2": {
+  "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. A sheet with five separate small garden things, evenly spaced, two in the first row, two in the second row, one in the third row, each one whole and complete, seen from slightly above, on a plain flat solid bright orange background, no ground, no grass, no shadow, no text. First row: a blue glazed ceramic jug with a handle, a shiny blue glass garden ball on a short wooden stake. Second row: a light wicker basket full of purple lavender bunches, a light wicker basket full of big dark blue and green grapes. Third row: a glass lantern jar with a burning white candle inside and a wire handle.",
+  "hinweis": "Orange ist nur für blaue Dinge gut, Körbe und Flammen verschwinden beim Ausschneiden. python kleines.py probe-dinge-2.webp 180 3 krug glaskugel - - - -"
+ },
+ "probe-dinge-3": {
+  "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. A sheet with four separate small garden things in two columns and two rows, evenly spaced, each one whole and complete, seen from slightly above, on a plain flat solid bright blue background, no ground, no grass, no shadow, no text. First row: a yellow straw sun hat with a wide brim and a red ribbon, lying flat; a brown wicker picnic basket with a handle and a red and white checkered cloth hanging over the edge. Second row: a light wicker basket full of big bright green grapes and red grapes; a black metal garden lantern with four windows glowing warm bright yellow from a candle inside.",
+  "hinweis": "1024x1024. python kleines.py probe-dinge-3.webp 180 2 strohhut picknickkorb traubenkorb windlicht"
  }
 }

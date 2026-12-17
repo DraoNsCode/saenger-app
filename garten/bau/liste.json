@@ -1,5 +1,5 @@
 {
- "_hinweis": "Vorschlag von Claude, 17.12.2026, nach Daniels Idee: Pflicht lässt das Beet blühen, jede freiwillige Übung bringt ein Tier, und wenn im Bereich alles geschafft ist, kommt etwas Großes dazu. Quelle für GARTEN-PLAN.md (node garten/bau/liste.mjs). Stationen wie in js/lernplan/plan.js, tiere in der Reihenfolge der freiwilligen Stationen.",
+ "_hinweis": "Vorschlag von Claude, 17.12.2026, nach Daniels Idee: Pflicht lässt das Beet blühen, jede freiwillige Übung bringt ein kleines Bild, und wenn im Bereich alles geschafft ist, kommt etwas Großes dazu (das Große hat Daniel am 17.12.2026 bestätigt). Quelle für GARTEN-PLAN.md (node garten/bau/liste.mjs). Stationen wie in js/lernplan/plan.js, klein: die zwei kleinen Bilder des Bereichs, sie wechseln sich ab (Bilder in teile/).",
  "bereiche": [
   {
    "thema": "hoch-tief",
@@ -14,40 +14,24 @@
      "id": "hoeher-tiefer",
      "was": "Kirschbaum",
      "pflicht": "Der Baum ist über und über voll weißer und zartrosa Blüten.",
-     "tiere": [
-      "Amsel",
-      "Rotkehlchen"
-     ],
      "farbe": "#f7dfe4"
     },
     {
      "id": "schritt-sprung",
      "was": "Apfelbaum",
      "pflicht": "Der Baum ist voll kräftig rosa Blüten.",
-     "tiere": [
-      "Hase",
-      "Igel"
-     ],
      "farbe": "#e98fa8"
     },
     {
      "id": "notenbild",
      "was": "Birnbaum",
      "pflicht": "Der Baum ist voll schneeweißer Blüten.",
-     "tiere": [
-      "Blaumeise",
-      "Schmetterling",
-      "Biene"
-     ],
      "farbe": "#fbf8ef"
     },
     {
      "id": "wo-sind-wir",
      "was": "Pfirsichbaum",
      "pflicht": "Der Baum ist voll leuchtend pinker Blüten.",
-     "tiere": [
-      "Eichhörnchen"
-     ],
      "farbe": "#dd5d86"
     }
    ],
@@ -56,7 +40,17 @@
     "vorher": "Das Gatter ist geschlossen und kahl.",
     "nachher": "Das Gatter steht offen, darüber hängt ein Kranz aus Blüten."
    },
-   "gross": "Eine Schubkarre voller Blumen"
+   "gross": "Eine Schubkarre voller Blumen",
+   "klein": [
+    {
+     "name": "Amsel",
+     "bild": "klein-amsel"
+    },
+    {
+     "name": "Vogelhaus",
+     "bild": "klein-vogelhaus"
+    }
+   ]
   },
   {
    "thema": "schlag",
@@ -71,40 +65,24 @@
      "id": "im-schlag",
      "was": "Geranien",
      "pflicht": "Der Kübel quillt über von roten Geranien.",
-     "tiere": [
-      "Taube",
-      "Spatz"
-     ],
      "farbe": "#d32f2f"
     },
     {
      "id": "wie-lang",
      "was": "Zitronenbaum",
      "pflicht": "Im Kübel steht ein Zitronenbaum voller gelber Früchte.",
-     "tiere": [
-      "Schmetterling",
-      "Taube"
-     ],
      "farbe": "#f2cd38"
     },
     {
      "id": "rhythmus-hoeren",
      "was": "Oleander",
      "pflicht": "Der Oleander ist voll pinker Blüten.",
-     "tiere": [
-      "Schwalbe",
-      "Katze"
-     ],
      "farbe": "#e76a9a"
     },
     {
      "id": "rhythmus-klopfen",
      "was": "Hortensien",
      "pflicht": "Die Hortensie trägt große blaue Blütenbälle.",
-     "tiere": [
-      "Spatz",
-      "Eidechse"
-     ],
      "farbe": "#5b7fd0"
     }
    ],
@@ -113,7 +91,17 @@
     "vorher": "Der Bogen ist nackter Stein.",
     "nachher": "Violette Klematis wächst über den ganzen Bogen."
    },
-   "gross": "Ein runder Tisch mit zwei Stühlen"
+   "gross": "Ein runder Tisch mit zwei Stühlen",
+   "klein": [
+    {
+     "name": "Weiße Taube",
+     "bild": "klein-taube"
+    },
+    {
+     "name": "Blauer Krug",
+     "bild": "klein-krug"
+    }
+   ]
   },
   {
    "thema": "takt",
@@ -128,39 +116,24 @@
      "id": "dreier-vierer",
      "was": "Rotkohl",
      "pflicht": "Das Beet steht dicht voll violetter Kohlköpfe.",
-     "tiere": [
-      "Schnecke"
-     ],
      "farbe": "#7d3f78"
     },
     {
      "id": "welcher-schlag",
      "was": "Tomaten",
      "pflicht": "An Stäben hängen viele rote Tomaten.",
-     "tiere": [
-      "Marienkäfer",
-      "Amsel"
-     ],
      "farbe": "#d8322a"
     },
     {
      "id": "auftakt",
      "was": "Zucchini",
      "pflicht": "Das Beet ist voll Zucchini mit großen gelben Blüten.",
-     "tiere": [
-      "Biene",
-      "Igel"
-     ],
      "farbe": "#f0c02e"
     },
     {
      "id": "einsatz",
      "was": "Kürbisse",
      "pflicht": "Zwischen den Ranken liegen große orange Kürbisse.",
-     "tiere": [
-      "Maus",
-      "Hase"
-     ],
      "farbe": "#ef7d1a"
     }
    ],
@@ -169,7 +142,17 @@
     "vorher": "Ein Bogen aus kahlen Holzstangen.",
     "nachher": "Feuerbohnen mit roten Blüten überwachsen den Bogen."
    },
-   "gross": "Ein Geräteschuppen"
+   "gross": "Ein Geräteschuppen",
+   "klein": [
+    {
+     "name": "Huhn",
+     "bild": "klein-huhn"
+    },
+    {
+     "name": "Korb mit Möhren",
+     "bild": "klein-moehrenkorb"
+    }
+   ]
   },
   {
    "thema": "chorblatt",
@@ -184,39 +167,24 @@
      "id": "chor-mitlesen",
      "was": "Kamille",
      "pflicht": "Ein dichter Teppich aus Kamille blüht weiß und gelb.",
-     "tiere": [
-      "Schmetterling",
-      "Biene"
-     ],
      "farbe": "#fbf4d8"
     },
     {
      "id": "weg-durchs-lied",
      "was": "Salbei",
      "pflicht": "Ein dichter Teppich aus Salbei blüht violett.",
-     "tiere": [
-      "Biene",
-      "Rotkehlchen"
-     ],
      "farbe": "#7a5bb0"
     },
     {
      "id": "zeichen",
      "was": "Thymian",
      "pflicht": "Ein dichter Teppich aus Thymian blüht rosa.",
-     "tiere": [
-      "Schnecke",
-      "Marienkäfer"
-     ],
      "farbe": "#e08bb0"
     },
     {
      "id": "tempo-woerter",
      "was": "Ringelblumen",
      "pflicht": "Ein dichter Teppich aus Ringelblumen blüht orange.",
-     "tiere": [
-      "Blaumeise"
-     ],
      "farbe": "#f08a24"
     }
    ],
@@ -225,7 +193,17 @@
     "vorher": "Der Baum ist kahl.",
     "nachher": "Der Holunder ist voller großer weißer Blüten."
    },
-   "gross": "Ein kleines Gewächshaus aus Glas"
+   "gross": "Ein kleines Gewächshaus aus Glas",
+   "klein": [
+    {
+     "name": "Blaumeise",
+     "bild": "klein-blaumeise"
+    },
+    {
+     "name": "Topf mit Kräutern",
+     "bild": "klein-kraeutertopf"
+    }
+   ]
   },
   {
    "thema": "notennamen",
@@ -240,31 +218,18 @@
      "id": "naechster-name",
      "was": "Kornblumen",
      "pflicht": "Das ganze Feld ist blau von Kornblumen.",
-     "tiere": [
-      "Spatz"
-     ],
      "farbe": "#3f62c0"
     },
     {
      "id": "notenname",
      "was": "Mohn",
      "pflicht": "Das ganze Feld ist rot von Mohn.",
-     "tiere": [
-      "Schmetterling",
-      "Marienkäfer",
-      "Maus",
-      "Hase"
-     ],
      "farbe": "#d8322a"
     },
     {
      "id": "ab-dem",
      "was": "Weizen",
      "pflicht": "Goldener Weizen steht hoch und dicht.",
-     "tiere": [
-      "Maus",
-      "Spatz"
-     ],
      "farbe": "#c98f22"
     }
    ],
@@ -273,7 +238,17 @@
     "vorher": "Ein schlichtes Tor aus Holz.",
     "nachher": "Am Tor hängt ein Erntekranz, daneben stehen große Garben."
    },
-   "gross": "Ein Heuwagen"
+   "gross": "Ein Heuwagen",
+   "klein": [
+    {
+     "name": "Hase",
+     "bild": "klein-hase"
+    },
+    {
+     "name": "Picknickkorb",
+     "bild": "klein-picknickkorb"
+    }
+   ]
   },
   {
    "thema": "achtel",
@@ -288,30 +263,18 @@
      "id": "eins-und",
      "was": "Lavendel",
      "pflicht": "Ein dichtes Kissen aus Lavendel blüht tiefviolett.",
-     "tiere": [
-      "Biene",
-      "Schmetterling"
-     ],
      "farbe": "#5b3f9c"
     },
     {
      "id": "rhythmus-achtel",
      "was": "Schafgarbe",
      "pflicht": "Ein dichtes Kissen aus Schafgarbe blüht leuchtend gelb.",
-     "tiere": [
-      "Biene",
-      "Igel"
-     ],
      "farbe": "#f2cd38"
     },
     {
      "id": "achtel-klopfen",
      "was": "Margeriten",
      "pflicht": "Ein dichtes Kissen aus Margeriten blüht weiß.",
-     "tiere": [
-      "Schmetterling",
-      "Marienkäfer"
-     ],
      "farbe": "#fbf8ef"
     }
    ],
@@ -320,7 +283,17 @@
     "vorher": "Zwei leere Holzbänke.",
     "nachher": "Auf den Bänken stehen große goldgelbe Bienenkörbe."
    },
-   "gross": "Eine weiße Gartenbank"
+   "gross": "Eine weiße Gartenbank",
+   "klein": [
+    {
+     "name": "Schmetterling",
+     "bild": "klein-schmetterling"
+    },
+    {
+     "name": "Strohhut",
+     "bild": "klein-strohhut"
+    }
+   ]
   },
   {
    "thema": "ziffern",
@@ -335,30 +308,18 @@
      "id": "welche-ziffer",
      "was": "Kapuzinerkresse",
      "pflicht": "Orange Blüten bedecken die erste Stufe und hängen über die Mauer.",
-     "tiere": [
-      "Schnecke"
-     ],
      "farbe": "#f07a2a"
     },
     {
      "id": "ziffern-hoeren",
      "was": "Dahlien",
      "pflicht": "Halbhohe dunkelrote Dahlien füllen die zweite Stufe.",
-     "tiere": [
-      "Schmetterling",
-      "Eidechse"
-     ],
      "farbe": "#b3202c"
     },
     {
      "id": "stimmt-melodie",
      "was": "Sonnenblumen",
      "pflicht": "Hohe Sonnenblumen füllen die dritte Stufe.",
-     "tiere": [
-      "Blaumeise",
-      "Spatz",
-      "Eichhörnchen"
-     ],
      "farbe": "#f8cf2a"
     }
    ],
@@ -367,7 +328,17 @@
     "vorher": "Kahle Holzbalken über dem Weg.",
     "nachher": "Leuchtend blaue Prunkwinden bedecken die Pergola."
    },
-   "gross": "Eine große Vogelscheuche"
+   "gross": "Eine große Vogelscheuche",
+   "klein": [
+    {
+     "name": "Rabe",
+     "bild": "klein-rabe"
+    },
+    {
+     "name": "Windrad",
+     "bild": "klein-windrad"
+    }
+   ]
   },
   {
    "thema": "punkt-bogen",
@@ -382,27 +353,18 @@
      "id": "gerade-punktiert",
      "was": "Rote Rosen",
      "pflicht": "Das Beet ist dicht voll roter Rosen.",
-     "tiere": [
-      "Rotkehlchen"
-     ],
      "farbe": "#b81f2c"
     },
     {
      "id": "punktiert-klopfen",
      "was": "Gelbe Rosen",
      "pflicht": "Das Beet ist dicht voll gelber Rosen.",
-     "tiere": [
-      "Igel"
-     ],
      "farbe": "#f3bb35"
     },
     {
      "id": "halten-binden",
      "was": "Rosa Rosen",
      "pflicht": "Das Beet ist dicht voll rosa Rosen.",
-     "tiere": [
-      "Schmetterling"
-     ],
      "farbe": "#e8548c"
     }
    ],
@@ -411,7 +373,17 @@
     "vorher": "Der Brunnen ist trocken.",
     "nachher": "Das Becken ist voll, das Wasser sprudelt."
    },
-   "gross": "Ein Rosenbogen"
+   "gross": "Ein Rosenbogen",
+   "klein": [
+    {
+     "name": "Rotkehlchen",
+     "bild": "klein-rotkehlchen"
+    },
+    {
+     "name": "Glaskugel",
+     "bild": "klein-glaskugel"
+    }
+   ]
   },
   {
    "thema": "kreuz-be",
@@ -426,30 +398,18 @@
      "id": "ganzton-halbton",
      "was": "Die Kugel",
      "pflicht": "Eine dichte grüne Kugel, übersät mit pinken Blüten.",
-     "tiere": [
-      "Amsel",
-      "Eichhörnchen"
-     ],
      "farbe": "#df4f93"
     },
     {
      "id": "note-jetzt",
      "was": "Der Kegel",
      "pflicht": "Ein hoher grüner Kegel, übersät mit weißen Blüten.",
-     "tiere": [
-      "Blaumeise",
-      "Igel"
-     ],
      "farbe": "#fbf8ef"
     },
     {
      "id": "welche-noten",
      "was": "Die Spirale",
      "pflicht": "Eine grüne Spirale, übersät mit violetten Blüten.",
-     "tiere": [
-      "Hase",
-      "Rotkehlchen"
-     ],
      "farbe": "#8a4fb5"
     }
    ],
@@ -458,7 +418,17 @@
     "vorher": "Kahle Zweige über dem Weg.",
     "nachher": "Ein dichtes Tor mit weißen Blüten, davor glänzt eine goldene Sonnenuhr."
    },
-   "gross": "Ein runder Pavillon"
+   "gross": "Ein runder Pavillon",
+   "klein": [
+    {
+     "name": "Eichhörnchen",
+     "bild": "klein-eichhoernchen"
+    },
+    {
+     "name": "Steinkugel",
+     "bild": "klein-steinkugel"
+    }
+   ]
   },
   {
    "thema": "spruenge",
@@ -473,31 +443,18 @@
      "id": "wie-gross",
      "was": "Weiße Seerosen",
      "pflicht": "Viele große Blätter mit weißen Blüten schwimmen auf dem Wasser.",
-     "tiere": [
-      "Frosch",
-      "Libelle"
-     ],
      "farbe": "#fbf8ef"
     },
     {
      "id": "ziffer-zu-ziffer",
      "was": "Rosa Seerosen",
      "pflicht": "Viele große Blätter mit rosa Blüten schwimmen auf dem Wasser.",
-     "tiere": [
-      "Ente",
-      "Entenküken"
-     ],
      "farbe": "#ec86ab"
     },
     {
      "id": "sprung-hoeren",
      "was": "Gelbe Seerosen",
      "pflicht": "Viele große Blätter mit gelben Blüten schwimmen auf dem Wasser.",
-     "tiere": [
-      "Goldfisch",
-      "Libelle",
-      "Frosch"
-     ],
      "farbe": "#f4d03c"
     }
    ],
@@ -506,7 +463,17 @@
     "vorher": "Eine schlichte Brücke aus Holz.",
     "nachher": "Am Geländer hängen Kästen voller roter Blumen."
    },
-   "gross": "Ein Ruderboot"
+   "gross": "Ein Ruderboot",
+   "klein": [
+    {
+     "name": "Ente",
+     "bild": "klein-ente"
+    },
+    {
+     "name": "Frosch auf einem Blatt",
+     "bild": "klein-frosch"
+    }
+   ]
   },
   {
    "thema": "schnell",
@@ -521,38 +488,24 @@
      "id": "zwei-drei-vier",
      "was": "Enzian",
      "pflicht": "Alle Lücken zwischen den Felsen sind voll blauem Enzian.",
-     "tiere": [
-      "Eidechse"
-     ],
      "farbe": "#2f55b8"
     },
     {
      "id": "lang-kurz",
      "was": "Steinnelken",
      "pflicht": "Rosa Steinnelken überziehen die Felsen.",
-     "tiere": [
-      "Schmetterling",
-      "Bachstelze"
-     ],
      "farbe": "#e5779f"
     },
     {
      "id": "schlag-sechsachtel",
      "was": "Trollblumen",
      "pflicht": "Gelbe Trollblumen überziehen die Felsen.",
-     "tiere": [
-      "Biene",
-      "Eidechse"
-     ],
      "farbe": "#f2d23c"
     },
     {
      "id": "zwei-schlaege",
      "was": "Alpenrosen",
      "pflicht": "Rote Alpenrosen überziehen die Felsen.",
-     "tiere": [
-      "Murmeltier"
-     ],
      "farbe": "#c6283a"
     }
    ],
@@ -561,7 +514,17 @@
     "vorher": "Trockene Felsstufen.",
     "nachher": "Ein Wasserfall fließt in ein blaues Becken."
    },
-   "gross": "Eine kleine Mühle mit Wasserrad"
+   "gross": "Eine kleine Mühle mit Wasserrad",
+   "klein": [
+    {
+     "name": "Murmeltier",
+     "bild": "klein-murmeltier"
+    },
+    {
+     "name": "Steintürmchen",
+     "bild": "klein-steintuermchen"
+    }
+   ]
   },
   {
    "thema": "dreiklang",
@@ -576,31 +539,18 @@
      "id": "dur-moll",
      "was": "Iris, links",
      "pflicht": "Das Beet ist dicht voll blauer Iris.",
-     "tiere": [
-      "Taube",
-      "Spatz"
-     ],
      "farbe": "#4a66c4"
     },
     {
      "id": "ziffern-moll",
      "was": "Pfingstrosen, rechts",
      "pflicht": "Das Beet ist dicht voll weinroter Pfingstrosen.",
-     "tiere": [
-      "Katze",
-      "Taube"
-     ],
      "farbe": "#a12a52"
     },
     {
      "id": "einsatzton",
      "was": "Lilien, in der Mitte",
      "pflicht": "Das Beet ist dicht voll weißer Lilien.",
-     "tiere": [
-      "Amsel",
-      "Schwalbe",
-      "Schmetterling"
-     ],
      "farbe": "#fbf8ef"
     }
    ],
@@ -609,7 +559,17 @@
     "vorher": "Der Bogen ist nackter Stein.",
     "nachher": "Blauregen hängt in langen Trauben vom Bogen."
    },
-   "gross": "Eine große Glocke in einem Holzgestell"
+   "gross": "Eine große Glocke in einem Holzgestell",
+   "klein": [
+    {
+     "name": "Katze",
+     "bild": "klein-katze"
+    },
+    {
+     "name": "Vogeltränke",
+     "bild": "klein-vogeltraenke"
+    }
+   ]
   },
   {
    "thema": "stimme-chor",
@@ -624,41 +584,24 @@
      "id": "ton-behalten",
      "was": "Erste Zeile",
      "pflicht": "Gelbes Laub, dazwischen viele große blaue Trauben.",
-     "tiere": [
-      "Amsel",
-      "Igel"
-     ],
      "farbe": "#f0b429"
     },
     {
      "id": "woher-ton",
      "was": "Zweite Zeile",
      "pflicht": "Oranges Laub, dazwischen viele große helle Trauben.",
-     "tiere": [
-      "Spatz",
-      "Fuchs"
-     ],
      "farbe": "#e88a24"
     },
     {
      "id": "stimme-hoeren",
      "was": "Dritte Zeile",
      "pflicht": "Gelbes Laub, dazwischen viele große rote Trauben.",
-     "tiere": [
-      "Rotkehlchen",
-      "Eichhörnchen"
-     ],
      "farbe": "#f0b429"
     },
     {
      "id": "spannung",
      "was": "Vierte Zeile",
      "pflicht": "Oranges Laub, dazwischen viele große blaue Trauben.",
-     "tiere": [
-      "Hase",
-      "Amsel",
-      "Maus"
-     ],
      "farbe": "#e88a24"
     }
    ],
@@ -667,7 +610,17 @@
     "vorher": "Ein kahles Holzgerüst über dem Weg.",
     "nachher": "Rotes Laub und Trauben bedecken die Laube."
    },
-   "gross": "Ein Wagen voller Körbe mit Trauben"
+   "gross": "Ein Wagen voller Körbe mit Trauben",
+   "klein": [
+    {
+     "name": "Igel",
+     "bild": "klein-igel"
+    },
+    {
+     "name": "Korb mit Trauben",
+     "bild": "klein-traubenkorb"
+    }
+   ]
   },
   {
    "thema": "neues-lied",
@@ -682,30 +635,18 @@
      "id": "erst-schauen",
      "was": "Nachtkerzen",
      "pflicht": "Das Beet ist dicht voll leuchtend gelber Nachtkerzen.",
-     "tiere": [
-      "Nachtfalter"
-     ],
      "farbe": "#f5dc55"
     },
     {
      "id": "erst-rhythmus",
      "was": "Mondwinden",
      "pflicht": "Das Rankgerüst ist voll großer weißer Blüten.",
-     "tiere": [
-      "Eule",
-      "Nachtfalter"
-     ],
      "farbe": "#fbf8ef"
     },
     {
      "id": "still-lesen",
      "was": "Farne",
      "pflicht": "Große hellgrüne Farne füllen das Beet.",
-     "tiere": [
-      "Glühwürmchen",
-      "Igel",
-      "Fledermaus"
-     ],
      "farbe": "#a9c98a"
     }
    ],
@@ -714,7 +655,17 @@
     "vorher": "Alle Laternen sind dunkel.",
     "nachher": "Die Laternen gehen an und beleuchten den Weg zur Kapelle."
    },
-   "gross": "Eine Gartenlaube mit warmem Licht"
+   "gross": "Eine Gartenlaube mit warmem Licht",
+   "klein": [
+    {
+     "name": "Eule",
+     "bild": "klein-eule"
+    },
+    {
+     "name": "Windlicht",
+     "bild": "klein-windlicht"
+    }
+   ]
   }
  ],
  "kapelle": {

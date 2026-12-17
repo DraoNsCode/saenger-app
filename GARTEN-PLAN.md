@@ -18,7 +18,7 @@ Daraus folgt (Claudes Wahl):
 - **Die Bodenfarbe trägt den Bereich.** Nachbarn unterscheiden sich stark. Grün ist nur noch in zwei von 14 Bereichen die Grundfarbe.
 - **Keine Kulisse.** Auf dem Boden steht nur, was zu einer Station gehört, dazu Weg und Grenzmauer. Ein Beet ist auf dem Handy (390 Punkte breit) rund 240 Punkte breit, im Garten aus dem Lageplan waren es im Mittel etwa 131.
 - **Es blüht schon nach der Pflicht.** Im alten Garten war ein geschafftes Beet nur grün, erst Freiwilliges brachte Blüten. Das war ein Grund für das viele Grün. Jetzt hat ein Beet nur zwei Zustände: leer und voll in Blüte.
-- **Freiwilliges bringt eigene kleine Bilder** (Daniel, 17.12.2026), kein volleres Beet: je Übung ein Tier, dazu etwas Großes, wenn im Bereich alles geschafft ist.
+- **Freiwilliges bringt eigene kleine Bilder** (Daniel, 17.12.2026), kein volleres Beet: je Übung ein kleines Tier oder einen Gegenstand, dazu etwas Großes, wenn im Bereich alles geschafft ist.
 - **Der gemischte Abschluss ist ein eigenes Bauwerk**, meist das Tor in den nächsten Bereich. Es hat zwei Zustände.
 
 ## 2. Bewertung der bisherigen Wege
@@ -34,13 +34,13 @@ Das Teure war also nie das Malen selbst, sondern das nachträgliche Ändern: Zus
 
 ## 3. Neues Vorgehen
 
-1. **Ein Baustein, ein Bild, alle Zustände.** Die KI malt denselben Baustein untereinander, leer und in voller Blüte (in den Proben dreimal, mit einem Zustand dazwischen, der seit Daniels Idee mit den Tieren wegfällt). Weil alles in einem Bild entsteht, stimmen Einfassung, Größe, Licht und Blickwinkel überein. Dauer etwa zehn Sekunden.
+1. **Ein Baustein, ein Bild, alle Zustände.** Die KI malt denselben Baustein untereinander, leer und in voller Blüte (in den Proben dreimal, mit einem Zustand dazwischen, der seit Daniels Idee mit den kleinen Bildern wegfällt). Weil alles in einem Bild entsteht, stimmen Einfassung, Größe, Licht und Blickwinkel überein. Dauer etwa zehn Sekunden.
 2. **Kräftige Grundfarbe statt Weiß.** Gemalt wird auf Blau (bei Wasser auf Orange). So lässt sich alles per Rechnung sauber ausschneiden, auch heller Stein, und der Schatten wird durchsichtig. Auf hellbraunem Grund gingen die Steine verloren.
 3. **Boden und Weg rechnet der Code** aus einem einzigen KI-Bild. Der gemalte Weg darin wird abgerollt und in überall gleicher Breite auf die eigene Kurve gelegt, der Grund bekommt die Farbe des Bereichs. Es gibt keine Nähte, weil jede Grenze eine Mauer mit Durchgang ist.
 4. **Die App setzt zusammen.** Boden, Beet im passenden Zustand, Steine und Namen liegen als einzelne Teile übereinander. Eine neue Station ist ein neues Teil.
 5. **Für besondere Anlagen das Netz** (Daniels erste Idee): Der Code zeichnet die Umrisse, die KI malt dasselbe Netz dreimal aus. Die Zustände passen dann Punkt für Punkt.
 
-Werkzeuge in `garten/bau/`: `schneiden.py` (Bausteine), `tiere.py` (Tiere und andere einzelne Dinge), `boden.py` (Boden und Weg), `baender.py` (Bänder, Treppe, Mauer), `rondell.py` (Anlage aus dem Netz), `blaetter.json` und `bereiche.json` (Maße), `eingaben.json` (Texte für die KI), `blatt/` (KI-Bilder), `teile/` (fertige Teile).
+Werkzeuge in `garten/bau/`: `schneiden.py` (Bausteine), `kleines.py` (Tiere und andere einzelne Dinge), `boden.py` (Boden und Weg), `baender.py` (Bänder, Treppe, Mauer), `rondell.py` (Anlage aus dem Netz), `blaetter.json` und `bereiche.json` (Maße), `eingaben.json` (Texte für die KI), `blatt/` (KI-Bilder), `teile/` (fertige Teile).
 
 **Was schon schiefging und wie es geht:** „Cherry trees“ am Anfang des Textes ergab drei voll blühende Bäume. Zuerst das Wachstum, dann die Pflanze beschreiben („a growth chart …, top: a leafless winter tree …“), dann klappt es. Reine Farbflächen sperrt der Filter des Bilddienstes.
 
@@ -66,13 +66,13 @@ Vorschlag vom 17.12.2026, auf Daniels Wunsch: „Wir müssen das festlegen, bevo
 
 1. **Am Anfang** ist alles angelegt, aber leer oder kahl. Bereiche, die noch nicht frei sind, sehen genauso aus. Man sieht also von Anfang an den ganzen Garten in seinen Bodenfarben.
 2. **Pflicht:** Ist die Pflichtstation geschafft, blüht das Beet sofort ganz voll in seiner Farbe. Es gibt nur diese zwei Zustände.
-3. **Freiwillig** (Daniels Idee): Jede freiwillige Übung bringt ein kleines Tier an einen festen Platz bei seinem Beet. Es ist nur ein Zeichen und soll dem Beet nicht die Schau stehlen.
-4. **Alles im Bereich geschafft** (Daniels Idee): Etwas Großes kommt dazu, etwa ein Rosenbogen oder ein Schuppen.
+3. **Freiwillig** (Daniels Idee): Jede freiwillige Übung bringt ein kleines Bild an einen festen Platz bei ihrem Beet. Es ist nur ein Zeichen, das Beet bleibt die Hauptsache.
+4. **Alles im Bereich geschafft** (Daniels Idee, die 14 großen Stücke von ihm am 17.12.2026 für gut befunden): Etwas Großes kommt dazu, etwa ein Rosenbogen oder ein Schuppen.
 5. **Alles gemischt** schmückt den Durchgang zum nächsten Bereich. In den Anlagen der Form B kann es stattdessen die Mitte sein.
 6. **Nichts verwelkt.** Steht etwas zum Wiederholen an, erscheint eine Gießkanne, das Beet bleibt, wie es ist.
-7. **Später erscheinende Übungen** (fünf der 93): Ihr Tier kommt erst mit ihnen. Für das Große zählen sie nicht mit, sonst ließe sich der erste Bereich erst ab Thema 6 abschließen.
+7. **Später erscheinende Übungen** (fünf der 93): Ihr Bild kommt erst mit ihnen. Für das Große zählen sie nicht mit, sonst ließe sich der erste Bereich erst ab Thema 6 abschließen.
 
-**Machbar?** Daniel: „Ich würde erst schauen, ob eine Änderung für jede Übung machbar ist.“ Ja. Für alle 93 freiwilligen Übungen reichen 28 verschiedene Tiere, dieselben kommen in mehreren Bereichen vor. Acht Tiere entstehen in einem einzigen KI-Bild und ließen sich beim ersten Versuch sauber ausschneiden (`garten/bau/blatt/probe-tiere.webp`). Im Rosengarten ausprobiert, auf Handygröße: leer, Pflicht, drei Tiere, dazu eine Bank, und zur Probe mit acht Tieren (`garten/bau/blatt/probe-tiere-im-garten.webp`). Auch mit acht bleiben die Beete die Hauptsache. Die Höchstzahl ist neun (Weinberg). Für die Beete spart es einen Zustand.
+**Kleine Bilder:** Je Bereich gibt es nur zwei, ein Tier und einen Gegenstand, im Wechsel (Vorschlag nach Daniels Rückmeldung vom 17.12.2026: „Du kannst auch pro Level 1-3 Tiere nehmen und diese mehrmals verwenden. Außerdem überlege, ob du statt Tieren auch noch andere Details einbauen kannst.“). Das wirkt ruhiger als lauter verschiedene Tiere, und jeder Bereich bekommt sein eigenes Paar. Alle 28 sind als Probe gemalt und ausgeschnitten (`garten/bau/teile/klein-*.webp`, zusammen etwa 240 KB) und heben sich von ihrem Boden ab. Verworfen: Strohballen (geht im gelben Kornfeld unter) und Katze im Klosterhof (orange auf ziegelrot, sie sitzt jetzt im Kreuzgang). Probe im Rosengarten in Handygröße, auch mit neun Stück, der Höchstzahl im Weinberg: `garten/bau/blatt/probe-kleines-im-garten.webp`. Im gewählten Zeichenstil werden sie noch einmal gemalt.
 
 Gegenüber dem ersten Entwurf geändert: einige Bodenfarben, weil sich der Weg oder die Blüten kaum abhoben (vor allem Gemüsegarten, Kräutergarten, Kornfeld, Kreuzgang und Weinberg), und einige Pflanzen, für mehr Farbe und weniger Grün.
 
@@ -83,13 +83,15 @@ Vier große Obstbäume, jeder in einem runden Beet. Boden: maigrüne Wiese (`#b5
 
 **Am Anfang:** Die Bäume sind kahl, unter ihnen liegt nackte Erde.
 
-| Station | Was | Nach der Pflicht | Je freiwilliger Übung ein Tier |
+| Station | Was | Nach der Pflicht | Freiwillige Übungen |
 |---|---|---|---|
-| Höher, tiefer oder gleich? | Kirschbaum | Der Baum ist über und über voll weißer und zartrosa Blüten. | Nur ein Schritt Unterschied: Amsel<br>Drei Töne: Rotkehlchen |
-| Schritt, Sprung oder gleich? | Apfelbaum | Der Baum ist voll kräftig rosa Blüten. | Mit Hilfslinien: Hase<br>Der größte Sprung: Igel |
-| Welches Notenbild passt? | Birnbaum | Der Baum ist voll schneeweißer Blüten. | Vier und fünf Töne: Blaumeise<br>Nachsummen: Schmetterling<br>Mit Rhythmus: Biene (ab Thema 6) |
-| Wo sind wir? | Pfirsichbaum | Der Baum ist voll leuchtend pinker Blüten. | Viele gleiche Töne: Eichhörnchen |
+| Höher, tiefer oder gleich? | Kirschbaum | Der Baum ist über und über voll weißer und zartrosa Blüten. | Nur ein Schritt Unterschied: Amsel<br>Drei Töne: Vogelhaus |
+| Schritt, Sprung oder gleich? | Apfelbaum | Der Baum ist voll kräftig rosa Blüten. | Mit Hilfslinien: Amsel<br>Der größte Sprung: Vogelhaus |
+| Welches Notenbild passt? | Birnbaum | Der Baum ist voll schneeweißer Blüten. | Vier und fünf Töne: Amsel<br>Nachsummen: Vogelhaus<br>Mit Rhythmus: Amsel (ab Thema 6) |
+| Wo sind wir? | Pfirsichbaum | Der Baum ist voll leuchtend pinker Blüten. | Viele gleiche Töne: Vogelhaus |
 | Alles gemischt | Holzgatter | vorher: Das Gatter ist geschlossen und kahl. Danach: Das Gatter steht offen, darüber hängt ein Kranz aus Blüten. | – |
+
+**Kleine Bilder:** Amsel und Vogelhaus, im Wechsel.
 
 **Alles im Bereich geschafft:** Eine Schubkarre voller Blumen.
 
@@ -99,13 +101,15 @@ Ein warmer Hof mit großen, hellen Steinkübeln. Boden: ziegelrotes Pflaster (`#
 
 **Am Anfang:** An jeder Station steht ein einzelner Kübel mit nackter Erde.
 
-| Station | Was | Nach der Pflicht | Je freiwilliger Übung ein Tier |
+| Station | Was | Nach der Pflicht | Freiwillige Übungen |
 |---|---|---|---|
-| Im Schlag bleiben | Geranien | Der Kübel quillt über von roten Geranien. | Acht Schläge Stille: Taube<br>Langsam: Spatz |
-| Wie lang ist die Note? | Zitronenbaum | Im Kübel steht ein Zitronenbaum voller gelber Früchte. | Die Namen dazu: Schmetterling<br>Den Ton aushalten: Taube |
-| Welcher Rhythmus erklingt? | Oleander | Der Oleander ist voll pinker Blüten. | Mit Pausen: Schwalbe<br>Längere Rhythmen: Katze |
-| Rhythmus klopfen | Hortensien | Die Hortensie trägt große blaue Blütenbälle. | Mit Pausen: Spatz<br>Ohne hörbaren Schlag: Eidechse |
+| Im Schlag bleiben | Geranien | Der Kübel quillt über von roten Geranien. | Acht Schläge Stille: Weiße Taube<br>Langsam: Blauer Krug |
+| Wie lang ist die Note? | Zitronenbaum | Im Kübel steht ein Zitronenbaum voller gelber Früchte. | Die Namen dazu: Weiße Taube<br>Den Ton aushalten: Blauer Krug |
+| Welcher Rhythmus erklingt? | Oleander | Der Oleander ist voll pinker Blüten. | Mit Pausen: Weiße Taube<br>Längere Rhythmen: Blauer Krug |
+| Rhythmus klopfen | Hortensien | Die Hortensie trägt große blaue Blütenbälle. | Mit Pausen: Weiße Taube<br>Ohne hörbaren Schlag: Blauer Krug |
 | Alles gemischt | Steinbogen | vorher: Der Bogen ist nackter Stein. Danach: Violette Klematis wächst über den ganzen Bogen. | – |
+
+**Kleine Bilder:** Weiße Taube und Blauer Krug, im Wechsel.
 
 **Alles im Bereich geschafft:** Ein runder Tisch mit zwei Stühlen.
 
@@ -115,13 +119,15 @@ Vier Beete mit Holzrahmen, jedes in einer kräftigen Farbe. Boden: braune Erde (
 
 **Am Anfang:** In den Holzrahmen liegt nur dunkle Erde.
 
-| Station | Was | Nach der Pflicht | Je freiwilliger Übung ein Tier |
+| Station | Was | Nach der Pflicht | Freiwillige Übungen |
 |---|---|---|---|
-| Dreier oder Vierer? | Rotkohl | Das Beet steht dicht voll violetter Kohlköpfe. | Nur die Melodie: Schnecke |
-| Auf welchem Schlag? | Tomaten | An Stäben hängen viele rote Tomaten. | Mit Pausen: Marienkäfer<br>Zwei Takte: Amsel |
-| Der Auftakt | Zucchini | Das Beet ist voll Zucchini mit großen gelben Blüten. | Auftakt mit zwei Noten: Biene<br>Auftakt mit Achteln: Igel (ab Thema 6) |
-| Einsatz nach der Pause | Kürbisse | Zwischen den Ranken liegen große orange Kürbisse. | Einsatz mitten im Takt: Maus<br>Vier Takte Pause: Hase |
+| Dreier oder Vierer? | Rotkohl | Das Beet steht dicht voll violetter Kohlköpfe. | Nur die Melodie: Huhn |
+| Auf welchem Schlag? | Tomaten | An Stäben hängen viele rote Tomaten. | Mit Pausen: Korb mit Möhren<br>Zwei Takte: Huhn |
+| Der Auftakt | Zucchini | Das Beet ist voll Zucchini mit großen gelben Blüten. | Auftakt mit zwei Noten: Korb mit Möhren<br>Auftakt mit Achteln: Huhn (ab Thema 6) |
+| Einsatz nach der Pause | Kürbisse | Zwischen den Ranken liegen große orange Kürbisse. | Einsatz mitten im Takt: Korb mit Möhren<br>Vier Takte Pause: Huhn |
 | Alles gemischt | Bohnenbogen | vorher: Ein Bogen aus kahlen Holzstangen. Danach: Feuerbohnen mit roten Blüten überwachsen den Bogen. | – |
+
+**Kleine Bilder:** Huhn und Korb mit Möhren, im Wechsel.
 
 **Alles im Bereich geschafft:** Ein Geräteschuppen.
 
@@ -131,13 +137,15 @@ Ein großes Kräuterrad aus vier Beeten mit einem Baum in der Mitte. Boden: hell
 
 **Am Anfang:** Das Rad ist angelegt, in den Beeten liegt nackte Erde.
 
-| Station | Was | Nach der Pflicht | Je freiwilliger Übung ein Tier |
+| Station | Was | Nach der Pflicht | Freiwillige Übungen |
 |---|---|---|---|
-| Mitlesen mit allen Stimmen | Kamille | Ein dichter Teppich aus Kamille blüht weiß und gelb. | Alle gleich laut: Schmetterling<br>Mitten im Lied dazukommen: Biene |
-| Der Weg durchs Lied | Salbei | Ein dichter Teppich aus Salbei blüht violett. | Zurück zum Anfang oder zum Zeichen: Biene<br>Mit Coda: Rotkehlchen |
-| Was bedeutet das Zeichen? | Thymian | Ein dichter Teppich aus Thymian blüht rosa. | Welches Zeichen hörst du?: Schnecke<br>Seltenere Zeichen: Marienkäfer |
+| Mitlesen mit allen Stimmen | Kamille | Ein dichter Teppich aus Kamille blüht weiß und gelb. | Alle gleich laut: Blaumeise<br>Mitten im Lied dazukommen: Topf mit Kräutern |
+| Der Weg durchs Lied | Salbei | Ein dichter Teppich aus Salbei blüht violett. | Zurück zum Anfang oder zum Zeichen: Blaumeise<br>Mit Coda: Topf mit Kräutern |
+| Was bedeutet das Zeichen? | Thymian | Ein dichter Teppich aus Thymian blüht rosa. | Welches Zeichen hörst du?: Blaumeise<br>Seltenere Zeichen: Topf mit Kräutern |
 | Andante oder Allegro? | Ringelblumen | Ein dichter Teppich aus Ringelblumen blüht orange. | Dolce oder maestoso?: Blaumeise |
 | Alles gemischt | Holunderbaum in der Mitte | vorher: Der Baum ist kahl. Danach: Der Holunder ist voller großer weißer Blüten. | – |
+
+**Kleine Bilder:** Blaumeise und Topf mit Kräutern, im Wechsel.
 
 **Alles im Bereich geschafft:** Ein kleines Gewächshaus aus Glas.
 
@@ -147,12 +155,14 @@ Drei breite Felder übereinander, eine Treppe führt hindurch. Boden: helles Str
 
 **Am Anfang:** Alle Felder sind frisch gepflügt und leer.
 
-| Station | Was | Nach der Pflicht | Je freiwilliger Übung ein Tier |
+| Station | Was | Nach der Pflicht | Freiwillige Übungen |
 |---|---|---|---|
-| Der nächste Name | Kornblumen | Das ganze Feld ist blau von Kornblumen. | Auch Sprünge: Spatz |
-| Wie heißt die Note? | Mohn | Das ganze Feld ist rot von Mohn. | Das ganze Notensystem: Schmetterling<br>Notenwörter: Marienkäfer<br>Note und Taste: Maus<br>Schwarze Tasten: Hase (ab Thema 9) |
-| „Ab dem a, bitte“ | Weizen | Goldener Weizen steht hoch und dicht. | Mit allen vier Stimmen: Maus<br>Im anderen Schlüssel: Spatz |
+| Der nächste Name | Kornblumen | Das ganze Feld ist blau von Kornblumen. | Auch Sprünge: Hase |
+| Wie heißt die Note? | Mohn | Das ganze Feld ist rot von Mohn. | Das ganze Notensystem: Picknickkorb<br>Notenwörter: Hase<br>Note und Taste: Picknickkorb<br>Schwarze Tasten: Hase (ab Thema 9) |
+| „Ab dem a, bitte“ | Weizen | Goldener Weizen steht hoch und dicht. | Mit allen vier Stimmen: Picknickkorb<br>Im anderen Schlüssel: Hase |
 | Alles gemischt | Feldtor | vorher: Ein schlichtes Tor aus Holz. Danach: Am Tor hängt ein Erntekranz, daneben stehen große Garben. | – |
+
+**Kleine Bilder:** Hase und Picknickkorb, im Wechsel.
 
 **Alles im Bereich geschafft:** Ein Heuwagen.
 
@@ -162,12 +172,14 @@ Drei große, runde Blütenkissen. Boden: zartvioletter Kies (`#c3b3d9`). Form A.
 
 **Am Anfang:** In den runden Beeten liegt nackte Erde.
 
-| Station | Was | Nach der Pflicht | Je freiwilliger Übung ein Tier |
+| Station | Was | Nach der Pflicht | Freiwillige Übungen |
 |---|---|---|---|
-| Eins und zwei und | Lavendel | Ein dichtes Kissen aus Lavendel blüht tiefviolett. | Mit Achtelpausen: Biene<br>Wann kommt der nächste Ton?: Schmetterling (ab Thema 8) |
-| Welcher Rhythmus mit Achteln? | Schafgarbe | Ein dichtes Kissen aus Schafgarbe blüht leuchtend gelb. | Mit Achtelpausen: Biene<br>Welcher Schlag klang anders?: Igel |
-| Achtel klopfen | Margeriten | Ein dichtes Kissen aus Margeriten blüht weiß. | Mit Pausen: Schmetterling<br>Ohne hörbaren Schlag: Marienkäfer |
+| Eins und zwei und | Lavendel | Ein dichtes Kissen aus Lavendel blüht tiefviolett. | Mit Achtelpausen: Schmetterling<br>Wann kommt der nächste Ton?: Strohhut (ab Thema 8) |
+| Welcher Rhythmus mit Achteln? | Schafgarbe | Ein dichtes Kissen aus Schafgarbe blüht leuchtend gelb. | Mit Achtelpausen: Schmetterling<br>Welcher Schlag klang anders?: Strohhut |
+| Achtel klopfen | Margeriten | Ein dichtes Kissen aus Margeriten blüht weiß. | Mit Pausen: Schmetterling<br>Ohne hörbaren Schlag: Strohhut |
 | Alles gemischt | Bienenkörbe am Durchgang | vorher: Zwei leere Holzbänke. Danach: Auf den Bänken stehen große goldgelbe Bienenkörbe. | – |
+
+**Kleine Bilder:** Schmetterling und Strohhut, im Wechsel.
 
 **Alles im Bereich geschafft:** Eine weiße Gartenbank.
 
@@ -177,12 +189,14 @@ Drei Stufen am Hang. Von Stufe zu Stufe werden die Blumen höher. Boden: dunkles
 
 **Am Anfang:** Die Stufen sind gemauert, aber leer.
 
-| Station | Was | Nach der Pflicht | Je freiwilliger Übung ein Tier |
+| Station | Was | Nach der Pflicht | Freiwillige Übungen |
 |---|---|---|---|
-| Welche Ziffer? | Kapuzinerkresse | Orange Blüten bedecken die erste Stufe und hängen über die Mauer. | Eine ganze Zeile: Schnecke |
-| Ziffern hören | Dahlien | Halbhohe dunkelrote Dahlien füllen die zweite Stufe. | Von 1 bis 5: Schmetterling<br>Alle Ziffern: Eidechse |
-| Stimmt die Melodie? | Sonnenblumen | Hohe Sonnenblumen füllen die dritte Stufe. | Knapp daneben: Blaumeise<br>Längere Zeile: Spatz<br>Mit Sprüngen: Eichhörnchen (ab Thema 10) |
+| Welche Ziffer? | Kapuzinerkresse | Orange Blüten bedecken die erste Stufe und hängen über die Mauer. | Eine ganze Zeile: Rabe |
+| Ziffern hören | Dahlien | Halbhohe dunkelrote Dahlien füllen die zweite Stufe. | Von 1 bis 5: Windrad<br>Alle Ziffern: Rabe |
+| Stimmt die Melodie? | Sonnenblumen | Hohe Sonnenblumen füllen die dritte Stufe. | Knapp daneben: Windrad<br>Längere Zeile: Rabe<br>Mit Sprüngen: Windrad (ab Thema 10) |
 | Alles gemischt | Pergola | vorher: Kahle Holzbalken über dem Weg. Danach: Leuchtend blaue Prunkwinden bedecken die Pergola. | – |
+
+**Kleine Bilder:** Rabe und Windrad, im Wechsel.
 
 **Alles im Bereich geschafft:** Eine große Vogelscheuche.
 
@@ -192,12 +206,14 @@ Drei Rosenbeete um einen Brunnen. Boden: altrosa Kies (`#dfaa9c`). Form B.
 
 **Am Anfang:** Die Beete sind leer, der Brunnen ist trocken.
 
-| Station | Was | Nach der Pflicht | Je freiwilliger Übung ein Tier |
+| Station | Was | Nach der Pflicht | Freiwillige Übungen |
 |---|---|---|---|
 | Gerade oder punktiert? | Rote Rosen | Das Beet ist dicht voll roter Rosen. | Mit Haltebogen: Rotkehlchen |
-| Punktiert klopfen | Gelbe Rosen | Das Beet ist dicht voll gelber Rosen. | Ohne hörbaren Schlag: Igel |
-| Halten oder binden? | Rosa Rosen | Das Beet ist dicht voll rosa Rosen. | Wie viele Töne auf dieser Silbe?: Schmetterling |
+| Punktiert klopfen | Gelbe Rosen | Das Beet ist dicht voll gelber Rosen. | Ohne hörbaren Schlag: Glaskugel |
+| Halten oder binden? | Rosa Rosen | Das Beet ist dicht voll rosa Rosen. | Wie viele Töne auf dieser Silbe?: Rotkehlchen |
 | Alles gemischt | Brunnen in der Mitte | vorher: Der Brunnen ist trocken. Danach: Das Becken ist voll, das Wasser sprudelt. | – |
+
+**Kleine Bilder:** Rotkehlchen und Glaskugel, im Wechsel.
 
 **Alles im Bereich geschafft:** Ein Rosenbogen.
 
@@ -207,12 +223,14 @@ Drei große geschnittene Hecken, jede in einer anderen Form. Boden: sattgrüner 
 
 **Am Anfang:** Man sieht nur kahle Äste, schon in der Form der Hecke.
 
-| Station | Was | Nach der Pflicht | Je freiwilliger Übung ein Tier |
+| Station | Was | Nach der Pflicht | Freiwillige Übungen |
 |---|---|---|---|
-| Ganzton oder Halbton? | Die Kugel | Eine dichte grüne Kugel, übersät mit pinken Blüten. | Nur ein Schritt: Amsel<br>Wo war der kleine Schritt?: Eichhörnchen |
-| Wie heißt die Note jetzt? | Der Kegel | Ein hoher grüner Kegel, übersät mit weißen Blüten. | Mit Auflösungszeichen: Blaumeise<br>Mit oder ohne Vorzeichen?: Igel |
-| Welche Noten ändern sich? | Die Spirale | Eine grüne Spirale, übersät mit violetten Blüten. | Mehrere Vorzeichen: Hase<br>Gilt es hier noch?: Rotkehlchen |
+| Ganzton oder Halbton? | Die Kugel | Eine dichte grüne Kugel, übersät mit pinken Blüten. | Nur ein Schritt: Eichhörnchen<br>Wo war der kleine Schritt?: Steinkugel |
+| Wie heißt die Note jetzt? | Der Kegel | Ein hoher grüner Kegel, übersät mit weißen Blüten. | Mit Auflösungszeichen: Eichhörnchen<br>Mit oder ohne Vorzeichen?: Steinkugel |
+| Welche Noten ändern sich? | Die Spirale | Eine grüne Spirale, übersät mit violetten Blüten. | Mehrere Vorzeichen: Eichhörnchen<br>Gilt es hier noch?: Steinkugel |
 | Alles gemischt | Heckentor | vorher: Kahle Zweige über dem Weg. Danach: Ein dichtes Tor mit weißen Blüten, davor glänzt eine goldene Sonnenuhr. | – |
+
+**Kleine Bilder:** Eichhörnchen und Steinkugel, im Wechsel.
 
 **Alles im Bereich geschafft:** Ein runder Pavillon.
 
@@ -222,12 +240,14 @@ Der Weg führt auf großen Trittsteinen über das Wasser. Boden: blaues Wasser (
 
 **Am Anfang:** Auf dem Wasser schwimmen nur ein paar kleine grüne Blätter.
 
-| Station | Was | Nach der Pflicht | Je freiwilliger Übung ein Tier |
+| Station | Was | Nach der Pflicht | Freiwillige Übungen |
 |---|---|---|---|
-| Wie groß ist der Sprung? | Weiße Seerosen | Viele große Blätter mit weißen Blüten schwimmen auf dem Wasser. | Bis zur Oktave: Frosch<br>Große und kleine Terz: Libelle |
-| Von welcher Ziffer zu welcher? | Rosa Seerosen | Viele große Blätter mit rosa Blüten schwimmen auf dem Wasser. | Abwärts: Ente<br>Finde den Sprung: Entenküken |
-| Welcher Sprung war das? | Gelbe Seerosen | Viele große Blätter mit gelben Blüten schwimmen auf dem Wasser. | Nicht nur von der 1: Goldfisch<br>Bis zur Oktave: Libelle<br>Sprünge singen: Frosch |
+| Wie groß ist der Sprung? | Weiße Seerosen | Viele große Blätter mit weißen Blüten schwimmen auf dem Wasser. | Bis zur Oktave: Ente<br>Große und kleine Terz: Frosch auf einem Blatt |
+| Von welcher Ziffer zu welcher? | Rosa Seerosen | Viele große Blätter mit rosa Blüten schwimmen auf dem Wasser. | Abwärts: Ente<br>Finde den Sprung: Frosch auf einem Blatt |
+| Welcher Sprung war das? | Gelbe Seerosen | Viele große Blätter mit gelben Blüten schwimmen auf dem Wasser. | Nicht nur von der 1: Ente<br>Bis zur Oktave: Frosch auf einem Blatt<br>Sprünge singen: Ente |
 | Alles gemischt | Holzbrücke | vorher: Eine schlichte Brücke aus Holz. Danach: Am Geländer hängen Kästen voller roter Blumen. | – |
+
+**Kleine Bilder:** Ente und Frosch auf einem Blatt, im Wechsel.
 
 **Alles im Bereich geschafft:** Ein Ruderboot.
 
@@ -237,13 +257,15 @@ Vier große Felsgruppen mit Bergblumen. Boden: heller Kalkstein (`#b7bcbb`). For
 
 **Am Anfang:** Zwischen den Felsen liegt nackte Erde.
 
-| Station | Was | Nach der Pflicht | Je freiwilliger Übung ein Tier |
+| Station | Was | Nach der Pflicht | Freiwillige Übungen |
 |---|---|---|---|
-| Zwei, drei oder vier? | Enzian | Alle Lücken zwischen den Felsen sind voll blauem Enzian. | Wechsel im Takt: Eidechse |
-| Lang, kurz | Steinnelken | Rosa Steinnelken überziehen die Felsen. | Schnelle Noten klopfen: Schmetterling<br>Gegen den Schlag: Bachstelze |
-| Wo fällt der Schlag hin? | Trollblumen | Gelbe Trollblumen überziehen die Felsen. | Mit langen Noten: Biene<br>Andere Taktarten: Eidechse |
-| Die zwei Schläge tippen | Alpenrosen | Rote Alpenrosen überziehen die Felsen. | Den Rhythmus klopfen: Murmeltier |
+| Zwei, drei oder vier? | Enzian | Alle Lücken zwischen den Felsen sind voll blauem Enzian. | Wechsel im Takt: Murmeltier |
+| Lang, kurz | Steinnelken | Rosa Steinnelken überziehen die Felsen. | Schnelle Noten klopfen: Steintürmchen<br>Gegen den Schlag: Murmeltier |
+| Wo fällt der Schlag hin? | Trollblumen | Gelbe Trollblumen überziehen die Felsen. | Mit langen Noten: Steintürmchen<br>Andere Taktarten: Murmeltier |
+| Die zwei Schläge tippen | Alpenrosen | Rote Alpenrosen überziehen die Felsen. | Den Rhythmus klopfen: Steintürmchen |
 | Alles gemischt | Wasserfall am Durchgang | vorher: Trockene Felsstufen. Danach: Ein Wasserfall fließt in ein blaues Becken. | – |
+
+**Kleine Bilder:** Murmeltier und Steintürmchen, im Wechsel.
 
 **Alles im Bereich geschafft:** Eine kleine Mühle mit Wasserrad.
 
@@ -253,12 +275,14 @@ Ein stiller Innenhof: ein rundes Beet in der Mitte, links und rechts ein Beet im
 
 **Am Anfang:** In den drei Beeten liegt nackte Erde.
 
-| Station | Was | Nach der Pflicht | Je freiwilliger Übung ein Tier |
+| Station | Was | Nach der Pflicht | Freiwillige Übungen |
 |---|---|---|---|
-| Dur oder Moll? | Iris, links | Das Beet ist dicht voll blauer Iris. | Nur der Klang: Taube<br>Klingt die Zeile nach Dur oder Moll?: Spatz |
-| Ziffern in Moll | Pfingstrosen, rechts | Das Beet ist dicht voll weinroter Pfingstrosen. | Von 1 bis 5 in Moll: Katze<br>In Moll singen: Taube |
-| Finde deinen Einsatzton | Lilien, in der Mitte | Das Beet ist dicht voll weißer Lilien. | Nur der Akkord: Amsel<br>Nur die 1: Schwalbe<br>Den Einsatzton summen: Schmetterling |
+| Dur oder Moll? | Iris, links | Das Beet ist dicht voll blauer Iris. | Nur der Klang: Katze<br>Klingt die Zeile nach Dur oder Moll?: Vogeltränke |
+| Ziffern in Moll | Pfingstrosen, rechts | Das Beet ist dicht voll weinroter Pfingstrosen. | Von 1 bis 5 in Moll: Katze<br>In Moll singen: Vogeltränke |
+| Finde deinen Einsatzton | Lilien, in der Mitte | Das Beet ist dicht voll weißer Lilien. | Nur der Akkord: Katze<br>Nur die 1: Vogeltränke<br>Den Einsatzton summen: Katze |
 | Alles gemischt | Säulenbogen | vorher: Der Bogen ist nackter Stein. Danach: Blauregen hängt in langen Trauben vom Bogen. | – |
+
+**Kleine Bilder:** Katze und Vogeltränke, im Wechsel.
 
 **Alles im Bereich geschafft:** Eine große Glocke in einem Holzgestell.
 
@@ -268,13 +292,15 @@ Vier lange Rebzeilen am Hang, eine je Station, wie die vier Stimmen im Chor. Bod
 
 **Am Anfang:** Nur Pfähle, Drähte und kahle Rebstöcke.
 
-| Station | Was | Nach der Pflicht | Je freiwilliger Übung ein Tier |
+| Station | Was | Nach der Pflicht | Freiwillige Übungen |
 |---|---|---|---|
-| Den Ton behalten | Erste Zeile | Gelbes Laub, dazwischen viele große blaue Trauben. | Längere Ablenkung: Amsel<br>Den Ton summen: Igel |
-| Woher kommt mein Ton? | Zweite Zeile | Oranges Laub, dazwischen viele große helle Trauben. | Ohne Namen: Spatz<br>Der Nachbarton: Fuchs |
-| Hörst du deine Stimme? | Dritte Zeile | Gelbes Laub, dazwischen viele große rote Trauben. | Alle gleich laut: Rotkehlchen<br>Welche Stimme war es?: Eichhörnchen |
-| Spannung oder Ruhe? | Vierte Zeile | Oranges Laub, dazwischen viele große blaue Trauben. | Mit vier Stimmen: Hase<br>Genau gleich?: Amsel<br>Ruhig oder flatternd?: Maus |
+| Den Ton behalten | Erste Zeile | Gelbes Laub, dazwischen viele große blaue Trauben. | Längere Ablenkung: Igel<br>Den Ton summen: Korb mit Trauben |
+| Woher kommt mein Ton? | Zweite Zeile | Oranges Laub, dazwischen viele große helle Trauben. | Ohne Namen: Igel<br>Der Nachbarton: Korb mit Trauben |
+| Hörst du deine Stimme? | Dritte Zeile | Gelbes Laub, dazwischen viele große rote Trauben. | Alle gleich laut: Igel<br>Welche Stimme war es?: Korb mit Trauben |
+| Spannung oder Ruhe? | Vierte Zeile | Oranges Laub, dazwischen viele große blaue Trauben. | Mit vier Stimmen: Igel<br>Genau gleich?: Korb mit Trauben<br>Ruhig oder flatternd?: Igel |
 | Alles gemischt | Weinlaube | vorher: Ein kahles Holzgerüst über dem Weg. Danach: Rotes Laub und Trauben bedecken die Laube. | – |
+
+**Kleine Bilder:** Igel und Korb mit Trauben, im Wechsel.
 
 **Alles im Bereich geschafft:** Ein Wagen voller Körbe mit Trauben.
 
@@ -284,12 +310,14 @@ Es dämmert. Alles ist dunkelblau, nur die Blüten leuchten. Boden: dunkles Aben
 
 **Am Anfang:** Die Beete sind leer, die Laternen sind aus.
 
-| Station | Was | Nach der Pflicht | Je freiwilliger Übung ein Tier |
+| Station | Was | Nach der Pflicht | Freiwillige Übungen |
 |---|---|---|---|
-| Erst schauen | Nachtkerzen | Das Beet ist dicht voll leuchtend gelber Nachtkerzen. | Mit allen vier Stimmen: Nachtfalter |
-| Erst der Rhythmus | Mondwinden | Das Rankgerüst ist voll großer weißer Blüten. | Mit schnellen Noten: Eule<br>Ohne hörbaren Schlag: Nachtfalter |
-| Still lesen | Farne | Große hellgrüne Farne füllen das Beet. | Die zweite Hälfte fehlt: Glühwürmchen<br>Nur der erste Ton: Igel<br>Den letzten Ton summen: Fledermaus |
+| Erst schauen | Nachtkerzen | Das Beet ist dicht voll leuchtend gelber Nachtkerzen. | Mit allen vier Stimmen: Eule |
+| Erst der Rhythmus | Mondwinden | Das Rankgerüst ist voll großer weißer Blüten. | Mit schnellen Noten: Windlicht<br>Ohne hörbaren Schlag: Eule |
+| Still lesen | Farne | Große hellgrüne Farne füllen das Beet. | Die zweite Hälfte fehlt: Windlicht<br>Nur der erste Ton: Eule<br>Den letzten Ton summen: Windlicht |
 | Alles gemischt | Laternen am Weg | vorher: Alle Laternen sind dunkel. Danach: Die Laternen gehen an und beleuchten den Weg zur Kapelle. | – |
+
+**Kleine Bilder:** Eule und Windlicht, im Wechsel.
 
 **Alles im Bereich geschafft:** Eine Gartenlaube mit warmem Licht.
 
@@ -302,7 +330,7 @@ Sie steht am Ende vor dem Abendhimmel. **Am Anfang:** Die Fenster sind dunkel, d
 
 1. Daniel legt die Liste oben fest.
 2. Drei Zeichenstile desselben Bereichs in endgültiger Qualität (das meinte Daniel mit „drei Varianten“), Daniel wählt.
-3. Bausteine der übrigen Bereiche malen: 48 Beete und 14 Abschlüsse in je zwei Zuständen, 14 große Stücke und 28 Tiere in je einem, dazu die Kapelle. Daniel sieht sie auf einer Seite, bevor sie in den Garten kommen.
+3. Bausteine der übrigen Bereiche malen: 48 Beete und 14 Abschlüsse in je zwei Zuständen, 14 große Stücke und 28 kleine Bilder in je einem, dazu die Kapelle. Daniel sieht sie auf einer Seite, bevor sie in den Garten kommen.
 4. Den Garten in die App einbauen: erster Reiter, nur die sichtbaren Bereiche laden, „Weiter“, Gießkanne für die Pflege, Gartenplan. Die Liste bleibt erreichbar.
 5. Prüfen: echtes Handy, Dateigröße je Bereich höchstens etwa 450 KB, Zustand auch ohne Farbe erkennbar.
 6. Die alten Gartenbilder aus dem Repository nehmen und in ARCHIV.md vermerken.
