@@ -6,8 +6,8 @@ import json, os, sys
 from grundlage import *
 VOLL = "garten/bau/blatt/teich/voll.webp"
 B, H = 1024, 1856
-ZONEN = {"eins": [(590, 1130), (690, 1085), (1024, 1060), (1024, 1580), (880, 1640), (700, 1640), (580, 1500), (590, 1300)],
-         "zwei": [(0, 835), (110, 830), (330, 855), (405, 950), (400, 1060), (290, 1130), (90, 1150), (0, 1110)],
+ZONEN = {"eins": [(590, 1130), (690, 1085), (1024, 1060), (1024, 1612), (870, 1610), (700, 1640), (580, 1500), (590, 1300)],
+         "zwei": [(0, 835), (110, 830), (330, 855), (405, 950), (400, 1060), (335, 1125), (250, 1172), (90, 1180), (0, 1174)],
          "drei": [(705, 440), (850, 415), (1024, 420), (1024, 650), (860, 655), (720, 610)]}
 # junge Blätter, mit denen der Teich am Anfang schwimmt: x, y, halbe Breite, Richtung des Einschnitts
 BLAETTER = [(660, 1445, 40, 20), (815, 1290, 30, 140), (905, 1480, 36, 250), (160, 960, 32, 30), (255, 1030, 24, 200), (90, 1065, 22, 100), (815, 535, 28, 60), (925, 590, 22, 190)]
@@ -49,4 +49,61 @@ def vorlagen():
     cv2.imwrite("garten/bau/vorgabe/teich-z-dinge.webp", i, [cv2.IMWRITE_WEBP_QUALITY, 94])
     np.savez_compressed("garten/bau/vorgabe/teich-z-masken.npz", *[(m > .3) for m in masken])
 
-if __name__ == "__main__" and sys.argv[1] == "vorlagen": vorlagen()
+FROESCHE = {1: (510, 1330), 3: (190, 790), 5: (680, 960)}; AUS = 320        # Ausschnitte, vergrößert übermalt, sonst werden Frösche zu Vögeln
+
+def froesche():
+    i = cv2.imread(VOLL)
+    for n, (x, y) in FROESCHE.items():
+        for s in DINGE[n][0]: legen(i, "garten/bau/teile/stile/g-frosch.webp", *s[1:])
+        a = cv2.cvtColor(cv2.resize(i[y:y + AUS, x:x + AUS], (1024, 1024), interpolation=cv2.INTER_CUBIC), cv2.COLOR_BGR2HSV).astype(np.float32)
+        g = (a[..., 0] > 32) & (a[..., 0] < 75) & (a[..., 1] > 150); a[g, 1] *= .82; a[g, 2] *= .92
+        cv2.imwrite(f"garten/bau/vorgabe/teich-frosch{n}.webp", cv2.cvtColor(a.astype(np.uint8), cv2.COLOR_HSV2BGR), [cv2.IMWRITE_WEBP_QUALITY, 92])
+
+def angleichen(neu, voll, gueltig):
+    """Grobe Farbe des übermalten Bilds an das fertige angleichen, gemessen nur dort, wo beide dasselbe zeigen."""
+    g = gueltig.astype(np.float32); s = 70
+    n = cv2.GaussianBlur(g, (0, 0), s)[..., None] + 1e-4
+    d = cv2.GaussianBlur((voll.astype(np.float32) - neu.astype(np.float32)) * g[..., None], (0, 0), s) / n
+    return np.clip(neu.astype(np.float32) + d, 0, 255)
+
+def ebenen(leerdatei, dingedatei):
+    voll = cv2.imread(VOLL); leer, dinge = cv2.imread(leerdatei), cv2.imread(dingedatei)
+    z = np.load("garten/bau/vorgabe/teich-z-masken.npz"); masken = [z[k].astype(np.float32) for k in z.files]
+    nass = (np.arange(H)[:, None] > 400) & (pflanzen(voll) == 0)
+    steine = cv2.dilate(pflanzen(voll), np.ones((9, 9), np.uint8)) > 0
+    for f in ([(0, 1085), (335, 1085), (335, 1125), (250, 1180), (0, 1185)], [(870, 1470), (1024, 1460), (1024, 1612), (870, 1610)]):
+        leer = wasser(leer, vieleck(leer.shape, f), 8)                  # Reste der großen Blätter
+    leer = angleichen(leer, voll, nass & ~steine)
+    dinge = angleichen(dinge, voll, nass & ~steine & (cv2.dilate(np.maximum.reduce(masken), np.ones((41, 41), np.uint8)) < .5))
+    ziel = "garten/bau/teile/teich"; os.makedirs(ziel, exist_ok=True); plan = {"ebenen": []}
+    grund = voll.astype(np.float32); zonen = {}
+    for k, f in ZONEN.items():
+        m = cv2.GaussianBlur(vieleck(voll.shape, f).astype(np.float32), (0, 0), 14)[..., None]; zonen[k] = m
+        grund = grund * (1 - m) + leer * m
+    def sichern(name, bild, alpha, **mehr):
+        alpha = alpha[..., 0] if alpha.ndim == 3 else alpha
+        ys, xs = np.where(alpha > .01); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+        aus = np.dstack([np.clip(bild, 0, 255), alpha * 255])[y0:y1, x0:x1].astype(np.uint8)
+        cv2.imwrite(f"{ziel}/{name}.webp", aus, [cv2.IMWRITE_WEBP_QUALITY, 88])
+        plan["ebenen"].append(dict(name=name, x=int(x0), y=int(y0), b=int(x1 - x0), h=int(y1 - y0), **mehr))
+    cv2.imwrite(f"{ziel}/grund.webp", np.clip(grund, 0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 88])
+    for k in ZONEN: sichern(k, voll.astype(np.float32), np.clip(zonen[k] * 1.02, 0, 1), art="pflicht")
+    def rand(m, r, w): return cv2.GaussianBlur(cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (r, r))), (0, 0), w)
+    sichern("bruecke", dinge, rand(masken[-1], 9, 3), art="pflicht")
+    for n, (st, ab) in enumerate(DINGE): sichern(f"klein{n + 1}", dinge, rand(masken[n], 39, 8), art="freiwillig", ab=ab)
+    sichern("boot", dinge, rand(masken[-2], 45, 9), art="alles")
+    json.dump(plan, open(f"{ziel}/plan.json", "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
+
+def bauen(namen):
+    """Einen Zustand zusammensetzen, so wie die App es täte."""
+    ziel = "garten/bau/teile/teich"; i = cv2.imread(f"{ziel}/grund.webp").astype(np.float32)
+    for e in json.load(open(f"{ziel}/plan.json", encoding="utf-8"))["ebenen"]:
+        if e["name"] not in namen: continue
+        t = cv2.imread(f"{ziel}/{e['name']}.webp", cv2.IMREAD_UNCHANGED).astype(np.float32); a = t[..., 3:] / 255; s = np.s_[e["y"]:e["y"] + e["h"], e["x"]:e["x"] + e["b"]]
+        i[s] = i[s] * (1 - a) + t[..., :3] * a
+    return np.clip(i, 0, 255).astype(np.uint8)
+
+if __name__ == "__main__":
+    if sys.argv[1] == "vorlagen": vorlagen()
+    if sys.argv[1] == "froesche": froesche()
+    if sys.argv[1] == "ebenen": ebenen(*sys.argv[2:4])
