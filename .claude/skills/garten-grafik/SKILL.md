@@ -59,7 +59,7 @@ Daniels Vorgabe: Das Gerüst entsteht per Rechnung, die KI malt nur aus (ENTSCHE
 
 ## Fest und frei
 
-Fest (ENTSCHEIDUNGEN.md, „Fest und frei“, 25.11.2026): Der Garten ist lang, man beginnt unten und scrollt nach oben zur Kapelle. Schräg von oben. Man sieht nur die nötigen Stationen, und sie liegen auf dem Weg. Man sieht einen Bereich und ein Stück vom nächsten. Plan auf Knopfdruck, „Zu mir“ und „Weiter“ nach Daniels Regeln. Unbearbeitet und bearbeitet unterscheiden sich deutlich, Freiwilliges sieht man am Bewuchs.
+Fest (ENTSCHEIDUNGEN.md, „Fest und frei“, 25.11.2026): Der Garten ist lang, man beginnt unten und scrollt nach oben zur Kapelle. Schräg von oben. Man sieht nur die nötigen Stationen, und sie liegen auf dem Weg. Man sieht einen Bereich und ein Stück vom nächsten. Plan auf Knopfdruck, „Zu mir“ und „Weiter“ nach Daniels Regeln. Unbearbeitet und bearbeitet unterscheiden sich deutlich. Freiwilliges sieht man seit 17.12.2026 an einem kleinen Bild je Übung (Vogel o. Ä.), nicht mehr am Bewuchs.
 
 Frei, je Stil passend: Verlauf und Breite des Weges, Form der Bereiche, Lage von Beeten, Bäumen und Wasser. Wie eine Station aussieht. Wie Bereiche aneinandergrenzen und wo ihr Name steht. Woran man Fortschritt erkennt.
 

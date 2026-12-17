@@ -44,5 +44,13 @@
  },
  "probe-wein": {
   "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. High-angle three-quarter view from above at about 45 degrees. Three identical rows of a vineyard trellis with wooden posts and wires on a strip of brown soil, exactly the same size, arranged in one vertical column with wide gaps on a plain flat solid cyan blue background. The top row is bare: only wooden posts, wires and short bare brown vine stems. The middle row has the same vines with some autumn leaves in yellow and orange and a few small grapes, wires still visible. The bottom row is one dense hedge of red and orange autumn vine leaves with many big purple grapes. Nothing else, no path, no text."
+ },
+ "probe-tiere": {
+  "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. A sheet with eight separate small garden animals in two columns and four rows, evenly spaced, each one whole and complete, seen from slightly above, on a plain flat solid bright blue background, no ground, no grass, no shadow, no text. First row: a black blackbird with a yellow beak, a red squirrel sitting upright with a bushy tail. Second row: a robin with an orange breast, a brown hedgehog. Third row: a blue and yellow tit, a light brown rabbit sitting. Fourth row: a large orange butterfly with open wings, a white duck.",
+  "hinweis": "Beim ersten Versuch gelungen. Ausschneiden: python tiere.py probe-tiere.webp 170 4 amsel eichhoernchen rotkehlchen igel blaumeise hase schmetterling ente"
+ },
+ "probe-gross": {
+  "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. A sheet with three separate large garden objects one below the other, evenly spaced, each one whole and complete, high-angle three-quarter view from above at about 45 degrees, on a plain flat solid bright blue background, no ground, no grass, no shadow, no text. Top: a weathered wooden garden bench with a backrest and a red cushion. Middle: a wooden wheelbarrow full of pink and red roses. Bottom: a small wooden garden shed with a warm red tiled roof and an open door.",
+  "hinweis": "Bank und Schuppen gut. Die Schubkarre ist falsch gebaut (Griffe am Rad), sie braucht ein eigenes Bild."
  }
 }

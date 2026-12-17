@@ -5,8 +5,6 @@ import { THEMEN, pflichtStationen, freieZu } from '../../js/lernplan/plan.js';
 
 const hier = new URL('.', import.meta.url);
 export const liste = JSON.parse(readFileSync(new URL('liste.json', hier), 'utf8'));
-const ZAHL = ['', 'eine', 'zwei', 'drei', 'vier'];
-const TEIL = { 2: /halbe|eine Seite|ein Kübel mehr|Riesenkürbis|Orangenbaum|weitere große Gruppe/, 3: /Drittel|Schwarm|weitere große Gruppe/, 4: /Viertel/ };
 
 export function pruefe() {
   const fehler = [];
@@ -18,31 +16,29 @@ export function pruefe() {
       const st = soll.find((x) => x.id === s.id);
       if (!st) continue;
       const n = freieZu(st).length;
-      if (n > 1 ? !s.frei.startsWith('Je Übung') && !s.frei.includes('je Übung') : /je Übung/i.test(s.frei)) fehler.push(`${s.id}: ${n} freiwillige, Text: ${s.frei}`);
-      if (n > 1 && !TEIL[n].test(s.frei)) fehler.push(`${s.id}: Teilung passt nicht zu ${n} Übungen: ${s.frei}`);
+      if (s.tiere.length !== n) fehler.push(`${s.id}: ${n} freiwillige, aber ${s.tiere.length} Tiere`);
+      if (new Set(s.tiere).size !== s.tiere.length) fehler.push(`${s.id}: dasselbe Tier zweimal`);
     }
+    if (!b.gross) fehler.push(`${b.thema}: Was kommt, wenn alles geschafft ist?`);
   }
   return fehler;
 }
 
-// Freiwillige einer Station als Text, mit Hinweis auf die, die erst später erscheinen
-export function freiText(st) {
-  const f = freieZu(st);
-  const spaet = f.filter((x) => x.ab).map((x) => THEMEN.findIndex((t) => t.id === x.ab) + 1);
-  return { n: f.length, titel: f.map((x) => x.titel), spaet };
+// Freiwillige einer Station mit ihrem Tier. spaet: ab welchem Thema sie erscheint, sonst null
+export function tiere(st, s) {
+  return freieZu(st).map((x, i) => ({ tier: s.tiere[i], titel: x.titel, spaet: x.ab ? THEMEN.findIndex((t) => t.id === x.ab) + 1 : null }));
 }
 
 export function tabelle() {
   const z = [];
   for (const [i, b] of liste.bereiche.entries()) {
     const t = THEMEN[i];
-    z.push(`### ${i + 1}. ${b.name} (Thema „${t.titel}“)`, '', `${b.bild} Boden: ${b.bodenname} (\`${b.boden}\`). Form ${b.form}.`, '', `**Am Anfang:** ${b.anfang}`, '', '| Station | Was | Nach der Pflicht | Durch Freiwilliges |', '|---|---|---|---|');
+    z.push(`### ${i + 1}. ${b.name} (Thema „${t.titel}“)`, '', `${b.bild} Boden: ${b.bodenname} (\`${b.boden}\`). Form ${b.form}.`, '', `**Am Anfang:** ${b.anfang}`, '', '| Station | Was | Nach der Pflicht | Je freiwilliger Übung ein Tier |', '|---|---|---|---|');
     for (const s of b.stationen) {
       const st = pflichtStationen(t).find((x) => x.id === s.id);
-      const f = freiText(st);
-      z.push(`| ${st.titel} | ${s.was} | ${s.pflicht} | ${ZAHL[f.n]} Übung${f.n > 1 ? 'en' : ''}${f.spaet.length ? `, eine davon erst ab Thema ${f.spaet[0]}` : ''}: ${s.frei} |`);
+      z.push(`| ${st.titel} | ${s.was} | ${s.pflicht} | ${tiere(st, s).map((x) => `${x.titel}: ${x.tier}${x.spaet ? ` (ab Thema ${x.spaet})` : ''}`).join('<br>')} |`);
     }
-    z.push(`| Alles gemischt | ${b.abschluss.was} | vorher: ${b.abschluss.vorher} Danach: ${b.abschluss.nachher} | – |`, '');
+    z.push(`| Alles gemischt | ${b.abschluss.was} | vorher: ${b.abschluss.vorher} Danach: ${b.abschluss.nachher} | – |`, '', `**Alles im Bereich geschafft:** ${b.gross}.`, '');
   }
   const k = liste.kapelle;
   z.push(`### Ziel: ${k.name}`, '', `${k.bild} **Am Anfang:** ${k.anfang} **Pflicht:** ${k.pflicht} **Freiwillig:** ${k.frei}`);
