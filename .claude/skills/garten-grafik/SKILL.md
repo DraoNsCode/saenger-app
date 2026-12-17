@@ -9,7 +9,13 @@ description: Stand, Werkzeuge und Erfahrungen für die Grafik des Klostergartens
 
 **Bewährtes Vorgehen (17.12.2026, Rosengarten, Vorschlag von Claude):** Werkzeuge in `garten/bau/`, Eingaben in `garten/bau/eingaben.json`.
 - Ein Baustein, ein Bild, alle Zustände untereinander („Three identical … arranged in one vertical column“: leer, blüht, voll). Einfassung, Maßstab und Licht stimmen dann von selbst. Nie einen Zustand nachträglich malen lassen.
-- Auf kräftigem Blau malen lassen („plain flat solid cyan blue background“), bei Wasser auf Orange. `schneiden.py` trennt danach auch hellen Stein und macht den Schatten durchsichtig. Orange kann es noch nicht.
+- Auf kräftigem Blau malen lassen („plain flat solid cyan blue background“), bei Wasser auf Orange. `schneiden.py` trennt danach auch hellen Stein und macht den Schatten durchsichtig. Orange tauscht `stile.py` (`lade`) vorher gegen Blau.
+- Zwei Bereiche in drei Zeichenstilen (`stile.py`, `geruest/garten-stile.html`): Stil-Vorsatz und Motivtext trennen (`eingaben.json`, „stile“). Derselbe Motivtext ergibt in jedem Stil fast denselben Aufbau, so lassen sich Stile wirklich vergleichen. Zwei Zustände je Blatt („Two identical … one above the other with a wide gap“).
+- Runde Becken flach beschreiben („shallow garden pools … flat on the ground“), sonst malt die KI hohe Brunnen. Den Umriss als Ellipse messen statt suchen, wenn der Stein die Farbe des Grunds hat. Dasselbe gilt für Holz auf Orange.
+- Eine Brücke mit und ohne Blumenkästen malt die KI nicht zuverlässig in einem Bild: nur die volle malen, die Blumen per Farbe und Umriss herausrechnen.
+- „Garden globe“ ergibt einen Erdglobus, „one smooth shiny blue glass ball … like a big soap bubble“ eine Kugel. Meldet der Filter „maybe not safe“, hilft einzeln malen und anders formulieren.
+- Tiere auf dem Wasser ausdrücklich schwimmend malen lassen („a white duck swimming, side view“), sonst stehen sie mit Füßen auf dem Teich.
+- Wege als glatte Kurve rechnen (`glatt`, `ring` in `stile.py`) und an Mauern senkrecht enden lassen, sonst entsteht am Durchgang eine Stufe.
 - Zuerst das Wachstum, dann die Pflanze nennen („a growth chart …, top: a leafless winter tree“). „Cherry trees“ am Anfang ergab drei blühende Bäume.
 - Hohe Dinge (Bogen) als zwei getrennte Szenen beschreiben, sonst stapelt die KI sie ineinander.
 - Boden und Weg rechnet `boden.py` aus einem KI-Bild, in jeder Farbe. Reine Farbflächen sperrt der Filter.

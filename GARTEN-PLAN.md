@@ -2,7 +2,7 @@
 
 Vorschlag von Claude, 17.12.2026, zu Daniels Auftrag vom selben Tag (ENTSCHEIDUNGEN.md, „Neuer Lernweg eingebaut, Garten neu planen und zeichnen“). Nichts hier ist entschieden, solange es nicht in ENTSCHEIDUNGEN.md steht.
 
-**Zum Ansehen:** `geruest/garten-varianten.html` zeigt einen Bereich, den Rosengarten, in drei fertig gemalten Varianten, in jedem Zustand und in echter Größe.
+**Zum Ansehen:** `geruest/garten-varianten.html` zeigt einen Bereich, den Rosengarten, in drei fertig gemalten Varianten, in jedem Zustand und in echter Größe. `geruest/garten-stile.html` zeigt Rosengarten und Seerosenteich in drei Zeichenstilen.
 
 ## 1. Was der neue Garten anders machen soll
 
@@ -40,7 +40,7 @@ Das Teure war also nie das Malen selbst, sondern das nachträgliche Ändern: Zus
 4. **Die App setzt zusammen.** Boden, Beet im passenden Zustand, Steine und Namen liegen als einzelne Teile übereinander. Eine neue Station ist ein neues Teil.
 5. **Für besondere Anlagen das Netz** (Daniels erste Idee): Der Code zeichnet die Umrisse, die KI malt dasselbe Netz dreimal aus. Die Zustände passen dann Punkt für Punkt.
 
-Werkzeuge in `garten/bau/`: `schneiden.py` (Bausteine), `kleines.py` (Tiere und andere einzelne Dinge), `boden.py` (Boden und Weg), `baender.py` (Bänder, Treppe, Mauer), `rondell.py` (Anlage aus dem Netz), `blaetter.json` und `bereiche.json` (Maße), `eingaben.json` (Texte für die KI), `blatt/` (KI-Bilder), `teile/` (fertige Teile).
+Werkzeuge in `garten/bau/`: `schneiden.py` (Bausteine), `kleines.py` (Tiere und andere einzelne Dinge), `boden.py` (Boden und Weg), `baender.py` (Bänder, Treppe, Mauer), `rondell.py` (Anlage aus dem Netz), `stile.py` (Rosengarten und Seerosenteich in drei Zeichenstilen, alles in einem Lauf), `blaetter.json` und `bereiche.json` (Maße), `eingaben.json` (Texte für die KI), `blatt/` (KI-Bilder), `teile/` (fertige Teile).
 
 **Was schon schiefging und wie es geht:** „Cherry trees“ am Anfang des Textes ergab drei voll blühende Bäume. Zuerst das Wachstum, dann die Pflanze beschreiben („a growth chart …, top: a leafless winter tree …“), dann klappt es. Reine Farbflächen sperrt der Filter des Bilddienstes.
 
@@ -329,10 +329,18 @@ Sie steht am Ende vor dem Abendhimmel. **Am Anfang:** Die Fenster sind dunkel, d
 ## 6. Wie es nach Daniels Wahl weitergeht
 
 1. Daniel legt die Liste oben fest.
-2. Drei Zeichenstile desselben Bereichs in endgültiger Qualität (das meinte Daniel mit „drei Varianten“), Daniel wählt.
+2. Drei Zeichenstile desselben Bereichs in endgültiger Qualität (das meinte Daniel mit „drei Varianten“). **Liegt vor (17.12.2026)** für Rosengarten und Seerosenteich: `geruest/garten-stile.html`. Daniel wählt.
+
+   | | Bilderbuch | Aquarell mit Tusche | Kräuterbuch |
+   |---|---|---|---|
+   | Dafür | am ruhigsten und klarsten auf dem Handy, passt zu Gartenscheune, Fundstücken und Bildstreifen | hell und freundlich, Blüten leuchten am stärksten, wirkt handgezeichnet | am eigenständigsten, passt zum Kloster |
+   | Dagegen | am wenigsten besonders, große Flächen etwas glatt | Steine unruhig, blasse Böden trennen die Bereiche weniger, vorhandene Bilder müssten neu gemalt werden, mehr Fehlversuche | dunkel und dicht, rote Rosen und Laub verschwimmen auf dem Handy, vorhandene Bilder müssten neu gemalt werden |
+   | Größe je Bereich | etwa 350 KB | 490 bis 590 KB | 670 bis 690 KB |
+
+   Empfehlung (Claude): Bilderbuch, an zweiter Stelle Aquarell.
 3. Bausteine der übrigen Bereiche malen: 48 Beete und 14 Abschlüsse in je zwei Zuständen, 14 große Stücke und 28 kleine Bilder in je einem, dazu die Kapelle. Daniel sieht sie auf einer Seite, bevor sie in den Garten kommen.
 4. Den Garten in die App einbauen: erster Reiter, nur die sichtbaren Bereiche laden, „Weiter“, Gießkanne für die Pflege, Gartenplan. Die Liste bleibt erreichbar.
 5. Prüfen: echtes Handy, Dateigröße je Bereich höchstens etwa 450 KB, Zustand auch ohne Farbe erkennbar.
 6. Die alten Gartenbilder aus dem Repository nehmen und in ARCHIV.md vermerken.
 
-**Nicht geprüft:** iPhone, schwache Handys, wie der ganze Garten beim Scrollen wirkt. Gemalt ist bisher nur der Rosengarten.
+**Nicht geprüft:** iPhone, schwache Handys, wie der ganze Garten beim Scrollen wirkt. Gemalt sind bisher der Rosengarten und der Seerosenteich.

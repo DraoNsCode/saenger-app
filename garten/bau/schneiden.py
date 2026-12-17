@@ -112,4 +112,5 @@ def main():
     json.dump(masse, open(masse_datei, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
 
 
-main()
+if __name__ == '__main__':
+    main()

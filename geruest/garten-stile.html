@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Garten: drei Zeichenstile für zwei Bereiche</title>
+<style>
+/* Vorschlag von Claude, 17.12.2026 (GARTEN-PLAN.md, Abschnitt 6). Nicht Teil der App. */
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('../fonts/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('../fonts/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+@font-face { font-family: 'EB Garamond'; src: url('../fonts/eb-garamond-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
+:root { --papier: #eef0e5; --blatt: #fbfbf5; --tinte: #262b1e; --tinte-2: #545c45; --linie: #d6dbc6; --moos: #3f5a2a; --gold: #8a6416; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papier); color: var(--tinte); font: 17px/1.5 'Atkinson Hyperlegible', system-ui, sans-serif; }
+h1, h2, h3 { font-family: 'EB Garamond', Georgia, serif; font-weight: 500; line-height: 1.2; margin: 0; }
+h1 { font-size: 27px; }
+h2 { font-size: 25px; }
+h3 { font-size: 21px; }
+.kopf { max-width: 1290px; margin: 0 auto; padding: 18px 16px 12px; }
+.kopf p { margin: 6px 0 0; color: var(--tinte-2); max-width: 720px; }
+.leiste { position: sticky; top: 0; z-index: 50; background: var(--papier); border-bottom: 1px solid var(--linie); padding: 7px 10px; }
+.leiste > div { max-width: 1290px; margin: 0 auto; display: flex; gap: 6px; }
+.leiste > div + div { margin-top: 6px; }
+.leiste button { flex: 1; min-height: 44px; border: 1px solid var(--linie); border-radius: 12px; background: var(--blatt); color: var(--tinte); font: inherit; font-size: 15px; line-height: 1.15; padding: 4px 5px; cursor: pointer; }
+.leiste button[aria-pressed="true"] { background: var(--moos); border-color: var(--moos); color: #fff; font-weight: 700; }
+#stile button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.bereich { max-width: 1290px; margin: 0 auto; padding-top: 22px; }
+.bereich > h2, .bereich > p { margin: 0; padding: 0 16px; }
+.bereich > p { color: var(--tinte-2); padding: 4px 16px 12px; max-width: 740px; }
+.reihe { display: grid; grid-template-columns: 1fr; }
+.spalte { display: none; }
+.spalte.zeigen { display: block; }
+.spalte > h3 { padding: 0 16px 8px; }
+.garten { position: relative; width: 100%; overflow: hidden; container-type: inline-size; }
+.innen { position: relative; width: 100%; height: calc(var(--h) * 100cqw / 1024); }
+.innen > * { position: absolute; left: calc(var(--x) * 100cqw / 1024); top: calc(var(--y) * 100cqw / 1024); }
+.innen img { width: calc(var(--b) * 100cqw / 1024); display: block; pointer-events: none; }
+.modul { width: calc(var(--b) * 100cqw / 1024); height: calc(var(--hh) * 100cqw / 1024); border: 0; padding: 0; background: none; cursor: pointer; }
+.modul img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .7s ease; }
+.modul img.da { opacity: 1; }
+.extra { opacity: 0; transition: opacity .7s ease; }
+.extra.da { opacity: 1; }
+.punkt { width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 3px solid #fffdf3; background: #cfc6ad; color: #4c4632; display: grid; place-items: center; font: 700 17px/1 'Atkinson Hyperlegible', sans-serif; box-shadow: 0 2px 5px rgba(50, 30, 20, .35); cursor: pointer; padding: 0; }
+.punkt.fertig { background: var(--moos); color: #fff; }
+.punkt.dran { background: #f4c542; color: #33270a; box-shadow: 0 0 0 5px rgba(255, 253, 243, .75), 0 2px 8px rgba(50, 30, 20, .4); }
+.punkt svg { width: 22px; height: 22px; }
+.name { transform: translate(-50%, -50%); background: rgba(255, 253, 243, .94); color: var(--tinte); padding: 3px 11px; border-radius: 999px; font-size: 14.5px; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 3px rgba(50, 30, 20, .25); }
+.schild { transform: translate(-50%, -50%); background: #fffdf3; border: 2px solid #b98a4a; border-radius: 10px; padding: 4px 14px 5px; font: 500 19px/1.15 'EB Garamond', Georgia, serif; white-space: nowrap; box-shadow: 0 2px 5px rgba(50, 30, 20, .3); }
+.urteile { max-width: 1290px; margin: 0 auto; padding: 30px 16px 60px; }
+.urteile > p { max-width: 740px; margin: 6px 0 18px; }
+.karten { display: grid; gap: 14px; }
+.karte { background: var(--blatt); border: 1px solid var(--linie); border-radius: 14px; padding: 14px 16px 10px; }
+.karte ul { margin: 2px 0 10px; padding-left: 20px; }
+.karte li { margin: 3px 0; }
+.karte strong { display: block; margin-top: 8px; }
+.karte .zahl { margin: 0; color: var(--tinte-2); font-size: 15px; }
+@media (min-width: 1180px) {
+  #stile { display: none; }
+  .leiste > div { max-width: 760px; }
+  .leiste > div + div { margin-top: 0; }
+  .reihe, .karten { grid-template-columns: repeat(3, 390px); justify-content: center; gap: 30px; }
+  .spalte { display: block; }
+  .garten { border-radius: 14px; }
+  .bereich > h2, .bereich > p, .urteile > h2, .urteile > p { max-width: 1230px; margin-left: auto; margin-right: auto; padding-left: 0; padding-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .modul img, .extra { transition: none; } }
+</style>
+</head>
+<body>
+<header class="kopf">
+<h1>Garten: drei Zeichenstile für zwei Bereiche</h1>
+<p>Rosengarten und Seerosenteich, jeder in drei Stilen. Aufbau und Übungen sind überall gleich, nur die Malweise ist anders. Mit den Knöpfen wächst der Garten. Auch einzelne Beete wechseln, wenn du sie antippst.</p>
+</header>
+<nav class="leiste" aria-label="Ansicht"><div id="stile"></div><div id="stufen"></div></nav>
+<main id="bereiche"></main>
+<section class="urteile">
+<h2>Vor- und Nachteile aus meiner Sicht</h2>
+<p id="empfehlung"></p>
+<div class="karten" id="karten"></div>
+</section>
+<script type="module">
+const T = '../garten/bau/teile/stile/', KLEIN = '../garten/bau/teile/';
+const masse = await (await fetch(T + 'masse.json')).json();
+const STILE = [['g', 'Bilderbuch'], ['w', 'Aquarell'], ['k', 'Kräuterbuch']];
+const O = 520, U = 200;      // Höhe der Streifen vom nächsten und vom vorigen Bereich
+const ORT = ['eins', 'zwei', 'drei', 'ende'];
+// x und Fuß (unterste Kante) in einem Bild von 1024 Breite
+const BEREICHE = [
+  { titel: 'Rosengarten', satz: 'Thema 8, „Punkt und Bogen“. Je Übung ein Beet, beim Abschluss läuft der Brunnen. Für Freiwilliges kommen Rotkehlchen und Glaskugel, wenn alles geschafft ist, der Rosenbogen.', schild: ['8 · Punkt und Bogen', 250, 2140],
+    hoehe: 2160, boden: 'rosen', oben: 'hecke', unten: 'sonne',
+    namen: ['Gerade oder punktiert?', 'Punktiert klopfen', 'Halten oder binden?', 'Alles gemischt'],
+    module: { eins: ['rot', 384, 2092, 630], zwei: ['gelb', 12, 1624, 620], drei: ['rosa', 380, 604, 636], ende: ['brunnen', 342, 994, 350] },
+    punkte: { eins: [185, 1860], zwei: [848, 1400], drei: [176, 400], ende: [512, 1084] },
+    schilder: { eins: [774, 2058], zwei: [322, 1630], drei: [694, 610], ende: [512, 1000] },
+    extras: [['rotkehlchen', 884, 1652, 120, 1], ['glaskugel', 60, 1010, 92, 1], ['rotkehlchen', 40, 170, 120, 2]],
+    gross: ['bogen', 252, 34, 520] },
+  { titel: 'Seerosenteich', satz: 'Thema 10, „Sprünge“. Der Weg führt über Trittsteine. Am Anfang schwimmen nur ein paar Blätter, beim Abschluss bekommt die Brücke Blumenkästen. Für Freiwilliges kommen Ente und Frosch, wenn alles geschafft ist, das Ruderboot.', schild: ['10 · Sprünge', 176, 2140],
+    hoehe: 2160, boden: 'teich', oben: 'stein', unten: 'hecke',
+    namen: ['Wie groß ist der Sprung?', 'Von welcher Ziffer zu welcher?', 'Welcher Sprung war das?', 'Alles gemischt'],
+    module: { eins: ['weiss', 452, 2060, 572], zwei: ['rose', 0, 1440, 560], drei: ['gold', 462, 872, 562], ende: ['bruecke', 290, 336, 444] },
+    punkte: { eins: [186, 1836], zwei: [862, 1196], drei: [192, 680], ende: [512, 262] },
+    schilder: { eins: [750, 2050], zwei: [318, 1446], drei: [744, 868], ende: [512, 352] },
+    steine: [[392, 436], [246, 540], [192, 680], [270, 812], [440, 914], [640, 984], [808, 1066], [862, 1196], [806, 1330], [650, 1440], [470, 1516], [298, 1594], [196, 1706], [186, 1836], [274, 1958], [440, 2046]],
+    extras: [['ente', 14, 1636, 140, 1], ['frosch', 30, 2060, 140, 1], ['ente', 602, 1250, 140, 1], ['frosch', 884, 1036, 124, 2], ['ente', 300, 712, 144, 2], ['frosch', 24, 900, 136, 2], ['ente', 52, 420, 150, 2]],
+    gross: ['boot', 752, 330, 262] },
+];
+const STUFEN = { 'Am Anfang': [0, 0, 0], 'Mitten­drin': [2, 1, 0], 'Pflicht geschafft': [4, 0, 0], 'Alles geschafft': [4, 2, 1] };
+const HAKEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg>';
+const el = (tag, attr = {}, ...kinder) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attr)) k === 'html' ? e.innerHTML = v : e.setAttribute(k, v); e.append(...kinder); return e; };
+const lage = (e, x, y, b, h) => { for (const [k, v] of Object.entries({ x, y, b, hh: h })) if (v !== undefined) e.style.setProperty('--' + k, v); return e; };
+const gaerten = [];
+
+for (const r of BEREICHE) {
+  const reihe = el('div', { class: 'reihe' });
+  for (const [s, stil] of STILE) {
+    const innen = el('div', { class: 'innen' });
+    innen.style.setProperty('--h', O + r.hoehe + U);
+    const bild = (datei, x, y, b, attr = {}) => { const e = lage(el('img', { src: datei, alt: '', ...attr }), x, y, b); innen.append(e); return e; };
+    const teil = (name) => `${T}${s}-${name}.webp`;
+    // nach dem Fuß gesetzt: die Höhe ist je Stil etwas anders
+    const gestellt = (name, x, fuss, b, attr) => { const m = masse[`${s}-${name}`] || [1, 1]; return bild(masse[`${s}-${name}`] ? teil(name) : `${KLEIN}klein-${name}.webp`, x, O + fuss - b * m[1] / m[0], b, attr); };
+    bild(teil('boden-oben-' + r.oben), 0, 0, 1024);
+    bild(teil('boden-' + r.boden), 0, O, 1024);
+    bild(teil('boden-unten-' + r.unten), 0, O + r.hoehe, 1024);
+    bild(teil('mauer'), 0, O - 84, 1024);
+    const g = { s, r, stand: {}, mod: {}, pkt: {}, extras: [] };
+    (r.steine || []).forEach(([x, y], i) => { const m = masse[`${s}-stein${i % 6 + 1}`]; bild(teil(`stein${i % 6 + 1}`), x - 96, O + y - 96 * m[1] / m[0], 192); });
+    if (r.gross[0] === 'bogen') g.gross = gestellt(...r.gross, { class: 'extra' });
+    for (const k of ['ende', 'drei', 'zwei', 'eins']) {
+      const [name, x, fuss, b] = r.module[k], m = masse[`${s}-${name}`], h = b * m[1] / m[0];
+      const n = r.namen[ORT.indexOf(k)];
+      const e = lage(el('button', { class: 'modul', type: 'button', 'aria-label': n + ', Zustand wechseln' }, ...['leer', 'voll'].map((z) => el('img', { src: teil(`${name}-${z}`), alt: '', 'data-z': z }))), x, O + fuss - h, b, h);
+      e.onclick = () => { g.stand[k] = !g.stand[k]; zeige(g); };
+      g.mod[k] = e;
+      innen.append(e);
+    }
+    if (!g.gross) g.gross = gestellt(...r.gross, { class: 'extra' });
+    for (const [name, x, fuss, b, ab] of r.extras) g.extras.push([gestellt(name, x, fuss, b, { class: 'extra' }), ab]);
+    bild(teil('mauer'), 0, O + r.hoehe - 84, 1024);
+    ORT.forEach((k, i) => {
+      const p = lage(el('button', { class: 'punkt', type: 'button', 'aria-label': r.namen[i] }), r.punkte[k][0], O + r.punkte[k][1]);
+      p.onclick = () => g.mod[k].click();
+      g.pkt[k] = p;
+      innen.append(p, lage(el('span', { class: 'name' }, r.namen[i]), r.schilder[k][0], O + r.schilder[k][1]));
+    });
+    innen.append(lage(el('span', { class: 'schild' }, r.schild[0]), r.schild[1], O + r.schild[2]));
+    gaerten.push(g);
+    reihe.append(el('section', { class: 'spalte', 'data-stil': s }, el('h3', {}, stil), el('div', { class: 'garten' }, innen)));
+  }
+  document.getElementById('bereiche').append(el('section', { class: 'bereich' }, el('h2', {}, r.titel), el('p', {}, r.satz), reihe));
+}
+
+function zeige(g) {
+  let dran = true;
+  ORT.forEach((k, i) => {
+    const fertig = g.stand[k];
+    for (const b of g.mod[k].children) b.classList.toggle('da', (b.dataset.z === 'voll') === fertig);
+    g.pkt[k].className = 'punkt' + (fertig ? ' fertig' : dran ? ' dran' : '');
+    g.pkt[k].innerHTML = fertig ? HAKEN : i + 1;
+    if (!fertig) dran = false;
+  });
+  for (const [e, ab] of g.extras) e.classList.toggle('da', g.frei >= ab);
+  g.gross.classList.toggle('da', g.grossDa);
+}
+const gedrueckt = (id, name) => { for (const b of document.querySelectorAll(`#${id} button`)) b.setAttribute('aria-pressed', b.textContent === name); };
+function stufe(name) {
+  gedrueckt('stufen', name);
+  const [zahl, frei, gross] = STUFEN[name];
+  for (const g of gaerten) { ORT.forEach((k, i) => (g.stand[k] = i < zahl)); g.frei = frei; g.grossDa = !!gross; zeige(g); }
+}
+function stil(s) {
+  gedrueckt('stile', STILE.find(([k]) => k === s)[1]);
+  for (const e of document.querySelectorAll('.spalte')) e.classList.toggle('zeigen', e.dataset.stil === s);
+}
+for (const n of Object.keys(STUFEN)) { const b = el('button', { type: 'button' }, n); b.onclick = () => stufe(n); document.getElementById('stufen').append(b); }
+for (const [s, n] of STILE) { const b = el('button', { type: 'button' }, n); b.onclick = () => stil(s); document.getElementById('stile').append(b); }
+
+const URTEIL = {
+  g: { gut: ['Am ruhigsten. Auf dem Handy erkennt man jedes Beet sofort.', 'Passt zu den Bildern, die es in der App schon gibt: Gartenscheune, Fundstücke und Bildstreifen sind genauso gemalt.', 'Lädt am schnellsten, auch bei schlechtem Netz.'],
+    schlecht: ['Am wenigsten besonders. So sehen viele Apps und Kinderbücher aus.', 'Große Flächen wirken etwas glatt.'], zahl: 'Ein Bereich lädt etwa 0,35 MB.' },
+  w: { gut: ['Wirkt am hellsten und freundlichsten.', 'Die Blüten leuchten am stärksten, weil der Boden blass ist.', 'Durch die Tuschelinien sieht es am ehesten wie von Hand gezeichnet aus.'],
+    schlecht: ['Mauern und Steine sind unruhig gezeichnet.', 'Weil alle Böden blass sind, unterscheiden sich die Bereiche weniger in der Farbe.', 'Gartenscheune und Fundstücke müssten neu gemalt werden, damit alles zusammenpasst.', 'Beim Malen gab es mehr Fehlversuche als beim Bilderbuch. Die übrigen Bereiche würden also länger dauern.'], zahl: 'Ein Bereich lädt etwa 0,5 bis 0,6 MB.' },
+  k: { gut: ['Am eigenständigsten. Passt gut zum Kloster und zu altem Notenpapier.', 'Am meisten zu entdecken, wenn man nah herangeht.'],
+    schlecht: ['Am dunkelsten und dichtesten. Auf dem kleinen Handy verschwimmen rote Rosen und dunkles Laub.', 'Wirkt ernster, weniger verspielt.', 'Gartenscheune und Fundstücke müssten neu gemalt werden.', 'Lädt am langsamsten.'], zahl: 'Ein Bereich lädt etwa 0,7 MB.' },
+};
+document.getElementById('empfehlung').textContent = 'Ich empfehle das Bilderbuch: Es ist auf dem Handy am klarsten und passt zu allem, was schon gemalt ist. An zweiter Stelle kommt für mich das Aquarell. Es ist das schönere Einzelbild, macht aber mehr Arbeit. Das Kräuterbuch ist mir für kleine Bildschirme zu dunkel.';
+for (const [s, n] of STILE) {
+  const liste = (a) => el('ul', {}, ...a.map((t) => el('li', {}, t)));
+  document.getElementById('karten').append(el('div', { class: 'karte' }, el('h3', {}, n), el('strong', {}, 'Spricht dafür'), liste(URTEIL[s].gut), el('strong', {}, 'Spricht dagegen'), liste(URTEIL[s].schlecht), el('p', { class: 'zahl' }, URTEIL[s].zahl)));
+}
+stil('g');
+stufe('Pflicht geschafft');
+window.seite = { stil, stufe: (i) => stufe(Object.keys(STUFEN)[i]) };
+</script>
+</body>
+</html>

@@ -39,11 +39,12 @@ def normalen(linie, glatt=8):
     return np.c_[-d[:, 1], d[:, 0]]
 
 
-def quellen():
+def quellen(blatt='boden-und-weg.webp', grenze=75):
     """Aus dem KI-Bild: der abgerollte Weg (Streifen) und die feine Struktur des Grunds."""
-    q = cv2.imread(str(HIER / 'blatt' / 'boden-und-weg.webp')).astype(np.float32)
+    q = cv2.imread(str(HIER / 'blatt' / blatt)).astype(np.float32)
     h, w = q.shape[:2]
-    hell = (q[..., 1] - 0.5 * q[..., 2]) > 75   # Sand ist viel grüner als der rosa Grund
+    weich = cv2.GaussianBlur(q, (0, 0), 3)
+    hell = (weich[..., 1] - 0.5 * weich[..., 2]) > grenze   # Sand ist viel grüner als der rosa Grund
     hell = cv2.morphologyEx(hell.astype(np.uint8), cv2.MORPH_OPEN, np.ones((9, 9), np.uint8))
     n, teile, zahlen, _ = cv2.connectedComponentsWithStats(hell)
     weg = (teile == 1 + np.argmax(zahlen[1:, cv2.CC_STAT_AREA])).astype(np.uint8)
@@ -74,6 +75,20 @@ def kacheln(stueck, h, w):
     return np.tile(a, (h // a.shape[0] + 1, w // a.shape[1] + 1, 1))[:h, :w]
 
 
+def streuen(stueck, h, w, rng, p=180):
+    """Struktur ohne Muster: Flicken von zufälligen Stellen, weich überlappt, die Stärke bleibt überall gleich."""
+    p = min(p, stueck.shape[0] - 1, stueck.shape[1] - 1)
+    fenster = np.outer(np.hanning(p + 2)[1:-1], np.hanning(p + 2)[1:-1]).astype(np.float32)[..., None]
+    bild, gewicht = np.zeros((h + 2 * p, w + 2 * p, 3), np.float32), np.zeros((h + 2 * p, w + 2 * p, 1), np.float32)
+    for y in range(0, h + p, p // 2):
+        for x in range(0, w + p, p // 2):
+            a, c = rng.integers(stueck.shape[0] - p), rng.integers(stueck.shape[1] - p)
+            st = stueck[a:a + p, c:c + p]
+            bild[y:y + p, x:x + p] += (st[:, ::-1] if rng.random() < 0.5 else st) * fenster
+            gewicht[y:y + p, x:x + p] += fenster ** 2
+    return (bild / np.sqrt(np.maximum(gewicht, 1e-6)))[p:p + h, p:p + w]
+
+
 def boden(b, streifen, struktur):
     rng = np.random.default_rng(b.get('seed', 42))
     w, h = b.get('breite', 1024), b['hoehe']
@@ -83,7 +98,7 @@ def boden(b, streifen, struktur):
     for s, k in ((160, 1.0), (60, 0.45)):
         r = cv2.GaussianBlur(rng.normal(0, 1, (h // 8 + 1, w // 8 + 1)).astype(np.float32), (0, 0), sigmaX=s / 8 * 1.8, sigmaY=s / 8 * 0.6)
         grob += k * cv2.resize(r / r.std(), (w, h), interpolation=cv2.INTER_CUBIC)
-    bild = f * (1 + 0.016 * grob[..., None]) + kacheln(struktur, h, w) * 1.5
+    bild = f * (1 + 0.016 * grob[..., None]) + (streuen(struktur, h, w, rng) if b.get('streuen') else kacheln(struktur, h, w)) * 1.5
     if 'weg' not in b:
         return np.clip(bild, 0, 255).astype(np.uint8)
     br = b['weg'].get('breite', 118)
@@ -107,7 +122,7 @@ def boden(b, streifen, struktur):
         i = tabelle[teile]
         nn = normalen(linie)
         q = (xx - linie[i, 0]) * nn[i, 0] + (yy - linie[i, 1]) * nn[i, 1]
-        d = np.where(ab < br, np.abs(q), ab).astype(np.float32)
+        d = np.where((ab < br) & (ab < np.abs(q) + 4), np.abs(q), ab).astype(np.float32)   # am Ende des Wegs rund
         hier = d < naechst
         naechst[hier], quer[hier], laengs[hier] = d[hier], q[hier], i[hier]
     rauh = cv2.GaussianBlur(rng.normal(0, 1, (h, w)).astype(np.float32), (0, 0), 5)
@@ -118,7 +133,7 @@ def boden(b, streifen, struktur):
     vv = (quer / br + 0.5) * (streifen.shape[1] - 1)
     sand = cv2.remap(streifen, np.clip(vv, 0, streifen.shape[1] - 1).astype(np.float32), pos.astype(np.float32), cv2.INTER_LINEAR)
     ziel = bgr(b['weg'].get('farbe', '#efd8ae'))
-    sand = ziel + (sand - np.median(streifen.reshape(-1, 3), axis=0)) * 0.8
+    sand = ziel + (sand - np.median(streifen.reshape(-1, 3), axis=0)) * b['weg'].get('kraft', 0.8)
     deck = np.clip((br / 2 - entfernt) / 2.0 + 0.5, 0, 1)[..., None]
     saum = np.exp(-((entfernt - br / 2 - 2) / 4.5) ** 2)[..., None] * 0.22
     bild = bild * (1 - saum) + f * 0.6 * saum

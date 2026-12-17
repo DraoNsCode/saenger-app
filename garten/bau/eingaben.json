@@ -72,5 +72,205 @@
  "probe-dinge-3": {
   "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines. A sheet with four separate small garden things in two columns and two rows, evenly spaced, each one whole and complete, seen from slightly above, on a plain flat solid bright blue background, no ground, no grass, no shadow, no text. First row: a yellow straw sun hat with a wide brim and a red ribbon, lying flat; a brown wicker picnic basket with a handle and a red and white checkered cloth hanging over the edge. Second row: a light wicker basket full of big bright green grapes and red grapes; a black metal garden lantern with four windows glowing warm bright yellow from a candle inside.",
   "hinweis": "1024x1024. python kleines.py probe-dinge-3.webp 180 2 strohhut picknickkorb traubenkorb windlicht"
+ },
+ "stile": {
+  "_hinweis": "Drei Zeichenstile für Rosengarten und Seerosenteich (17.12.2026). Text = Stil-Vorsatz und Motiv. Blätter in blatt/stile/ (g Bilderbuch, w Aquarell, k Kräuterbuch), geschnitten von stile.py.",
+  "vorsatz": {
+   "g": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, rich warm colors, simplified shapes, no outlines.",
+   "k": "Antique botanical herbal book illustration, hand-colored copper engraving from the 18th century, very fine dark engraved hatching lines, precise detailed flowers, rich natural colors.",
+   "w": "Delicate watercolor painting with fine dark ink outlines, loose hand-drawn pen lines, transparent luminous washes of color, visible paper grain and soft color blooms, fresh and light."
+  },
+  "motive": [
+   {
+    "blaetter": [
+     "g-bogen-mauer",
+     "k-mauer",
+     "w-bogen-mauer"
+    ],
+    "seed": 42,
+    "groesse": "1024x1536",
+    "text": "Seen from the front and slightly from above. Two separate things one above the other with a wide gap on a plain flat solid bright blue background. Top: one wide white wooden garden arch completely covered all over with big pink climbing roses in full bloom and green leaves, the round opening in the middle stays free and empty. Bottom: one very long low straight garden wall of light stones with flat cover stones, running horizontally across the whole width of the picture from the left edge to the right edge. Nothing else, no path, no grass, no text."
+   },
+   {
+    "blaetter": [
+     "g-boot",
+     "k-boot",
+     "w-boot"
+    ],
+    "seed": 42,
+    "groesse": "1024x1024",
+    "text": "High-angle view from above at about 45 degrees. One small wooden rowing boat painted white and red, with two benches and two oars resting inside, floating diagonally, whole and complete, centered on a plain flat solid bright blue background. Nothing else, no people, no shore, no plants, no text."
+   },
+   {
+    "blaetter": [
+     "g-bruecke",
+     "k-bruecke",
+     "w-bruecke"
+    ],
+    "seed": 42,
+    "groesse": "1024x1024",
+    "text": "High-angle view from above at about 45 degrees. One short wide arched wooden garden footbridge with curved wooden railings on both sides, seen from its front end, the plank deck leads straight away from the viewer, whole and complete, centered on a plain flat solid bright blue background. On the outside of both railings long wooden flower boxes run along the whole length, overflowing with masses of bright red geranium flowers packed tightly. Nothing else, no water, no shore, no text."
+   },
+   {
+    "blaetter": [
+     "g-brunnen",
+     "k-brunnen",
+     "w-brunnen"
+    ],
+    "seed": 42,
+    "groesse": "1024x1536",
+    "text": "High-angle three-quarter view from above at about 45 degrees. Two identical round shallow garden pools with the same low light stone edging flat on the ground, exactly the same size, one above the other with a wide gap on a plain flat solid bright orange background. The top pool is dry and empty: only a bare light grey stone floor with a small low stone bowl in the center. The bottom pool is filled with clear blue water, with the same small low stone bowl in the center and a small white water jet splashing out of it. Nothing else, no path, no grass, no plants, no text."
+   },
+   {
+    "blaetter": [
+     "g-gelb",
+     "k-gelb"
+    ],
+    "seed": 42,
+    "groesse": "1024x1536",
+    "text": "High-angle three-quarter view from above at about 45 degrees. Two identical round garden beds with the same low light stone edging, exactly the same size, one above the other with a wide gap on a plain flat solid bright blue background. The top bed is empty: only bare brown soil. The bottom bed is completely overgrown: more than sixty golden yellow rose blossoms in full bloom packed tightly side by side from edge to edge, covering the whole bed and spilling over the stone edging, no soil visible. Nothing else, no path, no grass, no text."
+   },
+   {
+    "blaetter": [
+     "g-gold",
+     "k-gold",
+     "w-gold"
+    ],
+    "seed": 23,
+    "groesse": "1024x1536",
+    "text": "High-angle view from above at about 45 degrees. Two groups of water lilies floating flat, one above the other with a wide gap on a plain flat solid bright blue background. The top group is very small: only five small round green lily pads, no flowers. The bottom group is big and lush: a wide oval carpet of many large round green lily pads packed closely together, covered with more than fifteen large bright golden yellow water lily flowers in full bloom. Nothing else, no shore, no stones, no text."
+   },
+   {
+    "blaetter": [
+     "g-rosa",
+     "k-rosa",
+     "w-rosa"
+    ],
+    "seed": 42,
+    "groesse": "1024x1536",
+    "text": "High-angle three-quarter view from above at about 45 degrees. Two identical rectangular garden beds with the same low light stone edging, exactly the same size, one above the other with a wide gap on a plain flat solid bright blue background. The top bed is empty: only bare brown soil with three thin wooden stakes standing in a row. The bottom bed has three large standard rose trees standing in a row, with huge round crowns completely covered with big pink rose blossoms, and the soil below them is covered with small pink roses. Nothing else, no path, no grass, no text."
+   },
+   {
+    "blaetter": [
+     "g-rose",
+     "k-rose",
+     "w-rose"
+    ],
+    "seed": 11,
+    "groesse": "1024x1536",
+    "text": "High-angle view from above at about 45 degrees. Two groups of water lilies floating flat, one above the other with a wide gap on a plain flat solid bright blue background. The top group is very small: only five small round green lily pads, no flowers. The bottom group is big and lush: a wide oval carpet of many large round green lily pads packed closely together, covered with more than fifteen large bright pink water lily flowers in full bloom with yellow centers. Nothing else, no shore, no stones, no text."
+   },
+   {
+    "blaetter": [
+     "g-rot",
+     "k-rot",
+     "w-rot"
+    ],
+    "seed": 42,
+    "groesse": "1024x1536",
+    "text": "High-angle three-quarter view from above at about 45 degrees. Two identical oval garden beds with the same low light stone edging, exactly the same size, one above the other with a wide gap on a plain flat solid bright blue background. The top bed is empty: only bare brown soil. The bottom bed is completely overgrown: more than sixty crimson red rose blossoms in full bloom packed tightly side by side from edge to edge, covering the whole bed and spilling over the stone edging, no soil visible. Nothing else, no path, no grass, no text."
+   },
+   {
+    "blaetter": [
+     "g-steine",
+     "k-steine"
+    ],
+    "seed": 42,
+    "groesse": "1024x1536",
+    "text": "A sheet with five separate garden things, evenly spaced, each one whole and complete, on a plain flat solid bright orange background, no ground, no grass, no text. At the top in the center one shiny blue glass garden ball on a short wooden stake. Below it four big flat round light grey stepping stones for a pond in two columns and two rows, each a low wide flat natural stone slab, seen from above at about 45 degrees."
+   },
+   {
+    "blaetter": [
+     "g-tiere",
+     "k-tiere",
+     "w-tiere"
+    ],
+    "seed": 42,
+    "groesse": "1024x1536",
+    "text": "A sheet with three separate small garden animals one below the other, evenly spaced, each one whole and complete, seen from slightly above, on a plain flat solid bright blue background, no ground, no grass, no shadow, no text. Top: a robin with an orange breast standing. Middle: a white duck swimming, side view. Bottom: a bright green frog sitting on a round green lily pad."
+   },
+   {
+    "blaetter": [
+     "g-wasser"
+    ],
+    "seed": 42,
+    "groesse": "1152x2048",
+    "text": "View from high above onto the calm surface of a garden pond, clear turquoise blue water fills the whole picture from edge to edge, painted with a few soft wide horizontal brush strokes in slightly lighter and darker blue, very calm and even, only a few gentle ripples. Nothing else, no shore, no plants, no boats, no reflections of trees, no text."
+   },
+   {
+    "blaetter": [
+     "g-weiss",
+     "k-weiss",
+     "w-weiss"
+    ],
+    "seed": 42,
+    "groesse": "1024x1536",
+    "text": "High-angle view from above at about 45 degrees. Two groups of water lilies floating flat, one above the other with a wide gap on a plain flat solid bright blue background. The top group is very small: only five small round green lily pads, no flowers. The bottom group is big and lush: a wide oval carpet of many large round green lily pads packed closely together, covered with more than fifteen large pure white water lily flowers in full bloom with yellow centers. Nothing else, no shore, no stones, no text."
+   },
+   {
+    "blaetter": [
+     "k-boden"
+    ],
+    "seed": 42,
+    "groesse": "1152x2048",
+    "text": "Antique herbal book illustration, hand-colored copper engraving from the 18th century, very fine dark engraved hatching lines and tiny engraved dots, natural colors on old paper. View from high above. A large calm empty courtyard of old rose colored fine gravel fills the whole picture, engraved with fine short horizontal hatching lines, with one single broad light sand path winding in wide S-curves from the bottom center to the top center, its edges drawn with a fine engraved line. One tiny clay flower pot stands in the lower left corner. Nothing else, no plants, no grass, no stones, no text."
+   },
+   {
+    "blaetter": [
+     "k-bogen"
+    ],
+    "seed": 7,
+    "groesse": "1024x1024",
+    "text": "Frontal view of a wide white wooden garden arch, densely covered all over with big pink climbing roses and green leaves, isolated like a paper cut-out on a plain flat solid bright blue background. The opening of the arch is wide and shows only plain blue. The posts are cut off straight at the bottom, below them only plain blue. No soil, no grass, no path, no shadow, no text."
+   },
+   {
+    "blaetter": [
+     "k-wasser"
+    ],
+    "seed": 42,
+    "groesse": "1152x2048",
+    "text": "Antique herbal book illustration, hand-colored copper engraving from the 18th century. View from high above onto the calm surface of a garden pond, blue water fills the whole picture from edge to edge, engraved with very fine thin horizontal wavy lines, evenly hand-colored in clear turquoise blue, very calm and regular, only a few gentle ripples. Nothing else, no shore, no plants, no boats, no reflections of trees, no text."
+   },
+   {
+    "blaetter": [
+     "w-boden"
+    ],
+    "seed": 42,
+    "groesse": "1152x2048",
+    "text": "View from high above. A large calm empty courtyard of old rose colored fine gravel fills the whole picture, painted with soft watercolor washes in slightly different rose tones, with one single broad light sand path winding in wide S-curves from the bottom center to the top center, its edges drawn with a fine loose ink line. One tiny clay flower pot stands in the lower left corner. Nothing else, no plants, no grass, no stones, no text."
+   },
+   {
+    "blaetter": [
+     "w-gelb"
+    ],
+    "seed": 42,
+    "groesse": "1024x1536",
+    "text": "High-angle three-quarter view from above at about 45 degrees. Two identical oval garden beds with the same low light stone edging, exactly the same size, one above the other with a wide gap on a plain flat solid bright blue background. The top bed is empty: only bare brown soil. The bottom bed is completely overgrown: more than sixty golden yellow rose blossoms in full bloom packed tightly side by side from edge to edge, covering the whole bed and spilling over the stone edging, no soil visible. Nothing else, no path, no grass, no text."
+   },
+   {
+    "blaetter": [
+     "w-kugel"
+    ],
+    "seed": 5,
+    "groesse": "1024x1024",
+    "text": "Watercolor and ink drawing of one smooth shiny blue glass ball, a simple round plain blue marble like a big soap bubble, sitting on top of a thin wooden garden stake, with one white highlight, centered on a plain flat solid bright orange background. Fine dark ink outlines, soft washes of color, paper grain. No map, no lines on the ball, nothing else, no text."
+   },
+   {
+    "blaetter": [
+     "w-steine"
+    ],
+    "seed": 42,
+    "groesse": "1024x1024",
+    "text": "Four big flat light grey natural stepping stones for a garden pond in two columns and two rows on a plain flat solid bright orange background, each a low wide stone slab with a slightly different irregular rounded shape, seen from above at about 45 degrees. Nothing else, no grass, no text."
+   },
+   {
+    "blaetter": [
+     "w-wasser"
+    ],
+    "seed": 42,
+    "groesse": "1152x2048",
+    "text": "View from high above onto the calm surface of a garden pond, clear turquoise blue water fills the whole picture from edge to edge, painted with soft even washes in slightly lighter and darker blue, very calm, only a few thin hand-drawn ripple lines. Nothing else, no shore, no plants, no boats, no reflections of trees, no text."
+   }
+  ]
  }
 }

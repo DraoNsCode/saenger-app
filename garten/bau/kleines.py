@@ -7,9 +7,7 @@ import sys
 import cv2
 import numpy as np
 
-# maske() aus schneiden.py holen, ohne dessen main() zu starten
-quelle = open(__file__.replace('kleines.py', 'schneiden.py'), encoding='utf-8').read().rsplit('main()', 1)[0]
-exec(compile(quelle, 'schneiden.py', 'exec'))
+from schneiden import HIER, maske
 
 
 def dinge(datei):
