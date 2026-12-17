@@ -137,7 +137,7 @@ def teich(leer=False):
     for x, y in [(440, 1625), (330, 1535), (252, 1430), (262, 1315), (352, 1215), (470, 1130), (590, 1050), (690, 955), (722, 845), (668, 740), (575, 650)]:
         gy = boden_y(y); r = z.uniform(58, 72); w = np.arctan2(g.yy - gy, g.xx - x)
         d = np.hypot(g.xx - x - z.normal() * 8, (g.yy - gy) / .8) * (1 + .07 * np.sin(3 * w + z.uniform(0, 6)) + .05 * np.sin(5 * w + z.uniform(0, 6)))
-        g.h = np.where(d < r, 2 + rausch(g.f, 30, 4) * 2, g.h)
+        g.h = np.where(d < r, 16 + rausch(g.f, 30, 4) * 2, g.h); g.linien = np.maximum(getattr(g, 'linien', 0), (d < r).astype(np.float32))
     if not leer:                                                                         # Seerosen: flache Blätter, einzelne Blüten
         for (cx, cy, rx, ry), n, sd in [((840, 1370, 190, 190), 46, 1), ((170, 930, 190, 150), 34, 2), ((900, 610, 130, 160), 26, 3)]:
             zz = np.random.default_rng(sd); lage = []
@@ -172,9 +172,9 @@ if __name__ == "__main__":
     for zustand in ("voll", "leer"):
         g, beete = BEREICHE[name](zustand == "leer")
         t = g.bild(); cv2.imwrite(f"{ziel}-{zustand}-tiefe.png", (t * 255).astype(np.uint8))
-    w = np.zeros((H, B), np.float32)                                                     # Weg von oben ins Bild
+    w = np.zeros((H, B), np.float32); quelle = getattr(g, "linien", g.weg)                # Weg oder Trittsteine von oben ins Bild
     for y in range(H):
-        w[y] = g.weg[min(TIEFE - 1, int(boden_y(y)))]
+        w[y] = quelle[min(TIEFE - 1, int(boden_y(y + (16 * C if hasattr(g, "linien") else 0))))]
     k = cv2.GaussianBlur(cv2.morphologyEx((w > .5).astype(np.uint8) * 255, cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8)), (0, 0), 1.2)
     cv2.imwrite(f"{ziel}-kanten.png", k)
     json.dump({"breite": B, "hoehe": H, "beete": beete}, open(f"{ziel}-zonen.json", "w"), indent=1)
