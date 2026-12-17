@@ -68,13 +68,13 @@ class Gelaende:
         p = np.array([[x, boden_y(y)] for x, y in kurve(umriss + [umriss[0]], 24)], np.int32)
         m = np.zeros(s.f, np.uint8); cv2.fillPoly(m, [p], 1)
         s.h = np.where(m > 0, tief + rausch(s.f, 14, s.seed + 5) * 2.5, s.h)
-    def mauer(s, y, dick=58, hoch=62, luecke=(430, 594), seed=9):
+    def mauer(s, y, dick=54, hoch=44, luecke=(430, 594), seed=9):
         z = np.random.default_rng(seed); gy = boden_y(y); x = -20
         while x < B:
             b = z.uniform(46, 92)
             if x + b < luecke[0] or x > luecke[1]:
-                m = (np.abs(s.xx - x - b / 2) < b / 2 - 2) & (np.abs(s.yy - gy - z.normal() * 3) < dick / 2)
-                s.h = np.where(m, hoch + z.uniform(-7, 8), s.h)
+                m = (np.abs(s.xx - x - b / 2) <= b / 2) & (np.abs(s.yy - gy - z.normal() * 3) < dick / 2)
+                s.h = np.where(m, hoch + z.uniform(-3, 3), s.h)
             x += b
     def tuffs(s, n, seed, weg_nah=True):             # Grasbüschel, Farne und Steinchen, dichter am Wegrand
         z = np.random.default_rng(seed)
