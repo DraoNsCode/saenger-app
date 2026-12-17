@@ -26,7 +26,7 @@ Der Stand steht nur hier. CLAUDE.md verweist darauf.
 
 **Garten (17.12.2026):** wird neu geplant und gezeichnet (Daniel, ENTSCHEIDUNGEN.md, „Neuer Lernweg eingebaut, Garten neu planen und zeichnen“). Bis dahin zeigt der erste Reiter den Weg als Liste (`js/views/weg.js`). Der Garten aus dem Lageplan (`garten/neu/`) und der davor (`garten/buehne/`) sind abgelöst, ihre Bilder liegen noch im Repository. Plan und drei gemalte Varianten des Rosengartens liegen vor ([GARTEN-PLAN.md](GARTEN-PLAN.md), `geruest/garten-varianten.html`, Werkzeuge in `garten/bau/`). Daniel: „Du kannst mischen wie empfohlen.“ Jetzt legt er fest, was je Station durch Pflicht und Freiwilliges wächst (`garten/bau/liste.json`, Vorschlag), danach folgen drei Zeichenstile desselben Bereichs in endgültiger Qualität.
 
-**Nächster Schritt:** Daniel probiert die Übungen in der App aus und wählt beim Garten.
+**Nächster Schritt:** Daniel legt die Liste „Was wann wächst“ fest (GARTEN-PLAN.md) und probiert die Übungen in der App aus.
 
 Umgesetzt:
 
