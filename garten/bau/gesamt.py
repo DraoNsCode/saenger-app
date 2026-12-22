@@ -55,7 +55,7 @@ def fertig(name):
         t = cv2.imread(z + e["name"] + ".webp", -1).astype(np.float32); a = t[..., 3:] / 255; k = np.s_[e["y"]:e["y"] + e["h"], e["x"]:e["x"] + e["b"]]; i[k] = i[k] * (1 - a) + t[..., :3] * a
     return np.clip(i, 0, 255).astype(np.uint8)
 
-ORDNER = {6: "lavendel", 7: "terrassen", 8: "rosen", 9: "hecken", 10: "teich", 11: "stein", 12: "kreuzgang", 13: "wein", 14: "abend", 15: "kapelle"}
+ORDNER = {1: "obst", 2: "hof", 3: "gemuese", 4: "kraeuter", 5: "korn", 6: "lavendel", 7: "terrassen", 8: "rosen", 9: "hecken", 10: "teich", 11: "stein", 12: "kreuzgang", 13: "wein", 14: "abend", 15: "kapelle"}
 if __name__ == "__main__":
     bild = {}
     for n in range(1, 16): o = ORDNER.get(n); bild[n] = fertig(o) if o and os.path.exists(f"garten/bau/teile/{o}/plan.json") else bereich(n)

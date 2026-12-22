@@ -31,6 +31,77 @@
    "b": 660,
    "h": 363,
    "art": "pflicht"
+  },
+  {
+   "name": "heuwagen",
+   "x": 670,
+   "y": 1432,
+   "b": 354,
+   "h": 350,
+   "art": "alles"
+  },
+  {
+   "name": "klein1",
+   "art": "freiwillig",
+   "ab": 1,
+   "x": 288,
+   "y": 1672,
+   "b": 104,
+   "h": 132
+  },
+  {
+   "name": "klein2",
+   "art": "freiwillig",
+   "ab": 2,
+   "x": 10,
+   "y": 1714,
+   "b": 121,
+   "h": 117
+  },
+  {
+   "name": "klein3",
+   "art": "freiwillig",
+   "ab": 3,
+   "x": 442,
+   "y": 1145,
+   "b": 59,
+   "h": 68
+  },
+  {
+   "name": "klein4",
+   "art": "freiwillig",
+   "ab": 4,
+   "x": 611,
+   "y": 277,
+   "b": 79,
+   "h": 87
+  },
+  {
+   "name": "klein5",
+   "art": "freiwillig",
+   "ab": 5,
+   "x": 525,
+   "y": 1432,
+   "b": 98,
+   "h": 84
+  },
+  {
+   "name": "klein6",
+   "art": "freiwillig",
+   "ab": 6,
+   "x": 673,
+   "y": 613,
+   "b": 70,
+   "h": 94
+  },
+  {
+   "name": "klein7",
+   "art": "freiwillig",
+   "ab": 7,
+   "x": 661,
+   "y": 1731,
+   "b": 111,
+   "h": 115
   }
  ]
 }

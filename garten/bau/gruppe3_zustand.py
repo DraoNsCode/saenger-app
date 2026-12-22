@@ -156,17 +156,53 @@ def flick(i, x, y, b, h, dx, dy=0):
 
 def sauber(n, neu):
     """Was die KI im Ausschnitt dazuerfunden oder stehen gelassen hat, wieder wegnehmen."""
+    if n == "obst": neu["tor"] = flick(neu["tor"], 369, 108, 20, 18, -34, 6)                             # gelber Fleck neben dem Gatter
     if n == "korn":
         i = neu["zw"]; a = Z.rand(zone(R(636, 60, 1024, 286)), 1, 3)[..., None]; i = i * (1 - a) + korn_zw(bild(n)) * a; i = flick(i, 826, 214, 34, 26, -84)
         for f in ((556, 83, 34, 15, -84), (584, 152, 26, 14, -70), (588, 270, 18, 16, -60), (692, 337, 20, 20, -24, 34)): i = flick(i, *f)
         neu["zw"] = i; neu["drei2"] = flick(neu["drei2"], 822, 286, 60, 28, 10, 46)
     if n == "gemuese":
+        neu["tor"] = flick(neu["tor"], 411, 89, 11, 10, -2, 24)
         i = neu["eins"]; erd = cv2.resize(lies(n, "vier")[272:606, 96:770], (400, 236), interpolation=cv2.INTER_AREA).astype(np.float32); w = i.copy(); w[1440:1676, 584:984] = erd   # Klumpen sahen aus wie Kohl: Erde aus dem Nachbarkasten
         a = Z.rand(zone([(606, 1476), (958, 1452), (972, 1648), (616, 1662)]), 1, 4)[..., None]; neu["eins"] = i * (1 - a) + w * a
     if n == "kraeuter":                                                                                # Rosa der übermalten Blüten so kräftig wie im Bild
         z, v = lab(np.clip(neu["zw"], 0, 255).astype(np.uint8)), lab(bild(n)); rosa = lambda q: (q[..., 1] > 18) & (q[..., 2] < 14); a = cv2.GaussianBlur(rosa(z).astype(np.float32), (0, 0), 1.2)[..., None]; feld = np.zeros((H, B), bool); feld[540:900, 60:440] = True
         s = np.median(v[feld & rosa(v)], 0) - np.median(z[feld & rosa(z)], 0); neu["zw"] = bgr(z + s * a).astype(np.float32)
     return neu
+
+# Über Hecke, Mauer und Zaun liegt der nächste Bereich dahinter: dort dürfen vom Schmuck des Durchgangs nur Blüten, Blätter und Holz mit. Je Bereich: Umriss (am Bild abgelesen), Durchgang, Zeile, ab der wieder die ganze Zone gilt
+OBEN = {"obst": ([R(341, 61, 684, 90)] + [oval(x, y, r, r) for x, y, r in ((375, 52, 6), (391, 49, 7), (407, 70, 18), (395, 77, 6), (437, 44, 7), (450, 57, 7), (441, 60, 5), (460, 68, 8), (432, 93, 19), (461, 98, 16), (495, 90, 19), (545, 88, 19), (586, 88, 19), (616, 66, 19), (631, 45, 7), (629, 56, 4), (662, 60, 11), (662, 75, 6), (637, 70, 6))], None, 97),
+        "hof": ([[(348, 134), (352, 118), (320, 121), (320, 108), (340, 97), (318, 85), (324, 81), (345, 88), (338, 75), (324, 64), (330, 61), (340, 67), (340, 58), (352, 53), (362, 55), (355, 48), (365, 45), (363, 35), (370, 25), (380, 20), (392, 30), (398, 25), (396, 14), (408, 6), (424, 10), (428, -5), (603, -5), (606, 8), (612, 4), (622, 4), (641, 15), (645, 22), (655, 22), (664, 32), (663, 38), (674, 34), (676, 42), (668, 50), (674, 52), (679, 62), (679, 75), (690, 70), (698, 66), (703, 74), (700, 82), (708, 84), (706, 90), (697, 92), (699, 100), (705, 104), (705, 112), (694, 114), (688, 122), (686, 134)]],
+                [(432, 200), (432, 150), (437, 126), (449, 104), (470, 91), (497, 83), (520, 81), (548, 84), (570, 93), (585, 108), (593, 122), (599, 142), (601, 200)], 97),
+        "gemuese": ([[(368, 130), (360, 116), (355, 108), (362, 100), (385, 96), (370, 92), (364, 80), (372, 73), (380, 70), (370, 66), (384, 48), (392, 43), (400, 52), (404, 38), (411, 33), (420, 28), (415, 20), (418, 8), (430, 3), (446, 3), (448, 14), (456, 14), (458, 6), (476, 4), (480, -5), (590, -5), (598, 8), (600, 16), (616, 11), (627, 22), (632, 30), (625, 34), (628, 44), (640, 42), (652, 48), (655, 58), (664, 62), (676, 80), (668, 84), (672, 96), (682, 104), (680, 114), (672, 118), (668, 122), (680, 130)]],
+                    [(448, 200), (448, 128), (460, 106), (474, 92), (500, 80), (540, 84), (572, 88), (580, 104), (584, 130), (590, 200)], 123)}
+
+def eng(n, v, a):
+    from terrassen_zustand import greifen
+    p, durch, ab = OBEN[n]; o = greifen(v, zone(p), 5, 7) * cv2.dilate(zone(p).astype(np.uint8), np.ones((5, 5), np.uint8)); o = cv2.GaussianBlur(cv2.erode(o, np.ones((2, 2), np.uint8)).astype(np.float32), (0, 0), .8); y = np.arange(H)[:, None]; w = np.clip((ab + 3 - y) / 6, 0, 1); a = a * (1 - w) + np.minimum(a, o) * w
+    if n == "obst":                                                                                      # Wegreste unter dem Balken: dort steht die Hecke des Grundbilds
+        q = lab(v[:H]); q = ((q[..., 2] > 24) & (q[..., 1] > 3)).astype(np.uint8); q = cv2.morphologyEx(q, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)) * zone([R(343, 92, 394, 128), R(643, 91, 695, 128)]).astype(np.uint8); a = a * (1 - cv2.GaussianBlur(cv2.dilate(q, np.ones((9, 9), np.uint8)).astype(np.float32), (0, 0), 1.5))
+    return a if durch is None else a * (1 - cv2.GaussianBlur(zone(durch).astype(np.float32), (0, 0), 2) * np.clip((170 - y) / 40, 0, 1))
+
+# Oben am Bildrand waren Klematis und Bohnen gerade abgeschnitten: ganze Blüten desselben Bilds dorthin setzen, dazwischen Blattbögen statt einer Linie. (Quelle x, y, halbe Breite, halbe Höhe) -> Stellen
+BLUETEN = {"hof": ((428, 608), 15, [((449, 37, 18, 17), [(437, 19), (520, 18), (583, 18)]), ((410, 22, 17, 15), [(470, 16), (551, 17)]), ((378, 39, 17, 17), [(497, 19), (606, 19)])]),
+           "gemuese": ((468, 604), 12, [((616, 23, 19, 12), [(486, 14), (581, 15)])])}
+
+def oben_fertig(n, v, a):
+    (l, r), tief, was = BLUETEN[n]; v = v.copy(); q = v.copy(); z = np.random.default_rng(5); m = np.zeros((60, B), np.uint8); m[tief + 3:] = 1
+    for x in range(l - 6, r + 8, 9): cv2.ellipse(m, (x, int(tief + 2 + z.normal() * 2)), (int(z.uniform(8, 12)), int(z.uniform(6, 10))), z.uniform(-50, 50), 0, 360, 1, -1)
+    m = cv2.GaussianBlur(m.astype(np.float32), (0, 0), .8); a = a.copy(); a[:60, l:r] = np.minimum(a[:60, l:r], m[:, l:r])
+    for (x, y, b, h), stellen in was:
+        s = q[y - h:y + h + 1, x - b:x + b + 1].astype(np.float32); f = lab(np.clip(s, 0, 255).astype(np.uint8)); f = ((f[..., 1] > 9) & (f[..., 2] < -5) & (f[..., 0] > 42) if n == "hof" else f[..., 1] > 30).astype(np.uint8); f = cv2.morphologyEx(f, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)); k, e, st, _ = cv2.connectedComponentsWithStats(f); f = (e == 1 + st[1:, 4].argmax()).astype(np.uint8); f = cv2.morphologyEx(f, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+        c, _ = cv2.findContours(f, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); f = cv2.drawContours(np.zeros_like(f), c, -1, 1, -1); f = cv2.GaussianBlur(f.astype(np.float32), (0, 0), .7)
+        for X, Y in stellen:
+            w = np.s_[Y - h:Y + h + 1, X - b:X + b + 1]; oben = max(0, h - Y); w = np.s_[Y - h + oben:Y + h + 1, X - b:X + b + 1]; v[w] = v[w] * (1 - f[oben:, :, None]) + s[oben:] * f[oben:, :, None]; a[w] = np.maximum(a[w], f[oben:])
+    return v, a
+
+def lueckenweg(g):
+    """Kräutergarten: In der Mauerlücke stand ein Busch, oben von der Naht abgeschnitten. Dort läuft jetzt der Weg weiter (gemalter Sand von weiter unten), und sein Ton geht nach oben in den des Kornfelds über."""
+    a = cv2.GaussianBlur(zone([(432, -9), (552, -9), (552, 236), (520, 262), (452, 262), (435, 240)]).astype(np.float32), (0, 0), 2)[..., None]; g = g * (1 - a) + np.roll(g, (-340, 27), (0, 1)) * a; w = lab(np.clip(g, 0, 255).astype(np.uint8)); y = np.arange(H)[:, None]
+    m = ((w[..., 2] > 15) & (w[..., 1] > 3) & (w[..., 0] > 38)).astype(np.float32); m[:262, :436] = 0; m[:262, 604:] = 0; m[430:] = 0; m = cv2.GaussianBlur(m, (0, 0), 1.5) * np.clip((430 - y) / 330, 0, 1); return bgr((w + np.float32([-5, 2.2, -5.5]) * m[..., None]).astype(np.float32)).astype(np.float32)
 
 def ebenen(n):
     d = FERTIG[n]; v = bild(n); zonen = {k: zone(p) for k, p in d["zonen"].items()}; frei = np.minimum.reduce([1 - cv2.dilate(m, np.ones((45, 45), np.uint8)) for m in zonen.values()]).astype(np.float32); g = v.astype(np.float32); mitte = v.astype(np.float32); neu = {}
@@ -180,10 +216,13 @@ def ebenen(n):
     for k in d["aus"]:
         if k == "zw": continue
         name, teil = TEIL.get(k, (k, 0)); p = d["zonen"][name]; viele = not np.isscalar(p[0][0]); m = zone(p[teil] if viele and f"{name}2" in d["aus"] else p); m = Z.rand(m, *breit.get(k, (13, 4)))[..., None]; g = g * (1 - m) + neu[k] * m
+    if n == "kraeuter": g = lueckenweg(g)
     e = Z.Ebenen(n, d["licht"]); e.grund(g)
     for k in [q for q in d.get("folge", ("drei", "vier", "zwei", "eins", "tor")) if q in zonen]:
         quelle = v.astype(np.float32) if k == "tor" else mitte; a = Z.rand(zonen[k], 7 if k == "tor" and "zw" in neu else 25, 3 if k == "tor" and "zw" in neu else 4)
         if (n, k) in FREMD: f, wo = FREMD[(n, k)]; a = a * (1 - f(v) * zone(wo))
+        if k == "tor" and n in OBEN: a = eng(n, v, a)
+        if k == "tor" and n in BLUETEN: quelle, a = oben_fertig(n, quelle, a)
         e.dazu(k, quelle, a, art="pflicht")
     e.fertig()
 

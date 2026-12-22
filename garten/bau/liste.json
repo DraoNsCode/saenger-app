@@ -50,6 +50,16 @@
      "name": "Vogelhaus",
      "bild": "klein-vogelhaus"
     }
+   ],
+   "gemalt": [
+    "Amsel auf dem Stein",
+    "Vogelhaus",
+    "Lamm",
+    "Topf mit Narzissen",
+    "Nest mit Eiern",
+    "Drei Küken",
+    "Milchkanne mit Wiesenblumen",
+    "Kiste mit Primeln"
    ]
   },
   {
@@ -101,6 +111,16 @@
      "name": "Blauer Krug",
      "bild": "klein-krug"
     }
+   ],
+   "gemalt": [
+    "Weiße Taube",
+    "Blauer Krug",
+    "Korb mit Zitronen",
+    "Strohbesen",
+    "Schale mit Hauswurz",
+    "Brotkorb",
+    "Hocker mit Tontopf",
+    "Rotkehlchen"
    ]
   },
   {
@@ -152,6 +172,15 @@
      "name": "Korb mit Möhren",
      "bild": "klein-moehrenkorb"
     }
+   ],
+   "gemalt": [
+    "Huhn",
+    "Korb mit Möhren",
+    "Maulwurf",
+    "Schaufel und Handschuh",
+    "Zwiebeln",
+    "Schnecke",
+    "Zinkkanne"
    ]
   },
   {
@@ -203,6 +232,15 @@
      "name": "Topf mit Kräutern",
      "bild": "klein-kraeutertopf"
     }
+   ],
+   "gemalt": [
+    "Blaumeise auf dem Stein",
+    "Topf mit Kräutern",
+    "Mörser",
+    "Kräuterbund auf dem Brett",
+    "Teekanne",
+    "Korb mit Kamille",
+    "Schale mit Erde"
    ]
   },
   {
@@ -248,6 +286,15 @@
      "name": "Picknickkorb",
      "bild": "klein-picknickkorb"
     }
+   ],
+   "gemalt": [
+    "Hase",
+    "Picknickkorb",
+    "Feldmaus auf dem Baumstamm",
+    "Eimer mit Sonnenblumen",
+    "Rebhuhn",
+    "Krug mit Mohn",
+    "Kornsack"
    ]
   },
   {

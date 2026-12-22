@@ -35,10 +35,90 @@
   {
    "name": "tor",
    "x": 315,
-   "y": 7,
+   "y": 38,
    "b": 401,
-   "h": 371,
+   "h": 340,
    "art": "pflicht"
+  },
+  {
+   "name": "schubkarre",
+   "x": 22,
+   "y": 1544,
+   "b": 338,
+   "h": 288,
+   "art": "alles"
+  },
+  {
+   "name": "klein1",
+   "art": "freiwillig",
+   "ab": 1,
+   "x": 581,
+   "y": 1020,
+   "b": 89,
+   "h": 87
+  },
+  {
+   "name": "klein2",
+   "art": "freiwillig",
+   "ab": 2,
+   "x": 801,
+   "y": 329,
+   "b": 77,
+   "h": 103
+  },
+  {
+   "name": "klein3",
+   "art": "freiwillig",
+   "ab": 3,
+   "x": 63,
+   "y": 834,
+   "b": 131,
+   "h": 92
+  },
+  {
+   "name": "klein4",
+   "art": "freiwillig",
+   "ab": 4,
+   "x": 281,
+   "y": 268,
+   "b": 74,
+   "h": 91
+  },
+  {
+   "name": "klein5",
+   "art": "freiwillig",
+   "ab": 5,
+   "x": 706,
+   "y": 449,
+   "b": 81,
+   "h": 65
+  },
+  {
+   "name": "klein6",
+   "art": "freiwillig",
+   "ab": 6,
+   "x": 629,
+   "y": 1716,
+   "b": 103,
+   "h": 68
+  },
+  {
+   "name": "klein7",
+   "art": "freiwillig",
+   "ab": 7,
+   "x": 938,
+   "y": 1099,
+   "b": 77,
+   "h": 100
+  },
+  {
+   "name": "klein8",
+   "art": "freiwillig",
+   "ab": 8,
+   "x": 57,
+   "y": 1410,
+   "b": 124,
+   "h": 122
   }
  ]
 }

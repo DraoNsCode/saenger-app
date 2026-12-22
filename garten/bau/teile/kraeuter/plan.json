@@ -39,6 +39,77 @@
    "b": 345,
    "h": 307,
    "art": "pflicht"
+  },
+  {
+   "name": "gewaechshaus",
+   "x": 695,
+   "y": 1378,
+   "b": 329,
+   "h": 380,
+   "art": "alles"
+  },
+  {
+   "name": "klein1",
+   "art": "freiwillig",
+   "ab": 1,
+   "x": 662,
+   "y": 1256,
+   "b": 60,
+   "h": 67
+  },
+  {
+   "name": "klein2",
+   "art": "freiwillig",
+   "ab": 2,
+   "x": 622,
+   "y": 380,
+   "b": 91,
+   "h": 102
+  },
+  {
+   "name": "klein3",
+   "art": "freiwillig",
+   "ab": 3,
+   "x": 282,
+   "y": 374,
+   "b": 99,
+   "h": 105
+  },
+  {
+   "name": "klein4",
+   "art": "freiwillig",
+   "ab": 4,
+   "x": 177,
+   "y": 1350,
+   "b": 128,
+   "h": 104
+  },
+  {
+   "name": "klein5",
+   "art": "freiwillig",
+   "ab": 5,
+   "x": 782,
+   "y": 1232,
+   "b": 119,
+   "h": 102
+  },
+  {
+   "name": "klein6",
+   "art": "freiwillig",
+   "ab": 6,
+   "x": 13,
+   "y": 1279,
+   "b": 101,
+   "h": 96
+  },
+  {
+   "name": "klein7",
+   "art": "freiwillig",
+   "ab": 7,
+   "x": 112,
+   "y": 1716,
+   "b": 110,
+   "h": 97
   }
  ]
 }

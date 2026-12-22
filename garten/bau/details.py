@@ -27,7 +27,7 @@ NEU = {
  "hof": {"klein1": ("taube", 182, 100, 80, 0, {}), "klein2": ("krug-blau", 236, 386, 74, 0, {}), "klein3": ("zitronenkorb", 122, 1560, 104, 0, {}), "klein4": ("besen", 190, 1794, 130, 0, {}), "klein5": ("hauswurz", 962, 1216, 92, 0, {}), "klein6": ("brotkorb", 660, 1236, 100, 0, {}), "klein7": ("hocker", 934, 1806, 84, 0, {}), "klein8": ("rotkehlchen", 700, 1752, 62, 0, {})},
  "gemuese": {"klein1": ("huhn", 262, 484, 104, 0, {}), "klein2": ("moehrenkorb", 92, 1000, 102, 0, {}), "klein3": ("maulwurf", 800, 1372, 94, 0, {}), "klein4": ("handschuhe", 112, 1594, 96, 0, {}), "klein5": ("zwiebeln", 96, 520, 84, 0, {}), "klein6": ("schnecke", 936, 1794, 68, 0, {}), "klein7": ("zinkkanne", 272, 1796, 104, 0, {})},
  "kraeuter": {"klein1": ("blaumeise", 692, 1316, 60, 0, {}), "klein2": ("kraeutertopf", 664, 474, 86, 0, {}), "klein3": ("moerser", 326, 470, 86, 0, {}), "klein4": ("kraeuterbund", 236, 1446, 122, 0, {}), "klein5": ("teekanne", 836, 1326, 106, 0, {}), "klein6": ("kamillenkorb", 62, 1366, 96, 0, {}), "klein7": ("erdschale", 166, 1804, 104, 0, {})},
- "korn": {"klein1": ("hase", 336, 1796, 92, 0, {}), "klein2": ("picknickkorb", 66, 1822, 112, 0, {}), "klein3": ("feldmaus", 470, 1206, 56, 0, {}), "klein4": ("sonnenblumen", 650, 356, 74, 0, {}), "klein5": ("rebhuhn", 574, 1508, 94, 0, {}), "klein6": ("mohnkrug", 706, 700, 62, 0, {}), "klein7": ("kornsack", 806, 1832, 100, 0, {})}}
+ "korn": {"klein1": ("hase", 336, 1796, 92, 0, {}), "klein2": ("picknickkorb", 66, 1822, 112, 0, {}), "klein3": ("feldmaus", 470, 1206, 56, 0, {}), "klein4": ("sonnenblumen", 650, 356, 74, 0, {}), "klein5": ("rebhuhn", 574, 1508, 94, 0, {}), "klein6": ("mohnkrug", 706, 700, 62, 0, {}), "klein7": ("kornsack", 708, 1838, 92, 0, {})}}
 GROSS = {"lavendel": "bank", "wein": "wagen", "kreuzgang": "glocke", "hecken": "pavillon", "abend": "laube"}
 S_KLEIN, S_GROSS = 256, 440                                                 # Seite der Ausschnitte im Garten
 
@@ -80,7 +80,7 @@ def setzen(n):
 def ort(n, k, m):
     ys, xs = np.where(m > .3); s = max(S_GROSS, min(B, max(np.ptp(xs), np.ptp(ys)) + 60) // 8 * 8) if k in GROSS.values() else S_KLEIN; x, y = (xs.min() + xs.max()) // 2, (ys.min() + ys.max()) // 2; return int(min(max(0, x - s // 2), B - s)), int(min(max(0, y - s // 2), H - s)), s
 
-ROH = ("laube", "murmel-blume", "spatz-pickt", "windrad-weiss")                                                                   # hier hat die Übermalung etwas verdorben (dritter Kopf, Blatt davor, Stiel verschwindet)
+ROH = ("laube", "murmel-blume", "spatz-pickt", "windrad-weiss", "kornsack")                                                                   # hier hat die Übermalung etwas verdorben (dritter Kopf, Blatt davor, Stiel verschwindet)
 
 def ebenen():
     """Übermalte Ausschnitte zurückholen, Umriss im Großen suchen, Ebenen und plan.json der Bereiche erneuern."""
@@ -117,9 +117,15 @@ def bogen():
     return [(n, k) for n in NEU for k, e in NEU[n].items() if k not in GROSS.values() and e[0] != "gluehwuermchen"]
 
 def vorlagen():
-    bild = {n: setzen(n) for n in NEU}; w = []
-    for n, k in bogen(): i, m = bild[n]; x, y, s = ort(n, k, m[k]); w.append(cv2.resize(i[y:y + s, x:x + s], (512, 512), interpolation=cv2.INTER_CUBIC))
-    for b in range(0, len(w), 4): z = (w[b:b + 4] + w[:4])[:4]; cv2.imwrite(f"garten/bau/vorgabe/details-{b // 4}.webp", np.vstack([np.hstack(z[:2]), np.hstack(z[2:])]), [cv2.IMWRITE_WEBP_QUALITY, 94])
-    for n, k in GROSS.items(): i, m = bild[n]; x, y, s = ort(n, k, m[k]); cv2.imwrite(f"garten/bau/vorgabe/details-{k}.webp", cv2.resize(i[y:y + s, x:x + s], (1024, 1024), interpolation=cv2.INTER_CUBIC), [cv2.IMWRITE_WEBP_QUALITY, 94])
+    """Ohne Angabe alle, sonst nur die Bögen und großen Stücke der genannten Bereiche."""
+    nur = sys.argv[2:] or list(NEU); alle = bogen(); w = {}
+    def eins(n): i, m = setzen(n); return n, i, m
+    from concurrent.futures import ThreadPoolExecutor
+    braucht = [b for b in range(0, len(alle), 4) if any(n in nur for n, k in alle[b:b + 4])]; namen = {n for b in braucht for n, k in (alle[b:b + 4] + alle[:4])[:4]} | {n for n in GROSS if n in nur}
+    with ThreadPoolExecutor(3) as p: bild = {n: (i, m) for n, i, m in p.map(eins, namen)}
+    def aus(n, k, g): i, m = bild[n]; x, y, s = ort(n, k, m[k]); return cv2.resize(i[y:y + s, x:x + s], (g, g), interpolation=cv2.INTER_CUBIC)
+    for b in braucht: z = [aus(n, k, 512) for n, k in (alle[b:b + 4] + alle[:4])[:4]]; cv2.imwrite(f"garten/bau/vorgabe/details-{b // 4}.webp", np.vstack([np.hstack(z[:2]), np.hstack(z[2:])]), [cv2.IMWRITE_WEBP_QUALITY, 94])
+    for n, k in GROSS.items():
+        if n in nur: cv2.imwrite(f"garten/bau/vorgabe/details-{k}.webp", aus(n, k, 1024), [cv2.IMWRITE_WEBP_QUALITY, 94])
 
 if __name__ == "__main__": getattr(sys.modules[__name__], sys.argv[1])()

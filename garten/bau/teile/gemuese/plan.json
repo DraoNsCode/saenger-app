@@ -39,6 +39,77 @@
    "b": 409,
    "h": 402,
    "art": "pflicht"
+  },
+  {
+   "name": "schuppen",
+   "x": 640,
+   "y": 364,
+   "b": 384,
+   "h": 536,
+   "art": "alles"
+  },
+  {
+   "name": "klein1",
+   "art": "freiwillig",
+   "ab": 1,
+   "x": 209,
+   "y": 378,
+   "b": 111,
+   "h": 114
+  },
+  {
+   "name": "klein2",
+   "art": "freiwillig",
+   "ab": 2,
+   "x": 40,
+   "y": 893,
+   "b": 105,
+   "h": 116
+  },
+  {
+   "name": "klein3",
+   "art": "freiwillig",
+   "ab": 3,
+   "x": 755,
+   "y": 1295,
+   "b": 93,
+   "h": 85
+  },
+  {
+   "name": "klein4",
+   "art": "freiwillig",
+   "ab": 4,
+   "x": 63,
+   "y": 1505,
+   "b": 104,
+   "h": 97
+  },
+  {
+   "name": "klein5",
+   "art": "freiwillig",
+   "ab": 5,
+   "x": 52,
+   "y": 438,
+   "b": 93,
+   "h": 89
+  },
+  {
+   "name": "klein6",
+   "art": "freiwillig",
+   "ab": 6,
+   "x": 901,
+   "y": 1751,
+   "b": 75,
+   "h": 50
+  },
+  {
+   "name": "klein7",
+   "art": "freiwillig",
+   "ab": 7,
+   "x": 217,
+   "y": 1710,
+   "b": 118,
+   "h": 94
   }
  ]
 }
