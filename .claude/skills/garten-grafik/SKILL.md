@@ -10,8 +10,9 @@ description: Stand, Werkzeuge und Erfahrungen für die Grafik des Klostergartens
 **Aktueller Weg (17.12.2026, zuerst lesen, Vorschlag von Claude):** Ein gemaltes Bild je Bereich, als Ebene nur das, was durch Üben dazukommt. Zeichenstil ist das Bilderbuch, Maßstab für die Malerei ist `garten/bau/blatt/massstab-teich.webp` (beides Daniel, ENTSCHEIDUNGEN.md). Ablauf und Bewertung der früheren Wege: GARTEN-PLAN.md, Abschnitte 2 und 3.
 
 - **Space und Modell:** `RioShiina/ImageGen`, Werkzeug `ImageGen_run`, Modell „Tongyi-MAI/Z Image Turbo“, 1024 x 1856. Ergebnis mit `ImageGen_get_task_status` abholen. Nach einem Absturz des Space erst einen Auftrag schicken, dann den Rest.
-- **Reihenfolge für neue Bereiche (22.12.2026, Vorschlag):** GARTEN-PLAN.md, Abschnitt 3 (Gruppen zu drei, Prüfungen, Abbruchregel). Technisch gilt der Eintrag „Heckengarten“ unten, die übrigen Punkte sind Erfahrung aus Teich und Rosengarten.
-  - Unterlagen aller drei Bereiche zusammen hochladen, dann alle Malaufträge gleichzeitig (acht gleichzeitig gingen ohne Fehler). Ergebnisse sofort laden.
+- **Reihenfolge für neue Bereiche (22.12.2026, Vorschlag):** GARTEN-PLAN.md, Abschnitt 2 (Auswertung aller Anläufe mit Ursachen, je Bereich) und Abschnitt 3 (Ablauf, Reihenfolge, Abbruchregeln, was nicht noch einmal versucht wird). Technisch gilt der Eintrag „Heckengarten“ unten, die übrigen Punkte sind Erfahrung aus Teich und Rosengarten.
+  - Nach jedem Malen messen: `python garten/bau/messen.py bild.webp unterlage.webp` (fleckig über 3,3, leer über 60 %, Farbkraft gegen die Unterlage).
+  - Unterlagen aller Bereiche einer Gruppe zusammen hochladen, dann alle Malaufträge gleichzeitig (acht gleichzeitig gingen ohne Fehler). Ergebnisse sofort laden.
   - Das ganze Bild höchstens zweimal übermalen: 0,66, dann 0,55.
   - Der Boden direkt neben dem Weg ist 13 bis 15 Lab-Stufen dunkler als der Weg (an allen drei Bildern gemessen: 55 zu 68, 57 zu 71, 61 zu 76).
   - Lücke für den Weg oben um x 400 bis 600, unten kommt er dort an. Darüber eine geschlossene Mauer, Hecke oder Felswand, kein durchsichtiger Zaun.

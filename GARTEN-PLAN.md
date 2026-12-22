@@ -21,89 +21,120 @@ Daraus folgt (Claudes Wahl):
 - **Freiwilliges bringt eigene kleine Bilder** (Daniel, 17.12.2026), kein volleres Beet: je Übung ein kleines Tier oder einen Gegenstand, dazu etwas Großes, wenn im Bereich alles geschafft ist.
 - **Der gemischte Abschluss ist ein eigenes Bauwerk**, meist das Tor in den nächsten Bereich. Es hat zwei Zustände.
 
-## 2. Bewertung der bisherigen Wege
+## 2. Was alle bisherigen Anläufe gezeigt haben
 
-Neu bewertet am 17.12.2026, nachdem Daniel die zusammengesetzten Bilder abgelehnt hatte. Die erste Bewertung sah nur auf Aufwand und Nähte, nicht darauf, welche Bilder gut aussahen. Deshalb führte sie zum falschen Vorgehen.
+Ausgewertet am 22.12.2026 auf Daniels Auftrag, „alle Entwicklungsprozesse aller Ebenen, gelungene und nicht gelungene“ zu analysieren. Grundlage: ENTSCHEIDUNGEN.md, OPTIK.md, GARTEN-NEUSTART.md, die sechs Prüfberichte, die Sitzungsverläufe seit dem 29.11.2026 mit allen 957 KI-Bildern und die Bilder selbst, angesehen und gemessen. Für die Tage davor sind keine KI-Bilder gezählt.
 
-| Weg | Sieht es gut aus? | Stimmen Lage und Größe? | Lehre |
+### Die acht Anläufe
+
+| Anlauf | KI-Bilder | Was gelang | Woran es scheiterte | Daniel |
+|---|---|---|---|---|
+| 1. Garten vom Code gezeichnet (24./25.11.) | – | Lage und Zustände stimmen | wirkt gezeichnet, nicht gemalt | „den alten Stil nicht gut genug“ |
+| 2. Ausgeschnittene Einzelteile (26.11.) | nicht gezählt | austauschbar | Teile wirken aufgesetzt | „Das KI-Bild sieht natürlich viel besser“ |
+| 3. Ein KI-Bild je Bereich, Beete nachbearbeitet (26.11. bis 10.12.) | ab 29.11. rund 270, mit Abzeichen und App-Bildern | einzelne Bilder sind stark, vor allem Schattengarten, Weinberg, Kapelle | jedes Bild hat eigenen Blickwinkel, Maßstab und Weg. Zur Kapelle hin war der Weg „plötzlich 6-mal so breit“ (Daniel). | „die Bilder passen überhaupt nicht zusammen“ |
+| 4. Skizze ausmalen, Räume auf Papier, Ideogram (Nacht zum 11.12.) | 59 | ein Blickwinkel, wenn alles in einem Bild entsteht | flach, statisch, beim Weitermalen springt der Maßstab | „noch viel schlechter“ |
+| 5. Gerechneter Lageplan, in Fenstern ausgemalt (11. bis 15.12.) | 416 für zwei Fassungen, also 35 je Bereich | alles passt zusammen, der Weg läuft durch | Beete klein (im Mittel ein Drittel der Bildbreite), fast alles grün (drei gemessene Stücke: 80 bis 92 %), tagelanges Nachbessern | Stil und Perspektive „in Ordnung“, aber die Module „untergingen“, „sehr viel grüne Farbe“ |
+| 6. Baukasten: Boden und Beete einzeln gemalt (16./17.12.) | 109, mit drei Zeichenstilen | kräftige Beete, klare Zustände | 82 und 97 % der beiden Böden ohne jede Zeichnung, Beete symmetrisch | „leer und leblos“, „nicht ein rundes Bild“, „langweilig“ |
+| 7. Strenge Vorgabe, die KI malt nur aus (Teich, 17.12.) | 36 | Lage stimmt | fleckig, je öfter, desto mehr | „immer fleckenhafter und abstrakter“ |
+| 8. **Unterlage rechnen, dann frei malen** (Teich 17.12., Rosen und Hecken 22.12.) | Teich 24, Rosen 25, Hecken 16 | Bild wirkt rund, Lage stimmt, Beete knapp halb so breit wie das Bild | nur noch Einzelheiten: Bogen, Kugel, zwei Frösche | „Sieht insgesamt sehr gut aus“, „Sehr gut“ |
+
+### Die Ursachen
+
+1. **Zusammenpassen kommt nur aus der Rechnung.** Überall, wo die KI Lage und Größe selbst wählte (3, 4), passten die Bereiche nicht zusammen. Überall, wo der Code sie vorgab (5, 8), passten sie.
+2. **Gute Malerei kommt nur aus dem freien Malen am ganzen Bild.** Streng ausgemalt wird es fleckig oder flach (4, 7), einzeln gemalt wirkt es aufgesetzt (2, 6). Erst Anlauf 8 verbindet beides.
+3. **Jedes weitere Übermalen kostet Qualität.** Das zeigte schon die erste Obstwiese (01.12.: „sieht viel schlechter aus“) und wieder der Teich. Gemessen verlor der Rosengarten nach zwei Malgängen 26 % seiner Farbkraft, der Heckengarten allein im zweiten 13 %.
+4. **Die Zustände waren der größte Kostentreiber.** Im Lageplan gingen zwei Drittel der Bilder in Zustände und Ausbesserungen, die junge Zwischenstufe misslang besonders oft. Seit es nur noch leer und voll gibt, ist das weg.
+5. **Fehler im Ganzen lassen sich nicht im Kleinen beheben.** Fünf Prüfrunden am zweiten Lageplan-Garten besserten viele Einzelheiten aus. Dass die Beete zu klein und alles zu grün war, stand am Ende trotzdem noch da.
+6. **Claude hat zu eng geprüft und zu früh „gut“ gesagt.** Geprüft wurden Kanten und Nähte, nicht das ganze Bild (Weinberg zu Kapelle, 10.12.). Sichere Urteile kamen von Daniel, und immer vor fertigen Bildern, nie vor Skizzen oder Worten.
+7. **Schwieriges kam zuletzt.** Die Kapelle passte in keinem Garten zu ihrem Nachbarn und wurde in Anlauf 3 als Letztes gemalt. Am Kreuzgang wurde im Lageplan bis zur letzten Prüfung nachgebessert.
+
+### Messbare Grenzen
+
+| Merkmal (`garten/bau/messen.py`) | Bilder, die Daniel gefielen | abgelehnt | Grenze |
 |---|---|---|---|
-| Ein Bild je Bereich, Beete per Bildbearbeitung (26.11. bis 07.12.2026) | ja, das Probebild wirkt rund und lebendig | nein, jede Bearbeitung malt alles neu, Bereiche passen nicht zusammen | das Bild am Stück malen, aber nie die Bearbeitung der Bearbeitung nehmen |
-| Gartenräume auf Papier, Ideogram (10. und 11.12.2026) | nein, statisch | nein | keine getrennten Stücke |
-| Lageplan, den die KI ausmalt (11. bis 15.12.2026) | mäßig, leerer Boden | ja | eine gerechnete Vorgabe hält Lage und Größe, aber wo sie nichts vorgibt, bleibt es leer |
-| Grund und einzelne Bausteine (15. bis 17.12.2026) | nein, Bausteine wirken aufgesetzt | ja | Licht, Schatten und Spiegelung entstehen nur, wenn alles zusammen gemalt wird |
-| Gerechnetes Höhenbild, streng ausgemalt (17.12.2026) | nein, fleckig | ja | je strenger die Vorgabe beim Malen, desto fleckiger |
-| **Vorgabe nur für die Anlage, danach frei gemalt (17.12.2026)** | nahe am Maßstab | ja | das neue Vorgehen |
+| Fleckigkeit | 1,0 bis 1,6 | 3,7 und 4,1 (strenge Vorgabe) | 3,3 |
+| Fläche ohne jede Zeichnung | 16 bis 42 % | 82 und 97 % (Baukasten-Boden) | 60 % |
+| Boden neben dem Weg | 13 bis 15 Stufen dunkler als der Weg | – | mindestens 12 |
+| Breite der Beete | 34 bis 55 % der Bildbreite | im Mittel 33 % (Lageplan) | etwa 40 % |
 
-**Ist es sinnvoll, alles aus Bausteinen zu bauen? (Daniels Frage)** Nein. Boden, Wasser, Weg, Brücke, Mauer und Steine ändern sich nie und gehören fest ins gemalte Bild. Als eigene Ebene bleibt nur, was durch Üben dazukommt. Auch das wird im Bild gemalt und danach herausgelöst, nicht einzeln gemalt und aufgesetzt. Bei der Brücke sind nur die Blumen am Geländer eine Ebene.
+Blickwinkel, Maßstab und Sinnfehler misst das nicht, die muss man ansehen.
+
+### Was die einzelnen Bereiche mitbringen
+
+| Bereich | Frühere Erfahrung | Folge für jetzt |
+|---|---|---|
+| 1 Obstwiese | Um kahle Bäume blieb ein heller Hof, Äste wurden schwarze Striche. | Kahle Kronen vorzeichnen und im Ausschnitt malen, wie die kahlen Hecken. |
+| 2 Klosterhof | Neu. Bepflanzte Zierkübel sahen früher schon am Anfang fertig aus. | Pflaster wie im Rosengarten. Nur die Kübel der Übungen tragen Pflanzen. |
+| 3 Gemüsegarten | Kohl landete dreimal im falschen Beet, Holzrahmen wechselten mit dem Zustand, Kürbisse waren ungleich groß. | Rahmen gehören fest ins Bild, nur der Inhalt wechselt. |
+| 4 Kräutergarten | Nur Kies wirkte leer. Rundes war von oben gemalt, Kisten von der Seite. | Ein großes Kräuterrad, alles im selben Blickwinkel. |
+| 5 Kornfeld | Neu. Breite Streifen wirkten am Anfang nur braun und auf Dauer eintönig. | Ungleiche, geschwungene Felder mit Furchen und Rändern. |
+| 6 Lavendelgarten | Neu. Gleiche Ovale wirkten als Raster statisch. | Drei Kissen in verschiedener Form und Größe. |
+| 7 Sonnenblumen-Terrassen | Die KI verwechselte die Stufen, gerade Reihen wirkten steif. | Jede Stufe vorgeben, die Mauern geschwungen und verschieden hoch. |
+| 8 Rosengarten | Fertig. Der Weg ist unten 278 Bildpunkte breit, die Lücke darunter wird etwa 175. | Beim Anschluss der Terrassen den Weg unten schmaler ziehen. |
+| 9 Heckengarten, 10 Seerosenteich | Fertig. | – |
+| 11 Steingarten | Neu. Steine werden beim zweiten Übermalen als Erstes fleckig. | Wenige große, glatte Felsen, wenn möglich nur ein Malgang. |
+| 12 Kreuzgang | In beiden Lageplan-Gärten aus gemischten Blickwinkeln, Daniel: „insgesamt etwas fehlerhaft“. | Kein geschlossener Hof. Ein Säulengang quer oben, wie sonst die Mauer. |
+| 13 Weinberg | Reben von der Seite auf Boden von oben, kahl wurden sie zu Erdstreifen. | Pfähle, Drähte und Stöcke jeder Zeile vorzeichnen. |
+| 14 Abendgarten | Der Schattengarten war als Einzelbild stark, dunkle Bereiche sprangen aber hart zum Nachbarn. | Die Weinlaube und eine dunkle Hecke trennen, die Farben werden zur Kapelle hin wärmer. |
+| Kapelle | Die Fassung vor dem Abendhimmel hat Daniel gewählt (01.12.). Der Übergang scheiterte an Weg, Maßstab und Perspektive, im Lageplan wirkte sie wie ein Plakat. | Dieses Bild als Vorlage nehmen und mit dem Abendgarten auf einer Unterlage malen. |
 
 ## 3. Ablauf für den Rest des Gartens
 
-Stand 22.12.2026, Vorschlag von Claude auf Daniels Auftrag: „Erstelle daraus jetzt einen idealen Prozess, wie du effizient und qualitativ den Rest des Gartens malst.“ Offen sind elf Bereiche und die Kapelle. Grundlage sind Seerosenteich, Rosengarten und Heckengarten. Einstellungen, Texte und Fallen für die KI stehen im Skill `garten-grafik`.
+Vorschlag von Claude, 22.12.2026, überarbeitet nach der Auswertung in Abschnitt 2. Offen sind elf Bereiche und die Kapelle. Einstellungen, Texte und Fallen für die KI stehen im Skill `garten-grafik`.
 
-### Was sich bewährt hat
+### Schritt 0: das Ganze zuerst (einmal, ohne KI)
 
-| Beobachtung | Regel |
-|---|---|
-| Zusammengesetzte Bausteine wirkten aufgesetzt (Daniel, 17.12.2026). | Ein Bild je Bereich. Eigene Ebenen gibt es nur für das, was durch Üben dazukommt. |
-| Nach mehrmaligem Übermalen wurden die Bilder „immer fleckenhafter und abstrakter“ (Daniel). | Das ganze Bild wird höchstens zweimal übermalt. Danach werden nur noch einzelne Stellen übernommen. |
-| Bogen und Kugel im Rosengarten passten nicht zum Blickwinkel (Daniel, 22.12.2026). | Große Dinge werden im Blickwinkel des Bildes vorgezeichnet und im ganzen Bild gemalt. |
-| Der Untergrund wirkte „sehr leer und leblos“ (Daniel, 17.12.2026). | Farne, Steine, niedrige Hecken und Schatten stehen schon in der ersten Unterlage. |
-| Vor jedem Malen muss die Vorlage ins Internet hochgeladen werden. Beim Rosengarten waren das sechs einzelne Runden, beim Heckengarten vier. | Vorlagen werden am PC fertig geprüft und gesammelt hochgeladen: etwa vier Runden für drei Bereiche zusammen. |
-| In allen drei Bildern ist der Boden direkt neben dem Weg 13 bis 15 Stufen dunkler als der Weg (Skala 0 bis 100). | Das gilt für jeden Bereich, auch bei hellem Boden. So bleibt der Weg ohne Farbe erkennbar. |
+1. **Werkzeugkasten.** Weg, Schatten, Laub, Steine, kahle Äste und Ausschneiden kommen aus den drei Bereichen in eine gemeinsame Datei. Runde und hohe Dinge zeichnet nur noch der Code im festen Blickwinkel.
+2. **Eine Größentabelle.** Bank, Tür, Baum, Blüte, Tier, Weg: Gleiches ist überall gleich groß, höchstens ein Viertel Unterschied.
+3. **Der ganze Garten grob.** Claude legt alle elf Bereiche und die Kapelle als grobe Unterlagen an und setzt sie mit den drei fertigen zu einem langen Bild zusammen. Daran prüft Claude Weg, Größen, Blickwinkel, Beetbreite und ob sich Nachbarn in Farbe und Aufbau unterscheiden. Änderungen kosten hier fast nichts. Daniel muss das nicht beurteilen, es sind noch keine Bilder.
 
-### Einmal vorab
-
-1. **Gemeinsamer Werkzeugkasten.** Weg, Schatten, Laub, Steine, kahle Äste, Ausschneiden und der Bau der Ebenen stehen heute mehrfach in den Skripten der drei Bereiche. Sie kommen in eine Datei. Ein neuer Bereich beschreibt dann nur noch, was ihn besonders macht.
-2. **Feste Anschlüsse.** Jeder Bereich endet oben mit etwas Hohem über die ganze Breite, mit einer Lücke für den Weg an immer derselben Stelle. Unten kommt der Weg dort an. So passt jeder Bereich ohne Nacharbeit an den nächsten.
-3. **Prüfbogen auf Knopfdruck.** Ein Skript legt den Bereich leer, voll und ohne Farbe neben das Maßstabsbild und den Nachbarn, in Handygröße. Es misst Weganschluss, Helligkeit neben dem Weg, Anzahl der Ebenen und Dateigröße.
-
-### Je Gruppe von drei Bereichen
+### Je Gruppe
 
 | Schritt | Was passiert | Weiter geht es erst, wenn |
 |---|---|---|
-| 1. Unterlage | Alle drei Bereiche grob per Code anlegen, voll in Blüte, mit belebtem Boden. | Weg, Größen und Blickwinkel zu den Nachbarn passen. |
-| 2. Malen | Die KI malt frei darüber, je Bereich zwei Fassungen, alle gleichzeitig. | eine Fassung neben dem Maßstabsbild besteht. |
-| 3. Ausbessern | Fehler in der Unterlage beheben, ein zweites und letztes Mal übermalen. | der Boden belebt ist und nichts fleckig wirkt. |
-| 4. Zustände | Kahle Beete, kleine Bilder und das große Stück malen, alle gleichzeitig: Kleines im vergrößerten Ausschnitt, Großes im ganzen Bild. | leer und voll sich auch ohne Farbe klar unterscheiden. |
-| 5. Verbinden | Ebenen ausschneiden und die Bereiche an den vorhandenen Garten setzen. | keine Naht zu sehen ist, weder am Anfang noch am Ende. |
-| 6. Prüfen | Prüfbogen ansehen, die Seite in Handygröße einmal ganz durchspielen. | alles stimmt. Dann geht die Gruppe online. |
-| 7. Daniel | Er sieht den ganzen bisherigen Garten auf einer Seite und sagt, was stört. | seine Punkte behoben sind. Was allgemein gilt, wird zur Regel für die nächste Gruppe. |
+| 1. Malen | Die KI malt frei über die Unterlagen, je Bereich zwei bis drei Fassungen, alle gleichzeitig. | eine Fassung neben dem Maßstabsbild besteht und die Messung stimmt. |
+| 2. Ausbessern | Fehler in der Unterlage beheben, höchstens ein zweites Mal malen, danach die Farben zurückholen. | der Boden belebt und nichts fleckig ist. |
+| 3. Zustände | Nur leer und voll. Kleines und Kahles im vergrößerten Ausschnitt, Großes im ganzen Bild. | beides auch ohne Farbe klar zu unterscheiden ist. |
+| 4. Verbinden | Ebenen ausschneiden, Bereiche aneinandersetzen. | keine Naht zu sehen ist, leer und voll. |
+| 5. Fremder Blick | Eine frische Sitzung sieht nur die Bilder und Daniels bisherige Kritikpunkte, einmal je Gruppe. | die groben Fehler behoben sind. |
+| 6. Daniel | Er scrollt durch den bisherigen Garten und sagt, was stört. | seine Punkte behoben sind. Was allgemein gilt, wird zur Regel. |
 
-**Wenn etwas nicht gelingt:** Nach zwei erfolglosen Versuchen wird nicht weiter gewürfelt, sondern die Unterlage geändert. Hilft auch das nicht, bekommt die Stelle ein einfacheres Motiv.
+### Reihenfolge: das Schwierige zuerst
 
-### Reihenfolge
+| Gruppe | Bereiche | Warum |
+|---|---|---|
+| 1 | 7 Sonnenblumen-Terrassen, 12 Kreuzgang, 14 Abendgarten mit Kapelle | Hier kann der Plan noch scheitern: Die Stufen sind neu, Kreuzgang und Übergang zur Kapelle haben noch nie ganz gepasst. |
+| 2 | 6 Lavendelgarten, 11 Steingarten, 13 Weinberg | Danach ist der Garten von 6 bis zur Kapelle durchgehend. |
+| 3 | 3 Gemüsegarten, 4 Kräutergarten, 5 Kornfeld | Danach fehlen nur noch die ersten beiden. |
+| 4 | 1 Obstwiese, 2 Klosterhof | Sie sehen die Sänger als Erstes, deshalb mit der meisten Erfahrung. |
 
-Gemalt wird vom fertigen Stück aus nach außen. Der Garten bleibt so immer zusammenhängend, und jeder neue Bereich hat einen fertigen Nachbarn als Vergleich.
+### Wann abgebrochen wird
 
-| Gruppe | Bereiche | Worauf es ankommt | Danach fertig |
-|---|---|---|---|
-| 1 | 7 Sonnenblumen-Terrassen, 6 Lavendelgarten, 11 Steingarten am Bach | Die Terrassen sind der erste Bereich mit breiten Stufen, diese Form ist noch nicht erprobt. Deshalb kommen sie zuerst. Gelingen sie nicht, werden es einzelne Beete am Weg. | 6 bis 11 |
-| 2 | 12 Kreuzgang, 13 Weinberg, 5 Kornfeld | Säulengang im richtigen Blickwinkel. Rebzeilen gleichen sich, deshalb wird jede Zeile vorgezeichnet. | 5 bis 13 |
-| 3 | 4 Kräutergarten, 3 Gemüsegarten, 2 Klosterhof | Klosterhof und Gemüsegarten sind sich in der Liste zu ähnlich, beide rötlich braun und gleich hell. | 2 bis 13 |
-| 4 | 1 Obstwiese, 14 Abendgarten, Kapelle | Abendgarten und Kapelle entstehen auf einer gemeinsamen Unterlage. Daniel hat am früheren Übergang zur Kapelle Weg, Maßstab und Perspektive bemängelt (10.12.2026). | alles |
+- Nach zwei erfolglosen Malversuchen wird die Unterlage geändert, nicht weiter gewürfelt.
+- Braucht ein Bereich mehr als 30 KI-Bilder, wird sein Aufbau vereinfacht.
+- Lehnt Daniel eine Gruppe zweimal ab, wird das Vorgehen geprüft, bevor weitergemalt wird.
 
-**Farben, die gegenüber der Liste angepasst werden sollten (Vorschlag):**
+### Was nicht noch einmal versucht wird
 
-- **Gemüsegarten:** dunkle, feuchte Erde (`#6f4f36`) statt mittelbrauner. In der Liste hat sie fast die Farbe des Weges.
-- **Sonnenblumen-Terrassen:** rotbraun (`#a8552e`) statt Ocker, aus demselben Grund.
-- **Kräutergarten, Steingarten, Lavendelgarten:** Die Bodenfarbe bleibt, der Weg bekommt einen dunkleren Rand aus Steinen, Gras oder Polstern. Ohne Farbe wären Weg und Boden sonst kaum zu trennen.
+Bereiche ohne gemeinsame Unterlage malen · ein Bild von der KI verlängern lassen · Boden und Beete getrennt malen · Bearbeitungen von Bearbeitungen · streng nach Kanten oder Höhenbild ausmalen und so lassen · eine junge Zwischenstufe · Zierbeete, die am Anfang schon fertig aussehen.
+
+### Farben, die gegenüber der Liste angepasst werden sollten (Vorschlag)
+
+- **Gemüsegarten:** dunkle, feuchte Erde (`#6f4f36`) statt mittelbrauner. In der Liste hat sie fast die Farbe des Weges und des Klosterhofs.
+- **Sonnenblumen-Terrassen:** rotbraun (`#a8552e`) statt Ocker, sonst hebt sich der Weg kaum ab.
+- **Kräutergarten, Steingarten, Lavendelgarten:** Die Bodenfarbe bleibt, der Weg bekommt einen dunkleren Rand aus Steinen, Gras oder Polstern.
 
 ### Was Daniel tut
 
-- **Vorher:** die Liste in Abschnitt 5 freigeben, samt den Farben oben.
-- **Nach jeder Gruppe:** einmal durchscrollen, am besten auf dem Handy, und sagen, was stört.
-
-Dazwischen braucht es keine Entscheidungen. Was Claude selbst wählt, steht danach als Annahme in ENTSCHEIDUNGEN.md.
+Vorher die Liste in Abschnitt 5 freigeben, samt den Farben oben. Nach jeder Gruppe einmal durchscrollen, am besten auf dem Handy. Dazwischen braucht es keine Entscheidungen. Was Claude selbst wählt, steht danach als Annahme in ENTSCHEIDUNGEN.md.
 
 ### Aufwand
 
-- Der Heckengarten hat samt Verbinden knapp 20 Minuten und 16 KI-Bilder gebraucht. Eine Gruppe dauert damit höchstens etwa eine Stunde, alle vier zusammen etwa drei bis vier Stunden Arbeitszeit von Claude, dazu Daniels Korrekturen.
-- Es sind ungefähr 200 KI-Bilder. Das Tageskontingent bei Hugging Face sollte für eine Gruppe reichen, gemessen ist das nicht. Ist es aufgebraucht, geht es am nächsten Tag weiter.
-- Je Bereich etwa 450 KB, der ganze Garten also gut 6 MB. Beim Einbau soll die App nur laden, was gerade zu sehen ist (Abschnitt 6).
+- Der Heckengarten brauchte samt Verbinden knapp 20 Minuten, seine erste Unterlage etwa zwei. Daraus geschätzt: Schritt 0 etwa eine Stunde, jede Gruppe etwa eine Stunde, zusammen vier bis fünf Stunden Arbeitszeit von Claude, dazu Daniels Korrekturen.
+- Etwa 200 bis 300 KI-Bilder. Ob das Tageskontingent für eine Gruppe reicht, zeigt die erste.
+- Je Bereich etwa 450 KB, der ganze Garten gut 6 MB. Beim Einbau soll die App nur laden, was gerade zu sehen ist (Abschnitt 6).
 
-**Noch nicht erprobt:** breite Stufen und Felder, drei Bereiche gleichzeitig, der dunkle Abendgarten, die Kapelle von der Seite, ein iPhone.
-
-**Für neue Bereiche nicht mehr nötig:** das gerechnete Höhenbild (`vorgabe.py`) und die Werkzeuge des verworfenen Baukastens (`schneiden.py`, `kleines.py`, `boden.py`, `baender.py`, `rondell.py`, `stile.py`). Einzelne kleine Bilder daraus (`teile/stile/`) dienen weiter als grobe Vorlage.
+**Noch nicht erprobt:** breite Stufen und Felder, mehrere Bereiche gleichzeitig, der dunkle Abendgarten, die Kapelle von der Seite im neuen Vorgehen, ein iPhone.
 
 ## 4. Drei Varianten für den Rosengarten
 
