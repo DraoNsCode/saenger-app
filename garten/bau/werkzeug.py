@@ -80,3 +80,8 @@ def laubbaum(i, x, fuss, stamm, a, b, stufen_, seed, dick=26, dicht=1 / 34, gros
     return i
 
 def blatt(i, x, y, a, b, w, f): cv2.ellipse(i, (int(x), int(y)), (max(1, int(a)), max(1, int(b))), float(w), 0, 360, np.clip(f, 0, 255).tolist(), -1, cv2.LINE_AA)
+
+def flaeche(i, m, vorbild, rand=4):
+    """Fläche mit der Farbe und Pinselstruktur eines Stücks aus dem Bild füllen (gespiegelt gekachelt, weich). vorbild: y0, y1, x0, x1."""
+    y0, y1, x0, x1 = vorbild; q = i[y0:y1, x0:x1]; k = np.hstack([q, q[:, ::-1]]); k = np.vstack([k, k[::-1]]); k = np.tile(k, (H // k.shape[0] + 1, B // k.shape[1] + 1, 1))[:H, :B]
+    return weich(i, m, cv2.GaussianBlur(k, (0, 0), 1.2), rand)

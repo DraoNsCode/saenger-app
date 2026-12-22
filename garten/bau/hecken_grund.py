@@ -43,7 +43,10 @@ def bluete(i, m, farbe, zahl, seed, gross=(10, 15)):
         if len(fest) >= zahl: break
     return i
 
-def schatten(i, m, stark=.58, rand=7): return weich(i, m, (i * np.array([stark * 1.08, stark, stark * .96])).astype(np.uint8), rand)
+def schatten(i, m, stark=.58, rand=7):
+    o = fenster(m, rand); n = i.copy()
+    if n[o].size: n[o] = (i[o] * np.array([stark * 1.08, stark, stark * .96])).astype(np.uint8)
+    return weich(i, m, n, rand)
 
 def kugel_form():
     x0, y0 = KUGEL; q = 148; yy, xx = np.mgrid[:H, :B]; cy = y0 - 118; w = np.arctan2(yy - cy, xx - x0); rr = q * (1 + .018 * np.sin(3 * w + 1) + .014 * np.sin(5 * w))

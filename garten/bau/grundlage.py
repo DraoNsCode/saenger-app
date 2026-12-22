@@ -15,9 +15,15 @@ def farben(i, vorbild, anteil=.85):
         a[..., k] = (a[..., k] - m) * (1 - anteil + anteil * z[..., k].std() / s) + m * (1 - anteil) + z[..., k].mean() * anteil
     return (np.clip(cv2.cvtColor(a, cv2.COLOR_LAB2BGR), 0, 1) * 255).astype(np.uint8)
 
+def fenster(maske, rand):
+    """Ausschnitt um die Maske samt weichem Rand, damit kleine Dinge nicht das ganze Bild rechnen."""
+    k = maske != 0; ys, xs = np.flatnonzero(k.any(1)), np.flatnonzero(k.any(0)); d = int(4 * rand + 3)
+    return np.s_[0:0, 0:0] if not len(ys) else np.s_[max(0, ys[0] - d):ys[-1] + d + 1, max(0, xs[0] - d):xs[-1] + d + 1]
+
 def weich(i, maske, neu, rand=9):
-    m = cv2.GaussianBlur(maske.astype(np.float32), (0, 0), rand)[..., None]
-    return (i * (1 - m) + neu * m).astype(np.uint8)
+    o = fenster(maske, rand); r = i.copy()
+    if not r[o].size: return r
+    m = cv2.GaussianBlur(maske[o].astype(np.float32), (0, 0), rand)[..., None]; r[o] = (i[o] * (1 - m) + neu[o] * m).astype(np.uint8); return r
 
 def vieleck(form, pkt):
     m = np.zeros(form[:2], np.uint8); cv2.fillPoly(m, [np.array(pkt, np.int32)], 1); return m
