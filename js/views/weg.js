@@ -1,7 +1,6 @@
-// Der Weg: alle 14 Themen von oben nach unten, das eigene ist aufgeklappt. Auf dem Weg liegen die Pflichtstationen und
-// „Alles gemischt“, freiwillige stehen im Blatt ihrer Station. Schlichte Liste seit 17.12.2026, bis der neu geplante Garten
-// gezeichnet ist (Daniel: „am sinnvollsten, den Garten neu zu planen und zu zeichnen“, GARTEN-PLAN.md). Der Garten
-// ersetzt dann diese Liste und nutzt stationBlatt weiter.
+// Der Weg als Liste (#/liste): alle 14 Themen von oben nach unten, das eigene ist aufgeklappt. Vom 17. bis 23.12.2026 war
+// sie der erste Reiter, seitdem steht dort der gemalte Garten (js/views/garten.js). Sie bleibt als Überblick erreichbar,
+// über die Zeile oben im Garten. Das Blatt einer Station (stationBlatt) und die Zeilen (wegStation) nutzt der Garten mit.
 import { h, icon, blatt, seitenKopf, abschnitt } from '../ui.js';
 import { THEMEN, TEILE, thema, wegStationen, freieZu, aufgabenZahl, noetigeRichtige, HILFE_AB } from '../lernplan/plan.js';
 import { wissenBlatt, wissenKarten } from '../lernplan/runde.js';
@@ -87,8 +86,9 @@ function freiwilligTeil(freie, pflege, schliessen) {
   );
 }
 
-// Eine Station auf dem Weg: Punkt auf der Linie, Titel, darunter bei geschafften die freiwilligen
-function wegStation(s, naechste, pflege) {
+// Eine Station auf dem Weg: Punkt auf der Linie, Titel, darunter bei geschafften die freiwilligen. vorher: vor dem Öffnen
+// des Blatts aufrufen (im Garten das Blatt des Themas schließen)
+export function wegStation(s, naechste, pflege, vorher = null) {
   const art = stationGeschafft(s.id) ? 'geschafft' : naechste === s ? 'jetzt' : stationOffen(s.id) ? 'offen' : 'zu';
   const freie = s.mischung ? [] : freieZu(s).filter((f) => stationSichtbar(f.id));
   const fertig = freie.filter((f) => stationGeschafft(f.id)).length;
@@ -103,7 +103,14 @@ function wegStation(s, naechste, pflege) {
     {},
     h(
       'button',
-      { class: `weg-station ${art}`, type: 'button', onclick: () => stationBlatt(s) },
+      {
+        class: `weg-station ${art}`,
+        type: 'button',
+        onclick: () => {
+          if (vorher) vorher();
+          stationBlatt(s);
+        },
+      },
       h('span', { class: 'weg-punkt', 'aria-hidden': 'true' }, art === 'geschafft' ? icon('haken', 18) : null),
       h('span', { class: 'weg-text' }, h('strong', {}, s.titel), h('small', {}, art === 'geschafft' && freie.length ? h('span', { class: 'sr' }, 'Geschafft. ') : null, zeile)),
       [s, ...freie].some((x) => pflege.has(x.id)) ? giesskanne() : null
@@ -120,7 +127,7 @@ const HILFE = {
   ],
 };
 
-export function zeigeWeg(wurzel) {
+export function zeigeListe(wurzel) {
   const naechste = naechsteStation();
   const f = wegFortschritt();
   const teile = TEILE.map((teil) =>
@@ -152,7 +159,7 @@ export function zeigeWeg(wurzel) {
   const vorschlag = naechste ? null : naechsterVorschlag();
   const knopf = naechste ? [`#/station/${naechste.id}`, `Weiter: ${naechste.titel}`] : vorschlag ? [`#/heute/${vorschlag.station.id}`, 'Heute üben'] : ['#/themen', 'Zu den Themen'];
   wurzel.replaceChildren(
-    h('section', { class: 'seite seite-weg' }, ...seitenKopf({ titel: 'Dein Weg', zeile: `${f.geschafft} von ${f.gesamt} Stationen geschafft`, hilfe: HILFE }), ...teile),
+    h('section', { class: 'seite seite-weg' }, ...seitenKopf({ titel: 'Dein Weg', zurueck: ['#/weg', 'Zum Garten'], zeile: `${f.geschafft} von ${f.gesamt} Stationen geschafft`, hilfe: HILFE }), ...teile),
     h('div', { class: 'weiter-leiste' }, h('a', { class: 'knopf haupt breit', href: knopf[0] }, knopf[1]))
   );
   // Zum eigenen Thema springen, sobald man nicht mehr ganz am Anfang ist (nach dem Sprung nach oben in js/app.js)

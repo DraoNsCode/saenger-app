@@ -35,7 +35,7 @@ Dieses Repository enthält die Choristen-App (Sänger-App) für Daniels Gemeinde
 ## Gartengrafik
 
 - Vor jeder Arbeit daran den Skill `garten-grafik` lesen: Stand, Werkzeuge, bewährte Eingaben und Fallen.
-- Seit 17.12.2026 wird der Garten für die 14 Themen neu geplant und gezeichnet (Daniel, ENTSCHEIDUNGEN.md). Vorher GARTEN-PLAN.md lesen: Bereiche, Vorgehen und die Liste „Was wann wächst“ (Vorschlag). Gezeichnet wird erst, wenn Daniel die Liste festgelegt hat. GARTEN-NEUSTART.md ist der frühere Anlauf.
+- Der Garten für die 14 Themen ist gemalt und seit 23.12.2026 in der App (Daniel, ENTSCHEIDUNGEN.md). Bereiche, Vorgehen und „Was wann wächst“ stehen in GARTEN-PLAN.md. Nach jeder Änderung an den Bildern `node garten/bau/app.mjs`. GARTEN-NEUSTART.md ist der frühere Anlauf.
 
 ## Regeln für Dokumente
 

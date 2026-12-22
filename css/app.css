@@ -3896,3 +3896,267 @@ body.in-runde {
 .regal.eng .fund-platz {
   width: 17%;
 }
+
+/* ---------- Garten (23.12.2026, js/views/garten.js) ---------- */
+/* Höchstens 520 Punkte breit: Die Bilder haben 1024 Pixel, so bleiben sie auch auf feinen Bildschirmen scharf, und man
+   sieht am PC einen Bereich und ein Stück vom nächsten. 484 + 2 x 18 Rand = 520 */
+#inhalt > .seite-garten {
+  max-width: 484px;
+  margin-inline: auto;
+}
+.garten-kopf {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 -18px;
+  padding: calc(6px + env(safe-area-inset-top)) 12px 6px 8px;
+  background: var(--papier);
+  box-shadow: 0 2px 10px rgba(38, 43, 30, 0.12);
+}
+.garten-ort {
+  display: grid;
+  align-items: center;
+  flex: 1;
+  min-height: 54px;
+  min-width: 0;
+}
+.garten-ort-knopf {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 50px;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--tinte);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.garten-ort-knopf:hover {
+  background: var(--hover);
+}
+.garten-ort-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 50px;
+  line-height: 1.25;
+}
+.garten-ort > .garten-ort-text {
+  padding: 2px 8px;
+}
+/* Immer eine Zeile: Eine zweite würde beim Scrollen den Garten verschieben */
+.garten-ort-text strong {
+  overflow: hidden;
+  font: 600 clamp(0.98rem, 4.5vw, 1.2rem) / 1.25 var(--titel);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.garten-ort-text span {
+  font-size: 0.88rem;
+  color: var(--tinte-2);
+}
+.garten-ort-pfeil {
+  display: grid;
+  color: var(--tinte-3);
+}
+.garten {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  margin: 0 -18px;
+  overflow: hidden;
+}
+/* Unten läuft das Bild weich ins Papier aus */
+.garten::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 60px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(238, 240, 229, 0), var(--papier) 94%);
+}
+.garten img {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.garten-bereich {
+  position: absolute;
+}
+/* Bodenfarbe, bis das Bild da ist */
+.garten-bereich::before {
+  content: '';
+  position: absolute;
+  inset: var(--frei) 0 0;
+  background: var(--boden);
+}
+.garten-grund,
+.garten-oben {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+}
+.garten-grund {
+  height: 100%;
+}
+.garten-ebene,
+.garten-schein {
+  position: absolute;
+}
+.garten img[data-src] {
+  visibility: hidden;
+}
+/* Neu Gewachsenes blüht auf, wenn man zurück in den Garten kommt */
+.garten-ebene.neu {
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+.garten-ebene.neu.da {
+  opacity: 1;
+}
+.garten-schein {
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.35);
+  background: radial-gradient(closest-side, rgba(255, 244, 190, 0.95), rgba(255, 226, 130, 0.55) 45%, rgba(255, 226, 130, 0));
+}
+.garten-schein.da {
+  animation: garten-schein 2.6s ease-out;
+}
+@keyframes garten-schein {
+  30% { opacity: 1; }
+}
+.garten-steine {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.garten-steine li {
+  position: absolute;
+  isolation: isolate; /* das Licht liegt unter dem Stein, aber über dem Bild */
+  width: 0;
+  height: 0;
+}
+.garten-stein {
+  position: absolute;
+  left: -8.7cqw;
+  top: -6.6cqw;
+  display: grid;
+  place-items: center;
+  width: 17.4cqw;
+  height: 13.2cqw;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #35521f;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.garten-stein > * {
+  grid-area: 1 / 1;
+}
+.garten-stein img {
+  position: relative;
+  width: 100%;
+  transition: transform 0.15s ease;
+}
+.garten-stein:hover img {
+  filter: brightness(1.05);
+}
+.garten-stein:active img {
+  transform: translateY(1px);
+}
+.garten-stein > svg {
+  position: relative;
+  width: 7cqw;
+  height: 7cqw;
+  margin-top: -2.6cqw;
+}
+.garten-steine .dunkel img {
+  filter: brightness(0.74) saturate(0.8);
+}
+/* Der nächste Stein: warmes Licht darum und ein goldener Rand */
+.garten-stein.jetzt::before,
+.garten-stein.jetzt::after {
+  content: '';
+  grid-area: 1 / 1;
+  border-radius: 50%;
+}
+.garten-stein.jetzt::after {
+  position: absolute;
+  width: 27cqw;
+  height: 19cqw;
+  background: radial-gradient(closest-side, rgba(255, 246, 200, 1) 40%, rgba(255, 224, 120, 0.7) 62%, rgba(255, 214, 90, 0));
+  z-index: -1;
+  animation: garten-puls 2.6s ease-in-out infinite;
+}
+.garten-stein.jetzt::before {
+  position: absolute;
+  z-index: 1;
+  width: 17.2cqw;
+  height: 11.4cqw;
+  margin-top: -0.4cqw;
+  border: 3px solid #fff7dc;
+  box-shadow: 0 0 0 2.5px var(--gold-tief);
+}
+@keyframes garten-puls {
+  50% { transform: scale(1.14); opacity: 0.75; }
+}
+.garten-stein:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+/* Gießkanne: hier gibt es etwas zu wiederholen */
+.garten-pflege {
+  position: absolute;
+  right: 0.6cqw;
+  top: -1cqw;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--blatt);
+  box-shadow: 0 1px 4px rgba(38, 43, 30, 0.4);
+  color: var(--gold-tief);
+}
+.garten-leiste {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  background: none;
+}
+.garten-leiste .knopf {
+  margin: 0;
+  box-shadow: 0 4px 16px rgba(38, 43, 30, 0.35);
+}
+.garten-leiste .knopf.haupt {
+  flex: 0 1 484px;
+  min-width: 0;
+  white-space: normal;
+}
+.garten-leiste[hidden],
+.garten-leiste .knopf[hidden] {
+  display: none;
+}
+.garten-zur-liste {
+  margin: 12px 0 0;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .garten-stein.jetzt::after,
+  .garten-schein.da { animation: none; }
+  .garten-ebene.neu { transition: none; }
+}

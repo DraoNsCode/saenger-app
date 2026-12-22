@@ -27,7 +27,7 @@ const PC = { name: 'pc', viewport: { width: 1280, height: 800 }, stimme: 'Tenor'
 // Schnell: nur das Handy und nur die erste Aufgabe, keine ganzen und keine gemischten Runden.
 const GERAETE = SCHNELL ? [{ ...HANDY, ganzeRunden: false }] : [HANDY, PC];
 // Die Themenseiten sind erst frei, wenn das Thema geschafft ist (Baustein J); sie kommen weiter unten mit Fortschritt.
-// Die Reiter heißen Lernweg, Themen, Lieder, Singen, Ich; „Lieder“ und „Singen“ kommen unten.
+// Die Reiter heißen Garten, Themen, Lieder, Singen, Ich; „Lieder“ und „Singen“ kommen unten.
 const ANSICHTEN = ['weg', 'themen', 'abzeichen', 'einstellungen'];
 
 // Ausgedachte Klangfassung für „Anhören“ (Format: js/lieder/musicxml.js): vier Takte 3/4, Takt 1 und 2 werden wiederholt
@@ -73,7 +73,9 @@ async function pruefeGeraet(browser, basis, geraet) {
   async function bild(name, { ganz = true } = {}) {
     await seite.waitForTimeout(350); // Notenbild und Schriften fertig zeichnen lassen
     nr++;
-    await seite.screenshot({ path: path.join(ordner, `${String(nr).padStart(3, '0')}-${name}.png`), fullPage: ganz });
+    // Der Garten ist am Handy fast 10 000 Punkte hoch, davon immer nur den Bildschirm
+    const garten = await seite.locator('.seite-garten').count();
+    await seite.screenshot({ path: path.join(ordner, `${String(nr).padStart(3, '0')}-${name}.png`), fullPage: ganz && !garten });
     bilder++;
     const zuBreit = await seite.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     if (zuBreit) probleme.push(`${geraet.name}, ${wo}: Seite ist breiter als der Bildschirm (seitlich verschiebbar)`);
@@ -315,7 +317,7 @@ async function pruefeGeraet(browser, basis, geraet) {
   const erste = weg1[0];
   await schritt('weg-erste-station', async () => {
     await geheZu('#/weg');
-    await seite.locator('.weiter-leiste .knopf').click();
+    await seite.locator('.weiter-leiste .knopf.haupt').click();
     await spieleRunde('weg-erste', geraet.ganzeRunden);
     if (geraet.ganzeRunden && !(await seite.locator('.ergebnis.geschafft').count())) probleme.push(`${geraet.name}, ${wo}: Runde mit richtigen Antworten nicht geschafft`);
   });
@@ -341,13 +343,13 @@ async function pruefeGeraet(browser, basis, geraet) {
     const s = weg1[1];
     await setze([erste.id], { [s.id]: { geschafft: false, beste: 4, gesamt: 8, versuche: 2, daneben: 2 } });
     await geheZu('#/weg');
-    await bild('weg-angefangen');
-    await seite.locator('.weg-station.geschafft').first().click();
+    await bild('weg-angefangen', { ganz: false });
+    await seite.locator('.garten-stein.geschafft').first().click();
     await seite.waitForSelector('.freiwillig-liste');
     await bild('weg-blatt-freiwillig');
     await seite.keyboard.press('Escape');
     await seite.waitForTimeout(300);
-    await seite.locator('.weg-station.jetzt').click();
+    await seite.locator('.garten-stein.jetzt').click();
     await bild('weg-blatt-hilfe');
     await seite.locator('.blatt-inhalt a', { hasText: 'Mit Hilfe üben' }).click();
     await spieleRunde('weg-hilfe', geraet.ganzeRunden);
@@ -383,9 +385,10 @@ async function pruefeGeraet(browser, basis, geraet) {
     await geheZu('#/abzeichen');
     await bild('abzeichen-voll');
     await geheZu('#/weg');
-    await bild('weg-fertig');
+    await bild('weg-fertig', { ganz: false });
+    await geheZu('#/liste');
     await seite.locator('.weg-thema summary').first().click();
-    await bild('weg-pflege');
+    await bild('liste-pflege');
   });
   for (const t of THEMEN) {
     await schritt(`thema-${t.id}`, async () => {
@@ -409,8 +412,10 @@ async function pruefeGeraet(browser, basis, geraet) {
     await seite.locator('.schalter-zeile', { hasText: 'Alle Stationen öffnen' }).click();
     await bild('alles-offen-einstellungen');
     await geheZu('#/weg');
+    await bild('alles-offen-weg', { ganz: false });
+    await geheZu('#/liste');
     await seite.locator('.weg-thema summary').last().click();
-    await bild('alles-offen-weg');
+    await bild('alles-offen-liste');
     await geheZu(`#/station/${THEMEN.at(-1).stationen[0].id}`);
     await seite.waitForSelector('.runde');
   });
@@ -435,7 +440,8 @@ const browser = await chromium.launch({
 });
 
 try {
-  for (const geraet of GERAETE) await pruefeGeraet(browser, basis, geraet);
+  // Gleichzeitig: Jedes Gerät hat einen eigenen Kontext und Stand
+  await Promise.all(GERAETE.map((geraet) => pruefeGeraet(browser, basis, geraet)));
 } finally {
   await browser.close();
   server.close();

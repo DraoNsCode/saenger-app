@@ -56,7 +56,7 @@ function wegKarte(t) {
     h('p', { class: 'weg-karte-stand' }, wegText(f)),
     balken(f, wegText(f)),
     h('p', { class: 'weg-karte-wann' }, 'Das Thema wird hier frei, sobald du diese Stationen auf dem Weg geschafft hast.'),
-    h('a', { class: 'knopf haupt breit', href: '#/weg' }, 'Auf dem Weg weiter')
+    h('a', { class: 'knopf haupt breit', href: '#/weg' }, 'Im Garten weiterüben')
   );
 }
 

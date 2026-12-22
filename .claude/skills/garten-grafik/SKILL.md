@@ -5,6 +5,8 @@ description: Stand, Werkzeuge und Erfahrungen für die Grafik des Klostergartens
 
 # Garten-Grafik
 
+**In der App (23.12.2026):** Der gemalte Garten ist der erste Reiter (Daniel: „Ja, einbauen“). Ansicht `js/views/garten.js`, Regeln `js/garten.js`, Daten `js/garten-daten.js` (erzeugt). **Nach jeder Änderung an Bildern in `garten/bau/teile/`:** erst `python garten/bau/verbinden.py <bereich>` und `python garten/bau/lauf.py`, dann `node garten/bau/app.mjs`, sonst zeigt die App das alte Bild (Prüfsumme in der Adresse, `pruefung/garten.test.mjs` meldet es). Trittsteine: `python garten/bau/stationen.py` (`steine` schneidet sie, `PLATZ` ist ihre Lage je Bereich, `plaetze ziel.jpg` zeichnet ein Kontrollbild). Sie sind gemalt und nicht aus CSS, damit sie zum Stil passen.
+
 **Neu geplant (17.12.2026):** Daniel lässt den Garten für die 14 Themen neu planen und zeichnen (ENTSCHEIDUNGEN.md, „Neuer Lernweg eingebaut, Garten neu planen und zeichnen“). Plan und Vorgehen: GARTEN-PLAN.md. Stil und Perspektive des Gartens aus dem Lageplan passen; es störten viele kleine Details, in denen die erarbeiteten Beete untergehen, und zu viel Grün. Alles Weitere auf dieser Seite ist Erfahrung aus den früheren Anläufen.
 
 **Aktueller Weg (17.12.2026, zuerst lesen, Vorschlag von Claude):** Ein gemaltes Bild je Bereich, als Ebene nur das, was durch Üben dazukommt. Zeichenstil ist das Bilderbuch, Maßstab für die Malerei ist `garten/bau/blatt/massstab-teich.webp` (beides Daniel, ENTSCHEIDUNGEN.md). Ablauf und Bewertung der früheren Wege: GARTEN-PLAN.md, Abschnitte 2 und 3.

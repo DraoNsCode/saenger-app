@@ -323,8 +323,13 @@ def zuerst(n, name):
     """Ebene ganz nach hinten legen: Garben stehen hinter dem Weizen."""
     d = f"garten/bau/teile/{n}/plan.json"; p = json.load(open(d, encoding="utf-8")); p["ebenen"].sort(key=lambda e: e["name"] != name); json.dump(p, open(d, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
 
+def kornfleck():
+    """Orangefarbener Klecks links über dem leeren Weizenfeld (Rest der Malerei): mit dem Gras daneben decken (23.12.2026)."""
+    from gruppe3_zustand import flick
+    g = cv2.imread("garten/bau/teile/korn/grund.webp").astype(np.float32); f = flick(flick(g, 48, 394, 54, 34, 128, -4), 84, 372, 20, 12, 150, 2); in_grund("korn", f, (np.abs(f - g).max(2) > .5).astype(np.float32))
+
 def korn():
-    in_grund("korn", *weizenrest(leer_von("korn")))
+    in_grund("korn", *weizenrest(leer_von("korn"))); kornfleck()
     for k, q in {"drei": ("weizen1", "weizen2"), "zwei": ("mohn1", "mohn2"), "eins": ("korn1", "korn2"), "tor": ("girlande", "garbe1", "garbe2")}.items(): dazu("korn", k, *zusammen(*q), art="pflicht")
     zuerst("korn", "tor")
 

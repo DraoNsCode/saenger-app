@@ -1,0 +1,17 @@
+// Was im Garten schon wächst. Die Bilder und Maße stehen in js/garten-daten.js (erzeugt), die Ansicht in js/views/garten.js.
+// Nach einer Pflichtstation blüht ihr Beet, jede freiwillige bringt ein kleines Bild dazu, und ist im Thema alles
+// geschafft, kommt ein großes Stück (Daniel, 17.12.2026, ENTSCHEIDUNGEN.md, „Freiwilliges im Garten“).
+import { THEMEN, thema, alleStationen } from './lernplan/plan.js';
+import { stationGeschafft, themaGeschafft } from './speicher.js';
+
+// Spätblüher zählen für das große Stück nicht: Sie erscheinen erst Themen später (Claudes Wahl, GARTEN-PLAN.md, Abschnitt 5).
+const bereichFertig = (t) => themaGeschafft(t.id) && t.stationen.every((s) => s.ab || stationGeschafft(s.id));
+const wegFertig = () => THEMEN.every((t) => themaGeschafft(t.id));
+
+// wann: Id einer Station, „bereich“ (alles in diesem Thema), „weg“ (alle 14 Themen) oder „ganz“ (dazu alles Freiwillige)
+export function waechst(wann, themaId) {
+  if (wann === 'bereich') return bereichFertig(thema(themaId));
+  if (wann === 'weg') return wegFertig();
+  if (wann === 'ganz') return wegFertig() && alleStationen().every((s) => stationGeschafft(s.id));
+  return stationGeschafft(wann);
+}

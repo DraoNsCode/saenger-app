@@ -5,7 +5,8 @@ import { starteStation } from './lernplan/runde.js';
 import { themaFrei, naechsterVorschlag } from './gezielt.js';
 import { setzeLautstaerke, stopAlles, klangFreischalten } from './klang.js';
 import { icon, blatt, h } from './ui.js';
-import { zeigeWeg } from './views/weg.js';
+import { zeigeGarten } from './views/garten.js';
+import { zeigeListe } from './views/weg.js';
 import { zeigeThemen, zeigeThema } from './views/themen.js';
 import { zeigeAbzeichen } from './views/abzeichen.js';
 import { zeigeUeben, seitenTitel } from './views/ueben.js';
@@ -97,10 +98,14 @@ function zeige() {
   switch (name) {
     case undefined:
     case 'weg':
-      seite('Dein Weg', 'weg');
-      zeigeWeg(inhalt);
+      seite('Garten', 'garten');
+      aufraeumen = zeigeGarten(inhalt);
       if (gesperrt) zeigeGesperrt(gesperrt);
       gesperrt = null;
+      break;
+    case 'liste':
+      seite('Dein Weg', 'garten');
+      zeigeListe(inhalt);
       break;
     case 'themen':
       seite('Themen', 'themen');
@@ -139,7 +144,7 @@ function zeige() {
         location.replace('#/weg');
         return;
       }
-      seite(s.titel, 'weg', true);
+      seite(s.titel, 'garten', true);
       aufraeumen = starteStation(inhalt, {
         station: s,
         hilfe: name === 'hilfe',

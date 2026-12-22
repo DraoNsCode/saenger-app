@@ -154,7 +154,7 @@ Vorher die Liste in Abschnitt 5 freigeben, samt den Farben oben. Nach jeder Grup
 
 ## 5. Was wann wächst
 
-Vorschlag vom 17.12.2026, auf Daniels Wunsch: „Wir müssen das festlegen, bevor wir zeichnen.“ Daten in `garten/bau/liste.json`, geprüft gegen den Lernweg mit `node garten/bau/liste.mjs`.
+**Seit 23.12.2026 so in der App** (Daniel: „Ja, einbauen“). Vorschlag vom 17.12.2026, auf Daniels Wunsch: „Wir müssen das festlegen, bevor wir zeichnen.“ Daten in `garten/bau/liste.json`, geprüft gegen den Lernweg mit `node garten/bau/liste.mjs`.
 
 **Grundregeln**
 
@@ -422,7 +422,7 @@ Sie steht am Ende vor dem Abendhimmel. **Am Anfang:** Die Fenster sind dunkel, d
 
 ## 6. Wie es nach Daniels Wahl weitergeht
 
-1. Daniel legt die Liste oben fest.
+1. ~~Daniel legt die Liste oben fest.~~ Mit dem Einbau übernommen, wie sie gemalt ist (Claudes Wahl, 23.12.2026).
 2. Drei Zeichenstile desselben Bereichs in endgültiger Qualität (das meinte Daniel mit „drei Varianten“). **Liegt vor (17.12.2026)** für Rosengarten und Seerosenteich: `geruest/garten-stile.html`. **Daniel am 17.12.2026: „Halte Bilderbuch als Zeichenstil fest.“** Die zusammengesetzten Bilder selbst hat er abgelehnt, siehe Abschnitt 2.
 
    | | Bilderbuch | Aquarell mit Tusche | Kräuterbuch |
@@ -432,7 +432,7 @@ Sie steht am Ende vor dem Abendhimmel. **Am Anfang:** Die Fenster sind dunkel, d
    | Größe je Bereich | etwa 350 KB | 490 bis 590 KB | 670 bis 690 KB |
 
 3. **Seerosenteich nach dem neuen Vorgehen liegt vor (17.12.2026):** `geruest/garten-teich.html`. Die Malerei trifft (Daniel, 22.12.2026: „Ja, Rosengarten malen“). **Der Rosengarten liegt auf demselben Weg vor (22.12.2026):** `geruest/garten-rosen.html`. Daniel: „Sieht insgesamt sehr gut aus.“ Kugel und Bogen sind danach neu gemalt. **Der Heckengarten dazwischen ist gemalt, und die drei Bereiche sind verbunden (22.12.2026):** `geruest/garten-drei.html`. Der untere Bereich liegt vorn, seine Mauer oder Hecke verdeckt den Anfang des nächsten, nur auf dem Weg laufen beide weich ineinander (`garten/bau/verbinden.py`). Ein eigenes Bild für Übergänge braucht es nicht. Daniel dazu: „Sehr gut.“ Danach folgen die übrigen elf Bereiche und die Kapelle nach dem Ablauf in Abschnitt 3.
-4. Den Garten in die App einbauen: erster Reiter, nur die sichtbaren Bereiche laden, „Weiter“, Gießkanne für die Pflege, Gartenplan. Die Liste bleibt erreichbar.
+4. ~~Den Garten in die App einbauen: erster Reiter, nur die sichtbaren Bereiche laden, „Weiter“, Gießkanne für die Pflege. Die Liste bleibt erreichbar.~~ **Eingebaut am 23.12.2026** (Daniel: „Ja, einbauen“), Einzelheiten in ENTSCHEIDUNGEN.md und README.md. Einen Gartenplan gibt es nicht (Daniel, 10.12.2026).
 5. Prüfen: echtes Handy, Dateigröße je Bereich höchstens etwa 450 KB, Zustand auch ohne Farbe erkennbar.
 6. Die alten Gartenbilder aus dem Repository nehmen und in ARCHIV.md vermerken.
 

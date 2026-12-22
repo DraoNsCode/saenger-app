@@ -158,7 +158,7 @@ export function aufgabenGeber(plan, k, hilfe) {
 // opt: { station, hilfe: mit Hilfe beginnen, ausThemen: aus dem Reiter „Themen“, zurueck() und zurueckText,
 //        weiter(): was nach einer geschafften Runde als Nächstes kommt, { text, los } oder null }
 export function starteStation(wurzel, opt) {
-  const { station, zurueck, zurueckText = 'Zum Weg', weiter = null, hilfe = false, ausThemen = false } = opt;
+  const { station, zurueck, zurueckText = 'Zum Garten', weiter = null, hilfe = false, ausThemen = false } = opt;
   const k = { stimme: zustand().stimme || 'S' };
   audio();
   const plan = aufgabenPlan(station);
@@ -279,7 +279,7 @@ export function starteStation(wurzel, opt) {
       // Nur beim ersten Mal (BEWERTUNG.md, W10)
       const frei = neu && !ausThemen && !station.freiwillig && !station.mischung && freieZu(station).some((f) => stationSichtbar(f.id));
       if (frei && !zustand().einstellungen.freiwilligErklaert) {
-        satz += ' Dazu gibt es jetzt freiwillige Übungen. Du findest sie, wenn du auf dem Weg noch einmal auf diese Station tippst.';
+        satz += ' Dazu gibt es jetzt freiwillige Übungen. Du findest sie, wenn du im Garten auf den Stein dieser Station tippst.';
         aendere((z) => (z.einstellungen.freiwilligErklaert = true));
       }
     } else {
