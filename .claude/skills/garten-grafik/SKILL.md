@@ -100,6 +100,8 @@ Daniels Vorgabe: Das Gerüst entsteht per Rechnung, die KI malt nur aus (ENTSCHE
 - **Station sichtbar machen:** Im Bild liegt an der Station nur Weg. Der Stein kommt aus dem CSS (`.gn .gb-station`). Zwei Stationen dürfen höchstens eine Tippfläche (48 Punkte, auf dem Handy etwa 131 Bildpunkte) nah beieinander liegen, sonst in `zonen.json` `stelle` setzen.
 - **Rechnen am fertigen Bild (15.12.2026, nach der vierten frischen Prüfung):** `cv2.seamlessClone` lässt den alten Inhalt halb stehen, bei schmalen Masken (Äste) fast ganz. Dünnes mit `cv2.inpaint` entfernen, große Flächen mit einem eigenen Poisson-Löser (`gehoelz.py glatt_klon`), Struktur nur aus der feinen Pinselstruktur eines Rasenstücks ohne grobe Bänder. Wachstum ohne KI: voll verkleinert um den Fußpunkt (`gehoelz.py`), Blüten nur auf Pflanzen gemalt (`nachbessern.py bluete`). Alle Schritte in fester Reihenfolge: `python kette.py garten2`.
 
+- **Neue Bilder kommen nicht an (22.12.2026):** Daniel sah nach dem Hochladen die alten Bilder, vermutlich aus dem Zwischenspeicher des Browsers, weil neue Bilder gleich heißen wie alte. `lauf.py` hängt deshalb eine Prüfsumme an jede Bildadresse und schreibt den Stand oben auf die Seite. Beim Zeigen den Stand nennen. Bereiche einen Bildpunkt mehr überlappen lassen (`- 1px`), sonst blitzt der Seitengrund durch.
+
 ## So arbeiten
 
 1. In `ENTSCHEIDUNGEN.md` die Abschnitte „Der Weg als Klostergarten“, „Garten neu“ und „Plan und Aufräumen“ lesen.

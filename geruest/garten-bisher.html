@@ -26,7 +26,7 @@ button:disabled { color: var(--tinte-2); opacity: .6; cursor: default; }
 #pflicht:enabled { background: var(--moos); border-color: var(--moos); color: #fff; font-weight: 700; }
 .garten { position: relative; container-type: inline-size; overflow: hidden; }
 .garten img { display: block; }
-.bereich { position: relative; margin-top: calc(var(--ueber) * -100cqw / 1024); }
+.bereich { position: relative; margin-top: calc(var(--ueber) * -100cqw / 1024 - 1px); }
 .grund { width: 100%; aspect-ratio: 1024 / 1856; }
 /* Der untere Bereich liegt vorn: oben.webp hat hinter Mauer und Hecke einen durchsichtigen Hintergrund, dort scheint der nächste Bereich durch (garten/bau/verbinden.py) */
 .grund.vorn { clip-path: inset(calc(196 * 100cqw / 1024) 0 0 0); }
@@ -39,7 +39,7 @@ button:disabled { color: var(--tinte-2); opacity: .6; cursor: default; }
 <body>
 <main>
 <div class="leiste">
-  <p id="wo" aria-live="polite">Stand 22.12., 17:35 Uhr. Der Weg beginnt unten.</p>
+  <p id="wo" aria-live="polite">Stand 22.12., 17:37 Uhr. Der Weg beginnt unten.</p>
   <button id="pflicht" type="button"></button>
   <button id="frei" type="button"></button>
   <button id="alles" type="button">Alles geschafft</button>
@@ -222,7 +222,7 @@ const unten = () => { const g = document.querySelector('.garten').getBoundingCli
 $('pflicht').onclick = () => { hin(pflicht[p++]); zeige(); };
 $('frei').onclick = () => { hin(frei[f++]); zeige(); };
 $('alles').onclick = () => { p = pflicht.length; f = frei.length; zeige(); };
-$('null').onclick = () => { p = f = 0; zeige(); $('wo').textContent = 'Stand 22.12., 17:35 Uhr. Der Weg beginnt unten.'; unten(); };
+$('null').onclick = () => { p = f = 0; zeige(); $('wo').textContent = 'Stand 22.12., 17:37 Uhr. Der Weg beginnt unten.'; unten(); };
 history.scrollRestoration = 'manual';
 if (location.hash === '#voll') { p = pflicht.length; f = frei.length; }     // Link, der gleich den fertigen Garten zeigt
 zeige(); unten(); addEventListener('load', unten, { once: true });

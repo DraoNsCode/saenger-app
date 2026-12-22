@@ -25,7 +25,7 @@ button:disabled { color: var(--tinte-2); opacity: .6; cursor: default; }
 #pflicht:enabled { background: var(--moos); border-color: var(--moos); color: #fff; font-weight: 700; }
 .garten { position: relative; container-type: inline-size; overflow: hidden; }
 .garten img { display: block; }
-.bereich { position: relative; margin-top: calc(var(--ueber) * -100cqw / 1024); }
+.bereich { position: relative; margin-top: calc(var(--ueber) * -100cqw / 1024 - 1px); }
 .grund { width: 100%; aspect-ratio: 1024 / 1856; }
 /* Der untere Bereich liegt vorn: oben.webp hat hinter Mauer und Hecke einen durchsichtigen Hintergrund, dort scheint der nächste Bereich durch (garten/bau/verbinden.py) */
 .grund.vorn { clip-path: inset(calc(196 * 100cqw / 1024) 0 0 0); }
