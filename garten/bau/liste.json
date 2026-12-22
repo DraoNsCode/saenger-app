@@ -68,19 +68,19 @@
    "form": "A",
    "boden": "#cd7f62",
    "bodenname": "ziegelrotes Pflaster",
-   "bild": "Ein warmer Hof mit großen, hellen Steinkübeln.",
-   "anfang": "An jeder Station steht ein einzelner Kübel mit nackter Erde.",
+   "bild": "Ein warmer Hof mit vier runden, gemauerten Beeten.",
+   "anfang": "An jeder Station steht ein rundes, gemauertes Beet mit nackter Erde.",
    "stationen": [
     {
      "id": "im-schlag",
      "was": "Geranien",
-     "pflicht": "Der Kübel quillt über von roten Geranien.",
+     "pflicht": "Das Beet quillt über von roten Geranien.",
      "farbe": "#d32f2f"
     },
     {
      "id": "wie-lang",
      "was": "Zitronenbaum",
-     "pflicht": "Im Kübel steht ein Zitronenbaum voller gelber Früchte.",
+     "pflicht": "Im Beet steht ein Zitronenbaum voller gelber Früchte.",
      "farbe": "#f2cd38"
     },
     {
@@ -274,7 +274,7 @@
    "abschluss": {
     "was": "Feldtor",
     "vorher": "Ein schlichtes Tor aus Holz.",
-    "nachher": "Am Tor hängt ein Erntekranz, daneben stehen große Garben."
+    "nachher": "Am Tor hängt eine Erntegirlande, daneben stehen große Garben."
    },
    "gross": "Ein Heuwagen",
    "klein": [

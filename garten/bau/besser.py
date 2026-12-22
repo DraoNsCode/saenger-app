@@ -250,7 +250,7 @@ def kasten(k):
     for x, y, a, b in ((648, 1506, 14, 18), (612, 1480, 8, 10), (706, 1498, 34, 30), (880, 1452, 14, 12), (968, 1504, 11, 11), (948, 1648, 10, 8), (806, 1636, 20, 18), (622, 1616, 22, 20)): k.ov(x, y, a, b, (54, 72, 98) if x not in (880, 968, 948) else (108, 148, 182))
     r = np.random.default_rng(4)
     for _ in range(420): x, y = r.uniform(604, 950), r.uniform(1470, 1650); k.ov(x, y, r.uniform(2, 7), r.uniform(1.4, 4), A(54, 72, 98) * r.uniform(.66, 1.34), -1, r.uniform(-20, 20))
-    k.m[:] = 0; cv2.fillPoly(k.m, [k.p([(578, 1448), (978, 1432), (990, 1690), (590, 1700)])], 255)
+    k.m[:] = 0; cv2.fillPoly(k.m, [k.p([(580, 1446), (994, 1434), (1002, 1684), (588, 1684)])], 255)
 def besen(k): k.schatten([(52, 366), (120, 360), (150, 372), (112, 382), (60, 380)], .45, 6); motiv(k, "besen", 100, 374, 112); cv2.fillPoly(k.m, [k.p([(160, 252), (176, 246), (216, 318), (214, 352), (130, 382), (110, 330)])], 255)      # Schatten des Stiels an der Wand
 def hocker(k): k.schatten([(268, 1584), (320, 1580), (372, 1592), (350, 1604), (286, 1602)], .45, 6); motiv(k, "hocker", 304, 1600, 76)
 def rotkehlchen(k): k.schatten([(250, 1338), (276, 1334), (292, 1340), (270, 1345)], .4, 4); motiv(k, "rotkehlchen", 262, 1341, 50)
@@ -280,10 +280,14 @@ klein = lambda b, s: cv2.resize(b, (s, s), interpolation=cv2.INTER_AREA)
 RAND = {"kueken": 15, "lamm": 17, "narzissentopf": 15, "zinkkanne": 17, "besen": 13, "hocker": 15, "rotkehlchen": 9,  "tauben": 13, "krug": 15, "kasten": 9, "gewaechshaus": 33, "kletterrose": 17, "licht": 21, "licht_turm": 15}
 def holen(name, basis=None, weg=()):
     """Gemalten Ausschnitt holen: Farbe ringsum wie im Garten, dazu die Zone aus Ding, Schatten und schmalem Rand. weg = Flächen im Ausschnitt (Gartenpunkte), die nicht mitkommen."""
-    x, y, s = (FELD[name][3] if name in FELD else AUF[name][1:]); g = grund_fuer(name) if basis is None else basis; k = skizze(name, g.copy()); q = cv2.resize(cv2.imread(f"{ALT}{name}.webp"), (1024, 1024), interpolation=cv2.INTER_AREA).astype(np.float32); o = Skizze(g, x, y, s).i.astype(np.float32); r = RAND.get(name, 25)
+    x, y, s = (FELD[name][3] if name in FELD else AUF[name][1:]); g = grund_fuer(name) if basis is None else basis; k = skizze(name, g.copy()); q = cv2.resize(cv2.imread(f"{ALT}{name}.webp"), (1024, 1024), interpolation=cv2.INTER_AREA).astype(np.float32); o = Skizze(g, x, y, s).i.astype(np.float32)
+    if name == "kasten": q = cv2.warpPerspective(q, cv2.getPerspectiveTransform(np.float32(k.p([(597, 1665), (967, 1655), (970, 1432), (593, 1450)])), np.float32(k.p([(605, 1678), (988, 1679), (984, 1440), (592, 1450)]))), (1024, 1024), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)      # Pfosten genau über die des vollen Kastens
+    r = RAND.get(name, 25)
     z = cv2.dilate(k.m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1)))
     fern = (cv2.dilate(z, np.ones((25, 25), np.uint8)) == 0).astype(np.float32); w = 90; q = np.clip(q + cv2.GaussianBlur((o - q) * fern[..., None], (0, 0), w) / (cv2.GaussianBlur(fern, (0, 0), w)[..., None] + 1e-2), 0, 255)
     for p in weg: cv2.fillPoly(z, [k.p(p)], 0)
+    if name == "gewaechshaus":                                                                       # neben dem graugrünen Kies zu blass: mehr Tiefe und Farbe, nur am Haus selbst
+        l = lab(np.clip(q, 0, 255).astype(np.uint8)); l[..., 0] = 52 + (l[..., 0] - 58) * 1.3; l[..., 1:] *= 1.35; m = cv2.GaussianBlur(k.m.astype(np.float32) / 255, (0, 0), 6)[..., None]; q = np.clip(q * (1 - m) + bgr(l.astype(np.float32)).astype(np.float32) * m, 0, 255)
     n = np.arange(1024, dtype=np.float32); gx = np.clip((n - 20) / 70, 0, 1) if x > 0 else np.ones(1024, np.float32); gy = np.clip((n - 20) / 70, 0, 1) if y > 0 else np.ones(1024, np.float32)      # Rand des Ausschnitts ausblenden, außer am Bildrand
     gx = gx * (np.clip((1003 - n) / 70, 0, 1) if x + s < Z.B else 1); gy = gy * (np.clip((1003 - n) / 70, 0, 1) if y + s < Z.H else 1); z = z * (gy[:, None] * gx[None])
     a = np.zeros((Z.H, Z.B), np.float32); f = np.zeros((Z.H, Z.B, 3), np.float32); h, b = min(s, Z.H - y), min(s, Z.B - x); a[y:y + h, x:x + b] = klein(cv2.GaussianBlur(z.astype(np.float32) / 255, (0, 0), 5 if r < 20 else 8), s)[:h, :b]; f[y:y + h, x:x + b] = klein(q, s)[:h, :b]; return f, a

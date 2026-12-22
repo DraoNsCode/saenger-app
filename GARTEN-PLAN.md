@@ -134,6 +134,8 @@ Vorher die Liste in Abschnitt 5 freigeben, samt den Farben oben. Nach jeder Grup
 
 **Gemessen an Gruppe 3 und 4 (22.12.2026):** 65 KI-Aufträge für fünf Bereiche (5 Bilder, 2 zweite Durchgänge, 58 Ausschnitte und Bögen), rund 42 Minuten vom letzten Stand (18:22 Uhr) bis zum Hochladen. Je Bereich 443 bis 660 KB. Neu und bewährt: Die große Skizze steht schon an ihrer Stelle im Ausschnitt, die KI malt den Ausschnitt mit 0,62 neu, und zurückgenommen wird eine Zone um das Stück samt Schatten statt eines scharf ausgeschnittenen Umrisses (`gruppe3_gross.py`). Ein fremder Blick (Schritt 6) fehlt für diese fünf Bereiche.
 
+**Daniels Rückmeldung zum ganzen Garten und was daraus folgt (22.12.2026, umgesetzt am 23.12.2026):** Kübel, Blüten und Ähren waren zu groß, weil die KI im vergrößerten Ausschnitt jedes Ding in ihrer Lieblingsgröße malt. Folgerung: Größen vorher festlegen (2 Bildpunkte je Zentimeter, gemessen an Tür und Tisch), viele kleine Dinge in dieser Größe in die Skizze zeichnen und nur mit 0,4 übermalen. Bei 0,5 werden Mohn und Ähren wieder doppelt so groß. Was schwebte, war ausgeschnitten und aufgesetzt. Folgerung: Auch kleine Dinge an ihrer Stelle im Bild malen lassen, mit Schatten und Halmen davor (`besser.py`). Ein Übergang zwischen zwei Böden braucht im oberen Bereich einen gemalten Streifen des unteren, hier Wiese vor der Hecke. 48 KI-Aufträge, davon elf wegen eines Dienstfehlers wiederholt.
+
 **Noch nicht erprobt:** ein echtes Handy.
 
 ## 4. Drei Varianten für den Rosengarten
@@ -189,14 +191,14 @@ Vier große Obstbäume, jeder in einem runden Beet. Boden: maigrüne Wiese (`#b5
 
 ### 2. Klosterhof (Thema „Der Schlag“)
 
-Ein warmer Hof mit großen, hellen Steinkübeln. Boden: ziegelrotes Pflaster (`#cd7f62`). Form A.
+Ein warmer Hof mit vier runden, gemauerten Beeten. Boden: ziegelrotes Pflaster (`#cd7f62`). Form A.
 
-**Am Anfang:** An jeder Station steht ein einzelner Kübel mit nackter Erde.
+**Am Anfang:** An jeder Station steht ein rundes, gemauertes Beet mit nackter Erde.
 
 | Station | Was | Nach der Pflicht | Freiwillige Übungen |
 |---|---|---|---|
-| Im Schlag bleiben | Geranien | Der Kübel quillt über von roten Geranien. | Acht Schläge Stille: Weiße Taube<br>Langsam: Blauer Krug |
-| Wie lang ist die Note? | Zitronenbaum | Im Kübel steht ein Zitronenbaum voller gelber Früchte. | Die Namen dazu: Korb mit Zitronen<br>Den Ton aushalten: Strohbesen |
+| Im Schlag bleiben | Geranien | Das Beet quillt über von roten Geranien. | Acht Schläge Stille: Weiße Taube<br>Langsam: Blauer Krug |
+| Wie lang ist die Note? | Zitronenbaum | Im Beet steht ein Zitronenbaum voller gelber Früchte. | Die Namen dazu: Korb mit Zitronen<br>Den Ton aushalten: Strohbesen |
 | Welcher Rhythmus erklingt? | Oleander | Der Oleander ist voll pinker Blüten. | Mit Pausen: Schale mit Hauswurz<br>Längere Rhythmen: Brotkorb |
 | Rhythmus klopfen | Hortensien | Die Hortensie trägt große blaue Blütenbälle. | Mit Pausen: Hocker mit Tontopf<br>Ohne hörbaren Schlag: Rotkehlchen |
 | Alles gemischt | Steinbogen | vorher: Der Bogen ist nackter Stein. Danach: Violette Klematis wächst über den ganzen Bogen. | – |
@@ -252,7 +254,7 @@ Drei breite Felder übereinander, eine Treppe führt hindurch. Boden: helles Str
 | Der nächste Name | Kornblumen | Das ganze Feld ist blau von Kornblumen. | Auch Sprünge: Hase |
 | Wie heißt die Note? | Mohn | Das ganze Feld ist rot von Mohn. | Das ganze Notensystem: Picknickkorb<br>Notenwörter: Feldmaus auf dem Baumstamm<br>Note und Taste: Eimer mit Sonnenblumen<br>Schwarze Tasten: Rebhuhn (ab Thema 9) |
 | „Ab dem a, bitte“ | Weizen | Goldener Weizen steht hoch und dicht. | Mit allen vier Stimmen: Krug mit Mohn<br>Im anderen Schlüssel: Kornsack |
-| Alles gemischt | Feldtor | vorher: Ein schlichtes Tor aus Holz. Danach: Am Tor hängt ein Erntekranz, daneben stehen große Garben. | – |
+| Alles gemischt | Feldtor | vorher: Ein schlichtes Tor aus Holz. Danach: Am Tor hängt eine Erntegirlande, daneben stehen große Garben. | – |
 
 **Kleine Bilder (gemalt):** Hase, Picknickkorb, Feldmaus auf dem Baumstamm, Eimer mit Sonnenblumen, Rebhuhn, Krug mit Mohn, Kornsack.
 

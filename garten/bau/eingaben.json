@@ -582,5 +582,173 @@
     "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, simplified rounded shapes, no outlines, soft morning light from the upper left. High-angle view from above. An old wooden hay wagon with ladder sides and two spoked wooden wheels, loaded with a big soft mound of golden hay, its drawbar pointing to the lower left, the wagon is cut off by the right edge of the picture, standing in straw yellow and green grass, blue cornflowers at the top edge, a golden sand path on the left. No people, no text."
    }
   }
+ },
+ "besser": {
+  "_hinweis": "Nachbesserung nach Daniels Hinweisen vom 22.12.2026: img2img mit Tongyi-MAI/Z Image Turbo, Vorlage garten/bau/vorgabe/<name>.webp, zwei Bilder je Auftrag. Weizen und Mohn zuerst mit 0,52, dabei wurden Ähren und Blüten zu groß; gültig ist die Fassung mit 0,4.",
+  "hof-grund": {
+   "denoise": 0.55,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible brush strokes, rich warm colors, no outlines, soft bright morning light from the upper left with long soft shadows. Seen from far away and high above at a steep angle like a bird, looking down onto one whole old quiet monastery courtyard, paved with many hundreds of very small worn brick red bricks; the ground fills the whole picture edge to edge, no sky, no horizon. At the top a pale plastered wall with a red tiled top, in its middle a round stone archway overgrown with small violet clematis flowers. A golden sand path winds down through the courtyard. Four low round raised garden beds built of small pale limestone blocks with a ring of flat cap stones: on the upper left a bed with a big bush of many round blue hydrangea flower balls, on the middle right a bed with a tall loose oleander shrub covered with hundreds of tiny pink flowers, on the middle left a bed with a lemon tree with a strong trunk, a wide round crown and many tiny yellow lemons, on the lower right a bed with a wide bush of many small bright red geranium flowers. Small grass tufts and moss in the joints. At the bottom the brick paving breaks up into a green meadow with small white and yellow wild flowers. Natural, slightly irregular, asymmetric, no pots, no people, no animals, no text."
+  },
+  "b-weizen1": {
+   "denoise": 0.4,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible brush strokes, no outlines, soft morning light from the upper left. Seen from very far away and high above, a wide field of ripe golden wheat, many thousands of very tiny fine wheat ears close together moving in soft waves, thin straw colored stalks along the front edge, a few tiny poppies and cornflowers at the edge, straw yellow grass around it, a golden sand path on the right, two logs as steps. No people, no text."
+  },
+  "b-weizen2": {
+   "denoise": 0.4,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible brush strokes, no outlines, soft morning light from the upper left. Seen from very far away and high above, a wide field of ripe golden wheat, many thousands of very tiny fine wheat ears close together moving in soft waves, thin straw colored stalks along the front edge, a few tiny poppies and cornflowers at the edge, straw yellow grass around it, a golden sand path on the left, a wooden fence at the top. No people, no text."
+  },
+  "b-mohn1": {
+   "denoise": 0.4,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible brush strokes, no outlines, soft morning light from the upper left. Seen from very far away and high above, a field of many hundreds of very tiny bright red poppies with thin green stems and leaves between them, a few tiny white daisies at the front edge, straw yellow grass and low green shrubs around it, a golden sand path on the right. No people, no text."
+  },
+  "b-mohn2": {
+   "denoise": 0.4,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible brush strokes, no outlines, soft morning light from the upper left. Seen from very far away and high above, a field of many hundreds of very tiny bright red poppies with thin green stems and leaves between them, a few tiny white daisies and cornflowers at the front edge, straw yellow grass and low green shrubs around it, a golden sand path on the left, round logs as steps on the path. No people, no text."
+  },
+  "b-korn1": {
+   "denoise": 0.52,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible brush strokes, no outlines, soft morning light from the upper left. Seen from far away and high above, a field of hundreds of tiny deep blue cornflowers with grey green stems and leaves between them, a few tiny white daisies and red poppies at the front edge, straw yellow grass and low green shrubs around it, a golden sand path on the right, a round log on the path. No people, no text."
+  },
+  "b-korn2": {
+   "denoise": 0.52,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible brush strokes, no outlines, soft morning light from the upper left. Seen from far away and high above, a field of hundreds of tiny deep blue cornflowers with grey green stems and leaves between them, a few tiny white daisies and red poppies at the front edge, straw yellow grass and low green shrubs around it, a golden sand path on the left. No people, no text."
+  },
+  "b-gewaechshaus": {
+   "denoise": 0.62,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, simplified rounded shapes, no outlines, soft morning light from the upper left. Seen from above at an angle, a small old greenhouse with a frame of weathered grey wood and dull old green glass panes with soft painted reflections, standing on a low wall of rough field stones, one roof window propped open, plants and clay pots dimly visible behind the glass, a small green wooden door on the left side, the greenhouse is cut off by the right edge of the picture. Beside the door three small clay pots with herbs. The ground is grey green gravel, a golden sand path on the left. No people, no text."
+  },
+  "b-krug": {
+   "denoise": 0.52,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, simplified rounded shapes, no outlines, soft morning light from the upper left. Seen from above, one round old terracotta jar with a dark opening standing on grey green gravel, a soft shadow to the right, silvery green herbs on the left, green leaves at the top. No people, no text."
+  },
+  "b-felsquelle": {
+   "denoise": 0.68,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, simplified shapes, no outlines, soft morning light from the upper left. Seen from above, a wild natural rock face of big craggy grey boulders with ochre and white patches, in the middle a dry mountain spring: a dark narrow crevice between the boulders under one big leaning rock, below it a dry rocky cascade of irregular broken rocks tumbling down into a small empty round basin with grey gravel, edged with rounded stones. Green moss on the rocks, dark fir branches behind. No water, no people, no text."
+  },
+  "b-licht": {
+   "denoise": 0.5,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, simplified rounded shapes, no outlines, warm evening light at dusk. A small old white chapel with a red tiled roof, warm golden light glowing from its two small arched windows with fine wooden bars and from the round window, the arched wooden door stands wide open, inside warm candle light, a red carpet, wooden benches and a small altar with candles, the light falls softly onto the doorstep and the sand path, dark green bushes and a grassy hill with a few stones. No people, no text."
+  },
+  "b-licht_turm": {
+   "denoise": 0.52,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, simplified rounded shapes, no outlines, warm evening light at dusk. The white bell tower of a small old chapel with two arched openings, warm golden light inside and a small bronze bell hanging in each opening, a red tiled roof below, a violet evening sky behind. No people, no text."
+  },
+  "b-tauben": {
+   "denoise": 0.52,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, simplified rounded shapes, no outlines, warm evening light at dusk. Three small white doves sitting on the ridge of an old red tiled chapel roof and three small white doves flying in the violet evening sky with spread wings. No people, no text."
+  },
+  "b-kueken": {
+   "denoise": 0.55,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, simplified rounded shapes, no outlines, soft morning light from the upper left. Seen from above, three small fluffy yellow chicks walking through a green meadow, one of them pecking in the grass, their little feet hidden in the grass blades, soft shadows on the grass, a few tiny white flowers. No people, no text."
+  },
+  "b-lamm": {
+   "denoise": 0.6,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, simplified rounded shapes, no outlines, soft morning light from the upper left. Seen slightly from above, a small lamb with cream white wool painted in broad soft brush strokes, warm light on its back and bluish grey shade on its right side, resting deep in the grass of a green meadow, grass blades in front of its legs, pink blossoms at the bottom edge. No people, no text."
+  },
+  "b-narzissentopf": {
+   "denoise": 0.52,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, simplified rounded shapes, no outlines, soft morning light from the upper left. Seen from above, a small terracotta pot with yellow daffodils standing in the grass of a green meadow beside a golden sand path, grass blades in front of the pot, a soft shadow to the right, small white flowers behind. No people, no text."
+  },
+  "b-zinkkanne": {
+   "denoise": 0.52,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, simplified rounded shapes, no outlines, soft morning light from the upper left. Seen from above, an old dented grey zinc watering can standing firmly on brown garden soil, a clear dark shadow on the soil to the right of it, small green seedlings beside it, a grey stone behind. No people, no text."
+  },
+  "hof-z-vier": {
+   "denoise": 0.5,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible brush strokes, no outlines, soft morning light from the upper left. Seen from high above, an old monastery courtyard paved with very small worn brick red bricks, one low round raised garden bed built of small pale limestone blocks with a ring of flat cap stones, filled only with bare dark brown soil and a few dry leaves, a soft shadow to the right. A few tiny grass tufts in the joints, a golden sand path on the right. No plants in the bed, no people, no text."
+  },
+  "hof-z-drei": {
+   "denoise": 0.5,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible brush strokes, no outlines, soft morning light from the upper left. Seen from high above, an old monastery courtyard paved with very small worn brick red bricks, one low round raised garden bed built of small pale limestone blocks with a ring of flat cap stones, filled only with bare dark brown soil and a few dry leaves, a soft shadow to the right. A few tiny grass tufts in the joints, a golden sand path on the left. No plants in the bed, no people, no text."
+  },
+  "hof-z-zwei": {
+   "denoise": 0.5,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible brush strokes, no outlines, soft morning light from the upper left. Seen from high above, an old monastery courtyard paved with very small worn brick red bricks, one low round raised garden bed built of small pale limestone blocks with a ring of flat cap stones, filled only with bare dark brown soil and a few dry leaves, a soft shadow to the right. A few tiny grass tufts in the joints, a golden sand path on the right. No plants in the bed, no people, no text."
+  },
+  "hof-z-eins": {
+   "denoise": 0.5,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible brush strokes, no outlines, soft morning light from the upper left. Seen from high above, an old monastery courtyard paved with very small worn brick red bricks, one low round raised garden bed built of small pale limestone blocks with a ring of flat cap stones, filled only with bare dark brown soil and a few dry leaves, a soft shadow to the right. A few tiny grass tufts in the joints, a golden sand path on the left, green grass clumps at the bottom. No plants in the bed, no people, no text."
+  },
+  "hof-z-tor": {
+   "denoise": 0.5,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible brush strokes, no outlines, soft morning light from the upper left. Seen from above, a bare old round archway built of pale worn stone blocks in a low cream plastered wall with a red tiled top, a golden sand path leads through the arch, dark green leaves behind the wall, two small green shrubs at the foot of the wall, brick red paving in front. No flowers, no climbing plants, no people, no text."
+  },
+  "b-felsen2": {
+   "denoise": 0.42,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, no outlines, soft morning light from the upper left. Seen from above, big craggy grey boulders with ochre and white patches, under one big leaning rock a dark dry narrow crevice, dark gaps between the rocks, below them a dry empty round basin with grey gravel and three small stones, edged with rounded stones. Green moss, a tiny dark fir tree on the left, dark fir branches behind, grey gravel around, a golden sand path on the right. Everything is dry, no water, no people, no text."
+  },
+  "b-girlande": {
+   "denoise": 0.5,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible brush strokes, no outlines, soft morning light from the upper left. An old wooden field gate made of two dark posts and one thick log on top, under the log hangs a loose harvest garland of many small golden wheat ears and green leaves with a few tiny red poppies, tiny blue cornflowers and tiny white daisies, hanging in two soft bows. A golden sand path leads through the gate, a dark wooden fence left and right, green shrubs behind. No people, no text."
+  },
+  "b-garbe1": {
+   "denoise": 0.52,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible brush strokes, no outlines, soft morning light from the upper left. One sheaf of ripe golden wheat standing upright in the meadow, tied in the middle with a straw band, many thin stalks, on top many small slender wheat ears fanning out loosely and a little unevenly, a soft shadow to the right. Straw yellow grass around it, a dark wooden fence behind. No people, no text."
+  },
+  "b-garbe2": {
+   "denoise": 0.52,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible brush strokes, no outlines, soft morning light from the upper left. Two sheaves of ripe golden wheat standing upright side by side in the meadow, each tied in the middle with a straw band, many thin stalks, on top many small slender wheat ears fanning out loosely and a little unevenly, a soft shadow to the right. Straw yellow grass around them, a golden sand path on the left, a dark wooden fence behind. No people, no text."
+  },
+  "b-kletterrose": {
+   "denoise": 0.55,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible brush strokes, no outlines, soft warm evening light. The front of a small white chapel with an open wooden door, inside warm candle light, a small altar with a white cloth and a dark cross. An old climbing rose grows from the ground on the left of the door up the wall and loosely over the round doorway, with a woody stem, many small green leaves and many small soft pink rose blossoms in loose irregular clusters, thin shoots at the ends. A few pink petals lie on the ground. A round window above. No people, no text."
+  },
+  "b-quellwasser": {
+   "denoise": 0.52,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, no outlines, soft morning light from the upper left. Seen from above, a mountain spring: clear water comes out of a dark crevice under one big leaning grey rock, runs over a flat rock, falls between two boulders in a small lively waterfall with white foam and splashes into a round basin of clear calm blue green water with soft ripples and three small stones, edged with rounded grey stones. Big craggy grey boulders with ochre patches and moss, grey gravel around, a golden sand path on the right. No people, no text."
+  },
+  "gross-tisch": {
+   "denoise": 0.6,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, simplified shapes, no outlines, soft morning light from the upper left. Seen from above at an angle, in an old monastery courtyard a round white garden table with one turned leg, on it a small blue jug with pink oleander flowers and two white cups of coffee, on the left and on the right one simple old wooden chair turned towards the table, soft shadows to the right. The ground is paved with very small worn brick red bricks, at the top green plants at the foot of a pale wall, at the bottom a pink oleander shrub. No people, no text."
+  },
+  "b-besen": {
+   "denoise": 0.48,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible brush strokes, no outlines, soft morning light from the upper left. Seen from above, one old straw broom with a wooden handle leaning against a pale cream plastered wall, the straw standing on the brick red paving, a soft shadow on the wall and on the ground, a green plant on the left. No people, no text."
+  },
+  "b-hocker": {
+   "denoise": 0.45,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible brush strokes, no outlines, soft morning light from the upper left. Seen from above, one small old wooden stool with an empty terracotta flower pot on it, standing on brick red paving, a soft shadow to the right, a golden sand path on the right. No people, no text."
+  },
+  "b-rotkehlchen": {
+   "denoise": 0.42,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible brush strokes, no outlines, soft morning light from the upper left. Seen from above, one small robin with an orange red breast sitting on the rim of a round raised garden bed built of pale limestone blocks, dark soil and green ivy leaves behind it, a soft shadow on the stone. No people, no text."
+  },
+  "b-kasten": {
+   "denoise": 0.5,
+   "seed": 42,
+   "text": "Opaque gouache storybook illustration, thick matte paint, visible brush strokes, no outlines, soft morning light from the upper left. Seen from above, one rectangular raised garden bed made of old brown wooden planks with corner posts, filled only with loose dark brown soil with small clods, clean crisp wooden edges, a shadow on the right side. Brown earth around it, one green lettuce plant in front, grass and a golden sand path on the left. Nothing grows in the bed, no people, no text."
+  }
  }
 }
