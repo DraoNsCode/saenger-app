@@ -32,9 +32,9 @@ def rebgestell(i, k, seed):
     """Pfähle, drei Drähte und knorrige, kahle Rebstöcke auf einem Streifen dunkler Erde."""
     fu, l = zeile(k); r = np.random.default_rng(seed); q = np.array([fu(t) for t in np.linspace(0, 1, 60)]); m = leer(); cv2.polylines(m, [np.int32(q)], False, 1, 58); i = weich(i, m, np.full_like(i, (48, 66, 104)), 7); i = tupfen(i, m, [(42, 58, 92), (58, 80, 122), (50, 72, 112)], 130, (8, 20), seed)
     s = leer(); cv2.polylines(s, [np.int32(q + [34, 24])], False, 1, 20); i = schatten(i, s, .74, 7)
-    for h in (74, 134, 194): cv2.polylines(i, [np.int32(q - [0, h])], False, (84, 98, 112), 3, cv2.LINE_AA)
+    for h in (HOCH * .346, HOCH * .626, HOCH * .907): cv2.polylines(i, [np.int32(q - [0, h])], False, (84, 98, 112), 3, cv2.LINE_AA)
     for n, t in enumerate(np.linspace(.08, .95, 6)):                                                    # Rebstöcke: dicker gedrehter Stamm, zwei Arme am Draht, kurze Zapfen
-        p = fu(t) + (r.normal() * 8, 4); st = linie([p, p + (r.normal() * 10, -34), p + (r.normal() * 12, -72), p + (r.normal() * 8, -112)], 24)
+        p = fu(t) + (r.normal() * 8, 4); g = HOCH / 214; st = linie([p, p + (r.normal() * 10, -34 * g), p + (r.normal() * 12, -72 * g), p + (r.normal() * 8, -112 * g)], 24)
         for (u, v), d in zip(zip(st[:-1], st[1:]), np.linspace(19, 11, 23)): cv2.line(i, tuple(np.int32(u)), tuple(np.int32(v)), (46, 60, 78), int(d), cv2.LINE_AA)
         cv2.polylines(i, [np.int32(st - [4, 0])], False, (84, 108, 132), 5, cv2.LINE_AA)
         for z in (-1, 1):
