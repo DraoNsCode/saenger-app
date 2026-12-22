@@ -7,30 +7,30 @@ import cv2
 import numpy as np
 import zustand as Z
 from PIL import Image
-STUECK = {"muehle": dict(bereich="stein", x=424, y=230, s=600, stelle=[(738, 392), (842, 388), (872, 344), (1024, 334), (1024, 762), (944, 762), (930, 716), (858, 694), (838, 668), (742, 662)])}
+O = dict(bereich="stein", ohne="muehle", x=424, y=230, s=600)
+STUECK = {"bruecke": dict(O, stelle=[(738, 480), (850, 462), (910, 402), (1024, 372), (1024, 690), (912, 690), (860, 672), (738, 662)]),
+          "reh": dict(O, stelle=[(738, 400), (850, 396), (985, 440), (985, 640), (905, 690), (742, 662)]),
+          "trog": dict(O, stelle=[(738, 396), (838, 392), (900, 470), (905, 680), (742, 662)])}
 
-def ohne(k): b = STUECK[k]["bereich"]; return Z.bauen(b, lambda e: e["name"] != k)
+def ohne(k): return Z.bauen(STUECK[k]["bereich"], lambda e: e["name"] != STUECK[k]["ohne"])
 
 def maske(k, weich=0):
     m = np.zeros((1856, 1024), np.uint8); cv2.fillPoly(m, [np.array(STUECK[k]["stelle"])], 255); return cv2.GaussianBlur(m, (0, 0), weich) if weich else m
 
-def skizze_muehle(i):
-    """Seitenarm des Bachs, darin ein Rad zwischen zwei Holzstützen. Nur Farbe und Lage, gemalt wird es von der KI."""
-    i = i.copy(); w = i[430:640, 925:1024].copy(); see = np.zeros(i.shape[:2], np.uint8); cv2.fillPoly(see, [np.array([(1024, 400), (905, 432), (800, 505), (776, 575), (800, 640), (870, 668), (940, 700), (1024, 700)])], 1)
-    kachel = np.tile(np.hstack([w, w[:, ::-1]]), (9, 6, 1))[:1856, :1024]; f = cv2.GaussianBlur(see.astype(np.float32), (0, 0), 2)[..., None]; i = (i * (1 - f) + kachel * f).astype(np.uint8)
-    c, a, holz, dunkel, hell = (872, 520), (74, 118), (42, 84, 128), (24, 46, 74), (74, 128, 176)
-    for x, y0, y1 in ((930, 505, 610), (800, 525, 655)): cv2.line(i, (x, y0), (x, y1), dunkel, 17, cv2.LINE_AA); cv2.line(i, (x - 3, y0), (x - 3, y1), holz, 10, cv2.LINE_AA)
-    cv2.ellipse(i, (c[0] + 24, c[1] - 6), a, 0, 0, 360, dunkel, 22, cv2.LINE_AA)
-    for g in range(0, 360, 24): t = np.radians(g); p = (int(c[0] + a[0] * np.cos(t)), int(c[1] + a[1] * np.sin(t))); cv2.line(i, p, (p[0] + 24, p[1] - 6), holz, 7, cv2.LINE_AA)
-    cv2.ellipse(i, c, a, 0, 0, 360, holz, 20, cv2.LINE_AA); cv2.ellipse(i, (c[0] - 3, c[1] - 3), a, 0, 150, 300, hell, 6, cv2.LINE_AA)
-    for g in range(0, 180, 30): t = np.radians(g); cv2.line(i, (int(c[0] - a[0] * np.cos(t)), int(c[1] - a[1] * np.sin(t))), (int(c[0] + a[0] * np.cos(t)), int(c[1] + a[1] * np.sin(t))), holz, 9, cv2.LINE_AA)
-    cv2.line(i, (796, 528), (934, 508), dunkel, 13, cv2.LINE_AA); unten = np.zeros(i.shape[:2], np.float32); cv2.fillPoly(unten, [np.array([(780, 590), (960, 590), (980, 690), (780, 690)])], 1); u = cv2.GaussianBlur(unten * see, (0, 0), 3)[..., None]; i = (i * (1 - u) + kachel * u).astype(np.uint8)
-    for x, y, b in ((812, 594, 22), (846, 602, 26), (892, 600, 28), (934, 592, 20)): cv2.ellipse(i, (x, y), (b, 7), 0, 0, 360, (246, 240, 226), -1, cv2.LINE_AA)
+def skizze_bruecke(i):
+    """Bohlensteg vom Kiesufer über den Bach, rechts vom Bildrand angeschnitten. Nur Farbe und Lage, gemalt wird es von der KI."""
+    i = i.copy(); holz, hell, dunkel, L = (70, 118, 168), (104, 156, 204), (36, 62, 96), cv2.LINE_AA
+    o = lambda x: int(512 - (x - 770) * .16 - 26 * np.sin((x - 770) / 330 * np.pi)); u = lambda x: o(x) + 104      # leicht gewölbt, steigt nach rechts an
+    cv2.fillPoly(i, [np.array([(x, u(x) + 34) for x in range(860, 1025, 8)] + [(1024, u(1024)), (860, u(860))])], (110, 82, 40), L)
+    for x in range(770, 1024, 21): cv2.fillPoly(i, [np.array([(x, o(x)), (x + 20, o(x + 20)), (x + 14, u(x + 20)), (x - 6, u(x))])], holz if x // 21 % 2 else hell, L); cv2.line(i, (x + 20, o(x + 20)), (x + 14, u(x + 20)), dunkel, 2, L)
+    for f, h in ((o, 62), (u, 72)):
+        for x in (782, 868, 954, 1022): cv2.line(i, (x, f(x) + 6), (x, f(x) - h), dunkel, 13, L); cv2.line(i, (x - 2, f(x) + 4), (x - 2, f(x) - h), hell, 7, L)
+        k = [(x, f(x) - h + 4) for x in range(774, 1025, 10)]; cv2.polylines(i, [np.array(k)], False, dunkel, 13, L); cv2.polylines(i, [np.array(k) - (0, 2)], False, hell, 7, L)
     return i
 
 def vorlagen():
     for k, d in STUECK.items():
         x, y, s = d["x"], d["y"], d["s"]; leer = ohne(k); m = cv2.resize(maske(k)[y:y + s, x:x + s], (1024, 1024), interpolation=cv2.INTER_LINEAR)
-        for art, i in (("frei", leer), ("skizze", globals()["skizze_" + k](leer))): Image.fromarray(np.dstack([cv2.resize(i[y:y + s, x:x + s], (1024, 1024), interpolation=cv2.INTER_CUBIC)[..., ::-1], 255 - m])).save(f"garten/bau/vorgabe/imbild-{k}-{art}.webp", lossless=True, exact=True)      # exact: Farbe unter der durchsichtigen Stelle bleibt erhalten
+        for art, i in [("frei", leer)] + ([("skizze", globals()["skizze_" + k](leer))] if "skizze_" + k in globals() else []): Image.fromarray(np.dstack([cv2.resize(i[y:y + s, x:x + s], (1024, 1024), interpolation=cv2.INTER_CUBIC)[..., ::-1], 255 - m])).save(f"garten/bau/vorgabe/imbild-{k}-{art}.webp", lossless=True, exact=True)      # exact: Farbe unter der durchsichtigen Stelle bleibt erhalten
 
 if __name__ == "__main__": getattr(sys.modules[__name__], sys.argv[1])(*sys.argv[2:])
