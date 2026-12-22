@@ -11,7 +11,7 @@ MAUER = [(0, 101), (58, 100), (71, 105), (76, 119), (79, 132), (87, 122), (89, 1
 # je unterem Bereich: wie viele Zeilen der nächste hinter ihm verschwindet, Lücke des Wegs, Zeilen des weichen Übergangs auf dem Weg
 VERBUND = {"rosen": dict(ueber=130, weg=(396, 590), sanft=(52, 128)), "hecken": dict(ueber=160, weg=(430, 616), sanft=(84, 158)),
            "terrassen": dict(ueber=130, weg=(440, 612), sanft=(56, 128)), "abend": dict(ueber=130, weg=(430, 604), sanft=(30, 126)),
-           "lavendel": dict(ueber=140, weg=(440, 612), sanft=(56, 134)), "teich": dict(ueber=130, weg=(428, 606), sanft=(50, 126)), "stein": dict(ueber=160, weg=(440, 622), sanft=(60, 150)),
+           "lavendel": dict(ueber=140, weg=(440, 612), sanft=(56, 134)), "teich": dict(ueber=130, weg=(434, 600), sanft=(50, 126)), "stein": dict(ueber=160, weg=(466, 606), sanft=(60, 150)),
            "kreuzgang": dict(ueber=120, weg=None), "wein": dict(ueber=140, weg=(420, 604), sanft=(24, 134))}
 
 def mauerkante(grund, von, bis, luecke):
@@ -40,12 +40,14 @@ def krone(name, grund):
             a[:104, u:v] = np.minimum(a, s)[:104, u:v]
         return cv2.GaussianBlur(np.maximum(a, (np.arange(STREIF)[:, None] > 96) * vor[:STREIF].astype(np.float32)), (0, 0), .8)
     if name == "lavendel": return cv2.GaussianBlur(mauerkante(grund, 88, 124, (446, 602)), (0, 0), .8)
-    if name == "teich": return cv2.GaussianBlur(mauerkante(grund, 84, 118, (434, 600)), (0, 0), .8)
+    if name == "teich":                                                                                   # ohne die Halme und Blätter, die über die Decksteine ragen
+        m = mauerkante(grund, 84, 118, (434, 600)); a = lab(cv2.GaussianBlur(grund[:STREIF], (0, 0), 1)); y = np.arange(STREIF)[:, None]; m[(a[..., 1] < -3) & (a[..., 2] > 14) & (y < 122)] = 0
+        o = cv2.morphologyEx(cv2.copyMakeBorder(m, 0, 0, 30, 30, cv2.BORDER_REPLICATE), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 17)))[:, 30:-30]; m = np.where(y < 124, o, m); return cv2.GaussianBlur(m, (0, 0), .8)
     if name == "stein":                                                                                   # große Findlinge mit unregelmäßiger Oberkante, die Kiefern dahinter fallen weg
         from terrassen_zustand import greifen
         vor = np.zeros((1856, B), np.uint8)
         for p in ([(0, 200), (0, 118), (30, 84), (130, 60), (200, 74), (236, 104), (352, 104), (366, 84), (404, 74), (440, 100), (458, 160), (462, 200)], [(612, 200), (614, 130), (650, 90), (700, 64), (766, 66), (800, 106), (880, 104), (908, 100), (944, 76), (1024, 96), (1024, 200)]): cv2.fillPoly(vor, [np.int32(p)], 1)
-        a = greifen(grund, vor, 11, 17)[:STREIF].copy(); a[:, 466:608] = 0; return cv2.GaussianBlur(a, (0, 0), .8)
+        a = greifen(grund, vor, 11, 17)[:STREIF].copy(); a[:, 466:608] = 0; g = lab(cv2.GaussianBlur(grund[:STREIF], (0, 0), 1)); a[:150][(g[:150, :, 0] < 40) & (g[:150, :, 1] < 0)] = 0; a = cv2.morphologyEx(a, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8)); return cv2.GaussianBlur(a, (0, 0), .8)
     if name == "kreuzgang":                                                                               # Dach und Torbogen; das Blau darüber wird durchsichtig
         a = lab(cv2.GaussianBlur(grund[:STREIF], (0, 0), 1.2)); h = ((a[..., 2] < -7) & (a[..., 0] > 46)).astype(np.uint8); h[118:] = 0; n, l = cv2.connectedComponents(h); return cv2.GaussianBlur((~np.isin(l, np.unique(l[0][h[0] > 0]))).astype(np.float32) * (np.arange(STREIF)[:, None] > 40), (0, 0), .8)
     if name == "wein":                                                                                    # Mauer, dazu die kahlen Bögen der Laube

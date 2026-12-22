@@ -1,0 +1,40 @@
+# Motive für die freiwilligen Übungen aus den Bögen in blatt/details/ schneiden (22.12.2026, Vorschlag von Claude, nach Daniels Rückmeldung).
+#   python garten/bau/motive.py      -> teile/details/<motiv>.webp mit durchsichtigem Grund
+# Jedes Motiv ist einmalig: andere Haltung, schräg von oben gesehen. Kasten je Motiv in Fünfhundertsteln des Bogens (x0, y0, x1, y1).
+import cv2
+import numpy as np
+from grundlage import lab
+MOTIVE = {
+ "wagen": ("wagen", None), "muehle": ("muehle", None), "bank": ("bank", None), "glocke": ("glocke", None),
+ "igel-geht": ("igel", (44, 40, 228, 172)), "igel-apfel": ("igel", (44, 198, 236, 328)), "igel-familie": ("igel", (272, 198, 458, 328)),
+ "katze-schlaeft": ("katze", (32, 40, 228, 204)), "katze-liegt": ("katze", (264, 62, 476, 200)), "katze-laeuft": ("katze", (24, 254, 246, 456)), "katze-putzt": ("katze", (288, 258, 474, 464)),
+ "murmel-liegt": ("murmel", (8, 70, 252, 176)), "murmel-paar": ("murmel", (12, 246, 254, 462)), "murmel-blume": ("murmel", (286, 248, 490, 462)),
+ "hoernchen-rennt": ("hoernchen", (36, 30, 284, 206)), "hoernchen-nuss": ("hoernchen", (298, 28, 482, 214)), "hoernchen-sitzt": ("hoernchen", (24, 274, 230, 462)), "hoernchen-graebt": ("hoernchen", (264, 274, 478, 466)),
+ "rabe-pickt": ("vogel", (8, 104, 250, 234)), "rabe-fliegt": ("vogel", (254, 26, 484, 232)), "eule-schlaeft": ("vogel", (62, 262, 192, 454)), "eule-fliegt": ("vogel", (234, 248, 484, 454)),
+ "falter-drei": ("lavendel", (38, 42, 244, 246)), "falter": ("lavendel", (142, 42, 244, 146)), "eidechse": ("lavendel", (278, 80, 460, 262)), "lavendelkorb": ("lavendel", (28, 266, 240, 464)), "kupferkanne": ("lavendel", (258, 312, 474, 462)),
+ "steine-hoch": ("stein", (50, 50, 212, 242)), "steine-flach": ("stein", (256, 106, 446, 238)), "wasseramsel": ("stein", (62, 284, 232, 456)), "schuh": ("stein", (256, 256, 444, 456)),
+ "kuerbisse": ("wein", (40, 34, 250, 200)), "weinkrug": ("wein", (296, 38, 456, 206)), "zuber": ("wein", (48, 216, 234, 368)), "apfelkorb": ("wein", (270, 316, 464, 470)),
+ "traenke": ("hof", (40, 46, 234, 248)), "buch": ("hof", (250, 100, 472, 250)), "steinhase": ("hof", (46, 262, 208, 464)), "urne": ("hof", (266, 264, 458, 466)),
+ "giesskanne": ("terrasse", (36, 54, 236, 234)), "tomatenkorb": ("terrasse", (272, 46, 460, 232)), "kerzenglaeser": ("terrasse", (54, 274, 234, 454)), "windrad-weiss": ("terrasse", (288, 252, 446, 464)),
+ "spatz-pickt": ("vorrat", (40, 98, 232, 220)), "toepfe": ("vorrat", (268, 60, 462, 238)), "eimer": ("vorrat", (60, 250, 226, 450)), "spatz-schaut": ("vorrat", (296, 300, 462, 452))}
+GEFUELLT = {"kerzenglaeser", "zuber"}                   # Glas lässt den Grund durchscheinen: ganze Fläche behalten
+
+def schneiden(bogen, kasten, gefuellt=False):
+    """Ding vom einfarbigen Grund lösen. Der Schatten auf dem Blatt hat denselben Farbton wie der Grund und fällt mit weg."""
+    b = cv2.imread(f"garten/bau/blatt/details/{bogen}.webp"); s = b.shape[0] / 500; k = [0, 0, 500, 500] if kasten is None else kasten; x0, y0, x1, y1 = (int(max(0, min(500, q)) * s) for q in k); q = b[y0:y1, x0:x1]; a = lab(q)
+    r = lab(np.concatenate([b[:20].reshape(1, -1, 3), b[-20:].reshape(1, -1, 3)], 1))[0]; f = np.median(r, 0); n = np.hypot(f[1], f[2]); e = f[1:] / n; laengs = a[..., 1] * e[0] + a[..., 2] * e[1]; quer = np.abs(a[..., 1] * e[1] - a[..., 2] * e[0])
+    grund = (laengs > n * .5) & (quer < 7 + .16 * laengs) & (a[..., 0] > f[0] - 34); ding = cv2.morphologyEx((~grund).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    m = np.full(ding.shape, cv2.GC_PR_BGD, np.uint8); m[ding > 0] = cv2.GC_PR_FGD; m[cv2.erode(ding, np.ones((9, 9), np.uint8)) > 0] = cv2.GC_FGD; m[cv2.dilate(ding, np.ones((9, 9), np.uint8)) == 0] = cv2.GC_BGD; cv2.setRNGSeed(1)
+    cv2.grabCut(q, m, None, np.zeros((1, 65)), np.zeros((1, 65)), 4, cv2.GC_INIT_WITH_MASK); d = np.isin(m, (1, 3)).astype(np.uint8); z, l, st, _ = cv2.connectedComponentsWithStats(d); d = np.isin(l, [i for i in range(1, z) if st[i, 4] > 500]).astype(np.uint8)
+    if gefuellt: c, _ = cv2.findContours(cv2.morphologyEx(d, cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8)), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); cv2.drawContours(d, c, -1, 1, -1)
+    innen = cv2.erode(d, np.ones((7, 7), np.uint8)); _, nr = cv2.distanceTransformWithLabels(1 - innen, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); ys, xs = np.where(innen > 0); t = np.zeros((nr.max() + 1, 2), int); t[nr[ys, xs]] = np.stack([ys, xs], 1); p = t[nr]   # Rand ohne Stich vom Blatt
+    rand = (innen == 0)[..., None]; farbe = np.where(rand, q[p[..., 0], p[..., 1]], q); 
+    hell = cv2.GaussianBlur(a[..., 0], (0, 0), 3); sch = np.clip((f[0] - 5 - hell) / f[0] * 2.2, 0, .5) * (cv2.dilate(d, np.ones((7, 7), np.uint8)) == 0) * ((laengs > n * .4) & (quer < 12 + .2 * laengs)); u = (sch > .05).astype(np.uint8); z, l, st, _ = cv2.connectedComponentsWithStats(cv2.dilate(u, np.ones((13, 13), np.uint8)))
+    nah = np.unique(l[cv2.dilate(d, np.ones((25, 25), np.uint8)) > 0]); sch = (sch * np.isin(l, [i for i in nah if i and st[i, 4] > 900])).astype(np.float32); sch = np.maximum(sch, cv2.GaussianBlur(sch, (0, 0), 9)); sch[d > 0] = np.maximum(sch, cv2.dilate(sch, np.ones((21, 21), np.uint8)))[d > 0]     # gemalter Schatten vom Blatt, unter dem Ding weitergeführt
+    ys, xs = np.where((d > 0) | (sch > .05)); w = np.s_[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    return np.dstack([farbe, cv2.GaussianBlur(d.astype(np.float32), (0, 0), 1.2) * 255])[w].astype(np.uint8), (np.clip(sch, 0, 1) * 255)[w].astype(np.uint8)
+
+if __name__ == "__main__":
+    import os
+    for n, (bogen, k) in MOTIVE.items():
+        if os.path.exists(f"garten/bau/blatt/details/{bogen}.webp"): t, s = schneiden(bogen, k, n in GEFUELLT); cv2.imwrite(f"garten/bau/teile/details/{n}.webp", t, [cv2.IMWRITE_WEBP_QUALITY, 92]); cv2.imwrite(f"garten/bau/teile/details/{n}-schatten.webp", s, [cv2.IMWRITE_WEBP_QUALITY, 85])
