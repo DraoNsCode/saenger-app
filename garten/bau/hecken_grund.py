@@ -112,6 +112,32 @@ def voll_malen(i):
     m, h = tor_form(); i = schatten(i, rund(560, 325, 120, 26, 6), .7, 9); i = laub(i, m, h, 34, 1 / 34, (6, 11)); i = bluete(i, m, WEISS, 46, 44, (8, 12))
     return i
 
+def aeste(i, form, fuss, zahl, seed, dick=6, oben=None):
+    """Kahle Hecke: verzweigte Äste, die genau die Form füllen, dazu ein lockerer Rand aus Zweigen und wenige Knospen."""
+    m, hell = form; r = np.random.default_rng(seed); innen = cv2.distanceTransform(m, cv2.DIST_L2, 5); ys, xs = np.where((innen > 1) & (innen < 9)); f0, f1 = np.array((48, 70, 96)), np.array((92, 124, 156))
+    def zweig(p, q, d0, d1):
+        k = np.linspace(0, 1, 14)[:, None]; mi = (p + q) / 2 + r.normal(0, np.hypot(*(q - p)) * .07, 2); w = (1 - k) ** 2 * p + 2 * k * (1 - k) * mi + k ** 2 * q
+        for a in range(13):
+            u, v = w[a], w[a + 1]; y, x = int(np.clip(u[1], 0, H - 1)), int(np.clip(u[0], 0, B - 1)); c = f0 + (f1 - f0) * np.clip(hell[y, x] + .1 + r.normal() * .05, 0, 1)
+            cv2.line(i, tuple(int(z) for z in u), tuple(int(z) for z in v), c.tolist(), max(2, round(d0 + (d1 - d0) * a / 13)), cv2.LINE_AA)
+        return w
+    enden = r.integers(0, len(ys), zahl)
+    for n in enden[np.argsort(-ys[enden])][::-1]:
+        q = np.array([xs[n], ys[n]], float); p = np.array(fuss(q, r), float); w = zweig(p, q, dick, 2)
+        for _ in range(2):                                                                         # Seitenzweige bis an den Rand der Form
+            a = w[r.integers(4, 11)]; k = r.integers(0, len(ys), 40); nah = k[np.argmin(np.hypot(xs[k] - a[0], ys[k] - a[1]) + r.uniform(0, 20, 40))]; zweig(a, np.array([xs[nah], ys[nah]], float), 3, 2)
+    for n in r.integers(0, len(ys), zahl // 2): cv2.ellipse(i, (int(xs[n]), int(ys[n])), (6, 4), r.uniform(0, 180), 0, 360, (84, 150, 132), -1, cv2.LINE_AA)
+    return i
+
+def leer_malen(i):
+    """Der Anfang: dieselben Formen als kahle Äste."""
+    for (x, y), a, b in ((KUGEL, 130, 50), (KEGEL, 116, 44), (SPIRALE, 100, 38)): i = schatten(i, rund(x + 54, y + 14, a, b, 5), .8, 10)
+    x, y = KUGEL; i = aeste(i, kugel_form(), lambda q, r: (x + r.normal() * 12, y + 4), 90, 51, 8)
+    x1, y1 = KEGEL; cv2.line(i, (x1, y1 + 30), (x1 + 4, y1 - 330), (56, 80, 108), 12, cv2.LINE_AA); i = aeste(i, kegel_form(), lambda q, r: (x1 + r.normal() * 4, min(y1 + 30, q[1] + 40 + abs(q[0] - x1) * .8)), 100, 52, 6)
+    x2, y2 = SPIRALE; cv2.line(i, (x2, y2 + 26), (x2, y2 - 340), (56, 80, 108), 12, cv2.LINE_AA); i = aeste(i, spirale_form(), lambda q, r: (x2 + r.normal() * 4, min(y2 + 26, q[1] + 34 + abs(q[0] - x2) * .5)), 110, 53, 5)
+    return aeste(i, tor_form(), lambda q, r: ((436 if q[0] < 530 else 624) + r.normal() * 14, min(300, max(q[1] + 70, 170))), 90, 54, 6)
+
 if __name__ == "__main__":
     i = voll_malen(grund_malen(np.zeros((H, B, 3), np.uint8)))
     cv2.imwrite("garten/bau/vorgabe/hecken-grund.webp", i, [cv2.IMWRITE_WEBP_QUALITY, 93])
+    cv2.imwrite("garten/bau/vorgabe/hecken-grund-leer.webp", leer_malen(grund_malen(np.zeros((H, B, 3), np.uint8))), [cv2.IMWRITE_WEBP_QUALITY, 93])
