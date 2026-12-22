@@ -130,7 +130,7 @@ Vorher die Liste in Abschnitt 5 freigeben, samt den Farben oben. Nach jeder Grup
 
 **Fremder Blick auf alle zehn Bilder (22.12.2026, nach dem Nachbessern):** Teich 9, Rosen und Kapelle 8, Lavendel, Terrassen, Hecken, Weinberg und Abend 7, Kreuzgang 6, Steingarten 5. Genannt wurden: Tiere etwas zu scharf, zu grell und zu groß, Blumen im Steingarten ohne Erde auf dem Fels, flache Durchgänge in Weinberg und Kreuzgang. Danach behoben: Eichhörnchen und Eidechse kleiner, Katzen gedämpfter, alle kleinen Dinge etwas weicher, Erde zwischen den Blumen, gemalte Durchgänge, Mühle am Wasser. Eine neue Note gibt es dafür nicht. Offen gelassen: Laternen und Lauben im Abendgarten sind fast von vorn zu sehen, Olivenbaum neben der Topföffnung im Lavendelgarten, Rotkehlchen im Rosengarten recht groß (Daniel: „eigentlich passen die Vögel“).
 
-**Daniels zweite Rückmeldung (22.12.2026):** „Insgesamt besser“, aber Glaskugel, die beiden runden Hütten und das Mühlhaus passten nicht. Folgerung: Bauten als Ganzes malen lassen statt zeichnen, Größenverhältnisse in der Eingabe nennen, einzeln stehende Dinge an ein Beet rücken.
+**Daniels zweite Rückmeldung (22.12.2026):** „Insgesamt besser“, aber Glaskugel, die beiden runden Hütten und das Mühlhaus passten nicht. Folgerung: Bauten als Ganzes malen lassen statt zeichnen, Größenverhältnisse in der Eingabe nennen, einzeln stehende Dinge an ein Beet rücken. **Dritte Rückmeldung:** Kugel ersetzen, Hütten größer und angeschnitten, Tür des Mühlhauses so groß wie der Stiefel. Folgerung: vor dem Einsetzen neben Torbogen (300 Punkte hoch) und Laterne (190) halten, denn daran misst man Gebäude.
 
 **Noch nicht erprobt:** große Felder, ein iPhone.
 
@@ -299,11 +299,11 @@ Drei Rosenbeete um einen Brunnen. Boden: altrosa Kies (`#dfaa9c`). Form B.
 | Station | Was | Nach der Pflicht | Freiwillige Übungen |
 |---|---|---|---|
 | Gerade oder punktiert? | Rote Rosen | Das Beet ist dicht voll roter Rosen. | Mit Haltebogen: Rotkehlchen |
-| Punktiert klopfen | Gelbe Rosen | Das Beet ist dicht voll gelber Rosen. | Ohne hörbaren Schlag: Glaskugel |
+| Punktiert klopfen | Gelbe Rosen | Das Beet ist dicht voll gelber Rosen. | Ohne hörbaren Schlag: Schildkröte mit Rosenblatt |
 | Halten oder binden? | Rosa Rosen | Das Beet ist dicht voll rosa Rosen. | Wie viele Töne auf dieser Silbe?: Rotkehlchen |
 | Alles gemischt | Brunnen in der Mitte | vorher: Der Brunnen ist trocken. Danach: Das Becken ist voll, das Wasser sprudelt. | – |
 
-**Kleine Bilder:** Rotkehlchen und Glaskugel, im Wechsel.
+**Kleine Bilder:** Rotkehlchen und Schildkröte mit Rosenblatt, im Wechsel.
 
 **Alles im Bereich geschafft:** Ein Rosenbogen.
 
@@ -357,7 +357,7 @@ Vier große Felsgruppen mit Bergblumen. Boden: heller Kalkstein (`#b7bcbb`). For
 
 **Kleine Bilder (gemalt):** Murmeltier in der Sonne, Hohes Steintürmchen, Murmeltier mit Blume, Wasseramsel, Wanderschuh mit Blumen, Flache Steine.
 
-**Alles im Bereich geschafft:** Eine kleine Mühle mit Wasserrad.
+**Alles im Bereich geschafft:** Ein großes Wasserrad am Bach.
 
 ### 12. Kreuzgang (Thema „Dreiklang, Dur und Moll“)
 

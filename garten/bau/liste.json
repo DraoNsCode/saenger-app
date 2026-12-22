@@ -396,7 +396,7 @@
      "bild": "klein-rotkehlchen"
     },
     {
-     "name": "Glaskugel",
+     "name": "Schildkröte mit Rosenblatt",
      "bild": "klein-glaskugel"
     }
    ]
@@ -538,7 +538,7 @@
     "vorher": "Trockene Felsstufen.",
     "nachher": "Ein Wasserfall fließt in ein blaues Becken."
    },
-   "gross": "Eine kleine Mühle mit Wasserrad",
+   "gross": "Ein großes Wasserrad am Bach",
    "klein": [
     {
      "name": "Murmeltier",

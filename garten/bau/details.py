@@ -22,7 +22,7 @@ NEU = {
  "terrassen": {"klein2": ("giesskanne", 668, 1330, 100, 0, {}), "klein3": ("rabe-pickt", 190, 982, 120, 0, {}), "klein4": ("windrad-weiss", 856, 830, 92, 0, dict(mass=.9, satt=.9, hell=-4)), "klein5": ("rabe-fliegt", 938, 172, 112, 0, dict(fliegt=60)), "klein6": ("tomatenkorb", 634, 548, 96, 0, {})},
  "hecken": {"pavillon": ("pavillon", 50, 728, 485, 0, dict(wurf=(92, 664, 236, 100))), "klein1": ("steinhase", 130, 1590, 86, 0, dict(bunt=.3)), "klein2": ("hoernchen-rennt", 700, 1330, 124, 0, dict(bunt=.78, ton=(.98, 1, .93), mass=.84, satt=.9)), "klein3": ("urne", 836, 1164, 92, 0, {}), "klein4": ("hoernchen-nuss", 428, 1086, 88, 0, dict(bunt=.78, ton=(.98, 1, .93), mass=.84, satt=.9)), "klein6": ("hoernchen-graebt", 958, 720, 100, 0, dict(bunt=.78, ton=(.98, 1, .93), mass=.84, satt=.9))},
  "abend": {"laube": ("laube", 85, 656, 480, 0, dict(schein=3.2)), "klein1": ("eule-schlaeft", 276, 106, 54, 0, dict(ton=NACHT)), "klein2": ("kerzenglaeser", 326, 1604, 84, 0, dict(schein=1, bunt=.7, ton=(.72, .84, .92))), "klein3": ("eule-fliegt", 800, 420, 124, 0, dict(ton=NACHT, fliegt=70)), "klein4": ("gluehwuermchen", 420, 1010, 150, 0, {})},
- "rosen": {"klein2": ("schildkroete", 246, 846, 104, 0, {})}}
+ "rosen": {"klein2": ("schildkroete", 246, 846, 104, 0, dict(satt=.9))}}
 GROSS = {"lavendel": "bank", "stein": "muehle", "wein": "wagen", "kreuzgang": "glocke", "hecken": "pavillon", "abend": "laube"}
 S_KLEIN, S_GROSS = 256, 440                                                 # Seite der Ausschnitte im Garten
 

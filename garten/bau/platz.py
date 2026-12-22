@@ -1,6 +1,7 @@
 # Runder Platz im Heckengarten: größer und vom linken Rand angeschnitten, damit der große Pavillon mittig darauf steht (22.12.2026, nach Daniels Hinweis, Vorschlag von Claude).
 #   python garten/bau/platz.py vorlage    -> vorgabe/flick-hecken-platz.webp (Ausschnitt 480 auf 1024), danach übermalen lassen
 #   python garten/bau/platz.py einsetzen  -> blatt/details/flick-hecken-platz.webp ins Grundbild übernehmen
+#   python garten/bau/platz.py kante      -> gerade abgeschnittene Hecke darunter ausbessern (nur einmal)
 import sys
 import cv2
 import numpy as np
@@ -22,5 +23,10 @@ def einsetzen():
     i = cv2.imread(P).astype(np.float32); q = cv2.resize(cv2.imread("garten/bau/blatt/details/flick-hecken-platz.webp"), (S, S), interpolation=cv2.INTER_AREA).astype(np.float32); g = i.copy(); g[Y:Y + S, X:X + S] = q
     m = innen(NEU, 22); fern = np.zeros_like(m); fern[Y:Y + S, X:X + S] = 1; fern *= 1 - m; d = cv2.GaussianBlur((i - g) * fern[..., None], (0, 0), 24) / (cv2.GaussianBlur(fern, (0, 0), 24)[..., None] + 1e-2); g += d * .8
     m = cv2.GaussianBlur(m, (0, 0), 4); xx = np.arange(1024)[None]; m = (m * np.clip((332 - xx) / 26, 0, 1))[..., None]; cv2.imwrite(P, np.clip(i * (1 - m) + g * m, 0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 90])
+
+def kante():
+    """Die niedrige Hecke unter dem Platz war im leeren Zustand gerade abgeschnitten: ihren unteren Rand von links daneben fortsetzen."""
+    i = cv2.imread(P).astype(np.float32); y0, y1, x0, x1, dx = 776, 846, 158, 292, -112; v = i[y0:y1, x0 + dx:x1 + dx].copy(); m = np.zeros((y1 - y0, x1 - x0), np.float32); m[10:-14, 14:-14] = 1; m = cv2.GaussianBlur(m, (0, 0), 6)[..., None]
+    z = i[y0:y1, x0:x1]; i[y0:y1, x0:x1] = z * (1 - m) + v * m; cv2.imwrite(P, np.clip(i, 0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 90])
 
 if __name__ == "__main__": getattr(sys.modules[__name__], sys.argv[1])()
