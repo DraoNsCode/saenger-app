@@ -39,7 +39,7 @@ button:disabled { color: var(--tinte-2); opacity: .6; cursor: default; }
 <body>
 <main>
 <div class="leiste">
-  <p id="wo" aria-live="polite">Stand 22.12., 18:12 Uhr. Der Weg beginnt unten.</p>
+  <p id="wo" aria-live="polite">Stand 22.12., 18:22 Uhr. Der Weg beginnt unten.</p>
   <button id="pflicht" type="button"></button>
   <button id="frei" type="button"></button>
   <button id="alles" type="button">Alles geschafft</button>
@@ -116,7 +116,7 @@ button:disabled { color: var(--tinte-2); opacity: .6; cursor: default; }
     <img class="lage" data-art="freiwillig" src="../garten/bau/teile/stein/klein4.webp?v=c6c85750" alt="" loading="lazy" style="--x:854;--y:1041;--b:94;--h:95">
     <img class="lage" data-art="freiwillig" src="../garten/bau/teile/stein/klein5.webp?v=c62e9892" alt="" loading="lazy" style="--x:226;--y:926;--b:69;--h:72">
     <img class="lage" data-art="freiwillig" src="../garten/bau/teile/stein/klein6.webp?v=ca8db078" alt="" loading="lazy" style="--x:419;--y:502;--b:102;--h:72">
-    <img class="lage" data-art="alles" src="../garten/bau/teile/stein/muehle.webp?v=64e6a776" alt="" loading="lazy" style="--x:703;--y:383;--b:321;--h:322">
+    <img class="lage" data-art="alles" src="../garten/bau/teile/stein/bruecke.webp?v=fbe9ad00" alt="" loading="lazy" style="--x:693;--y:393;--b:331;--h:263">
   </section>
   <section class="bereich" data-name="Seerosenteich" aria-label="Seerosenteich" style="--ueber:130">
     <img class="grund vorn" src="../garten/bau/teile/teich/grund.webp?v=98f038c5" alt="" loading="lazy">
@@ -222,7 +222,7 @@ const unten = () => { const g = document.querySelector('.garten').getBoundingCli
 $('pflicht').onclick = () => { hin(pflicht[p++]); zeige(); };
 $('frei').onclick = () => { hin(frei[f++]); zeige(); };
 $('alles').onclick = () => { p = pflicht.length; f = frei.length; zeige(); };
-$('null').onclick = () => { p = f = 0; zeige(); $('wo').textContent = 'Stand 22.12., 18:12 Uhr. Der Weg beginnt unten.'; unten(); };
+$('null').onclick = () => { p = f = 0; zeige(); $('wo').textContent = 'Stand 22.12., 18:22 Uhr. Der Weg beginnt unten.'; unten(); };
 history.scrollRestoration = 'manual';
 if (location.hash === '#voll') { p = pflicht.length; f = frei.length; }     // Link, der gleich den fertigen Garten zeigt
 zeige(); unten(); addEventListener('load', unten, { once: true });

@@ -80,7 +80,7 @@ Vorschlag von Claude, 22.12.2026, überarbeitet nach der Auswertung in Abschnitt
 | 1. Malen | Die KI malt frei über die Unterlagen, je Bereich zwei bis drei Fassungen, alle gleichzeitig. | eine Fassung neben dem Maßstabsbild besteht und die Messung stimmt. |
 | 2. Ausbessern | Fehler in der Unterlage beheben, höchstens ein zweites Mal malen, danach die Farben zurückholen. | der Boden belebt und nichts fleckig ist. |
 | 3. Zustände | Nur leer und voll. Kleines und Kahles im vergrößerten Ausschnitt, Großes im ganzen Bild. | beides auch ohne Farbe klar zu unterscheiden ist. |
-| 4. Kleine Dinge und das große Stück | Jedes Ding einzeln als eigenes Motiv malen, schräg von oben, dann an seinen Platz setzen und im Ausschnitt leicht übermalen. | sich im Bereich nichts wiederholt und Räder, Dächer und Sitze von oben zu sehen sind. |
+| 4. Kleine Dinge und das große Stück | Zuerst überlegen, was an genau dieser Stelle Sinn ergibt: Wozu ist es da, woher kommt man, was ist ringsum? Das große Stück im Bild malen: Skizze in den Ausschnitt zeichnen, die KI malt den ganzen Ausschnitt neu (Stärke etwa 0,7), dann nur das Stück ausschneiden (`imbild.py`). Kleine Dinge einzeln als Motiv malen, einsetzen, im Ausschnitt leicht übermalen. | man ohne Erklärung versteht, warum das Stück dort steht, sich im Bereich nichts wiederholt und Räder, Dächer und Sitze von oben zu sehen sind. |
 | 5. Verbinden | Ebenen ausschneiden, Bereiche aneinandersetzen, glatte Flächen suchen. | keine Naht und keine verschwommene Fläche zu sehen ist, leer und voll. |
 | 6. Fremder Blick | Eine frische Sitzung sieht nur die Bilder und Daniels bisherige Kritikpunkte, einmal je Gruppe. | die groben Fehler behoben sind. |
 | 7. Daniel | Er scrollt durch den bisherigen Garten und sagt, was stört. | seine Punkte behoben sind. Was allgemein gilt, wird zur Regel. |
@@ -130,7 +130,7 @@ Vorher die Liste in Abschnitt 5 freigeben, samt den Farben oben. Nach jeder Grup
 
 **Fremder Blick auf alle zehn Bilder (22.12.2026, nach dem Nachbessern):** Teich 9, Rosen und Kapelle 8, Lavendel, Terrassen, Hecken, Weinberg und Abend 7, Kreuzgang 6, Steingarten 5. Genannt wurden: Tiere etwas zu scharf, zu grell und zu groß, Blumen im Steingarten ohne Erde auf dem Fels, flache Durchgänge in Weinberg und Kreuzgang. Danach behoben: Eichhörnchen und Eidechse kleiner, Katzen gedämpfter, alle kleinen Dinge etwas weicher, Erde zwischen den Blumen, gemalte Durchgänge, Mühle am Wasser. Eine neue Note gibt es dafür nicht. Offen gelassen: Laternen und Lauben im Abendgarten sind fast von vorn zu sehen, Olivenbaum neben der Topföffnung im Lavendelgarten, Rotkehlchen im Rosengarten recht groß (Daniel: „eigentlich passen die Vögel“).
 
-**Daniels zweite Rückmeldung (22.12.2026):** „Insgesamt besser“, aber Glaskugel, die beiden runden Hütten und das Mühlhaus passten nicht. Folgerung: Bauten als Ganzes malen lassen statt zeichnen, Größenverhältnisse in der Eingabe nennen, einzeln stehende Dinge an ein Beet rücken. **Dritte Rückmeldung:** Kugel ersetzen, Hütten größer und angeschnitten, Tür des Mühlhauses so groß wie der Stiefel. Folgerung: vor dem Einsetzen neben Torbogen (300 Punkte hoch) und Laterne (190) halten, denn daran misst man Gebäude.
+**Daniels zweite Rückmeldung (22.12.2026):** „Insgesamt besser“, aber Glaskugel, die beiden runden Hütten und das Mühlhaus passten nicht. Folgerung: Bauten als Ganzes malen lassen statt zeichnen, Größenverhältnisse in der Eingabe nennen, einzeln stehende Dinge an ein Beet rücken. **Dritte Rückmeldung:** Kugel ersetzen, Hütten größer und angeschnitten, Tür des Mühlhauses so groß wie der Stiefel. Folgerung: vor dem Einsetzen neben Torbogen (300 Punkte hoch) und Laterne (190) halten, denn daran misst man Gebäude. **Vierte Rückmeldung:** Das Wasserrad ergab keinen Sinn, es drehte sich im Stein. Folgerung: Schritt 4 oben ist geändert, erst der Sinn, dann das Malen im Bild. Das Rad war einzeln gemalt und eingesetzt, dabei bleibt ein falscher Aufbau auch nach dem Übermalen falsch.
 
 **Noch nicht erprobt:** große Felder, ein iPhone.
 
@@ -357,7 +357,7 @@ Vier große Felsgruppen mit Bergblumen. Boden: heller Kalkstein (`#b7bcbb`). For
 
 **Kleine Bilder (gemalt):** Murmeltier in der Sonne, Hohes Steintürmchen, Murmeltier mit Blume, Wasseramsel, Wanderschuh mit Blumen, Flache Steine.
 
-**Alles im Bereich geschafft:** Ein großes Wasserrad am Bach.
+**Alles im Bereich geschafft:** Eine Holzbrücke über den Bach.
 
 ### 12. Kreuzgang (Thema „Dreiklang, Dur und Moll“)
 

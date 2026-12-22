@@ -2,7 +2,7 @@
 # die großen Abschlussstücke sind schräg von oben gesehen wie der Garten. Beete und Grund bleiben, wie sie sind.
 #   python garten/bau/details.py vorlagen   -> vorgabe/details-*.webp (kleine Dinge zu viert auf einem Bogen, große einzeln)
 #   python garten/bau/details.py ebenen     -> teile/<bereich>/ aus den Übermalungen in blatt/details/fertig-*.webp
-# Nach jedem <bereich>_zustand.py ebenen muss dieser Schritt noch einmal laufen, danach verbinden.py und lauf.py.
+# Nach jedem <bereich>_zustand.py ebenen muss dieser Schritt noch einmal laufen (im Steingarten danach imbild.py einsetzen bruecke), danach verbinden.py und lauf.py.
 import cv2, json, sys
 import numpy as np
 from grundlage import lab, bgr
@@ -13,8 +13,7 @@ NACHT = (.98, .80, .70)                                                     # Ab
 NEU = {
  "lavendel": {"klein1": ("eidechse", 716, 1586, 84, 0, dict(bunt=.72, mass=.86, satt=.8)), "klein2": ("kupferkanne", 900, 1782, 106, 1, {}), "klein3": ("falter-drei", 350, 470, 96, 0, dict(fliegt=46)), "klein4": ("falter", 682, 716, 46, 1, dict(fliegt=22)), "klein5": ("spatz-schaut", 862, 1500, 58, 0, {}), "klein6": ("lavendelkorb", 152, 1706, 112, 0, {}),
               "bank": ("bank", 158, 1124, 256, 0, {})},
- "stein": {"klein1": ("murmel-liegt", 662, 1354, 128, 0, dict(nach=(20, 24))), "klein2": ("steine-hoch", 172, 1560, 74, 0, {}), "klein3": ("murmel-blume", 296, 1612, 84, 0, {}), "klein4": ("wasseramsel", 902, 1128, 92, 1, {}), "klein5": ("schuh", 258, 992, 82, 0, dict(mass=.76)), "klein6": ("steine-flach", 466, 566, 96, 0, {}),
-           "muehle": ("muehle", 868, 704, 330, 0, {})},
+ "stein": {"klein1": ("murmel-liegt", 662, 1354, 128, 0, dict(nach=(20, 24))), "klein2": ("steine-hoch", 172, 1560, 74, 0, {}), "klein3": ("murmel-blume", 296, 1612, 84, 0, {}), "klein4": ("wasseramsel", 902, 1128, 92, 1, {}), "klein5": ("schuh", 258, 992, 82, 0, dict(mass=.76)), "klein6": ("steine-flach", 466, 566, 96, 0, {})},
  "wein": {"klein1": ("igel-geht", 330, 1786, 96, 0, {}), "klein2": ("kuerbisse", 128, 1520, 104, 0, dict(mass=1.2)), "klein3": ("igel-familie", 894, 1330, 108, 0, dict(mass=1.18)), "klein5": ("igel-apfel", 142, 800, 104, 0, {}), "klein6": ("zuber", 742, 462, 96, 0, {}),
           "klein7": ("weinkrug", 930, 1782, 78, 0, dict(hell=7)), "klein8": ("apfelkorb", 74, 1000, 102, 1, {}), "klein9": ("spatz-pickt", 716, 1128, 70, 0, dict(satt=.85)), "wagen": ("wagen", 852, 724, 330, 0, {})},
  "kreuzgang": {"klein1": ("katze-schlaeft", 226, 1580, 106, 0, dict(satt=.82, hell=-4)), "klein2": ("traenke", 338, 754, 118, 0, {}), "klein3": ("buch", 806, 474, 82, 0, {}), "klein4": ("toepfe", 716, 730, 108, 0, {}), "klein5": ("katze-putzt", 950, 1808, 84, 0, dict(nach=(-316, -140), satt=.82, hell=-4)), "klein6": ("eimer", 636, 1476, 84, 0, {}),
@@ -23,7 +22,7 @@ NEU = {
  "hecken": {"pavillon": ("pavillon", 50, 728, 485, 0, dict(wurf=(92, 664, 236, 100))), "klein1": ("steinhase", 130, 1590, 86, 0, dict(bunt=.3)), "klein2": ("hoernchen-rennt", 700, 1330, 124, 0, dict(bunt=.78, ton=(.98, 1, .93), mass=.84, satt=.9)), "klein3": ("urne", 836, 1164, 92, 0, {}), "klein4": ("hoernchen-nuss", 428, 1086, 88, 0, dict(bunt=.78, ton=(.98, 1, .93), mass=.84, satt=.9)), "klein6": ("hoernchen-graebt", 958, 720, 100, 0, dict(bunt=.78, ton=(.98, 1, .93), mass=.84, satt=.9))},
  "abend": {"laube": ("laube", 85, 656, 480, 0, dict(schein=3.2)), "klein1": ("eule-schlaeft", 276, 106, 54, 0, dict(ton=NACHT)), "klein2": ("kerzenglaeser", 326, 1604, 84, 0, dict(schein=1, bunt=.7, ton=(.72, .84, .92))), "klein3": ("eule-fliegt", 800, 420, 124, 0, dict(ton=NACHT, fliegt=70)), "klein4": ("gluehwuermchen", 420, 1010, 150, 0, {})},
  "rosen": {"klein2": ("schildkroete", 246, 846, 104, 0, dict(satt=.9))}}
-GROSS = {"lavendel": "bank", "stein": "muehle", "wein": "wagen", "kreuzgang": "glocke", "hecken": "pavillon", "abend": "laube"}
+GROSS = {"lavendel": "bank", "wein": "wagen", "kreuzgang": "glocke", "hecken": "pavillon", "abend": "laube"}
 S_KLEIN, S_GROSS = 256, 440                                                 # Seite der Ausschnitte im Garten
 
 def motiv(name, breite, sp):
