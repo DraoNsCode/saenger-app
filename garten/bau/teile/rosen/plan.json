@@ -9,6 +9,15 @@
    "art": "pflicht"
   },
   {
+   "name": "klein2",
+   "x": 136,
+   "y": 865,
+   "b": 64,
+   "h": 206,
+   "art": "freiwillig",
+   "ab": 2
+  },
+  {
    "name": "zwei",
    "x": 0,
    "y": 866,
@@ -49,15 +58,6 @@
    "h": 111,
    "art": "freiwillig",
    "ab": 3
-  },
-  {
-   "name": "klein2",
-   "x": 207,
-   "y": 759,
-   "b": 141,
-   "h": 181,
-   "art": "freiwillig",
-   "ab": 2
   },
   {
    "name": "bogen",

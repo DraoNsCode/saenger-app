@@ -130,6 +130,8 @@ Vorher die Liste in Abschnitt 5 freigeben, samt den Farben oben. Nach jeder Grup
 
 **Fremder Blick auf alle zehn Bilder (22.12.2026, nach dem Nachbessern):** Teich 9, Rosen und Kapelle 8, Lavendel, Terrassen, Hecken, Weinberg und Abend 7, Kreuzgang 6, Steingarten 5. Genannt wurden: Tiere etwas zu scharf, zu grell und zu groß, Blumen im Steingarten ohne Erde auf dem Fels, flache Durchgänge in Weinberg und Kreuzgang. Danach behoben: Eichhörnchen und Eidechse kleiner, Katzen gedämpfter, alle kleinen Dinge etwas weicher, Erde zwischen den Blumen, gemalte Durchgänge, Mühle am Wasser. Eine neue Note gibt es dafür nicht. Offen gelassen: Laternen und Lauben im Abendgarten sind fast von vorn zu sehen, Olivenbaum neben der Topföffnung im Lavendelgarten, Rotkehlchen im Rosengarten recht groß (Daniel: „eigentlich passen die Vögel“).
 
+**Daniels zweite Rückmeldung (22.12.2026):** „Insgesamt besser“, aber Glaskugel, die beiden runden Hütten und das Mühlhaus passten nicht. Folgerung: Bauten als Ganzes malen lassen statt zeichnen, Größenverhältnisse in der Eingabe nennen, einzeln stehende Dinge an ein Beet rücken.
+
 **Noch nicht erprobt:** große Felder, ein iPhone.
 
 ## 4. Drei Varianten für den Rosengarten

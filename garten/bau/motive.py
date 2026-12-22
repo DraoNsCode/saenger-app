@@ -37,8 +37,9 @@ def schneiden(bogen, kasten, gefuellt=False):
 
 def nachtlicht(t):
     """Laube bei Nacht: Das Dach liegt im Dunkeln, darunter leuchtet die Laterne warm auf Pfosten, Bank und Boden."""
-    f, l = t[..., :3].astype(np.float32), lab(t[..., :3]); h, b = l.shape[:2]; dach = cv2.GaussianBlur(((l[..., 2] < -4) & (np.arange(h)[:, None] < h * .52)).astype(np.float32), (0, 0), 1.5)[..., None]; yy, xx = np.mgrid[:h, :b]
-    nah = np.exp(-(((xx - b * .5) / (b * .42)) ** 2 + ((yy - h * .62) / (h * .36)) ** 2))[..., None]; warm = f * (np.array((.52, .55, .58)) + np.array((.34, .58, .74)) * nah) + np.array((18, 52, 80)) * nah ** 2; t[..., :3] = np.clip((f * .45 + np.array((52, 30, 34))) * np.array((.92, .98, 1.06)) * dach + warm * (1 - dach), 0, 255); return t
+    f = t[..., :3].astype(np.float32); ys, xs = np.where(t[..., 3] > 127); x0, y0, b, h = xs.min(), ys.min(), np.ptp(xs) + 1, np.ptp(ys) + 1; yy, xx = np.mgrid[:t.shape[0], :t.shape[1]]; u, v = (xx - x0) / b, (yy - y0) / h
+    dach = cv2.GaussianBlur(((v < .33) | (((u - .5) / .5) ** 2 + ((v - .33) / .222) ** 2 < 1)).astype(np.float32), (0, 0), 1.5)[..., None]; nah = np.exp(-(((u - .5) / .42) ** 2 + ((v - .66) / .34) ** 2))[..., None]
+    grau = f.mean(2, keepdims=True); kalt = (grau + (f - grau) * .7) * np.array((.68, .55, .56)) + np.array((14, 8, 4)); warm = f * (np.array((.50, .56, .60)) + np.array((.30, .56, .72)) * nah) + np.array((10, 40, 66)) * nah ** 2; t[..., :3] = np.clip(kalt * dach + warm * (1 - dach), 0, 255); return t
 
 def stab(t, s, lang=3.1):
     """Rosenkugel: matter und grauer als gemalt, der Stab wird dunkel und so lang, dass er bis in die Erde des Beets reicht."""

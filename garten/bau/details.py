@@ -14,7 +14,7 @@ NEU = {
  "lavendel": {"klein1": ("eidechse", 716, 1586, 84, 0, dict(bunt=.72, mass=.86, satt=.8)), "klein2": ("kupferkanne", 900, 1782, 106, 1, {}), "klein3": ("falter-drei", 350, 470, 96, 0, dict(fliegt=46)), "klein4": ("falter", 682, 716, 46, 1, dict(fliegt=22)), "klein5": ("spatz-schaut", 862, 1500, 58, 0, {}), "klein6": ("lavendelkorb", 152, 1706, 112, 0, {}),
               "bank": ("bank", 158, 1124, 256, 0, {})},
  "stein": {"klein1": ("murmel-liegt", 662, 1354, 128, 0, dict(nach=(20, 24))), "klein2": ("steine-hoch", 172, 1560, 74, 0, {}), "klein3": ("murmel-blume", 296, 1612, 84, 0, {}), "klein4": ("wasseramsel", 902, 1128, 92, 1, {}), "klein5": ("schuh", 258, 992, 82, 0, {}), "klein6": ("steine-flach", 466, 566, 96, 0, {}),
-           "muehle": ("muehle", 876, 678, 282, 0, {})},
+           "muehle": ("muehle", 876, 678, 282, 0, dict(schaum=(972, 668)))},
  "wein": {"klein1": ("igel-geht", 330, 1786, 96, 0, {}), "klein2": ("kuerbisse", 128, 1520, 104, 0, dict(mass=1.2)), "klein3": ("igel-familie", 894, 1330, 108, 0, dict(mass=1.18)), "klein5": ("igel-apfel", 142, 800, 104, 0, {}), "klein6": ("zuber", 742, 462, 96, 0, {}),
           "klein7": ("weinkrug", 930, 1782, 78, 0, dict(hell=7)), "klein8": ("apfelkorb", 74, 1000, 102, 1, {}), "klein9": ("spatz-pickt", 716, 1128, 70, 0, dict(satt=.85)), "wagen": ("wagen", 852, 724, 330, 0, {})},
  "kreuzgang": {"klein1": ("katze-schlaeft", 226, 1580, 106, 0, dict(satt=.82, hell=-4)), "klein2": ("traenke", 338, 754, 118, 0, {}), "klein3": ("buch", 806, 474, 82, 0, {}), "klein4": ("toepfe", 716, 730, 108, 0, {}), "klein5": ("katze-putzt", 950, 1808, 84, 0, dict(nach=(-316, -140), satt=.82, hell=-4)), "klein6": ("eimer", 636, 1476, 84, 0, {}),
@@ -76,7 +76,7 @@ def setzen(n):
 def ort(n, k, m):
     s = S_GROSS if k in GROSS.values() else S_KLEIN; ys, xs = np.where(m > .3); x, y = (xs.min() + xs.max()) // 2, (ys.min() + ys.max()) // 2; return int(min(max(0, x - s // 2), B - s)), int(min(max(0, y - s // 2), H - s)), s
 
-ROH = ("murmel-blume", "spatz-pickt", "windrad-weiss")                                                                   # hier hat die Übermalung etwas verdorben (dritter Kopf, Blatt davor, Stiel verschwindet)
+ROH = ("laube", "murmel-blume", "spatz-pickt", "windrad-weiss")                                                                   # hier hat die Übermalung etwas verdorben (dritter Kopf, Blatt davor, Stiel verschwindet)
 
 def freistellen(n, d, ding, beet):
     """Die Ebene eines Beets enthält auch Boden zwischen den Pflanzen. Wo dahinter ein Ding steht, wird dieser Boden durchsichtig und dafür ins Grundbild übernommen."""
@@ -96,7 +96,8 @@ def ebenen():
             if e[0] == "gluehwuermchen": f, al = gluehwuermchen(*e[1:4])
             else:
                 _, a, s = form(e); x, y, g = ort(n, k, a)
-                if k in GROSS.values(): q = cv2.imread(f"garten/bau/blatt/details/fertig-{k}.webp")
+                if e[0] in ROH and k in GROSS.values(): q = np.zeros((1024, 1024, 3), np.uint8)
+                elif k in GROSS.values(): q = cv2.imread(f"garten/bau/blatt/details/fertig-{k}.webp")
                 else: p = platz[(n, k)]; q = cv2.imread(f"garten/bau/blatt/details/fertig-{p // 4}.webp"); u, v = p % 2 * 512, p % 4 // 2 * 512; q = q[v:v + 512, u:u + 512]
                 q = cv2.resize(voll[y:y + g, x:x + g], q.shape[1::-1], interpolation=cv2.INTER_CUBIC) if e[0] in ROH else q; w = q.shape[0]; rein = cv2.resize(voll[y:y + g, x:x + g], (w, w), interpolation=cv2.INTER_CUBIC).astype(np.float32); vor = cv2.resize(a[y:y + g, x:x + g], (w, w)); fern = (cv2.dilate(vor, np.ones((31, 31), np.uint8)) < .5).astype(np.float32); b = w / 6
                 q = np.clip(q.astype(np.float32) + cv2.GaussianBlur((rein - q) * fern[..., None], (0, 0), b) / (cv2.GaussianBlur(fern, (0, 0), b)[..., None] + 1e-3), 0, 255)                  # Farbe ringsum wie im Garten
@@ -104,6 +105,10 @@ def ebenen():
                 f = np.zeros((H, B, 3), np.float32); t = np.zeros((H, B), np.float32); f[y:y + g, x:x + g] = cv2.resize(q, (g, g), interpolation=cv2.INTER_AREA); t[y:y + g, x:x + g] = cv2.resize(r, (g, g), interpolation=cv2.INTER_AREA)
                 licht = "schein" in e[5]; farbe = (110, 200, 250) if licht else dunkel(n); s = lichtschein(e) if licht else s; s = s * (1 - t); al = t + s
                 f = (f * t[..., None] + np.array(farbe, np.float32) * s[..., None]) / np.maximum(al, 1e-4)[..., None]
+            if e[0] != "gluehwuermchen" and "schaum" in e[5]:                                           # Schaum, wo das Rad ins Wasser taucht
+                u, v = e[5]["schaum"]; c = np.zeros((H, B), np.uint8); r = np.random.default_rng(4)
+                for i in range(15): cv2.ellipse(c, (int(u + r.uniform(-30, 30)), int(v + r.uniform(-5, 6))), (int(r.uniform(4, 10)), int(r.uniform(1, 3))), r.uniform(-14, 10), 0, 360, int(r.uniform(150, 235)), -1, cv2.LINE_AA)
+                c = cv2.GaussianBlur(c.astype(np.float32) / 255, (0, 0), .8); f = f * (1 - c[..., None]) + np.array((244, 238, 222), np.float32) * c[..., None]; al = np.maximum(al, c)
             o = e[5] if e[0] != "gluehwuermchen" else {}
             if o:                                                                                        # nach dem Malen: Größe um den Fußpunkt, Farbkraft, Helligkeit
                 g = o.get("mass", 1); M = np.float32([[g, 0, e[1] * (1 - g)], [0, g, e[2] * (1 - g)]]); v = cv2.warpAffine(np.dstack([f * al[..., None], al]), M, (B, H), flags=cv2.INTER_AREA if g < 1 else cv2.INTER_CUBIC) if g != 1 else None
