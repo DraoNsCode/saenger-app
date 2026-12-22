@@ -39,6 +39,8 @@ def vorlagen():
     cv2.imwrite("garten/bau/vorgabe/teich-z-dinge.webp", i, [cv2.IMWRITE_WEBP_QUALITY, 94])
     np.savez_compressed("garten/bau/vorgabe/teich-z-masken.npz", *[(m > .3) for m in masken])
 
+# Zwei Frösche saßen mit ihrem Blatt auf einem fremden Blatt (Daniel, 22.12.2026). Sie rücken auf freies Wasser: x, y
+VERSATZ = {1: (-556, -28), 5: (92, -350)}
 FROESCHE = {1: (510, 1330), 3: (190, 790), 5: (680, 960)}; AUS = 320        # Ausschnitte, vergrößert übermalt, sonst werden Frösche zu Vögeln
 
 def froesche():
@@ -90,6 +92,7 @@ def ebenen():
         if n in FROESCHE:                                              # knapp ausgeschnitten mit eigenem Schatten, passt so auf leeres und volles Wasser
             m = rand(masken[n], 5, 1.5); sch = cv2.GaussianBlur(np.roll(masken[n], (7, 5), (0, 1)), (0, 0), 6) * .38; al = m + (1 - m) * sch
             bild = (frosch[n] * m[..., None] + np.array([54, 40, 22]) * ((1 - m) * sch)[..., None]) / np.maximum(al, 1e-4)[..., None]; m = al
+            if n in VERSATZ: bild, m = (np.roll(q, VERSATZ[n][::-1], (0, 1)) for q in (bild, m))
         sichern(f"klein{n + 1}", bild, m, art="freiwillig", ab=ab)
     sichern("boot", dinge, rand(masken[-2], 45, 9), art="alles")
     json.dump(plan, open(f"{ziel}/plan.json", "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)

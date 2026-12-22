@@ -109,6 +109,64 @@ def stoecke():
     cv2.imwrite("garten/bau/vorgabe/rosen-z-stoecke.webp", i, [cv2.IMWRITE_WEBP_QUALITY, 94])
     for k, (x, y, s) in BEETE.items(): cv2.imwrite(f"garten/bau/vorgabe/rosen-z-{k}.webp", cv2.resize(i[y:y + s, x:x + s], (1024, 1024), interpolation=cv2.INTER_CUBIC), [cv2.IMWRITE_WEBP_QUALITY, 92])
 
+# Große und kleine Dinge, die ins ganze Bild gehören (22.12.2026). Daniel: Der Rosenbogen fügt sich schlecht ein, statt des Korbs die Glaskugel.
+# Beide werden grob in der Sicht des Bildes gezeichnet (Tiefe 0,62 und Höhe 0,78 der Breite, gemessen am Brunnen) und im ganzen Bild übermalt, wie die Enten im Teich.
+BOGEN = dict(mitte=478, fuss=378, innen=92, hoch=190, tief=92)
+KUGEL = (252, 806, 37)                                      # Mitte x, y, Halbmesser; der Stab reicht 40 Punkte darunter
+
+def bogenlinie(r, tief=0, n=60):
+    b = BOGEN; w = np.linspace(np.pi, 0, n); g = np.stack([b["mitte"] + r * np.cos(w), b["fuss"] - .78 * (b["hoch"] + r * np.sin(w)) - .62 * tief], 1)
+    return np.vstack([[[b["mitte"] - r, b["fuss"] - .62 * tief]], g, [[b["mitte"] + r, b["fuss"] - .62 * tief]]])
+
+def rosenlaub(i, m, punkte, seed):
+    """Laub und Rosen aus den gemalten Rosenbüschen des Bildes auf die Stellen setzen, unregelmäßig."""
+    voll = bild(); r = np.random.default_rng(seed)
+    quellen = [(700, 405, 26), (747, 407, 26), (776, 453, 25), (820, 404, 28), (855, 495, 27), (892, 441, 26), (745, 519, 22), (924, 519, 24), (696, 472, 24), (752, 728, 29), (822, 758, 27), (660, 830, 26), (715, 786, 28), (795, 838, 26)]
+    for x, y, g in punkte:                                                                                     # Blätter
+        for _ in range(int(g)):
+            p = np.array([x, y]) + r.normal(0, 13, 2); f = np.array([(52, 78, 62), (60, 96, 78), (70, 118, 98), (44, 62, 50)][r.integers(4)]) + r.normal(0, 5, 3)
+            e = (int(r.uniform(8, 14)), int(r.uniform(5, 8))); w = r.uniform(0, 180); cv2.ellipse(i, tuple(int(v) for v in p), e, w, 0, 360, f.tolist(), -1, cv2.LINE_AA); cv2.ellipse(m, tuple(int(v) for v in p), e, w, 0, 360, 1, -1)
+    for x, y, g in punkte:
+        if r.random() > .62: continue
+        qx, qy, h = quellen[r.integers(len(quellen))]; q = voll[qy - h:qy + h, qx - h:qx + h]; z = int(r.uniform(28, 44)); q = cv2.resize(q, (z, z), interpolation=cv2.INTER_AREA)
+        a = lab(q); k = ((a[..., 1] > 12)).astype(np.uint8); k = cv2.morphologyEx(k, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)).astype(np.float32)[..., None]
+        px, py = int(x + r.normal() * 7) - z // 2, int(y + r.normal() * 7) - z // 2
+        if px < 0 or py < 0: continue
+        o = np.s_[py:py + z, px:px + z]; i[o] = (i[o] * (1 - k) + q * k).astype(np.uint8); m[o] = np.maximum(m[o], k[..., 0].astype(np.uint8))
+
+def gross():
+    i = bild(); b = BOGEN; m = np.zeros((H, B), np.uint8); sch = np.zeros((H, B), np.uint8)
+    # Schatten auf dem Boden, Licht von links oben
+    for r_ in (b["innen"], b["innen"] + 20):
+        for tief in (0, b["tief"]):
+            q = bogenlinie(r_, tief); fuss = b["fuss"] - .62 * tief; h = fuss - q[:, 1]; s_ = np.stack([q[:, 0] + h * .62, fuss + h * .16], 1).astype(np.int32); cv2.polylines(sch, [s_], False, 1, 20)
+    i = weich(i, sch, (i * np.array([.74, .66, .62])).astype(np.uint8), 4)
+    def holz(q, dick, f, versatz=0):
+        cv2.polylines(i, [np.int32(q)], False, f, dick, cv2.LINE_AA); cv2.polylines(m, [np.int32(q)], False, 1, dick)
+    hinten, vorn = bogenlinie(b["innen"] + 8, b["tief"]), bogenlinie(b["innen"] + 8)
+    holz(hinten, 13, (104, 128, 142))
+    for k in range(8, len(vorn) - 8, 6): holz(np.array([vorn[k], hinten[k]]), 7, (122, 148, 162))                 # Querlatten oben
+    # Bewuchs: links dicht vom Boden bis über den Scheitel, rechts lückig
+    r = np.random.default_rng(12); punkte = []
+    for k in range(len(vorn)):
+        t = k / (len(vorn) - 1); dicht = .95 if t < .62 else .55
+        for tief in np.linspace(0, 1, 4):
+            if r.random() < dicht: p = vorn[k] * (1 - tief) + hinten[k] * tief + r.normal(0, 5, 2); punkte.append((p[0], p[1] - 4, 5))
+    for y in np.linspace(b["fuss"] - 4, b["fuss"] - 148, 9): punkte.append((b["mitte"] - b["innen"] - 14 + r.normal() * 6, y, 6))
+    for y in (b["fuss"] - 6, b["fuss"] - 26, b["fuss"] - 60, b["fuss"] - 118, b["fuss"] - 138): punkte.append((b["mitte"] + b["innen"] + 16 + r.normal() * 5, y, 4))
+    punkte = [punkte[k] for k in r.permutation(len(punkte))]; hinter = [p for p in punkte if r.random() < .75]; rosenlaub(i, m, hinter, 5)
+    holz(vorn, 15, (134, 160, 174)); holz(vorn - [3, 1], 6, (168, 190, 200))                                       # vorderer Bogen aus altem, hellem Holz
+    vor = [(vorn[k][0] + r.normal() * 7, vorn[k][1] + r.normal() * 7, 4) for k in (3, 9, 14, 21, 26, 33, 41, 52)] + [(b["mitte"] - b["innen"] - 8, b["fuss"] - y, 5) for y in (10, 52, 104)] + [(b["mitte"] + b["innen"] + 8, b["fuss"] - 14, 4)]
+    rosenlaub(i, m, vor, 8)
+    # Glaskugel auf einem Holzstab, von schräg oben
+    x, y, q = KUGEL; k = np.zeros((H, B), np.uint8); s = np.zeros((H, B), np.uint8); cv2.ellipse(s, (x + 44, y + 52), (38, 19), 8, 0, 360, 1, -1); cv2.line(s, (x + 2, y + 74), (x + 30, y + 58), 1, 7)
+    i = weich(i, s, (i * np.array([.62, .56, .54])).astype(np.uint8), 4)
+    cv2.line(i, (x, y + 20), (x, y + 76), (66, 96, 124), 11, cv2.LINE_AA); cv2.line(i, (x - 3, y + 20), (x - 3, y + 74), (92, 128, 156), 4, cv2.LINE_AA); cv2.line(k, (x, y + 20), (x, y + 76), 1, 11)
+    for d, f in ((q, (112, 92, 44)), (q - 4, (140, 116, 58))): cv2.circle(i, (x, y), d, f, -1, cv2.LINE_AA)
+    for (dx, dy), (a_, b_), w, f in (((-4, -10), (25, 17), -12, (172, 152, 92)), ((-9, -15), (14, 9), -20, (206, 192, 140)), ((10, 15), (20, 9), -14, (104, 128, 124)), ((13, 19), (11, 5), -16, (120, 140, 176))): cv2.ellipse(i, (x + dx, y + dy), (a_, b_), w, 0, 360, f, -1, cv2.LINE_AA)
+    cv2.ellipse(i, (x - 13, y - 18), (7, 4), -28, 0, 360, (238, 238, 226), -1, cv2.LINE_AA); cv2.circle(k, (x, y), q, 1, -1)
+    cv2.imwrite("garten/bau/vorgabe/rosen-z-gross.webp", i, [cv2.IMWRITE_WEBP_QUALITY, 94]); np.savez_compressed("garten/bau/vorgabe/rosen-z-gross-masken.npz", bogen=m > 0, kugel=k > 0)
+
 def licht(i):
     """Heller als beim Teich: Der Rosengarten kam dunkler und bräunlicher aus der KI als das Maßstabsbild. Für Grund und Ebenen gleich."""
     a = lab(np.clip(i, 0, 255)); l = a[..., 0] / 100; a[..., 0] = 100 * (l + .34 * l * (1 - l) * l ** .35 - .012); a[..., 1] = a[..., 1] * 1.24 + .4; a[..., 2] = a[..., 2] * 1.18 - 1
@@ -172,4 +230,5 @@ def bauen(namen):
 if __name__ == "__main__":
     if sys.argv[1] == "vorlagen": vorlagen()
     if sys.argv[1] == "stoecke": stoecke()
+    if sys.argv[1] == "gross": gross()
     if sys.argv[1] == "ebenen": ebenen()
