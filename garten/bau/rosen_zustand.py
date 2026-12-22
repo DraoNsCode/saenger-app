@@ -50,6 +50,7 @@ def vorlagen():
     kn = np.zeros((H, B), np.uint8); cv2.ellipse(kn, (455, 540), (14, 17), 0, 0, 360, 1, -1); i = weich(i, kn, voll, 1.5)
     for x, y in ((395, 560), (500, 566), (478, 585)): cv2.ellipse(i, (x, y), (8, 4), 30, 0, 360, (62, 104, 150), -1, cv2.LINE_AA)
     cv2.imwrite("garten/bau/vorgabe/rosen-z-leer.webp", i, [cv2.IMWRITE_WEBP_QUALITY, 94])
+    x, y, s = AUSSCHNITTE["ende"]; cv2.imwrite("garten/bau/vorgabe/rosen-z-trocken.webp", cv2.resize(i[y:y + s, x:x + s], (1024, 1024), interpolation=cv2.INTER_CUBIC), [cv2.IMWRITE_WEBP_QUALITY, 92])
     masken = {}
     for k, (x, y, seite) in AUSSCHNITTE.items():
         i = voll.copy()
