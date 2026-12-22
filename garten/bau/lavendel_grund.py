@@ -50,7 +50,7 @@ def buckel(seed):
 
 def huegel(x, y, a, b, h, seed, d=0):
     """Fläche des Kissens mit demselben unregelmäßigen Umriss wie die Blüten."""
-    f, g = buckel(seed); w = np.linspace(0, 6.28, 90); c, s = np.cos(w), np.sin(w); return vieleck((H, B), np.stack([x + a * c * f(w) + d * c, y + b * s * f(w) - h * np.clip(.62 - .5 * s, 0, 1) * g(c * .8, s * .8) + d * s], 1))
+    f, g = buckel(seed); w = np.linspace(0, 6.28, 90); c, s = np.cos(w), np.sin(w); return vieleck((H, B), np.stack([x + a * c * f(w) + d * c, y + b * s * f(w) - h * np.clip(.28 - .22 * s, 0, 1) * g(c * .8, s * .8) + d * s], 1))
 
 def kissen(x, y, a, b, h, zahl, seed):
     """Stellen in einem gewölbten Pflanzenkissen, von hinten nach vorn: Fuß, Spitze, Neigung, Licht."""
