@@ -8,7 +8,7 @@ import numpy as np
 import zustand as Z
 from PIL import Image
 O = dict(bereich="stein", ohne="muehle", x=424, y=230, s=600)
-STUECK = {"bruecke": dict(O, stelle=[(738, 480), (850, 462), (910, 402), (1024, 372), (1024, 690), (912, 690), (860, 672), (738, 662)]),
+STUECK = {"bruecke": dict(O, stelle=[(738, 424), (766, 398), (880, 368), (1024, 350), (1024, 690), (912, 690), (860, 672), (738, 662)]),
           "reh": dict(O, stelle=[(738, 400), (850, 396), (985, 440), (985, 640), (905, 690), (742, 662)]),
           "trog": dict(O, stelle=[(738, 396), (838, 392), (900, 470), (905, 680), (742, 662)])}
 
