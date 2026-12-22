@@ -17,18 +17,6 @@ DINGE = [([("ente", 790, 1050, 130, 0)], 1), ([("frosch", 596, 1540, 150, 0)], 2
          ([("ente", 12, 1352, 58, 1), ("ente", 84, 1368, 54, 1)], 5), ([("frosch", 792, 1148, 98, 0)], 6), ([("ente", 430, 1440, 118, 0)], 7)]
 BOOT = ("boot", 60, 735, 285)
 
-def legen(i, datei, x, fuss, breite, spiegeln=0):
-    t = cv2.imread(datei, cv2.IMREAD_UNCHANGED); t = t[:, ::-1] if spiegeln else t
-    h = round(t.shape[0] * breite / t.shape[1]); t = cv2.resize(t, (breite, h), interpolation=cv2.INTER_AREA).astype(np.float32)
-    y = fuss - h; x0, x1 = max(0, x), min(B, x + breite); t = t[:, x0 - x:x1 - x]; a = t[..., 3:] / 255
-    z = np.zeros((H, B), np.float32); z[y:fuss, x0:x1] = t[..., 3]                                         # weicher Schatten im Wasser
-    z = cv2.GaussianBlur(np.roll(z, (6, 5), (0, 1)), (0, 0), 5)[..., None] / 255 * .4
-    i[:] = (i * (1 - z) + np.array([58, 44, 26]) * z).astype(np.uint8)
-    t[..., :3] = t[..., :3] * .84 + cv2.GaussianBlur(i, (0, 0), 40)[y:fuss, x0:x1] * .16      # etwas Licht der Umgebung
-    i[y:fuss, x0:x1] = i[y:fuss, x0:x1] * (1 - a) + t[..., :3] * a
-    m = np.zeros((H, B), np.float32); m[y:fuss, x0:x1] = a[..., 0]
-    return m
-
 def vorlagen():
     voll = cv2.imread(VOLL); i = voll.copy()
     for k, f in ZONEN.items(): i = wasser(i, vieleck(i.shape, f), 10)
@@ -60,17 +48,6 @@ def froesche():
         a = cv2.cvtColor(cv2.resize(i[y:y + AUS, x:x + AUS], (1024, 1024), interpolation=cv2.INTER_CUBIC), cv2.COLOR_BGR2HSV).astype(np.float32)
         g = (a[..., 0] > 32) & (a[..., 0] < 75) & (a[..., 1] > 150); a[g, 1] *= .82; a[g, 2] *= .92
         cv2.imwrite(f"garten/bau/vorgabe/teich-frosch{n}.webp", cv2.cvtColor(a.astype(np.uint8), cv2.COLOR_HSV2BGR), [cv2.IMWRITE_WEBP_QUALITY, 92])
-
-def licht(i):
-    """Etwas heller und kräftiger, wie im Maßstabsbild. Für Grund und alle Ebenen gleich, damit nichts aufgesetzt wirkt."""
-    a = lab(np.clip(i, 0, 255)); a[..., 0] = a[..., 0] * 1.05 + .5; a[..., 1:] *= 1.16; return bgr(a).astype(np.float32)
-
-def angleichen(neu, voll, gueltig):
-    """Grobe Farbe des übermalten Bilds an das fertige angleichen, gemessen nur dort, wo beide dasselbe zeigen."""
-    g = gueltig.astype(np.float32); s = 70
-    n = cv2.GaussianBlur(g, (0, 0), s)[..., None] + 1e-4
-    d = cv2.GaussianBlur((voll.astype(np.float32) - neu.astype(np.float32)) * g[..., None], (0, 0), s) / n
-    return np.clip(neu.astype(np.float32) + d, 0, 255)
 
 def ebenen():
     voll = cv2.imread(VOLL); leer, dinge = cv2.imread("garten/bau/blatt/teich/leer.webp"), cv2.imread("garten/bau/blatt/teich/dinge.webp")

@@ -53,3 +53,27 @@ def einfuegen(i, quelle, von, nach, groesse=1.0, mindest=250):
     sch = cv2.GaussianBlur(np.roll(ganz, (10, 8), (0, 1)), (0, 0), 6)[..., None] * .35       # weicher Schatten im Wasser
     i = i * (1 - sch) + np.array([52, 38, 20]) * sch
     return (i * (1 - ganz[..., None]) + bild * ganz[..., None]).astype(np.uint8), ganz
+
+def legen(i, datei, x, fuss, breite, spiegeln=0, schatten=(58, 44, 26)):
+    H, B = i.shape[:2]
+    t = cv2.imread(datei, cv2.IMREAD_UNCHANGED); t = t[:, ::-1] if spiegeln else t
+    h = round(t.shape[0] * breite / t.shape[1]); t = cv2.resize(t, (breite, h), interpolation=cv2.INTER_AREA).astype(np.float32)
+    y = fuss - h; x0, x1 = max(0, x), min(B, x + breite); t = t[:, x0 - x:x1 - x]; a = t[..., 3:] / 255
+    z = np.zeros((H, B), np.float32); z[y:fuss, x0:x1] = t[..., 3]                                         # weicher Schatten auf dem Grund
+    z = cv2.GaussianBlur(np.roll(z, (6, 5), (0, 1)), (0, 0), 5)[..., None] / 255 * .4
+    i[:] = (i * (1 - z) + np.array(schatten) * z).astype(np.uint8)
+    t[..., :3] = t[..., :3] * .84 + cv2.GaussianBlur(i, (0, 0), 40)[y:fuss, x0:x1] * .16      # etwas Licht der Umgebung
+    i[y:fuss, x0:x1] = i[y:fuss, x0:x1] * (1 - a) + t[..., :3] * a
+    m = np.zeros((H, B), np.float32); m[y:fuss, x0:x1] = a[..., 0]
+    return m
+
+def licht(i):
+    """Etwas heller und kräftiger, wie im Maßstabsbild. Für Grund und alle Ebenen gleich, damit nichts aufgesetzt wirkt."""
+    a = lab(np.clip(i, 0, 255)); a[..., 0] = a[..., 0] * 1.05 + .5; a[..., 1:] *= 1.16; return bgr(a).astype(np.float32)
+
+def angleichen(neu, voll, gueltig):
+    """Grobe Farbe des übermalten Bilds an das fertige angleichen, gemessen nur dort, wo beide dasselbe zeigen."""
+    g = gueltig.astype(np.float32); s = 70
+    n = cv2.GaussianBlur(g, (0, 0), s)[..., None] + 1e-4
+    d = cv2.GaussianBlur((voll.astype(np.float32) - neu.astype(np.float32)) * g[..., None], (0, 0), s) / n
+    return np.clip(neu.astype(np.float32) + d, 0, 255)
