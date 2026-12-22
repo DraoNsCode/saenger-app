@@ -341,4 +341,5 @@ def korn(voll=True):
 
 MALEN = dict(obst=obst, hof=hof, gemuese=gemuese, kraeuter=kraeuter, korn=korn)
 if __name__ == "__main__":
-    for n in sys.argv[1:] or MALEN: cv2.imwrite(f"garten/bau/vorgabe/{n}-grund.webp", MALEN[n](True), [cv2.IMWRITE_WEBP_QUALITY, 93])
+    for n in sys.argv[1:] or MALEN:
+        for k, voll in (("", True), ("-leer", False)): cv2.imwrite(f"garten/bau/vorgabe/{n}-grund{k}.webp", MALEN[n](voll), [cv2.IMWRITE_WEBP_QUALITY, 93])
