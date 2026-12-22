@@ -19,7 +19,9 @@ def weg_maske(breit=BREIT, platz=True):
 
 def tupfen(i, maske, farben_, zahl, gross, seed):
     """Lockere Flecken aus wenigen Farben, damit die KI dort Pflanzen oder Steine malt statt einer leeren Fläche."""
-    r = np.random.default_rng(seed); ys, xs = np.where(maske > 0); k = r.integers(0, len(ys), zahl)
+    r = np.random.default_rng(seed); ys, xs = np.where(maske > 0)
+    if not len(ys): return i
+    k = r.integers(0, len(ys), zahl)
     o = np.sort(k)
     for n in o:
         c = farben_[r.integers(len(farben_))]; q = r.uniform(*gross)
