@@ -7,7 +7,7 @@ from rosen_grund import tupfen
 from rosen_grund2 import pflaster
 VOLL = "garten/bau/blatt/rosen/voll.webp"; B, H = 1024, 1856; ERDE = (52, 74, 104)
 ZONEN = {"eins": [(545, 1440), (600, 1350), (745, 1275), (930, 1270), (1024, 1330), (1024, 1770), (860, 1775), (740, 1745), (640, 1660), (610, 1590), (545, 1540)],
-         "zwei": [(0, 930), (90, 900), (280, 910), (385, 990), (405, 1130), (375, 1245), (290, 1285), (165, 1375), (185, 1470), (120, 1555), (0, 1575)],
+         "zwei": [(0, 930), (90, 900), (280, 910), (385, 990), (415, 1110), (470, 1165), (468, 1325), (385, 1355), (330, 1320), (290, 1290), (165, 1375), (185, 1470), (120, 1555), (0, 1575)],
          "drei": [(665, 330), (750, 308), (970, 318), (1005, 460), (975, 570), (925, 665), (905, 700), (912, 800), (1024, 815), (1024, 1150), (960, 1165), (800, 1125), (740, 1075), (690, 1045), (632, 985), (625, 900), (572, 830), (572, 740), (640, 660), (735, 640), (668, 560)]}
 BECKEN = ((452, 541), (102, 64))
 # Ausschnitt: x, y, Seite; darin eine Sache: Bild, x, Fuß, Breite, spiegeln
@@ -74,16 +74,39 @@ def vorlagen():
         cv2.imwrite(f"garten/bau/vorgabe/rosen-z-{k}.webp", cv2.resize(i[y:y + seite, x:x + seite], (1024, 1024), interpolation=cv2.INTER_CUBIC), [cv2.IMWRITE_WEBP_QUALITY, 92])
     np.savez_compressed("garten/bau/vorgabe/rosen-z-masken.npz", **masken)
 
-STOECKE = ((640, 1545, 75, 95, 4), (745, 1500, 95, 120, 5), (880, 1530, 100, 130, 5), (985, 1490, 80, 90, 4), (715, 1640, 85, 110, 5), (850, 1680, 95, 125, 5), (970, 1640, 90, 110, 4),
-           (70, 1130, 85, 110, 5), (190, 1150, 95, 125, 5), (320, 1130, 85, 100, 4), (125, 1240, 80, 105, 4), (265, 1235, 85, 110, 5), (60, 1470, 80, 100, 5), (140, 1450, 60, 60, 3), (965, 1130, 80, 95, 4))
+# Rosenstöcke im leeren Garten: x, Fuß, Höhe, Breite, Zahl der Stiele. Im ganzen Bild wischt die KI sie weg, deshalb vergrößerte Ausschnitte (0,4)
+STOECKE = ((655, 1530, 84, 96, 4), (765, 1490, 104, 122, 5), (890, 1515, 112, 130, 5), (985, 1580, 92, 96, 4), (735, 1625, 92, 112, 5), (865, 1665, 108, 128, 5),
+           (62, 1125, 88, 104, 5), (195, 1105, 100, 124, 5), (310, 1165, 88, 104, 4), (120, 1225, 88, 112, 5), (55, 1470, 84, 96, 4), (950, 1120, 84, 104, 4))
+BEETE = {"beet1": (512, 1330, 512), "beet2": (0, 940, 400), "beet2b": (0, 1300, 320), "beet3": (704, 900, 320)}
+
+def erdgrund():
+    """Fertiges Bild mit der nackten Erde aus blatt/rosen/leer-erde.webp in den Beeten."""
+    voll = bild(); leer = cv2.imread("garten/bau/blatt/rosen/leer-erde.webp"); m = np.maximum.reduce([vieleck(voll.shape, f) for f in ZONEN.values()])
+    leer = angleichen(leer, voll, cv2.dilate(m, np.ones((61, 61), np.uint8)) < 1)
+    return weich(voll, m, leer, 6)
+
+def strauch(i, x, y, hoch, breit, zahl, seed):
+    """Zurückgeschnittene Rose: dünne, gebogene Stiele mit Seitentrieben, unten dunkel, oben rötlich, kleine Austriebe."""
+    r = np.random.default_rng(seed); s = np.zeros((H, B), np.uint8); cv2.ellipse(s, (x + 20, y + 5), (int(breit * .46), 11), 8, 0, 360, 1, -1); i = weich(i, s, (i * .66).astype(np.uint8), 5)
+    def zweig(p, q, d0, d1, aus):
+        m = (p + q) / 2 + r.normal(0, 7, 2); w = np.linspace(0, 1, 16)[:, None]; k = (1 - w) ** 2 * p + 2 * w * (1 - w) * m + w ** 2 * q
+        for n in range(15):
+            t = n / 15; f = np.array((38, 58, 82)) * (1 - t) + np.array((62, 82, 128)) * t
+            cv2.line(i, tuple(int(v) for v in k[n]), tuple(int(v) for v in k[n + 1]), f.tolist(), max(2, round(d0 + (d1 - d0) * t)), cv2.LINE_AA)
+        for n in r.choice(np.arange(5, 16), aus, replace=False):
+            o = k[n] + r.normal(0, 3, 2); cv2.ellipse(i, tuple(int(v) for v in o), (7, 4), r.uniform(0, 180), 0, 360, (72, 142, 128) if r.random() < .75 else (74, 92, 164), -1, cv2.LINE_AA)
+        return k
+    for n in range(zahl):
+        t = (n + r.uniform(.25, .75)) / zahl - .5
+        k = zweig(np.array([x + t * breit * .22, y + r.normal() * 3]), np.array([x + t * breit * 1.05, y - hoch * r.uniform(.62, 1) * (1 - abs(t) * .4)]), 7, 3, 4)
+        if r.random() < .75: o = k[r.integers(6, 10)]; zweig(o, o + [np.sign(t + .01) * hoch * r.uniform(.2, .34), -hoch * r.uniform(.2, .34)], 4, 2, 2)
+    return i
 
 def stoecke():
-    """Zweiter Schritt für den leeren Garten: zurückgeschnittene Rosenstöcke in die Erde setzen, danach leicht übermalen (0,42)."""
-    i = cv2.imread("garten/bau/blatt/rosen/leer-erde.webp")
-    for n, (x, y, h, b, z) in enumerate(STOECKE):
-        s = np.zeros((H, B), np.uint8); cv2.ellipse(s, (x + 14, y + 4), (int(b * .5), 13), 0, 0, 360, 1, -1); i = weich(i, s, (i * .72).astype(np.uint8), 5)
-        cv2.ellipse(i, (x, y + 2), (int(b * .36), 10), 0, 0, 360, (66, 92, 126), -1, cv2.LINE_AA); stiele(i, x, y, h, b, z, n + 70, 11)
+    i = erdgrund()
+    for n, s in enumerate(STOECKE): i = strauch(i, *s, n + 90)
     cv2.imwrite("garten/bau/vorgabe/rosen-z-stoecke.webp", i, [cv2.IMWRITE_WEBP_QUALITY, 94])
+    for k, (x, y, s) in BEETE.items(): cv2.imwrite(f"garten/bau/vorgabe/rosen-z-{k}.webp", cv2.resize(i[y:y + s, x:x + s], (1024, 1024), interpolation=cv2.INTER_CUBIC), [cv2.IMWRITE_WEBP_QUALITY, 92])
 
 if __name__ == "__main__":
     if sys.argv[1] == "vorlagen": vorlagen()
