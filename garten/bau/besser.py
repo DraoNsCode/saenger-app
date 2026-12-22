@@ -148,18 +148,21 @@ def felsquelle(k):
     for x, y, a, b, c in ((246, 146, 12, 6, (92, 140, 104)), (366, 142, 15, 7, (84, 132, 96)), (222, 236, 13, 8, (84, 136, 100)), (394, 300, 11, 8, (92, 144, 108)), (208, 348, 14, 7, (80, 130, 94)), (322, 330, 9, 5, (88, 140, 100))): k.ov(x, y, a, b, c); k.ov(x - 3, y - 2, a * .5, b * .5, A(*c) * 1.24)
 
 def quellwasser(k):
-    """Das Wasser kommt aus der Spalte, springt über die Felsstufen und fällt ins Becken."""
-    r = np.random.default_rng(3); HELLB, BL, TI, WE = (232, 214, 186), (206, 172, 124), (160, 118, 66), (250, 248, 242)
-    k.ov(308, 416, 132, 48, TI); k.ov(304, 412, 120, 42, (184, 142, 82))
-    for q in (118, 92, 66, 44): k.ov(306, 406 + (118 - q) * -.12, q, q * .34, (214, 184, 136), 3)
-    laeufe = [([(280, 166), (318, 160), (324, 200), (276, 212)], 0), ([(262, 204), (312, 210), (316, 262), (258, 268)], 1), ([(254, 262), (316, 254), (362, 262), (366, 286), (300, 292)], 0), ([(300, 284), (368, 280), (374, 334), (304, 336)], 1), ([(240, 262), (276, 268), (276, 312), (236, 312)], 1), ([(228, 308), (300, 310), (304, 330), (226, 336)], 0), ([(296, 330), (378, 332), (384, 392), (290, 396)], 1), ([(222, 332), (296, 334), (296, 394), (218, 392)], 1)]
+    """Das Wasser kommt aus der dunklen Spalte, läuft über den mittleren Felsen, fällt zwischen den beiden unteren ins Becken. Maße an der gemalten Quelle abgelesen."""
+    r = np.random.default_rng(3); HELLB, BL, TI, WE = (232, 214, 186), (206, 172, 124), (160, 118, 66), (250, 248, 242); vorher = k.i.copy()
+    k.ov(301, 411, 142, 38, (150, 122, 82)); k.ov(300, 408, 132, 33, (174, 146, 100))
+    for q in (122, 96, 70, 46): k.ov(312, 402 + (122 - q) * -.1, q, q * .26, (206, 184, 146), 3)
+    laeufe = [([(296, 196), (318, 194), (326, 252), (288, 252)], 1), ([(288, 250), (327, 250), (348, 276), (342, 312), (304, 308), (294, 280)], 0), ([(304, 304), (342, 308), (334, 376), (302, 376)], 1)]
     for p, fall in laeufe:
         k.fl(p, BL if fall else (216, 190, 150)); x0, x1 = min(q[0] for q in p), max(q[0] for q in p); y0, y1 = min(q[1] for q in p), max(q[1] for q in p)
-        for x in np.arange(x0 + 3, x1 - 2, 4.6):
-            if fall: x += r.normal() * 1.5; k.li((x, y0 + r.uniform(4, 10)), (x + (x - 304) * .05, y1 - r.uniform(0, 12)), (WE, HELLB, HELLB, BL)[r.integers(4)], r.uniform(1.6, 4))
-        if not fall: [k.ov(r.uniform(x0 + 8, x1 - 8), r.uniform(y0 + 4, y1 - 3), r.uniform(8, 18), 2.4, (WE, HELLB)[r.integers(2)]) for _ in range(9)]
-    for y, x0, x1, n in ((262, 254, 318, 16), (310, 232, 280, 14), (334, 300, 376, 20), (396, 214, 388, 64)): [k.ov(r.uniform(x0, x1), y + r.normal() * 4, r.uniform(4, 11), r.uniform(3, 6), WE if r.random() < .7 else HELLB) for _ in range(n)]
-    for _ in range(26): w = r.uniform(0, 6.28); q = r.uniform(.5, .92); k.ov(306 + np.cos(w) * 122 * q, 418 + np.sin(w) * 40 * q, r.uniform(8, 18), 1.8, HELLB)
+        if fall:
+            for x in np.arange(x0 + 5, x1 - 5, 3.6): x += r.normal() * 1.2; k.li((x, y0 + r.uniform(4, 10)), (x + (x - (x0 + x1) / 2) * .06, y1 - r.uniform(0, 10)), (WE, HELLB, HELLB, BL)[r.integers(4)], r.uniform(1.4, 3.4))
+        else:
+            for _ in range(22): x, y = r.uniform(300, 336), r.uniform(256, 306); k.li((x, y), (x + r.uniform(2, 7), y + r.uniform(10, 18)), (WE, HELLB)[r.integers(2)], r.uniform(1.4, 2.8))
+    for y, x0, x1, n in ((252, 290, 326, 14), (308, 304, 342, 16), (377, 286, 350, 40)): [k.ov(r.uniform(x0, x1), y + r.normal() * 4, r.uniform(3, 9), r.uniform(2.4, 5), WE if r.random() < .7 else HELLB) for _ in range(n)]
+    for _ in range(24): w = r.uniform(0, 6.28); q = r.uniform(.5, .92); k.ov(301 + np.cos(w) * 130 * q, 412 + np.sin(w) * 31 * q, r.uniform(8, 18), 1.6, HELLB)
+    for x, y, a_, b_ in ((237, 406, 25, 13), (303, 391, 21, 11), (367, 411, 24, 13)):                  # die drei Steine im Becken ragen heraus
+        m = np.zeros((1024, 1024), np.float32); q = k.p([(x, y)])[0]; f = k.f; cv2.ellipse(m, (int(q[0]), int(q[1])), (int(a_ * f), int(b_ * f)), 0, 0, 360, 1, -1); m = cv2.GaussianBlur(m, (0, 0), 3)[..., None]; k.i = (k.i * (1 - m) + vorher * m).astype(k.i.dtype)
 
 # ---------- Kapelle ----------
 bogen_ = lambda x, u, b, h, q=11: [(x - b, u), (x - b, u - h), *[(x + b * np.cos(a), u - h + b * 1.25 * np.sin(a)) for a in np.linspace(np.pi, 2 * np.pi, q)], (x + b, u)]
@@ -242,10 +245,13 @@ def kueken(k):
 
 def lamm(k): k.schatten([(66, 912), (120, 918), (200, 914), (210, 922), (150, 932), (76, 928)], .4, 8); motiv(k, "lamm", 122, 922, 124); gras(k, 60, 196, 928, 17, 60); gras(k, 70, 120, 922, 10, 16, 8)
 def narzissentopf(k): k.schatten([(660, 400), (700, 396), (726, 402), (706, 412), (668, 412)], .42, 6); motiv(k, "narzissentopf", 678, 408, 62); gras(k, 654, 704, 412, 11, 22)
+def besen(k): k.schatten([(52, 366), (120, 360), (150, 372), (112, 382), (60, 380)], .45, 6); motiv(k, "besen", 100, 374, 112)
+def hocker(k): k.schatten([(268, 1584), (320, 1580), (372, 1592), (350, 1604), (286, 1602)], .45, 6); motiv(k, "hocker", 304, 1600, 76)
+def rotkehlchen(k): k.schatten([(250, 1338), (276, 1334), (292, 1340), (270, 1345)], .4, 4); motiv(k, "rotkehlchen", 262, 1341, 50)
 def zinkkanne(k): k.schatten([(100, 1794), (150, 1790), (192, 1796), (204, 1804), (160, 1812), (108, 1808)], .5, 6); motiv(k, "zinkkanne", 128, 1806, 84); r = np.random.default_rng(4); [k.ov(r.uniform(96, 160), 1806 + r.uniform(0, 5), r.uniform(2, 5), r.uniform(1.4, 3), A(58, 82, 118) * r.uniform(.8, 1.3)) for _ in range(26)]
 
 AUF = {"girlande": ("korn", 330, 0, 384), "garbe1": ("korn", 190, 150, 270), "garbe2": ("korn", 640, 150, 280),
-       "gewaechshaus": ("kraeuter", 554, 1330, 470), "krug": ("kraeuter", 744, 330, 280), "felsquelle": ("stein", 108, 40, 400), "quellwasser": ("stein", 108, 60, 420), "licht": ("kapelle", 90, 590, 560), "licht_turm": ("kapelle", 90, 350, 220), "kletterrose": ("kapelle", 350, 640, 330), "tauben": ("kapelle", 290, 300, 290), "kueken": ("obst", 580, 1690, 166), "lamm": ("obst", 20, 780, 200), "narzissentopf": ("obst", 600, 290, 166), "zinkkanne": ("gemuese", 40, 1690, 166)}
+       "gewaechshaus": ("kraeuter", 554, 1330, 470), "krug": ("kraeuter", 744, 330, 280), "felsquelle": ("stein", 108, 40, 400), "quellwasser": ("stein", 100, 100, 400), "licht": ("kapelle", 90, 590, 560), "licht_turm": ("kapelle", 90, 350, 220), "kletterrose": ("kapelle", 350, 640, 330), "tauben": ("kapelle", 290, 300, 290), "kueken": ("obst", 580, 1690, 166), "lamm": ("obst", 20, 780, 200), "narzissentopf": ("obst", 600, 290, 166), "besen": ("hof", 10, 200, 240), "hocker": ("hof", 200, 1420, 240), "rotkehlchen": ("hof", 170, 1230, 190), "zinkkanne": ("gemuese", 40, 1690, 166)}
 
 def skizze(name, i=None):
     if name in FELD: p, h, art, (x, y, s) = FELD[name]; k = Skizze(leer_von("korn") if i is None else i, x, y, s); feld(k, p, h, art); return k
@@ -254,6 +260,7 @@ def skizze(name, i=None):
 def grund_fuer(name):
     """Bild, in das die Skizze kommt: der Bereich mit allen Pflichtstationen; bei Dingen, die den Grund selbst ändern, der leere."""
     if name in FELD or name in ("girlande", "garbe1", "garbe2"): return korn_leer()
+    if name == "quellwasser": f, a = felsen(); g = leer_von("stein").astype(np.float32); return (g * (1 - a[..., None]) + f * a[..., None]).astype(np.uint8)
     if name == "kletterrose":                                                                        # kommt auf die schon erleuchtete Kapelle
         g = leer_von("kapelle").astype(np.float32)
         for q in ("licht", "licht_turm"): f, a = holen(q); g = g * (1 - a[..., None]) + f * a[..., None]
@@ -264,7 +271,7 @@ def grund_fuer(name):
 
 # ---------- gemalte Ausschnitte zurückholen ----------
 klein = lambda b, s: cv2.resize(b, (s, s), interpolation=cv2.INTER_AREA)
-RAND = {"kueken": 15, "lamm": 17, "narzissentopf": 15, "zinkkanne": 17, "tauben": 13, "krug": 25, "gewaechshaus": 33, "kletterrose": 17, "licht": 21, "licht_turm": 15}
+RAND = {"kueken": 15, "lamm": 17, "narzissentopf": 15, "zinkkanne": 17, "besen": 13, "hocker": 15, "rotkehlchen": 9,  "tauben": 13, "krug": 25, "gewaechshaus": 33, "kletterrose": 17, "licht": 21, "licht_turm": 15}
 def holen(name, basis=None, weg=()):
     """Gemalten Ausschnitt holen: Farbe ringsum wie im Garten, dazu die Zone aus Ding, Schatten und schmalem Rand. weg = Flächen im Ausschnitt (Gartenpunkte), die nicht mitkommen."""
     x, y, s = (FELD[name][3] if name in FELD else AUF[name][1:]); g = grund_fuer(name) if basis is None else basis; k = skizze(name, g.copy()); q = cv2.resize(cv2.imread(f"{ALT}{name}.webp"), (1024, 1024), interpolation=cv2.INTER_AREA).astype(np.float32); o = Skizze(g, x, y, s).i.astype(np.float32); r = RAND.get(name, 25)
@@ -286,6 +293,12 @@ def dazu(n, name, f, a, vor=None, **mehr):
 def in_grund(n, f, a):
     """Stück fest in den leeren Grund eines Bereichs übernehmen."""
     p = f"garten/bau/teile/{n}/grund.webp"; g = cv2.imread(p).astype(np.float32); cv2.imwrite(p, (g * (1 - a[..., None]) + f * a[..., None]).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 90])
+
+def felsen():
+    """Findlinge mit Quellspalte und Becken: ein gemalter Ausschnitt (40, 20, 480), übernommen bis zum Rand der Steine."""
+    x, y, s = 40, 20, 480; g = leer_von("stein").astype(np.float32); q = klein(cv2.imread(f"{ALT}felsen2.webp"), s).astype(np.float32); o = g[y:y + s, x:x + s]; m = np.zeros((Z.H, Z.B), np.float32)
+    cv2.fillPoly(m, [np.int32([(62, 118), (96, 66), (150, 58), (196, 76), (236, 72), (300, 66), (352, 82), (392, 66), (432, 84), (448, 130), (470, 170), (476, 262), (468, 330), (476, 372), (482, 420), (470, 452), (400, 478), (280, 482), (190, 470), (140, 440), (128, 396), (150, 366), (118, 320), (66, 262)])], 1)
+    f = g.copy(); fern = cv2.GaussianBlur((cv2.dilate(m, np.ones((9, 9), np.uint8)) == 0).astype(np.float32)[y:y + s, x:x + s], (0, 0), 1); w = 50; f[y:y + s, x:x + s] = np.clip(q + cv2.GaussianBlur((o - q) * fern[..., None], (0, 0), w) / (cv2.GaussianBlur(fern, (0, 0), w)[..., None] + 1e-2), 0, 255); return f, cv2.GaussianBlur(m, (0, 0), 4)
 
 def zwei(n1, n2): (f, a), (g, b) = holen(n1), holen(n2); w = np.maximum(a, b); return (f * a[..., None] + g * b[..., None]) / np.maximum(a + b, 1e-3)[..., None], w
 

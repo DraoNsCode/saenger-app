@@ -32,4 +32,18 @@ def vorlagen():
     i, m = leer_skizze(bild()); cv2.imwrite("garten/bau/vorgabe/hof-z-leer.webp", i, QUAL)
     for k, q in AUS.items(): Z.ablegen(f"hof-z-{k}", i, *q)
 
+def leer():
+    """Voller Hof, in jeder Zone der gemalte leere Zustand."""
+    v = bild(); m, _ = zonen(); frei = 1 - cv2.dilate(np.maximum.reduce(list(m.values())), np.ones((41, 41), np.uint8)).astype(np.float32); g = v.astype(np.float32)
+    for k, (x, y, s) in AUS.items():
+        q = Z.ausschnitt(cv2.imread(f"garten/bau/blatt/hof/z-{k}.webp"), x, y, s, s, v, frei); a = Z.rand(m[k], 9, 4)
+        yy, xx = np.arange(H, dtype=np.float32), np.arange(B, dtype=np.float32); sx = (np.clip((xx - x - 4) / 16, 0, 1) if x > 0 else np.ones(B)) * (np.clip((x + s - 5 - xx) / 16, 0, 1) if x + s < B else 1); sy = (np.clip((yy - y - 4) / 16, 0, 1) if y > 0 else np.ones(H)) * (np.clip((y + s - 5 - yy) / 16, 0, 1) if y + s < H else 1)
+        a = (a * sy[:, None] * sx[None])[..., None]; g = g * (1 - a) + q * a
+    return v, m, g
+
+def ebenen():
+    v, m, g = leer(); e = Z.Ebenen(NAME, heller(.24, .3, .012, 1.06)); e.grund(g)
+    for k in ("drei", "vier", "zwei", "eins", "tor"): e.dazu(k, v.astype(np.float32), Z.rand(m[k], 23, 4), art="pflicht")
+    e.fertig()
+
 if __name__ == "__main__": globals()[sys.argv[1]]()
