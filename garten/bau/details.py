@@ -24,7 +24,7 @@ NEU = {
  "rosen": {"klein2": ("schildkroete", 246, 846, 104, 0, dict(satt=.9))},
  # letzte fünf Bereiche (große Stücke dort aus gruppe3_gross.py)
  "obst": {"klein1": ("amsel", 626, 1100, 84, 0, {}), "klein2": ("vogelhaus", 838, 424, 72, 0, {}), "klein3": ("lamm", 126, 918, 122, 0, {}), "klein4": ("narzissentopf", 316, 352, 68, 0, {}), "klein5": ("nest", 742, 506, 78, 0, {}), "klein6": ("kueken", 676, 1776, 96, 0, {}), "klein7": ("milchkanne", 972, 1192, 66, 0, {}), "klein8": ("primelkiste", 112, 1524, 108, 0, {})},
- "hof": {"klein1": ("taube", 182, 100, 80, 0, {}), "klein2": ("krug-blau", 236, 386, 74, 0, {}), "klein3": ("zitronenkorb", 122, 1560, 104, 0, {}), "klein4": ("besen", 190, 1794, 130, 0, {}), "klein5": ("hauswurz", 962, 1216, 92, 0, {}), "klein6": ("brotkorb", 660, 1236, 100, 0, {}), "klein7": ("hocker", 934, 1806, 84, 0, {}), "klein8": ("rotkehlchen", 700, 1752, 62, 0, {})},
+ "hof": {"klein1": ("taube", 182, 100, 80, 0, dict(nach=(604, 0))), "klein2": ("krug-blau", 236, 386, 74, 0, {}), "klein3": ("zitronenkorb", 122, 1560, 104, 0, {}), "klein4": ("besen", 190, 1794, 130, 0, {}), "klein5": ("hauswurz", 962, 1216, 92, 0, {}), "klein6": ("brotkorb", 660, 1236, 100, 0, {}), "klein7": ("hocker", 934, 1806, 84, 0, {}), "klein8": ("rotkehlchen", 700, 1752, 62, 0, {})},
  "gemuese": {"klein1": ("huhn", 262, 484, 104, 0, {}), "klein2": ("moehrenkorb", 92, 1000, 102, 0, {}), "klein3": ("maulwurf", 800, 1372, 94, 0, {}), "klein4": ("handschuhe", 112, 1594, 96, 0, {}), "klein5": ("zwiebeln", 96, 520, 84, 0, {}), "klein6": ("schnecke", 936, 1794, 68, 0, {}), "klein7": ("zinkkanne", 272, 1796, 104, 0, {})},
  "kraeuter": {"klein1": ("blaumeise", 692, 1316, 60, 0, {}), "klein2": ("kraeutertopf", 664, 474, 86, 0, {}), "klein3": ("moerser", 326, 470, 86, 0, {}), "klein4": ("kraeuterbund", 236, 1446, 122, 0, {}), "klein5": ("teekanne", 836, 1326, 106, 0, {}), "klein6": ("kamillenkorb", 62, 1366, 96, 0, {}), "klein7": ("erdschale", 166, 1804, 104, 0, {})},
  "korn": {"klein1": ("hase", 336, 1796, 92, 0, {}), "klein2": ("picknickkorb", 66, 1822, 112, 0, {}), "klein3": ("feldmaus", 470, 1206, 56, 0, {}), "klein4": ("sonnenblumen", 650, 356, 74, 0, {}), "klein5": ("rebhuhn", 574, 1508, 94, 0, {}), "klein6": ("mohnkrug", 706, 700, 62, 0, {}), "klein7": ("kornsack", 708, 1838, 92, 0, {})}}
@@ -87,9 +87,11 @@ def ebenen():
     from umrisse import greifen
     from concurrent.futures import ThreadPoolExecutor
     platz = {q: p for p, q in enumerate(bogen())}
+    ersetzt = {("obst", "klein3"), ("obst", "klein4"), ("obst", "klein6"), ("gemuese", "klein7"), ("hof", "klein4"), ("hof", "klein7"), ("hof", "klein8")}      # seit 23.12.2026 im Bild gemalt: besser.py
     def bereich(n):
-        voll, m = setzen(n); z = f"garten/bau/teile/{n}/"; d = json.load(open(z + "plan.json", encoding="utf-8")); vorn = {e["name"] for e in d["ebenen"]}; d["ebenen"] += [dict(name=k, art="freiwillig", ab=j + 1) for j, k in enumerate(NEU[n]) if k not in vorn]; alt = {e["name"]: e for e in d["ebenen"]}
+        voll, m = setzen(n); z = f"garten/bau/teile/{n}/"; d = json.load(open(z + "plan.json", encoding="utf-8")); vorn = {e["name"] for e in d["ebenen"]}; d["ebenen"] += [dict(name=k, art="freiwillig", ab=j + 1) for j, k in enumerate(NEU[n]) if k not in vorn and (n, k) not in ersetzt]; alt = {e["name"]: e for e in d["ebenen"]}
         for k, e in NEU[n].items():
+            if (n, k) in ersetzt: continue
             if e[0] == "gluehwuermchen": f, al = gluehwuermchen(*e[1:4])
             else:
                 _, a, s = form(e); x, y, g = ort(n, k, a)

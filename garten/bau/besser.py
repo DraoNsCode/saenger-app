@@ -245,12 +245,18 @@ def kueken(k):
 
 def lamm(k): k.schatten([(66, 912), (120, 918), (200, 914), (210, 922), (150, 932), (76, 928)], .4, 8); motiv(k, "lamm", 122, 922, 124); gras(k, 60, 196, 928, 17, 60); gras(k, 70, 120, 922, 10, 16, 8)
 def narzissentopf(k): k.schatten([(660, 400), (700, 396), (726, 402), (706, 412), (668, 412)], .42, 6); motiv(k, "narzissentopf", 678, 408, 62); gras(k, 654, 704, 412, 11, 22)
-def besen(k): k.schatten([(52, 366), (120, 360), (150, 372), (112, 382), (60, 380)], .45, 6); motiv(k, "besen", 100, 374, 112)
+def kasten(k):
+    """Leerer Kohlkasten: Erde und Rand waren verwischt. Ohne Skizze, nur noch einmal übermalen; die grünen und hellen Reste vorher mit Erde decken."""
+    for x, y, a, b in ((648, 1506, 14, 18), (612, 1480, 8, 10), (706, 1498, 34, 30), (880, 1452, 14, 12), (968, 1504, 11, 11), (948, 1648, 10, 8), (806, 1636, 20, 18), (622, 1616, 22, 20)): k.ov(x, y, a, b, (54, 72, 98) if x not in (880, 968, 948) else (108, 148, 182))
+    r = np.random.default_rng(4)
+    for _ in range(420): x, y = r.uniform(604, 950), r.uniform(1470, 1650); k.ov(x, y, r.uniform(2, 7), r.uniform(1.4, 4), A(54, 72, 98) * r.uniform(.66, 1.34), -1, r.uniform(-20, 20))
+    k.m[:] = 0; cv2.fillPoly(k.m, [k.p([(578, 1448), (978, 1432), (990, 1690), (590, 1700)])], 255)
+def besen(k): k.schatten([(52, 366), (120, 360), (150, 372), (112, 382), (60, 380)], .45, 6); motiv(k, "besen", 100, 374, 112); cv2.fillPoly(k.m, [k.p([(160, 252), (176, 246), (216, 318), (214, 352), (130, 382), (110, 330)])], 255)      # Schatten des Stiels an der Wand
 def hocker(k): k.schatten([(268, 1584), (320, 1580), (372, 1592), (350, 1604), (286, 1602)], .45, 6); motiv(k, "hocker", 304, 1600, 76)
 def rotkehlchen(k): k.schatten([(250, 1338), (276, 1334), (292, 1340), (270, 1345)], .4, 4); motiv(k, "rotkehlchen", 262, 1341, 50)
 def zinkkanne(k): k.schatten([(100, 1794), (150, 1790), (192, 1796), (204, 1804), (160, 1812), (108, 1808)], .5, 6); motiv(k, "zinkkanne", 128, 1806, 84); r = np.random.default_rng(4); [k.ov(r.uniform(96, 160), 1806 + r.uniform(0, 5), r.uniform(2, 5), r.uniform(1.4, 3), A(58, 82, 118) * r.uniform(.8, 1.3)) for _ in range(26)]
 
-AUF = {"girlande": ("korn", 330, 0, 384), "garbe1": ("korn", 190, 150, 270), "garbe2": ("korn", 640, 150, 280),
+AUF = {"kasten": ("gemuese", 540, 1372, 484), "girlande": ("korn", 330, 0, 384), "garbe1": ("korn", 190, 150, 270), "garbe2": ("korn", 640, 150, 280),
        "gewaechshaus": ("kraeuter", 554, 1330, 470), "krug": ("kraeuter", 744, 330, 280), "felsquelle": ("stein", 108, 40, 400), "quellwasser": ("stein", 100, 100, 400), "licht": ("kapelle", 90, 590, 560), "licht_turm": ("kapelle", 90, 350, 220), "kletterrose": ("kapelle", 350, 640, 330), "tauben": ("kapelle", 290, 300, 290), "kueken": ("obst", 580, 1690, 166), "lamm": ("obst", 20, 780, 200), "narzissentopf": ("obst", 600, 290, 166), "besen": ("hof", 10, 200, 240), "hocker": ("hof", 200, 1420, 240), "rotkehlchen": ("hof", 170, 1230, 190), "zinkkanne": ("gemuese", 40, 1690, 166)}
 
 def skizze(name, i=None):
@@ -266,12 +272,12 @@ def grund_fuer(name):
         for q in ("licht", "licht_turm"): f, a = holen(q); g = g * (1 - a[..., None]) + f * a[..., None]
         return g.astype(np.uint8)
     n = AUF[name][0]
-    if name in ("felsquelle", "licht", "licht_turm"): return leer_von(n)
+    if name in ("felsquelle", "licht", "licht_turm", "kasten"): return leer_von(n)
     return Z.bauen(n, lambda e: e["art"] == "pflicht")
 
 # ---------- gemalte Ausschnitte zurückholen ----------
 klein = lambda b, s: cv2.resize(b, (s, s), interpolation=cv2.INTER_AREA)
-RAND = {"kueken": 15, "lamm": 17, "narzissentopf": 15, "zinkkanne": 17, "besen": 13, "hocker": 15, "rotkehlchen": 9,  "tauben": 13, "krug": 25, "gewaechshaus": 33, "kletterrose": 17, "licht": 21, "licht_turm": 15}
+RAND = {"kueken": 15, "lamm": 17, "narzissentopf": 15, "zinkkanne": 17, "besen": 13, "hocker": 15, "rotkehlchen": 9,  "tauben": 13, "krug": 15, "kasten": 9, "gewaechshaus": 33, "kletterrose": 17, "licht": 21, "licht_turm": 15}
 def holen(name, basis=None, weg=()):
     """Gemalten Ausschnitt holen: Farbe ringsum wie im Garten, dazu die Zone aus Ding, Schatten und schmalem Rand. weg = Flächen im Ausschnitt (Gartenpunkte), die nicht mitkommen."""
     x, y, s = (FELD[name][3] if name in FELD else AUF[name][1:]); g = grund_fuer(name) if basis is None else basis; k = skizze(name, g.copy()); q = cv2.resize(cv2.imread(f"{ALT}{name}.webp"), (1024, 1024), interpolation=cv2.INTER_AREA).astype(np.float32); o = Skizze(g, x, y, s).i.astype(np.float32); r = RAND.get(name, 25)
@@ -300,16 +306,32 @@ def felsen():
     cv2.fillPoly(m, [np.int32([(62, 118), (96, 66), (150, 58), (196, 76), (236, 72), (300, 66), (352, 82), (392, 66), (432, 84), (448, 130), (470, 170), (476, 262), (468, 330), (476, 372), (482, 420), (470, 452), (400, 478), (280, 482), (190, 470), (140, 440), (128, 396), (150, 366), (118, 320), (66, 262)])], 1)
     f = g.copy(); fern = cv2.GaussianBlur((cv2.dilate(m, np.ones((9, 9), np.uint8)) == 0).astype(np.float32)[y:y + s, x:x + s], (0, 0), 1); w = 50; f[y:y + s, x:x + s] = np.clip(q + cv2.GaussianBlur((o - q) * fern[..., None], (0, 0), w) / (cv2.GaussianBlur(fern, (0, 0), w)[..., None] + 1e-2), 0, 255); return f, cv2.GaussianBlur(m, (0, 0), 4)
 
-def zwei(n1, n2): (f, a), (g, b) = holen(n1), holen(n2); w = np.maximum(a, b); return (f * a[..., None] + g * b[..., None]) / np.maximum(a + b, 1e-3)[..., None], w
-
 def weizenrest(g):
     """Rechts am Zaun blieb im leeren Zustand Weizen stehen: Wiese vom linken Rand darüber."""
     m = np.zeros((Z.H, Z.B), np.float32); cv2.fillPoly(m, [np.int32([(762, 262), (884, 258), (892, 330), (880, 392), (800, 398), (756, 388), (752, 320)])], 1); return np.roll(g, 640, 1).astype(np.float32), cv2.GaussianBlur(m, (0, 0), 6)
 
 def korn_leer(): g = leer_von("korn").astype(np.float32); f, a = weizenrest(g); return (g * (1 - a[..., None]) + f * a[..., None]).astype(np.uint8)
+def zusammen(*namen, **mehr):
+    """Mehrere gemalte Ausschnitte zu einer Ebene."""
+    q = [holen(n, **mehr) for n in namen]; w = np.maximum.reduce([a for _, a in q]); return sum(f * a[..., None] for f, a in q) / np.maximum(sum(a for _, a in q), 1e-3)[..., None], w
+
+def zuerst(n, name):
+    """Ebene ganz nach hinten legen: Garben stehen hinter dem Weizen."""
+    d = f"garten/bau/teile/{n}/plan.json"; p = json.load(open(d, encoding="utf-8")); p["ebenen"].sort(key=lambda e: e["name"] != name); json.dump(p, open(d, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
+
 def korn():
     in_grund("korn", *weizenrest(leer_von("korn")))
-    for k, (a, b) in {"drei": ("weizen1", "weizen2"), "zwei": ("mohn1", "mohn2"), "eins": ("korn1", "korn2")}.items(): dazu("korn", k, *zwei(a, b), art="pflicht")
+    for k, q in {"drei": ("weizen1", "weizen2"), "zwei": ("mohn1", "mohn2"), "eins": ("korn1", "korn2"), "tor": ("girlande", "garbe1", "garbe2")}.items(): dazu("korn", k, *zusammen(*q), art="pflicht")
+    zuerst("korn", "tor")
+
+def kraeuter(): in_grund("kraeuter", *holen("krug")); dazu("kraeuter", "gewaechshaus", *holen("gewaechshaus"), art="alles")
+def stein(): in_grund("stein", *felsen()); dazu("stein", "wasser", *holen("quellwasser"), art="pflicht")
+def kapelle(): dazu("kapelle", "licht", *zusammen("licht", "licht_turm"), art="pflicht"); dazu("kapelle", "rosen", *holen("kletterrose"), art="alles"); dazu("kapelle", "tauben", *holen("tauben"), art="alles")
+# Kleine Dinge, die im Bild gemalt wurden (ersetzen die gleichnamigen Ebenen aus details.py)
+KLEIN = {"obst": {3: "lamm", 4: "narzissentopf", 6: "kueken"}, "gemuese": {7: "zinkkanne"}, "hof": {4: "besen", 7: "hocker", 8: "rotkehlchen"}}
+def dinge(n):
+    if n == "gemuese": in_grund(n, *holen("kasten"))
+    [dazu(n, f"klein{j}", *holen(q), art="freiwillig", ab=j) for j, q in KLEIN[n].items()]
 
 if __name__ == "__main__" and sys.argv[1] == "vorlagen":
     for name in sys.argv[2:]: cv2.imwrite(f"garten/bau/vorgabe/b-{name}.webp", skizze(name, grund_fuer(name)).i, [cv2.IMWRITE_WEBP_QUALITY, 95])
@@ -318,3 +340,6 @@ if __name__ == "__main__" and sys.argv[1] == "probe":
     from gruppe3_gross import pflicht
     g = {n: pflicht(n) for n in ("kraeuter", "obst", "gemuese")} | {"stein": leer_von("stein"), "kapelle": leer_von("kapelle")}; os.makedirs("garten/bau/blatt/besser", exist_ok=True)
     for name in sys.argv[2:]: k = skizze(name, None if name in FELD else g[AUF[name][0]].copy()); cv2.imwrite(f"C:/Users/Daniel/AppData/Local/Temp/claude/s/154509479757/scratchpad/probe-{name}.png", k.i)
+
+if __name__ == "__main__" and sys.argv[1] == "ebenen":
+    for n in sys.argv[2:] or ("korn", "kraeuter", "stein", "kapelle", "obst", "gemuese", "hof"): dinge(n) if n in KLEIN else globals()[n]()

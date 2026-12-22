@@ -13,7 +13,7 @@ VERBUND = {"rosen": dict(ueber=130, weg=(396, 590), sanft=(112, 131)), "hecken":
            "terrassen": dict(ueber=130, weg=(440, 612), sanft=(56, 128)), "abend": dict(ueber=130, weg=(430, 604), sanft=(30, 126)),
            "lavendel": dict(ueber=140, weg=(440, 612), sanft=(56, 134)), "teich": dict(ueber=130, weg=(434, 600), sanft=(50, 126)), "stein": dict(ueber=160, weg=(466, 606), sanft=(60, 150)),
            "kreuzgang": dict(ueber=120, weg=None), "wein": dict(ueber=140, weg=(420, 604), sanft=(24, 134)),
-           "obst": dict(ueber=130, weg=(418, 608), sanft=(97, 129)), "hof": dict(ueber=128, weg=(430, 606), sanft=(82, 127)), "gemuese": dict(ueber=132, weg=(418, 634), sanft=(46, 130)),
+           "obst": dict(ueber=130, weg=(418, 608), sanft=(97, 129)), "hof": dict(ueber=128, weg=(423, 602), sanft=(82, 127)), "gemuese": dict(ueber=132, weg=(418, 634), sanft=(46, 130)),
            "kraeuter": dict(ueber=134, weg=(440, 606), sanft=(56, 132)), "korn": dict(ueber=130, weg=(432, 613), sanft=(88, 128))}
 
 def mauerkante(grund, von, bis, luecke):
@@ -48,7 +48,7 @@ def krone(name, grund):
     if name == "stein":                                                                                   # große Findlinge mit unregelmäßiger Oberkante, die Kiefern dahinter fallen weg
         from terrassen_zustand import greifen
         vor = np.zeros((1856, B), np.uint8)
-        for p in ([(0, 200), (0, 118), (30, 84), (130, 60), (200, 74), (236, 104), (352, 104), (366, 84), (404, 74), (440, 100), (458, 160), (462, 200)], [(612, 200), (614, 130), (650, 90), (700, 64), (766, 66), (800, 106), (880, 104), (908, 100), (944, 76), (1024, 96), (1024, 200)]): cv2.fillPoly(vor, [np.int32(p)], 1)
+        for p in ([(0, 200), (0, 118), (30, 84), (96, 64), (150, 62), (200, 80), (236, 80), (300, 70), (352, 84), (366, 84), (396, 74), (432, 90), (448, 130), (462, 200)], [(612, 200), (614, 130), (650, 90), (700, 64), (766, 66), (800, 106), (880, 104), (908, 100), (944, 76), (1024, 96), (1024, 200)]): cv2.fillPoly(vor, [np.int32(p)], 1)
         a = greifen(grund, vor, 11, 17)[:STREIF].copy(); a[:, 466:608] = 0; g = lab(cv2.GaussianBlur(grund[:STREIF], (0, 0), 1)); a[:150][(g[:150, :, 0] < 40) & (g[:150, :, 1] < 0)] = 0; a = cv2.morphologyEx(a, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8)); return cv2.GaussianBlur(a, (0, 0), .8)
     if name == "kreuzgang":                                                                               # Dach und Torbogen; das Blau darüber wird durchsichtig
         a = lab(cv2.GaussianBlur(grund[:STREIF], (0, 0), 1.2)); h = ((a[..., 2] < -7) & (a[..., 0] > 46)).astype(np.uint8); h[118:] = 0; n, l = cv2.connectedComponents(h); return cv2.GaussianBlur((~np.isin(l, np.unique(l[0][h[0] > 0]))).astype(np.float32) * (np.arange(STREIF)[:, None] > 40), (0, 0), .8)
@@ -79,7 +79,7 @@ def krone_unten(name, grund):
         return glatt(np.maximum(m, greifen(grund, v, 5, 7)[:STREIF]))
     if name == "hof":                                                                                    # Ziegel sind rot, das Laub dahinter grün
         rot = cv2.morphologyEx((a[..., 1] > 12).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)); rot[:82] = 0; k = np.where(rot.any(0), rot.argmax(0), 90); k = np.array([np.median(k[max(0, x - 4):x + 5]) for x in range(B)]); m = (y > np.clip(k, 84, 100)).astype(np.uint8)
-        cv2.ellipse(v, (517, 148), (131, 118), 0, 0, 360, 1, -1); cv2.rectangle(v, (386, 148), (648, 199), 1, -1); bogen = greifen(grund, v, 5, 9)[:STREIF].copy(); bogen[:28] = 0; m = np.maximum(m.astype(np.float32), bogen); innen = np.zeros((STREIF, B), np.uint8); cv2.ellipse(innen, (518, 148), (88, 69), 0, 0, 360, 1, -1); innen[148:, 430:607] = 1; return glatt(np.where(innen > 0, 0, m))
+        cv2.ellipse(v, (517, 152), (150, 146), 0, 0, 360, 1, -1); cv2.rectangle(v, (367, 152), (667, 199), 1, -1); bogen = greifen(grund, v, 7, 9)[:STREIF].copy(); bogen[:4] = 0; m = np.maximum(m.astype(np.float32), bogen); innen = np.zeros((STREIF, B), np.uint8); cv2.ellipse(innen, (512, 150), (89, 82), 0, 0, 360, 1, -1); innen[150:, 423:602] = 1; return glatt(np.where(innen > 0, 0, m))
     if name == "gemuese":
         v[119:STREIF] = 1
         for x, o in ((20, 108), (62, 94), (111, 108), (155, 95), (203, 108), (247, 97), (295, 108), (342, 98), (390, 108), (661, 116), (708, 104), (753, 114), (800, 99), (848, 115), (892, 98), (940, 113), (985, 98)): cv2.rectangle(v, (x - 6, o), (x + 6, 125), 1, -1)

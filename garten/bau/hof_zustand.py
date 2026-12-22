@@ -5,7 +5,7 @@
 import sys
 from hof_grund import *
 from ablauf import heller, QUAL
-from gruppe3_zustand import flick, sand, zone, R, oval
+from gruppe3_zustand import eng, flick, oben_fertig, oval, R, zone
 from terrassen_zustand import greifen
 import zustand as Z
 NAME = "hof"
@@ -39,11 +39,13 @@ def leer():
         q = Z.ausschnitt(cv2.imread(f"garten/bau/blatt/hof/z-{k}.webp"), x, y, s, s, v, frei); a = Z.rand(m[k], 9, 4)
         yy, xx = np.arange(H, dtype=np.float32), np.arange(B, dtype=np.float32); sx = (np.clip((xx - x - 4) / 16, 0, 1) if x > 0 else np.ones(B)) * (np.clip((x + s - 5 - xx) / 16, 0, 1) if x + s < B else 1); sy = (np.clip((yy - y - 4) / 16, 0, 1) if y > 0 else np.ones(H)) * (np.clip((y + s - 5 - yy) / 16, 0, 1) if y + s < H else 1)
         a = (a * sy[:, None] * sx[None])[..., None]; g = g * (1 - a) + q * a
+    g = flick(g, 610, 204, 13, 106, -30); g = flick(g, 599, 112, 15, 26, -32, 14)                       # Ziegelstreifen und Blatt rechts in der Bogenöffnung: Sand von daneben
     return v, m, g
 
 def ebenen():
     v, m, g = leer(); e = Z.Ebenen(NAME, heller(.24, .3, .012, 1.06)); e.grund(g)
-    for k in ("drei", "vier", "zwei", "eins", "tor"): e.dazu(k, v.astype(np.float32), Z.rand(m[k], 23, 4), art="pflicht")
+    for k in ("drei", "vier", "zwei", "eins"): e.dazu(k, v.astype(np.float32), Z.rand(m[k], 23, 4), art="pflicht")
+    a = eng(NAME, v, Z.rand(m["tor"], 13, 4)); q, a = oben_fertig(NAME, v.astype(np.float32), a); e.dazu("tor", q, a, art="pflicht")                            # über der Mauer nur Blüten und Blätter: dahinter liegt der nächste Bereich
     e.fertig()
 
 if __name__ == "__main__": globals()[sys.argv[1]]()
