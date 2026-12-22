@@ -16,7 +16,7 @@ DINGE = {"klein1": ("garten/bau/teile/stile/g-rotkehlchen.webp", 488, 1578, 118,
 
 def bild(): # verstreute Blüten außerhalb der drei Gruppen werden Blattgrün, sonst sieht man nicht, was ein Rosenbeet ist
     i = cv2.imread(VOLL); a = lab(i); yy, xx = np.mgrid[:H, :B]
-    wo = ((xx > 850) & (yy > 225) & (yy < 345) & (a[..., 1] > 11)) | ((xx < 170) & (yy > 290) & (yy < 720) & (a[..., 1] > 13))
+    wo = ((xx > 850) & (yy > 225) & (yy < 345) & (a[..., 1] > 11)) | ((((xx - 110) ** 2 + (yy - 326) ** 2 < 260) | ((xx - 92) ** 2 + (yy - 681) ** 2 < 420)) & (a[..., 1] > 4))
     wo &= ~((yy > 318) & (xx < 955) & (a[..., 2] < 14)); s = cv2.GaussianBlur(cv2.dilate(wo.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), 1.5)
     for k, v in ((0, a[..., 0] * .72), (1, -9), (2, 21)): a[..., k] = a[..., k] * (1 - s) + v * s
     return bgr(a)
@@ -108,6 +108,66 @@ def stoecke():
     for n, s in enumerate(STOECKE): i = strauch(i, *s, n + 90)
     cv2.imwrite("garten/bau/vorgabe/rosen-z-stoecke.webp", i, [cv2.IMWRITE_WEBP_QUALITY, 94])
     for k, (x, y, s) in BEETE.items(): cv2.imwrite(f"garten/bau/vorgabe/rosen-z-{k}.webp", cv2.resize(i[y:y + s, x:x + s], (1024, 1024), interpolation=cv2.INTER_CUBIC), [cv2.IMWRITE_WEBP_QUALITY, 92])
+
+def licht(i):
+    """Heller als beim Teich: Der Rosengarten kam dunkler und bräunlicher aus der KI als das Maßstabsbild. Für Grund und Ebenen gleich."""
+    a = lab(np.clip(i, 0, 255)); l = a[..., 0] / 100; a[..., 0] = 100 * (l + .34 * l * (1 - l) * l ** .35 - .012); a[..., 1] = a[..., 1] * 1.24 + .4; a[..., 2] = a[..., 2] * 1.18 - 1
+    return bgr(a).astype(np.float32)
+
+def ausschnitt(name, x, y, s, vorbild, frei=None):
+    """Übermalten Ausschnitt an seine Stelle legen, grobe Farbe wie im Vorbild (gemessen, wo nichts Neues steht)."""
+    a = cv2.resize(cv2.imread(f"garten/bau/blatt/rosen/{name}.webp"), (s, s), interpolation=cv2.INTER_AREA).astype(np.float32); o = np.s_[y:y + s, x:x + s]
+    v = vorbild[o].astype(np.float32); g = np.ones((s, s), np.float32) if frei is None else frei[o].astype(np.float32); w = s / 8
+    d = cv2.GaussianBlur((v - a) * g[..., None], (0, 0), w) / (cv2.GaussianBlur(g, (0, 0), w)[..., None] + 1e-3)
+    i = vorbild.astype(np.float32).copy(); i[o] = np.clip(a + d, 0, 255)
+    m = np.zeros((H, B), np.float32); r = 14; m[y + (r if y else 0):y + s - r, x + (r if x else 0):x + s - (r if x + s < B else 0)] = 1
+    return i, cv2.GaussianBlur(m, (0, 0), 6)
+
+def ebenen():
+    voll = bild(); z = np.load("garten/bau/vorgabe/rosen-z-masken.npz"); grund = erdgrund().astype(np.float32); zonen = {}
+    for k, f in ZONEN.items(): zonen[k] = vieleck(voll.shape, f).astype(np.float32)
+    beete = cv2.dilate(np.maximum.reduce(list(zonen.values())), np.ones((25, 25), np.uint8)); beete = cv2.GaussianBlur(beete, (0, 0), 5)
+    for k, (x, y, s) in BEETE.items():
+        q, m = ausschnitt(k, x, y, s, erdgrund()); m = (m * beete)[..., None]; grund = grund * (1 - m) + q * m
+    becken = np.zeros((H, B), np.float32); cv2.ellipse(becken, *BECKEN, 0, 0, 360, 1, -1); nass = np.maximum(becken, z["ende"].astype(np.float32))
+    q, _ = ausschnitt("trocken", *AUSSCHNITTE["ende"], voll, cv2.dilate(nass, np.ones((21, 21), np.uint8)) < .5); m = cv2.GaussianBlur(becken, (0, 0), 2)[..., None]; grund = grund * (1 - m) + q * m
+    # Schatten des Rosenbuschs auf dem Weg: ohne Busch liegt dort Sand (Stück von rechts oben)
+    f = vieleck(voll.shape, [(322, 1322), (398, 1212), (412, 1186), (440, 1186), (482, 1215), (476, 1275), (420, 1362), (312, 1362)]).astype(np.float32)
+    f = cv2.GaussianBlur(f, (0, 0), 3)[..., None]; grund = grund * (1 - f) + np.roll(grund, (42, -92), (0, 1)) * f
+    ziel = "garten/bau/teile/rosen"; os.makedirs(ziel, exist_ok=True); plan = {"ebenen": []}
+    def sichern(name, b_, alpha, **mehr):
+        ys, xs = np.where(alpha > .01); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+        cv2.imwrite(f"{ziel}/{name}.webp", np.dstack([licht(b_), np.clip(alpha, 0, 1) * 255])[y0:y1, x0:x1].astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 88])
+        plan["ebenen"].append(dict(name=name, x=int(x0), y=int(y0), b=int(x1 - x0), h=int(y1 - y0), **mehr))
+    cv2.imwrite(f"{ziel}/grund.webp", licht(grund).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 88])
+    def rand(m, r, w): return cv2.GaussianBlur(cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (r, r))), (0, 0), w)
+    for k in ZONEN: sichern(k, voll.astype(np.float32), rand(zonen[k], 41, 6), art="pflicht")
+    q, _ = ausschnitt("ende", *AUSSCHNITTE["ende"], voll, cv2.dilate(nass, np.ones((21, 21), np.uint8)) < .5)
+    for x in (412, 497):                                                                                              # die KI malte die Ringe im Wasser wie Reifen
+        k = np.zeros((H, B), np.uint8); cv2.ellipse(k, (x, 549), (23, 14), 0, 0, 360, 1, -1); o = np.s_[525:573, x - 34:x + 34]
+        q[o] = weich(q[o], k[o], cv2.GaussianBlur(cv2.inpaint(q[o].astype(np.uint8), k[o], 5, cv2.INPAINT_TELEA), (0, 0), 1), 2)
+    sichern("brunnen", q, rand(nass, 5, 2), art="pflicht")
+    def knapp(name, m, versatz=(6, 7), kraft=.4, r=3):
+        x, y, s = AUSSCHNITTE[name]; q, _ = ausschnitt(name, x, y, s, voll, cv2.dilate(m, np.ones((31, 31), np.uint8)) < .5)
+        a = rand(m, r, 1.2); sch = cv2.GaussianBlur(np.roll(m, versatz, (0, 1)), (0, 0), 6) * kraft; al = a + (1 - a) * sch
+        return (q * a[..., None] + np.array([38, 44, 66]) * ((1 - a) * sch)[..., None]) / np.maximum(al, 1e-4)[..., None], al
+    m1, m3 = z["klein1"].astype(np.float32), z["klein3"].astype(np.float32)
+    x, y, s = AUSSCHNITTE["klein2"]; a = cv2.resize(cv2.imread("garten/bau/blatt/rosen/klein2.webp"), (s, s), interpolation=cv2.INTER_AREA)          # Korb freistellen
+    g = np.full((s, s), cv2.GC_BGD, np.uint8); g[104:238, 90:216] = cv2.GC_PR_BGD; g[142:234, 104:206] = cv2.GC_PR_FGD; g[165:228, 114:200] = cv2.GC_FGD
+    cv2.grabCut(a, g, None, np.zeros((1, 65)), np.zeros((1, 65)), 6, cv2.GC_INIT_WITH_MASK); k = np.isin(g, (1, 3)).astype(np.uint8)
+    n, l, st, _ = cv2.connectedComponentsWithStats(k); k = (l == 1 + st[1:, 4].argmax()).astype(np.uint8); m2 = np.zeros((H, B), np.float32); m2[y:y + s, x:x + s] = k
+    for n, (k, m) in enumerate((("klein1", m1), ("klein2", m2), ("klein3", m3))): sichern(k, *knapp(k, m, *(((11, 17), .75, 1) if k == "klein2" else ())), art="freiwillig", ab=n + 1)
+    sichern("bogen", *knapp("bogen", z["bogen"].astype(np.float32), (12, 16), .34), art="alles")
+    json.dump(plan, open(f"{ziel}/plan.json", "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
+
+def bauen(namen):
+    """Einen Zustand zusammensetzen, so wie die App es täte."""
+    ziel = "garten/bau/teile/rosen"; i = cv2.imread(f"{ziel}/grund.webp").astype(np.float32)
+    for e in json.load(open(f"{ziel}/plan.json", encoding="utf-8"))["ebenen"]:
+        if e["name"] not in namen: continue
+        t = cv2.imread(f"{ziel}/{e['name']}.webp", cv2.IMREAD_UNCHANGED).astype(np.float32); a = t[..., 3:] / 255; s = np.s_[e["y"]:e["y"] + e["h"], e["x"]:e["x"] + e["b"]]
+        i[s] = i[s] * (1 - a) + t[..., :3] * a
+    return np.clip(i, 0, 255).astype(np.uint8)
 
 if __name__ == "__main__":
     if sys.argv[1] == "vorlagen": vorlagen()

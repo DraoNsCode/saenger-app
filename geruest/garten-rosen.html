@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Garten: Rosengarten als ein gemaltes Bild</title>
+<style>
+/* Probe von Claude, 22.12.2026 (GARTEN-PLAN.md, Abschnitt 3). Nicht Teil der App. */
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('../fonts/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('../fonts/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+@font-face { font-family: 'EB Garamond'; src: url('../fonts/eb-garamond-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
+:root { --papier: #eef0e5; --blatt: #fbfbf5; --tinte: #262b1e; --tinte-2: #545c45; --linie: #d6dbc6; --moos: #3f5a2a; --gold: #8a6416; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papier); color: var(--tinte); font: 17px/1.5 'Atkinson Hyperlegible', system-ui, sans-serif; }
+main { max-width: 520px; margin: 0 auto; }
+h1, h2 { font: 500 26px/1.2 'EB Garamond', Georgia, serif; margin: 0; }
+.text { padding: 18px 16px 12px; }
+.text p { margin: 6px 0 0; color: var(--tinte-2); }
+.leiste { position: sticky; top: 0; z-index: 5; background: var(--papier); border-bottom: 1px solid var(--linie); padding: 7px 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+button { min-height: 48px; border: 1px solid var(--linie); border-radius: 12px; background: var(--blatt); color: var(--tinte); font: inherit; font-size: 15px; line-height: 1.2; padding: 4px 8px; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+button:disabled { color: var(--tinte-2); opacity: .6; cursor: default; }
+#pflicht:enabled { background: var(--moos); border-color: var(--moos); color: #fff; font-weight: 700; }
+.garten { position: relative; container-type: inline-size; overflow: hidden; }
+.garten img { display: block; }
+.grund { width: 100%; aspect-ratio: 1024 / 1856; }
+.lage { position: absolute; left: calc(var(--x) * 100cqw / 1024); top: calc(var(--y) * 100cqw / 1024); width: calc(var(--b) * 100cqw / 1024); opacity: 0; transition: opacity .9s ease; }
+.lage.da { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .lage { transition: none; } }
+.vergleich { width: 100%; display: block; margin-top: 10px; }
+</style>
+</head>
+<body>
+<main>
+<div class="text">
+  <h1>Rosengarten als ein gemaltes Bild</h1>
+  <p>Tippe auf die Knöpfe und lass den Garten wachsen.</p>
+</div>
+<div class="leiste">
+  <button id="pflicht" type="button"></button>
+  <button id="frei" type="button"></button>
+  <button id="alles" type="button">Alles geschafft</button>
+  <button id="null" type="button">Von vorn</button>
+</div>
+<div class="garten" role="img" aria-label="Rosengarten mit Brunnen, Sandweg und Mauer">
+  <img class="grund" src="../garten/bau/teile/rosen/grund.webp" alt="">
+  <img class="lage" data-art="pflicht" src="../garten/bau/teile/rosen/eins.webp" alt="" style="--x:511;--y:1236;--b:513">
+  <img class="lage" data-art="pflicht" src="../garten/bau/teile/rosen/zwei.webp" alt="" style="--x:0;--y:866;--b:505">
+  <img class="lage" data-art="pflicht" src="../garten/bau/teile/rosen/drei.webp" alt="" style="--x:538;--y:274;--b:486">
+  <img class="lage" data-art="pflicht" src="../garten/bau/teile/rosen/brunnen.webp" alt="" style="--x:343;--y:455;--b:219">
+  <img class="lage" data-art="freiwillig" src="../garten/bau/teile/rosen/klein1.webp" alt="" style="--x:484;--y:1477;--b:138">
+  <img class="lage" data-art="freiwillig" src="../garten/bau/teile/rosen/klein2.webp" alt="" style="--x:182;--y:792;--b:153">
+  <img class="lage" data-art="freiwillig" src="../garten/bau/teile/rosen/klein3.webp" alt="" style="--x:636;--y:1008;--b:130">
+  <img class="lage" data-art="alles" src="../garten/bau/teile/rosen/bogen.webp" alt="" style="--x:318;--y:76;--b:357">
+</div>
+<div class="text">
+  <h2>Zum Vergleich: Bild 1</h2>
+  <p>Das Bild, das dir am besten gefallen hat.</p>
+</div>
+<img class="vergleich" src="../garten/bau/blatt/massstab-teich.webp" alt="Bild 1, Maßstab für die Malerei" loading="lazy">
+</main>
+<script>
+const art = a => [...document.querySelectorAll(`.lage[data-art="${a}"]`)];
+const pflicht = art('pflicht'), frei = art('freiwillig'), bogen = art('alles');
+let p = 0, f = 0;
+function zeige() {
+  pflicht.forEach((e, i) => e.classList.toggle('da', i < p));
+  frei.forEach((e, i) => e.classList.toggle('da', i < f));
+  bogen.forEach(e => e.classList.toggle('da', f === frei.length));
+  const a = document.getElementById('pflicht'), b = document.getElementById('frei');
+  a.textContent = `Nötige Übung: ${p} von ${pflicht.length}`; a.disabled = p === pflicht.length;
+  b.textContent = `Freiwillige: ${f} von ${frei.length}`; b.disabled = f === frei.length;
+}
+document.getElementById('pflicht').onclick = () => { p++; zeige(); };
+document.getElementById('frei').onclick = () => { f++; zeige(); };
+document.getElementById('alles').onclick = () => { p = pflicht.length; f = frei.length; zeige(); };
+document.getElementById('null').onclick = () => { p = f = 0; zeige(); };
+zeige();
+</script>
+</body>
+</html>

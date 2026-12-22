@@ -1,0 +1,71 @@
+{
+ "ebenen": [
+  {
+   "name": "eins",
+   "x": 511,
+   "y": 1236,
+   "b": 513,
+   "h": 574,
+   "art": "pflicht"
+  },
+  {
+   "name": "zwei",
+   "x": 0,
+   "y": 866,
+   "b": 505,
+   "h": 743,
+   "art": "pflicht"
+  },
+  {
+   "name": "drei",
+   "x": 538,
+   "y": 274,
+   "b": 486,
+   "h": 925,
+   "art": "pflicht"
+  },
+  {
+   "name": "brunnen",
+   "x": 343,
+   "y": 455,
+   "b": 219,
+   "h": 158,
+   "art": "pflicht"
+  },
+  {
+   "name": "klein1",
+   "x": 484,
+   "y": 1477,
+   "b": 138,
+   "h": 116,
+   "art": "freiwillig",
+   "ab": 1
+  },
+  {
+   "name": "klein2",
+   "x": 182,
+   "y": 792,
+   "b": 153,
+   "h": 130,
+   "art": "freiwillig",
+   "ab": 2
+  },
+  {
+   "name": "klein3",
+   "x": 636,
+   "y": 1008,
+   "b": 130,
+   "h": 111,
+   "art": "freiwillig",
+   "ab": 3
+  },
+  {
+   "name": "bogen",
+   "x": 318,
+   "y": 76,
+   "b": 357,
+   "h": 298,
+   "art": "alles"
+  }
+ ]
+}

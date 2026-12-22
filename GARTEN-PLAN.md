@@ -2,7 +2,7 @@
 
 Vorschlag von Claude, 17.12.2026, zu Daniels Auftrag vom selben Tag (ENTSCHEIDUNGEN.md, „Neuer Lernweg eingebaut, Garten neu planen und zeichnen“). Nichts hier ist entschieden, solange es nicht in ENTSCHEIDUNGEN.md steht.
 
-**Zum Ansehen:** `geruest/garten-varianten.html` zeigt einen Bereich, den Rosengarten, in drei fertig gemalten Varianten, in jedem Zustand und in echter Größe. `geruest/garten-stile.html` zeigt Rosengarten und Seerosenteich in drei Zeichenstilen. **`geruest/garten-teich.html` zeigt den Seerosenteich nach dem neuen Vorgehen** (Abschnitt 3), neben dem Bild, das Daniel als Maßstab genannt hat.
+**Zum Ansehen:** `geruest/garten-varianten.html` zeigt einen Bereich, den Rosengarten, in drei fertig gemalten Varianten, in jedem Zustand und in echter Größe. `geruest/garten-stile.html` zeigt Rosengarten und Seerosenteich in drei Zeichenstilen. **`geruest/garten-teich.html` zeigt den Seerosenteich nach dem neuen Vorgehen** (Abschnitt 3), neben dem Bild, das Daniel als Maßstab genannt hat. **`geruest/garten-rosen.html` zeigt den Rosengarten auf demselben Weg** (22.12.2026).
 
 ## 1. Was der neue Garten anders machen soll
 
@@ -38,7 +38,7 @@ Neu bewertet am 17.12.2026, nachdem Daniel die zusammengesetzten Bilder abgelehn
 
 ## 3. Neues Vorgehen
 
-Erprobt am Seerosenteich (17.12.2026), Werkzeuge in `garten/bau/`.
+Erprobt am Seerosenteich (17.12.2026, Daniel am 22.12.2026 auf „Trifft die Malerei jetzt?“: „Ja, Rosengarten malen“) und am Rosengarten (22.12.2026). Werkzeuge in `garten/bau/`, je Bereich ein Paar: `teich_grund.py` und `teich_zustand.py`, `rosen_grund.py`, `rosen_grund2.py` und `rosen_zustand.py`.
 
 1. **Anlage.** `vorgabe.py` rechnet ein Höhenbild: wo Weg, Brücke, Mauer und Beete liegen und wie groß sie sind. Die KI malt es streng aus. Lage und Größe stimmen, die Malerei ist noch fleckig.
 2. **Grundlage.** `teich_grund.py` glättet die Flecken, ordnet die Pflanzen und gleicht die Farben an das beste Bild an. Das Ergebnis ist nur eine grobe Unterlage.
@@ -46,9 +46,11 @@ Erprobt am Seerosenteich (17.12.2026), Werkzeuge in `garten/bau/`.
 4. **Was wächst.** `teich_zustand.py vorlagen` setzt ins fertige Bild grob hinein, was dazukommt (Enten, Boot, Blumen), und nimmt in einer zweiten Fassung die Seerosen heraus. Die KI übermalt beides leicht (0,5). Ringe, Schatten und Licht entstehen dabei von selbst.
 5. **Nur das Geänderte übernehmen.** `teich_zustand.py ebenen` schneidet die geänderten Stellen mit weichem Rand heraus. Das gute Bild bleibt überall sonst unberührt. Die App blendet die Stellen ein.
 
-Seerosenteich: Grundbild und 12 Ebenen, zusammen rund 360 KB. Text und Einstellungen stehen im Skill `garten-grafik`.
+Seerosenteich: Grundbild und 12 Ebenen, zusammen rund 360 KB. Rosengarten: Grundbild und 8 Ebenen, zusammen rund 400 KB. Text und Einstellungen stehen im Skill `garten-grafik`.
 
-**Noch nicht erprobt:** ein Bereich mit Beeten statt Wasser (Rosengarten) bis zum Ende, der Übergang zwischen zwei Bereichen, ein iPhone.
+**Beim Rosengarten dazugelernt:** Leere Beete wischt die KI im ganzen Bild glatt. Kleine Rosenstöcke, Tiere, Korb und Brunnenwasser gelingen nur in vergrößerten Ausschnitten. Die Anlage brauchte zwei Runden Unterlage, weil zuerst zu viel Rasen im Bild war.
+
+**Noch nicht erprobt:** der Übergang zwischen zwei Bereichen, ein iPhone.
 
 Die Werkzeuge des verworfenen Baukastens (`schneiden.py`, `kleines.py`, `boden.py`, `baender.py`, `rondell.py`, `stile.py`) gehören zu den Seiten `garten-varianten.html` und `garten-stile.html`. Einzelne Dinge daraus, etwa Ente, Frosch und Boot, dienen als grobe Vorlage in Schritt 4.
 
@@ -225,6 +227,8 @@ Drei Rosenbeete um einen Brunnen. Boden: altrosa Kies (`#dfaa9c`). Form B.
 
 **Alles im Bereich geschafft:** Ein Rosenbogen.
 
+**Gemalt (22.12.2026, `geruest/garten-rosen.html`), abweichend vom Vorschlag oben:** altes rosa Pflaster statt Kies, weil es zum Kloster passt und weniger leer wirkt. Ein Korb mit geschnittenen Rosen statt der Glaskugel, weil man ihn sofort erkennt. Beides hat Daniel noch nicht beurteilt.
+
 ### 9. Heckengarten (Thema „Halbton, Kreuz und Be“)
 
 Drei große geschnittene Hecken, jede in einer anderen Form. Boden: sattgrüner Rasen (`#86ab5c`). Form A.
@@ -345,9 +349,9 @@ Sie steht am Ende vor dem Abendhimmel. **Am Anfang:** Die Fenster sind dunkel, d
    | Dagegen | am wenigsten besonders, große Flächen etwas glatt | Steine unruhig, blasse Böden trennen die Bereiche weniger, vorhandene Bilder müssten neu gemalt werden, mehr Fehlversuche | dunkel und dicht, rote Rosen und Laub verschwimmen auf dem Handy, vorhandene Bilder müssten neu gemalt werden |
    | Größe je Bereich | etwa 350 KB | 490 bis 590 KB | 670 bis 690 KB |
 
-3. **Seerosenteich nach dem neuen Vorgehen liegt vor (17.12.2026):** `geruest/garten-teich.html`. Daniel beurteilt die Malerei. Trifft sie, folgt der Rosengarten auf demselben Weg, dann der Übergang zwischen beiden, dann die übrigen Bereiche und die Kapelle, jeder als ein Bild.
+3. **Seerosenteich nach dem neuen Vorgehen liegt vor (17.12.2026):** `geruest/garten-teich.html`. Die Malerei trifft (Daniel, 22.12.2026: „Ja, Rosengarten malen“). **Der Rosengarten liegt auf demselben Weg vor (22.12.2026):** `geruest/garten-rosen.html`. Daniel beurteilt ihn. Danach folgen der Übergang zwischen beiden, dann die übrigen Bereiche und die Kapelle, jeder als ein Bild.
 4. Den Garten in die App einbauen: erster Reiter, nur die sichtbaren Bereiche laden, „Weiter“, Gießkanne für die Pflege, Gartenplan. Die Liste bleibt erreichbar.
 5. Prüfen: echtes Handy, Dateigröße je Bereich höchstens etwa 450 KB, Zustand auch ohne Farbe erkennbar.
 6. Die alten Gartenbilder aus dem Repository nehmen und in ARCHIV.md vermerken.
 
-**Nicht geprüft:** iPhone, schwache Handys, wie der ganze Garten beim Scrollen wirkt. Nach dem neuen Vorgehen gemalt ist bisher nur der Seerosenteich.
+**Nicht geprüft:** iPhone, schwache Handys, wie der ganze Garten beim Scrollen wirkt. Nach dem neuen Vorgehen gemalt sind bisher der Seerosenteich und der Rosengarten. Ohne Farbe heben sich die roten Rosen kaum vom Laub ab, das volle Beet erkennt man dann an der Form.
