@@ -116,3 +116,25 @@ if __name__ == "__main__" and sys.argv[1] == "vorlagen":
     m = leer(); i = laube(bild(), m); masken["alles"] = m > 0; Z.ablegen(f"{NAME}-z-alles", i, 0, 312, 384)
     for k in KLEIN: i, m = klein(k); masken[k] = m > .3; Z.ablegen(f"{NAME}-z-{k}", i, *ort(k))
     os.remove("garten/bau/vorgabe/.klein.png"); np.savez_compressed(f"garten/bau/vorgabe/{NAME}-z-masken.npz", **masken)
+
+def licht(i):
+    """Farben der Dämmerung kräftiger, Helligkeit etwas mehr Umfang."""
+    a = lab(np.clip(i, 0, 255)); l = a[..., 0] / 100; a[..., 0] = 100 * (l + .35 * l * (1 - l) * (l - .3) + .01); a[..., 1:] *= 1.22; return bgr(a).astype(np.float32)
+
+def ebenen():
+    from umrisse import umriss_gross, holen, mit_schein, lichtfleck
+    an = bild(); voll = lichter_aus(an); grund = voll.astype(np.float32); zonen = {k: vieleck((H, B), p).astype(np.float32) for k, p in ZONEN.items()}; masken = np.load(f"garten/bau/vorgabe/{NAME}-z-masken.npz"); eis = cv2.dilate(eisen(an) | glaeser(), np.ones((5, 5), np.uint8)).astype(np.float32)
+    for k, (x, y, s) in AUS.items():
+        frei = np.minimum.reduce([1 - cv2.dilate(z, np.ones((25, 25), np.uint8)) for z in zonen.values()]); q = Z.ausschnitt(Z.lies(NAME, k), x, y, s, s, voll, frei); m = (Z.rand(zonen[k], 9, 4) * (1 - cv2.GaussianBlur(eis, (0, 0), 1)))[..., None]; grund = grund * (1 - m) + q * m
+    fleck = leer(); [cv2.circle(fleck, q, 7, 1, -1) for q in ((626, 1320), (579, 1427), (658, 550), (614, 649))]; grund = cv2.inpaint(np.clip(grund, 0, 255).astype(np.uint8), fleck, 5, cv2.INPAINT_TELEA).astype(np.float32)      # verirrte helle Punkte
+    e = Z.Ebenen(NAME, licht); e.grund(grund)
+    for k in ZONEN: e.dazu(k, voll.astype(np.float32), Z.rand(zonen[k], 21, 4) * (1 - cv2.GaussianBlur(eis, (0, 0), 1)), art="pflicht")
+    d = np.abs(lab(an) - lab(voll)); d = cv2.GaussianBlur(d.sum(2).astype(np.float32), (0, 0), 5); a = np.clip((d - 1.2) / 5, 0, 1); a = np.maximum(a, cv2.GaussianBlur(eis, (0, 0), 1)); e.dazu("laternen", an.astype(np.float32), a, art="pflicht")
+    m = masken["alles"].astype(np.float32); q = holen(NAME, "alles", m, 0, 312, 384, an); g = umriss_gross(NAME, "alles", m, 0, 312, 384, 11, 27); x, y = LAUBE[0], LAUBE[1] - 28; q, g = np.roll(q, -28, 0), np.roll(g, -28, 0); e.dazu("laube", *mit_schein(q, g, lichtfleck(x, y + 10, 190, 62, .34)), art="alles")      # vor den kleinen Dingen, damit die Eule auf dem Gerüst davor sitzt
+    for n, k in enumerate(KLEIN, 1):
+        art, x, f, b, _ = KLEIN[k]; u, v, s = ort(k); m = masken[k].astype(np.float32); q = holen(NAME, k, m, u, v, s, an); g = umriss_gross(NAME, k, m, u, v, s, 11, 25)
+        if art == "windlicht": e.dazu(k, *mit_schein(q, g, np.maximum(lichtfleck(x, f - 4, 84, 50, .34), lichtfleck(x, f - 30, 52, 52, .3))), art="freiwillig", ab=n); continue
+        sch = Z.umriss((x + 30, f + 42, 58, 15)) if k == "klein5" else Z.umriss((x + 8, f + 1, 26, 6)); e.dazu(k, *Z.mit_schatten(q, g, sch, .3 if k == "klein5" else .45, 5, (52, 38, 26)), art="freiwillig", ab=n)
+    e.fertig()
+
+if __name__ == "__main__" and sys.argv[1] == "ebenen": ebenen()

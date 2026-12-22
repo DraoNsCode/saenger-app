@@ -13,14 +13,16 @@ TUER = bogen_(499, 934, 38, 134)
 AUS = {"kapelle": (60, 590, 520), "turm": (90, 340, 200), "rosen": (340, 620, 360), "tauben": (200, 400, 250)}
 TAUBEN = [(272, 508, 48, 0), (322, 506, 44, 1), (412, 502, 46, 1)]
 
-def bild(): return cv2.imread("garten/bau/blatt/kapelle/voll-roh.webp")
+def bild():
+    i = cv2.imread("garten/bau/blatt/kapelle/voll-roh.webp"); m = leer(); [cv2.ellipse(m, (x, y), (a, b), 0, 0, 360, 1, -1) for x, y, a, b in PUNKTE]; return cv2.inpaint(i, m, 6, cv2.INPAINT_TELEA)
+PUNKTE = [(666, 1327, 13, 13), (55, 1235, 14, 12), (98, 1236, 12, 12), (98, 1552, 26, 14)]                # verirrte Farbkleckse
 
 def licht_an(i, m):
     """Warmes Licht: Fenster und offene Tür, Schein auf Wand, Schwelle und Weg."""
     voll = i.copy(); yy, xx = np.mgrid[:H, :B]
     def schein(x, y, a, b, k): nonlocal i; g = np.exp(-(((xx - x) / a) ** 2 + ((yy - y) / b) ** 2) * 1.6)[..., None] * k; i = np.clip(i + (np.array((120, 204, 255), float) - i) * g * (.35 + .65 * i / 255), 0, 255).astype(np.uint8)
     for x, y, a, b in ((163, 780, 60, 74), (276, 786, 60, 74), (166, 420, 36, 52), (229, 420, 40, 52), (503, 655, 50, 50), (499, 860, 100, 120)): schein(x, y, a, b, .34)
-    s = vieleck((H, B), [(462, 934), (538, 934), (620, 1090), (500, 1100)]); i = weich(i, s, np.clip(i * .55 + np.array((120, 204, 255)) * .45, 0, 255).astype(np.uint8), 14)
+    s = vieleck((H, B), [(470, 934), (540, 934), (612, 984), (650, 1050), (662, 1120), (590, 1120), (570, 1050), (530, 990)]); i = weich(i, s, np.clip(i * .55 + np.array((120, 204, 255)) * .45, 0, 255).astype(np.uint8), 14)
     for p in FENSTER:
         p = np.array(p, float); c = p.mean(0); cv2.fillPoly(i, [np.int32(p)], (84, 188, 250), cv2.LINE_AA); cv2.fillPoly(m, [np.int32(p)], 1); cv2.fillPoly(i, [np.int32(c + (p - c) * [.6, .7] + [0, 6])], (160, 232, 255), cv2.LINE_AA); x0, x1, y0, y1 = p[:, 0].min(), p[:, 0].max(), p[:, 1].min(), p[:, 1].max()
         cv2.line(i, (int(c[0]), int(y0)), (int(c[0]), int(y1)), (62, 84, 120), 3, cv2.LINE_AA)
@@ -58,3 +60,21 @@ if __name__ == "__main__" and sys.argv[1] == "vorlagen":
     for k in ("kapelle", "turm"): Z.ablegen(f"{NAME}-z-{k}", an, *AUS[k])
     for k, f in (("rosen", rosen), ("tauben", tauben)): m = leer(); i = f(an.copy(), m); masken[k] = m > 0; Z.ablegen(f"{NAME}-z-{k}", i, *AUS[k])
     os.remove("garten/bau/vorgabe/.klein.png"); np.savez_compressed(f"garten/bau/vorgabe/{NAME}-z-masken.npz", **masken)
+
+def licht(i):
+    a = lab(np.clip(i, 0, 255)); l = a[..., 0] / 100; a[..., 0] = 100 * (l + .3 * l * (1 - l) * (l - .3) + .008); a[..., 1:] *= 1.18; return bgr(a).astype(np.float32)
+
+def ebenen():
+    from umrisse import umriss_gross, holen
+    voll = bild(); masken = np.load(f"garten/bau/vorgabe/{NAME}-z-masken.npz"); an = cv2.imread("garten/bau/vorgabe/kapelle-z-an.webp"); e = Z.Ebenen(NAME, licht); e.grund(voll)
+    # Licht: Fenster und Tür aus den übermalten Ausschnitten, der weiche Schein ringsum aus der Rechnung
+    hell = an.astype(np.float32); offen = masken["kapelle"].astype(np.float32)
+    for k in ("kapelle", "turm"): x, y, s = AUS[k]; q = holen(NAME, k, offen, x, y, s, an, 21); m = np.zeros((H, B), np.float32); m[y:y + s, x:x + s] = 1; m = (cv2.GaussianBlur(cv2.dilate(offen, np.ones((13, 13), np.uint8)), (0, 0), 3) * m)[..., None]; hell = hell * (1 - m) + q * m
+    d = cv2.GaussianBlur(np.abs(an.astype(np.float32) - voll).sum(2), (0, 0), 4); a = np.maximum(np.clip((d - 3) / 16, 0, 1), cv2.GaussianBlur(cv2.dilate(offen, np.ones((15, 15), np.uint8)), (0, 0), 3)); e.dazu("licht", hell, a, art="pflicht")
+    for k, sch in (("rosen", None), ("tauben", None)):
+        x, y, s = AUS[k]; m = masken[k].astype(np.float32); q = holen(NAME, k, m, x, y, s, an, 21); g = umriss_gross(NAME, k, m, x, y, s, 7, 17)
+        if k == "tauben": w = np.float32([[1.22, 0, 346 - 1.22 * 272], [0, 1.22, 505 - 1.22 * 507]]); q, g = cv2.warpAffine(q, w, (B, H), flags=cv2.INTER_CUBIC), cv2.warpAffine(g, w, (B, H))           # etwas größer und weg vom weißen Turm
+        e.dazu(k, *Z.mit_schatten(q, g, np.roll(g, (6, 7), (0, 1)), .34 if k == "rosen" else 0, 3, (90, 74, 84)), art="alles")
+    e.fertig()
+
+if __name__ == "__main__" and sys.argv[1] == "ebenen": ebenen()
