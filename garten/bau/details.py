@@ -14,15 +14,16 @@ NEU = {
  "lavendel": {"klein1": ("eidechse", 716, 1586, 84, 0, dict(bunt=.72, mass=.86, satt=.8)), "klein2": ("kupferkanne", 900, 1782, 106, 1, {}), "klein3": ("falter-drei", 350, 470, 96, 0, dict(fliegt=46)), "klein4": ("falter", 682, 716, 46, 1, dict(fliegt=22)), "klein5": ("spatz-schaut", 862, 1500, 58, 0, {}), "klein6": ("lavendelkorb", 152, 1706, 112, 0, {}),
               "bank": ("bank", 158, 1124, 256, 0, {})},
  "stein": {"klein1": ("murmel-liegt", 662, 1354, 128, 0, dict(nach=(20, 24))), "klein2": ("steine-hoch", 172, 1560, 74, 0, {}), "klein3": ("murmel-blume", 296, 1612, 84, 0, {}), "klein4": ("wasseramsel", 902, 1128, 92, 1, {}), "klein5": ("schuh", 258, 992, 82, 0, {}), "klein6": ("steine-flach", 466, 566, 96, 0, {}),
-           "muehle": ("muehle", 852, 694, 292, 0, dict(nach=(24, 0)))},
+           "muehle": ("muehle", 876, 678, 282, 0, {})},
  "wein": {"klein1": ("igel-geht", 330, 1786, 96, 0, {}), "klein2": ("kuerbisse", 128, 1520, 104, 0, dict(mass=1.2)), "klein3": ("igel-familie", 894, 1330, 108, 0, dict(mass=1.18)), "klein5": ("igel-apfel", 142, 800, 104, 0, {}), "klein6": ("zuber", 742, 462, 96, 0, {}),
           "klein7": ("weinkrug", 930, 1782, 78, 0, dict(hell=7)), "klein8": ("apfelkorb", 74, 1000, 102, 1, {}), "klein9": ("spatz-pickt", 716, 1128, 70, 0, dict(satt=.85)), "wagen": ("wagen", 852, 724, 330, 0, {})},
  "kreuzgang": {"klein1": ("katze-schlaeft", 226, 1580, 106, 0, dict(satt=.82, hell=-4)), "klein2": ("traenke", 338, 754, 118, 0, {}), "klein3": ("buch", 806, 474, 82, 0, {}), "klein4": ("toepfe", 716, 730, 108, 0, {}), "klein5": ("katze-putzt", 950, 1808, 84, 0, dict(nach=(-316, -140), satt=.82, hell=-4)), "klein6": ("eimer", 636, 1476, 84, 0, {}),
                "glocke": ("glocke", 800, 1776, 268, 0, {})},
  "terrassen": {"klein2": ("giesskanne", 668, 1330, 100, 0, {}), "klein3": ("rabe-pickt", 190, 982, 120, 0, {}), "klein4": ("windrad-weiss", 856, 830, 92, 0, dict(mass=.9, satt=.9, hell=-4)), "klein5": ("rabe-fliegt", 938, 172, 112, 0, dict(fliegt=60)), "klein6": ("tomatenkorb", 634, 548, 96, 0, {})},
- "hecken": {"klein1": ("steinhase", 130, 1590, 86, 0, dict(bunt=.3)), "klein2": ("hoernchen-rennt", 700, 1330, 124, 0, dict(bunt=.78, ton=(.98, 1, .93), mass=.84, satt=.9)), "klein3": ("urne", 836, 1164, 92, 0, {}), "klein4": ("hoernchen-nuss", 428, 1086, 88, 0, dict(bunt=.78, ton=(.98, 1, .93), mass=.84, satt=.9)), "klein6": ("hoernchen-graebt", 958, 720, 100, 0, dict(bunt=.78, ton=(.98, 1, .93), mass=.84, satt=.9))},
- "abend": {"klein1": ("eule-schlaeft", 276, 106, 54, 0, dict(ton=NACHT)), "klein2": ("kerzenglaeser", 326, 1604, 84, 0, dict(schein=1, bunt=.7, ton=(.72, .84, .92))), "klein3": ("eule-fliegt", 800, 420, 124, 0, dict(ton=NACHT, fliegt=70)), "klein4": ("gluehwuermchen", 420, 1010, 150, 0, {})}}
-GROSS = {"lavendel": "bank", "stein": "muehle", "wein": "wagen", "kreuzgang": "glocke"}
+ "hecken": {"pavillon": ("pavillon", 158, 742, 302, 0, dict(wurf=(200, 706, 150, 74))), "klein1": ("steinhase", 130, 1590, 86, 0, dict(bunt=.3)), "klein2": ("hoernchen-rennt", 700, 1330, 124, 0, dict(bunt=.78, ton=(.98, 1, .93), mass=.84, satt=.9)), "klein3": ("urne", 836, 1164, 92, 0, {}), "klein4": ("hoernchen-nuss", 428, 1086, 88, 0, dict(bunt=.78, ton=(.98, 1, .93), mass=.84, satt=.9)), "klein6": ("hoernchen-graebt", 958, 720, 100, 0, dict(bunt=.78, ton=(.98, 1, .93), mass=.84, satt=.9))},
+ "abend": {"laube": ("laube", 150, 652, 300, 0, dict(schein=2.2)), "klein1": ("eule-schlaeft", 276, 106, 54, 0, dict(ton=NACHT)), "klein2": ("kerzenglaeser", 326, 1604, 84, 0, dict(schein=1, bunt=.7, ton=(.72, .84, .92))), "klein3": ("eule-fliegt", 800, 420, 124, 0, dict(ton=NACHT, fliegt=70)), "klein4": ("gluehwuermchen", 420, 1010, 150, 0, {})},
+ "rosen": {"klein2": ("rosenkugel", 168, 1064, 64, 0, dict(unter="zwei", bunt=1))}}
+GROSS = {"lavendel": "bank", "stein": "muehle", "wein": "wagen", "kreuzgang": "glocke", "hecken": "pavillon", "abend": "laube"}
 S_KLEIN, S_GROSS = 256, 440                                                 # Seite der Ausschnitte im Garten
 
 def motiv(name, breite, sp):
@@ -41,12 +42,15 @@ def gluehwuermchen(x, y, b, seed=8):
 def lichtfleck(x, y, a, b, kraft):
     yy, xx = np.mgrid[:H, :B]; g = np.exp(-(((xx - x) / a) ** 2 + ((yy - y) / b) ** 2) * 1.6) * kraft; return np.where(g > .012, g, 0).astype(np.float32)
 
+def lichtschein(e): g = e[5]["schein"]; return np.maximum(lichtfleck(e[1], e[2] - 6 * g, 110 * g, 60 * g, .36), lichtfleck(e[1], e[2] - 40 * g, 70 * g, 60 * g, .3))
+
 def form(e):
     """Farbe, Deckung und Schatten des Motivs im ganzen Bild."""
     n, x, f, b, sp, o = e; t, s, mx, my = motiv(n, b, sp); t[..., :3] *= np.array(o.get("ton", (1, 1, 1))); l = lab(np.clip(t[..., :3], 0, 255).astype(np.uint8)); l[..., 1:] *= o.get("bunt", .92); t[..., :3] = bgr(l)
     h, w = s.shape; x0, y0 = x - mx, f - my; u0, u1, v0, v1 = max(0, x0), min(B, x0 + w), max(0, y0), min(H, y0 + h); k = np.s_[v0 - y0:v1 - y0, u0 - x0:u1 - x0]; q, a, c = np.zeros((H, B, 3), np.float32), np.zeros((H, B), np.float32), np.zeros((H, B), np.float32)
     q[v0:v1, u0:u1] = t[k][..., :3]; a[v0:v1, u0:u1] = t[k][..., 3] / 255; c[v0:v1, u0:u1] = s[k]
-    if "fliegt" in o: ys, _ = np.where(a > .3); fuss = ys.max(); c = cv2.GaussianBlur(cv2.warpAffine(a, np.float32([[.8, 0, x * .2 + 14], [0, .34, fuss - .34 * (ys.min() + ys.max()) / 2 + o["fliegt"] * .5]]), (B, H)), (0, 0), 3) * .26
+    if "wurf" in o: c = cv2.GaussianBlur(Z.umriss(o["wurf"]).astype(np.float32), (0, 0), 4) * .3                    # eigener Schlagschatten, wenn der gemalte am Blattrand abgeschnitten ist
+    elif "fliegt" in o: ys, _ = np.where(a > .3); fuss = ys.max(); c = cv2.GaussianBlur(cv2.warpAffine(a, np.float32([[.8, 0, x * .2 + 14], [0, .34, fuss - .34 * (ys.min() + ys.max()) / 2 + o["fliegt"] * .5]]), (B, H)), (0, 0), 3) * .26
     else: c = np.maximum(c * .95, cv2.GaussianBlur(Z.umriss((x, f - max(3, int(b * .05)), int(b * .34), max(4, int(b * .07)))), (0, 0), 2.6) * (.4 if b < 200 else 0))
     return q, a, cv2.GaussianBlur(c, (0, 0), 1.2)
 
@@ -54,7 +58,8 @@ def auf(i, q, a): a = a[..., None]; return i * (1 - a) + q * a
 
 def grundbild(n):
     """Fertiger Bereich ohne die Details, die ersetzt werden."""
-    return Z.bauen(n, lambda e: e["name"] not in NEU[n]).astype(np.float32)
+    unter = [e[5]["unter"] for e in NEU[n].values() if "unter" in e[5]]                                   # was hinter einem Beet steht, wird im leeren Beet gemalt und liegt später darunter
+    return Z.bauen(n, lambda e: e["name"] not in NEU[n] and not unter).astype(np.float32)
 
 def dunkel(n): return (52, 38, 26) if n == "abend" else (46, 40, 56)
 
@@ -63,7 +68,7 @@ def setzen(n):
     for k, e in sorted(NEU[n].items(), key=lambda z: z[1][2]):
         if e[0] == "gluehwuermchen": i = auf(i, *gluehwuermchen(*e[1:4])); continue
         q, a, s = form(e); s = s * (1 - a)
-        if "schein" in e[5]: i = auf(i, np.full((H, B, 3), (110, 200, 250), np.float32), np.maximum(lichtfleck(e[1], e[2] - 6, 110, 60, .36), lichtfleck(e[1], e[2] - 40, 70, 60, .3)) * (1 - a))
+        if "schein" in e[5]: i = auf(i, np.full((H, B, 3), (110, 200, 250), np.float32), lichtschein(e) * (1 - a))
         else: i = auf(i, np.full((H, B, 3), dunkel(n), np.float32), s)
         i = auf(i, q, a); m[k] = a
     return np.clip(i, 0, 255).astype(np.uint8), m
@@ -72,6 +77,13 @@ def ort(n, k, m):
     s = S_GROSS if k in GROSS.values() else S_KLEIN; ys, xs = np.where(m > .3); x, y = (xs.min() + xs.max()) // 2, (ys.min() + ys.max()) // 2; return int(min(max(0, x - s // 2), B - s)), int(min(max(0, y - s // 2), H - s)), s
 
 ROH = ("murmel-blume", "spatz-pickt", "windrad-weiss")                                                                   # hier hat die Übermalung etwas verdorben (dritter Kopf, Blatt davor, Stiel verschwindet)
+
+def freistellen(n, d, ding, beet):
+    """Die Ebene eines Beets enthält auch Boden zwischen den Pflanzen. Wo dahinter ein Ding steht, wird dieser Boden durchsichtig und dafür ins Grundbild übernommen."""
+    z = f"garten/bau/teile/{n}/"; b = next(e for e in d["ebenen"] if e["name"] == beet); o = np.s_[b["y"]:b["y"] + b["h"], b["x"]:b["x"] + b["b"]]; m = np.zeros((H, B), np.float32); m[ding["y"]:ding["y"] + ding["h"], ding["x"]:ding["x"] + ding["b"]] = cv2.imread(z + ding["name"] + ".webp", -1)[..., 3] > 90
+    voll = Z.bauen(n, lambda e: e["name"] == beet).astype(np.float32); a = lab(cv2.GaussianBlur(voll.astype(np.uint8), (0, 0), .7)); pfl = cv2.morphologyEx(((a[..., 1] < -3) | (a[..., 2] > 34)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)); y0 = b["y"] + 40; pfl[:y0] = 0; q, l, st, _ = cv2.connectedComponentsWithStats(pfl); pfl = np.isin(l, [i for i in range(1, q) if st[i, 4] > 60]).astype(np.uint8); pfl = cv2.GaussianBlur(cv2.dilate(pfl, np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), .8)
+    g = cv2.imread(z + "grund.webp").astype(np.float32); w = (cv2.GaussianBlur(cv2.dilate(m, np.ones((9, 9), np.uint8)), (0, 0), 2.5) * (1 - pfl))[..., None]; w[:b["y"]] = 0; cv2.imwrite(z + "grund.webp", np.clip(g * (1 - w) + voll * w, 0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 90])
+    t = cv2.imread(z + beet + ".webp", -1); loch = np.clip(cv2.GaussianBlur(cv2.dilate(m, np.ones((3, 3), np.uint8)), (0, 0), .8) * 1.3, 0, 1) * (1 - pfl); t[..., 3] = (t[..., 3] * (1 - loch[o])).astype(np.uint8); cv2.imwrite(z + beet + ".webp", t, [cv2.IMWRITE_WEBP_QUALITY, 90])
 
 def ebenen():
     """Übermalte Ausschnitte zurückholen, Umriss im Großen suchen, Ebenen und plan.json der Bereiche erneuern."""
@@ -90,7 +102,7 @@ def ebenen():
                 q = np.clip(q.astype(np.float32) + cv2.GaussianBlur((rein - q) * fern[..., None], (0, 0), b) / (cv2.GaussianBlur(fern, (0, 0), b)[..., None] + 1e-3), 0, 255)                  # Farbe ringsum wie im Garten
                 r = greifen(q, (vor > .5).astype(np.uint8), 11 if w > 600 else 7, 13 if w > 600 else 7); r = np.maximum(cv2.GaussianBlur(r, (0, 0), 1), 0); r = np.minimum(r, cv2.dilate(vor, np.ones((9, 9), np.uint8)))
                 f = np.zeros((H, B, 3), np.float32); t = np.zeros((H, B), np.float32); f[y:y + g, x:x + g] = cv2.resize(q, (g, g), interpolation=cv2.INTER_AREA); t[y:y + g, x:x + g] = cv2.resize(r, (g, g), interpolation=cv2.INTER_AREA)
-                licht = "schein" in e[5]; farbe = (110, 200, 250) if licht else dunkel(n); s = np.maximum(lichtfleck(e[1], e[2] - 6, 110, 60, .36), lichtfleck(e[1], e[2] - 40, 70, 60, .3)) if licht else s; s = s * (1 - t); al = t + s
+                licht = "schein" in e[5]; farbe = (110, 200, 250) if licht else dunkel(n); s = lichtschein(e) if licht else s; s = s * (1 - t); al = t + s
                 f = (f * t[..., None] + np.array(farbe, np.float32) * s[..., None]) / np.maximum(al, 1e-4)[..., None]
             o = e[5] if e[0] != "gluehwuermchen" else {}
             if o:                                                                                        # nach dem Malen: Größe um den Fußpunkt, Farbkraft, Helligkeit
@@ -99,6 +111,8 @@ def ebenen():
                 l = lab(np.clip(f, 0, 255).astype(np.uint8)); l[..., 1:] *= o.get("satt", 1); l[..., 0] += o.get("hell", 0); f = bgr(l).astype(np.float32)
             if e[0] != "gluehwuermchen" and k not in GROSS.values(): f = np.where(al[..., None] > .02, cv2.GaussianBlur(f * al[..., None], (0, 0), .6) / np.maximum(cv2.GaussianBlur(al, (0, 0), .6), 1e-3)[..., None], f)      # so weich wie der gemalte Grund
             ys, xs = np.where(al > .012); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1; cv2.imwrite(z + k + ".webp", np.dstack([np.clip(f, 0, 255), np.clip(al, 0, 1) * 255])[y0:y1, x0:x1].astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 90]); dx, dy = e[5].get("nach", (0, 0)) if e[0] != "gluehwuermchen" else (0, 0); alt[k].update(x=int(x0 + dx), y=int(y0 + dy), b=int(x1 - x0), h=int(y1 - y0))
+        for k, e in NEU[n].items():
+            if "unter" in e[5]: freistellen(n, d, alt[k], e[5]["unter"]); r = [q for q in d["ebenen"] if q["name"] != k]; r.insert([q["name"] for q in r].index(e[5]["unter"]), alt[k]); d["ebenen"] = r
         json.dump(d, open(z + "plan.json", "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
     with ThreadPoolExecutor(3) as p: list(p.map(bereich, sys.argv[2:] or NEU))
 
