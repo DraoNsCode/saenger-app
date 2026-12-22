@@ -21,7 +21,13 @@ NEU = {
  "terrassen": {"klein2": ("giesskanne", 668, 1330, 100, 0, {}), "klein3": ("rabe-pickt", 190, 982, 120, 0, {}), "klein4": ("windrad-weiss", 856, 830, 92, 0, dict(mass=.9, satt=.9, hell=-4)), "klein5": ("rabe-fliegt", 938, 172, 112, 0, dict(fliegt=60)), "klein6": ("tomatenkorb", 634, 548, 96, 0, {})},
  "hecken": {"pavillon": ("pavillon", 50, 728, 485, 0, dict(wurf=(92, 664, 236, 100))), "klein1": ("steinhase", 130, 1590, 86, 0, dict(bunt=.3)), "klein2": ("hoernchen-rennt", 700, 1330, 124, 0, dict(bunt=.78, ton=(.98, 1, .93), mass=.84, satt=.9)), "klein3": ("urne", 836, 1164, 92, 0, {}), "klein4": ("hoernchen-nuss", 428, 1086, 88, 0, dict(bunt=.78, ton=(.98, 1, .93), mass=.84, satt=.9)), "klein6": ("hoernchen-graebt", 958, 720, 100, 0, dict(bunt=.78, ton=(.98, 1, .93), mass=.84, satt=.9))},
  "abend": {"laube": ("laube", 85, 656, 480, 0, dict(schein=3.2)), "klein1": ("eule-schlaeft", 276, 106, 54, 0, dict(ton=NACHT)), "klein2": ("kerzenglaeser", 326, 1604, 84, 0, dict(schein=1, bunt=.7, ton=(.72, .84, .92))), "klein3": ("eule-fliegt", 800, 420, 124, 0, dict(ton=NACHT, fliegt=70)), "klein4": ("gluehwuermchen", 420, 1010, 150, 0, {})},
- "rosen": {"klein2": ("schildkroete", 246, 846, 104, 0, dict(satt=.9))}}
+ "rosen": {"klein2": ("schildkroete", 246, 846, 104, 0, dict(satt=.9))},
+ # letzte fünf Bereiche (große Stücke dort aus gruppe3_gross.py)
+ "obst": {"klein1": ("amsel", 626, 1100, 84, 0, {}), "klein2": ("vogelhaus", 838, 424, 72, 0, {}), "klein3": ("lamm", 126, 918, 122, 0, {}), "klein4": ("narzissentopf", 316, 352, 68, 0, {}), "klein5": ("nest", 742, 506, 78, 0, {}), "klein6": ("kueken", 676, 1776, 96, 0, {}), "klein7": ("milchkanne", 972, 1192, 66, 0, {}), "klein8": ("primelkiste", 112, 1524, 108, 0, {})},
+ "hof": {"klein1": ("taube", 182, 100, 80, 0, {}), "klein2": ("krug-blau", 236, 386, 74, 0, {}), "klein3": ("zitronenkorb", 122, 1560, 104, 0, {}), "klein4": ("besen", 190, 1794, 130, 0, {}), "klein5": ("hauswurz", 962, 1216, 92, 0, {}), "klein6": ("brotkorb", 660, 1236, 100, 0, {}), "klein7": ("hocker", 934, 1806, 84, 0, {}), "klein8": ("rotkehlchen", 700, 1752, 62, 0, {})},
+ "gemuese": {"klein1": ("huhn", 262, 484, 104, 0, {}), "klein2": ("moehrenkorb", 92, 1000, 102, 0, {}), "klein3": ("maulwurf", 800, 1372, 94, 0, {}), "klein4": ("handschuhe", 112, 1594, 96, 0, {}), "klein5": ("zwiebeln", 96, 520, 84, 0, {}), "klein6": ("schnecke", 936, 1794, 68, 0, {}), "klein7": ("zinkkanne", 272, 1796, 104, 0, {})},
+ "kraeuter": {"klein1": ("blaumeise", 692, 1316, 60, 0, {}), "klein2": ("kraeutertopf", 664, 474, 86, 0, {}), "klein3": ("moerser", 326, 470, 86, 0, {}), "klein4": ("kraeuterbund", 236, 1446, 122, 0, {}), "klein5": ("teekanne", 836, 1326, 106, 0, {}), "klein6": ("kamillenkorb", 62, 1366, 96, 0, {}), "klein7": ("erdschale", 166, 1804, 104, 0, {})},
+ "korn": {"klein1": ("hase", 336, 1796, 92, 0, {}), "klein2": ("picknickkorb", 66, 1822, 112, 0, {}), "klein3": ("feldmaus", 470, 1206, 56, 0, {}), "klein4": ("sonnenblumen", 650, 356, 74, 0, {}), "klein5": ("rebhuhn", 574, 1508, 94, 0, {}), "klein6": ("mohnkrug", 706, 700, 62, 0, {}), "klein7": ("kornsack", 806, 1832, 100, 0, {})}}
 GROSS = {"lavendel": "bank", "wein": "wagen", "kreuzgang": "glocke", "hecken": "pavillon", "abend": "laube"}
 S_KLEIN, S_GROSS = 256, 440                                                 # Seite der Ausschnitte im Garten
 
@@ -82,7 +88,7 @@ def ebenen():
     from concurrent.futures import ThreadPoolExecutor
     platz = {q: p for p, q in enumerate(bogen())}
     def bereich(n):
-        voll, m = setzen(n); z = f"garten/bau/teile/{n}/"; d = json.load(open(z + "plan.json", encoding="utf-8")); alt = {e["name"]: e for e in d["ebenen"]}
+        voll, m = setzen(n); z = f"garten/bau/teile/{n}/"; d = json.load(open(z + "plan.json", encoding="utf-8")); vorn = {e["name"] for e in d["ebenen"]}; d["ebenen"] += [dict(name=k, art="freiwillig", ab=j + 1) for j, k in enumerate(NEU[n]) if k not in vorn]; alt = {e["name"]: e for e in d["ebenen"]}
         for k, e in NEU[n].items():
             if e[0] == "gluehwuermchen": f, al = gluehwuermchen(*e[1:4])
             else:

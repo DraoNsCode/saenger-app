@@ -23,6 +23,7 @@ def ablegen(name, i, x, y, b, h=None):
 
 def ausschnitt(neu, x, y, b, h, vorbild, frei):
     """Übermalten Ausschnitt an seine Stelle legen, grobe Farbe wie im Vorbild (gemessen, wo nichts Neues steht)."""
+    b, h = min(b, vorbild.shape[1] - x), min(h, vorbild.shape[0] - y)                                  # wie beim Ablegen am Bildrand gekappt
     a = cv2.resize(neu, (b, h), interpolation=cv2.INTER_AREA).astype(np.float32); o = np.s_[y:y + h, x:x + b]; v = vorbild[o].astype(np.float32); g = frei[o].astype(np.float32); w = max(b, h) / 8
     i = vorbild.astype(np.float32).copy(); i[o] = np.clip(a + cv2.GaussianBlur((v - a) * g[..., None], (0, 0), w) / (cv2.GaussianBlur(g, (0, 0), w)[..., None] + 1e-3), 0, 255); return i
 

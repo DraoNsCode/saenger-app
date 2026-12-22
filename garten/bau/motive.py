@@ -17,7 +17,16 @@ MOTIVE = {
  "kuerbisse": ("wein", (40, 34, 250, 200)), "weinkrug": ("wein", (296, 38, 456, 206)), "zuber": ("wein", (48, 216, 234, 368)), "apfelkorb": ("wein", (270, 316, 464, 470)),
  "traenke": ("hof", (40, 46, 234, 248)), "buch": ("hof", (250, 100, 472, 250)), "steinhase": ("hof", (46, 262, 208, 464)), "urne": ("hof", (266, 264, 458, 466)),
  "giesskanne": ("terrasse", (36, 54, 236, 234)), "tomatenkorb": ("terrasse", (272, 46, 460, 232)), "kerzenglaeser": ("terrasse", (54, 274, 234, 454)), "windrad-weiss": ("terrasse", (288, 252, 446, 464)),
- "spatz-pickt": ("vorrat", (40, 98, 232, 220)), "toepfe": ("vorrat", (268, 60, 462, 238)), "eimer": ("vorrat", (60, 250, 226, 450)), "spatz-schaut": ("vorrat", (296, 300, 462, 452))}
+ "spatz-pickt": ("vorrat", (40, 98, 232, 220)), "toepfe": ("vorrat", (268, 60, 462, 238)), "eimer": ("vorrat", (60, 250, 226, 450)), "spatz-schaut": ("vorrat", (296, 300, 462, 452)),
+ "amsel": ("obst-1", (36, 64, 236, 254)), "vogelhaus": ("obst-1", (284, 56, 444, 254)), "lamm": ("obst-1", (40, 304, 262, 464)), "narzissentopf": ("obst-1", (278, 262, 446, 464)),
+ "nest": ("obst-2", (36, 46, 248, 208)), "kueken": ("obst-2", (266, 82, 474, 212)), "milchkanne": ("obst-2", (46, 228, 236, 468)), "primelkiste": ("obst-2", (268, 260, 488, 470)),
+ "taube": ("hof-1", (44, 48, 236, 252)), "krug-blau": ("hof-1", (290, 52, 466, 254)), "zitronenkorb": ("hof-1", (46, 276, 250, 446)), "besen": ("hof-1", (260, 268, 464, 462)),
+ "hauswurz": ("hof-2", (52, 46, 250, 220)), "brotkorb": ("hof-2", (260, 60, 476, 236)), "hocker": ("hof-2", (56, 242, 252, 464)), "rotkehlchen": ("hof-2", (292, 288, 460, 458)),
+ "huhn": ("gemuese-1", (36, 60, 240, 258)), "moehrenkorb": ("gemuese-1", (268, 46, 480, 256)), "handschuhe": ("gemuese-1", (34, 276, 240, 462)), "maulwurf": ("gemuese-1", (264, 296, 470, 462)),
+ "schnecke": ("gemuese-2", (36, 106, 236, 238)), "zinkkanne": ("gemuese-2", (244, 56, 474, 246)), "zwiebeln": ("gemuese-2", (40, 268, 240, 458)), "blaumeise": ("gemuese-2", (296, 284, 470, 458)),
+ "kraeutertopf": ("kraeuter-1", (40, 44, 246, 262)), "moerser": ("kraeuter-1", (272, 50, 474, 260)), "kraeuterbund": ("kraeuter-1", (38, 282, 258, 468)), "teekanne": ("kraeuter-1", (264, 282, 478, 468)),
+ "kamillenkorb": ("kraeuter-2", (36, 40, 236, 234)), "erdschale": ("kraeuter-2", (270, 52, 470, 232)), "hase": ("kraeuter-2", (60, 246, 236, 458)), "picknickkorb": ("kraeuter-2", (264, 268, 474, 466)),
+ "feldmaus": ("korn-1", (42, 82, 216, 262)), "sonnenblumen": ("korn-1", (262, 50, 464, 274)), "rebhuhn": ("korn-1", (284, 300, 466, 464)), "kornsack": ("korn-2", (46, 46, 262, 272)), "mohnkrug": ("korn-2", (284, 44, 462, 278))}
 GEFUELLT = {"kerzenglaeser", "zuber"}                   # Glas lässt den Grund durchscheinen: ganze Fläche behalten
 
 def schneiden(bogen, kasten, gefuellt=False):

@@ -90,10 +90,10 @@ def gemuese_leer(v):
     m = zone([(346, -5), (436, -5), (436, 100), (346, 100)]); i = weich(i, m, np.roll(v, 124, 1), 4); m = zone([(598, -5), (700, -5), (700, 100), (598, 100)]); i = weich(i, m, np.roll(v, -110, 1), 4); i = sand(i, zone([(430, -5), (604, -5), (642, 90), (640, 330), (612, 370), (416, 370), (406, 300), (406, 120)]), np.median(v[120:260, 450:580].reshape(-1, 3), 0)); return bohnenbogen(i)
 
 # ---------- Kräutergarten ----------
-KR = {"eins": [(96, 900), (180, 870), (320, 872), (420, 990), (440, 1080), (420, 1190), (380, 1216), (270, 1180), (150, 1080), (100, 980)], "zwei": [(585, 960), (680, 920), (700, 790), (760, 760), (900, 762), (950, 830), (950, 960), (910, 1060), (800, 1160), (640, 1210), (600, 1140)],
+KR = {"eins": [(84, 900), (180, 862), (320, 866), (424, 990), (450, 1080), (436, 1200), (412, 1250), (350, 1258), (276, 1234), (206, 1192), (124, 1104), (82, 1010)], "zwei": [(585, 960), (680, 920), (700, 790), (760, 760), (900, 762), (950, 830), (950, 960), (910, 1060), (800, 1160), (640, 1210), (600, 1140)],
       "drei": [(78, 800), (130, 660), (250, 560), (330, 530), (400, 560), (400, 700), (340, 800), (300, 880), (150, 886), (84, 860)], "vier": [(596, 560), (640, 520), (720, 526), (850, 610), (910, 700), (905, 770), (840, 800), (700, 800), (640, 740), (600, 640)]}
 KRONE = [(338, 700), (352, 640), (384, 590), (440, 552), (520, 536), (590, 556), (640, 604), (662, 660), (660, 740), (640, 790), (590, 806), (540, 822), (470, 816), (400, 790), (352, 750)]
-KRONE_KAHL = [(392, 560), (612, 560), (640, 720), (650, 800), (600, 900), (420, 900), (370, 800), (350, 760)]
+KRONE_KAHL = [(400, 526), (612, 526), (640, 720), (650, 800), (600, 900), (420, 900), (370, 800), (350, 760)]
 def kraeuter_zw(v):
     i = v.copy(); s = np.median(v[1250:1400, 470:600].reshape(-1, 3), 0); m = zone(KRONE); i = weich(i, m & zone([(320, 530), (398, 530), (392, 640), (372, 730), (330, 800)]), np.roll(v, (24, 74), (0, 1)), 4); i = weich(i, m & zone([(600, 530), (680, 530), (690, 800), (648, 740), (606, 640)]), np.roll(v, (-20, -66), (0, 1)), 4)
     i = sand(i, zone([(402, 540), (596, 540), (604, 640), (650, 760), (640, 820), (380, 820), (366, 780), (392, 660)]), s); i = einfassung(i, [(402, 560), (400, 620), (388, 680), (366, 740), (340, 790)], 5, 14, GRUENGRAU[:3]); i = einfassung(i, [(600, 560), (604, 620), (626, 690), (662, 750)], 6, 14, GRUENGRAU[:3])
@@ -107,7 +107,7 @@ def kraeuter_leer(v):
 # ---------- Kornfeld ----------
 KO = {"eins": [[(-5, 1244), (330, 1240), (420, 1290), (520, 1340), (586, 1430), (590, 1640), (520, 1700), (400, 1716), (-5, 1716)], [(700, 1200), (800, 1150), (1029, 1150), (1029, 1440), (850, 1440), (740, 1400), (694, 1300)]],
       "zwei": [[(424, 900), (520, 780), (640, 710), (800, 690), (1029, 696), (1029, 1200), (900, 1196), (700, 1190), (540, 1140), (440, 1080)], [(-5, 770), (180, 770), (250, 850), (250, 1000), (290, 1130), (280, 1210), (-5, 1210)]],
-      "drei": [[(-5, 284), (430, 290), (470, 360), (590, 430), (600, 560), (640, 660), (500, 720), (380, 700), (380, 790), (240, 800), (190, 770), (60, 744), (-5, 750)], [(716, 390), (860, 380), (900, 270), (1029, 270), (1029, 690), (760, 700), (700, 660), (690, 540)]]}
+      "drei": [[(-5, 284), (430, 290), (470, 360), (590, 430), (600, 560), (640, 660), (500, 720), (380, 700), (380, 790), (240, 800), (190, 770), (60, 744), (-5, 750)], [(706, 420), (664, 384), (700, 288), (900, 270), (1029, 270), (1029, 690), (760, 700), (700, 660), (690, 540)]]}
 GARBEN = [[(244, 392), (262, 330), (300, 290), (256, 200), (290, 170), (340, 160), (400, 176), (400, 220), (356, 290), (384, 340), (402, 410), (330, 412)], [(670, 370), (706, 290), (680, 236), (720, 206), (752, 176), (790, 176), (806, 206), (850, 244), (838, 292), (880, 350), (884, 384), (790, 392), (700, 394)], oval(524, 132, 70, 62)]
 def korn_zw(v):
     i = v.copy(); m = zone(GARBEN); i = weich(i, m & zone(R(0, 0, 470, 296)), np.roll(v, 190, 1), 3); i = weich(i, m & zone(R(620, 0, 1024, 296)), np.roll(v, -186, 1), 3); i = weich(i, m & zone(R(0, 290, 470, 430)), np.roll(v, 190, 1), 5); i = weich(i, m & zone(R(620, 290, 1024, 430)), np.roll(v, (20, -140), (0, 1)), 5); i = weich(i, m & zone(R(640, 290, 740, 430)), np.full_like(i, np.median(v[430:640, 696:720].reshape(-1, 3), 0)), 8)
@@ -139,5 +139,52 @@ TEIL = {"drei2": ("drei", 1), "zwei2": ("zwei", 1), "eins2": ("eins", 1)}       
 def vorlagen(n):
     d = FERTIG[n]; v = bild(n); l = d["leer"](v.copy()); cv2.imwrite(f"garten/bau/vorgabe/{n}-z-leer.webp", l, QUAL)
     for k, q in d["aus"].items(): Z.ablegen(f"{n}-z-{k}", d["zw"](v.copy()) if k == "zw" else l, *q)
+
+def lies(n, k):
+    """Übermalten Ausschnitt laden, einzelne helle Farbspritzer wegnehmen."""
+    q = cv2.imread(f"garten/bau/blatt/{n}/z-{k}.webp"); m = cv2.medianBlur(q, 21); d = lab(q)[..., 0].astype(np.float32) - lab(m)[..., 0]; punkt = (d > 20).astype(np.uint8); c, l, st, _ = cv2.connectedComponentsWithStats(punkt)
+    weg_ = np.isin(l, [j for j in range(1, c) if st[j, 4] < 260 and max(st[j, 2:4]) < 22 and st[j, 4] > .5 * st[j, 2] * st[j, 3]]).astype(np.uint8); a = cv2.GaussianBlur(cv2.dilate(weg_, np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), 1)[..., None]; return (q * (1 - a) + m * a).astype(np.uint8)
+
+def farbmaske(b): return lambda v: cv2.GaussianBlur(cv2.morphologyEx(b(*np.moveaxis(lab(cv2.GaussianBlur(v, (0, 0), 1)), 2, 0)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 1)
+# An Überlappungen gehört jede Blüte nur zu ihrer eigenen Ebene: hier wird abgezogen, was zum Nachbarn gehört (Bereich, Ebene) -> (Farbe, wo)
+FREMD = {("korn", "eins"): (farbmaske(lambda L, a, b: a > 26), [R(0, 1140, 300, 1262), R(690, 1100, 1024, 1216)]), ("korn", "zwei"): (farbmaske(lambda L, a, b: b < -14), [R(0, 1160, 300, 1260), R(690, 1120, 1024, 1260)]),
+         ("kraeuter", "zwei"): (farbmaske(lambda L, a, b: (b > 34) & (a > 6)), [R(600, 700, 960, 860)]), ("kraeuter", "vier"): (farbmaske(lambda L, a, b: b < -9), [R(600, 700, 960, 860)])}
+
+def flick(i, x, y, b, h, dx, dy=0):
+    """Kleine Stelle (Mitte x, y) mit dem gleichen Bild um dx, dy daneben überdecken."""
+    a = Z.rand(zone(oval(x, y, b, h)), 1, 3)[..., None]; return i * (1 - a) + np.roll(i, (-dy, -dx), (0, 1)) * a
+
+def sauber(n, neu):
+    """Was die KI im Ausschnitt dazuerfunden oder stehen gelassen hat, wieder wegnehmen."""
+    if n == "korn":
+        i = neu["zw"]; a = Z.rand(zone(R(636, 60, 1024, 286)), 1, 3)[..., None]; i = i * (1 - a) + korn_zw(bild(n)) * a; i = flick(i, 826, 214, 34, 26, -84)
+        for f in ((556, 83, 34, 15, -84), (584, 152, 26, 14, -70), (588, 270, 18, 16, -60), (692, 337, 20, 20, -24, 34)): i = flick(i, *f)
+        neu["zw"] = i; neu["drei2"] = flick(neu["drei2"], 822, 286, 60, 28, 10, 46)
+    if n == "gemuese":
+        i = neu["eins"]; erd = cv2.resize(lies(n, "vier")[272:606, 96:770], (400, 236), interpolation=cv2.INTER_AREA).astype(np.float32); w = i.copy(); w[1440:1676, 584:984] = erd   # Klumpen sahen aus wie Kohl: Erde aus dem Nachbarkasten
+        a = Z.rand(zone([(606, 1476), (958, 1452), (972, 1648), (616, 1662)]), 1, 4)[..., None]; neu["eins"] = i * (1 - a) + w * a
+    if n == "kraeuter":                                                                                # Rosa der übermalten Blüten so kräftig wie im Bild
+        z, v = lab(np.clip(neu["zw"], 0, 255).astype(np.uint8)), lab(bild(n)); rosa = lambda q: (q[..., 1] > 18) & (q[..., 2] < 14); a = cv2.GaussianBlur(rosa(z).astype(np.float32), (0, 0), 1.2)[..., None]; feld = np.zeros((H, B), bool); feld[540:900, 60:440] = True
+        s = np.median(v[feld & rosa(v)], 0) - np.median(z[feld & rosa(z)], 0); neu["zw"] = bgr(z + s * a).astype(np.float32)
+    return neu
+
+def ebenen(n):
+    d = FERTIG[n]; v = bild(n); zonen = {k: zone(p) for k, p in d["zonen"].items()}; frei = np.minimum.reduce([1 - cv2.dilate(m, np.ones((45, 45), np.uint8)) for m in zonen.values()]).astype(np.float32); g = v.astype(np.float32); mitte = v.astype(np.float32); neu = {}
+    for k, q in d["aus"].items(): x, y, b = q[:3]; neu[k] = Z.ausschnitt(lies(n, k), x, y, b, q[3] if len(q) > 3 else b, v, frei)
+    neu = sauber(n, neu); breit = {"tor": (3, 11)} if n == "hof" else {"eins": (3, 5)}                  # Putzwand: breiter Übergang
+    if "zw" in neu:                                                                                    # Zwischenstand: volle Beete ohne Krone oder Garben
+        tor = zonen["tor"] if n == "korn" else zonen["tor"] | zone(KRONE_KAHL); a = Z.rand(tor, 13, 4)
+        if n == "kraeuter": a = a * (1 - farbmaske(lambda L, a, b: (a > 14) & ((b < 12) | (b > 30)))(v))
+        mitte = mitte * (1 - a[..., None]) + neu["zw"] * a[..., None]
+        innen = Z.rand(tor if n == "kraeuter" else tor & zone(R(0, 0, 1024, 292)), 13, 4)[..., None]; g = g * (1 - innen) + neu["zw"] * innen
+    for k in d["aus"]:
+        if k == "zw": continue
+        name, teil = TEIL.get(k, (k, 0)); p = d["zonen"][name]; viele = not np.isscalar(p[0][0]); m = zone(p[teil] if viele and f"{name}2" in d["aus"] else p); m = Z.rand(m, *breit.get(k, (13, 4)))[..., None]; g = g * (1 - m) + neu[k] * m
+    e = Z.Ebenen(n, d["licht"]); e.grund(g)
+    for k in [q for q in d.get("folge", ("drei", "vier", "zwei", "eins", "tor")) if q in zonen]:
+        quelle = v.astype(np.float32) if k == "tor" else mitte; a = Z.rand(zonen[k], 7 if k == "tor" and "zw" in neu else 25, 3 if k == "tor" and "zw" in neu else 4)
+        if (n, k) in FREMD: f, wo = FREMD[(n, k)]; a = a * (1 - f(v) * zone(wo))
+        e.dazu(k, quelle, a, art="pflicht")
+    e.fertig()
 
 if __name__ == "__main__": globals()[sys.argv[2]](sys.argv[1])
