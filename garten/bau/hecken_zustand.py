@@ -18,6 +18,7 @@ UHR = (650, 486)
 def bild():
     """Fertiges Bild, unten der Weg etwas nach links gezogen, damit er in die Lücke der Rosengartenmauer führt."""
     i = cv2.imread(ROH); yy, xx = np.mgrid[:H, :B].astype(np.float32); t = np.clip((yy - 1690) / 130, 0, 1); t = t * t * (3 - 2 * t)
+    i = flaeche(i, vieleck((H, B), [(622, 432), (700, 432), (704, 494), (622, 494)]), (560, 620, 570, 680), 4)          # Gänseblümchen weichen der Sonnenuhr
     return cv2.remap(i, xx + t * np.interp(xx, [0, 400, 595, 1023], [0, 6, 85, 0]).astype(np.float32), yy, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 
 def halb(cx, cy, a, b): yy, xx = np.mgrid[:H, :B]; return (xx - cx) / a, (yy - cy) / b
@@ -143,3 +144,80 @@ if __name__ == "__main__" and sys.argv[1] == "vorlagen":
     i, masken = gross_malen(); cv2.imwrite("garten/bau/vorgabe/hecken-z-gross.webp", i, [cv2.IMWRITE_WEBP_QUALITY, 94])
     for k, (x, y, b, _) in HOERNCHEN.items(): i, m = hoernchen_malen(k); masken[k] = m > .3; ab(k, i, min(max(0, x - 160), B - 320), y - 220, 320)
     np.savez_compressed("garten/bau/vorgabe/hecken-z-masken.npz", **masken)
+
+ZIEL = "garten/bau/teile/hecken"
+
+def licht(i):
+    """Wärmer und kräftiger, damit der Sand zu dem des Rosengartens passt und das Grün nicht staubig wirkt. Für Grund und Ebenen gleich."""
+    a = lab(np.clip(i, 0, 255)); l = a[..., 0] / 100; a[..., 0] = 100 * (l + .2 * l * (1 - l) * (l - .32) + .004); sand = np.clip((a[..., 1] - 1) / 7, 0, 1) * np.clip((a[..., 2] - 14) / 8, 0, 1) * np.clip((a[..., 0] - 48) / 12, 0, 1)
+    a[..., 1] = a[..., 1] * 1.14 + sand * 1.2; a[..., 2] = a[..., 2] * 1.14 + sand * 7; a[..., 0] += sand * 1.5; return bgr(a).astype(np.float32)
+
+def rand(m, r, w): return cv2.GaussianBlur(cv2.dilate(m.astype(np.float32), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (r, r))), (0, 0), w)
+
+def ausschnitt(name, x, y, s, vorbild, frei):
+    """Übermalten Ausschnitt an seine Stelle legen, grobe Farbe wie im Vorbild (gemessen, wo nichts Neues steht)."""
+    a = cv2.resize(cv2.imread(f"garten/bau/blatt/hecken/{name}.webp"), (s, s), interpolation=cv2.INTER_AREA).astype(np.float32); o = np.s_[y:y + s, x:x + s]; v = vorbild[o].astype(np.float32); g = frei[o].astype(np.float32); w = s / 8
+    i = vorbild.astype(np.float32).copy(); i[o] = np.clip(a + cv2.GaussianBlur((v - a) * g[..., None], (0, 0), w) / (cv2.GaussianBlur(g, (0, 0), w)[..., None] + 1e-3), 0, 255); return i
+
+# Was die KI im ganzen Bild gemalt hat, nachgemessen: Umrisse zum Ausschneiden. Der Schatten kommt als eigene weiche Fläche dazu.
+def umriss(*teile):
+    m = np.zeros((H, B), np.float32)
+    for t in teile:
+        if len(t) == 4 and np.isscalar(t[0]): cv2.ellipse(m, t[:2], t[2:], 0, 0, 360, 1, -1, cv2.LINE_AA)
+        else: cv2.fillPoly(m, [np.array(t, np.int32)], 1, cv2.LINE_AA)
+    return m
+PAVILLON = ((164, 360, 18, 19), [(146, 384), (182, 384), (230, 409), (285, 444), (309, 479), (311, 500), (298, 538), (260, 565), (200, 580), (150, 581), (90, 570), (40, 546), (15, 516), (10, 490), (19, 465), (60, 430), (110, 404)],
+            [(38, 540), (292, 540), (292, 618), (311, 648), (308, 690), (282, 724), (232, 750), (165, 757), (96, 746), (46, 717), (24, 682), (25, 640), (38, 612)])
+UHRFORM = ((650, 387, 42, 25), (650, 397, 40, 27), [(632, 408), (671, 408), (674, 454), (690, 468), (689, 480), (668, 490), (633, 490), (612, 480), (611, 467), (630, 454)], [(623, 320), (631, 321), (684, 351), (680, 357), (665, 351), (657, 392), (650, 390), (660, 349), (625, 330)])
+STEINE = {"klein5": ((368, 423, 29, 29), (369, 451, 33, 19)), "klein1": ((120, 1521, 39, 39), (121, 1556, 42, 22))}
+
+KRONE = 105                                                      # Oberkante der hohen Hecke
+def bogenrand(voll):
+    """Umriss des blühenden Bogens über der Hecke (GrabCut)."""
+    o = np.s_[0:190, 340:720]; m = np.full((190, 380), cv2.GC_PR_BGD, np.uint8); mi = (530 - 340, 158); cv2.ellipse(m, mi, (160, 146), 0, 0, 360, cv2.GC_PR_FGD, -1); cv2.ellipse(m, mi, (124, 112), 0, 0, 360, cv2.GC_FGD, -1); aus = np.ones_like(m); cv2.ellipse(aus, mi, (172, 158), 0, 0, 360, 0, -1); m[(aus > 0)] = cv2.GC_BGD
+    cv2.setRNGSeed(1); cv2.grabCut(voll[o].copy(), m, None, np.zeros((1, 65)), np.zeros((1, 65)), 6, cv2.GC_INIT_WITH_MASK); f = np.isin(m, (cv2.GC_FGD, cv2.GC_PR_FGD)).astype(np.uint8); n, l, st, _ = cv2.connectedComponentsWithStats(f)
+    f = np.isin(l, [k for k in range(1, n) if st[k, 4] > 25]).astype(np.float32); a = np.zeros((H, B), np.float32); a[o] = cv2.GaussianBlur(f, (0, 0), .9); return a
+
+def ebenen():
+    voll = bild(); z = np.load("garten/bau/vorgabe/hecken-z-masken.npz"); zonen = {k: vieleck(voll.shape, f).astype(np.float32) for k, f in ZONEN.items()}; grund = voll.astype(np.float32); os.makedirs(ZIEL, exist_ok=True); plan = {"ebenen": []}
+    for k, a in AUS.items():
+        q = ausschnitt(k, *a, voll, cv2.dilate(zonen[k], np.ones((25, 25), np.uint8)) < .5)
+        if k == "tor":                                                                                                 # Sand unter dem Bogen so golden wie der Weg davor
+            f = lab(np.clip(q, 0, 255).astype(np.uint8)); s = ((f[..., 0] > 56) & (f[..., 1] > 1) & (f[..., 2] > 12)).astype(np.float32) * vieleck(voll.shape, [(430, 0), (612, 0), (612, 384), (430, 384)]); q = q + (np.median(voll[392:430, 460:560].reshape(-1, 3), 0) - np.median(q[60:240, 490:570].reshape(-1, 3), 0)) * cv2.GaussianBlur(s, (0, 0), 1.5)[..., None]
+        m = rand(zonen[k], 17, 4)[..., None]; grund = grund * (1 - m) + q * m
+    def sichern(name, b_, alpha, **mehr):
+        ys, xs = np.where(alpha > .01); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+        cv2.imwrite(f"{ZIEL}/{name}.webp", np.dstack([licht(b_), np.clip(alpha, 0, 1) * 255])[y0:y1, x0:x1].astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 88]); plan["ebenen"].append(dict(name=name, x=int(x0), y=int(y0), b=int(x1 - x0), h=int(y1 - y0), **mehr))
+    def mit_schatten(b_, m, s, kraft, weich_=3, f=(46, 52, 62)):
+        a = cv2.GaussianBlur(m, (0, 0), .9); s = cv2.GaussianBlur(s, (0, 0), weich_) * kraft; al = a + (1 - a) * s
+        return (b_ * a[..., None] + np.array(f) * ((1 - a) * s)[..., None]) / np.maximum(al, 1e-4)[..., None], al
+    cv2.imwrite(f"{ZIEL}/grund.webp", licht(grund).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 88])
+    gross = cv2.imread("garten/bau/blatt/hecken/gross.webp"); neu = np.maximum.reduce([umriss(*PAVILLON), umriss(*UHRFORM), *[umriss(*s) for s in STEINE.values()]]); gross = angleichen(gross, voll, cv2.dilate(neu, np.ones((91, 91), np.uint8)) < .5)
+    for k in ZONEN:
+        b_, a = voll.astype(np.float32), rand(zonen[k], 33, 5)
+        if k == "tor":
+            a[:KRONE + 8] = np.minimum(a, bogenrand(voll))[:KRONE + 8]                                                  # über der Hecke knapp, dahinter liegt der nächste Bereich                                                                                                 # zum Heckentor gehört die goldene Sonnenuhr
+            c, u = mit_schatten(gross, umriss(*UHRFORM), umriss((696, 478, 42, 17), (664, 484, 34, 11)), .42); u = u[..., None]; w = a[..., None]; al = u + (1 - u) * w; b_ = (c * u + b_ * (1 - u) * w) / np.maximum(al, 1e-4); a = al[..., 0]
+        sichern(k, b_, a, art="pflicht")
+    for n in range(1, 7):
+        k = f"klein{n}"
+        if k in HOERNCHEN:
+            x, y, br, sp = HOERNCHEN[k]; m = z[k].astype(np.float32); q = ausschnitt(k, min(max(0, x - 160), B - 320), y - 220, 320, voll, cv2.dilate(m, np.ones((41, 41), np.uint8)) < .5)
+            f = lab(q.astype(np.uint8)); f[..., 1:] *= .84; f[..., 0] = f[..., 0] * .92 + 5; q = bgr(f).astype(np.float32)                    # so gedeckt wie die Malerei ringsum
+            sichern(k, *mit_schatten(q, cv2.erode(m, np.ones((3, 3), np.uint8)), umriss((x + 22, y - 5, 44, 11)), .4), art="freiwillig", ab=n); continue
+        if k == "klein3":                                                                                              # dieselbe Kugel wie unten links, etwas kleiner
+            g = .84; M = np.float32([[g, 0, 820 - 121 * g], [0, g, 1150 - 1578 * g]]); q, m = cv2.warpAffine(gross, M, (B, H), flags=cv2.INTER_AREA), cv2.warpAffine(umriss(*STEINE["klein1"]), M, (B, H)); (x, y), r = (820, 1150), 33
+        else: q, m = gross, umriss(*STEINE[k]); x, y, r = STEINE[k][1][0], STEINE[k][1][1] + STEINE[k][1][3], STEINE[k][0][2]
+        sichern(k, *mit_schatten(q, m, umriss((x + int(r * 1.25), y - int(r * .5), int(r * 1.0), int(r * .55)), (x + int(r * .5), y - int(r * .3), int(r * .9), int(r * .42))), .42), art="freiwillig", ab=n)
+    sichern("pavillon", *mit_schatten(gross, umriss(*PAVILLON), umriss((372, 700, 84, 90), [(290, 625), (372, 611), (380, 785), (240, 752)]), .3, 7), art="alles")
+    json.dump(plan, open(f"{ZIEL}/plan.json", "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
+
+def bauen(namen):
+    """Einen Zustand zusammensetzen, so wie die App es täte."""
+    i = cv2.imread(f"{ZIEL}/grund.webp").astype(np.float32)
+    for e in json.load(open(f"{ZIEL}/plan.json", encoding="utf-8"))["ebenen"]:
+        if e["name"] not in namen: continue
+        t = cv2.imread(f"{ZIEL}/{e['name']}.webp", cv2.IMREAD_UNCHANGED).astype(np.float32); a = t[..., 3:] / 255; s = np.s_[e["y"]:e["y"] + e["h"], e["x"]:e["x"] + e["b"]]; i[s] = i[s] * (1 - a) + t[..., :3] * a
+    return np.clip(i, 0, 255).astype(np.uint8)
+
+if __name__ == "__main__" and sys.argv[1] == "ebenen": ebenen()

@@ -1,0 +1,98 @@
+{
+ "ebenen": [
+  {
+   "name": "kugel",
+   "x": 569,
+   "y": 1294,
+   "b": 455,
+   "h": 466,
+   "art": "pflicht"
+  },
+  {
+   "name": "kegel",
+   "x": 13,
+   "y": 768,
+   "b": 564,
+   "h": 578,
+   "art": "pflicht"
+  },
+  {
+   "name": "spirale",
+   "x": 620,
+   "y": 387,
+   "b": 404,
+   "h": 577,
+   "art": "pflicht"
+  },
+  {
+   "name": "tor",
+   "x": 340,
+   "y": 18,
+   "b": 405,
+   "h": 484,
+   "art": "pflicht"
+  },
+  {
+   "name": "klein1",
+   "x": 77,
+   "y": 1480,
+   "b": 138,
+   "h": 110,
+   "art": "freiwillig",
+   "ab": 1
+  },
+  {
+   "name": "klein2",
+   "x": 643,
+   "y": 1248,
+   "b": 123,
+   "h": 103,
+   "art": "freiwillig",
+   "ab": 2
+  },
+  {
+   "name": "klein3",
+   "x": 783,
+   "y": 1067,
+   "b": 118,
+   "h": 94,
+   "art": "freiwillig",
+   "ab": 3
+  },
+  {
+   "name": "klein4",
+   "x": 377,
+   "y": 992,
+   "b": 120,
+   "h": 99,
+   "art": "freiwillig",
+   "ab": 4
+  },
+  {
+   "name": "klein5",
+   "x": 334,
+   "y": 392,
+   "b": 107,
+   "h": 89,
+   "art": "freiwillig",
+   "ab": 5
+  },
+  {
+   "name": "klein6",
+   "x": 911,
+   "y": 630,
+   "b": 113,
+   "h": 95,
+   "art": "freiwillig",
+   "ab": 6
+  },
+  {
+   "name": "pavillon",
+   "x": 8,
+   "y": 339,
+   "b": 462,
+   "h": 465,
+   "art": "alles"
+  }
+ ]
+}

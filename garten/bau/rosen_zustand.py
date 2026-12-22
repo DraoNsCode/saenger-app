@@ -224,7 +224,7 @@ def ebenen():
     unten = np.zeros((H, B), np.float32); unten[600:] = 1
     q = lab(gross_.astype(np.uint8)); bl = ((q[..., 1] > 17) & (cv2.dilate(mb, np.ones((45, 45), np.uint8)) > .5)).astype(np.uint8)            # Blüten, die die KI über die Vorlage hinaus malte
     n, l, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(bl, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))); bl = np.isin(l, [k for k in range(1, n) if st[k, 4] > 60]).astype(np.float32); mb = np.maximum(mb, bl)
-    sichern("bogen", gross_, np.maximum(rand(mb, 7, 1.5), rand(np.maximum(mb, sch * (1 - unten)), 23, 7) * fest), art="alles")
+    sichern("bogen", gross_, np.maximum(rand(mb, 7, 1.5), rand(np.maximum(mb, sch * (1 - unten)), 23, 7) * fest * np.clip((np.arange(H)[:, None] - 104) / 20, 0, 1)), art="alles")
     json.dump(plan, open(f"{ziel}/plan.json", "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
 
 def bauen(namen):

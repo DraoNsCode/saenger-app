@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Garten: drei Bereiche am Stück</title>
+<style>
+/* Probe von Claude, 22.12.2026 (GARTEN-PLAN.md, Abschnitt 3). Nicht Teil der App. */
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('../fonts/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('../fonts/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+@font-face { font-family: 'EB Garamond'; src: url('../fonts/eb-garamond-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
+:root { --papier: #eef0e5; --blatt: #fbfbf5; --tinte: #262b1e; --tinte-2: #545c45; --linie: #d6dbc6; --moos: #3f5a2a; --gold: #8a6416; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papier); color: var(--tinte); font: 17px/1.5 'Atkinson Hyperlegible', system-ui, sans-serif; }
+main { max-width: 520px; margin: 0 auto; }
+h1, h2 { font: 500 26px/1.2 'EB Garamond', Georgia, serif; margin: 0; }
+.text { padding: 18px 16px 12px; }
+.text p { margin: 6px 0 0; color: var(--tinte-2); }
+.leiste p { grid-column: 1 / -1; margin: 0; font-size: 15px; color: var(--tinte-2); text-align: center; }
+.leiste { position: sticky; top: 0; z-index: 5; background: var(--papier); border-bottom: 1px solid var(--linie); padding: 7px 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+button { min-height: 48px; border: 1px solid var(--linie); border-radius: 12px; background: var(--blatt); color: var(--tinte); font: inherit; font-size: 15px; line-height: 1.2; padding: 4px 8px; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+button:disabled { color: var(--tinte-2); opacity: .6; cursor: default; }
+#pflicht:enabled { background: var(--moos); border-color: var(--moos); color: #fff; font-weight: 700; }
+.garten { position: relative; container-type: inline-size; overflow: hidden; }
+.garten img { display: block; }
+.bereich { position: relative; margin-top: calc(var(--ueber) * -100cqw / 1024); }
+.grund { width: 100%; aspect-ratio: 1024 / 1856; }
+/* Der untere Bereich liegt vorn: oben.webp hat hinter Mauer und Hecke einen durchsichtigen Hintergrund, dort scheint der nächste Bereich durch (garten/bau/verbinden.py) */
+.grund.vorn { clip-path: inset(calc(196 * 100cqw / 1024) 0 0 0); }
+.oben { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1024 / 200; }
+.lage { position: absolute; left: calc(var(--x) * 100cqw / 1024); top: calc(var(--y) * 100cqw / 1024); width: calc(var(--b) * 100cqw / 1024); opacity: 0; transition: opacity .9s ease; }
+.lage.da { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .lage { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+<div class="leiste">
+  <p id="wo" aria-live="polite">Der Weg beginnt unten. Scrolle nach oben.</p>
+  <button id="pflicht" type="button"></button>
+  <button id="frei" type="button"></button>
+  <button id="alles" type="button">Alles geschafft</button>
+  <button id="null" type="button">Von vorn</button>
+</div>
+<div class="garten">
+  <section class="bereich" data-name="Seerosenteich" aria-label="Seerosenteich" style="--ueber:0">
+    <img class="grund" src="../garten/bau/teile/teich/grund.webp" alt="">
+    <img class="lage" data-art="pflicht" src="../garten/bau/teile/teich/eins.webp" alt="" style="--x:549;--y:1028;--b:475">
+    <img class="lage" data-art="pflicht" src="../garten/bau/teile/teich/zwei.webp" alt="" style="--x:0;--y:798;--b:437">
+    <img class="lage" data-art="pflicht" src="../garten/bau/teile/teich/drei.webp" alt="" style="--x:674;--y:383;--b:350">
+    <img class="lage" data-art="pflicht" src="../garten/bau/teile/teich/bruecke.webp" alt="" style="--x:384;--y:252;--b:298">
+    <img class="lage" data-art="freiwillig" src="../garten/bau/teile/teich/klein1.webp" alt="" style="--x:753;--y:940;--b:204">
+    <img class="lage" data-art="freiwillig" src="../garten/bau/teile/teich/klein2.webp" alt="" style="--x:12;--y:1423;--b:168">
+    <img class="lage" data-art="freiwillig" src="../garten/bau/teile/teich/klein3.webp" alt="" style="--x:0;--y:1191;--b:199">
+    <img class="lage" data-art="freiwillig" src="../garten/bau/teile/teich/klein4.webp" alt="" style="--x:310;--y:908;--b:127">
+    <img class="lage" data-art="freiwillig" src="../garten/bau/teile/teich/klein5.webp" alt="" style="--x:0;--y:1283;--b:175">
+    <img class="lage" data-art="freiwillig" src="../garten/bau/teile/teich/klein6.webp" alt="" style="--x:878;--y:731;--b:117">
+    <img class="lage" data-art="freiwillig" src="../garten/bau/teile/teich/klein7.webp" alt="" style="--x:393;--y:1337;--b:192">
+    <img class="lage" data-art="alles" src="../garten/bau/teile/teich/boot.webp" alt="" style="--x:18;--y:450;--b:369">
+  </section>
+  <section class="bereich" data-name="Heckengarten" aria-label="Heckengarten" style="--ueber:160">
+    <img class="grund vorn" src="../garten/bau/teile/hecken/grund.webp" alt="">
+    <img class="oben" src="../garten/bau/teile/hecken/oben.webp" alt="">
+    <img class="lage" data-art="pflicht" src="../garten/bau/teile/hecken/kugel.webp" alt="" style="--x:569;--y:1294;--b:455">
+    <img class="lage" data-art="pflicht" src="../garten/bau/teile/hecken/kegel.webp" alt="" style="--x:13;--y:768;--b:564">
+    <img class="lage" data-art="pflicht" src="../garten/bau/teile/hecken/spirale.webp" alt="" style="--x:620;--y:387;--b:404">
+    <img class="lage" data-art="pflicht" src="../garten/bau/teile/hecken/tor.webp" alt="" style="--x:340;--y:18;--b:405">
+    <img class="lage" data-art="freiwillig" src="../garten/bau/teile/hecken/klein1.webp" alt="" style="--x:77;--y:1480;--b:138">
+    <img class="lage" data-art="freiwillig" src="../garten/bau/teile/hecken/klein2.webp" alt="" style="--x:643;--y:1248;--b:123">
+    <img class="lage" data-art="freiwillig" src="../garten/bau/teile/hecken/klein3.webp" alt="" style="--x:783;--y:1067;--b:118">
+    <img class="lage" data-art="freiwillig" src="../garten/bau/teile/hecken/klein4.webp" alt="" style="--x:377;--y:992;--b:120">
+    <img class="lage" data-art="freiwillig" src="../garten/bau/teile/hecken/klein5.webp" alt="" style="--x:334;--y:392;--b:107">
+    <img class="lage" data-art="freiwillig" src="../garten/bau/teile/hecken/klein6.webp" alt="" style="--x:911;--y:630;--b:113">
+    <img class="lage" data-art="alles" src="../garten/bau/teile/hecken/pavillon.webp" alt="" style="--x:8;--y:339;--b:462">
+  </section>
+  <section class="bereich" data-name="Rosengarten" aria-label="Rosengarten" style="--ueber:130">
+    <img class="grund vorn" src="../garten/bau/teile/rosen/grund.webp" alt="">
+    <img class="oben" src="../garten/bau/teile/rosen/oben.webp" alt="">
+    <img class="lage" data-art="pflicht" src="../garten/bau/teile/rosen/eins.webp" alt="" style="--x:511;--y:1236;--b:513">
+    <img class="lage" data-art="pflicht" src="../garten/bau/teile/rosen/zwei.webp" alt="" style="--x:0;--y:866;--b:505">
+    <img class="lage" data-art="pflicht" src="../garten/bau/teile/rosen/drei.webp" alt="" style="--x:538;--y:274;--b:486">
+    <img class="lage" data-art="pflicht" src="../garten/bau/teile/rosen/brunnen.webp" alt="" style="--x:343;--y:455;--b:219">
+    <img class="lage" data-art="freiwillig" src="../garten/bau/teile/rosen/klein1.webp" alt="" style="--x:484;--y:1477;--b:138">
+    <img class="lage" data-art="freiwillig" src="../garten/bau/teile/rosen/klein3.webp" alt="" style="--x:636;--y:1008;--b:130">
+    <img class="lage" data-art="freiwillig" src="../garten/bau/teile/rosen/klein2.webp" alt="" style="--x:207;--y:759;--b:141">
+    <img class="lage" data-art="alles" src="../garten/bau/teile/rosen/bogen.webp" alt="" style="--x:300;--y:47;--b:382">
+  </section>
+</div>
+<div class="text">
+  <h1>Drei Bereiche am Stück</h1>
+  <p>Unten der Rosengarten, in der Mitte der Heckengarten, oben der Seerosenteich. Tippe oben auf die Knöpfe und lass den Garten wachsen. Die Seite rollt jedes Mal zu der Stelle, die sich verändert.</p>
+</div>
+</main>
+<script>
+const bereiche = [...document.querySelectorAll('.bereich')].reverse();   // der Weg beginnt unten
+const art = a => bereiche.flatMap(b => [...b.querySelectorAll(`.lage[data-art="${a}"]`)]);
+const pflicht = art('pflicht'), frei = art('freiwillig'), ruhig = matchMedia('(prefers-reduced-motion: reduce)');
+const $ = id => document.getElementById(id);
+let p = 0, f = 0;
+function zeige() {
+  pflicht.forEach((e, i) => e.classList.toggle('da', i < p));
+  frei.forEach((e, i) => e.classList.toggle('da', i < f));
+  for (const b of bereiche) {                                            // das große Stück, wenn alles Freiwillige eines Bereichs geschafft ist
+    const fertig = [...b.querySelectorAll('[data-art="freiwillig"]')].every(e => e.classList.contains('da'));
+    b.querySelectorAll('[data-art="alles"]').forEach(e => e.classList.toggle('da', fertig));
+  }
+  $('pflicht').textContent = `Nötige: ${p} von ${pflicht.length}`; $('pflicht').disabled = p === pflicht.length;
+  $('frei').textContent = `Freiwillige: ${f} von ${frei.length}`; $('frei').disabled = f === frei.length;
+}
+function hin(e) {
+  const b = e.closest('.bereich'), r = e.getBoundingClientRect(), leiste = document.querySelector('.leiste').offsetHeight;
+  $('wo').textContent = b.dataset.name;
+  scrollTo({ top: scrollY + r.top + r.height / 2 - (innerHeight + leiste) / 2, behavior: ruhig.matches ? 'auto' : 'smooth' });
+}
+const unten = () => { const g = document.querySelector('.garten').getBoundingClientRect(); scrollTo(0, scrollY + g.bottom - innerHeight); };
+$('pflicht').onclick = () => { hin(pflicht[p++]); zeige(); };
+$('frei').onclick = () => { hin(frei[f++]); zeige(); };
+$('alles').onclick = () => { p = pflicht.length; f = frei.length; zeige(); };
+$('null').onclick = () => { p = f = 0; zeige(); $('wo').textContent = 'Der Weg beginnt unten. Scrolle nach oben.'; unten(); };
+history.scrollRestoration = 'manual';
+zeige(); unten(); addEventListener('load', unten, { once: true });
+</script>
+</body>
+</html>

@@ -26,6 +26,13 @@ description: Stand, Werkzeuge und Erfahrungen für die Grafik des Klostergartens
   - Nach `ebenen` die Probeseite nachführen: `python garten/bau/seite.py rosen`.
   - Dinge knapp ausschneiden und mit eigenem Schatten ablegen (`knapp`), dann passen sie auf leere und volle Beete.
   - Schatten von Pflanzen, die am Anfang fehlen, auch vom Weg nehmen.
+- **Heckengarten (22.12.2026), dazugelernt:** Schnellster Weg bisher, 16 KI-Bilder. Muster für neue Bereiche: `hecken_grund.py`, `hecken_grund2.py`, `hecken_zustand.py`.
+  - **Anlage ohne ControlNet:** Weg, Plätze, Pflanzen mit Licht und Schatten grob per Code malen (glatter Rasen, weiche Verläufe) und gleich frei übermalen (0,66). Kein Fleckenschritt mehr nötig.
+  - Zweite Grundlage auf das beste Bild: Boden beleben (niedrige Hecken, Farne, Halme, Steine, Baumschatten), Fehler der KI ersetzen, dann 0,55. Seed 42 wurde weich gemalt, Seed 7 härter mit Lichtkanten.
+  - Kahle Pflanzen: Astgerüst per Code in genau der Form der späteren Pflanze, Ausschnitt von 420 bis 520 Pixeln auf 1024, 0,45 bis 0,5. Besondere Formen (Spirale) als klares Band vorzeichnen, sonst wird ein Bäumchen daraus.
+  - Pavillon, Sonnenuhr, Steinkugeln in der Sicht des Bildes per Code gezeichnet, im ganzen Bild mit 0,52 übermalt, dann nach dem gemalten Umriss ausgeschnitten (`umriss`, `mit_schatten`). Tiere im 320er Ausschnitt mit 0,45, danach etwas entsättigt.
+  - Kleine Dinge verschiebt oder verschluckt die KI manchmal. Nachmessen, notfalls ein gelungenes noch einmal verwenden.
+- **Bereiche verbinden (22.12.2026):** `verbinden.py` macht je unterem Bereich einen Streifen `oben.webp` mit durchsichtigem Hintergrund hinter Mauer oder Hecke. Der untere Bereich liegt vorn und überdeckt 130 bis 160 Zeilen des nächsten, auf dem Weg gehen beide unregelmäßig weich ineinander über. Voraussetzungen im Bild: oben eine Mauer oder Hecke über die ganze Breite mit Lücke um x 400 bis 600, unten kommt der Weg an derselben Stelle an, und was über die Kante ragt (Bögen), ist knapp ausgeschnitten. Danach `seite.py drei`.
   - Helligkeit neben dem Maßstab messen (Lab L, Mitte etwa 50 bis 53) und für Grund und alle Ebenen gleich anheben (`licht`).
 
 **Baustein-Weg (17.12.2026, verworfen, weil die Bilder zusammengesetzt wirkten; Daniel: „ergibt nicht ein rundes Bild“). Die Hinweise helfen noch, wenn einzelne Dinge als grobe Vorlage gebraucht werden:** Werkzeuge in `garten/bau/`, Eingaben in `garten/bau/eingaben.json`.

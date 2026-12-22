@@ -2,7 +2,7 @@
 
 Vorschlag von Claude, 17.12.2026, zu Daniels Auftrag vom selben Tag (ENTSCHEIDUNGEN.md, „Neuer Lernweg eingebaut, Garten neu planen und zeichnen“). Nichts hier ist entschieden, solange es nicht in ENTSCHEIDUNGEN.md steht.
 
-**Zum Ansehen:** `geruest/garten-varianten.html` zeigt einen Bereich, den Rosengarten, in drei fertig gemalten Varianten, in jedem Zustand und in echter Größe. `geruest/garten-stile.html` zeigt Rosengarten und Seerosenteich in drei Zeichenstilen. **`geruest/garten-teich.html` zeigt den Seerosenteich nach dem neuen Vorgehen** (Abschnitt 3), neben dem Bild, das Daniel als Maßstab genannt hat. **`geruest/garten-rosen.html` zeigt den Rosengarten auf demselben Weg** (22.12.2026).
+**Zum Ansehen:** `geruest/garten-varianten.html` zeigt einen Bereich, den Rosengarten, in drei fertig gemalten Varianten, in jedem Zustand und in echter Größe. `geruest/garten-stile.html` zeigt Rosengarten und Seerosenteich in drei Zeichenstilen. **`geruest/garten-teich.html` zeigt den Seerosenteich nach dem neuen Vorgehen** (Abschnitt 3), neben dem Bild, das Daniel als Maßstab genannt hat. **`geruest/garten-rosen.html` zeigt den Rosengarten auf demselben Weg** (22.12.2026). **`geruest/garten-drei.html` zeigt Rosengarten, Heckengarten und Seerosenteich als einen durchgehenden Garten** (22.12.2026).
 
 ## 1. Was der neue Garten anders machen soll
 
@@ -246,6 +246,8 @@ Drei große geschnittene Hecken, jede in einer anderen Form. Boden: sattgrüner 
 
 **Alles im Bereich geschafft:** Ein runder Pavillon.
 
+**Gemalt (22.12.2026, `geruest/garten-drei.html`, mittlerer Bereich).** Daniel: „Ja, male jetzt den Heckengarten“. Dazugekommen sind niedrige Buchshecken, Farne, Feldsteine und Gänseblümchen, damit der Rasen nicht leer wirkt (Claudes Wahl). Sie ändern sich durch Üben nicht.
+
 ### 10. Seerosenteich (Thema „Sprünge“)
 
 Der Weg führt auf großen Trittsteinen über das Wasser. Boden: blaues Wasser (`#5fa8c0`). Form A.
@@ -349,9 +351,9 @@ Sie steht am Ende vor dem Abendhimmel. **Am Anfang:** Die Fenster sind dunkel, d
    | Dagegen | am wenigsten besonders, große Flächen etwas glatt | Steine unruhig, blasse Böden trennen die Bereiche weniger, vorhandene Bilder müssten neu gemalt werden, mehr Fehlversuche | dunkel und dicht, rote Rosen und Laub verschwimmen auf dem Handy, vorhandene Bilder müssten neu gemalt werden |
    | Größe je Bereich | etwa 350 KB | 490 bis 590 KB | 670 bis 690 KB |
 
-3. **Seerosenteich nach dem neuen Vorgehen liegt vor (17.12.2026):** `geruest/garten-teich.html`. Die Malerei trifft (Daniel, 22.12.2026: „Ja, Rosengarten malen“). **Der Rosengarten liegt auf demselben Weg vor (22.12.2026):** `geruest/garten-rosen.html`. Daniel: „Sieht insgesamt sehr gut aus.“ Kugel und Bogen sind danach neu gemalt. Danach folgen der Übergang zwischen beiden, dann die übrigen Bereiche und die Kapelle, jeder als ein Bild.
+3. **Seerosenteich nach dem neuen Vorgehen liegt vor (17.12.2026):** `geruest/garten-teich.html`. Die Malerei trifft (Daniel, 22.12.2026: „Ja, Rosengarten malen“). **Der Rosengarten liegt auf demselben Weg vor (22.12.2026):** `geruest/garten-rosen.html`. Daniel: „Sieht insgesamt sehr gut aus.“ Kugel und Bogen sind danach neu gemalt. **Der Heckengarten dazwischen ist gemalt, und die drei Bereiche sind verbunden (22.12.2026):** `geruest/garten-drei.html`. Der untere Bereich liegt vorn, seine Mauer oder Hecke verdeckt den Anfang des nächsten, nur auf dem Weg laufen beide weich ineinander (`garten/bau/verbinden.py`). Ein eigenes Bild für Übergänge braucht es nicht. Danach folgen die übrigen elf Bereiche und die Kapelle, jeder als ein Bild.
 4. Den Garten in die App einbauen: erster Reiter, nur die sichtbaren Bereiche laden, „Weiter“, Gießkanne für die Pflege, Gartenplan. Die Liste bleibt erreichbar.
 5. Prüfen: echtes Handy, Dateigröße je Bereich höchstens etwa 450 KB, Zustand auch ohne Farbe erkennbar.
 6. Die alten Gartenbilder aus dem Repository nehmen und in ARCHIV.md vermerken.
 
-**Nicht geprüft:** iPhone, schwache Handys, wie der ganze Garten beim Scrollen wirkt. Nach dem neuen Vorgehen gemalt sind bisher der Seerosenteich und der Rosengarten. Ohne Farbe heben sich die roten Rosen kaum vom Laub ab, das volle Beet erkennt man dann an der Form.
+**Nicht geprüft:** iPhone, schwache Handys, wie der ganze Garten mit 14 Bereichen beim Scrollen wirkt. Nach dem neuen Vorgehen gemalt sind bisher Rosengarten, Heckengarten und Seerosenteich. Ohne Farbe heben sich die roten Rosen kaum vom Laub ab, das volle Beet erkennt man dann an der Form.
