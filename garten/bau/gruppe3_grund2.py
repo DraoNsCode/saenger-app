@@ -10,7 +10,7 @@ from ablauf import zone, weg_maske, fuellen
 import zustand as Z
 NAMEN = ("obst", "hof", "gemuese", "kraeuter", "korn")
 SAND = lambda L, a, b: (b > 24) & (L > 50) & (a < 22)
-FRAGEN = {"korn": {"eins": (0, 1190, 560)}, "kraeuter": {"mitte": (330, 520, 370)}, "hof": {"drei": (560, 600, 464)}}     # Ausschnitte, in denen eine Pflanze genauer gemalt wird
+FRAGEN = {"gemuese": {"oben": (0, 316, 366), "unten": (0, 1500, 356)}, "korn": {"eins": (0, 1190, 560)}, "kraeuter": {"mitte": (330, 520, 370)}, "hof": {"drei": (560, 600, 464)}}     # Ausschnitte, in denen eine Pflanze genauer gemalt wird
 BEETE_WEG = [[(-5, 318), (372, 314), (366, 420), (350, 566), (230, 566), (70, 572), (-5, 610)], [(630, 336), (1029, 330), (1029, 905), (770, 905), (690, 892), (664, 700)], [(-5, 1500), (344, 1500), (338, 1620), (330, 1860), (-5, 1860)]]
 
 MITTE = {"hof": ((1470, 1524, 1625, 1727, 1856), (505, 497, 465, 457, 462)), "gemuese": ((1470, 1600, 1727, 1856), (488, 472, 478, 490)), "kraeuter": ((1470, 1600, 1710, 1856), (500, 466, 449, 449))}      # Wegmitte am Gemälde gemessen; im Kornfeld passt sie schon
