@@ -36,23 +36,74 @@ Neu bewertet am 17.12.2026, nachdem Daniel die zusammengesetzten Bilder abgelehn
 
 **Ist es sinnvoll, alles aus Bausteinen zu bauen? (Daniels Frage)** Nein. Boden, Wasser, Weg, Brücke, Mauer und Steine ändern sich nie und gehören fest ins gemalte Bild. Als eigene Ebene bleibt nur, was durch Üben dazukommt. Auch das wird im Bild gemalt und danach herausgelöst, nicht einzeln gemalt und aufgesetzt. Bei der Brücke sind nur die Blumen am Geländer eine Ebene.
 
-## 3. Neues Vorgehen
+## 3. Ablauf für den Rest des Gartens
 
-Erprobt am Seerosenteich (17.12.2026, Daniel am 22.12.2026 auf „Trifft die Malerei jetzt?“: „Ja, Rosengarten malen“) und am Rosengarten (22.12.2026). Werkzeuge in `garten/bau/`, je Bereich ein Paar: `teich_grund.py` und `teich_zustand.py`, `rosen_grund.py`, `rosen_grund2.py` und `rosen_zustand.py`.
+Stand 22.12.2026, Vorschlag von Claude auf Daniels Auftrag: „Erstelle daraus jetzt einen idealen Prozess, wie du effizient und qualitativ den Rest des Gartens malst.“ Offen sind elf Bereiche und die Kapelle. Grundlage sind Seerosenteich, Rosengarten und Heckengarten. Einstellungen, Texte und Fallen für die KI stehen im Skill `garten-grafik`.
 
-1. **Anlage.** `vorgabe.py` rechnet ein Höhenbild: wo Weg, Brücke, Mauer und Beete liegen und wie groß sie sind. Die KI malt es streng aus. Lage und Größe stimmen, die Malerei ist noch fleckig.
-2. **Grundlage.** `teich_grund.py` glättet die Flecken, ordnet die Pflanzen und gleicht die Farben an das beste Bild an. Das Ergebnis ist nur eine grobe Unterlage.
-3. **Frei malen.** Die KI malt über die Unterlage, ohne strenge Vorgabe (Stärke 0,6 bis 0,7). So entsteht die ruhige Malerei, und die Anlage bleibt.
-4. **Was wächst.** `teich_zustand.py vorlagen` setzt ins fertige Bild grob hinein, was dazukommt (Enten, Boot, Blumen), und nimmt in einer zweiten Fassung die Seerosen heraus. Die KI übermalt beides leicht (0,5). Ringe, Schatten und Licht entstehen dabei von selbst.
-5. **Nur das Geänderte übernehmen.** `teich_zustand.py ebenen` schneidet die geänderten Stellen mit weichem Rand heraus. Das gute Bild bleibt überall sonst unberührt. Die App blendet die Stellen ein.
+### Was sich bewährt hat
 
-Seerosenteich: Grundbild und 12 Ebenen, zusammen rund 360 KB. Rosengarten: Grundbild und 8 Ebenen, zusammen rund 400 KB. Text und Einstellungen stehen im Skill `garten-grafik`.
+| Beobachtung | Regel |
+|---|---|
+| Zusammengesetzte Bausteine wirkten aufgesetzt (Daniel, 17.12.2026). | Ein Bild je Bereich. Eigene Ebenen gibt es nur für das, was durch Üben dazukommt. |
+| Nach mehrmaligem Übermalen wurden die Bilder „immer fleckenhafter und abstrakter“ (Daniel). | Das ganze Bild wird höchstens zweimal übermalt. Danach werden nur noch einzelne Stellen übernommen. |
+| Bogen und Kugel im Rosengarten passten nicht zum Blickwinkel (Daniel, 22.12.2026). | Große Dinge werden im Blickwinkel des Bildes vorgezeichnet und im ganzen Bild gemalt. |
+| Der Untergrund wirkte „sehr leer und leblos“ (Daniel, 17.12.2026). | Farne, Steine, niedrige Hecken und Schatten stehen schon in der ersten Unterlage. |
+| Vor jedem Malen muss die Vorlage ins Internet hochgeladen werden. Beim Rosengarten waren das sechs einzelne Runden, beim Heckengarten vier. | Vorlagen werden am PC fertig geprüft und gesammelt hochgeladen: etwa vier Runden für drei Bereiche zusammen. |
+| In allen drei Bildern ist der Boden direkt neben dem Weg 13 bis 15 Stufen dunkler als der Weg (Skala 0 bis 100). | Das gilt für jeden Bereich, auch bei hellem Boden. So bleibt der Weg ohne Farbe erkennbar. |
 
-**Beim Rosengarten dazugelernt:** Leere Beete wischt die KI im ganzen Bild glatt. Kleine Rosenstöcke, Tiere und Brunnenwasser gelingen nur in vergrößerten Ausschnitten. Größere Dinge wie Bogen und Kugel dagegen im ganzen Bild übermalen lassen: Im Ausschnitt gemalt wirkten sie aufgesetzt (Daniel, 22.12.2026). Die Anlage brauchte zwei Runden Unterlage, weil zuerst zu viel Rasen im Bild war.
+### Einmal vorab
 
-**Noch nicht erprobt:** der Übergang zwischen zwei Bereichen, ein iPhone.
+1. **Gemeinsamer Werkzeugkasten.** Weg, Schatten, Laub, Steine, kahle Äste, Ausschneiden und der Bau der Ebenen stehen heute mehrfach in den Skripten der drei Bereiche. Sie kommen in eine Datei. Ein neuer Bereich beschreibt dann nur noch, was ihn besonders macht.
+2. **Feste Anschlüsse.** Jeder Bereich endet oben mit etwas Hohem über die ganze Breite, mit einer Lücke für den Weg an immer derselben Stelle. Unten kommt der Weg dort an. So passt jeder Bereich ohne Nacharbeit an den nächsten.
+3. **Prüfbogen auf Knopfdruck.** Ein Skript legt den Bereich leer, voll und ohne Farbe neben das Maßstabsbild und den Nachbarn, in Handygröße. Es misst Weganschluss, Helligkeit neben dem Weg, Anzahl der Ebenen und Dateigröße.
 
-Die Werkzeuge des verworfenen Baukastens (`schneiden.py`, `kleines.py`, `boden.py`, `baender.py`, `rondell.py`, `stile.py`) gehören zu den Seiten `garten-varianten.html` und `garten-stile.html`. Einzelne Dinge daraus, etwa Ente, Frosch und Boot, dienen als grobe Vorlage in Schritt 4.
+### Je Gruppe von drei Bereichen
+
+| Schritt | Was passiert | Weiter geht es erst, wenn |
+|---|---|---|
+| 1. Unterlage | Alle drei Bereiche grob per Code anlegen, voll in Blüte, mit belebtem Boden. | Weg, Größen und Blickwinkel zu den Nachbarn passen. |
+| 2. Malen | Die KI malt frei darüber, je Bereich zwei Fassungen, alle gleichzeitig. | eine Fassung neben dem Maßstabsbild besteht. |
+| 3. Ausbessern | Fehler in der Unterlage beheben, ein zweites und letztes Mal übermalen. | der Boden belebt ist und nichts fleckig wirkt. |
+| 4. Zustände | Kahle Beete, kleine Bilder und das große Stück malen, alle gleichzeitig: Kleines im vergrößerten Ausschnitt, Großes im ganzen Bild. | leer und voll sich auch ohne Farbe klar unterscheiden. |
+| 5. Verbinden | Ebenen ausschneiden und die Bereiche an den vorhandenen Garten setzen. | keine Naht zu sehen ist, weder am Anfang noch am Ende. |
+| 6. Prüfen | Prüfbogen ansehen, die Seite in Handygröße einmal ganz durchspielen. | alles stimmt. Dann geht die Gruppe online. |
+| 7. Daniel | Er sieht den ganzen bisherigen Garten auf einer Seite und sagt, was stört. | seine Punkte behoben sind. Was allgemein gilt, wird zur Regel für die nächste Gruppe. |
+
+**Wenn etwas nicht gelingt:** Nach zwei erfolglosen Versuchen wird nicht weiter gewürfelt, sondern die Unterlage geändert. Hilft auch das nicht, bekommt die Stelle ein einfacheres Motiv.
+
+### Reihenfolge
+
+Gemalt wird vom fertigen Stück aus nach außen. Der Garten bleibt so immer zusammenhängend, und jeder neue Bereich hat einen fertigen Nachbarn als Vergleich.
+
+| Gruppe | Bereiche | Worauf es ankommt | Danach fertig |
+|---|---|---|---|
+| 1 | 7 Sonnenblumen-Terrassen, 6 Lavendelgarten, 11 Steingarten am Bach | Die Terrassen sind der erste Bereich mit breiten Stufen, diese Form ist noch nicht erprobt. Deshalb kommen sie zuerst. Gelingen sie nicht, werden es einzelne Beete am Weg. | 6 bis 11 |
+| 2 | 12 Kreuzgang, 13 Weinberg, 5 Kornfeld | Säulengang im richtigen Blickwinkel. Rebzeilen gleichen sich, deshalb wird jede Zeile vorgezeichnet. | 5 bis 13 |
+| 3 | 4 Kräutergarten, 3 Gemüsegarten, 2 Klosterhof | Klosterhof und Gemüsegarten sind sich in der Liste zu ähnlich, beide rötlich braun und gleich hell. | 2 bis 13 |
+| 4 | 1 Obstwiese, 14 Abendgarten, Kapelle | Abendgarten und Kapelle entstehen auf einer gemeinsamen Unterlage. Daniel hat am früheren Übergang zur Kapelle Weg, Maßstab und Perspektive bemängelt (10.12.2026). | alles |
+
+**Farben, die gegenüber der Liste angepasst werden sollten (Vorschlag):**
+
+- **Gemüsegarten:** dunkle, feuchte Erde (`#6f4f36`) statt mittelbrauner. In der Liste hat sie fast die Farbe des Weges.
+- **Sonnenblumen-Terrassen:** rotbraun (`#a8552e`) statt Ocker, aus demselben Grund.
+- **Kräutergarten, Steingarten, Lavendelgarten:** Die Bodenfarbe bleibt, der Weg bekommt einen dunkleren Rand aus Steinen, Gras oder Polstern. Ohne Farbe wären Weg und Boden sonst kaum zu trennen.
+
+### Was Daniel tut
+
+- **Vorher:** die Liste in Abschnitt 5 freigeben, samt den Farben oben.
+- **Nach jeder Gruppe:** einmal durchscrollen, am besten auf dem Handy, und sagen, was stört.
+
+Dazwischen braucht es keine Entscheidungen. Was Claude selbst wählt, steht danach als Annahme in ENTSCHEIDUNGEN.md.
+
+### Aufwand
+
+- Der Heckengarten hat samt Verbinden knapp 20 Minuten und 16 KI-Bilder gebraucht. Eine Gruppe dauert damit höchstens etwa eine Stunde, alle vier zusammen etwa drei bis vier Stunden Arbeitszeit von Claude, dazu Daniels Korrekturen.
+- Es sind ungefähr 200 KI-Bilder. Das Tageskontingent bei Hugging Face sollte für eine Gruppe reichen, gemessen ist das nicht. Ist es aufgebraucht, geht es am nächsten Tag weiter.
+- Je Bereich etwa 450 KB, der ganze Garten also gut 6 MB. Beim Einbau soll die App nur laden, was gerade zu sehen ist (Abschnitt 6).
+
+**Noch nicht erprobt:** breite Stufen und Felder, drei Bereiche gleichzeitig, der dunkle Abendgarten, die Kapelle von der Seite, ein iPhone.
+
+**Für neue Bereiche nicht mehr nötig:** das gerechnete Höhenbild (`vorgabe.py`) und die Werkzeuge des verworfenen Baukastens (`schneiden.py`, `kleines.py`, `boden.py`, `baender.py`, `rondell.py`, `stile.py`). Einzelne kleine Bilder daraus (`teile/stile/`) dienen weiter als grobe Vorlage.
 
 ## 4. Drei Varianten für den Rosengarten
 
@@ -227,8 +278,6 @@ Drei Rosenbeete um einen Brunnen. Boden: altrosa Kies (`#dfaa9c`). Form B.
 
 **Alles im Bereich geschafft:** Ein Rosenbogen.
 
-**Gemalt (22.12.2026, `geruest/garten-rosen.html`), abweichend vom Vorschlag oben:** altes rosa Pflaster statt Kies, weil es zum Kloster passt und weniger leer wirkt. Daniel zum Bild: „Sieht insgesamt sehr gut aus.“ Glaskugel und Rosenbogen sind nach seiner Rückmeldung neu gemalt (ENTSCHEIDUNGEN.md, 22.12.2026).
-
 ### 9. Heckengarten (Thema „Halbton, Kreuz und Be“)
 
 Drei große geschnittene Hecken, jede in einer anderen Form. Boden: sattgrüner Rasen (`#86ab5c`). Form A.
@@ -245,8 +294,6 @@ Drei große geschnittene Hecken, jede in einer anderen Form. Boden: sattgrüner 
 **Kleine Bilder:** Eichhörnchen und Steinkugel, im Wechsel.
 
 **Alles im Bereich geschafft:** Ein runder Pavillon.
-
-**Gemalt (22.12.2026, `geruest/garten-drei.html`, mittlerer Bereich).** Daniel: „Ja, male jetzt den Heckengarten“. Dazugekommen sind niedrige Buchshecken, Farne, Feldsteine und Gänseblümchen, damit der Rasen nicht leer wirkt (Claudes Wahl). Sie ändern sich durch Üben nicht.
 
 ### 10. Seerosenteich (Thema „Sprünge“)
 
@@ -351,7 +398,7 @@ Sie steht am Ende vor dem Abendhimmel. **Am Anfang:** Die Fenster sind dunkel, d
    | Dagegen | am wenigsten besonders, große Flächen etwas glatt | Steine unruhig, blasse Böden trennen die Bereiche weniger, vorhandene Bilder müssten neu gemalt werden, mehr Fehlversuche | dunkel und dicht, rote Rosen und Laub verschwimmen auf dem Handy, vorhandene Bilder müssten neu gemalt werden |
    | Größe je Bereich | etwa 350 KB | 490 bis 590 KB | 670 bis 690 KB |
 
-3. **Seerosenteich nach dem neuen Vorgehen liegt vor (17.12.2026):** `geruest/garten-teich.html`. Die Malerei trifft (Daniel, 22.12.2026: „Ja, Rosengarten malen“). **Der Rosengarten liegt auf demselben Weg vor (22.12.2026):** `geruest/garten-rosen.html`. Daniel: „Sieht insgesamt sehr gut aus.“ Kugel und Bogen sind danach neu gemalt. **Der Heckengarten dazwischen ist gemalt, und die drei Bereiche sind verbunden (22.12.2026):** `geruest/garten-drei.html`. Der untere Bereich liegt vorn, seine Mauer oder Hecke verdeckt den Anfang des nächsten, nur auf dem Weg laufen beide weich ineinander (`garten/bau/verbinden.py`). Ein eigenes Bild für Übergänge braucht es nicht. Danach folgen die übrigen elf Bereiche und die Kapelle, jeder als ein Bild.
+3. **Seerosenteich nach dem neuen Vorgehen liegt vor (17.12.2026):** `geruest/garten-teich.html`. Die Malerei trifft (Daniel, 22.12.2026: „Ja, Rosengarten malen“). **Der Rosengarten liegt auf demselben Weg vor (22.12.2026):** `geruest/garten-rosen.html`. Daniel: „Sieht insgesamt sehr gut aus.“ Kugel und Bogen sind danach neu gemalt. **Der Heckengarten dazwischen ist gemalt, und die drei Bereiche sind verbunden (22.12.2026):** `geruest/garten-drei.html`. Der untere Bereich liegt vorn, seine Mauer oder Hecke verdeckt den Anfang des nächsten, nur auf dem Weg laufen beide weich ineinander (`garten/bau/verbinden.py`). Ein eigenes Bild für Übergänge braucht es nicht. Daniel dazu: „Sehr gut.“ Danach folgen die übrigen elf Bereiche und die Kapelle nach dem Ablauf in Abschnitt 3.
 4. Den Garten in die App einbauen: erster Reiter, nur die sichtbaren Bereiche laden, „Weiter“, Gießkanne für die Pflege, Gartenplan. Die Liste bleibt erreichbar.
 5. Prüfen: echtes Handy, Dateigröße je Bereich höchstens etwa 450 KB, Zustand auch ohne Farbe erkennbar.
 6. Die alten Gartenbilder aus dem Repository nehmen und in ARCHIV.md vermerken.

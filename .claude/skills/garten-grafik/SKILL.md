@@ -10,7 +10,12 @@ description: Stand, Werkzeuge und Erfahrungen für die Grafik des Klostergartens
 **Aktueller Weg (17.12.2026, zuerst lesen, Vorschlag von Claude):** Ein gemaltes Bild je Bereich, als Ebene nur das, was durch Üben dazukommt. Zeichenstil ist das Bilderbuch, Maßstab für die Malerei ist `garten/bau/blatt/massstab-teich.webp` (beides Daniel, ENTSCHEIDUNGEN.md). Ablauf und Bewertung der früheren Wege: GARTEN-PLAN.md, Abschnitte 2 und 3.
 
 - **Space und Modell:** `RioShiina/ImageGen`, Werkzeug `ImageGen_run`, Modell „Tongyi-MAI/Z Image Turbo“, 1024 x 1856. Ergebnis mit `ImageGen_get_task_status` abholen. Nach einem Absturz des Space erst einen Auftrag schicken, dann den Rest.
-- **Anlage:** `txt2img` mit Tiefenbild aus `garten/bau/vorgabe.py` (ControlNet Depth 0,8 bis 0,95, wahlweise HED 0,2). Nur mit Worten, ohne Vorgabe, wird vorn alles riesig und hinten klein.
+- **Reihenfolge für neue Bereiche (22.12.2026, Vorschlag):** GARTEN-PLAN.md, Abschnitt 3 (Gruppen zu drei, Prüfungen, Abbruchregel). Technisch gilt der Eintrag „Heckengarten“ unten, die übrigen Punkte sind Erfahrung aus Teich und Rosengarten.
+  - Unterlagen aller drei Bereiche zusammen hochladen, dann alle Malaufträge gleichzeitig (acht gleichzeitig gingen ohne Fehler). Ergebnisse sofort laden.
+  - Das ganze Bild höchstens zweimal übermalen: 0,66, dann 0,55.
+  - Der Boden direkt neben dem Weg ist 13 bis 15 Lab-Stufen dunkler als der Weg (an allen drei Bildern gemessen: 55 zu 68, 57 zu 71, 61 zu 76).
+  - Lücke für den Weg oben um x 400 bis 600, unten kommt er dort an. Darüber eine geschlossene Mauer, Hecke oder Felswand, kein durchsichtiger Zaun.
+- **Anlage (Teich und Rosengarten, seit dem Heckengarten nicht mehr nötig):** `txt2img` mit Tiefenbild aus `garten/bau/vorgabe.py` (ControlNet Depth 0,8 bis 0,95, wahlweise HED 0,2). Nur mit Worten, ohne Vorgabe, wird vorn alles riesig und hinten klein.
 - **Flecken kommen von der strengen Vorgabe**, nicht vom Modell oder vom Text. Das Ergebnis der Anlage nie als fertiges Bild nehmen.
 - **Frei malen:** `img2img` ohne ControlNet über die geglättete Grundlage, Stärke 0,6 bis 0,7, Seed 42, ein Bild je Auftrag (das zweite eines Stapels wurde immer flach). Ab 0,8 geht die Anlage verloren.
 - **Ein gutes Bild nicht noch einmal ganz übermalen:** Beim zweiten Mal werden die Steine wieder fleckig. Nur die geänderten Stellen übernehmen (`teich_zustand.py ebenen`).
