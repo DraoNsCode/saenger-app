@@ -74,6 +74,18 @@ def vorlagen():
         cv2.imwrite(f"garten/bau/vorgabe/rosen-z-{k}.webp", cv2.resize(i[y:y + seite, x:x + seite], (1024, 1024), interpolation=cv2.INTER_CUBIC), [cv2.IMWRITE_WEBP_QUALITY, 92])
     np.savez_compressed("garten/bau/vorgabe/rosen-z-masken.npz", **masken)
 
+STOECKE = ((640, 1545, 75, 95, 4), (745, 1500, 95, 120, 5), (880, 1530, 100, 130, 5), (985, 1490, 80, 90, 4), (715, 1640, 85, 110, 5), (850, 1680, 95, 125, 5), (970, 1640, 90, 110, 4),
+           (70, 1130, 85, 110, 5), (190, 1150, 95, 125, 5), (320, 1130, 85, 100, 4), (125, 1240, 80, 105, 4), (265, 1235, 85, 110, 5), (60, 1470, 80, 100, 5), (140, 1450, 60, 60, 3), (965, 1130, 80, 95, 4))
+
+def stoecke():
+    """Zweiter Schritt für den leeren Garten: zurückgeschnittene Rosenstöcke in die Erde setzen, danach leicht übermalen (0,42)."""
+    i = cv2.imread("garten/bau/blatt/rosen/leer-erde.webp")
+    for n, (x, y, h, b, z) in enumerate(STOECKE):
+        s = np.zeros((H, B), np.uint8); cv2.ellipse(s, (x + 14, y + 4), (int(b * .5), 13), 0, 0, 360, 1, -1); i = weich(i, s, (i * .72).astype(np.uint8), 5)
+        cv2.ellipse(i, (x, y + 2), (int(b * .36), 10), 0, 0, 360, (66, 92, 126), -1, cv2.LINE_AA); stiele(i, x, y, h, b, z, n + 70, 11)
+    cv2.imwrite("garten/bau/vorgabe/rosen-z-stoecke.webp", i, [cv2.IMWRITE_WEBP_QUALITY, 94])
+
 if __name__ == "__main__":
     if sys.argv[1] == "vorlagen": vorlagen()
+    if sys.argv[1] == "stoecke": stoecke()
     if sys.argv[1] == "ebenen": ebenen()
