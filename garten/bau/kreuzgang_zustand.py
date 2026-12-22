@@ -19,7 +19,22 @@ def bild():
     i = cv2.imread("garten/bau/blatt/kreuzgang/voll-roh.webp"); m = leer()
     for x, y, a, b in ((855, 1556, 11, 11), (910, 1708, 28, 17), (958, 1812, 28, 26), (792, 1180, 14, 14), (823, 1186, 12, 12), (893, 1562, 7, 8), (184, 216, 0, 0)):                   # verirrte Farbkleckse
         if a: cv2.ellipse(m, (x, y), (a, b), 0, 0, 360, 1, -1)
-    i = cv2.inpaint(i, m, 7, cv2.INPAINT_TELEA); gelb = lab(i); g = ((gelb[..., 2] > 24) & (gelb[..., 0] > 50)).astype(np.uint8); g[:, 262:] = 0; g[:204] = 0; g[330:] = 0; return weich(i, cv2.dilate(g, np.ones((7, 7), np.uint8)), np.full_like(i, (76, 122, 96)), 1.5)
+    i = cv2.inpaint(i, m, 7, cv2.INPAINT_TELEA); gelb = lab(i); g = ((gelb[..., 2] > 24) & (gelb[..., 0] > 50)).astype(np.uint8); g[:, 262:] = 0; g[:204] = 0; g[330:] = 0; return ruhiger(weich(i, cv2.dilate(g, np.ones((7, 7), np.uint8)), np.full_like(i, (76, 122, 96)), 1.5))
+
+def durchgang(i):
+    """Schatten im Torbogen: weicher Verlauf statt einer harten Waagerechten."""
+    j = i.astype(np.float32).copy(); o = np.s_[196:318, 454:588]; q = cv2.GaussianBlur(j[o], (0, 0), sigmaX=1.2, sigmaY=20, borderType=cv2.BORDER_REPLICATE); y = np.arange(122)[:, None, None]; m = np.clip(np.minimum(y / 14, (121 - y) / 26), 0, 1); x = np.arange(134)[None, :, None]; m = m * np.clip(np.minimum(x / 5, (133 - x) / 5), 0, 1); j[o] = j[o] * (1 - m) + q * m; return np.clip(j, 0, 255).astype(i.dtype)
+
+def ruhiger(i):
+    """Erde statt Pflaster unter den Eiben und im Beet unten links."""
+    v = i.copy()
+    for x, y in ((134, 757), (904, 1572)):
+        r = np.random.default_rng(x); k = rund(x, y, 46, 19, x, .08); i = schatten(i, rund(x + 5, y + 5, 52, 23, x), .74, 3); i = weich(i, rund(x, y, 52, 23, x, .06), np.full_like(i, (112, 112, 120)), 1); i = weich(i, k, np.full_like(i, (52, 68, 94)), 1.2)
+        for _ in range(22): w, q = r.uniform(0, 6.3), r.uniform(0, .8); blatt(i, x + np.cos(w) * 42 * q, y + np.sin(w) * 16 * q, r.uniform(5, 11), r.uniform(2, 4), r.normal() * 14, np.array(((44, 58, 82), (62, 80, 108), (40, 52, 74))[r.integers(3)], float))
+        for w in np.linspace(0, 6.28, 15)[:-1]: blatt(i, x + np.cos(w) * 49, y + np.sin(w) * 21, 9, 5, 0, np.array((130, 132, 140)) * r.uniform(.84, 1.1))
+        s = leer(); s[y - 60:y - 1, x - 7:x + 7] = 1; i = weich(i, s, v, 1)
+    a = lab(i); m = vieleck((H, B), [(-5, 1664), (60, 1660), (124, 1684), (180, 1730), (212, 1790), (224, 1860), (-5, 1860)]); m = m & (a[..., 1] > -5).astype(np.uint8) & (a[..., 2] < 7).astype(np.uint8); m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)); f = a.copy(); f[..., 0] = 12 + a[..., 0] * .42; f[..., 1] = 9; f[..., 2] = 15
+    return weich(i, m, bgr(f).astype(np.uint8), 1.2)
 
 PLATTEN = (640, 780, 642, 800)
 def erde(i, m, seed):
@@ -107,7 +122,7 @@ def ebenen():
         x, y, s = AUS[k]; frei = np.minimum.reduce([1 - cv2.dilate(z, np.ones((65, 65), np.uint8)) for z in zonen.values()]); q = Z.ausschnitt(Z.lies(NAME, k), x, y, s, s, voll, frei); m = Z.rand(zone, 9, 4)[..., None]; grund = grund * (1 - m) + q * m
     m = Z.rand(Z.umriss((394, 404, 46, 26)), 3, 6)[..., None] * (np.arange(B) < 438)[None, :, None]; grund = grund * (1 - m) + np.roll(voll.astype(np.float32), (4, 172), (0, 1)) * m      # Rest der Blüten auf den Platten
     fleck = leer(); [cv2.circle(fleck, q, 7, 1, -1) for q in ((510, 829), (380, 853), (332, 964), (563, 704), (658, 852))]; grund = cv2.inpaint(np.clip(grund, 0, 255).astype(np.uint8), fleck, 5, cv2.INPAINT_TELEA).astype(np.float32)      # verirrte helle Punkte
-    e = Z.Ebenen(NAME, licht); e.grund(grund)
+    grund, voll = durchgang(grund), durchgang(voll); e = Z.Ebenen(NAME, licht); e.grund(grund)
     for k in ZONEN:
         a = Z.rand(zonen[k], 21, 4)
         if k == "pergola":                                                                                # über dem Dach nur die Blüten, dahinter liegt der Weinberg

@@ -70,6 +70,7 @@ def ebenen():
     # Licht: Fenster und Tür aus den übermalten Ausschnitten, der weiche Schein ringsum aus der Rechnung
     hell = an.astype(np.float32); offen = masken["kapelle"].astype(np.float32)
     for k in ("kapelle", "turm"): x, y, s = AUS[k]; q = holen(NAME, k, offen, x, y, s, an, 21); m = np.zeros((H, B), np.float32); m[y:y + s, x:x + s] = 1; m = (cv2.GaussianBlur(cv2.dilate(offen, np.ones((13, 13), np.uint8)), (0, 0), 3) * m)[..., None]; hell = hell * (1 - m) + q * m
+    yy, xx = np.mgrid[:H, :B]; innen = cv2.GaussianBlur(vieleck((H, B), [(475, 806), (482, 780), (499, 768), (516, 780), (523, 806), (523, 902), (475, 902)]).astype(np.float32), (0, 0), 2)[..., None]; weichlicht = cv2.GaussianBlur(hell, (0, 0), 7); g = np.exp(-(((xx - 499) / 20) ** 2 + ((yy - 846) / 34) ** 2))[..., None] * .55; hell = hell * (1 - innen) + (weichlicht * (1 - g) + np.array((190, 240, 255)) * g) * innen      # Licht in der Tür ohne Kanten
     d = cv2.GaussianBlur(np.abs(an.astype(np.float32) - voll).sum(2), (0, 0), 4); a = np.maximum(np.clip((d - 3) / 16, 0, 1), cv2.GaussianBlur(cv2.dilate(offen, np.ones((15, 15), np.uint8)), (0, 0), 3)); e.dazu("licht", hell, a, art="pflicht")
     for k, sch in (("rosen", None), ("tauben", None)):
         x, y, s = AUS[k]; m = masken[k].astype(np.float32); q = holen(NAME, k, m, x, y, s, an, 21); g = umriss_gross(NAME, k, m, x, y, s, 7, 17)

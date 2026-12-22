@@ -59,7 +59,7 @@ button:disabled { color: var(--tinte-2); opacity: .6; cursor: default; }
     <img class="lage" data-art="pflicht" src="../garten/bau/teile/abend/zwei.webp" alt="" loading="lazy" style="--x:0;--y:653;--b:372;--h:573">
     <img class="lage" data-art="pflicht" src="../garten/bau/teile/abend/drei.webp" alt="" loading="lazy" style="--x:621;--y:455;--b:403;--h:436">
     <img class="lage" data-art="pflicht" src="../garten/bau/teile/abend/laternen.webp" alt="" loading="lazy" style="--x:0;--y:0;--b:1024;--h:1856">
-    <img class="lage" data-art="alles" src="../garten/bau/teile/abend/laube.webp" alt="" loading="lazy" style="--x:0;--y:304;--b:421;--h:420">
+    <img class="lage" data-art="alles" src="../garten/bau/teile/abend/laube.webp" alt="" loading="lazy" style="--x:0;--y:214;--b:457;--h:537">
     <img class="lage" data-art="freiwillig" src="../garten/bau/teile/abend/klein1.webp" alt="" loading="lazy" style="--x:247;--y:29;--b:72;--h:91">
     <img class="lage" data-art="freiwillig" src="../garten/bau/teile/abend/klein2.webp" alt="" loading="lazy" style="--x:205;--y:1481;--b:243;--h:172">
     <img class="lage" data-art="freiwillig" src="../garten/bau/teile/abend/klein3.webp" alt="" loading="lazy" style="--x:121;--y:639;--b:72;--h:89">
@@ -157,7 +157,7 @@ function zeige() {
   pflicht.forEach((e, i) => e.classList.toggle('da', i < p));
   frei.forEach((e, i) => e.classList.toggle('da', i < f));
   for (const b of bereiche) {                                            // das große Stück, wenn alles Freiwillige eines Bereichs geschafft ist
-    const fertig = [...b.querySelectorAll('[data-art="freiwillig"]')].every(e => e.classList.contains('da'));
+    const eigene = [...b.querySelectorAll('[data-art="freiwillig"]')], fertig = (eigene.length ? eigene : frei).every(e => e.classList.contains('da'));
     b.querySelectorAll('[data-art="alles"]').forEach(e => e.classList.toggle('da', fertig));
   }
   $('pflicht').textContent = `Nötige: ${p} von ${pflicht.length}`; $('pflicht').disabled = p === pflicht.length;

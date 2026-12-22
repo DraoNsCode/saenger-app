@@ -2,7 +2,7 @@
 
 Vorschlag von Claude, 17.12.2026, zu Daniels Auftrag vom selben Tag (ENTSCHEIDUNGEN.md, „Neuer Lernweg eingebaut, Garten neu planen und zeichnen“). Nichts hier ist entschieden, solange es nicht in ENTSCHEIDUNGEN.md steht.
 
-**Zum Ansehen:** `geruest/garten-varianten.html` zeigt einen Bereich, den Rosengarten, in drei fertig gemalten Varianten, in jedem Zustand und in echter Größe. `geruest/garten-stile.html` zeigt Rosengarten und Seerosenteich in drei Zeichenstilen. **`geruest/garten-teich.html` zeigt den Seerosenteich nach dem neuen Vorgehen** (Abschnitt 3), neben dem Bild, das Daniel als Maßstab genannt hat. **`geruest/garten-rosen.html` zeigt den Rosengarten auf demselben Weg** (22.12.2026). **`geruest/garten-drei.html` zeigt Rosengarten, Heckengarten und Seerosenteich als einen durchgehenden Garten** (22.12.2026).
+**Zum Ansehen:** `geruest/garten-varianten.html` zeigt einen Bereich, den Rosengarten, in drei fertig gemalten Varianten, in jedem Zustand und in echter Größe. `geruest/garten-stile.html` zeigt Rosengarten und Seerosenteich in drei Zeichenstilen. **`geruest/garten-teich.html` zeigt den Seerosenteich nach dem neuen Vorgehen** (Abschnitt 3), neben dem Bild, das Daniel als Maßstab genannt hat. **`geruest/garten-rosen.html` zeigt den Rosengarten auf demselben Weg** (22.12.2026). **`geruest/garten-drei.html` zeigt Rosengarten, Heckengarten und Seerosenteich als einen durchgehenden Garten** (22.12.2026). **`geruest/garten-bisher.html` zeigt alles bisher Gemalte** von den Sonnenblumen-Terrassen bis zur Kapelle, Lücken sind beschriftet.
 
 ## 1. Was der neue Garten anders machen soll
 
@@ -65,7 +65,7 @@ Daniel hielt eine Liste früherer Fehler je Bereich für „eher hinderlich“ (
 
 ## 3. Ablauf für den Rest des Gartens
 
-Vorschlag von Claude, 22.12.2026, überarbeitet nach der Auswertung in Abschnitt 2. Offen sind elf Bereiche und die Kapelle. Einstellungen, Texte und Fallen für die KI stehen im Skill `garten-grafik`.
+Vorschlag von Claude, 22.12.2026, überarbeitet nach der Auswertung in Abschnitt 2. Beim Schreiben waren elf Bereiche und die Kapelle offen. **Gruppe 1 ist seit dem 22.12.2026 gemalt**, offen sind acht Bereiche. Einstellungen, Texte und Fallen für die KI stehen im Skill `garten-grafik`.
 
 ### Schritt 0: das Ganze zuerst (einmal, ohne KI)
 
@@ -119,7 +119,11 @@ Vorher die Liste in Abschnitt 5 freigeben, samt den Farben oben. Nach jeder Grup
 - Etwa 200 bis 300 KI-Bilder. Ob das Tageskontingent für eine Gruppe reicht, zeigt die erste.
 - Je Bereich etwa 450 KB, der ganze Garten gut 6 MB. Beim Einbau soll die App nur laden, was gerade zu sehen ist (Abschnitt 6).
 
-**Noch nicht erprobt:** breite Stufen und Felder, mehrere Bereiche gleichzeitig, der dunkle Abendgarten, die Kapelle von der Seite im neuen Vorgehen, ein iPhone.
+**Gemessen an Gruppe 1 (22.12.2026):** 57 gelungene KI-Bilder für vier Bilder (Terrassen 17, Kreuzgang 17, Abendgarten 15, Kapelle 8), dazu fünf Aufträge, die an einem Neustart des Space scheiterten. Etwa eine Stunde Arbeitszeit. Je Bereich 380 bis 560 KB. Das Tageskontingent reichte.
+
+**Fremder Blick auf Gruppe 1:** Ein frischer Prüfer gab erst den Terrassen 7 (Rosen und Teich 8, Hecken 6), in einer zweiten Runde über alle sieben Teich 9, Rosen, Terrassen und Kapelle 8, Hecken 7, Kreuzgang und Abendgarten 6. Die berechtigten Mängel der neuen Bereiche sind danach behoben (Laube größer, Torbogen, Erde unter den Eiben, Grün in der Dämmerung, Türlicht). Eine neue Note gibt es dafür nicht. Kleine Tiere und Gegenstände nannte er in jedem Bereich als schwächste Stelle: oft etwas zu groß, wenig Schatten.
+
+**Noch nicht erprobt:** große Felder, mehrere fremde Nachbarn auf einmal (Steingarten zwischen Teich und Kreuzgang), ein iPhone.
 
 ## 4. Drei Varianten für den Rosengarten
 
@@ -262,7 +266,7 @@ Drei große, runde Blütenkissen. Boden: zartvioletter Kies (`#c3b3d9`). Form A.
 
 ### 7. Sonnenblumen-Terrassen (Thema „Grundton und Ziffern“)
 
-Drei Stufen am Hang. Von Stufe zu Stufe werden die Blumen höher. Boden: dunkles Ocker (`#c58040`). Form C.
+Drei Stufen am Hang. Von Stufe zu Stufe werden die Blumen höher. Boden: rotbraune Erde (`#a8552e`). Form C.
 
 **Am Anfang:** Die Stufen sind gemauert, aber leer.
 

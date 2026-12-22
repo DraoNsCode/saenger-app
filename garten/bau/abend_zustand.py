@@ -18,7 +18,10 @@ LAUBE = (146, 652)
 KLEIN = {"klein1": ("eule", 276, 102, 56, 0), "klein2": ("windlicht", 326, 1584, 44, 0), "klein3": ("eule", 150, 710, 54, 1), "klein4": ("windlicht", 430, 1036, 42, 0), "klein5": ("eule", 768, 1152, 58, 0), "klein6": ("windlicht", 588, 584, 40, 1)}
 
 def bild():
-    i = cv2.imread("garten/bau/blatt/abend/gemalt.webp"); m = leer(); cv2.ellipse(m, (127, 420), (12, 24), 0, 0, 360, 1, -1); return cv2.inpaint(i, m, 5, cv2.INPAINT_TELEA)
+    i = cv2.imread("garten/bau/blatt/abend/gemalt.webp"); m = leer(); cv2.ellipse(m, (127, 420), (12, 24), 0, 0, 360, 1, -1); i = cv2.inpaint(i, m, 5, cv2.INPAINT_TELEA)
+    # Pflanzen in die Dämmerung holen: Blattgrün dunkler und kühler, Blüten nur wenig, damit sie leuchten
+    a = lab(i); z = sum(vieleck((H, B), p) for p in ZONEN.values()).clip(0, 1); gruen = ((a[..., 1] < -7) & (a[..., 0] > 34) & (z > 0)).astype(np.float32); bluete = ((((a[..., 2] > 34) & (a[..., 1] > -9)) | ((a[..., 0] > 74) & (np.abs(a[..., 1]) < 7) & (np.abs(a[..., 2]) < 14))) & (z > 0)).astype(np.float32)
+    g, b = cv2.GaussianBlur(gruen * (1 - bluete), (0, 0), 1.2), cv2.GaussianBlur(bluete, (0, 0), 1.2); a[..., 0] *= 1 - .2 * g - .07 * b; a[..., 1] *= 1 - .1 * g; a[..., 2] = a[..., 2] * (1 - .42 * g) - 2 * g - 2 * b; return bgr(a).astype(np.uint8)
 
 def glaeser():
     m = leer()
@@ -121,6 +124,13 @@ def licht(i):
     """Farben der Dämmerung kräftiger, Helligkeit etwas mehr Umfang."""
     a = lab(np.clip(i, 0, 255)); l = a[..., 0] / 100; a[..., 0] = 100 * (l + .35 * l * (1 - l) * (l - .3) + .01); a[..., 1:] *= 1.22; return bgr(a).astype(np.float32)
 
+def laube_gross(an, m, eis, s=512, x=136, fuss=640):
+    """Laube größer als gemalt vorgelegt einsetzen, damit sie neben dem Rankgerüst stimmt. Die Laterne davor bleibt frei."""
+    from umrisse import mit_schein, lichtfleck
+    q = Z.lies(NAME, "alles"); vor = cv2.resize(m[312:696, :384].astype(np.float32), (1024, 1024)); g = greifen(q, (vor > .5).astype(np.uint8), 11, 27) if q.shape[0] <= 1856 else None; frei = cv2.dilate(vor, np.ones((61, 61), np.uint8)) < .5; soll = cv2.resize(an[312:696, :384], (1024, 1024)); ton = (soll.astype(np.float32) - q)[frei].mean(0)
+    bild_, alpha = np.zeros((H, B, 3), np.float32), np.zeros((H, B), np.float32); k = s / 384; x0, y0 = round(x - LAUBE[0] * k), round(fuss - (LAUBE[1] - 312) * k); a = cv2.resize(g[:1024, :1024], (s, s), interpolation=cv2.INTER_AREA); f = np.clip(cv2.resize(q, (s, s), interpolation=cv2.INTER_AREA) + ton, 0, 255); l = max(0, -x0)
+    bild_[y0:y0 + s, x0 + l:x0 + s] = f[:, l:]; alpha[y0:y0 + s, x0 + l:x0 + s] = a[:, l:]; davor = 1 - cv2.GaussianBlur(eis, (0, 0), 1); c, d = mit_schein(bild_, alpha, lichtfleck(x, fuss + 14, 220, 66, .36)); return c, d * davor
+
 def ebenen():
     from umrisse import umriss_gross, holen, mit_schein, lichtfleck
     an = bild(); voll = lichter_aus(an); grund = voll.astype(np.float32); zonen = {k: vieleck((H, B), p).astype(np.float32) for k, p in ZONEN.items()}; masken = np.load(f"garten/bau/vorgabe/{NAME}-z-masken.npz"); eis = cv2.dilate(eisen(an) | glaeser(), np.ones((5, 5), np.uint8)).astype(np.float32)
@@ -130,7 +140,7 @@ def ebenen():
     e = Z.Ebenen(NAME, licht); e.grund(grund)
     for k in ZONEN: e.dazu(k, voll.astype(np.float32), Z.rand(zonen[k], 21, 4) * (1 - cv2.GaussianBlur(eis, (0, 0), 1)), art="pflicht")
     d = np.abs(lab(an) - lab(voll)); d = cv2.GaussianBlur(d.sum(2).astype(np.float32), (0, 0), 5); a = np.clip((d - 1.2) / 5, 0, 1); a = np.maximum(a, cv2.GaussianBlur(eis, (0, 0), 1)); e.dazu("laternen", an.astype(np.float32), a, art="pflicht")
-    m = masken["alles"].astype(np.float32); q = holen(NAME, "alles", m, 0, 312, 384, an); g = umriss_gross(NAME, "alles", m, 0, 312, 384, 11, 27); x, y = LAUBE[0], LAUBE[1] - 28; q, g = np.roll(q, -28, 0), np.roll(g, -28, 0); e.dazu("laube", *mit_schein(q, g, lichtfleck(x, y + 10, 190, 62, .34)), art="alles")      # vor den kleinen Dingen, damit die Eule auf dem Gerüst davor sitzt
+    e.dazu("laube", *laube_gross(an, masken["alles"], eis), art="alles")      # vor den kleinen Dingen, damit die Eule auf dem Gerüst davor sitzt
     for n, k in enumerate(KLEIN, 1):
         art, x, f, b, _ = KLEIN[k]; u, v, s = ort(k); m = masken[k].astype(np.float32); q = holen(NAME, k, m, u, v, s, an); g = umriss_gross(NAME, k, m, u, v, s, 11, 25)
         if art == "windlicht": e.dazu(k, *mit_schein(q, g, np.maximum(lichtfleck(x, f - 4, 84, 50, .34), lichtfleck(x, f - 30, 52, 52, .3))), art="freiwillig", ab=n); continue
