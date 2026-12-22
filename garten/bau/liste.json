@@ -283,7 +283,7 @@
     "vorher": "Zwei leere Holzbänke.",
     "nachher": "Auf den Bänken stehen große goldgelbe Bienenkörbe."
    },
-   "gross": "Eine weiße Gartenbank",
+   "gross": "Eine weiße Gartenbank mit Strohhut",
    "klein": [
     {
      "name": "Schmetterling",
@@ -293,6 +293,14 @@
      "name": "Strohhut",
      "bild": "klein-strohhut"
     }
+   ],
+   "gemalt": [
+    "Eidechse auf dem Stein",
+    "Kupferkanne",
+    "Drei Falter über den Margeriten",
+    "Zitronenfalter",
+    "Spatz auf dem Krug",
+    "Korb mit Lavendel"
    ]
   },
   {
@@ -338,6 +346,14 @@
      "name": "Windrad",
      "bild": "klein-windrad"
     }
+   ],
+   "gemalt": [
+    "Rabe auf dem Stein",
+    "Grüne Gießkanne",
+    "Rabe pickt",
+    "Windrad",
+    "Rabe fliegt herbei",
+    "Korb mit Tomaten"
    ]
   },
   {
@@ -428,6 +444,14 @@
      "name": "Steinkugel",
      "bild": "klein-steinkugel"
     }
+   ],
+   "gemalt": [
+    "Steinhase",
+    "Eichhörnchen rennt",
+    "Steinurne mit Blumen",
+    "Eichhörnchen mit Nuss",
+    "Steinkugel",
+    "Eichhörnchen gräbt"
    ]
   },
   {
@@ -524,6 +548,14 @@
      "name": "Steintürmchen",
      "bild": "klein-steintuermchen"
     }
+   ],
+   "gemalt": [
+    "Murmeltier in der Sonne",
+    "Hohes Steintürmchen",
+    "Murmeltier mit Blume",
+    "Wasseramsel",
+    "Wanderschuh mit Blumen",
+    "Flache Steine"
    ]
   },
   {
@@ -569,6 +601,15 @@
      "name": "Vogeltränke",
      "bild": "klein-vogeltraenke"
     }
+   ],
+   "gemalt": [
+    "Katze schläft",
+    "Vogeltränke mit Spatzen",
+    "Buch auf der Bank",
+    "Tontöpfe",
+    "Katze putzt sich",
+    "Holzeimer",
+    "Katze im Bogengang"
    ]
   },
   {
@@ -610,7 +651,7 @@
     "vorher": "Ein kahles Holzgerüst über dem Weg.",
     "nachher": "Rotes Laub und Trauben bedecken die Laube."
    },
-   "gross": "Ein Wagen voller Körbe mit Trauben",
+   "gross": "Ein Wagen voller Trauben",
    "klein": [
     {
      "name": "Igel",
@@ -620,6 +661,17 @@
      "name": "Korb mit Trauben",
      "bild": "klein-traubenkorb"
     }
+   ],
+   "gemalt": [
+    "Igel mit Blatt",
+    "Kürbisse",
+    "Igel mit Jungen",
+    "Korb mit Trauben",
+    "Igel mit Apfel",
+    "Zuber mit Trauben",
+    "Weinkrug",
+    "Korb mit Äpfeln",
+    "Spatz pickt"
    ]
   },
   {
@@ -665,6 +717,14 @@
      "name": "Windlicht",
      "bild": "klein-windlicht"
     }
+   ],
+   "gemalt": [
+    "Eule schläft",
+    "Gläser mit Kerzen",
+    "Eule fliegt",
+    "Glühwürmchen",
+    "Eule auf dem Baumstumpf",
+    "Windlicht"
    ]
   }
  ],

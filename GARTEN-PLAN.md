@@ -65,7 +65,7 @@ Daniel hielt eine Liste früherer Fehler je Bereich für „eher hinderlich“ (
 
 ## 3. Ablauf für den Rest des Gartens
 
-Vorschlag von Claude, 22.12.2026, überarbeitet nach der Auswertung in Abschnitt 2. Beim Schreiben waren elf Bereiche und die Kapelle offen. **Gruppe 1 ist seit dem 22.12.2026 gemalt**, offen sind acht Bereiche. Einstellungen, Texte und Fallen für die KI stehen im Skill `garten-grafik`.
+Vorschlag von Claude, 22.12.2026, überarbeitet nach der Auswertung in Abschnitt 2. Beim Schreiben waren elf Bereiche und die Kapelle offen. **Gruppe 1 und 2 sind seit dem 22.12.2026 gemalt**, offen sind fünf Bereiche. Einstellungen, Texte und Fallen für die KI stehen im Skill `garten-grafik`.
 
 ### Schritt 0: das Ganze zuerst (einmal, ohne KI)
 
@@ -80,9 +80,10 @@ Vorschlag von Claude, 22.12.2026, überarbeitet nach der Auswertung in Abschnitt
 | 1. Malen | Die KI malt frei über die Unterlagen, je Bereich zwei bis drei Fassungen, alle gleichzeitig. | eine Fassung neben dem Maßstabsbild besteht und die Messung stimmt. |
 | 2. Ausbessern | Fehler in der Unterlage beheben, höchstens ein zweites Mal malen, danach die Farben zurückholen. | der Boden belebt und nichts fleckig ist. |
 | 3. Zustände | Nur leer und voll. Kleines und Kahles im vergrößerten Ausschnitt, Großes im ganzen Bild. | beides auch ohne Farbe klar zu unterscheiden ist. |
-| 4. Verbinden | Ebenen ausschneiden, Bereiche aneinandersetzen. | keine Naht zu sehen ist, leer und voll. |
-| 5. Fremder Blick | Eine frische Sitzung sieht nur die Bilder und Daniels bisherige Kritikpunkte, einmal je Gruppe. | die groben Fehler behoben sind. |
-| 6. Daniel | Er scrollt durch den bisherigen Garten und sagt, was stört. | seine Punkte behoben sind. Was allgemein gilt, wird zur Regel. |
+| 4. Kleine Dinge und das große Stück | Jedes Ding einzeln als eigenes Motiv malen, schräg von oben, dann an seinen Platz setzen und im Ausschnitt leicht übermalen. | sich im Bereich nichts wiederholt und Räder, Dächer und Sitze von oben zu sehen sind. |
+| 5. Verbinden | Ebenen ausschneiden, Bereiche aneinandersetzen, glatte Flächen suchen. | keine Naht und keine verschwommene Fläche zu sehen ist, leer und voll. |
+| 6. Fremder Blick | Eine frische Sitzung sieht nur die Bilder und Daniels bisherige Kritikpunkte, einmal je Gruppe. | die groben Fehler behoben sind. |
+| 7. Daniel | Er scrollt durch den bisherigen Garten und sagt, was stört. | seine Punkte behoben sind. Was allgemein gilt, wird zur Regel. |
 
 ### Reihenfolge: das Schwierige zuerst
 
@@ -123,7 +124,13 @@ Vorher die Liste in Abschnitt 5 freigeben, samt den Farben oben. Nach jeder Grup
 
 **Fremder Blick auf Gruppe 1:** Ein frischer Prüfer gab erst den Terrassen 7 (Rosen und Teich 8, Hecken 6), in einer zweiten Runde über alle sieben Teich 9, Rosen, Terrassen und Kapelle 8, Hecken 7, Kreuzgang und Abendgarten 6. Die berechtigten Mängel der neuen Bereiche sind danach behoben (Laube größer, Torbogen, Erde unter den Eiben, Grün in der Dämmerung, Türlicht). Eine neue Note gibt es dafür nicht. Kleine Tiere und Gegenstände nannte er in jedem Bereich als schwächste Stelle: oft etwas zu groß, wenig Schatten.
 
-**Noch nicht erprobt:** große Felder, mehrere fremde Nachbarn auf einmal (Steingarten zwischen Teich und Kreuzgang), ein iPhone.
+**Gemessen an Gruppe 2 (22.12.2026, `messen.py`):** Lavendelgarten fein 2,5 · ruhig 9,4 % · Farbkraft 14,8. Steingarten 2,0 · 13,3 % · 15,4. Weinberg 1,7 · 6,6 % · 28,8.
+
+**Daniels drei Hinweise nach Gruppe 2 und was daraus folgt (22.12.2026):** Die kleinen Dinge wiederholten sich, weil je Bereich nur zwei Bilder kopiert und gespiegelt wurden. Bank, Mühle und Wagen waren vom Code flach von vorn gezeichnet, deshalb stimmte weder der Blick noch der Strich. Verschwommen wirkten Flächen, die gerechnet statt gemalt waren: Durchgänge und kahle Erde. Seitdem gilt der Schritt 4 oben, und gerechnete Flächen werden im Ausschnitt noch einmal übermalt. Werkzeuge: `motive.py` (Motive aus Bögen schneiden, mit ihrem gemalten Schatten), `details.py` (einsetzen, übermalen lassen, Ebenen schreiben), `saubern.py` (glatte Flächen und Kanten).
+
+**Fremder Blick auf alle zehn Bilder (22.12.2026, nach dem Nachbessern):** Teich 9, Rosen und Kapelle 8, Lavendel, Terrassen, Hecken, Weinberg und Abend 7, Kreuzgang 6, Steingarten 5. Genannt wurden: Tiere etwas zu scharf, zu grell und zu groß, Blumen im Steingarten ohne Erde auf dem Fels, flache Durchgänge in Weinberg und Kreuzgang. Danach behoben: Eichhörnchen und Eidechse kleiner, Katzen gedämpfter, alle kleinen Dinge etwas weicher, Erde zwischen den Blumen, gemalte Durchgänge, Mühle am Wasser. Eine neue Note gibt es dafür nicht. Offen gelassen: Laternen und Lauben im Abendgarten sind fast von vorn zu sehen, Olivenbaum neben der Topföffnung im Lavendelgarten, Rotkehlchen im Rosengarten recht groß (Daniel: „eigentlich passen die Vögel“).
+
+**Noch nicht erprobt:** große Felder, ein iPhone.
 
 ## 4. Drei Varianten für den Rosengarten
 
@@ -153,7 +160,7 @@ Vorschlag vom 17.12.2026, auf Daniels Wunsch: „Wir müssen das festlegen, bevo
 6. **Nichts verwelkt.** Steht etwas zum Wiederholen an, erscheint eine Gießkanne, das Beet bleibt, wie es ist.
 7. **Später erscheinende Übungen** (fünf der 93): Ihr Bild kommt erst mit ihnen. Für das Große zählen sie nicht mit, sonst ließe sich der erste Bereich erst ab Thema 6 abschließen.
 
-**Kleine Bilder:** Je Bereich gibt es nur zwei, ein Tier und einen Gegenstand, im Wechsel (Vorschlag nach Daniels Rückmeldung vom 17.12.2026: „Du kannst auch pro Level 1-3 Tiere nehmen und diese mehrmals verwenden. Außerdem überlege, ob du statt Tieren auch noch andere Details einbauen kannst.“). Das wirkt ruhiger als lauter verschiedene Tiere, und jeder Bereich bekommt sein eigenes Paar. Alle 28 sind als Probe gemalt und ausgeschnitten (`garten/bau/teile/klein-*.webp`, zusammen etwa 240 KB) und heben sich von ihrem Boden ab. Verworfen: Strohballen (geht im gelben Kornfeld unter) und Katze im Klosterhof (orange auf ziegelrot, sie sitzt jetzt im Kreuzgang). Probe im Rosengarten in Handygröße, auch mit neun Stück, der Höchstzahl im Weinberg: `garten/bau/blatt/probe-kleines-im-garten.webp`. Im gewählten Zeichenstil werden sie noch einmal gemalt.
+**Kleine Bilder:** In den gemalten Bereichen sind es seit dem 22.12.2026 lauter einzelne Dinge, weil Daniel die Wiederholungen störten (ENTSCHEIDUNGEN.md, „Drei Hinweise“). In den fünf offenen Bereichen stehen noch die zwei Vorschläge, dort wird es genauso gemacht. Früherer Stand: Je Bereich gibt es nur zwei, ein Tier und einen Gegenstand, im Wechsel (Vorschlag nach Daniels Rückmeldung vom 17.12.2026: „Du kannst auch pro Level 1-3 Tiere nehmen und diese mehrmals verwenden. Außerdem überlege, ob du statt Tieren auch noch andere Details einbauen kannst.“). Das wirkt ruhiger als lauter verschiedene Tiere, und jeder Bereich bekommt sein eigenes Paar. Alle 28 sind als Probe gemalt und ausgeschnitten (`garten/bau/teile/klein-*.webp`, zusammen etwa 240 KB) und heben sich von ihrem Boden ab. Verworfen: Strohballen (geht im gelben Kornfeld unter) und Katze im Klosterhof (orange auf ziegelrot, sie sitzt jetzt im Kreuzgang). Probe im Rosengarten in Handygröße, auch mit neun Stück, der Höchstzahl im Weinberg: `garten/bau/blatt/probe-kleines-im-garten.webp`. Im gewählten Zeichenstil werden sie noch einmal gemalt.
 
 Gegenüber dem ersten Entwurf geändert: einige Bodenfarben, weil sich der Weg oder die Blüten kaum abhoben (vor allem Gemüsegarten, Kräutergarten, Kornfeld, Kreuzgang und Weinberg), und einige Pflanzen, für mehr Farbe und weniger Grün.
 
@@ -255,14 +262,14 @@ Drei große, runde Blütenkissen. Boden: zartvioletter Kies (`#c3b3d9`). Form A.
 
 | Station | Was | Nach der Pflicht | Freiwillige Übungen |
 |---|---|---|---|
-| Eins und zwei und | Lavendel | Ein dichtes Kissen aus Lavendel blüht tiefviolett. | Mit Achtelpausen: Schmetterling<br>Wann kommt der nächste Ton?: Strohhut (ab Thema 8) |
-| Welcher Rhythmus mit Achteln? | Schafgarbe | Ein dichtes Kissen aus Schafgarbe blüht leuchtend gelb. | Mit Achtelpausen: Schmetterling<br>Welcher Schlag klang anders?: Strohhut |
-| Achtel klopfen | Margeriten | Ein dichtes Kissen aus Margeriten blüht weiß. | Mit Pausen: Schmetterling<br>Ohne hörbaren Schlag: Strohhut |
+| Eins und zwei und | Lavendel | Ein dichtes Kissen aus Lavendel blüht tiefviolett. | Mit Achtelpausen: Eidechse auf dem Stein<br>Wann kommt der nächste Ton?: Kupferkanne (ab Thema 8) |
+| Welcher Rhythmus mit Achteln? | Schafgarbe | Ein dichtes Kissen aus Schafgarbe blüht leuchtend gelb. | Mit Achtelpausen: Drei Falter über den Margeriten<br>Welcher Schlag klang anders?: Zitronenfalter |
+| Achtel klopfen | Margeriten | Ein dichtes Kissen aus Margeriten blüht weiß. | Mit Pausen: Spatz auf dem Krug<br>Ohne hörbaren Schlag: Korb mit Lavendel |
 | Alles gemischt | Bienenkörbe am Durchgang | vorher: Zwei leere Holzbänke. Danach: Auf den Bänken stehen große goldgelbe Bienenkörbe. | – |
 
-**Kleine Bilder:** Schmetterling und Strohhut, im Wechsel.
+**Kleine Bilder (gemalt):** Eidechse auf dem Stein, Kupferkanne, Drei Falter über den Margeriten, Zitronenfalter, Spatz auf dem Krug, Korb mit Lavendel.
 
-**Alles im Bereich geschafft:** Eine weiße Gartenbank.
+**Alles im Bereich geschafft:** Eine weiße Gartenbank mit Strohhut.
 
 ### 7. Sonnenblumen-Terrassen (Thema „Grundton und Ziffern“)
 
@@ -272,12 +279,12 @@ Drei Stufen am Hang. Von Stufe zu Stufe werden die Blumen höher. Boden: rotbrau
 
 | Station | Was | Nach der Pflicht | Freiwillige Übungen |
 |---|---|---|---|
-| Welche Ziffer? | Kapuzinerkresse | Orange Blüten bedecken die erste Stufe und hängen über die Mauer. | Eine ganze Zeile: Rabe |
-| Ziffern hören | Dahlien | Halbhohe dunkelrote Dahlien füllen die zweite Stufe. | Von 1 bis 5: Windrad<br>Alle Ziffern: Rabe |
-| Stimmt die Melodie? | Sonnenblumen | Hohe Sonnenblumen füllen die dritte Stufe. | Knapp daneben: Windrad<br>Längere Zeile: Rabe<br>Mit Sprüngen: Windrad (ab Thema 10) |
+| Welche Ziffer? | Kapuzinerkresse | Orange Blüten bedecken die erste Stufe und hängen über die Mauer. | Eine ganze Zeile: Rabe auf dem Stein |
+| Ziffern hören | Dahlien | Halbhohe dunkelrote Dahlien füllen die zweite Stufe. | Von 1 bis 5: Grüne Gießkanne<br>Alle Ziffern: Rabe pickt |
+| Stimmt die Melodie? | Sonnenblumen | Hohe Sonnenblumen füllen die dritte Stufe. | Knapp daneben: Windrad<br>Längere Zeile: Rabe fliegt herbei<br>Mit Sprüngen: Korb mit Tomaten (ab Thema 10) |
 | Alles gemischt | Pergola | vorher: Kahle Holzbalken über dem Weg. Danach: Leuchtend blaue Prunkwinden bedecken die Pergola. | – |
 
-**Kleine Bilder:** Rabe und Windrad, im Wechsel.
+**Kleine Bilder (gemalt):** Rabe auf dem Stein, Grüne Gießkanne, Rabe pickt, Windrad, Rabe fliegt herbei, Korb mit Tomaten.
 
 **Alles im Bereich geschafft:** Eine große Vogelscheuche.
 
@@ -306,12 +313,12 @@ Drei große geschnittene Hecken, jede in einer anderen Form. Boden: sattgrüner 
 
 | Station | Was | Nach der Pflicht | Freiwillige Übungen |
 |---|---|---|---|
-| Ganzton oder Halbton? | Die Kugel | Eine dichte grüne Kugel, übersät mit pinken Blüten. | Nur ein Schritt: Eichhörnchen<br>Wo war der kleine Schritt?: Steinkugel |
-| Wie heißt die Note jetzt? | Der Kegel | Ein hoher grüner Kegel, übersät mit weißen Blüten. | Mit Auflösungszeichen: Eichhörnchen<br>Mit oder ohne Vorzeichen?: Steinkugel |
-| Welche Noten ändern sich? | Die Spirale | Eine grüne Spirale, übersät mit violetten Blüten. | Mehrere Vorzeichen: Eichhörnchen<br>Gilt es hier noch?: Steinkugel |
+| Ganzton oder Halbton? | Die Kugel | Eine dichte grüne Kugel, übersät mit pinken Blüten. | Nur ein Schritt: Steinhase<br>Wo war der kleine Schritt?: Eichhörnchen rennt |
+| Wie heißt die Note jetzt? | Der Kegel | Ein hoher grüner Kegel, übersät mit weißen Blüten. | Mit Auflösungszeichen: Steinurne mit Blumen<br>Mit oder ohne Vorzeichen?: Eichhörnchen mit Nuss |
+| Welche Noten ändern sich? | Die Spirale | Eine grüne Spirale, übersät mit violetten Blüten. | Mehrere Vorzeichen: Steinkugel<br>Gilt es hier noch?: Eichhörnchen gräbt |
 | Alles gemischt | Heckentor | vorher: Kahle Zweige über dem Weg. Danach: Ein dichtes Tor mit weißen Blüten, davor glänzt eine goldene Sonnenuhr. | – |
 
-**Kleine Bilder:** Eichhörnchen und Steinkugel, im Wechsel.
+**Kleine Bilder (gemalt):** Steinhase, Eichhörnchen rennt, Steinurne mit Blumen, Eichhörnchen mit Nuss, Steinkugel, Eichhörnchen gräbt.
 
 **Alles im Bereich geschafft:** Ein runder Pavillon.
 
@@ -340,13 +347,13 @@ Vier große Felsgruppen mit Bergblumen. Boden: heller Kalkstein (`#b7bcbb`). For
 
 | Station | Was | Nach der Pflicht | Freiwillige Übungen |
 |---|---|---|---|
-| Zwei, drei oder vier? | Enzian | Alle Lücken zwischen den Felsen sind voll blauem Enzian. | Wechsel im Takt: Murmeltier |
-| Lang, kurz | Steinnelken | Rosa Steinnelken überziehen die Felsen. | Schnelle Noten klopfen: Steintürmchen<br>Gegen den Schlag: Murmeltier |
-| Wo fällt der Schlag hin? | Trollblumen | Gelbe Trollblumen überziehen die Felsen. | Mit langen Noten: Steintürmchen<br>Andere Taktarten: Murmeltier |
-| Die zwei Schläge tippen | Alpenrosen | Rote Alpenrosen überziehen die Felsen. | Den Rhythmus klopfen: Steintürmchen |
+| Zwei, drei oder vier? | Enzian | Alle Lücken zwischen den Felsen sind voll blauem Enzian. | Wechsel im Takt: Murmeltier in der Sonne |
+| Lang, kurz | Steinnelken | Rosa Steinnelken überziehen die Felsen. | Schnelle Noten klopfen: Hohes Steintürmchen<br>Gegen den Schlag: Murmeltier mit Blume |
+| Wo fällt der Schlag hin? | Trollblumen | Gelbe Trollblumen überziehen die Felsen. | Mit langen Noten: Wasseramsel<br>Andere Taktarten: Wanderschuh mit Blumen |
+| Die zwei Schläge tippen | Alpenrosen | Rote Alpenrosen überziehen die Felsen. | Den Rhythmus klopfen: Flache Steine |
 | Alles gemischt | Wasserfall am Durchgang | vorher: Trockene Felsstufen. Danach: Ein Wasserfall fließt in ein blaues Becken. | – |
 
-**Kleine Bilder:** Murmeltier und Steintürmchen, im Wechsel.
+**Kleine Bilder (gemalt):** Murmeltier in der Sonne, Hohes Steintürmchen, Murmeltier mit Blume, Wasseramsel, Wanderschuh mit Blumen, Flache Steine.
 
 **Alles im Bereich geschafft:** Eine kleine Mühle mit Wasserrad.
 
@@ -358,12 +365,12 @@ Ein stiller Innenhof: ein rundes Beet in der Mitte, links und rechts ein Beet im
 
 | Station | Was | Nach der Pflicht | Freiwillige Übungen |
 |---|---|---|---|
-| Dur oder Moll? | Iris, links | Das Beet ist dicht voll blauer Iris. | Nur der Klang: Katze<br>Klingt die Zeile nach Dur oder Moll?: Vogeltränke |
-| Ziffern in Moll | Pfingstrosen, rechts | Das Beet ist dicht voll weinroter Pfingstrosen. | Von 1 bis 5 in Moll: Katze<br>In Moll singen: Vogeltränke |
-| Finde deinen Einsatzton | Lilien, in der Mitte | Das Beet ist dicht voll weißer Lilien. | Nur der Akkord: Katze<br>Nur die 1: Vogeltränke<br>Den Einsatzton summen: Katze |
+| Dur oder Moll? | Iris, links | Das Beet ist dicht voll blauer Iris. | Nur der Klang: Katze schläft<br>Klingt die Zeile nach Dur oder Moll?: Vogeltränke mit Spatzen |
+| Ziffern in Moll | Pfingstrosen, rechts | Das Beet ist dicht voll weinroter Pfingstrosen. | Von 1 bis 5 in Moll: Buch auf der Bank<br>In Moll singen: Tontöpfe |
+| Finde deinen Einsatzton | Lilien, in der Mitte | Das Beet ist dicht voll weißer Lilien. | Nur der Akkord: Katze putzt sich<br>Nur die 1: Holzeimer<br>Den Einsatzton summen: Katze im Bogengang |
 | Alles gemischt | Säulenbogen | vorher: Der Bogen ist nackter Stein. Danach: Blauregen hängt in langen Trauben vom Bogen. | – |
 
-**Kleine Bilder:** Katze und Vogeltränke, im Wechsel.
+**Kleine Bilder (gemalt):** Katze schläft, Vogeltränke mit Spatzen, Buch auf der Bank, Tontöpfe, Katze putzt sich, Holzeimer, Katze im Bogengang.
 
 **Alles im Bereich geschafft:** Eine große Glocke in einem Holzgestell.
 
@@ -375,15 +382,15 @@ Vier lange Rebzeilen am Hang, eine je Station, wie die vier Stimmen im Chor. Bod
 
 | Station | Was | Nach der Pflicht | Freiwillige Übungen |
 |---|---|---|---|
-| Den Ton behalten | Erste Zeile | Gelbes Laub, dazwischen viele große blaue Trauben. | Längere Ablenkung: Igel<br>Den Ton summen: Korb mit Trauben |
-| Woher kommt mein Ton? | Zweite Zeile | Oranges Laub, dazwischen viele große helle Trauben. | Ohne Namen: Igel<br>Der Nachbarton: Korb mit Trauben |
-| Hörst du deine Stimme? | Dritte Zeile | Gelbes Laub, dazwischen viele große rote Trauben. | Alle gleich laut: Igel<br>Welche Stimme war es?: Korb mit Trauben |
-| Spannung oder Ruhe? | Vierte Zeile | Oranges Laub, dazwischen viele große blaue Trauben. | Mit vier Stimmen: Igel<br>Genau gleich?: Korb mit Trauben<br>Ruhig oder flatternd?: Igel |
+| Den Ton behalten | Erste Zeile | Gelbes Laub, dazwischen viele große blaue Trauben. | Längere Ablenkung: Igel mit Blatt<br>Den Ton summen: Kürbisse |
+| Woher kommt mein Ton? | Zweite Zeile | Oranges Laub, dazwischen viele große helle Trauben. | Ohne Namen: Igel mit Jungen<br>Der Nachbarton: Korb mit Trauben |
+| Hörst du deine Stimme? | Dritte Zeile | Gelbes Laub, dazwischen viele große rote Trauben. | Alle gleich laut: Igel mit Apfel<br>Welche Stimme war es?: Zuber mit Trauben |
+| Spannung oder Ruhe? | Vierte Zeile | Oranges Laub, dazwischen viele große blaue Trauben. | Mit vier Stimmen: Weinkrug<br>Genau gleich?: Korb mit Äpfeln<br>Ruhig oder flatternd?: Spatz pickt |
 | Alles gemischt | Weinlaube | vorher: Ein kahles Holzgerüst über dem Weg. Danach: Rotes Laub und Trauben bedecken die Laube. | – |
 
-**Kleine Bilder:** Igel und Korb mit Trauben, im Wechsel.
+**Kleine Bilder (gemalt):** Igel mit Blatt, Kürbisse, Igel mit Jungen, Korb mit Trauben, Igel mit Apfel, Zuber mit Trauben, Weinkrug, Korb mit Äpfeln, Spatz pickt.
 
-**Alles im Bereich geschafft:** Ein Wagen voller Körbe mit Trauben.
+**Alles im Bereich geschafft:** Ein Wagen voller Trauben.
 
 ### 14. Abendgarten (Thema „Ein neues Lied“)
 
@@ -393,12 +400,12 @@ Es dämmert. Alles ist dunkelblau, nur die Blüten leuchten. Boden: dunkles Aben
 
 | Station | Was | Nach der Pflicht | Freiwillige Übungen |
 |---|---|---|---|
-| Erst schauen | Nachtkerzen | Das Beet ist dicht voll leuchtend gelber Nachtkerzen. | Mit allen vier Stimmen: Eule |
-| Erst der Rhythmus | Mondwinden | Das Rankgerüst ist voll großer weißer Blüten. | Mit schnellen Noten: Windlicht<br>Ohne hörbaren Schlag: Eule |
-| Still lesen | Farne | Große hellgrüne Farne füllen das Beet. | Die zweite Hälfte fehlt: Windlicht<br>Nur der erste Ton: Eule<br>Den letzten Ton summen: Windlicht |
+| Erst schauen | Nachtkerzen | Das Beet ist dicht voll leuchtend gelber Nachtkerzen. | Mit allen vier Stimmen: Eule schläft |
+| Erst der Rhythmus | Mondwinden | Das Rankgerüst ist voll großer weißer Blüten. | Mit schnellen Noten: Gläser mit Kerzen<br>Ohne hörbaren Schlag: Eule fliegt |
+| Still lesen | Farne | Große hellgrüne Farne füllen das Beet. | Die zweite Hälfte fehlt: Glühwürmchen<br>Nur der erste Ton: Eule auf dem Baumstumpf<br>Den letzten Ton summen: Windlicht |
 | Alles gemischt | Laternen am Weg | vorher: Alle Laternen sind dunkel. Danach: Die Laternen gehen an und beleuchten den Weg zur Kapelle. | – |
 
-**Kleine Bilder:** Eule und Windlicht, im Wechsel.
+**Kleine Bilder (gemalt):** Eule schläft, Gläser mit Kerzen, Eule fliegt, Glühwürmchen, Eule auf dem Baumstumpf, Windlicht.
 
 **Alles im Bereich geschafft:** Eine Gartenlaube mit warmem Licht.
 

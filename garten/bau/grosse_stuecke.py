@@ -1,3 +1,4 @@
+# Abgelöst am 22.12.2026 durch details.py: flach von vorn gezeichnet, Daniel: „passt oft weder der Zeichenstil, noch die Perspektive (z.B. bei Rädern)“.
 # Große Stücke der zweiten Gruppe als Vorlage (22.12.2026, Vorschlag von Claude): weiße Gartenbank, Mühle mit Wasserrad, Wagen mit Traubenkörben.
 # Jede Funktion zeichnet in i und trägt den Umriss in m ein, danach übermalt die KI den vergrößerten Ausschnitt.
 from werkzeug import *

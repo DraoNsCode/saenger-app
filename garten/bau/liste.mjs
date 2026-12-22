@@ -14,16 +14,18 @@ export function pruefe() {
     if (soll.map((s) => s.id).join() !== b.stationen.map((s) => s.id).join()) fehler.push(`${b.thema}: Stationen stimmen nicht`);
     if (b.klein?.length !== 2) fehler.push(`${b.thema}: Es sollen zwei kleine Bilder sein`);
     for (const k of b.klein ?? []) if (!existsSync(new URL(`teile/${k.bild}.webp`, hier))) fehler.push(`${b.thema}: teile/${k.bild}.webp fehlt`);
+    const zahl = soll.reduce((n, s) => n + freieZu(s).length, 0);
+    if (b.gemalt && b.gemalt.length !== zahl) fehler.push(`${b.thema}: ${b.gemalt.length} gemalte kleine Dinge für ${zahl} freiwillige Übungen`);
     if (!b.gross) fehler.push(`${b.thema}: Was kommt, wenn alles geschafft ist?`);
   }
   return fehler;
 }
 
-// Je Station des Bereichs i: ihre freiwilligen Übungen mit dem kleinen Bild. Die zwei Bilder wechseln sich durch den
-// ganzen Bereich ab. spaet: ab welchem Thema die Übung erscheint, sonst null
+// Je Station des Bereichs i: ihre freiwilligen Übungen mit dem kleinen Bild. Ist der Bereich gemalt, steht jedes Ding einzeln
+// in „gemalt“ (klein1, klein2 … in teile/), sonst wechseln sich zwei Vorschläge ab. spaet: ab welchem Thema die Übung erscheint, sonst null
 export function kleine(i) {
   let n = 0;
-  return pflichtStationen(THEMEN[i]).map((st) => freieZu(st).map((x) => ({ ...liste.bereiche[i].klein[n++ % 2], titel: x.titel, spaet: x.ab ? THEMEN.findIndex((t) => t.id === x.ab) + 1 : null })));
+  return pflichtStationen(THEMEN[i]).map((st) => freieZu(st).map((x) => ({ name: liste.bereiche[i].gemalt?.[n] ?? liste.bereiche[i].klein[n % 2].name, nummer: ++n, titel: x.titel, spaet: x.ab ? THEMEN.findIndex((t) => t.id === x.ab) + 1 : null })));
 }
 
 export function tabelle() {
@@ -36,7 +38,7 @@ export function tabelle() {
       const st = pflichtStationen(t)[n];
       z.push(`| ${st.titel} | ${s.was} | ${s.pflicht} | ${frei[n].map((x) => `${x.titel}: ${x.name}${x.spaet ? ` (ab Thema ${x.spaet})` : ''}`).join('<br>')} |`);
     }
-    z.push(`| Alles gemischt | ${b.abschluss.was} | vorher: ${b.abschluss.vorher} Danach: ${b.abschluss.nachher} | – |`, '', `**Kleine Bilder:** ${b.klein.map((x) => x.name).join(' und ')}, im Wechsel.`, '', `**Alles im Bereich geschafft:** ${b.gross}.`, '');
+    z.push(`| Alles gemischt | ${b.abschluss.was} | vorher: ${b.abschluss.vorher} Danach: ${b.abschluss.nachher} | – |`, '', b.gemalt ? `**Kleine Bilder (gemalt):** ${b.gemalt.join(', ')}.` : `**Kleine Bilder:** ${b.klein.map((x) => x.name).join(' und ')}, im Wechsel.`, '', `**Alles im Bereich geschafft:** ${b.gross}.`, '');
   }
   const k = liste.kapelle;
   z.push(`### Ziel: ${k.name}`, '', `${k.bild} **Am Anfang:** ${k.anfang} **Pflicht:** ${k.pflicht} **Freiwillig:** ${k.frei}`);
