@@ -85,3 +85,43 @@ def vorlagen():
     os.remove("garten/bau/vorgabe/.klein.png"); np.savez_compressed(f"garten/bau/vorgabe/{NAME}-z-masken.npz", **masken)
 
 if __name__ == "__main__" and sys.argv[1] == "vorlagen": vorlagen()
+
+# Schnittflächen: ganze Beete samt Einfassung, damit keine Naht durch die Steine läuft
+SCHNITT = {"eins": [(-5, 842), (100, 850), (196, 872), (240, 960), (284, 1010), (330, 1080), (322, 1140), (352, 1190), (376, 1240), (326, 1300), (292, 1330), (274, 1380), (262, 1424), (-5, 1424)],
+           "zwei": [(1029, 596), (930, 586), (850, 626), (794, 690), (782, 800), (786, 960), (806, 1040), (836, 1100), (880, 1146), (1029, 1146)],
+           "drei": [(300, 880), (330, 830), (390, 770), (500, 752), (620, 760), (680, 820), (740, 880), (800, 920), (812, 1040), (806, 1110), (740, 1150), (690, 1168), (600, 1190), (460, 1190), (372, 1156), (332, 1100), (318, 1000)],
+           "pergola": ZONEN["pergola"]}
+
+def licht(i):
+    """Kräftiger und etwas heller, passend zu den fertigen Bereichen."""
+    a = lab(np.clip(i, 0, 255)); l = a[..., 0] / 100; a[..., 0] = 100 * (l + .3 * l * (1 - l) * (l - .3) + .016); a[..., 1:] *= 1.2; return bgr(a).astype(np.float32)
+
+def umriss_gross(name, m, x, y, s, innen=13, aussen=31):
+    """Umriss im großen Ausschnitt suchen (dort ist das Ding deutlich gemalt), dann auf Gartengröße verkleinern."""
+    q = Z.lies(NAME, name); g = cv2.resize(m[y:y + s, x:x + s].astype(np.float32), (1024, 1024), interpolation=cv2.INTER_LINEAR); f = greifen(q, (g > .5).astype(np.uint8), innen, aussen); a = np.zeros((H, B), np.float32)
+    a[y:y + s, x:x + s] = cv2.resize(f, (s, s), interpolation=cv2.INTER_AREA); return a
+
+def ebenen():
+    voll = bild(); grund = voll.astype(np.float32); zonen = {k: vieleck((H, B), p).astype(np.float32) for k, p in SCHNITT.items()}; masken = np.load(f"garten/bau/vorgabe/{NAME}-z-masken.npz")
+    teil = lambda *p: vieleck((H, B), list(p)).astype(np.float32); vorlage = cv2.imread(f"garten/bau/vorgabe/{NAME}-z-leer.webp")
+    # Hof um das runde Beet aus drei Bildern: links aus „eins“, rechts aus „zwei“, das Beet selbst aus „drei“
+    folge = [("vorlage", zonen["pergola"]), ("pergola", teil((398, 40), (642, 40), (642, 366), (398, 366))), ("eins", zonen["eins"]), ("zwei", zonen["zwei"]), ("drei", teil((330, 830), (400, 770), (460, 744), (520, 744), (520, 940), (318, 940), (306, 880))),
+             ("eins", teil((236, 950), (266, 902), (330, 896), (520, 900), (520, 1180), (390, 1180), (330, 1110), (300, 1010))), ("zwei", teil((452, 744), (640, 744), (690, 830), (752, 890), (768, 960), (770, 1040), (752, 1096), (700, 1130), (500, 1130))), ("drei", ellipse(530, 1012, 214, 150).astype(np.float32))]
+    for k, zone in folge:
+        if k == "vorlage": m = Z.rand(zone, 5, 3)[..., None]; grund = grund * (1 - m) + vorlage * m; continue
+        x, y, s = AUS[k]; frei = np.minimum.reduce([1 - cv2.dilate(z, np.ones((25, 25), np.uint8)) for z in zonen.values()]); q = Z.ausschnitt(Z.lies(NAME, k), x, y, s, s, voll, frei); m = Z.rand(zone, 9, 4)[..., None]; grund = grund * (1 - m) + q * m
+    e = Z.Ebenen(NAME, licht); e.grund(grund)
+    for k in ZONEN:
+        a = Z.rand(zonen[k], 21, 4)
+        if k == "pergola":                                                                                # über dem Dach nur die Blüten, dahinter liegt der Weinberg
+            g = lab(voll); gruen = ((g[..., 1] < -5) | (g[..., 1] > 9) & (g[..., 2] < -8)).astype(np.uint8); gruen[70:] = 0; gruen = cv2.morphologyEx(gruen, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)).astype(np.float32); a[:58] = np.minimum(a, cv2.GaussianBlur(gruen, (0, 0), .9))[:58]
+        e.dazu(k, voll.astype(np.float32), a, art="pflicht")
+    for n, k in enumerate(KLEIN, 1):
+        art, x, f, b, _ = KLEIN[k]; u, v, s = ort(k); m = masken[k].astype(np.float32); q = Z.ausschnitt(Z.lies(NAME, k), u, v, s, s, voll, (cv2.dilate(m, np.ones((41, 41), np.uint8)) < .5).astype(np.float32)); g = umriss_gross(k, m, u, v, s)
+        if art == "katze": l = lab(np.clip(q, 0, 255)); l[..., 0] *= .95; l[..., 1:] *= .84; q = bgr(l).astype(np.float32); sch = Z.umriss((x + 26, f - 5, 44, 11))
+        else: sch = Z.umriss((x + 44, f - 2, 58, 15))
+        e.dazu(k, *Z.mit_schatten(q, g, sch, .42, 4, (62, 48, 50)), art="freiwillig", ab=n)
+    m = masken["alles"].astype(np.uint8); q = Z.ausschnitt(Z.lies(NAME, "alles"), 560, 1400, 456, 456, voll, (cv2.dilate(m, np.ones((41, 41), np.uint8)) < .5).astype(np.float32)); g = umriss_gross("alles", m, 560, 1400, 456, 11, 27); x, y = GLOCKE
+    s = np.maximum(Z.umriss([(x - 90, y - 6), (x + 90, y - 22), (x + 206, y + 34), (x + 80, y + 48)]), 0); e.dazu("glocke", *Z.mit_schatten(q, g, s, .42, 7, (62, 48, 50)), art="alles"); e.fertig()
+
+if __name__ == "__main__" and sys.argv[1] == "ebenen": ebenen()
