@@ -10,7 +10,14 @@ MAUER = [(0, 101), (58, 100), (71, 105), (76, 119), (79, 132), (87, 122), (89, 1
          (577, 200), (577, 111), (583, 100), (604, 96), (631, 93), (646, 103), (656, 115), (660, 107), (665, 100), (712, 97), (722, 107), (727, 111), (735, 101), (746, 97), (777, 99), (787, 109), (793, 118), (798, 105), (808, 98), (854, 97), (867, 107), (873, 113), (883, 102), (896, 97), (927, 98), (938, 111), (942, 107), (950, 95), (965, 93), (1024, 95)]
 # je unterem Bereich: wie viele Zeilen der nächste hinter ihm verschwindet, Lücke des Wegs, Zeilen des weichen Übergangs auf dem Weg
 VERBUND = {"rosen": dict(ueber=130, weg=(396, 590), sanft=(52, 128)), "hecken": dict(ueber=160, weg=(430, 616), sanft=(84, 158)),
-           "terrassen": dict(ueber=130, weg=(440, 612), sanft=(56, 128)), "abend": dict(ueber=130, weg=(430, 604), sanft=(30, 126))}
+           "terrassen": dict(ueber=130, weg=(440, 612), sanft=(56, 128)), "abend": dict(ueber=130, weg=(430, 604), sanft=(30, 126)),
+           "lavendel": dict(ueber=140, weg=(440, 612), sanft=(56, 134)), "teich": dict(ueber=130, weg=(428, 606), sanft=(50, 126)), "stein": dict(ueber=160, weg=(440, 622), sanft=(60, 150)),
+           "kreuzgang": dict(ueber=120, weg=None), "wein": dict(ueber=140, weg=(420, 604), sanft=(24, 134))}
+
+def mauerkante(grund, von, bis, luecke):
+    """Oberkante der Decksteine je Spalte: dort wird das Bild von oben nach unten am deutlichsten heller."""
+    l = cv2.GaussianBlur(lab(grund[:STREIF])[..., 0], (0, 0), 1.5); d = np.diff(l, axis=0)[von:bis]; k = von + np.array([np.argmax(d[:, max(0, x - 4):x + 5].mean(1)) for x in range(B)]); k = np.array([np.median(k[max(0, x - 7):x + 8]) for x in range(B)])
+    m = (np.arange(STREIF)[:, None] > k).astype(np.float32); m[:, luecke[0]:luecke[1]] = 0; return m
 
 def krone(name, grund):
     if name == "rosen": m = vieleck((STREIF, B), MAUER + [(1024, STREIF), (0, STREIF)]).astype(np.float32); return cv2.GaussianBlur(m, (0, 0), .8)
@@ -32,6 +39,20 @@ def krone(name, grund):
                 for z in (-1, 1): cv2.ellipse(s, (int(x + z * b), int(y)), (int(r.uniform(3, 6)), int(r.uniform(6, 11))), z * 16, 0, 360, 1, -1, cv2.LINE_AA)
             a[:104, u:v] = np.minimum(a, s)[:104, u:v]
         return cv2.GaussianBlur(np.maximum(a, (np.arange(STREIF)[:, None] > 96) * vor[:STREIF].astype(np.float32)), (0, 0), .8)
+    if name == "lavendel": return cv2.GaussianBlur(mauerkante(grund, 88, 124, (446, 602)), (0, 0), .8)
+    if name == "teich": return cv2.GaussianBlur(mauerkante(grund, 84, 118, (434, 600)), (0, 0), .8)
+    if name == "stein":                                                                                   # große Findlinge mit unregelmäßiger Oberkante, die Kiefern dahinter fallen weg
+        from terrassen_zustand import greifen
+        vor = np.zeros((1856, B), np.uint8)
+        for p in ([(0, 200), (0, 118), (30, 84), (130, 60), (200, 74), (236, 104), (352, 104), (366, 84), (404, 74), (440, 100), (458, 160), (462, 200)], [(612, 200), (614, 130), (650, 90), (700, 64), (766, 66), (800, 106), (880, 104), (908, 100), (944, 76), (1024, 96), (1024, 200)]): cv2.fillPoly(vor, [np.int32(p)], 1)
+        a = greifen(grund, vor, 11, 17)[:STREIF].copy(); a[:, 466:608] = 0; return cv2.GaussianBlur(a, (0, 0), .8)
+    if name == "kreuzgang":                                                                               # Dach und Torbogen; das Blau darüber wird durchsichtig
+        a = lab(cv2.GaussianBlur(grund[:STREIF], (0, 0), 1.2)); h = ((a[..., 2] < -7) & (a[..., 0] > 46)).astype(np.uint8); h[118:] = 0; n, l = cv2.connectedComponents(h); return cv2.GaussianBlur((~np.isin(l, np.unique(l[0][h[0] > 0]))).astype(np.float32) * (np.arange(STREIF)[:, None] > 40), (0, 0), .8)
+    if name == "wein":                                                                                    # Mauer, dazu die kahlen Bögen der Laube
+        import wein_grund as W
+        from terrassen_zustand import greifen
+        W.LAUBE = dict(x=(388, 656), y=(330, 392, 462), hoch=282); leer = np.full((1856, B, 3), 255, np.uint8); holz = (np.abs(W.laube(leer.copy()).astype(int) - leer).sum(2) > 330).astype(np.uint8); holz[STREIF:] = 0
+        return cv2.GaussianBlur(np.maximum(mauerkante(grund, 90, 126, (420, 606)), greifen(grund, holz, 7, 11)[:STREIF]), (0, 0), .8)
     r = np.random.default_rng(4); m = np.zeros((STREIF, B), np.uint8); m[112:] = 1                       # Heckenkante aus einzelnen Blättern
     for x in range(-5, B + 10, 6): cv2.ellipse(m, (x, int(112 + r.normal() * 3)), (int(r.uniform(6, 11)), int(r.uniform(4, 8))), r.uniform(0, 180), 0, 360, 1, -1, cv2.LINE_AA)
     m[:, 436:608] = 0
@@ -40,7 +61,8 @@ def krone(name, grund):
     return cv2.GaussianBlur(np.maximum(m, cv2.morphologyEx(z, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))).astype(np.float32), (0, 0), .8)
 
 def streifen(name):
-    g = cv2.imread(f"garten/bau/teile/{name}/grund.webp"); v = VERBUND[name]; a = krone(name, g); y = np.arange(STREIF)[:, None]; r = np.random.default_rng(7)
+    g = cv2.imread(f"garten/bau/teile/{name}/grund.webp"); v = VERBUND[name]; a = krone(name, g).copy(); y = np.arange(STREIF)[:, None]; r = np.random.default_rng(7)
+    if not v["weg"]: a[v["ueber"]:] = 1; cv2.imwrite(f"garten/bau/teile/{name}/oben.webp", np.dstack([g[:STREIF], np.clip(a, 0, 1) * 255]).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 90]); return a
     welle = cv2.GaussianBlur(r.normal(0, 1, (STREIF, B)).astype(np.float32), (0, 0), 9) * 260; t = np.clip((y + welle - v["sanft"][0]) / (v["sanft"][1] - v["sanft"][0]), 0, 1); t = t * t * (3 - 2 * t)   # unregelmäßig, keine gerade Linie
     w = np.zeros((STREIF, B), np.float32); w[:, v["weg"][0]:v["weg"][1]] = 1; a = np.maximum(a, cv2.GaussianBlur(w, (0, 0), 2) * t); a[v["ueber"]:] = 1
     cv2.imwrite(f"garten/bau/teile/{name}/oben.webp", np.dstack([g[:STREIF], np.clip(a, 0, 1) * 255]).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 90]); return a

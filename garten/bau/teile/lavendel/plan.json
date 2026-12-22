@@ -1,0 +1,98 @@
+{
+ "ebenen": [
+  {
+   "name": "eins",
+   "x": 0,
+   "y": 1095,
+   "b": 618,
+   "h": 511,
+   "art": "pflicht"
+  },
+  {
+   "name": "zwei",
+   "x": 491,
+   "y": 763,
+   "b": 533,
+   "h": 431,
+   "art": "pflicht"
+  },
+  {
+   "name": "drei",
+   "x": 0,
+   "y": 461,
+   "b": 548,
+   "h": 411,
+   "art": "pflicht"
+  },
+  {
+   "name": "bienen",
+   "x": 137,
+   "y": 175,
+   "b": 797,
+   "h": 169,
+   "art": "pflicht"
+  },
+  {
+   "name": "klein1",
+   "x": 685,
+   "y": 1538,
+   "b": 93,
+   "h": 54,
+   "art": "freiwillig",
+   "ab": 1
+  },
+  {
+   "name": "klein2",
+   "x": 860,
+   "y": 1717,
+   "b": 134,
+   "h": 77,
+   "art": "freiwillig",
+   "ab": 2
+  },
+  {
+   "name": "klein3",
+   "x": 322,
+   "y": 444,
+   "b": 89,
+   "h": 51,
+   "art": "freiwillig",
+   "ab": 3
+  },
+  {
+   "name": "klein4",
+   "x": 632,
+   "y": 707,
+   "b": 128,
+   "h": 74,
+   "art": "freiwillig",
+   "ab": 4
+  },
+  {
+   "name": "klein5",
+   "x": 834,
+   "y": 1489,
+   "b": 94,
+   "h": 55,
+   "art": "freiwillig",
+   "ab": 5
+  },
+  {
+   "name": "klein6",
+   "x": 106,
+   "y": 1636,
+   "b": 130,
+   "h": 76,
+   "art": "freiwillig",
+   "ab": 6
+  },
+  {
+   "name": "bank",
+   "x": 44,
+   "y": 950,
+   "b": 316,
+   "h": 206,
+   "art": "alles"
+  }
+ ]
+}

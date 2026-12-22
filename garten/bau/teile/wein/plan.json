@@ -1,0 +1,133 @@
+{
+ "ebenen": [
+  {
+   "name": "vier",
+   "x": 0,
+   "y": 377,
+   "b": 608,
+   "h": 361,
+   "art": "pflicht"
+  },
+  {
+   "name": "drei",
+   "x": 475,
+   "y": 693,
+   "b": 549,
+   "h": 389,
+   "art": "pflicht"
+  },
+  {
+   "name": "zwei",
+   "x": 0,
+   "y": 1024,
+   "b": 606,
+   "h": 402,
+   "art": "pflicht"
+  },
+  {
+   "name": "eins",
+   "x": 467,
+   "y": 1319,
+   "b": 557,
+   "h": 419,
+   "art": "pflicht"
+  },
+  {
+   "name": "laube",
+   "x": 271,
+   "y": 36,
+   "b": 481,
+   "h": 472,
+   "art": "pflicht"
+  },
+  {
+   "name": "klein1",
+   "x": 265,
+   "y": 1713,
+   "b": 129,
+   "h": 81,
+   "art": "freiwillig",
+   "ab": 1
+  },
+  {
+   "name": "klein2",
+   "x": 82,
+   "y": 1438,
+   "b": 117,
+   "h": 92,
+   "art": "freiwillig",
+   "ab": 2
+  },
+  {
+   "name": "klein3",
+   "x": 848,
+   "y": 1263,
+   "b": 122,
+   "h": 78,
+   "art": "freiwillig",
+   "ab": 3
+  },
+  {
+   "name": "klein4",
+   "x": 265,
+   "y": 916,
+   "b": 114,
+   "h": 92,
+   "art": "freiwillig",
+   "ab": 4
+  },
+  {
+   "name": "klein5",
+   "x": 92,
+   "y": 732,
+   "b": 122,
+   "h": 77,
+   "art": "freiwillig",
+   "ab": 5
+  },
+  {
+   "name": "klein6",
+   "x": 683,
+   "y": 383,
+   "b": 109,
+   "h": 84,
+   "art": "freiwillig",
+   "ab": 6
+  },
+  {
+   "name": "klein7",
+   "x": 884,
+   "y": 1708,
+   "b": 125,
+   "h": 81,
+   "art": "freiwillig",
+   "ab": 7
+  },
+  {
+   "name": "klein8",
+   "x": 9,
+   "y": 917,
+   "b": 116,
+   "h": 91,
+   "art": "freiwillig",
+   "ab": 8
+  },
+  {
+   "name": "klein9",
+   "x": 666,
+   "y": 1064,
+   "b": 115,
+   "h": 76,
+   "art": "freiwillig",
+   "ab": 9
+  },
+  {
+   "name": "wagen",
+   "x": 653,
+   "y": 484,
+   "b": 357,
+   "h": 247,
+   "art": "alles"
+  }
+ ]
+}

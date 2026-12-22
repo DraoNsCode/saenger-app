@@ -43,5 +43,9 @@ def leer_malen(i):
     for q, (x, y, g) in enumerate(((236, 404, 26), (300, 392, 34), (368, 408, 24), (322, 430, 20), (262, 432, 18))): i = fels(i, x, y + 6, g, g * .56, 90 + q, np.array(GRAU[q % 5]), False)
     return i
 
-T = Bereich(NAME, bild, leer_malen, ZONEN, AUS, KLEIN, GROSS, heller(.26, .3, .02, 1.16), (62, 54, 56))
+def nur_wasser(a, v):
+    """An der Oberkante des Wasserfalls keine Kiefern mitnehmen, dahinter liegt der Kreuzgang."""
+    g = lab(v); m = (g[..., 0] > 56).astype(np.uint8); m[134:] = 1; m[:, :246] = m[:, :246] * (np.arange(H)[:, None] >= 134); m[:, 352:] = m[:, 352:] * (np.arange(H)[:, None] >= 134); return np.minimum(a, cv2.GaussianBlur(cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), .9))
+
+T = Bereich(NAME, bild, leer_malen, ZONEN, AUS, KLEIN, GROSS, heller(.26, .3, .02, 1.16), (62, 54, 56), lage={"wasser": nur_wasser})
 if __name__ == "__main__": getattr(T, sys.argv[1])()

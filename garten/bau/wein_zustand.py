@@ -15,6 +15,7 @@ AUS = {"vier": (0, 330, 600), "drei": (484, 610, 540), "zwei": (0, 930, 600), "e
 KLEIN = {"klein1": ("igel", 244, 1838, 86, 0), "klein2": ("traubenkorb", 122, 1514, 78, 0), "klein3": ("igel", 890, 1324, 80, 1), "klein4": ("traubenkorb", 304, 992, 76, 0), "klein5": ("igel", 134, 792, 80, 0), "klein6": ("traubenkorb", 776, 456, 72, 1),
          "klein7": ("igel", 896, 1818, 84, 1), "klein8": ("traubenkorb", 48, 992, 78, 1), "klein9": ("igel", 706, 1124, 76, 0)}
 GROSS = ("wagen", lambda i, m: wagen(i, m, 850, 652, 250), (640, 400, 384), [(740, 640), (960, 632), (1000, 676), (780, 684)])
+RUNTER = {"wagen": (0, 32), "klein6": (-56, -4), "klein1": (66, -62), "klein7": (30, -46)}      # fertige Ebenen etwas versetzt, damit Korb und Wagen getrennt stehen
 ERDE = (712, 772, 62, 210)
 
 def bild(): return cv2.imread(f"garten/bau/blatt/{NAME}/voll-roh.webp")
@@ -28,5 +29,19 @@ def leer_malen(i):
     for k in ("vier", "drei", "zwei", "eins"): i = W.rebgestell(i, k, ZEILEN[k][2])
     return i
 
-T = Bereich(NAME, bild, leer_malen, ZONEN, AUS, KLEIN, GROSS, heller(.34, .28, .02, 1.12), (40, 44, 66))
-if __name__ == "__main__": getattr(T, sys.argv[1])()
+def weg_flicken(g, v):
+    """Neben der untersten Rebzeile lagen im leeren Bild Erdflecken auf dem Weg: Sand vom Weg darüber."""
+    return fuellen(g, g, zone([[(484, 1386), (541, 1386), (541, 1572), (496, 1572), (484, 1510)], [(506, 1316), (562, 1316), (562, 1388), (506, 1388)]]), (1244, 1300, 560, 640), 4).astype(np.float32)
+
+def nur_laub(a, v):
+    """Über der Mauer nur Weinlaub und Trauben zeigen, dahinter liegt der Abendgarten."""
+    g = lab(v); m = ((g[..., 1] > 20) | (g[..., 2] < -10) | (g[..., 0] < 30) & (g[..., 1] > 8)).astype(np.uint8); m[132:] = 1; m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)); m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)); return np.minimum(a, cv2.GaussianBlur(m.astype(np.float32), (0, 0), .9))
+
+T = Bereich(NAME, bild, leer_malen, ZONEN, AUS, KLEIN, GROSS, heller(.34, .28, .02, 1.12), (40, 44, 66), nach_grund=weg_flicken, lage={"laube": nur_laub})
+if __name__ == "__main__":
+    getattr(T, sys.argv[1])()
+    if sys.argv[1] == "ebenen":
+        import json
+        p = "garten/bau/teile/wein/plan.json"; d = json.load(open(p, encoding="utf-8"))
+        for e in d["ebenen"]: x, y = RUNTER.get(e["name"], (0, 0)); e["x"] += x; e["y"] += y
+        json.dump(d, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)

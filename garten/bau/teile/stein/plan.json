@@ -1,0 +1,106 @@
+{
+ "ebenen": [
+  {
+   "name": "vier",
+   "x": 0,
+   "y": 496,
+   "b": 498,
+   "h": 398,
+   "art": "pflicht"
+  },
+  {
+   "name": "drei",
+   "x": 457,
+   "y": 739,
+   "b": 567,
+   "h": 355,
+   "art": "pflicht"
+  },
+  {
+   "name": "zwei",
+   "x": 0,
+   "y": 1097,
+   "b": 522,
+   "h": 335,
+   "art": "pflicht"
+  },
+  {
+   "name": "eins",
+   "x": 443,
+   "y": 1415,
+   "b": 569,
+   "h": 347,
+   "art": "pflicht"
+  },
+  {
+   "name": "wasser",
+   "x": 121,
+   "y": 89,
+   "b": 363,
+   "h": 401,
+   "art": "pflicht"
+  },
+  {
+   "name": "klein1",
+   "x": 631,
+   "y": 1268,
+   "b": 111,
+   "h": 104,
+   "art": "freiwillig",
+   "ab": 1
+  },
+  {
+   "name": "klein2",
+   "x": 136,
+   "y": 1482,
+   "b": 99,
+   "h": 80,
+   "art": "freiwillig",
+   "ab": 2
+  },
+  {
+   "name": "klein3",
+   "x": 263,
+   "y": 1515,
+   "b": 112,
+   "h": 105,
+   "art": "freiwillig",
+   "ab": 3
+  },
+  {
+   "name": "klein4",
+   "x": 872,
+   "y": 1056,
+   "b": 84,
+   "h": 71,
+   "art": "freiwillig",
+   "ab": 4
+  },
+  {
+   "name": "klein5",
+   "x": 225,
+   "y": 902,
+   "b": 109,
+   "h": 101,
+   "art": "freiwillig",
+   "ab": 5
+  },
+  {
+   "name": "klein6",
+   "x": 420,
+   "y": 496,
+   "b": 95,
+   "h": 80,
+   "art": "freiwillig",
+   "ab": 6
+  },
+  {
+   "name": "muehle",
+   "x": 669,
+   "y": 330,
+   "b": 355,
+   "h": 364,
+   "art": "alles"
+  }
+ ]
+}
