@@ -59,24 +59,9 @@ Ausgewertet am 22.12.2026 auf Daniels Auftrag, „alle Entwicklungsprozesse alle
 
 Blickwinkel, Maßstab und Sinnfehler misst das nicht, die muss man ansehen.
 
-### Was die einzelnen Bereiche mitbringen
+### Wie die Auswertung benutzt wird
 
-| Bereich | Frühere Erfahrung | Folge für jetzt |
-|---|---|---|
-| 1 Obstwiese | Um kahle Bäume blieb ein heller Hof, Äste wurden schwarze Striche. | Kahle Kronen vorzeichnen und im Ausschnitt malen, wie die kahlen Hecken. |
-| 2 Klosterhof | Neu. Bepflanzte Zierkübel sahen früher schon am Anfang fertig aus. | Pflaster wie im Rosengarten. Nur die Kübel der Übungen tragen Pflanzen. |
-| 3 Gemüsegarten | Kohl landete dreimal im falschen Beet, Holzrahmen wechselten mit dem Zustand, Kürbisse waren ungleich groß. | Rahmen gehören fest ins Bild, nur der Inhalt wechselt. |
-| 4 Kräutergarten | Nur Kies wirkte leer. Rundes war von oben gemalt, Kisten von der Seite. | Ein großes Kräuterrad, alles im selben Blickwinkel. |
-| 5 Kornfeld | Neu. Breite Streifen wirkten am Anfang nur braun und auf Dauer eintönig. | Ungleiche, geschwungene Felder mit Furchen und Rändern. |
-| 6 Lavendelgarten | Neu. Gleiche Ovale wirkten als Raster statisch. | Drei Kissen in verschiedener Form und Größe. |
-| 7 Sonnenblumen-Terrassen | Die KI verwechselte die Stufen, gerade Reihen wirkten steif. | Jede Stufe vorgeben, die Mauern geschwungen und verschieden hoch. |
-| 8 Rosengarten | Fertig. Der Weg ist unten 278 Bildpunkte breit, die Lücke darunter wird etwa 175. | Beim Anschluss der Terrassen den Weg unten schmaler ziehen. |
-| 9 Heckengarten, 10 Seerosenteich | Fertig. | – |
-| 11 Steingarten | Neu. Steine werden beim zweiten Übermalen als Erstes fleckig. | Wenige große, glatte Felsen, wenn möglich nur ein Malgang. |
-| 12 Kreuzgang | In beiden Lageplan-Gärten aus gemischten Blickwinkeln, Daniel: „insgesamt etwas fehlerhaft“. | Kein geschlossener Hof. Ein Säulengang quer oben, wie sonst die Mauer. |
-| 13 Weinberg | Reben von der Seite auf Boden von oben, kahl wurden sie zu Erdstreifen. | Pfähle, Drähte und Stöcke jeder Zeile vorzeichnen. |
-| 14 Abendgarten | Der Schattengarten war als Einzelbild stark, dunkle Bereiche sprangen aber hart zum Nachbarn. | Die Weinlaube und eine dunkle Hecke trennen, die Farben werden zur Kapelle hin wärmer. |
-| Kapelle | Die Fassung vor dem Abendhimmel hat Daniel gewählt (01.12.). Der Übergang scheiterte an Weg, Maßstab und Perspektive, im Lageplan wirkte sie wie ein Plakat. | Dieses Bild als Vorlage nehmen und mit dem Abendgarten auf einer Unterlage malen. |
+Daniel hielt eine Liste früherer Fehler je Bereich für „eher hinderlich“ (22.12.2026: „Hyperkorrektur usw.“). Sie ist deshalb gestrichen. Jeder Bereich wird frei aus seiner Idee in Abschnitt 5 entworfen. In die frühere Geschichte schaut Claude erst, wenn etwas misslingt.
 
 ## 3. Ablauf für den Rest des Gartens
 

@@ -1,0 +1,98 @@
+{
+ "ebenen": [
+  {
+   "name": "eins",
+   "x": 0,
+   "y": 1277,
+   "b": 574,
+   "h": 503,
+   "art": "pflicht"
+  },
+  {
+   "name": "zwei",
+   "x": 424,
+   "y": 662,
+   "b": 600,
+   "h": 453,
+   "art": "pflicht"
+  },
+  {
+   "name": "drei",
+   "x": 0,
+   "y": 102,
+   "b": 410,
+   "h": 527,
+   "art": "pflicht"
+  },
+  {
+   "name": "pergola",
+   "x": 280,
+   "y": 20,
+   "b": 501,
+   "h": 410,
+   "art": "pflicht"
+  },
+  {
+   "name": "klein1",
+   "x": 816,
+   "y": 1589,
+   "b": 120,
+   "h": 114,
+   "art": "freiwillig",
+   "ab": 1
+  },
+  {
+   "name": "klein2",
+   "x": 617,
+   "y": 1164,
+   "b": 155,
+   "h": 185,
+   "art": "freiwillig",
+   "ab": 2
+  },
+  {
+   "name": "klein3",
+   "x": 122,
+   "y": 878,
+   "b": 118,
+   "h": 101,
+   "art": "freiwillig",
+   "ab": 3
+  },
+  {
+   "name": "klein4",
+   "x": 802,
+   "y": 666,
+   "b": 154,
+   "h": 181,
+   "art": "freiwillig",
+   "ab": 4
+  },
+  {
+   "name": "klein5",
+   "x": 666,
+   "y": 257,
+   "b": 114,
+   "h": 96,
+   "art": "freiwillig",
+   "ab": 5
+  },
+  {
+   "name": "klein6",
+   "x": 579,
+   "y": 375,
+   "b": 153,
+   "h": 178,
+   "art": "freiwillig",
+   "ab": 6
+  },
+  {
+   "name": "vogelscheuche",
+   "x": 703,
+   "y": 181,
+   "b": 321,
+   "h": 378,
+   "art": "alles"
+  }
+ ]
+}

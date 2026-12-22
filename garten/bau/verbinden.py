@@ -9,10 +9,16 @@ B, STREIF = 1024, 200
 MAUER = [(0, 101), (58, 100), (71, 105), (76, 119), (79, 132), (87, 122), (89, 111), (111, 103), (169, 101), (178, 113), (184, 121), (188, 109), (200, 101), (215, 98), (246, 98), (257, 109), (265, 101), (285, 98), (308, 98), (319, 107), (324, 119), (329, 105), (338, 95), (392, 94), (400, 103), (403, 117), (403, 200),
          (577, 200), (577, 111), (583, 100), (604, 96), (631, 93), (646, 103), (656, 115), (660, 107), (665, 100), (712, 97), (722, 107), (727, 111), (735, 101), (746, 97), (777, 99), (787, 109), (793, 118), (798, 105), (808, 98), (854, 97), (867, 107), (873, 113), (883, 102), (896, 97), (927, 98), (938, 111), (942, 107), (950, 95), (965, 93), (1024, 95)]
 # je unterem Bereich: wie viele Zeilen der nächste hinter ihm verschwindet, Lücke des Wegs, Zeilen des weichen Übergangs auf dem Weg
-VERBUND = {"rosen": dict(ueber=130, weg=(396, 590), sanft=(52, 128)), "hecken": dict(ueber=160, weg=(430, 616), sanft=(84, 158))}
+VERBUND = {"rosen": dict(ueber=130, weg=(396, 590), sanft=(52, 128)), "hecken": dict(ueber=160, weg=(430, 616), sanft=(84, 158)),
+           "terrassen": dict(ueber=130, weg=(440, 612), sanft=(56, 128))}
 
 def krone(name, grund):
     if name == "rosen": m = vieleck((STREIF, B), MAUER + [(1024, STREIF), (0, STREIF)]).astype(np.float32); return cv2.GaussianBlur(m, (0, 0), .8)
+    if name == "terrassen":                                                                               # Oberkante der Decksteine je Spalte suchen, dazu die kahlen Balken der Pergola
+        from terrassen_zustand import pergola_kahl, greifen
+        l = cv2.GaussianBlur(lab(grund[:STREIF])[..., 0], (0, 0), 1.5); d = np.diff(l, axis=0)[80:112]; k = 80 + np.array([np.argmax(d[:, max(0, x - 4):x + 5].mean(1)) for x in range(B)]); k = np.array([np.median(k[max(0, x - 7):x + 8]) for x in range(B)])
+        m = (np.arange(STREIF)[:, None] > k).astype(np.float32); m[:, 440:612] = 0; leer = np.full((1856, B, 3), 255, np.uint8); holz = (np.abs(pergola_kahl(leer.copy()).astype(int) - leer).sum(2) > 330).astype(np.uint8); holz[STREIF:] = 0
+        return cv2.GaussianBlur(np.maximum(m, greifen(grund, holz, 7, 9)[:STREIF]), (0, 0), .8)
     r = np.random.default_rng(4); m = np.zeros((STREIF, B), np.uint8); m[112:] = 1                       # Heckenkante aus einzelnen Blättern
     for x in range(-5, B + 10, 6): cv2.ellipse(m, (x, int(112 + r.normal() * 3)), (int(r.uniform(6, 11)), int(r.uniform(4, 8))), r.uniform(0, 180), 0, 360, 1, -1, cv2.LINE_AA)
     m[:, 436:608] = 0

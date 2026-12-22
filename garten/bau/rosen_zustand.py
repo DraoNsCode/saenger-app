@@ -186,6 +186,13 @@ def kugel(quelle, x=250, y=802, g=.68):
     s = cv2.GaussianBlur(s, (0, 0), 2.2) * .62; ges = al + (1 - al) * s
     return (b_ * al[..., None] + np.array([46, 44, 70]) * ((1 - al) * s)[..., None]) / np.maximum(ges, 1e-4)[..., None], ges
 
+def schmal(i):
+    """Weg unten von 290 auf 160 verengen, damit er in die Lücke der Terrassenmauer passt (22.12.2026). Für Grund und Ebenen gleich."""
+    yy, xx = np.mgrid[:H, :B].astype(np.float32); y = np.arange(H); t = np.clip((y - 1610) / 211, 0, 1); t = t * t * (3 - 2 * t); s = xx.copy()
+    links = np.interp(y, [1600, 1650, 1700, 1726, 1750, 1800, 1826, 1856], [240, 248, 272, 296, 326, 368, 382, 396]); rechts = np.interp(y, [1600, 1650, 1700, 1726, 1750, 1800, 1826, 1856], [480, 500, 532, 565, 590, 628, 655, 690])
+    for k in range(1611, H): s[k] = np.interp(xx[k], [0, links[k] + 66 * t[k], rechts[k] - 47 * t[k], B - 1], [0, links[k], rechts[k], B - 1])
+    return cv2.remap(i.astype(np.float32), s, yy, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+
 def ebenen():
     voll = bild(); z = np.load("garten/bau/vorgabe/rosen-z-masken.npz"); grund = erdgrund().astype(np.float32); zonen = {}
     for k, f in ZONEN.items(): zonen[k] = vieleck(voll.shape, f).astype(np.float32)
@@ -199,10 +206,11 @@ def ebenen():
     f = cv2.GaussianBlur(f, (0, 0), 3)[..., None]; grund = grund * (1 - f) + np.roll(grund, (42, -92), (0, 1)) * f
     ziel = "garten/bau/teile/rosen"; os.makedirs(ziel, exist_ok=True); plan = {"ebenen": []}
     def sichern(name, b_, alpha, **mehr):
+        b_, alpha = schmal(b_), schmal(alpha)
         ys, xs = np.where(alpha > .01); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
         cv2.imwrite(f"{ziel}/{name}.webp", np.dstack([licht(b_), np.clip(alpha, 0, 1) * 255])[y0:y1, x0:x1].astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 88])
         plan["ebenen"].append(dict(name=name, x=int(x0), y=int(y0), b=int(x1 - x0), h=int(y1 - y0), **mehr))
-    cv2.imwrite(f"{ziel}/grund.webp", licht(grund).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 88])
+    cv2.imwrite(f"{ziel}/grund.webp", licht(schmal(grund)).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 88])
     def rand(m, r, w): return cv2.GaussianBlur(cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (r, r))), (0, 0), w)
     for k in ZONEN: sichern(k, voll.astype(np.float32), rand(zonen[k], 41, 6), art="pflicht")
     q, _ = ausschnitt("ende", *AUSSCHNITTE["ende"], voll, cv2.dilate(nass, np.ones((21, 21), np.uint8)) < .5)

@@ -17,7 +17,7 @@ KLEIN = {"klein1": ("rabe", 868, 1690, 112, 0), "klein2": ("windrad", 662, 1318,
 def bild():
     i = cv2.imread("garten/bau/blatt/terrassen/voll-roh.webp")
     for x, y, a, b in ((190, 781, 56, 38), (249, 1273, 58, 34), (170, 1226, 34, 24)):                      # Steine nicht grün
-        l = lab(i); m = cv2.GaussianBlur(rund(x, y, a, b, 3).astype(np.float32), (0, 0), 3); g = ((l[..., 1] < 8) * m)[..., None]; z = l.copy(); z[..., 1], z[..., 2] = 3, 9; z[..., 0] = l[..., 0] * 1.05 + 4; i = (i * (1 - g) + bgr(z) * g).astype(np.uint8)
+        l = lab(i); m = cv2.GaussianBlur(rund(x, y, a, b, 3).astype(np.float32), (0, 0), 3); g = ((l[..., 1] < 8) * m)[..., None]; z = l.copy(); z[..., 1], z[..., 2] = 3, 9; z[..., 0] = np.minimum(l[..., 0] * 1.05 + 4, 30 + l[..., 0] * .5); i = (i * (1 - g) + bgr(z) * g).astype(np.uint8)
     return i
 
 SAUBER = (792, 826, 622, 752)                                                                             # glatte Erde ohne Pflanzen
@@ -94,3 +94,40 @@ if __name__ == "__main__" and sys.argv[1] == "vorlagen":
     m = leer(); i = scheuche(bild(), m); masken["alles"] = m > 0; Z.ablegen("terrassen-z-alles", i, 544, 150, 480)
     for k in KLEIN: i, m = klein(k); masken[k] = m > .3; Z.ablegen(f"terrassen-z-{k}", i, *ort(k))
     os.remove("garten/bau/vorgabe/.klein.png"); np.savez_compressed("garten/bau/vorgabe/terrassen-z-masken.npz", **masken); cv2.imwrite("garten/bau/vorgabe/terrassen-z-leer.webp", l, [cv2.IMWRITE_WEBP_QUALITY, 94])
+
+def licht(i):
+    """Etwas heller und kräftiger, damit Weg und Steine zum Rosengarten passen. Für Grund und Ebenen gleich."""
+    a = lab(np.clip(i, 0, 255)); l = a[..., 0] / 100; a[..., 0] = 100 * (l + .22 * l * (1 - l) * (l - .25) + .012); a[..., 1:] *= 1.17; return bgr(a).astype(np.float32)
+
+def greifen(bild_, vor, innen=9, aussen=15, seed=1):
+    """Umriss eines gemalten Dings finden (GrabCut), ausgehend von der gezeichneten Vorlage."""
+    o = Z_fenster(vor, aussen + 12); v = vor[o].astype(np.uint8); m = np.full(v.shape, cv2.GC_PR_BGD, np.uint8); k = lambda n: np.ones((n, n), np.uint8)
+    m[v > 0] = cv2.GC_PR_FGD; m[cv2.erode(v, k(innen)) > 0] = cv2.GC_FGD; m[cv2.dilate(v, k(aussen)) == 0] = cv2.GC_BGD; cv2.setRNGSeed(seed)
+    cv2.grabCut(np.clip(bild_[o], 0, 255).astype(np.uint8).copy(), m, None, np.zeros((1, 65)), np.zeros((1, 65)), 6, cv2.GC_INIT_WITH_MASK); f = np.isin(m, (cv2.GC_FGD, cv2.GC_PR_FGD)).astype(np.uint8); n, l, st, _ = cv2.connectedComponentsWithStats(f)
+    f = np.isin(l, [q for q in range(1, n) if st[q, 4] > 60]).astype(np.float32); a = np.zeros(vor.shape, np.float32); a[o] = f; return a
+Z_fenster = lambda m, d: fenster(m, d / 4)
+
+def ebenen():
+    voll = bild(); zonen = {k: vieleck((H, B), p).astype(np.float32) for k, p in ZONEN.items()}; masken = np.load("garten/bau/vorgabe/terrassen-z-masken.npz"); grund = voll.astype(np.float32)
+    for k, (x, y, s) in AUS.items():
+        frei = np.minimum.reduce([1 - cv2.dilate(z, np.ones((25, 25), np.uint8)) for z in zonen.values()]); q = Z.ausschnitt(Z.lies(NAME, k), x, y, s, s, voll, frei); m = Z.rand(zonen[k], 17, 4)[..., None]; grund = grund * (1 - m) + q * m
+    e = Z.Ebenen(NAME, licht); e.grund(grund)
+    for k in ZONEN:
+        a = Z.rand(zonen[k], 33, 5)
+        if k == "pergola":                                                                                # über der Mauer nur die Blüten, dahinter liegt der Rosengarten
+            vor = vieleck((H, B), [(322, 118), (334, 60), (420, 34), (450, 18), (600, 24), (660, 36), (724, 70), (736, 108), (706, 128), (560, 180), (440, 170), (350, 128)]); f = greifen(voll, vor, 41, 25); a[:104] = np.minimum(a, cv2.GaussianBlur(f, (0, 0), .9))[:104]
+        if k == "drei": a = a * (1 - cv2.GaussianBlur(vieleck((H, B), [(330, 100), (460, 100), (460, 400), (374, 400), (368, 300), (342, 232)]).astype(np.float32), (0, 0), 2))     # keine Winde mitnehmen
+        e.dazu(k, voll.astype(np.float32), a, art="pflicht")
+    for n, k in enumerate(KLEIN, 1):
+        art, x, f, b, _ = KLEIN[k]; m = masken[k].astype(np.float32); u, v, s = ort(k); q = Z.ausschnitt(Z.lies(NAME, k), u, v, s, s, voll, (cv2.dilate(m, np.ones((41, 41), np.uint8)) < .5).astype(np.float32)); l = lab(np.clip(q, 0, 255)); l[..., 1:] *= .9; q = bgr(l).astype(np.float32)
+        if art == "rabe": d = {"klein1": 8, "klein3": 13, "klein5": 14}[k]; q, m = np.roll(q, d, 0), np.roll(m, d, 0)       # auf den Stein setzen
+        else:                                                                                             # kräftiger Stab, der in der Erde steckt
+            o = f - int(b * .84)
+            for dx, dick, farbe in ((1, 4, (58, 84, 112)), (0, 3, (100, 138, 172))): cv2.line(q, (x + dx, o), (x + dx, f), farbe, dick, cv2.LINE_AA)
+            cv2.line(m, (x, o), (x, f), 1, 7); cv2.ellipse(q, (x + 1, f + 1), (9, 4), 0, 0, 360, (44, 62, 94), -1, cv2.LINE_AA); cv2.ellipse(m, (x + 1, f + 1), (10, 5), 0, 0, 360, 1, -1)
+        sch = Z.umriss((x + 22, f - 4, 40, 10)) if art == "rabe" else cv2.line(np.zeros((H, B), np.float32), (x + 3, f - 2), (x + 62, f + 12), 1, 7) + Z.umriss((x + 78, f + 15, 26, 10))
+        e.dazu(k, *Z.mit_schatten(q, cv2.erode(m, np.ones((3, 3), np.uint8)), np.minimum(sch, 1), .4 if art == "rabe" else .3, 3, (30, 38, 56)), art="freiwillig", ab=n)
+    m = masken["alles"].astype(np.uint8); q = Z.ausschnitt(Z.lies(NAME, "alles"), 544, 150, 480, 480, voll, (cv2.dilate(m, np.ones((41, 41), np.uint8)) < .5).astype(np.float32)); g = greifen(q, m, 9, 23); x, y = SCHEUCHE
+    s = cv2.line(np.zeros((H, B), np.float32), (x + 8, y - 2), (x + 80, y + 4), 1, 13); s[:y + 8] = np.maximum(s, Z.umriss((x + 104, y - 12, 60, 20)))[:y + 8]; e.dazu("vogelscheuche", *Z.mit_schatten(q, g, s, .4, 5, (30, 38, 56)), art="alles"); e.fertig()
+
+if __name__ == "__main__" and sys.argv[1] == "ebenen": ebenen()
