@@ -6,7 +6,7 @@ import numpy as np
 from grundlage import bgr, lab
 MOTIVE = {
  "wagen": ("wagen", None), "muehle": ("muehle", None), "bank": ("bank", None), "glocke": ("glocke", None),
- "pavillon": ("pavillon", None), "laube": ("laube", None), "rosenkugel": ("rosen", (64, 40, 226, 246)),
+ "pavillon": ("pavillon", None), "laube": ("laube", None), "schildkroete": ("rosen", (246, 314, 484, 484)),
  "igel-geht": ("igel", (44, 40, 228, 172)), "igel-apfel": ("igel", (44, 198, 236, 328)), "igel-familie": ("igel", (272, 198, 458, 328)),
  "katze-schlaeft": ("katze", (32, 40, 228, 204)), "katze-liegt": ("katze", (264, 62, 476, 200)), "katze-laeuft": ("katze", (24, 254, 246, 456)), "katze-putzt": ("katze", (288, 258, 474, 464)),
  "murmel-liegt": ("murmel", (8, 70, 252, 176)), "murmel-paar": ("murmel", (12, 246, 254, 462)), "murmel-blume": ("murmel", (286, 248, 490, 462)),
@@ -18,7 +18,7 @@ MOTIVE = {
  "traenke": ("hof", (40, 46, 234, 248)), "buch": ("hof", (250, 100, 472, 250)), "steinhase": ("hof", (46, 262, 208, 464)), "urne": ("hof", (266, 264, 458, 466)),
  "giesskanne": ("terrasse", (36, 54, 236, 234)), "tomatenkorb": ("terrasse", (272, 46, 460, 232)), "kerzenglaeser": ("terrasse", (54, 274, 234, 454)), "windrad-weiss": ("terrasse", (288, 252, 446, 464)),
  "spatz-pickt": ("vorrat", (40, 98, 232, 220)), "toepfe": ("vorrat", (268, 60, 462, 238)), "eimer": ("vorrat", (60, 250, 226, 450)), "spatz-schaut": ("vorrat", (296, 300, 462, 452))}
-GEFUELLT = {"kerzenglaeser", "zuber", "rosenkugel"}                   # Glas lässt den Grund durchscheinen: ganze Fläche behalten
+GEFUELLT = {"kerzenglaeser", "zuber"}                   # Glas lässt den Grund durchscheinen: ganze Fläche behalten
 
 def schneiden(bogen, kasten, gefuellt=False):
     """Ding vom einfarbigen Grund lösen. Der Schatten auf dem Blatt hat denselben Farbton wie der Grund und fällt mit weg."""
@@ -41,17 +41,13 @@ def nachtlicht(t):
     dach = cv2.GaussianBlur(((v < .33) | (((u - .5) / .5) ** 2 + ((v - .33) / .222) ** 2 < 1)).astype(np.float32), (0, 0), 1.5)[..., None]; nah = np.exp(-(((u - .5) / .42) ** 2 + ((v - .66) / .34) ** 2))[..., None]
     grau = f.mean(2, keepdims=True); kalt = (grau + (f - grau) * .7) * np.array((.68, .55, .56)) + np.array((14, 8, 4)); warm = f * (np.array((.50, .56, .60)) + np.array((.30, .56, .72)) * nah) + np.array((10, 40, 66)) * nah ** 2; t[..., :3] = np.clip(kalt * dach + warm * (1 - dach), 0, 255); return t
 
-def stab(t, s, lang=3.1):
-    """Rosenkugel: matter und grauer als gemalt, der Stab wird dunkel und so lang, dass er bis in die Erde des Beets reicht."""
-    l = lab(t[..., :3]); l[..., 1:] *= .55; l[..., 2] += 5; t[..., :3] = bgr(l); ys, xs = np.where(t[..., 3] > 127); b = np.ptp(xs) + 1; u = ys.max(); r = t[u - 26:u - 6]; k = int(np.ceil((lang * b - (u - ys.min())) / 20)); q = np.vstack([t[:u - 6]] + [r] * max(k, 1))
-    fuss = np.arange(q.shape[0])[:, None] > ys.min() + b * 1.02; q[..., :3] = np.where(fuss[..., None], np.clip(q[..., :3].mean(2, keepdims=True) * .55 + np.array((14, 20, 26)), 0, 255), q[..., :3]).astype(np.uint8); return q, np.zeros(q.shape[:2], np.uint8)
-
-def ohne_rosa(t):
-    """Mühle: rosa Reste des Blatts unter dem Rad entfernen."""
-    l = lab(t[..., :3]); m = ((l[..., 1] > 7) & (l[..., 2] < 5) & (np.arange(len(l))[:, None] > len(l) * .86)).astype(np.uint8); m = cv2.dilate(cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), np.ones((5, 5), np.uint8)); t[..., 3] = np.where(m > 0, 0, t[..., 3]); return t
+def ohne_blatt(t, s, rosa):
+    """Reste des Blatts zwischen den Teilen eines Dings (Speichen, Bauch) durchsichtig machen, dafür dort Schatten."""
+    l = lab(t[..., :3]); m = ((l[..., 0] > 58) & (l[..., 1] > 13) & (l[..., 2] < 5) if rosa else (l[..., 2] < -14)).astype(np.uint8); z, q, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))); m = np.isin(q, [i for i in range(1, z) if st[i, 4] > 25]).astype(np.uint8)
+    m = cv2.dilate(m, np.ones((5, 5), np.uint8)); t[..., 3] = np.where(m > 0, 0, t[..., 3]); return t, np.where(m > 0, np.maximum(s, 110), s).astype(np.uint8)
 
 if __name__ == "__main__":
     import os, sys
     for n in sys.argv[1:] or MOTIVE:
         bogen, k = MOTIVE[n]
-        if os.path.exists(f"garten/bau/blatt/details/{bogen}.webp"): t, s = schneiden(bogen, k, n in GEFUELLT); t = nachtlicht(t) if n == "laube" else ohne_rosa(t) if n == "muehle" else t; t, s = stab(t, s) if n == "rosenkugel" else (t, s); cv2.imwrite(f"garten/bau/teile/details/{n}.webp", t, [cv2.IMWRITE_WEBP_QUALITY, 92]); cv2.imwrite(f"garten/bau/teile/details/{n}-schatten.webp", s, [cv2.IMWRITE_WEBP_QUALITY, 85])
+        if os.path.exists(f"garten/bau/blatt/details/{bogen}.webp"): t, s = schneiden(bogen, k, n in GEFUELLT); t = nachtlicht(t) if n == "laube" else t; t, s = ohne_blatt(t, s, n == "muehle") if n in ("muehle", "schildkroete") else (t, s); cv2.imwrite(f"garten/bau/teile/details/{n}.webp", t, [cv2.IMWRITE_WEBP_QUALITY, 92]); cv2.imwrite(f"garten/bau/teile/details/{n}-schatten.webp", s, [cv2.IMWRITE_WEBP_QUALITY, 85])
