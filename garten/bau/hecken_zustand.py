@@ -45,6 +45,19 @@ def flaeche(i, m, vorbild, rand=4):
     y0, y1, x0, x1 = vorbild; q = i[y0:y1, x0:x1]; k = np.hstack([q, q[:, ::-1]]); k = np.vstack([k, k[::-1]]); k = np.tile(k, (H // k.shape[0] + 1, B // k.shape[1] + 1, 1))[:H, :B]
     return weich(i, m, cv2.GaussianBlur(k, (0, 0), 1.2), rand)
 
+def windung(i):
+    """Kahle Spirale: ein Band aus dünnen Zweigen, das sich um einen geraden Stamm windet. Erst die hintere Hälfte, dann der Stamm, dann die vordere."""
+    r = np.random.default_rng(53); t = np.linspace(0, 1, 420); w = t * 4.6 * 2 * np.pi + 2.4; g = 128 * (1 - t) ** .8 + 12; mitte = np.stack([803 + g * np.cos(w), 872 - 432 * t ** .95 + g * .34 * np.sin(w)], 1); vorn = np.sin(w) > 0
+    def zweige(teil):
+        for _ in range(7):
+            v = np.convolve(r.normal(0, 7, 440), np.ones(21) / 21, "valid")[:420] * 5; h = np.convolve(r.normal(0, 7, 440), np.ones(21) / 21, "valid")[:420] * 5; q = mitte + np.stack([v * .5, h], 1); f = np.array((52, 76, 104)) + (np.array((96, 128, 160)) - (52, 76, 104)) * r.uniform(0, 1)
+            for k in np.flatnonzero(teil[:-1]):
+                u = f * (1.08 - .3 * (np.cos(w[k]) > .2)); cv2.line(i, tuple(int(z) for z in q[k]), tuple(int(z) for z in q[k + 1]), np.clip(u, 0, 255).tolist(), int(r.integers(3, 6)), cv2.LINE_AA)
+        for k in np.flatnonzero(teil)[::7]:                                                       # kurze Triebe nach außen, manche mit Knospe
+            e = mitte[k] + [np.cos(w[k]) * r.uniform(8, 22) + r.normal() * 6, -r.uniform(6, 20)]; cv2.line(i, tuple(int(z) for z in mitte[k]), tuple(int(z) for z in e), (70, 98, 128), 3, cv2.LINE_AA)
+            if r.random() < .3: cv2.ellipse(i, tuple(int(z) for z in e), (5, 4), 0, 0, 360, (84, 160, 142), -1, cv2.LINE_AA)
+    zweige(~vorn); cv2.line(i, (803, 905), (803, 436), (54, 78, 106), 13, cv2.LINE_AA); cv2.line(i, (800, 900), (800, 440), (84, 114, 146), 4, cv2.LINE_AA); zweige(vorn); return i
+
 def leer_malen():
     """Dieselben Plätze mit kahlen Ästen statt der blühenden Hecken."""
     i = bild(); f = formen(); yy, xx = np.mgrid[:H, :B]; rasen_ = (1238, 1306, 650, 840)
@@ -67,7 +80,7 @@ def leer_malen():
     for (x, y), a, b in (((850, 1640), 120, 34), ((300, 1240), 104, 28), ((860, 895), 90, 24)): i = schatten(i, rund(x, y, a, b, 5), .82, 9)
     i = aeste(i, f["kugel"], lambda q, r: (783 + r.normal() * 12, 1652), 90, 51, 8)
     cv2.line(i, (240, 1246), (243, 850), (56, 80, 108), 12, cv2.LINE_AA); i = aeste(i, f["kegel"], lambda q, r: (240 + r.normal() * 4, min(1246, q[1] + 40 + abs(q[0] - 240) * .8)), 100, 52, 6)
-    cv2.line(i, (803, 905), (803, 440), (56, 80, 108), 12, cv2.LINE_AA); i = aeste(i, f["spirale"], lambda q, r: (803 + r.normal() * 4, min(905, q[1] + 34 + abs(q[0] - 803) * .5)), 110, 53, 5)
+    i = windung(i)
     return aeste(i, f["tor"], lambda q, r: ((432 if q[0] < 530 else 628) + r.normal() * 13, min(354, max(q[1] + 70, 170))), 90, 54, 6)
 
 def steinkugel(i, x, y, q, m):
