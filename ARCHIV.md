@@ -19,6 +19,18 @@ Am 26.11.2026 hat Claude auf Daniels Wunsch aufgeräumt („Räume auf“). Was 
 
 Mit dem Einbau des neuen Lernwegs sind der frühere Lernweg (`js/lernweg.js`, `js/uebungen/`, `js/runde.js`), die Ansichten der alten Gärten (`js/views/garten.js`, `js/views/garten-neu.js`, `garten/garten.js`, `garten/buehne.js`) und die Probeseiten dazu (`geruest/garten-lauf.html`, `garten-bereiche.html`, `garten-stichprobe.html`) weggefallen. Letzter Stand: Commit `2dcca61`.
 
+## Nachtrag 23.12.2026
+
+Mit dem Einbau des gemalten Gartens sind die Bilder der früheren Gärten samt ihren Lagedaten weggefallen (Daniel: „Ja, aufräumen“). 493 Dateien, 92 MB. Letzter Stand: Commit `8b845f0`.
+
+| Pfad | Inhalt |
+| --- | --- |
+| `garten/buehne/`, `garten/garten.json` | Garten mit einem Bild je Bereich und wachsenden Beeten für die elf Etappen (bis 15.12.2026 in der App) |
+| `garten/neu/`, alle Bilder und `web/garten.json` | Garten aus dem Lageplan (15. bis 17.12.2026 in der App), Proben mit Ideogram und Einzelräumen |
+| `garten/flaechen/`, `garten/teile/` | gemalte Wiese und drei Trittsteine aus der Vorarbeit |
+
+Geblieben sind die Werkzeuge und Prüfnotizen in `garten/neu/`, weil der Skill `garten-grafik` und GARTEN-NEUSTART.md darauf verweisen, und die Probebilder in `garten/entwurf/`. Die Werkzeuge in `garten/neu/` und `naht.py`, `flicken.py`, `vorne.py`, `zuschneiden.py` in `garten/werkstatt/` brauchen die Bilder von oben. Einen Ordner zurückholen: `git checkout 8b845f0 -- garten/buehne`.
+
 ## Wiederherstellen
 
 Einzelne Dateien:
