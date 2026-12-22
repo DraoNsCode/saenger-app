@@ -48,7 +48,7 @@ Erprobt am Seerosenteich (17.12.2026, Daniel am 22.12.2026 auf „Trifft die Mal
 
 Seerosenteich: Grundbild und 12 Ebenen, zusammen rund 360 KB. Rosengarten: Grundbild und 8 Ebenen, zusammen rund 400 KB. Text und Einstellungen stehen im Skill `garten-grafik`.
 
-**Beim Rosengarten dazugelernt:** Leere Beete wischt die KI im ganzen Bild glatt. Kleine Rosenstöcke, Tiere, Korb und Brunnenwasser gelingen nur in vergrößerten Ausschnitten. Die Anlage brauchte zwei Runden Unterlage, weil zuerst zu viel Rasen im Bild war.
+**Beim Rosengarten dazugelernt:** Leere Beete wischt die KI im ganzen Bild glatt. Kleine Rosenstöcke, Tiere und Brunnenwasser gelingen nur in vergrößerten Ausschnitten. Größere Dinge wie Bogen und Kugel dagegen im ganzen Bild übermalen lassen: Im Ausschnitt gemalt wirkten sie aufgesetzt (Daniel, 22.12.2026). Die Anlage brauchte zwei Runden Unterlage, weil zuerst zu viel Rasen im Bild war.
 
 **Noch nicht erprobt:** der Übergang zwischen zwei Bereichen, ein iPhone.
 
@@ -227,7 +227,7 @@ Drei Rosenbeete um einen Brunnen. Boden: altrosa Kies (`#dfaa9c`). Form B.
 
 **Alles im Bereich geschafft:** Ein Rosenbogen.
 
-**Gemalt (22.12.2026, `geruest/garten-rosen.html`), abweichend vom Vorschlag oben:** altes rosa Pflaster statt Kies, weil es zum Kloster passt und weniger leer wirkt. Ein Korb mit geschnittenen Rosen statt der Glaskugel, weil man ihn sofort erkennt. Beides hat Daniel noch nicht beurteilt.
+**Gemalt (22.12.2026, `geruest/garten-rosen.html`), abweichend vom Vorschlag oben:** altes rosa Pflaster statt Kies, weil es zum Kloster passt und weniger leer wirkt. Daniel zum Bild: „Sieht insgesamt sehr gut aus.“ Glaskugel und Rosenbogen sind nach seiner Rückmeldung neu gemalt (ENTSCHEIDUNGEN.md, 22.12.2026).
 
 ### 9. Heckengarten (Thema „Halbton, Kreuz und Be“)
 
@@ -349,7 +349,7 @@ Sie steht am Ende vor dem Abendhimmel. **Am Anfang:** Die Fenster sind dunkel, d
    | Dagegen | am wenigsten besonders, große Flächen etwas glatt | Steine unruhig, blasse Böden trennen die Bereiche weniger, vorhandene Bilder müssten neu gemalt werden, mehr Fehlversuche | dunkel und dicht, rote Rosen und Laub verschwimmen auf dem Handy, vorhandene Bilder müssten neu gemalt werden |
    | Größe je Bereich | etwa 350 KB | 490 bis 590 KB | 670 bis 690 KB |
 
-3. **Seerosenteich nach dem neuen Vorgehen liegt vor (17.12.2026):** `geruest/garten-teich.html`. Die Malerei trifft (Daniel, 22.12.2026: „Ja, Rosengarten malen“). **Der Rosengarten liegt auf demselben Weg vor (22.12.2026):** `geruest/garten-rosen.html`. Daniel beurteilt ihn. Danach folgen der Übergang zwischen beiden, dann die übrigen Bereiche und die Kapelle, jeder als ein Bild.
+3. **Seerosenteich nach dem neuen Vorgehen liegt vor (17.12.2026):** `geruest/garten-teich.html`. Die Malerei trifft (Daniel, 22.12.2026: „Ja, Rosengarten malen“). **Der Rosengarten liegt auf demselben Weg vor (22.12.2026):** `geruest/garten-rosen.html`. Daniel: „Sieht insgesamt sehr gut aus.“ Kugel und Bogen sind danach neu gemalt. Danach folgen der Übergang zwischen beiden, dann die übrigen Bereiche und die Kapelle, jeder als ein Bild.
 4. Den Garten in die App einbauen: erster Reiter, nur die sichtbaren Bereiche laden, „Weiter“, Gießkanne für die Pflege, Gartenplan. Die Liste bleibt erreichbar.
 5. Prüfen: echtes Handy, Dateigröße je Bereich höchstens etwa 450 KB, Zustand auch ohne Farbe erkennbar.
 6. Die alten Gartenbilder aus dem Repository nehmen und in ARCHIV.md vermerken.

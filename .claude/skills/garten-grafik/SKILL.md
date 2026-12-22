@@ -20,7 +20,10 @@ description: Stand, Werkzeuge und Erfahrungen für die Grafik des Klostergartens
 - **Rosengarten (22.12.2026), dazugelernt:** Muster für Bereiche mit Beeten ist `rosen_zustand.py` (`vorlagen` → KI → `stoecke` → KI → `ebenen`).
   - Reihenfolge: Anlage → `rosen_grund.py` → frei (0,66) → `rosen_grund2.py` (Rasen zu Pflaster, Weg gleich breit) → frei (0,6, Seed 42). Seed 7 blieb bei derselben Unterlage fleckig. Immer beide Seeds malen lassen.
   - Leere Beete: erst nur die nackte Erde malen (0,5 bis 0,6), dann dünne Rosenstöcke per Code hineinzeichnen und je Beet als Ausschnitt (320 bis 512 Pixel auf 1024) mit 0,4 übermalen. Im ganzen Bild wischt die KI die Stöcke weg, auch bei 0,42.
-  - Kleine Dinge grob zeichnen reicht: Aus Kreisen und einem Kasten wurde bei 0,58 ein Rosenkorb. Weiße Ellipsen im Wasser malt sie dagegen wörtlich als Reifen, deshalb Ringe weglassen.
+  - Kleine Dinge grob zeichnen reicht: Weiße Ellipsen im Wasser malt sie dagegen wörtlich als Reifen, deshalb Ringe weglassen.
+  - **Große Dinge (Bogen, Kugel) nie als fertiges Bild einsetzen und im Ausschnitt übermalen.** Das wirkte aufgesetzt, die Sicht stimmte nicht (Daniel, 22.12.2026). Besser: in der Sicht des Bildes grob zeichnen (Tiefe 0,62 und Höhe 0,78 der Breite), Blüten aus dem Bild selbst nehmen, im ganzen Bild mit 0,55 übermalen, dann herauslösen (`gross`, `rosenlaub`).
+  - Kleine Dinge müssen auf leerem und vollem Grund frei stehen: kein Froschblatt auf einem Seerosenblatt (Daniel, 22.12.2026).
+  - Nach `ebenen` die Probeseite nachführen: `python garten/bau/seite.py rosen`.
   - Dinge knapp ausschneiden und mit eigenem Schatten ablegen (`knapp`), dann passen sie auf leere und volle Beete.
   - Schatten von Pflanzen, die am Anfang fehlen, auch vom Weg nehmen.
   - Helligkeit neben dem Maßstab messen (Lab L, Mitte etwa 50 bis 53) und für Grund und alle Ebenen gleich anheben (`licht`).

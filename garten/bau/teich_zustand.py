@@ -39,8 +39,8 @@ def vorlagen():
     cv2.imwrite("garten/bau/vorgabe/teich-z-dinge.webp", i, [cv2.IMWRITE_WEBP_QUALITY, 94])
     np.savez_compressed("garten/bau/vorgabe/teich-z-masken.npz", *[(m > .3) for m in masken])
 
-# Zwei Frösche saßen mit ihrem Blatt auf einem fremden Blatt (Daniel, 22.12.2026). Sie rücken auf freies Wasser: x, y
-VERSATZ = {1: (-556, -28), 5: (92, -350)}
+# Zwei Frösche saßen mit ihrem Blatt auf einem fremden Blatt (Daniel, 22.12.2026). Sie rücken auf freies Wasser, der dritte etwas weg von der Blüte: x, y
+VERSATZ = {1: (-578, -18), 3: (16, -4), 5: (92, -350)}
 FROESCHE = {1: (510, 1330), 3: (190, 790), 5: (680, 960)}; AUS = 320        # Ausschnitte, vergrößert übermalt, sonst werden Frösche zu Vögeln
 
 def froesche():
