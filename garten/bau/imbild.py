@@ -6,6 +6,7 @@ import sys
 import cv2
 import numpy as np
 import zustand as Z
+from PIL import Image
 STUECK = {"muehle": dict(bereich="stein", x=424, y=230, s=600, stelle=[(738, 392), (842, 388), (872, 344), (1024, 334), (1024, 762), (944, 762), (930, 716), (858, 694), (838, 668), (742, 662)])}
 
 def ohne(k): b = STUECK[k]["bereich"]; return Z.bauen(b, lambda e: e["name"] != k)
@@ -30,6 +31,6 @@ def skizze_muehle(i):
 def vorlagen():
     for k, d in STUECK.items():
         x, y, s = d["x"], d["y"], d["s"]; leer = ohne(k); m = cv2.resize(maske(k)[y:y + s, x:x + s], (1024, 1024), interpolation=cv2.INTER_LINEAR)
-        for art, i in (("frei", leer), ("skizze", globals()["skizze_" + k](leer))): cv2.imwrite(f"garten/bau/vorgabe/imbild-{k}-{art}.webp", np.dstack([cv2.resize(i[y:y + s, x:x + s], (1024, 1024), interpolation=cv2.INTER_CUBIC), 255 - m]), [cv2.IMWRITE_WEBP_QUALITY, 101])
+        for art, i in (("frei", leer), ("skizze", globals()["skizze_" + k](leer))): Image.fromarray(np.dstack([cv2.resize(i[y:y + s, x:x + s], (1024, 1024), interpolation=cv2.INTER_CUBIC)[..., ::-1], 255 - m])).save(f"garten/bau/vorgabe/imbild-{k}-{art}.webp", lossless=True, exact=True)      # exact: Farbe unter der durchsichtigen Stelle bleibt erhalten
 
 if __name__ == "__main__": getattr(sys.modules[__name__], sys.argv[1])(*sys.argv[2:])
