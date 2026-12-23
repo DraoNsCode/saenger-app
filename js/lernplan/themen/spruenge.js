@@ -1,6 +1,7 @@
 // Thema 10: Sprünge. Jeder Sprung hat zwei Namen: den Abstand (Terz) und die Ziffern (1 – 3).
 import { STIMMEN, midi, notenname, zufall, waehle, mische, B, notenbild, zeilenKlang, tonfolge, texte, gross } from './gemeinsam.js';
 import { ziffer, ziffernwort, halbtoene, geruest } from './ziffern.js';
+import { lied, liedKlang } from '../lieder.js';
 
 export const INTERVALL = { 1: 'Sekunde', 2: 'Terz', 3: 'Quarte', 4: 'Quinte', 5: 'Sexte', 6: 'Septime', 7: 'Oktave' };
 const ZAHL = { 1: 'zwei', 2: 'drei', 3: 'vier', 4: 'fünf', 5: 'sechs', 6: 'sieben', 7: 'acht' };
@@ -237,18 +238,18 @@ export default {
           const c = B.grundton(k, { hoch: 4 });
           const takte = [2, 3, 4].map((n) => [{ d: 1, dia: c, unten: '1' }, { d: 1, dia: c + n, unten: String(n + 1) }]);
           return {
-            text: 'Jeder Sprung hat zwei Namen: den Abstand und die **Ziffern**. Von der 1 zur 3 ist es eine Terz, von der 1 zur 4 eine Quarte, von der 1 zur 5 eine Quinte.',
+            text: 'Jeder Sprung hat zwei Namen: den Abstand und die **Ziffern**. Von der 1 zur 3 ist es eine Terz, von der 1 zur 4 eine Quarte, von der 1 zur 5 eine Quinte. Die Quinte hörst du gleich am Anfang von „Morgen kommt der Weihnachtsmann“: 1 1 5 5.',
             bild: notenbild(k, takte, { breite: 280, scale: 1.4 }),
-            hoeren: [{ text: 'Anhören', klang: zeilenKlang(takte, { tempo: 80 }) }],
+            hoeren: [{ text: 'Anhören', klang: zeilenKlang(takte, { tempo: 80 }) }, { text: 'Das Lied dazu', klang: liedKlang(k, lied('weihnachtsmann'), { ohneBass: true }) }],
           };
         },
         (k) => {
           const c = B.grundton(k, { tief: -3, hoch: 3 });
           const takte = [[{ d: 2, dia: c, unten: '1' }, { d: 2, dia: c + 3, unten: '4' }], [{ d: 2, dia: c - 3, unten: 'tiefe 5' }, { d: 2, dia: c, unten: '1' }]];
           return {
-            text: 'Derselbe Abstand kommt an verschiedenen Stellen vor: Auch von der **tiefen 5 hinauf zur 1** ist es eine Quarte. Viele eurer Lieder fangen so an.',
+            text: 'Derselbe Abstand kommt an verschiedenen Stellen vor: Auch von der **tiefen 5 hinauf zur 1** ist es eine Quarte. Viele eurer Lieder fangen so an, auch „Amazing Grace“.',
             bild: notenbild(k, takte, { breite: 270, scale: 1.4 }),
-            hoeren: [{ text: 'Anhören', klang: zeilenKlang(takte, { tempo: 112 }) }],
+            hoeren: [{ text: 'Anhören', klang: zeilenKlang(takte, { tempo: 112 }) }, { text: '„Amazing Grace“', klang: liedKlang(k, lied('amazing-grace'), { ohneBass: true }) }],
           };
         },
       ],

@@ -549,7 +549,7 @@ Antwort auf Claudes Vorschlag, die neuen Themen neben dem heutigen Lernweg unter
 - „Ja, baue jetzt alle Themen. Dabei wird es Konflikte mit dem gezeichneten Garten geben. Beachte diesen nicht, evtl. zeichnen wir ihn nachher neu. Konzentriere dich ganz auf eine ideale Umsetzung der Übungen.“
 - Damit ist „Setze noch nichts um“ (oben, Auftrag für die zweite Runde) abgelöst.
 - **Noch nicht entschieden (am 17.12.2026 entschieden, siehe unten):** wann der neue Lernweg den bisherigen ersetzt und ob der Garten neu gezeichnet wird. (Die Frage nach dem bisherigen Fortschritt der Sänger entfällt, siehe den nächsten Abschnitt.)
-- **Claudes Wahl beim Bauen** (Annahmen, keine Entscheidungen): schlichte Listen statt Gartenbild, in der Vorschau ist alles offen, der Fortschritt dort wird getrennt vom Garten gespeichert. Tipp-Übungen und Selbersingen haben 4 Aufgaben je Runde, alle anderen 8. Alle Melodien, Sätze und Liedtexte in den Übungen sind eigene, keine aus dem Chorbuch.
+- **Claudes Wahl beim Bauen** (Annahmen, keine Entscheidungen): schlichte Listen statt Gartenbild, in der Vorschau ist alles offen, der Fortschritt dort wird getrennt vom Garten gespeichert. Tipp-Übungen und Selbersingen haben 4 Aufgaben je Runde, alle anderen 8. Alle Melodien, Sätze und Liedtexte in den Übungen sind eigene, keine aus dem Chorbuch. (Für Melodien und Texte am 23.12.2026 abgelöst: siehe „Bekannte Lieder in den Übungen“.)
 
 ### Erste Rückmeldung zum gebauten Lernweg (Daniel, 16.12.2026)
 
@@ -649,6 +649,13 @@ Antwort auf Claudes Vorschlag, die neuen Themen neben dem heutigen Lernweg unter
   - Claudes Wahl dazu (Annahmen): zwei Übungen am Ende des Themas 4 „Das Chorblatt“. Pflicht ist „Andante oder Allegro?“ (Largo, Adagio, Andante, Moderato, Allegro, Presto), freiwillig „Dolce oder maestoso?“ (dolce, tranquillo, cantabile, maestoso, giocoso, marcato, espressivo, legato, con moto). Man liest das Wort über den Noten, hört ein passendes Beispiel oder vergleicht drei Wörter. Daniel dazu, auf die Bitte, sie anzuhören (17.12.2026): „passt“.
 - **„Im Schlag bleiben“ (Daniel, 17.12.2026):** „Bei Im Schlag bleiben wäre es wahrscheinlich sinnvoll, nicht viermal das selbe Tempo zu nehmen“. Jede der vier Aufgaben hat jetzt ein anderes Tempo, in gewürfelter Reihenfolge. Claudes Wahl: 68, 80, 94 und 112 Schläge je Minute, mit Hilfe 72 bis 102. Dasselbe gilt für die beiden freiwilligen Stationen dazu („Langsam“: 46 bis 64). Daniel zu den Tempi (17.12.2026): „passt“.
 - **Liste aller Übungen (Daniel, 17.12.2026):** „Ich brauche insgesamt noch eine Liste aller verpflichtenden und freiwilligen Übungen“. Sie steht in `geruest/uebungsliste.html` und liest den Lernweg selbst ein, stimmt also immer mit der App überein.
+- **Bekannte Lieder in den Übungen (Daniel, 23.12.2026):** „Bei Dreier oder Vierer? könnte man auch bekannte Lieder nehmen“ und „Bei Beispielen generell nach Möglichkeit Lieder einbauen“. Damit ist Claudes Annahme vom 16.12.2026 abgelöst, dass alle Melodien und Texte in den Übungen eigene sind.
+  - Umgesetzt am selben Tag (`js/lernplan/lieder.js`): In „Dreier oder Vierer?“ und „Nur die Melodie“ sind sechs von acht Aufgaben bekannte Lieder, das Lied wird nach der Antwort genannt. Echte Liedanfänge stehen auch in „Der Auftakt“ (alle drei Stationen), „Wo sind wir?“, „Zwei Takte“, „Stimmt die Melodie?“, „Knapp daneben“, „Längere Zeile“, „Wie viele Töne auf dieser Silbe?“ und „Die zwei Schläge tippen“, dazu in zwölf Erklärungen.
+  - Claudes Wahl dazu (Annahmen, keine Entscheidungen):
+    - Welche Lieder: 23 gemeinfreie Volks-, Kinder-, Kirchen- und Weihnachtslieder, die Melodien mit den Notentexten der Wikipedia verglichen. Keine Sätze aus dem Chorbuch. „Amazing Grace“ hatte Daniel schon als Merklied genannt.
+    - Ein Teil der Aufgaben bleibt gewürfelt, damit das Wiedererkennen nicht reicht. In einer Runde kommt kein Lied zweimal.
+    - „Stille Nacht“ kommt nicht in „Dreier oder Vierer?“ vor, sondern beim 6/8-Takt, weil man 6/8 und langsames 3/4 nicht sicher am Klang unterscheidet (Daniel, 16.12.2026).
+    - Unverändert bleiben Thema 14 („Ein neues Lied“, dort soll die Zeile unbekannt sein) und alle vierstimmigen Beispiele.
 - **Claudes Wahl beim Einbau** (Annahmen, keine Entscheidungen):
   - Bis der neue Garten gezeichnet ist, zeigt der erste Reiter den Weg als Liste und heißt „Lernweg“. **Abgelöst am 23.12.2026:** Dort steht der Garten (oben, „Garten in die App einbauen“).
   - Die Stationen öffnen sich nacheinander wie bisher, freiwillige mit ihrer Pflichtstation, Spätblüher mit ihrem Thema.

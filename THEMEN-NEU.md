@@ -99,7 +99,7 @@ Das wird erklärt:
 
 Stationen:
 
-- **Dreier oder Vierer?** (Pflicht, Hören). Ein kurzes Stück erklingt. Hat jeder Takt drei oder vier Schläge? *Wozu:* Man spürt die 1, bevor man sie auf dem Papier sucht.
+- **Dreier oder Vierer?** (Pflicht, Hören). Ein kurzes Stück erklingt, oft aus einem bekannten Lied (seit 23.12.2026). Hat jeder Takt drei oder vier Schläge? *Wozu:* Man spürt die 1, bevor man sie auf dem Papier sucht.
   - Nur die Melodie: Ohne die tiefen Töne. Die 1 hörst du nur noch daran, dass sie betont ist und oft länger dauert.
 - **Auf welchem Schlag?** (Pflicht, Sehen). Eine Note ist farbig. Auf welchem Schlag beginnt sie? *Wozu:* „Einsatz auf der 3“ versteht man nur, wenn man im Takt abzählen kann.
   - Mit Pausen: Auch Pausen brauchen ihren Platz beim Zählen.

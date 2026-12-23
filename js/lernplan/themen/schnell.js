@@ -1,5 +1,6 @@
 // Thema 11: Schnelle Noten und 6/8-Takt
 import { waehle, mische, zufall, B, notenbild, rhythmusbild, rhythmusKlang, rhythmusWahl, zeilenKlang, klopfAufgabe, gesamt, schlagLaenge, taktLaenge } from './gemeinsam.js';
+import { WIEGEND, lied, alsTitel, liedFuer } from '../lieder.js';
 
 const { r } = B;
 
@@ -166,13 +167,15 @@ function schlagFinden(k, art, { zahl = 1, lang = false, sagen = true } = {}) {
 // ---------- Die zwei Schläge tippen ----------
 
 const WIEGEN = [[1, 0.5, 1, 0.5], [1.5, 1, 0.5], [0.5, 0.5, 0.5, 1.5], [1, 0.5, 0.5, 0.5, 0.5], [1.5, 1.5], [1, 0.5, 1.5]];
-function zweiSchlaege(k, um) {
-  const folge = waehle(B.FOLGEN);
-  const rhythmus = [0, 1, 2].map(() => r(...waehle(WIEGEN))).concat([r(3)]);
-  const grund = { S: 60, A: 60, T: 48, B: 48 }[k.stimme] + waehle([0, 2, 5]) - (k.stimme === 'B' ? 5 : 0);
-  const g = B.melodieZu(folge, rhythmus);
-  g[g.length - 1] = waehle([0, 2, 4]);
-  const leiter = (x) => grund + B.DUR[x % 7] + 12 * Math.floor(x / 7);
+// l: ein bekanntes Lied im 6/8-Takt statt einer gewürfelten Melodie
+function zweiSchlaege(k, um, l = liedFuer(um, WIEGEND)) {
+  const folge = l ? l.akkorde : waehle(B.FOLGEN);
+  const rhythmus = l ? l.takte : [0, 1, 2].map(() => r(...waehle(WIEGEN))).concat([r(3)]);
+  // Die Lieder gehen bis zur tiefen 5 hinunter, deshalb liegen sie für den Bass nicht noch tiefer
+  const grund = { S: 60, A: 60, T: 48, B: 48 }[k.stimme] + waehle([0, 2, 5]) - (k.stimme === 'B' && !l ? 5 : 0);
+  const g = l ? l.takte.flat().map((n) => n.dia - 28) : B.melodieZu(folge, rhythmus);
+  if (!l) g[g.length - 1] = waehle([0, 2, 4]);
+  const leiter = (x) => grund + B.DUR[((x % 7) + 7) % 7] + 12 * Math.floor(x / 7);
   let t = 0;
   let i = 0;
   const melodie = rhythmus.flat().map((x) => {
@@ -198,7 +201,7 @@ function zweiSchlaege(k, um) {
     startText: 'Antippen, dann zählt die App ein',
     anzahl: 8,
     klang: {
-      tempo: um.hilfe ? 84 : waehle([87, 93, 99]),
+      tempo: l ? l.tempo : um.hilfe ? 84 : waehle([87, 93, 99]),
       ein: 4,
       takt: 2,
       schlag: 1.5,
@@ -336,10 +339,10 @@ export default {
       wissen: [
         (k) => ({
           text: 'Im 6/8-Takt **wiegt** die Musik hin und her. Wieg beim Hören mit: nach links bei der 1, nach rechts bei der 2. Beim Tippen zählst du nur diese zwei.',
-          hoeren: [{ text: 'Anhören', klang: { ...zweiSchlaege(k, { hilfe: false }).klang, ein: 0, klicks: 8, laut: true } }],
+          hoeren: [{ text: `${alsTitel(lied('stille-nacht'))} anhören`, klang: { ...zweiSchlaege(k, { hilfe: false }, lied('stille-nacht')).klang, ein: 0, klicks: 8, laut: true } }],
         }),
       ],
-      neu: zweiSchlaege,
+      neu: (k, um) => zweiSchlaege(k, um),
       frei: [{ id: 'sechsachtel-klopfen', titel: 'Den Rhythmus klopfen', was: 'Nicht nur die zwei Schläge, sondern jede Note der Melodie.', tippen: true, neu: sechsachtelKlopfen }],
     },
   ],

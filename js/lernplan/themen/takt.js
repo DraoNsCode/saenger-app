@@ -1,5 +1,6 @@
 // Thema 3: Der Takt
-import { midi, waehle, B, notenbild, zeilenKlang, gesamt, zaehlung, toene, zahlen } from './gemeinsam.js';
+import { midi, waehle, mische, B, notenbild, zeilenKlang, gesamt, zaehlung, toene, zahlen } from './gemeinsam.js';
+import { LIEDER, DREIER, VIERER, lied, alsTitel, anfang, inLage, ohneAchtel, liedFuer, liedKlang, taktZahl } from '../lieder.js';
 
 const { r } = B;
 
@@ -10,7 +11,32 @@ const RHYTHMEN = {
   3: [r(2, 1), r(2, 1), r(1, 1, 1), r(3)],
   4: [r(2, 1, 1), r(2, 2), r(1, 1, 1, 1), r(3, 1), r(2, 1, 1)],
 };
-function dreierVierer(k, { nurMelodie = false, n = waehle([3, 4]) } = {}) {
+const dreiOderVier = (n, mehr) => ({
+  frage: 'Wie viele Schläge hat jeder Takt?',
+  tipp: 'Klopf bei jedem tiefen Ton auf den Tisch, das ist die 1. Zähl, wie viele Schläge bis zum nächsten tiefen Ton vergehen.',
+  optionen: [{ text: 'Drei', wert: '3' }, { text: 'Vier', wert: '4' }],
+  loesung: String(n),
+  ...mehr,
+});
+const ZAEHLT = { 3: 'drei: 1 2 3, 1 2 3', 4: 'vier: 1 2 3 4, 1 2 3 4' };
+// Von acht Aufgaben sind sechs bekannte Lieder, jede vierte ist ein unbekanntes Stück: Da hilft kein Wiedererkennen.
+// In einer Runde kommt kein Lied zweimal.
+function dreierVierer(k, um, { nurMelodie = false } = {}) {
+  const n = waehle([3, 4]);
+  if (um.nr % 4 === 3) return stueck(k, n, { nurMelodie });
+  const reihe = ((um.runde.reihen ??= { 3: mische(DREIER), 4: mische(VIERER) })[n]);
+  const l = reihe[um.nr % reihe.length];
+  return dreiOderVier(n, {
+    klang: liedKlang(k, l, { ohneBass: nurMelodie }),
+    warum: `Es waren ${ZAEHLT[n]}. Das Lied heißt ${alsTitel(l)}. Jetzt tickt der Schlag mit, auf der 1 etwas heller.`,
+    gut: `${alsTitel(l)}. Jetzt tickt der Schlag mit, auf der 1 etwas heller.`,
+    // Der Schlag beginnt auf der 1 davor, ein Auftakt kommt dann an seiner richtigen Stelle
+    nachher: { ...liedKlang(k, l, { ohneBass: nurMelodie, leer: true }), klicks: n * (taktZahl(l) + (l.auftakt ? 1 : 0)), laut: true, takt: n },
+    kennung: l.id,
+  });
+}
+// Ein gewürfeltes Stück aus vier Takten
+function stueck(k, n, { nurMelodie = false } = {}) {
   const folge = waehle(B.FOLGEN);
   const rhythmus = [0, 1, 2].map(() => waehle(RHYTHMEN[n])).concat([r(n)]);
   if (nurMelodie) rhythmus[0] = waehle(RHYTHMEN[n].filter((x) => x[0].d >= 2));
@@ -28,17 +54,13 @@ function dreierVierer(k, { nurMelodie = false, n = waehle([3, 4]) } = {}) {
     })
   );
   const klang = { spuren: [{ noten: melodie, staerke: 0.75 }, ...(nurMelodie ? [] : B.begleitung(folge, n, grund))], tempo: waehle([108, 116, 124]) };
-  return {
-    frage: 'Wie viele Schläge hat jeder Takt?',
-    tipp: 'Klopf bei jedem tiefen Ton auf den Tisch, das ist die 1. Zähl, wie viele Schläge bis zum nächsten tiefen Ton vergehen.',
+  return dreiOderVier(n, {
     klang,
-    optionen: [{ text: 'Drei', wert: '3' }, { text: 'Vier', wert: '4' }],
-    loesung: String(n),
-    warum: `Es waren ${n === 3 ? 'drei: 1 2 3, 1 2 3' : 'vier: 1 2 3 4, 1 2 3 4'}. Jetzt tickt der Schlag mit, auf der 1 etwas heller.`,
+    warum: `Es waren ${ZAEHLT[n]}. Jetzt tickt der Schlag mit, auf der 1 etwas heller.`,
     gut: 'Jetzt tickt der Schlag mit, auf der 1 etwas heller.',
     nachher: { ...klang, klicks: n * 4, laut: true, takt: n },
     kennung: JSON.stringify(melodie),
-  };
+  });
 }
 
 // ---------- Auf welchem Schlag? ----------
@@ -49,24 +71,27 @@ export function melodieAuf(k, takte, mehr = {}) {
   return B.singe(takte, g.map((x) => x + t));
 }
 
-function welcherSchlag(k, { pausen = false, zwei = false } = {}) {
-  const n = waehle([4, 4, 3]);
+// Liedanfänge aus zwei vollen Takten, nur mit Vierteln und längeren Noten
+const ZWEI_TAKTE = [...DREIER, ...VIERER].filter((l) => !l.auftakt && ohneAchtel(anfang(l, 2)));
+function welcherSchlag(k, { pausen = false, zwei = false, l = null } = {}) {
+  const n = l ? l.voll : waehle([4, 4, 3]);
   let takte;
   let i;
   for (;;) {
-    takte = Array.from({ length: zwei ? 2 : 1 }, () => B.taktLang(n, { mind: 2, pausen: pausen ? 1 : 0 }));
+    takte = l ? anfang(l, 2) : Array.from({ length: zwei ? 2 : 1 }, () => B.taktLang(n, { mind: 2, pausen: pausen ? 1 : 0 }));
     const alle = takte.flat();
     const moeglich = alle.map((_, j) => j).filter((j) => !alle[j].pause && (zwei ? j >= takte[0].length : j > 0));
     if (!moeglich.length) continue;
     i = waehle(moeglich);
     if (!pausen || alle.slice(0, i).some((x) => x.pause)) break;
   }
-  const noten = melodieAuf(k, takte);
+  const noten = l ? inLage(k, takte) : melodieAuf(k, takte);
   const ti = i < noten[0].length ? 0 : 1;
   const imTakt = i - (ti ? noten[0].length : 0);
   const pos = noten[ti].slice(0, imTakt).reduce((s, x) => s + x.d, 0);
   return {
     frage: 'Auf welchem Schlag beginnt die farbige Note?',
+    hinweis: l ? `Die Noten zeigen den Anfang von ${alsTitel(l)}.` : null,
     tipp: 'Zähl von links: Eine Viertel bekommt eine Zahl, eine Halbe zwei, eine Halbe mit Punkt drei. Wo bist du bei der farbigen Note?',
     bild: notenbild(k, noten, { takt: `${n}/4`, breite: zwei ? 280 : 200, scale: zwei ? 1.3 : 1.6, marke: [i] }),
     optionen: zahlen(n),
@@ -92,8 +117,35 @@ function liedanfang(k, n, auftakt) {
   const g = [...anfang, ...B.melodie(m - auftakt.length, { start: auftakt.length ? [0] : [0, 2, 4], hoch: 4, ende: [0, 2], spruenge: 0.8 })];
   return B.singe(takte, g.map((x) => x + t));
 }
-function auftaktAufgabe(k, n, auftakt, optionen) {
-  const noten = liedanfang(k, n, auftakt);
+// Bekannte Lieder nach Taktart und Auftakt, zum Beispiel „4:1“: vier Schläge, eine Viertel Auftakt
+const auftaktArt = (n, werte) => `${n}:${werte.join('+')}`;
+const ANFAENGE = {};
+for (const l of Object.values(LIEDER)) {
+  const takte = anfang(l, 2, { text: true });
+  if (!l.text || l.voll < 3 || l.takt === '6/8' || l.id === 'grosser-gott-2') continue;
+  if (!ohneAchtel(takte) && !(l.auftakt === 1 && l.takte[0].length === 2)) continue;
+  (ANFAENGE[auftaktArt(l.voll, l.auftakt ? l.takte[0].map((x) => x.d) : [])] ??= []).push(l);
+}
+// Jedes Lied hat in der Runde einen Platz, so kommt keines zweimal. Ohne Lied an diesem Platz: null
+function liedMitAuftakt(k, um, n, auftakt) {
+  const art = auftaktArt(n, auftakt);
+  const plaetze = ((um.runde.plaetze ??= {})[art] ??= mische(Array.from({ length: Math.max(um.anzahl, 8) }, (_, i) => i)));
+  const l = (ANFAENGE[art] || [])[plaetze[um.nr]];
+  return l && inLage(k, anfang(l, 2, { text: true }));
+}
+// Aus den möglichen Auftakten einen würfeln, am liebsten einen, zu dem es ein bekanntes Lied gibt
+function wuerfleAuftakt(k, um, auftakte) {
+  let wahl;
+  for (let i = 0; i < 4; i++) {
+    const n = waehle([3, 4]);
+    const auftakt = waehle(auftakte);
+    wahl = { n, auftakt, noten: liedMitAuftakt(k, um, n, auftakt) };
+    if (wahl.noten) break;
+  }
+  return wahl;
+}
+function auftaktAufgabe(k, { n, auftakt, noten: bekannt }, optionen) {
+  const noten = bekannt || liedanfang(k, n, auftakt);
   const laenge = auftakt.reduce((s, x) => s + x, 0);
   const anfang = laenge ? n - laenge : 0;
   const wert = B.silbe(anfang);
@@ -170,7 +222,12 @@ function einsatz(k, um, { ganze, dazu = 0, balken = false }) {
   };
 }
 
-const beschriftet = (dias, dauern, worte) => dias.map((dia, i) => ({ d: dauern[i], dia, unten: worte[i] }));
+// Ein Liedanfang für die Erklärungen, unter jeder Note der Schlag, auf dem sie beginnt
+function gezaehlt(k, id, zahl, schlaege) {
+  const takte = inLage(k, anfang(lied(id), zahl));
+  takte.flat().forEach((n, i) => (n.unten = schlaege[i]));
+  return takte;
+}
 
 export default {
   id: 'takt',
@@ -181,18 +238,18 @@ export default {
     {
       id: 'dreier-vierer',
       titel: 'Dreier oder Vierer?',
-      was: 'Du hörst ein kurzes Stück. Hat jeder Takt drei oder vier Schläge?',
+      was: 'Du hörst ein kurzes Stück, oft aus einem bekannten Lied. Hat jeder Takt drei oder vier Schläge?',
       wissen: [
         (k) => ({
-          text: ['Mehrere Schläge bilden zusammen einen **Takt**. Der erste Schlag ist der stärkste. Hier erkennst du ihn am tiefen Ton.', 'Zähl mit: **1** 2 3 oder **1** 2 3 4.'],
+          text: ['Mehrere Schläge bilden zusammen einen **Takt**. Der erste Schlag ist der stärkste. Hier erkennst du ihn am tiefen Ton der Begleitung.', 'Zähl mit: **1** 2 3 oder **1** 2 3 4.', 'Manche Lieder fangen kurz vor der 1 an. Zähl dann erst ab dem ersten tiefen Ton.'],
           hoeren: [
-            { text: 'Dreier', klang: dreierVierer(k, { n: 3 }).klang },
-            { text: 'Vierer', klang: dreierVierer(k, { n: 4 }).klang },
+            { text: `Dreier: ${alsTitel(lied('grosser-gott'))}`, klang: liedKlang(k, lied('grosser-gott')) },
+            { text: `Vierer: ${alsTitel(lied('bruder-jakob'))}`, klang: liedKlang(k, lied('bruder-jakob')) },
           ],
         }),
       ],
-      neu: (k) => dreierVierer(k),
-      frei: [{ id: 'nur-melodie', titel: 'Nur die Melodie', was: 'Ohne die tiefen Töne. Die 1 ist nur noch betont und oft länger.', neu: (k) => ({ ...dreierVierer(k, { nurMelodie: true }), tipp: null }) }],
+      neu: (k, um) => dreierVierer(k, um),
+      frei: [{ id: 'nur-melodie', titel: 'Nur die Melodie', was: 'Ohne die tiefen Töne. Die 1 ist nur noch betont und oft länger.', neu: (k, um) => ({ ...dreierVierer(k, um, { nurMelodie: true }), tipp: null }) }],
     },
     {
       id: 'welcher-schlag',
@@ -200,11 +257,10 @@ export default {
       was: 'Eine Note ist farbig. Du zählst ab, auf welchem Schlag sie beginnt.',
       wissen: [
         (k) => {
-          const g = B.grundton(k, { hoch: 4 });
-          const takte = [beschriftet([g, g + 1, g + 2, g + 1], [1, 1, 1, 1], ['1', '2', '3', '4']), beschriftet([g + 2, g], [2, 2], ['1', '3'])];
+          const takte = gezaehlt(k, 'entchen', 2, ['1', '2', '3', '4', '1', '3']);
           return {
             text: 'Ein senkrechter Strich trennt die Takte. Nach jedem **Taktstrich** beginnt man wieder bei 1.',
-            bild: notenbild(k, takte, { takt: '4/4', breite: 280, scale: 1.3 }),
+            bild: notenbild(k, takte, { takt: '4/4', breite: 280, scale: 1.3, unter: '„Alle meine Entchen“' }),
             hoeren: [{ text: 'Anhören', klang: zeilenKlang(takte, { tempo: 84, ein: 4, takt: 4, klicks: 8 }) }],
           };
         },
@@ -212,11 +268,10 @@ export default {
           text: 'Am Anfang steht die **Taktangabe**. 4/4 heißt: Ein Takt hat vier Schläge, und die Viertel dauert einen Schlag. Bei 3/4 sind es drei Schläge. Statt 4/4 steht manchmal ein C.',
         },
         (k) => {
-          const g = B.grundton(k, { hoch: 4 });
-          const takte = [beschriftet([g + 2, g + 1], [2, 1], ['1', '3']), beschriftet([g], [3], ['1'])];
+          const takte = gezaehlt(k, 'grosser-gott', 2, ['1', '3', '1', '2', '3']);
           return {
             text: 'Lange Noten brauchen mehrere Schläge. Hier beginnt die Halbe auf der 1 und klingt auch noch auf der 2. Die Viertel danach beginnt auf der **3**.',
-            bild: notenbild(k, takte, { takt: '3/4', breite: 240, scale: 1.4 }),
+            bild: notenbild(k, takte, { takt: '3/4', breite: 270, scale: 1.4, unter: '„Großer Gott, wir loben dich“' }),
             hoeren: [{ text: 'Anhören', klang: zeilenKlang(takte, { tempo: 84, ein: 3, takt: 3, klicks: 6 }) }],
           };
         },
@@ -224,7 +279,7 @@ export default {
       neu: (k) => welcherSchlag(k),
       frei: [
         { id: 'schlag-mit-pausen', titel: 'Mit Pausen', was: 'Auch Pausen brauchen ihren Platz beim Zählen.', neu: (k) => ({ ...welcherSchlag(k, { pausen: true }), tipp: null }) },
-        { id: 'schlag-zwei-takte', titel: 'Zwei Takte', was: 'Nach dem Taktstrich geht es wieder mit der 1 los.', neu: (k) => ({ ...welcherSchlag(k, { zwei: true }), tipp: null }) },
+        { id: 'schlag-zwei-takte', titel: 'Zwei Takte', was: 'Nach dem Taktstrich geht es wieder mit der 1 los.', neu: (k, um) => ({ ...welcherSchlag(k, { zwei: true, l: liedFuer(um, ZWEI_TAKTE.filter((x) => inLage(k, anfang(x, 2)))) }), tipp: null }) },
       ],
     },
     {
@@ -233,11 +288,10 @@ export default {
       was: 'Du siehst einen Liedanfang. Auf welchem Schlag beginnt er?',
       wissen: [
         (k) => {
-          const g = B.grundton(k, { tief: -3, hoch: 2 });
-          const takte = [beschriftet([g - 3], [1], ['4']), beschriftet([g, g, g + 1], [2, 1, 1], ['1', '3', '4']), beschriftet([g + 2], [3], ['1'])];
+          const takte = gezaehlt(k, 'der-mond', 2, ['4', '1', '2', '3', '4', '1', '3']);
           return {
             text: 'Viele Lieder beginnen nicht auf der 1, sondern kurz davor, mit einem **Auftakt**. So ist es bei gut der Hälfte eurer Lieder.',
-            bild: notenbild(k, takte, { takt: '4/4', breite: 290, scale: 1.3, unter: 'Dieses Lied beginnt auf der 4.' }),
+            bild: notenbild(k, takte, { takt: '4/4', breite: 290, scale: 1.3, unter: '„Der Mond ist aufgegangen“ beginnt auf der 4.' }),
             hoeren: [{ text: 'Anhören', klang: zeilenKlang(takte, { tempo: 88, ein: 3, takt: 4, klicks: 8 }) }],
           };
         },
@@ -245,18 +299,18 @@ export default {
           text: 'So findest du den ersten Schlag: Zähl vom ersten Taktstrich **rückwärts**. Steht davor nur eine Viertel, ist sie der letzte Schlag im Takt: im 4/4-Takt die 4, im 3/4-Takt die 3.',
         },
       ],
-      neu: (k) => {
-        const n = waehle([3, 4]);
-        return auftaktAufgabe(k, n, waehle([[1], [1], []]), zahlen(n));
+      neu: (k, um) => {
+        const x = wuerfleAuftakt(k, um, [[1], [1], []]);
+        return auftaktAufgabe(k, x, zahlen(x.n));
       },
       frei: [
         {
           id: 'auftakt-zwei',
           titel: 'Auftakt mit zwei Noten',
           was: 'Das Lied beginnt zwei Schläge vor der 1.',
-          neu: (k) => {
-            const n = waehle([3, 4]);
-            return { ...auftaktAufgabe(k, n, waehle([[1, 1], [2], [1], []]), zahlen(n)), tipp: null };
+          neu: (k, um) => {
+            const x = wuerfleAuftakt(k, um, [[1, 1], [2], [1], []]);
+            return { ...auftaktAufgabe(k, x, zahlen(x.n)), tipp: null };
           },
         },
         {
@@ -264,10 +318,11 @@ export default {
           titel: 'Auftakt mit Achteln',
           was: 'Das Lied beginnt auf einem „und“ oder mit zwei Achteln.',
           ab: 'achtel',
-          neu: (k) => {
-            const n = waehle([3, 4]);
+          neu: (k, um) => {
+            const x = wuerfleAuftakt(k, um, [[0.5], [0.5, 0.5], [0.5, 1]]);
+            const n = x.n;
             const optionen = [n - 1.5, n - 1, n - 0.5, 0].map((x) => ({ text: B.silbe(x), wert: B.silbe(x) }));
-            return { ...auftaktAufgabe(k, n, waehle([[0.5], [0.5, 0.5], [0.5, 1]]), optionen), tipp: null };
+            return { ...auftaktAufgabe(k, x, optionen), tipp: null };
           },
         },
       ],

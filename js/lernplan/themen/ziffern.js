@@ -1,6 +1,7 @@
 // Thema 7: Grundton und Ziffern. Vorzeichen kommen erst in Thema 9. Deshalb stehen hier nur Töne im Bild, die auf den
 // weißen Tasten genau so klingen, wie es die Ziffer verlangt.
 import { STIMMEN, midi, notenname, zufall, waehle, mische, B, notenbild, zeilenKlang, tonfolge, texte, ORDNUNG } from './gemeinsam.js';
+import { VIERER, lied, alsTitel, anfang, inLage, ohneAchtel, liedFuer } from '../lieder.js';
 
 // Stufe ab dem Grundton (0 = 1, 2 = 3, -3 = tiefe 5) als Ziffer und als Wort
 export const ziffer = (x) => (((x % 7) + 7) % 7) + 1;
@@ -99,14 +100,17 @@ export function ziffernHoeren(k, stufen, { leiter = B.DUR, optionen = null, spal
 
 // ---------- Stimmt die Melodie? ----------
 
-// weite: um wie viele Schritte der falsche Ton daneben liegt
-function stimmtMelodie(k, { weite = [2, 3], takte: zahl = 2, licht = true, melodie = {}, imSprung = false } = {}) {
+// weite: um wie viele Schritte der falsche Ton daneben liegt. um: Ein Teil der Zeilen ist der Anfang eines bekannten Lieds
+function stimmtMelodie(k, { weite = [2, 3], takte: zahl = 2, licht = true, melodie = {}, imSprung = false, um = null } = {}) {
+  const bekannt = VIERER.filter((x) => !x.auftakt && ohneAchtel(anfang(x, zahl)) && inLage(k, anfang(x, zahl)));
+  const l = um && liedFuer(um, bekannt);
+  const vorlage = l && inLage(k, anfang(l, zahl));
   const [a, b] = STIMMEN[k.stimme].bereich;
   for (;;) {
-    const rhythmus = Array.from({ length: zahl }, (_, i) => (i === zahl - 1 ? waehle([B.r(1, 1, 2), B.r(2, 2)]) : waehle([B.r(1, 1, 1, 1), B.r(1, 1, 2), B.r(2, 1, 1), B.r(1, 1, 1, 1)])));
+    const rhythmus = vorlage ? vorlage.map((t) => t.map(({ d }) => ({ d }))) : Array.from({ length: zahl }, (_, i) => (i === zahl - 1 ? waehle([B.r(1, 1, 2), B.r(2, 2)]) : waehle([B.r(1, 1, 1, 1), B.r(1, 1, 2), B.r(2, 1, 1), B.r(1, 1, 1, 1)])));
     const n = B.anzahlToene(rhythmus);
     const grund = B.grundton(k, { hoch: 5 });
-    const g = B.melodie(n, { hoch: 5, ende: [0, 2, 4], spruenge: 0.8, ...melodie }).map((x) => x + grund);
+    const g = vorlage ? vorlage.flat().map((x) => x.dia) : B.melodie(n, { hoch: 5, ende: [0, 2, 4], spruenge: 0.8, ...melodie }).map((x) => x + grund);
     let stellen = g.map((_, i) => i).slice(1);
     if (imSprung) stellen = stellen.filter((i) => Math.abs(g[i] - g[i - 1]) >= 3);
     if (!stellen.length) continue;
@@ -121,6 +125,7 @@ function stimmtMelodie(k, { weite = [2, 3], takte: zahl = 2, licht = true, melod
     return {
       art: 'noten',
       frage: 'Welche Note klang anders, als sie dasteht?',
+      hinweis: l ? `Die Noten zeigen den Anfang von ${alsTitel(l)}.` : null,
       tipp: 'Fahr beim Hören mit dem Finger mit. Geht die Melodie hinauf, obwohl die Noten hinuntergehen, oder umgekehrt?',
       bild: notenbild(k, takte, { takt: '4/4', breite: zahl > 2 ? 330 : 290, scale: zahl > 2 ? 1.25 : 1.35, umbruch: zahl > 2 ? 2 : undefined }),
       klang,
@@ -149,13 +154,14 @@ export default {
       wissen: [
         (k) => {
           const g = { S: 60, A: 60, T: 48, B: 48 }[k.stimme];
-          const bis7 = [0, 1, 2, 3, 4, 3, 1];
-          const folge = (l) => tonfolge(l.map((x) => g + halbtoene(x)), { dauern: l.map((_, i) => (i === l.length - 1 ? 2.5 : 1)), tempo: 104 });
+          // „Morgen kommt der Weihnachtsmann“, einmal ohne den letzten Ton
+          const noten = lied('weihnachtsmann').takte.flat();
+          const folge = (l) => tonfolge(l.map((n) => g + midi(n.dia) - midi(28)), { dauern: l.map((n) => n.d), tempo: 116 });
           return {
             text: ['Jedes Lied hat einen **Grundton**. Bei ihm klingt die Musik angekommen. Er heißt **1**.', 'Diese 1 ist ein Ton, nicht der Schlag 1 beim Zählen.'],
             hoeren: [
-              { text: 'Noch nicht angekommen', klang: folge(bis7) },
-              { text: 'Angekommen', klang: folge([...bis7, 0]) },
+              { text: 'Noch nicht angekommen', klang: folge(noten.slice(0, -1)) },
+              { text: 'Angekommen', klang: folge(noten) },
             ],
           };
         },
@@ -223,10 +229,10 @@ export default {
       id: 'stimmt-melodie',
       titel: 'Stimmt die Melodie?',
       was: 'Du siehst eine Zeile und hörst sie. Ein Ton klingt anders, als er dasteht.',
-      neu: (k) => stimmtMelodie(k),
+      neu: (k, um) => stimmtMelodie(k, { um }),
       frei: [
-        { id: 'knapp-daneben', titel: 'Knapp daneben', was: 'Der falsche Ton liegt nur einen Schritt neben dem richtigen.', neu: (k) => ({ ...stimmtMelodie(k, { weite: [1] }), tipp: null }) },
-        { id: 'laengere-zeile', titel: 'Längere Zeile', was: 'Vier Takte statt zwei. Die Noten leuchten beim Hören nicht mehr mit.', neu: (k) => ({ ...stimmtMelodie(k, { takte: 4, licht: false }), tipp: null }) },
+        { id: 'knapp-daneben', titel: 'Knapp daneben', was: 'Der falsche Ton liegt nur einen Schritt neben dem richtigen.', neu: (k, um) => ({ ...stimmtMelodie(k, { weite: [1], um }), tipp: null }) },
+        { id: 'laengere-zeile', titel: 'Längere Zeile', was: 'Vier Takte statt zwei. Die Noten leuchten beim Hören nicht mehr mit.', neu: (k, um) => ({ ...stimmtMelodie(k, { takte: 4, licht: false, um }), tipp: null }) },
         {
           id: 'melodie-spruenge',
           titel: 'Mit Sprüngen',

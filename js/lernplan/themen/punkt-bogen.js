@@ -2,6 +2,7 @@
 import { STIMMEN, waehle, mische, zufall, B, notenbild, rhythmusbild, rhythmusKlang, rhythmusWahl, zeilenKlang, klopfAufgabe, schlaege, gross, zahlen } from './gemeinsam.js';
 import { takt, laenge, beginn, verdreht, rhythmusAus } from './achtel.js';
 import { melodieAuf } from './takt.js';
+import { MIT_BOEGEN, lied, anfang, inLage, liedFuer } from '../lieder.js';
 
 const { r } = B;
 
@@ -124,7 +125,9 @@ const TEXTE = [
   ['Still', 'wird', 'es', 'nun'],
   ['Vö-', 'gel', 'zie-', 'hen'],
 ];
-function toeneJeSilbe(k) {
+function toeneJeSilbe(k, um) {
+  const l = liedFuer(um, MIT_BOEGEN);
+  if (l) return silbeImLied(k, l);
   const silben = waehle(TEXTE);
   const ziel = zufall(0, 3);
   const anzahl = waehle([1, 2, 2, 3, 3, 4]);
@@ -140,10 +143,22 @@ function toeneJeSilbe(k) {
     f.map((d, m) => ({ d, dia: t + g[j++], ...(m === 0 ? { silbe: silben[i] } : {}), ...(f.length > 1 && m === 0 ? { auf: true } : {}), ...(f.length > 1 && m === f.length - 1 ? { zu: true } : {}) }))
   );
   const takte = [[...noten[0], ...noten[1]], [...noten[2], ...noten[3]]];
-  const wort = silben[ziel].replace('-', '');
+  return silbenFrage(k, takte, '4/4', silben[ziel], anzahl);
+}
+// Eine Zeile aus einem bekannten Lied, gefragt ist irgendeine Silbe
+function silbeImLied(k, l) {
+  const takte = inLage(k, anfang(l, l.id.startsWith('grosser-gott') ? 4 : 2, { text: true, boegen: true }));
+  const toene = [];
+  takte.flat().forEach((n) => n.pause || (n.silbe ? toene.push([n.silbe, 1]) : toene.at(-1)[1]++));
+  // Silben mit Bogen öfter fragen
+  const [silbe, anzahl] = waehle([...toene, ...toene.filter((x) => x[1] > 1)]);
+  return silbenFrage(k, takte, l.takt, silbe, anzahl);
+}
+function silbenFrage(k, takte, takt, silbe, anzahl) {
+  const wort = silbe.replace(/[-,;.]/g, '');
   return {
     frage: `Wie viele Töne singst du auf „${wort}“?`,
-    bild: notenbild(k, takte, { takt: '4/4', breite: 330, scale: 1.25 }),
+    bild: notenbild(k, takte, { takt, breite: 330, scale: 1.25 }),
     optionen: zahlen(4),
     spalten: 4,
     loesung: String(anzahl),
@@ -169,12 +184,12 @@ export default {
           bild: rhythmusbild([[{ d: 2, unten: '2' }, { d: 3, unten: '3' }], [{ d: 1, unten: '1' }, { d: 1.5, unten: '1½' }]], { breite: 280, scale: 1.4, strich: false, unter: 'Darunter die Zahl der Schläge' }),
         },
         (k) => {
-          const t = [takt('LVV')];
-          ['1', 'und', '3', '4'].forEach((x, i) => (t[0][i].unten = x));
+          const t = inLage(k, anfang(lied('alle-jahre-wieder'), 1));
+          ['1', 'und', '3', '4'].forEach((x, i) => (t.flat()[i].unten = x));
           return {
-            text: 'Eine **Viertel mit Punkt** dauert anderthalb Schläge. Danach kommt meist eine Achtel auf „und“: lang, kurz.',
-            bild: rhythmusbild(t, { breite: 240, scale: 1.4 }),
-            hoeren: [{ text: 'Anhören', klang: rhythmusKlang(k, t, { tempo: 72 }) }],
+            text: 'Eine **Viertel mit Punkt** dauert anderthalb Schläge. Danach kommt meist eine Achtel, hier auf „2 und“: lang, kurz. So beginnt „Alle Jahre wieder“.',
+            bild: notenbild(k, t, { takt: '4/4', breite: 270, scale: 1.5 }),
+            hoeren: [{ text: 'Anhören', klang: zeilenKlang(t, { tempo: 80, ein: 4, takt: 4, klicks: 4 }) }],
           };
         },
       ],
@@ -232,15 +247,11 @@ export default {
           };
         },
         (k) => {
-          const g = B.grundton(k, { hoch: 4 });
-          const t = [
-            [{ d: 2, dia: g + 4, silbe: 'Hal-' }, { d: 1, dia: g + 3, auf: true, silbe: 'le-' }, { d: 1, dia: g + 2, zu: true }],
-            [{ d: 2, dia: g + 1, silbe: 'lu-' }, { d: 2, dia: g, silbe: 'ja' }],
-          ];
+          const t = inLage(k, anfang(lied('grosser-gott'), 2, { text: true, boegen: true }));
           return {
-            text: 'Stehen die Noten **verschieden hoch**, ist es ein **Bindebogen**. Im Lied heißt er meist: eine Silbe auf mehreren Tönen. Hier singst du „le“ auf zwei Tönen.',
-            bild: notenbild(k, t, { takt: '4/4', breite: 270, scale: 1.35 }),
-            hoeren: [{ text: 'Anhören', klang: zeilenKlang(t) }],
+            text: 'Stehen die Noten **verschieden hoch**, ist es ein **Bindebogen**. Im Lied heißt er meist: eine Silbe auf mehreren Tönen. Hier singst du „Gott“ auf zwei Tönen.',
+            bild: notenbild(k, t, { takt: '3/4', breite: 270, scale: 1.45 }),
+            hoeren: [{ text: 'Anhören', klang: zeilenKlang(t, { tempo: 104 }) }],
           };
         },
       ],

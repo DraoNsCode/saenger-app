@@ -1,5 +1,6 @@
 // Thema 1: Hoch und tief
 import { STIMMEN, midi, zufall, waehle, mische, B, notenbild, zeilenKlang, tonfolge, texte, ORDNUNG } from './gemeinsam.js';
+import { lied, alsTitel, inLage, liedFuer } from '../lieder.js';
 
 const v = (n) => ({ d: 1, dia: n });
 const HOCH = ['Höher', 'Gleich', 'Tiefer'];
@@ -120,8 +121,12 @@ function notenbildWahl(k, anzahl, mehr = {}) {
   };
 }
 
-// Mitlesen, bis die Musik anhält
-function woSindWir(k, g, { mind = 3 } = {}) {
+// Bekannte Liedanfänge aus acht Vierteln. Lange und kurze Noten kommen erst in Thema 2
+const ACHT = ['bruder-jakob', 'freude-schoener', 'fuchs', 'vom-himmel-hoch'].map(lied);
+const achtToene = (k, l) => inLage(k, [l.takte.flat().slice(0, 8)])[0].map((n) => n.dia);
+
+// Mitlesen, bis die Musik anhält. l: das Lied, wenn es ein bekanntes ist
+function woSindWir(k, g, { mind = 3, l = null } = {}) {
   const takte = [g.map(v)];
   const n = zufall(mind, g.length - 2);
   const ganz = zeilenKlang(takte, { tempo: 92 });
@@ -137,7 +142,7 @@ function woSindWir(k, g, { mind = 3 } = {}) {
     ziel: [n],
     moeglich: g.map((_, i) => i).filter((i) => i > 0),
     warum: (paar) => `Es war die ${ORDNUNG[n]} Note, du hast die ${ORDNUNG[paar[1]]} angetippt.`,
-    gut: `Es war die ${ORDNUNG[n]} Note.`,
+    gut: `Es war die ${ORDNUNG[n]} Note.${l ? ` Das Lied heißt ${alsTitel(l)}.` : ''}`,
     nachher: teil.spuren.length ? { ...teil, spuren: teil.spuren.map((s) => ({ ...s, v: 0 })) } : null,
     kennung: JSON.stringify([g, n]),
   };
@@ -318,15 +323,17 @@ export default {
       was: 'Du liest eine Melodie mit, bis sie plötzlich anhält.',
       wissen: [
         (k) => {
-          const takte = [ab(k, [2, 3, 4, 2, 5, 4, 3, 2])];
+          const takte = [achtToene(k, lied('bruder-jakob')).map(v)];
           return {
             text: 'Beim Mitlesen gehst du mit den Augen bei jedem Ton eine Note weiter. Hier leuchtet die Note, die gerade klingt.',
-            bild: notenbild(k, takte, { breite: 290, scale: 1.2 }),
+            bild: notenbild(k, takte, { breite: 290, scale: 1.2, unter: 'Der Anfang von „Bruder Jakob“' }),
             hoeren: [{ text: 'Anhören und mitlesen', klang: zeilenKlang(takte, { tempo: 92 }) }],
           };
         },
       ],
-      neu: (k) => {
+      neu: (k, um) => {
+        const l = liedFuer(um, ACHT);
+        if (l) return woSindWir(k, achtToene(k, l), { l });
         const g = B.melodie(8, { tief: 0, hoch: 5, ende: [0, 2, 4], spruenge: 1.2, gleich: 0.15 });
         const t = B.grundton(k, { hoch: 5 });
         return woSindWir(k, g.map((x) => x + t));

@@ -134,7 +134,8 @@ export function klopfspur(rhythmus, m = 67) {
 }
 
 // Eine Melodie mit schlichter Begleitung: je Takt ein Akkord, tiefer Ton auf der 1, danach leise Akkorde.
-// Für „Dreier oder Vierer?“ und zum Mitklopfen. stufen: Akkord je Takt (0 = auf der 1, 3 = auf der 4, 4 = auf der 5)
+// Für „Dreier oder Vierer?“ und zum Mitklopfen. stufen: Akkord je Takt (0 = auf der 1, 3 = auf der 4, 4 = auf der 5),
+// oder eine Liste, wenn der Akkord im Takt wechselt. Der tiefe Ton kommt trotzdem nur auf der 1.
 // Unter dem tiefen e ist auf einem Handy kaum noch etwas zu hören: solche Basstöne so viele Oktaven höher wie nötig
 export const hoerbar = (m) => (m < 40 ? hoerbar(m + 12) : m);
 
@@ -145,10 +146,13 @@ export function begleitung(stufen, schlaege, grund, { nurBass = false, laut = 1,
   const tief = grund - 12;
   stufen.forEach((s, takt) => {
     const t = takt * schlaege * schlag;
-    const b = s >= 4 ? s - 7 : s;
-    bass.push({ t, d: schlag * 0.95, m: hoerbar(tief + leiter(b)), s: laut });
+    const auf = (i) => {
+      const x = Array.isArray(s) ? s[Math.floor((i * s.length) / schlaege)] : s;
+      return x >= 4 ? x - 7 : x;
+    };
+    bass.push({ t, d: schlag * 0.95, m: hoerbar(tief + leiter(auf(0))), s: laut });
     if (nurBass) return;
-    for (let i = 1; i < schlaege; i++) [0, 2, 4].forEach((x) => akkorde.push({ t: t + i * schlag, d: schlag * 0.5, m: hoerbar(grund + leiter(b + x)) }));
+    for (let i = 1; i < schlaege; i++) [0, 2, 4].forEach((x) => akkorde.push({ t: t + i * schlag, d: schlag * 0.5, m: hoerbar(grund + leiter(auf(i) + x)) }));
   });
   return [
     { noten: bass, staerke: 0.8 },

@@ -1,5 +1,6 @@
 // Thema 2: Der Schlag. Taktstriche und Taktangabe kommen erst in Thema 3, deshalb stehen die Rhythmen hier ohne.
 import { midi, zufall, waehle, mische, B, rhythmusbild, rhythmusKlang, rhythmusWahl, klopfAufgabe, klopfTon, gesamt, schlaege, gross, reihum } from './gemeinsam.js';
+import { lied, liedKlang } from '../lieder.js';
 
 const { r } = B;
 
@@ -200,7 +201,7 @@ export default {
       wissen: [
         (k) => ({
           text: 'Musik hat einen gleichmäßigen **Schlag**, wie Schritte beim Gehen. Hör zu und klopf mit dem Fuß mit.',
-          hoeren: [{ text: 'Anhören', klang: { ...schlagMusik(k, { still: 0, tempo: 84 }).klang, ein: 0, klicks: 8, laut: true, takt: 8 } }],
+          hoeren: [{ text: '„Bruder Jakob“ anhören', klang: { ...liedKlang(k, lied('bruder-jakob'), { tempo: 92 }), klicks: 16, laut: true, takt: 16 } }],
         }),
         {
           text: 'Vor jedem Tippen **zählt die App ein**: Du hörst ein paar Schläge im richtigen Tempo. Danach tippst du mit.',
