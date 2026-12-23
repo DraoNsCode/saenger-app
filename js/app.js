@@ -22,7 +22,10 @@ import { ladeRepertoire, vergissRepertoire } from './lernplan/repertoire.js';
 const inhalt = document.getElementById('inhalt');
 let aufraeumen = null;
 
-document.querySelectorAll('.reiter a').forEach((a) => a.prepend(icon(a.dataset.reiter, 26)));
+// Je Reiter ein Umriss und ein gefülltes Zeichen, css/app.css zeigt das passende
+document.querySelectorAll('.reiter a').forEach((a) =>
+  a.prepend(h('span', { class: 'reiter-zeichen' }, icon(a.dataset.reiter, 28), icon(`${a.dataset.reiter}Voll`, 28)))
+);
 
 setzeLautstaerke(zustand().einstellungen.lautstaerke);
 klangFreischalten();

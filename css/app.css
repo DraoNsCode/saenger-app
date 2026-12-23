@@ -63,7 +63,7 @@
   --rad: 14px;
   --schrift: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --titel: 'EB Garamond', Georgia, 'Times New Roman', serif;
-  --reiter-hoehe: 64px;
+  --reiter-hoehe: 68px;
 }
 
 * {
@@ -1929,28 +1929,38 @@ body.ohne-reiter #inhalt {
   display: none;
 }
 .reiter a {
-  isolation: isolate;
-  gap: 3px;
-  font-size: 0.82rem;
-}
-.reiter a:hover {
+  gap: 5px;
+  font-size: 0.86rem;
+  line-height: 1.2;
   color: var(--tinte-2);
+}
+.reiter a:not([aria-current='page']):hover {
+  color: var(--tinte);
 }
 .reiter a[aria-current='page']::before {
   display: none;
 }
-/* Der gewählte Reiter: eine helle Kapsel hinter dem Zeichen */
-.reiter a[aria-current='page']::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  top: 6px;
-  left: 50%;
-  width: 58px;
-  height: 32px;
-  margin-left: -29px;
-  border-radius: 16px;
+/* Das Zeichen sitzt in einer Kapsel. Beim gewählten Reiter ist sie hellgrün und das Zeichen gefüllt. */
+.reiter-zeichen {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 34px;
+  border-radius: 17px;
+  transition: background-color 0.15s;
+}
+.reiter-zeichen svg {
+  grid-area: 1 / 1;
+}
+.reiter a[aria-current='page'] .reiter-zeichen {
   background: var(--gruen-hell);
+}
+.reiter a:not([aria-current='page']):active .reiter-zeichen {
+  background: var(--hover);
+}
+.reiter a:not([aria-current='page']) svg:last-child,
+.reiter a[aria-current='page'] svg:first-child {
+  display: none;
 }
 
 /* ---------- Seitenleiste ab 1000 px ---------- */
@@ -2008,8 +2018,12 @@ body.ohne-reiter #inhalt {
   .reiter a[aria-current='page'] {
     background: var(--gruen-hell);
   }
-  .reiter a[aria-current='page']::after {
-    display: none;
+  .reiter-zeichen {
+    width: 28px;
+    height: 28px;
+  }
+  .reiter a:not([aria-current='page']):active .reiter-zeichen {
+    background: none;
   }
   /* Auf der Lied-Seite steht die Abspielleiste rechts neben den Noten, die Seitenleiste bleibt */
   body.ohne-reiter .reiter {
