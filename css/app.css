@@ -102,9 +102,10 @@ body {
   }
 }
 
-/* Doppeltippen vergrößert nichts (Daniel, 23.12.2026). Mit zwei Fingern geht es weiter. */
+/* Weder zwei Finger noch Doppeltippen vergrößern die App, nur Rollen geht (Daniel, 23.12.2026). Dazu gehören der
+   Viewport in index.html und „gesturestart“ in js/app.js (Safari). */
 * {
-  touch-action: manipulation;
+  touch-action: pan-x pan-y;
 }
 
 #inhalt {
@@ -738,7 +739,6 @@ body.tastatur :is(.reiter, .weiter-leiste) {
   background: var(--blatt);
   color: var(--tinte);
   font: 700 1.2rem var(--schrift);
-  touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
   cursor: pointer;
@@ -3159,7 +3159,6 @@ body.in-runde {
 }
 .lp-karte.antippbar {
   cursor: pointer;
-  touch-action: manipulation;
 }
 .lp-tipp {
   margin: -4px 0 12px;

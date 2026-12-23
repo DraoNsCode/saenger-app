@@ -296,8 +296,9 @@ async function pruefeGeraet(browser, basis, geraet) {
     // „PDF öffnen“ (Daniel, 23.12.2026) führt in einem neuen Fenster zu den Noten dieses Lieds
     const pdf = seite.locator('.lied-pdf');
     if (!(await pdf.isVisible()) || !(await pdf.getAttribute('href')).includes('.pdf') || (await pdf.getAttribute('target')) !== '_blank') melde('„PDF öffnen“ führt nicht zu den Noten');
-    const ohne = await seite.evaluate(() => [...document.querySelectorAll('button, a, .lied-blaetter')].filter((x) => getComputedStyle(x).touchAction === 'auto').length);
-    if (ohne) melde(`Doppeltippen kann die App vergrößern (${ohne} Elemente ohne touch-action)`);
+    // Weder zwei Finger noch Doppeltippen vergrößern die App (Daniel, 23.12.2026)
+    const ohne = await seite.evaluate(() => [...document.querySelectorAll('*')].filter((x) => /auto|manipulation|pinch-zoom/.test(getComputedStyle(x).touchAction)).length);
+    if (ohne) melde(`Die App lässt sich mit den Fingern vergrößern (${ohne} Elemente mit falschem touch-action)`);
     await start.click();
     await seite.waitForSelector('.lied-takt');
     await seite.waitForTimeout(700);

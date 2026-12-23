@@ -24,6 +24,8 @@ document.querySelectorAll('.reiter a').forEach((a) => a.prepend(icon(a.dataset.r
 setzeLautstaerke(zustand().einstellungen.lautstaerke);
 klangFreischalten();
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+// Zwei Finger vergrößern die App nicht (Daniel, 23.12.2026). Safari übergeht das Verbot im Viewport, deshalb zusätzlich hier
+document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 // Listen merken sich, wie weit man gerollt war (23.12.2026, Claudes Wahl): Aus einem Lied zurück steht man wieder beim Lied,
 // nicht am Anfang von 160 Zeilen. Gilt, bis die App neu geladen wird. Der Garten springt selbst zur eigenen Station.
