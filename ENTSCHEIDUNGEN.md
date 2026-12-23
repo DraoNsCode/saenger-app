@@ -743,7 +743,9 @@ Antwort auf Claudes Vorschlag, die neuen Themen neben dem heutigen Lernweg unter
 
 - **Auftrag (Daniel, 23.12.2026):** „Gib der App einen passenden Namen und ein passendes Symbol“.
 - **Name (Daniel, 23.12.2026):** „Nenne die App Sänger-App“. Sie hieß vorher „Choristen-App“.
-- **Claudes Wahl, Symbol:** Zwei rote Kirschen an einem grünen Blatt, zugleich zwei verbundene Noten: der Garten und das Singen in einem Bild. Hellgrüner Grund aus der Farbwelt der App. Es ersetzt die Notenlinien auf Dunkelblau.
+- **Claudes Wahl, Symbol (abgelöst durch den nächsten Eintrag):** Zwei rote Kirschen an einem grünen Blatt, zugleich zwei verbundene Noten: der Garten und das Singen in einem Bild. Hellgrüner Grund aus der Farbwelt der App. Es ersetzt die Notenlinien auf Dunkelblau.
+- **Symbol: offenes Chorliederbuch (Daniel, 23.12.2026):** „Die Kirsche passt nicht. […] Mein Vorschlag: Offenes Chorliederbuch, Farben der Gemeinde grün gold beige“. Nach sechs Vorschlägen und acht Varianten: „1, aber keine große Noten“. Nummer 1 war das offene Buch mit goldenem Einband auf grünem Grund, mit einer großen Note.
+  - Claudes Wahl dazu: kleine Noten oben auf beiden Seiten, darunter Textzeilen, wie eine Liedseite. Die Farbtöne sind geschätzt (Grün #24492F, Gold #D3A63F, Beige #F5ECD7).
 
 ## Zurückgeste (23.12.2026)
 

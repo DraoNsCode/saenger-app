@@ -1,18 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Symbol der Sänger-App (23.12.2026, Claudes Wahl): zwei Kirschen an einem Blatt, zugleich zwei verbundene Noten.
-       Nach jeder Änderung: node werkzeug/symbol.mjs -->
-  <rect id="grund" width="512" height="512" rx="112" fill="#CFE0B4"/>
-  <g id="kirschen" transform="translate(256 256) scale(1.07) translate(-248 -248)">
-    <g fill="none" stroke="#3A5226" stroke-width="24" stroke-linecap="round">
-      <path d="M212 352C217 284 208 220 194 158"/>
-      <path d="M396 318C400 250 390 184 370 122"/>
+  <!-- Symbol der Sänger-App: offenes Chorliederbuch mit kleinen Noten, in Grün, Gold und Beige, den Farben der Gemeinde
+       (Daniel, 23.12.2026). Nach jeder Änderung: node werkzeug/symbol.mjs -->
+  <defs>
+    <g id="note">
+      <path d="M17 -4V-60" stroke="#24492F" stroke-width="12" stroke-linecap="round"/>
+      <ellipse rx="25" ry="18" transform="rotate(-20)" fill="#24492F"/>
     </g>
-    <path d="M160 168C202 88 302 54 412 88C366 180 258 214 160 168Z" fill="#4A7A2E"/>
-    <path d="M196 155C252 148 314 130 368 105" fill="none" stroke="#CFE0B4" stroke-width="9" stroke-linecap="round"/>
-    <g fill="#B92F28">
-      <ellipse cx="156" cy="372" rx="76" ry="60" transform="rotate(-20 156 372)"/>
-      <ellipse cx="340" cy="338" rx="76" ry="60" transform="rotate(-20 340 338)"/>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#24492F"/>
+  <g transform="translate(256 256) scale(1.04) translate(-256 -266)">
+    <path d="M48 158Q48 142 64 142H448Q464 142 464 158V384Q464 400 448 400H286Q256 424 226 400H64Q48 400 48 384Z" fill="#D3A63F"/>
+    <path d="M256 156C214 116 134 108 74 122V368C134 354 214 360 256 392C298 360 378 354 438 368V122C378 108 298 116 256 156Z" fill="#F5ECD7"/>
+    <path d="M256 156V392" stroke="#E2D3B0" stroke-width="10"/>
+    <use href="#note" x="126" y="204"/>
+    <use href="#note" x="196" y="212"/>
+    <use href="#note" x="308" y="212"/>
+    <use href="#note" x="378" y="196"/>
+    <g fill="none" stroke="#3C6B45" stroke-width="14" stroke-linecap="round">
+      <path d="M106 254Q168 246 224 270M106 298Q168 290 224 314M106 342Q168 334 224 358"/>
+      <path d="M288 270Q344 246 406 254M288 314Q344 290 406 298M288 358Q344 334 406 342"/>
     </g>
-    <path d="M112 366C116 346 132 332 152 328M296 332C300 312 316 298 336 294" fill="none" stroke="#F3B5A4" stroke-width="13" stroke-linecap="round"/>
   </g>
 </svg>
