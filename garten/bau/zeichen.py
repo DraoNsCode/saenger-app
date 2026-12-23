@@ -1,4 +1,4 @@
-# Zeichen der Stationen (Daniel, 23.12.2026: Knopf, der offene „in der Mitte durchsichtig“). Aufruf: python garten/bau/zeichen.py
+# Zeichen der Stationen (Daniel, 23.12.2026: offen als Ring, „in der Mitte durchsichtig“). Aufruf: python garten/bau/zeichen.py
 # Schräg von oben wie der Garten: Deckel als Ellipse, darunter der Rand, Licht von links oben. Mit loch=(rx, ry) wird daraus ein Ring.
 # Breiter Ring mit hohem Rand sah aus wie ein Autoreifen, deshalb schmal und flach.
 Z='garten/bau/teile/zeichen/'
@@ -17,6 +17,7 @@ def knopf(name, rx, ry, h, deckel,rand,licht,loch=None,b=44,H=40):
     t+=f'<ellipse {k(cx,cy+.35,rx-.6,ry-.6)} fill="none" stroke="{licht}" stroke-width="1.1"/>'
     if loch: t+=f'<path d="M{cx-a} {cy}A{a} {c} 0 0 0 {cx+a} {cy}" fill="none" stroke="{licht}" stroke-width=".9" opacity=".8"/>'
     open(Z+name+'.svg','w',encoding='utf-8',newline='\n').write(t+'</svg>\n')
-knopf('geschafft',15,10.8,4,('#7fd07a','#419f48'),('#2f7d36','#1f5a27'),'rgba(255,255,255,.4)')
+# geschafft: nur ein Hauch Grün auf dem Weg, ohne Rand und Schatten (Daniel, 23.12.2026: „Keine grünen Symbole mehr, evtl. nur sehr transparent“)
+open(Z + 'geschafft.svg', 'w', encoding='utf-8', newline='\n').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 40"><ellipse cx="22" cy="20" rx="15" ry="10.8" fill="#2f8a35" fill-opacity=".2"/></svg>\n')
 knopf('offen',15,10.8,2.6,('#3a3a3a','#151515'),('#111','#000'),'rgba(255,255,255,.2)',(11.6,7.9))
 knopf('spaeter',8,5.8,1.5,('#4a453d','#2b2722'),('#26221d','#15120f'),'rgba(255,255,255,.18)',(5.7,3.8))

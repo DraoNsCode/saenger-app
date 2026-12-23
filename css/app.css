@@ -4134,7 +4134,7 @@ body.in-runde {
   height: 40px;
   background: center / contain no-repeat;
 }
-/* geschafft: grüner Knopf, liegt flach auf dem Weg */
+/* geschafft: nur ein Hauch Grün auf dem Weg (Daniel, 23.12.2026) */
 .garten-station.geschafft .garten-zeichen { background-image: url(../garten/bau/teile/zeichen/geschafft.svg); }
 /* offen: schwarzer Ring, durch die Mitte sieht man den Weg */
 .garten-station.offen .garten-zeichen,
@@ -4174,8 +4174,8 @@ body.in-runde {
 /* Gießkanne: hier gibt es etwas zu wiederholen */
 .garten-pflege {
   position: absolute;
-  right: -7px;
-  top: -7px;
+  left: 12.5px; /* genau auf der Station */
+  top: 12.5px;
   z-index: 2;
   display: grid;
   place-items: center;

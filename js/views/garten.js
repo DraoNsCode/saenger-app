@@ -31,11 +31,11 @@ const HILFE = {
   absaetze: [
     'Der Weg führt dich durch 14 Themen bis zur Kapelle. Die kleinen Zeichen auf dem Weg sind die Stationen, also die Übungen.',
     '**Schwarzer Ring:** Hier kannst du üben. Tippe darauf.',
-    '**Grüner Knopf:** Geschafft. Dafür wächst in deinem Garten etwas Neues.',
+    '**Blasser grüner Kreis:** Geschafft. Dafür wächst in deinem Garten etwas Neues.',
     '**Kleiner Ring:** Kommt später dran.',
-    'Zu fast jeder Station gibt es freiwillige Übungen. Du findest sie, wenn du auf einen grünen Knopf tippst. Auch dafür kommt jedes Mal etwas Kleines dazu.',
+    'Zu fast jeder Station gibt es freiwillige Übungen. Du findest sie, wenn du auf einen blassen grünen Kreis tippst. Auch dafür kommt jedes Mal etwas Kleines dazu.',
     'Im Nebel liegen die Themen, die noch kommen. Er zieht ab, wenn du die Themen davor geschafft hast.',
-    'Steht eine Gießkanne an einem grünen Knopf, kannst du dort etwas wiederholen, wenn du magst.',
+    'Steht eine Gießkanne auf dem Weg, kannst du dort etwas wiederholen, wenn du magst. Tippe darauf.',
   ],
 };
 

@@ -630,8 +630,11 @@ Antwort auf Claudes Vorschlag, die neuen Themen neben dem heutigen Lernweg unter
   - Umgesetzt am selben Tag: Alle 62 Stationen liegen in der Mitte des Weges, an Toren in der Mitte der Öffnung, am Teich in der Mitte des Trittsteins. Von Tor zu Tor sind die Abstände gleich, nur an Stämmen, Beeten auf dem Weg und am Brunnen weichen sie etwas ab.
   - Claudes erste Wahl für die Form war ein grüner Kreis mit weißem Spross. **Von Daniel abgelehnt** („Sieht ganz schlecht aus“).
 - **Form der Stationen: Knopf und Ring (Daniel, 23.12.2026):** Aus Spross, Kugel, Knopf und Nadel: „Den Knopf finde ich am besten, außer den weißen, der müsste lieber in der Mitte durchsichtig sein.“
-  - Umgesetzt am selben Tag: Geschafft ist ein grüner Knopf, der flach auf dem Weg liegt. Offen ist ein schwarzer Ring, durch den man den Weg sieht.
+  - Umgesetzt am selben Tag: Geschafft ist ein grüner Knopf, der flach auf dem Weg liegt (**abgelöst**, nächster Eintrag). Offen ist ein schwarzer Ring, durch den man den Weg sieht.
   - Claudes Wahl dazu (Annahme, keine Entscheidung): Was im offenen Bereich noch nicht dran ist, ist derselbe Ring in klein.
+- **Keine grünen Symbole mehr (Daniel, 23.12.2026):** Zum grünen Knopf: „Sieht schlecht aus. Keine grünen Symbole mehr, evtl. nur sehr transparent“.
+  - Umgesetzt am selben Tag: Eine geschaffte Station ist nur noch ein Hauch Grün auf dem Weg, zu einem Fünftel deckend, ohne Rand und Schatten. Der schwarze Ring bleibt.
+  - Claudes Wahl dazu (Annahme, keine Entscheidung): Ganz weg ist die Stelle nicht, weil man dort die freiwilligen Übungen öffnet. Die Gießkanne steht jetzt genau auf ihrer Station.
 - **Frühere Gärten aufräumen (Daniel, 23.12.2026):** Auf die Frage, ob die Bilder der früheren, abgelösten Gärten aus dem Projekt sollen: „Ja, aufräumen“. Umgesetzt am selben Tag, was wegfiel und wie man es zurückholt, steht in ARCHIV.md.
 - **Abzeichen neu entwickeln (Daniel, 23.12.2026):** „Entwickle die Abzeichen und alles was damit zusammenhängt, eigenständig neu. Aktuell sind es einfach 2 Schränke untereinander. Ich könnte mir ein zusammenhängendes Bild (z.B. Scheune) vorstellen, in dem die Abzeichen gesammelt werden“. Dazu zur Reihenfolge: „Bevor du die Scheune planst und malst, solltest du eine neue Sammlung an Abzeichen festlegen“.
   - Claudes Vorschlag für die Sammlung (keine Entscheidung): [ABZEICHEN.md](ABZEICHEN.md), 34 Abzeichen in sieben Gruppen. Bis er eingebaut ist, gilt in der App die Sammlung vom 07.12.2026.
