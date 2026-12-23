@@ -170,6 +170,25 @@ const TEILTOENE = {
   orgel: [1, 0.32, 0.16, 0.07],
 };
 
+// Alle Töne schwingen in demselben Raster: Jeder beginnt am Anfang einer vollen Schwingung, gezählt ab dem Start des Klangs
+// (höchstens eine Schwingung, also ein paar Millisekunden vor `start`, die Hüllkurve ist dort noch auf 0). Setzt eine zweite
+// Stimme auf demselben Ton ein, verstärken sich beide. Vorher löschten sie sich je nach Augenblick teilweise aus, der Ton
+// wurde bis zu 10 dB leiser (gemessen am 23.12.2026). Oszillatoren rechnen die Frequenz mit einfacher Genauigkeit.
+function rasterStart(start, f) {
+  const g = Math.fround(f);
+  return Math.max(0, Math.floor(start * g) / g);
+}
+
+// Orgelton als eine einzige Schwingung mit reinen Teiltönen: ein Oszillator statt vier, das entlastet das Handy
+let orgelWelle = null;
+function welleOrgel(c) {
+  if (orgelWelle?.c !== c) {
+    const sinus = new Float32Array([0, ...TEILTOENE.orgel]);
+    orgelWelle = { c, welle: c.createPeriodicWave(new Float32Array(sinus.length), sinus, { disableNormalization: true }) };
+  }
+  return orgelWelle.welle;
+}
+
 // Eigener Regler, z. B. je Stimme beim Anhören der Chorlieder. Töne mit { ziel } laufen darüber.
 export function kanal(wert = 1) {
   const c = audio();
@@ -187,28 +206,38 @@ export function ton(m, start, dauer, { art = 'klavier', staerke = 0.55, ziel = n
   huelle.connect(ziel || gruppe);
   const spitze = staerke * 0.3;
   const anschlag = art === 'orgel' ? 0.012 : 0.004;
+  huelle.gain.value = 0; // auch vor `start` still, die Schwingung läuft dort schon (rasterStart)
   huelle.gain.setValueAtTime(0, start);
   huelle.gain.linearRampToValueAtTime(spitze, start + anschlag);
   huelle.gain.setValueAtTime(spitze, Math.max(start + anschlag, start + dauer - 0.005));
   huelle.gain.setTargetAtTime(0, start + dauer, art === 'orgel' ? 0.02 : 0.07);
 
-  const abkling = Math.max(0.35, 1.5 - (m - 48) * 0.022);
-  TEILTOENE[art].forEach((a, i) => {
+  const los = rasterStart(start, f);
+  const schwinger = () => {
     const o = c.createOscillator();
-    o.type = 'sine';
-    o.frequency.value = f * (i + 1) * (1 + 0.0003 * i * i);
-    const g = c.createGain();
-    if (art === 'klavier') {
-      g.gain.setValueAtTime(a, start);
-      g.gain.setTargetAtTime(a * 0.08, start + 0.01, abkling / (1 + i * 0.8));
-    } else {
-      g.gain.value = a;
-    }
-    o.connect(g);
-    g.connect(huelle);
-    o.start(start);
+    o.start(los);
     o.stop(start + dauer + 0.4);
     merke(o);
+    return o;
+  };
+  if (art === 'orgel') {
+    const o = schwinger();
+    o.setPeriodicWave(welleOrgel(c));
+    o.frequency.value = f;
+    o.connect(huelle);
+    return;
+  }
+  // Klavier: Jeder Teilton klingt für sich ab. Die Teiltöne sind reine Vielfache, sonst reiben sie sich mit den anderen Stimmen
+  const abkling = Math.max(0.35, 1.5 - (m - 48) * 0.022);
+  TEILTOENE.klavier.forEach((a, i) => {
+    const o = schwinger();
+    o.type = 'sine';
+    o.frequency.value = f * (i + 1);
+    const g = c.createGain();
+    g.gain.setValueAtTime(a, start);
+    g.gain.setTargetAtTime(a * 0.08, start + 0.01, abkling / (1 + i * 0.8));
+    o.connect(g);
+    g.connect(huelle);
   });
 }
 

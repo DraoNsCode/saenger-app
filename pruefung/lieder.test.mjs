@@ -159,14 +159,27 @@ test('Buchfassung: ein durch den Zeilenwechsel geteilter Takt (3 + 1) wird ein T
   assert.deepEqual(kf.ablauf, [0, 1, 2, 3, 4]);
 });
 
-test('Buchfassung: Ausreißer um mehr als eine Oktave werden oktaviert, kurze zweite Stimme gehört zur ersten', () => {
+test('Buchfassung: weit entfernte Töne bleiben wie gedruckt, kurze zweite Stimme gehört zur ersten', () => {
   const s = Array.from({ length: 20 }, (_, i) => [i, 0, 4, 67, 0]);
-  s[5][3] = 83; // eine Oktave zu hoch gelesen (H5 statt H4)
+  s[5][3] = 83; // weit über der übrigen Lage
   const roh = { takte: Array.from({ length: 20 }, () => rohTakt(4)), linien: { S: s, 'S~': [[3, 0, 4, 64, 0]], Z0: [[1, 0, 4, 40, 0]] } };
   const kf = buchfassung(roh);
   assert.deepEqual(kf.linien.map((l) => [l.rolle, l.name]), [['S', 'Sopran']]);
-  assert.equal(kf.linien[0].noten.find((n) => n[0] === 5)[3], 71);
+  assert.equal(kf.linien[0].noten.find((n) => n[0] === 5)[3], 83);
   assert.equal(kf.linien[0].noten.filter((n) => n[0] === 3).length, 2);
+});
+
+test('Buchfassung: eine Mehrtaktpause zählt so viele Takte, wie im Buch steht', () => {
+  const kf = buchfassung({ takte: [rohTakt(4), rohTakt(4, { mehr: 3 }), rohTakt(4)], linien: { S: [[0, 0, 4, 67, 0], [2, 0, 4, 67, 0]] } });
+  assert.deepEqual(kf.takte.map((t) => t.n), ['1', '2', '5']);
+});
+
+test('Zeitplan: abgesetzt wird nur vor demselben Ton in derselben Linie', () => {
+  const linie = (noten) => ({ rolle: 'S', name: 'x', noten });
+  const kf = { takte: [{ n: '1', l: 4, z: 4, t: 4 }], ablauf: [0, 0], tempo: [], linien: [linie([[0, 0, 1, 60, 0], [0, 1, 1, 62, 0], [0, 2, 1, 62, 0], [0, 3, 1, 60, 0]]), linie([[0, 0, 4, 48, 0]])] };
+  const wieder = (l) => plane(kf).noten.filter((n) => n.linie === l).map((n) => !!n.wieder);
+  assert.deepEqual(wieder(0), [false, true, false, true, false, true, false, false]);
+  assert.deepEqual(wieder(1), [true, false]);
 });
 
 test('Buchfassung: Rollen aus den Zeilen (Solo, Klavier, geteilte Stimme)', () => {

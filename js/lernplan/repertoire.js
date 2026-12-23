@@ -17,7 +17,7 @@ export const REPERTOIRE = [
   { id: 'D 15', takt: '3/4', von: 0, takte: 4, auftakt: 1, dur: 0, tempo: 84 },
   { id: 'D 32', takt: '3/4', von: 0, takte: 4, auftakt: 1, dur: 8, tempo: 112 },
   { id: 'D 36', takt: '3/4', von: 0, takte: 4, auftakt: 0, dur: 3, tempo: 96 },
-  { id: 'D 90', takt: '3/4', von: 1, takte: 4, auftakt: 1, dur: 10, tempo: 120 },
+  { id: 'D 90', takt: '3/4', von: 0, takte: 4, auftakt: 1, dur: 10, tempo: 120 },
   { id: 'D 99', takt: '3/4', von: 0, takte: 4, auftakt: 0, dur: 8, tempo: 108 },
   { id: 'R 5', takt: '3/4', von: 0, takte: 4, auftakt: 1, dur: 8, tempo: 96 },
   { id: 'R 42', takt: '3/4', von: 1, takte: 4, auftakt: 1, dur: 10, tempo: 88 },
@@ -73,7 +73,7 @@ export function ausschnitt(e, daten) {
       const t = rund(beginn(ti) + pos);
       if (t < -e.auftakt - 0.01 || t >= ende - 0.01) continue;
       const letzte = noten.at(-1);
-      if (letzte && letzte[0] === t) continue; // geteilte Stimme: nur der obere Ton
+      if (letzte && t < letzte[0] + letzte[1] - 0.01) continue; // geteilte Stimme: nur der obere Ton
       if (gebunden && letzte?.[2] === m) letzte[1] = rund(letzte[1] + d);
       else noten.push([t, rund(d), m]);
       gebunden = !!bogen;
@@ -101,7 +101,10 @@ export function alsLied(e, { titel, stimmen }) {
   const setze = (von, bis, mehr) => {
     for (let t = von; t < bis - 0.01; ) {
       const ti = Math.floor(t / voll + 1e-6);
-      const stop = Math.min(bis, (ti + 1) * voll);
+      // In 6/8 und 6/4 auch in der Taktmitte teilen, wie im Notenblatt. Nur ein Ton über den ganzen Takt bleibt ganz
+      const mitte = (ti + 0.5) * voll;
+      const ganz = Math.min(bis, (ti + 1) * voll);
+      const stop = /^6\//.test(e.takt) && t < mitte - 0.01 && ganz > mitte + 0.01 && ganz - t < voll - 0.01 ? mitte : ganz;
       takte[ti + (e.auftakt ? 1 : 0)].push({ d: rund(stop - t), ...mehr, ...(mehr.pause || stop > bis - 0.01 ? {} : { bogen: true }) });
       t = stop;
     }

@@ -26,8 +26,9 @@ export function spieleLied(plan, { linien, mischung, tempoFaktor = 1, schleife =
       const m = mischung(n.linie);
       if (m.laut <= 0 || start < c.currentTime - 0.02) continue;
       const dauer = n.dauer / tempoFaktor;
-      // kurz absetzen, damit wiederholte Töne hörbar neu beginnen
-      const klingt = Math.max(0.06, dauer - Math.min(0.08, dauer * 0.12));
+      // Nur vor demselben Ton absetzen, damit er hörbar neu beginnt. Sonst gebunden, wie gesungen: Der Ton endet genau, wo
+      // der nächste beginnt. Bis 23.12.2026 riss der Klang nach jedem Ton kurz ab.
+      const klingt = n.wieder ? Math.max(0.06, dauer - Math.min(0.08, dauer * 0.12)) : Math.max(0.06, dauer - 0.01);
       ton(n.midi, start, klingt, { art: m.art, staerke: m.art === 'klavier' ? 0.5 : 0.42, ziel: regler[n.linie] });
     }
   };

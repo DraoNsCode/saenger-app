@@ -19,7 +19,7 @@ export function stellen(kf) {
 }
 
 // Zeitplan für den Ausschnitt von Stelle `von` bis Stelle `bis` (beide eingeschlossen, Positionen im Ablauf).
-// Ergebnis: { takte: [{ pos, takt, zeit, ende }], noten: [{ zeit, dauer, midi, linie }], ende }, Zeiten in Sekunden ab dem Ausschnitt.
+// Ergebnis: { takte: [{ pos, takt, zeit, ende }], noten: [{ zeit, dauer, midi, linie, wieder? }], ende }, Zeiten in Sekunden ab dem Ausschnitt.
 export function plane(kf, { von = 0, bis = null } = {}) {
   const letzte = kf.ablauf.length - 1;
   bis = bis == null ? letzte : Math.min(Math.max(bis, von), letzte);
@@ -81,6 +81,14 @@ export function plane(kf, { von = 0, bis = null } = {}) {
     zeit += sek(t.l);
   }
   noten.sort((a, b) => a.zeit - b.zeit || b.midi - a.midi);
+  // wieder: Dieselbe Linie singt gleich danach denselben Ton noch einmal (abspielen.js setzt davor kurz ab)
+  const zuletzt = new Map();
+  for (const n of noten) {
+    const schl = `${n.linie}|${n.midi}`;
+    const davor = zuletzt.get(schl);
+    if (davor && n.zeit - davor.zeit - davor.dauer < 0.05) davor.wieder = true;
+    zuletzt.set(schl, n);
+  }
   return { takte, noten, ende: takte.length ? takte[takte.length - 1].ende : 0 };
 }
 

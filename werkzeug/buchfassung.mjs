@@ -56,7 +56,10 @@ function teileZusammen(roh) {
     takte.splice(i + 1, 1);
   }
   let n = 0;
-  takte.forEach((t, i) => (t.n = i === 0 && t.l < voll(t) ? '0' : String(++n)));
+  takte.forEach((t, i) => {
+    t.n = i === 0 && t.l < voll(t) ? '0' : String(++n);
+    if (t.mehr) n += t.mehr - 1; // Mehrtaktpause: klingt einen Takt lang, zählt wie gedruckt
+  });
   return { ...roh, takte, linien };
 }
 
@@ -78,12 +81,8 @@ export function buchfassung(rohEingang, titel = '') {
   for (const [schluessel, noten] of Object.entries(roheLinien)) {
     if (!noten.length) continue;
     if (rolleVon(schluessel) === 'andere' && noten.length < 12) continue; // Bruchstücke ohne erkennbare Stimme
-    // Ausreißer um mehr als eine Oktave neben der Stimmlage (falsch gelesener Schlüssel oder Hilfslinie): oktavieren
-    const lage = [...noten].map((n) => n[3]).sort((a, b) => a - b)[Math.floor(noten.length / 2)];
-    for (const n of noten) {
-      while (n[3] - lage > 14) n[3] -= 12;
-      while (lage - n[3] > 14) n[3] += 12;
-    }
+    // Töne weit neben der Stimmlage bleiben, wie sie gelesen sind (23.12.2026): Im Buch nachgesehen, stehen sie alle so da
+    // (tiefe Bassnoten, Solo in wechselnder Lage). Früher wurden sie hier oktaviert und damit falsch.
     const rolle = rolleVon(schluessel);
     if (!gruppen.has(rolle)) gruppen.set(rolle, []);
     gruppen.get(rolle).push({ schluessel, noten });

@@ -35,6 +35,19 @@ test('Lieder: Takte voll, je Takt ein Akkord, nicht mehr Silben als Noten', () =
   }
 });
 
+test('Repertoire: geteilte Stimme mit Haltebogen, Teilung in der Mitte des 6/8-Takts', () => {
+  const e = { id: 'x', takt: '6/8', von: 0, takte: 2, auftakt: 0, dur: 0, tempo: 84 };
+  const takt = { n: '1', l: 3, z: 6, t: 8 };
+  const S = [[0, 0, 2, 67, 0], [0, 2, 1, 69, 0], [1, 0, 3, 67, 0]];
+  // Der Bass singt in Oktaven, nur der obere Ton zählt, auch wenn er in den nächsten Takt gehalten wird
+  const B = [[0, 0, 3, 41, 1], [0, 0, 3, 53, 1], [1, 0, 1, 41, 0], [1, 0, 1, 53, 0], [1, 1, 2, 48, 0]];
+  const daten = { takte: [takt, takt], linien: [{ rolle: 'S', noten: S }, { rolle: 'B', noten: B }] };
+  const stimmen = ausschnitt(e, daten);
+  assert.deepEqual(stimmen.B, [[0, 4, 53], [4, 2, 48]]);
+  const l = alsLied(e, { titel: 'x', stimmen });
+  assert.deepEqual(l.takte.map((t) => t.map((n) => [n.d, !!n.bogen])), [[[1.5, true], [0.5, false], [1, false]], [[3, false]]]);
+});
+
 const PROBE = schneide(probeKlang(), probeTitel());
 // Jede Prüfung einmal ohne Repertoire (noch nicht geladen) und einmal mit
 const beides = (fn) => {
