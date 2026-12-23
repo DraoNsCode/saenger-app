@@ -5,8 +5,8 @@
 import { h, icon, text, blatt, bestaetigen } from '../ui.js';
 import { audio } from '../klang.js';
 import { zustand, aendere, ergebnisErfassen, stationStand, stationSichtbar } from '../speicher.js';
-import { neueFunde } from '../abzeichen.js';
-import { fundBild } from '../views/abzeichen.js';
+import { neueAbzeichen } from '../abzeichen.js';
+import { abzeichenBild } from '../views/scheune.js';
 import { waehler, mischPlan } from '../auswahl.js';
 import { zeigeArt, mitHilfe, notenKarte, klavier } from './arten.js';
 import { spiele, halt } from './spielen.js';
@@ -116,15 +116,14 @@ function rueckblickEl(fehler, offen) {
   return el;
 }
 
-// Neue Fundstücke für die Gartenscheune (Baustein F): Bild, Name, wofür
-function fundeEl(neu) {
-  const mal = ['', '', ', jetzt zweimal im Regal', ', jetzt dreimal im Regal'];
+// Neue Abzeichen für die Scheune: Bild, Name, wofür
+function abzeichenEl(neu) {
   return h(
     'div',
     { class: 'neue-abzeichen' },
-    h('h3', {}, neu.length === 1 ? 'Neues Fundstück' : 'Neue Fundstücke'),
-    ...neu.map((n) => h('div', { class: 'abzeichen-neu' }, fundBild(n.fund, 1), h('div', {}, h('strong', {}, n.fund.name + mal[n.fund.anzahl]), h('span', {}, n.stufe.text)))),
-    h('p', { class: 'abzeichen-wo' }, `Du findest ${neu.length === 1 ? 'es' : 'sie'} unter „Ich“ bei den Fundstücken.`)
+    h('h3', {}, 'Neu in deiner Scheune'),
+    ...neu.map(({ abzeichen: a, stufe, nr }) => h('div', { class: 'abzeichen-neu' }, abzeichenBild(a, nr), h('div', {}, h('strong', {}, nr === 2 ? `${a.name}: reiche Ernte` : a.name), h('span', {}, stufe.text)))),
+    h('a', { class: 'text-knopf abzeichen-wo', href: '#/scheune' }, 'In der Scheune ansehen')
   );
 }
 
@@ -268,8 +267,10 @@ export function starteStation(wurzel, opt) {
   function ende() {
     allesWeg();
     const noetig = noetigeRichtige(anzahl);
+    neueAbzeichen(); // früher Erreichtes still eintragen, damit unten nur steht, was aus dieser Runde kommt
+    const danebenVorher = stationStand(station.id).daneben || 0;
     const { geschafft, neu } = ergebnisErfassen({ station: station.id, richtig, gesamt: anzahl });
-    const funde = neueFunde({ stunde: new Date().getHours(), themaId: station.themaId, geschafft, ausThemen });
+    const abzeichen = neueAbzeichen({ stunde: new Date().getHours(), station: station.id, geschafft, danebenVorher });
     const stand = stationStand(station.id);
     const hilfeAnbieten = !geschafft && !station.freiwillig && !stand.geschafft && stand.daneben >= HILFE_AB;
     const nochmal = (mit) => () => starteStation(wurzel, { ...opt, hilfe: mit });
@@ -306,7 +307,7 @@ export function starteStation(wurzel, opt) {
         h('h1', { class: 'ergebnis-zahl' }, selbst === anzahl ? `${anzahl} von ${anzahl}` : `${richtig} von ${anzahl}`),
         h('div', { class: 'ergebnis-punkte', 'aria-hidden': 'true' }, ...ergebnisse.map((ok) => h('span', { class: 'fp ' + (ok ? 'gut' : 'schlecht') }))),
         h('p', { class: 'ergebnis-satz' }, satz),
-        funde.length ? fundeEl(funde) : null,
+        abzeichen.length ? abzeichenEl(abzeichen) : null,
         h('div', { class: 'knopfspalte' }, ...knoepfe),
         fehler.length ? rueckblickEl(fehler, !geschafft) : null
       )

@@ -11,8 +11,8 @@ import { THEMEN, thema, pflichtStationen, freieZu, HILFE_AB } from '../lernplan/
 import { wissenBlatt, wissenKarten } from '../lernplan/runde.js';
 import { zustand, stationStand, stationSichtbar, naechsteStation, wegFortschritt, themaGeschafft } from '../speicher.js';
 import { themaFrei, themaFortschritt, themaStand, vorschlaege, GRUND } from '../gezielt.js';
-import { fundDesThemas } from '../abzeichen.js';
-import { fundBild, stufenListe } from './abzeichen.js';
+import { ernteVon } from '../abzeichen.js';
+import { abzeichenBild, stufenListe } from './scheune.js';
 import { balken, themaNummer, pflegeIn } from './weg.js';
 
 const wiederholenText = (n) => (n === 1 ? '1 Übung zum Wiederholen' : `${n} Übungen zum Wiederholen`);
@@ -60,8 +60,8 @@ function wegKarte(t) {
   );
 }
 
-// Eine Zeile der Liste: Nummer, Titel, Stand, dazu Pflege und Fundstück
-function zeile(t, { href, art, f, stand, pflege = 0, fund = null }) {
+// Eine Zeile der Liste: Nummer, Titel, Stand, dazu Pflege und Ernte aus der Scheune
+function zeile(t, { href, art, f, stand, pflege = 0, ernte = null }) {
   return h(
     'li',
     {},
@@ -70,7 +70,7 @@ function zeile(t, { href, art, f, stand, pflege = 0, fund = null }) {
       { class: 'themen-eintrag', href },
       themaNummer(t, art),
       h('span', { class: 'themen-text' }, h('strong', {}, t.titel), h('span', {}, stand), balken(f, stand), pflege ? h('span', { class: 'themen-pflege' }, icon('giesskanne', 18), wiederholenText(pflege)) : null),
-      fund?.anzahl ? h('span', { class: 'themen-metall' }, fundBild(fund)) : null,
+      ernte?.anzahl ? h('span', { class: 'themen-ernte' }, abzeichenBild(ernte)) : null,
       h('span', { class: 'themen-pfeil', 'aria-hidden': 'true' }, icon('weiter', 20))
     )
   );
@@ -81,7 +81,7 @@ const freiText = (f) => `${f.geschafft} von ${f.gesamt} Stationen geschafft, fre
 
 function freiZeile(t) {
   const f = themaFortschritt(t);
-  return zeile(t, { href: `#/thema/${t.id}`, art: themaGeschafft(t.id) ? 'geschafft' : 'zu', f, stand: freiText(f), pflege: themaStand(t).pflege.length, fund: fundDesThemas(t.id) });
+  return zeile(t, { href: `#/thema/${t.id}`, art: themaGeschafft(t.id) ? 'geschafft' : 'zu', f, stand: freiText(f), pflege: themaStand(t).pflege.length, ernte: ernteVon(t.id) });
 }
 
 // Die gesperrten Themen in einer Zeile, aufklappbar zu den Namen
@@ -160,7 +160,7 @@ export function zeigeThema(wurzel, id) {
   const k = { stimme: zustand().stimme };
   const f = themaFortschritt(t);
   const pflege = pflegeIn(t);
-  const fund = fundDesThemas(id);
+  const ernte = ernteVon(id);
   const karten = pflichtStationen(t).map((s, i) => {
     const st = stationStand(s.id);
     const erklaert = wissenKarten(s, k).length > 0;
@@ -204,9 +204,9 @@ export function zeigeThema(wurzel, id) {
       h('ol', { class: 'lp-gruppen' }, ...karten, h('li', { class: 'lp-gruppe' }, stationZeile(t.stationen.at(-1), icon('haken', 18)))),
       h(
         'div',
-        { class: 'thema-fund' },
-        fund.anzahl ? fundBild(fund) : h('span', { class: 'fund-leer', 'aria-hidden': 'true' }),
-        h('div', { class: 'fund-text' }, h('h3', {}, fund.anzahl ? fund.name : 'Fundstück dieses Themas'), stufenListe(fund))
+        { class: 'thema-ernte' },
+        abzeichenBild(ernte, undefined, !ernte.anzahl),
+        h('div', {}, h('h3', {}, `${ernte.anzahl ? 'In deiner' : 'Für deine'} Scheune: ${ernte.name}`), stufenListe(ernte))
       )
     )
   );

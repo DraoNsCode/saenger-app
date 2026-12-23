@@ -9,9 +9,9 @@ function leer() {
     stimme: null,
     tage: [], // Tage, an denen geübt wurde (JJJJ-MM-TT)
     fehlerfrei: 0,
-    abzeichen: {}, // Fundstücke in der Gartenscheune: „fund-<fundstück>-<stufe>“ -> Datum (js/abzeichen.js)
-    heute: null, // { tag, runden }: geschaffte Runden am heutigen Tag (Fundstück „Schubkarre“)
-    gesehen: {}, // was schon einmal aufgeleuchtet hat (neue Fundstücke)
+    abzeichen: {}, // Abzeichen in der Scheune: „scheune-<id>-<stufe>“ -> Datum (js/abzeichen.js), „fund-…“ aus der Zeit davor
+    heute: null, // { tag, runden }: geschaffte Runden am heutigen Tag
+    gesehen: {}, // was schon einmal aufgeleuchtet hat (neue Abzeichen)
     einstellungen: { lautstaerke: 0.8 }, // dazu allesOffen: zum Ausprobieren alle Stationen frei (js/views/einstellungen.js)
     // Übe-Teil: ablauf: wie oft jeder Ablauf gestartet wurde (für die Auswahl reihum), lieder: zuletzt geöffnete Lieder,
     // gemerkt: „Meine Lieder“, Kennung -> { an, am } (js/views/lieder.js), zuletzt: wo zuletzt geübt wurde (startAdresse)

@@ -1,50 +1,86 @@
-// Abzeichen als Fundstücke in der Gartenscheune (Baustein F).
-// Aussehen von Daniel gewählt (ENTSCHEIDUNGEN.md, „Abzeichen, Wahl“, 01.12.2026): jedes Abzeichen ein gemaltes Fundstück
-// auf einem Regal, auch für interessante Errungenschaften, nicht nur für Stufen. Welche Fundstücke es wofür gibt, ist
-// Claudes Wahl (ENTSCHEIDUNGEN.md, „Selbstständig weiter“, 07.12.2026). Bronze, Silber und Gold nach Leicht, Mittel und
-// Schwer sind damit abgelöst.
+// Abzeichen: die Sammlung in der Scheune (23.12.2026, ersetzt die Fundstücke in zwei Regalen).
+// Daniel: ein zusammenhängendes Bild, zuerst die Sammlung, und „Die Abzeichen sollen sich nur auf den Übeteil beziehen,
+// ansonsten gut“ (ENTSCHEIDUNGEN.md, „Abzeichen neu entwickeln“). Sammlung mit Begründung: ABZEICHEN.md.
 //
-// - Regal „Aus dem Garten“: je Thema ein Fundstück aus seinem Gartenbereich, in bis zu drei Stufen (das Fundstück steht
-//   dann zwei- oder dreimal da): Thema geschafft, alle freiwilligen Stationen des Themas, 30 geschaffte Runden im Thema.
-//   Am Ziel die Glocke der Kapelle.
-// - Regal „Besonderes“: Errungenschaften wie die erste Station, Runden ohne Fehler, Übungstage, Üben am Abend.
-//
-// Gespeichert wird jede erreichte Stufe in zustand().abzeichen als „fund-<fundstück>-<stufe>“ mit Datum. Was sich aus dem
-// Fortschritt berechnen lässt, zählt auch rückwirkend. Was nur im Moment gilt (Uhrzeit, Runde unter „Themen“, ein
-// angehörtes Lied), wird beim Ereignis eingetragen.
-import { THEMEN, wegStationen } from './lernplan/plan.js';
-import { zustand, aendere, heute, stationGeschafft, stationSichtbar, themaGeschafft, wegFortschritt } from './speicher.js';
+// Es zählt nur, was unter „Üben“ geschieht. 31 Abzeichen, die 14 der Ernte haben eine zweite Stufe.
+// Gespeichert wird jede erreichte Stufe in zustand().abzeichen als „scheune-<id>-<stufe>“ mit Datum. Was sich aus dem
+// Fortschritt berechnen lässt, zählt auch rückwirkend. Was nur im Moment gilt (Uhrzeit, reiche Ernte, Esel), trägt die App
+// am Ende der Runde ein.
+import { THEMEN, TEILE, station } from './lernplan/plan.js';
+import { zustand, aendere, heute, stationStand, stationOffen, themaGeschafft, naechsteStation, wegFortschritt } from './speicher.js';
 
-export const BILDER = 'garten/fundstuecke/';
-export const RUNDEN_IM_THEMA = 30;
+export const REICH_NACH = 28; // Tage zwischen „Geerntet“ und „Reiche Ernte“
+const PAUSE = 14;
+const WOCHEN = 4;
 
-// Je Thema ein Fundstück aus seinem Gartenbereich (GARTEN-PLAN.md)
-const AUS_DEM_GARTEN = {
-  'hoch-tief': { bild: 'kirschkorb', name: 'Kirschen', satz: 'Ein Korb Kirschen aus der Obstwiese.' },
-  schlag: { bild: 'blumentopf', name: 'Blumentopf', satz: 'Eine Geranie im Tontopf aus dem Klosterhof.' },
-  takt: { bild: 'kuerbis', name: 'Kürbis', satz: 'Ein Kürbis aus dem Gemüsegarten.' },
-  chorblatt: { bild: 'kraeuterbund', name: 'Kräuterbund', satz: 'Ein Bund Salbei und Thymian aus dem Kräutergarten.' },
-  notennamen: { bild: 'aehren', name: 'Ähren', satz: 'Ein Strauß Ähren und Mohn vom Kornfeld.' },
-  achtel: { bild: 'honig', name: 'Honig', satz: 'Ein Glas Honig aus dem Lavendelfeld.' },
-  ziffern: { bild: 'sonnenblume', name: 'Sonnenblume', satz: 'Eine Sonnenblume von den Terrassen.' },
-  'punkt-bogen': { bild: 'rosen', name: 'Rosen', satz: 'Ein Strauß Rosen aus dem Rosengarten.' },
-  'kreuz-be': { bild: 'sonnenuhr', name: 'Sonnenuhr', satz: 'Die kleine Sonnenuhr aus der Mitte des Heckenlabyrinths.' },
-  spruenge: { bild: 'seerose', name: 'Seerose', satz: 'Eine Seerose aus dem Teich.' },
-  schnell: { bild: 'enzian', name: 'Enzian', satz: 'Ein blauer Enzian aus dem Steingarten am Bach.' },
-  dreiklang: { bild: 'lilie', name: 'Lilie', satz: 'Eine weiße Lilie aus dem Kreuzgang.' },
-  'stimme-chor': { bild: 'traubensaft', name: 'Traubensaft', satz: 'Eine Flasche Traubensaft aus dem Weinberg.' },
-  'neues-lied': { bild: 'farn', name: 'Farn', satz: 'Ein Farnwedel aus dem Abendgarten.' },
+// Je Thema etwas aus seinem Gartenbereich: [Name, was zuerst da ist, was nach der reichen Ernte da ist]
+const ERNTE = {
+  'hoch-tief': ['Kirschen', 'Ein Körbchen Kirschen aus der Obstwiese.', 'Ein großer Korb Kirschen und Marmelade aus der Obstwiese.'],
+  schlag: ['Geranie', 'Eine kleine Geranie aus dem Klosterhof.', 'Eine große, blühende Geranie aus dem Klosterhof.'],
+  takt: ['Kürbis', 'Ein Kürbis aus dem Gemüsegarten.', 'Ein ganzer Stapel Kürbisse aus dem Gemüsegarten.'],
+  chorblatt: ['Kräuter', 'Ein Bund Kräuter aus dem Kräutergarten.', 'Viele Bünde aus dem Kräutergarten, zum Trocknen aufgehängt.'],
+  notennamen: ['Ähren', 'Ein paar Ähren vom Kornfeld.', 'Eine große Garbe mit Mohn vom Kornfeld.'],
+  achtel: ['Honig', 'Ein Glas Honig aus dem Lavendelgarten.', 'Mehrere Gläser Honig und eine Wabe aus dem Lavendelgarten.'],
+  ziffern: ['Sonnenblume', 'Eine Sonnenblume von den Terrassen.', 'Eine Milchkanne voller Sonnenblumen von den Terrassen.'],
+  'punkt-bogen': ['Rose', 'Eine Rose aus dem Rosengarten.', 'Ein großer Strauß Rosen aus dem Rosengarten.'],
+  'kreuz-be': ['Sonnenuhr', 'Eine Sonnenuhr aus dem Heckengarten.', 'Die Sonnenuhr aus dem Heckengarten, jetzt mit Blütenkranz.'],
+  spruenge: ['Seerose', 'Eine Seerose aus dem Teich.', 'Eine Schale voller Seerosen aus dem Teich.'],
+  schnell: ['Enzian', 'Ein kleiner Enzian aus dem Steingarten.', 'Eine Schale voller Enzian aus dem Steingarten.'],
+  dreiklang: ['Lilie', 'Eine Lilie aus dem Kreuzgang.', 'Eine Vase voller Lilien aus dem Kreuzgang.'],
+  'stimme-chor': ['Traubensaft', 'Eine Flasche Traubensaft aus dem Weinberg.', 'Flaschen, ein Krug und Trauben aus dem Weinberg.'],
+  'neues-lied': ['Farn', 'Ein kleiner Farn aus dem Abendgarten.', 'Ein großer, üppiger Farn aus dem Abendgarten.'],
 };
 
-// Tage als fortlaufende Zahlen (JJJJ-MM-TT), damit sich Abstände rechnen lassen
+const URKUNDEN = {
+  A: 'Du kannst deine Stimme mitlesen, ihre Noten benennen und im Schlag bleiben.',
+  B: 'Du hast die Tonleiter, Sprünge und die häufigsten Rhythmen im Ohr.',
+  C: 'Du findest deinen Ton, hältst deine Stimme und bereitest ein neues Lied selbst vor.',
+};
+
+const INSTRUMENTE = [
+  ['floete', 'Flöte', 'Für sicheres Notenlesen.', ['naechster-name', 'notenname', 'ab-dem']],
+  ['trommel', 'Trommel', 'Für sicheren Rhythmus.', ['rhythmus-klopfen', 'achtel-klopfen', 'punktiert-klopfen']],
+  ['geige', 'Geige', 'Für ein gutes Gehör.', ['rhythmus-hoeren', 'ziffern-hoeren', 'sprung-hoeren']],
+  ['akkordeon', 'Akkordeon', 'Für deine eigene Stimme im Chor.', ['einsatzton', 'ton-behalten', 'stimme-hoeren']],
+];
+
+const FEST = [
+  ['laterne', 'Laterne', 10],
+  ['wimpelkette', 'Wimpelkette', 25],
+  ['erntekrone', 'Erntekrone', 50],
+];
+
+export const GRUPPEN = [
+  { id: 'ernte', titel: 'Ernte', text: 'Für jedes geschaffte Thema gibt es etwas aus seinem Gartenbereich. Schaffst du „Alles gemischt“ in diesem Thema noch einmal, frühestens vier Wochen nach der Ernte, wird daraus eine reiche Ernte.' },
+  { id: 'urkunden', titel: 'Urkunden', text: 'Der Weg hat drei Teile. Für jeden geschafften Teil hängt eine Urkunde an der Wand.' },
+  { id: 'instrumente', titel: 'Instrumente', text: 'Zu jedem Instrument gehören drei Übungen. Schaffst du jede davon irgendwann einmal ganz ohne Fehler, gehört es dir.' },
+  { id: 'gaeste', titel: 'Tiere', text: 'Sie kommen von selbst. Wann, das verrät nur ein Hinweis.' },
+  { id: 'fest', titel: 'Festschmuck', text: 'Für 10, 25 und 50 Tage, an denen du geübt hast. Die Tage müssen nicht aufeinander folgen. Die Glocke kommt ganz zum Schluss: für alle 14 reichen Ernten.' },
+];
+
+// Die bisherigen Fundstücke, die etwas Gleiches belohnt haben: Ihr Datum gilt weiter.
+const FRUEHER = { amsel: 'fund-amsel-1', eule: 'fund-laterne-1', hahn: 'fund-tautropfen-1', schwalben: 'fund-herbstzeitlose-1' };
+for (const t of THEMEN) FRUEHER[t.id] = `fund-thema-${t.id}-1`;
+
+// Tage als fortlaufende Zahlen (JJJJ-MM-TT), damit sich Abstände rechnen lassen. Tag 0 war ein Donnerstag.
 function tagNummer(iso) {
   const [j, m, t] = iso.split('-').map(Number);
   return Math.round(Date.UTC(j, m - 1, t) / 86400000);
 }
+const tagText = (nummer) => new Date(nummer * 86400000).toISOString().slice(0, 10);
+const sortiert = (zahlen) => [...new Set(zahlen)].sort((a, b) => a - b);
 
-// Längste Reihe aufeinanderfolgender Übungstage
-export function laengsteReihe(tage) {
-  const n = [...new Set(tage.map(tagNummer))].sort((a, b) => a - b);
+// Längste Pause zwischen zwei Übungstagen, in Tagen ohne Üben
+export function laengstePause(tage) {
+  const n = sortiert(tage.map(tagNummer));
+  let pause = 0;
+  for (let i = 1; i < n.length; i++) pause = Math.max(pause, n[i] - n[i - 1] - 1);
+  return pause;
+}
+
+// Meiste Wochen nacheinander (Montag bis Sonntag) mit mindestens einem Übungstag
+export function wochenNacheinander(tage) {
+  const n = sortiert(tage.map((t) => Math.floor((tagNummer(t) + 3) / 7)));
   let beste = n.length ? 1 : 0;
   let lauf = 1;
   for (let i = 1; i < n.length; i++) {
@@ -54,116 +90,95 @@ export function laengsteReihe(tage) {
   return beste;
 }
 
-// Längste Pause zwischen zwei Übungstagen, in Tagen ohne Üben
-export function laengstePause(tage) {
-  const n = [...new Set(tage.map(tagNummer))].sort((a, b) => a - b);
-  let pause = 0;
-  for (let i = 1; i < n.length; i++) pause = Math.max(pause, n[i] - n[i - 1] - 1);
-  return pause;
-}
+const ohneFehler = (id) => {
+  const s = stationStand(id);
+  return s.gesamt > 0 && s.beste >= s.gesamt;
+};
 
-// Stufe mit Fortschritt (ist von soll) oder als reines Ja/Nein (ist und soll null)
-const stufe = (text, ist, soll, ok = ist >= soll) => ({ text, ist, soll, ok });
-const jaNein = (text, ok) => ({ text, ist: null, soll: null, ok: !!ok });
+const gespeichert = (z, id, nr) => z.abzeichen[`scheune-${id}-${nr}`] || (nr === 1 && z.abzeichen[FRUEHER[id]]) || null;
 
-const PAUSE = 14;
-const RUNDEN_AM_TAG = 10;
+// Alle Abzeichen mit ihrem Stand, in der Reihenfolge der Gruppen.
+// e ist das Ereignis am Ende einer Runde (oder leer): { stunde, station, geschafft, danebenVorher }
+// Je Stufe: text (wofür; solange offen, als Aufgabe aus tu), ok (gerade erfüllt), datum, erreicht, dazu wo sinnvoll ist und soll.
+export function alleAbzeichen(e = {}) {
+  const z = zustand();
+  const jetzt = tagNummer(heute());
+  const liste = [];
+  const dazu = (gruppe, id, name, stufen, mehr = {}) => {
+    stufen.forEach((s, i) => {
+      s.id = `scheune-${id}-${i + 1}`;
+      s.datum = gespeichert(z, id, i + 1);
+      s.erreicht = !!s.datum || !!s.ok;
+      if (!s.erreicht && s.tu) s.text = s.tu;
+    });
+    liste.push({ id, gruppe, name, stufen, anzahl: stufen.filter((s) => s.erreicht).length, ...mehr });
+  };
 
-// Das Regal „Besonderes“. e ist das Ereignis am Ende einer Runde (oder leer): { stunde, themaId, geschafft, ausThemen }
-function besonderes(z, e) {
-  const st = Object.values(z.plan.stationen);
-  const heuteRunden = z.heute && z.heute.tag === heute() ? z.heute.runden : 0;
-  const ausThemen = !!(e.geschafft && e.ausThemen && themaGeschafft(e.themaId));
-  return [
-    { id: 'amsel', name: 'Amsel', stufen: [jaNein('Für deine erste geschaffte Station.', st.some((s) => s.geschafft))] },
-    {
-      id: 'kristall',
-      name: 'Bergkristall',
-      stufen: [1, 10, 50].map((n) => stufe(n === 1 ? 'Für deine erste Runde ganz ohne Fehler.' : `Für ${n} Runden ganz ohne Fehler.`, Math.min(z.fehlerfrei, n), n)),
-    },
-    {
-      id: 'giesskanne',
-      name: 'Gießkanne',
-      stufen: [7, 30, 100].map((n) => stufe(`Für ${n} Tage mit mindestens einer Runde. Die Tage müssen nicht aufeinander folgen.`, Math.min(z.tage.length, n), n)),
-    },
-    { id: 'spaten', name: 'Spaten', stufen: [stufe('Für sieben Tage hintereinander mit mindestens einer Runde an jedem Tag.', Math.min(laengsteReihe(z.tage), 7), 7)] },
-    { id: 'laterne', name: 'Laterne', stufen: [jaNein('Für eine Runde am Abend, nach 20 Uhr.', e.stunde >= 20 || e.stunde < 4)] },
-    { id: 'tautropfen', name: 'Tautropfen', stufen: [jaNein('Für eine Runde am frühen Morgen, vor 8 Uhr.', e.stunde >= 4 && e.stunde < 8)] },
-    { id: 'schubkarre', name: 'Schubkarre voller Blumen', stufen: [stufe(`Für ${RUNDEN_AM_TAG} geschaffte Runden an einem Tag.`, Math.min(heuteRunden, RUNDEN_AM_TAG), RUNDEN_AM_TAG)] },
-    { id: 'gartenschere', name: 'Gartenschere', stufen: [jaNein('Für eine geschaffte Runde unter „Themen“ in einem Thema, das du auf dem Weg schon geschafft hast.', ausThemen)] },
-    {
-      id: 'schluessel',
-      name: 'Schlüssel',
-      stufen: [jaNein('Für „Alles gemischt“ am Ende eines Themas, geschafft beim ersten Versuch.', wegStationen().some((s) => s.mischung && z.plan.stationen[s.id]?.geschafft && z.plan.stationen[s.id].versuche === 1))],
-    },
-    { id: 'teekanne', name: 'Teekanne', stufen: [stufe('Für fünfmal „Einsingen zu Hause“ unter „Singen“. Es zählt jedes Mal, das du beginnst.', Math.min(z.ueben?.ablauf?.einsingen || 0, 5), 5)] },
-    { id: 'herbstzeitlose', name: 'Herbstzeitlose', stufen: [jaNein('Für dein Wiederkommen nach einer Pause von zwei Wochen oder mehr.', laengstePause(z.tage) >= PAUSE)] },
-    { id: 'gesangbuch', name: 'Gesangbuch', stufen: [jaNein('Für dein erstes Chorlied, das du unter „Lieder“ bis zum Ende angehört hast.', e.lied)] },
-  ];
-}
-
-// Das Regal „Aus dem Garten“
-function ausDemGarten(z) {
-  const liste = THEMEN.map((t, i) => {
+  THEMEN.forEach((t, i) => {
+    const [name, eins, zwei] = ERNTE[t.id];
     const weg = wegFortschritt(t);
-    // Spätblüher zählen erst, wenn man sie sieht
-    const freiwillige = t.stationen.filter((s) => s.freiwillig && stationSichtbar(s.id));
-    return {
-      ...AUS_DEM_GARTEN[t.id],
-      id: `thema-${t.id}`,
-      themaId: t.id,
-      stufen: [
-        stufe(`Für das geschaffte Thema ${i + 1}: ${t.titel}.`, weg.geschafft, weg.gesamt),
-        stufe('Für alle freiwilligen Stationen dieses Themas.', freiwillige.filter((s) => stationGeschafft(s.id)).length, freiwillige.length),
-        stufe(`Für ${RUNDEN_IM_THEMA} geschaffte Runden in diesem Thema, auf dem Weg und unter „Themen“ zusammen.`, Math.min(z.plan.runden[t.id] || 0, RUNDEN_IM_THEMA), RUNDEN_IM_THEMA),
-      ],
-    };
+    const gemischt = `${t.id}-gemischt`;
+    const seit = gespeichert(z, t.id, 1);
+    const ab = seit ? tagNummer(seit) + REICH_NACH : null;
+    const reif = ab != null && jetzt >= ab;
+    dazu('ernte', t.id, name, [
+      { titel: 'Geerntet', bild: eins, text: `Thema ${i + 1} geschafft: ${t.titel}.`, tu: `Schaffe Thema ${i + 1}: ${t.titel}.`, ok: themaGeschafft(t.id), ist: weg.geschafft, soll: weg.gesamt, einheit: 'Stationen' },
+      { titel: 'Reiche Ernte', bild: zwei, text: `„Alles gemischt“ in Thema ${i + 1} später noch einmal geschafft.`, tu: `Schaffe „Alles gemischt“ in Thema ${i + 1} noch einmal, frühestens vier Wochen nach der Ernte.`, ok: reif && e.geschafft && e.station === gemischt, ab: ab == null ? null : tagText(ab), reif, uebung: gemischt },
+    ], { themaId: t.id });
   });
-  liste.push({ id: 'ziel', bild: 'glocke', name: 'Glocke', satz: 'Die Glocke der Kapelle. Sie läutet, wenn jemand ankommt.', stufen: [jaNein('Für den ganzen Weg bis zur Kapelle: alle Themen geschafft.', THEMEN.every((t) => themaGeschafft(t.id)))] });
+
+  for (const teil of TEILE) {
+    const themen = THEMEN.filter((t) => t.teil === teil.id);
+    const nummern = themen.map((t) => THEMEN.indexOf(t) + 1);
+    const ist = themen.filter((t) => themaGeschafft(t.id)).length;
+    dazu('urkunden', `teil-${teil.id.toLowerCase()}`, `Urkunde „${teil.titel}“`, [
+      { bild: URKUNDEN[teil.id], text: `Themen ${nummern[0]} bis ${nummern.at(-1)} geschafft.`, tu: `Schaffe die Themen ${nummern[0]} bis ${nummern.at(-1)}.`, ok: ist === themen.length, ist, soll: themen.length, einheit: 'Themen' },
+    ]);
+  }
+
+  for (const [id, name, bild, ids] of INSTRUMENTE) {
+    const uebungen = ids.map((u) => ({ station: station(u), ok: ohneFehler(u) }));
+    const ist = uebungen.filter((u) => u.ok).length;
+    dazu('instrumente', id, name, [{ bild, text: 'Diese drei Übungen je einmal ganz ohne Fehler geschafft.', tu: 'Schaffe diese drei Übungen je einmal ganz ohne Fehler. Das muss nicht am selben Tag sein.', ok: ist === ids.length, ist, soll: ids.length, einheit: 'Übungen', uebungen }]);
+  }
+
+  const gast = (id, name, hinweis, text, ok) => dazu('gaeste', id, name, [{ text, ok }], { hinweis });
+  gast('amsel', 'Amsel', 'Singt, sobald du angefangen hast.', 'Deine erste Station geschafft.', Object.values(z.plan.stationen).some((s) => s.geschafft));
+  gast('eule', 'Eule', 'Kommt erst, wenn es dunkel ist.', 'Eine Runde am Abend geübt, nach 20 Uhr.', e.stunde >= 20 || e.stunde < 4);
+  gast('hahn', 'Hahn', 'Ist früh auf den Beinen.', 'Eine Runde am Morgen geübt, vor 8 Uhr.', e.stunde >= 4 && e.stunde < 8);
+  gast('katze', 'Katze', 'Kommt, wenn du öfter vorbeischaust.', 'Vier Wochen hintereinander jede Woche geübt.', wochenNacheinander(z.tage) >= WOCHEN);
+  gast('esel', 'Esel', 'Gibt nicht so schnell auf.', 'Eine Station geschafft, die vorher mindestens zweimal nicht geklappt hat.', e.geschafft && e.danebenVorher >= 2);
+  gast('schwalben', 'Schwalben', 'Kommen immer wieder zurück.', 'Nach einer Pause von zwei Wochen oder mehr wieder geübt.', laengstePause(z.tage) >= PAUSE);
+
+  for (const [id, name, soll] of FEST) dazu('fest', id, name, [{ text: `An ${soll} Tagen geübt.`, tu: `Übe an ${soll} Tagen.`, ok: z.tage.length >= soll, ist: Math.min(z.tage.length, soll), soll, einheit: 'Tagen' }]);
+  const reiche = liste.filter((a) => a.gruppe === 'ernte' && a.stufen[1].erreicht).length;
+  dazu('fest', 'glocke', 'Glocke', [{ bild: 'Sie läutet zum Erntefest.', text: 'Alle 14 reichen Ernten geschafft.', tu: 'Schaffe alle 14 reichen Ernten.', ok: reiche === THEMEN.length, ist: reiche, soll: THEMEN.length, einheit: 'reichen Ernten' }]);
   return liste;
 }
 
-// Alle Fundstücke mit ihrem Stand. Je Stufe: erreicht (gespeichert oder gerade erfüllt) und das Datum.
-export function alleFunde(ereignis = {}) {
+// Neu erreichte Stufen eintragen und zurückgeben: [{ abzeichen, stufe, nr }]
+export function neueAbzeichen(ereignis = {}) {
   const z = zustand();
-  const regale = [
-    { id: 'garten', titel: 'Aus dem Garten', text: 'Für jedes Thema ein Fundstück. Du kannst jedes bis zu dreimal bekommen, dann steht es dreimal im Regal: einmal für das geschaffte Thema, einmal für alle seine freiwilligen Stationen und einmal für 30 geschaffte Runden darin.', funde: ausDemGarten(z) },
-    { id: 'besonderes', titel: 'Besonderes', text: 'Für kleine Erfolge unterwegs.', funde: besonderes(z, ereignis) },
-  ];
-  for (const r of regale) {
-    for (const f of r.funde) {
-      f.regal = r.id;
-      if (!f.bild) f.bild = f.id;
-      f.stufen.forEach((s, i) => {
-        s.id = `fund-${f.id}-${i + 1}`;
-        s.datum = z.abzeichen[s.id] || null;
-        s.erreicht = !!s.datum || s.ok;
-      });
-      f.anzahl = f.stufen.filter((s) => s.erreicht).length;
-    }
-  }
-  return regale;
+  const neu = alleAbzeichen(ereignis).flatMap((a) => a.stufen.flatMap((stufe, i) => (stufe.erreicht && !z.abzeichen[stufe.id] ? [{ abzeichen: a, stufe, nr: i + 1 }] : [])));
+  if (!neu.length) return neu;
+  const datum = heute();
+  aendere((s) => neu.forEach(({ stufe }) => (s.abzeichen[stufe.id] = stufe.datum || datum)));
+  return neu.filter(({ stufe }) => !stufe.datum); // was es schon als Fundstück gab, ist nicht neu
 }
 
-// Neu erreichte Stufen eintragen und zurückgeben: [{ fund, stufe, nr }]
-export function neueFunde(ereignis = {}) {
-  const neu = [];
-  for (const r of alleFunde(ereignis)) {
-    for (const f of r.funde) f.stufen.forEach((s, i) => s.erreicht && !s.datum && neu.push({ fund: f, stufe: s, nr: i + 1 }));
-  }
-  if (neu.length) {
-    const datum = heute();
-    aendere((z) => neu.forEach((n) => (z.abzeichen[n.stufe.id] = datum)));
-  }
-  return neu;
-}
+// Das Abzeichen eines Themas (für „Themen“)
+export const ernteVon = (themaId) => alleAbzeichen().find((a) => a.themaId === themaId) || null;
 
-// Ereignis außerhalb einer Runde: ein Chorlied wurde angehört (js/views/lieder.js)
-export function liedAngehoert() {
-  return neueFunde({ lied: true });
-}
-
-// Das Fundstück eines Themas (für „Themen“)
-export function fundDesThemas(themaId) {
-  return alleFunde()[0].funde.find((f) => f.themaId === themaId) || null;
+// Bald so weit: höchstens drei Ziele. Zuerst eine reife zweite Ernte, dann das Thema, an dem man gerade ist, dann, was am
+// weitesten ist. Die Tiere bleiben Überraschungen.
+export function naechsteZiele(liste = alleAbzeichen()) {
+  const reif = liste.filter((a) => a.stufen[1]?.reif && !a.stufen[1].erreicht).map((abzeichen) => ({ abzeichen, stufe: abzeichen.stufen[1] }));
+  const hier = naechsteStation()?.themaId;
+  const thema = liste.filter((a) => hier && a.themaId === hier && !a.stufen[0].erreicht).map((abzeichen) => ({ abzeichen, stufe: abzeichen.stufen[0] }));
+  const fest = liste.filter((a) => a.gruppe === 'fest' && a.id !== 'glocke' && !a.anzahl).slice(0, 1);
+  const mehr = [...fest, ...liste.filter((a) => (a.gruppe === 'instrumente' && a.stufen[0].uebungen.some((u) => !u.ok && stationOffen(u.station.id))) || a.gruppe === 'urkunden' || a.id === 'glocke')]
+    .filter((a) => !a.anzahl && a.stufen[0].ist > 0 && (a.id !== 'glocke' || a.stufen[0].ist >= THEMEN.length / 2)) // die Glocke erst ab der Hälfte
+    .map((abzeichen) => ({ abzeichen, stufe: abzeichen.stufen[0] }))
+    .sort((a, b) => b.stufe.ist / b.stufe.soll - a.stufe.ist / a.stufe.soll);
+  return [...reif.slice(0, 1), ...thema, ...mehr].slice(0, 3);
 }

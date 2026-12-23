@@ -870,15 +870,14 @@ a {
   font-size: 0.9rem;
   color: var(--tinte-2);
 }
-.abzeichen-neu > .fund-bild {
-  flex: none;
-  width: 56px;
-  height: 56px;
+.abzeichen-neu > .abz-bild {
+  width: 60px;
+  height: 60px;
 }
 .abzeichen-wo {
-  margin: 8px 0 0;
-  font-size: 0.88rem;
-  color: var(--tinte-3);
+  display: inline-block;
+  min-height: 44px;
+  padding: 12px 0;
 }
 
 /* Themen */
@@ -998,7 +997,7 @@ a {
   font-size: 0.92rem;
   color: var(--tinte-2);
 }
-.themen-metall {
+.themen-ernte {
   flex: none;
   display: grid;
   width: 44px;
@@ -1017,161 +1016,216 @@ a {
   color: var(--tinte-3);
 }
 
-/* Abzeichen: die Gartenscheune (Baustein F). Regal und Fundstücke sind Bilder aus garten/fundstuecke/. */
-.scheune-regal h2 {
-  margin: 24px 0 2px;
-  font-family: var(--titel);
-  font-weight: 600;
-  font-size: 1.5rem;
-}
-
-.regal {
+/* ---------- Abzeichen: die Scheune (23.12.2026, js/views/scheune.js) ---------- */
+/* Wie der Garten ein Bild von Rand zu Rand, höchstens 520 Punkte breit. Die Dinge liegen als Ebenen darüber. */
+.scheune {
   position: relative;
-  width: 100%;
-  max-width: 440px;
-  margin: 0 auto;
-  aspect-ratio: 832 / 1248;
-  background-size: 100% 100%;
-  background-color: var(--papier);
-  background-blend-mode: multiply;
+  isolation: isolate;
+  margin: 0 -18px;
+  overflow: hidden;
+  background: #4b4560;
 }
-.fund-platz {
+.scheune img {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.scheune-raum {
   position: absolute;
-  width: 20%;
-  height: 13%;
-  min-height: 0;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 0;
-  border: 0;
-  border-radius: 8px;
-  background: none;
-  cursor: pointer;
-}
-.fund-platz.leer::after {
-  content: '';
-  width: 56%;
-  aspect-ratio: 1;
-  margin-bottom: 8%;
-  border: 2px dashed rgba(255, 240, 210, 0.6);
-  border-radius: 50%;
-}
-.fund-platz.gewaehlt {
-  box-shadow: 0 0 0 3px #f1c45a;
-}
-.fund-platz:focus-visible {
-  outline: 3px solid #f1c45a;
-  outline-offset: 2px;
-}
-.fund-platz.neu .fund-bild {
-  animation: fund-neu 1.6s ease-in-out 2;
-}
-@keyframes fund-neu {
-  50% { transform: translateY(-6%) scale(1.08); filter: drop-shadow(0 0 10px rgba(255, 226, 140, 0.95)); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .fund-platz.neu .fund-bild { animation: none; }
-}
-/* Ein Fundstück, bei mehreren Stufen nebeneinander und leicht überlappend */
-.fund-bild {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  inset: 0;
   width: 100%;
   height: 100%;
 }
-.fund-bild img {
-  display: block;
-  min-width: 0;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 2px 2px rgba(40, 20, 0, 0.35));
+.scheune-ding,
+.scheune-platz {
+  position: absolute;
 }
-.fund-bild.n2 img { max-width: 62%; max-height: 82%; }
-.fund-bild.n3 img { max-width: 48%; max-height: 70%; }
-.fund-bild.n2 img + img,
-.fund-bild.n3 img + img { margin-left: -14%; }
-.fund-karte,
-.thema-fund {
+.scheune-ding.neu {
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.scheune-ding.neu.da {
+  opacity: 1;
+}
+.scheune-platz {
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  cursor: pointer;
+}
+.scheune-platz:focus-visible {
+  outline: 3px solid #fff3c4;
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  .scheune-platz:hover {
+    background: radial-gradient(closest-side, rgba(255, 244, 200, 0.28), rgba(255, 244, 200, 0));
+  }
+}
+.scheune-unten > .abschnitt:first-child {
+  margin-top: 22px;
+}
+.scheune-liste {
+  margin-top: 22px;
+}
+.scheune-liste > summary {
+  min-height: 44px;
+  padding: 10px 0;
+  font-weight: 700;
+  color: var(--moos);
+  cursor: pointer;
+}
+.scheune-liste .unterzeile {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+}
+.abz-zeilen {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: var(--rand);
+  border-radius: var(--rad);
+  background: var(--blatt);
+  box-shadow: var(--schatten);
+}
+.abz-zeilen li + li {
+  border-top: 1px solid var(--linie);
+}
+.abz-zeile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 72px;
+  padding: 10px 12px;
+  border: 0;
+  background: none;
+  color: var(--tinte);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.abz-zeile:hover {
+  background: var(--hover);
+}
+.abz-zeile-text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+.abz-zeile-text > strong,
+.abz-zeile-text > span {
+  display: block;
+}
+.abz-zeile-text > span:not(.themen-balken) {
+  margin-top: 2px;
+  font-size: 0.92rem;
+  color: var(--tinte-2);
+}
+
+/* Ein Abzeichen als einzelnes Bild (Liste, Blatt, Ergebnis einer Runde, Themen) */
+.abz-bild {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+}
+.abz-bild img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.abz-bild.leer img {
+  filter: brightness(0);
+  opacity: 0.2;
+}
+.abz-bild.geheim {
+  border-radius: 50%;
+  background: rgba(38, 43, 30, 0.07);
+  color: var(--tinte-3);
+  font: 600 1.4rem var(--titel);
+}
+.themen-ernte > .abz-bild {
+  width: 44px;
+  height: 44px;
+}
+.abz-blatt > .abz-bild {
+  width: 132px;
+  height: 132px;
+  margin: 0 auto 6px;
+}
+.thema-ernte {
   display: flex;
   gap: 14px;
   align-items: flex-start;
-  max-width: 440px;
-  margin: 12px auto 0;
+  margin: 20px 0 16px;
   padding: 14px 16px;
   border-radius: var(--rad);
   background: var(--blatt);
   box-shadow: var(--schatten);
 }
-.thema-fund {
-  max-width: none;
-  margin: 4px 0 16px;
+.thema-ernte > .abz-bild {
+  width: 72px;
+  height: 72px;
 }
-.fund-karte > .fund-bild,
-.thema-fund > .fund-bild {
-  flex: none;
-  width: 64px;
-  height: 64px;
-}
-.fund-leer {
-  flex: none;
-  width: 52px;
-  height: 52px;
-  margin: 6px;
-  border: 2px dashed var(--zeile);
-  border-radius: 50%;
-}
-.fund-text {
-  min-width: 0;
-}
-.fund-text h3 {
-  margin: 0 0 2px;
+.thema-ernte h3 {
+  margin: 0;
   font-family: var(--titel);
   font-weight: 600;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
 }
-.fund-text p {
-  margin: 0 0 6px;
+
+/* Wofür es etwas gibt: Haken und Stand */
+.abz-stufen,
+.abz-uebungen {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.abz-stufen li,
+.abz-uebungen li {
+  display: flex;
+  gap: 10px;
+  line-height: 1.35;
+}
+.abz-stufen strong,
+.abz-stufen small,
+.abz-uebungen small {
+  display: block;
+}
+.abz-stufen small,
+.abz-uebungen small {
+  font-size: 0.88rem;
   color: var(--tinte-2);
 }
-.fund-stufen {
-  list-style: none;
-  margin: 6px 0 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.abz-uebungen {
+  padding-left: 32px;
 }
-.fund-stufen li {
-  display: flex;
-  gap: 8px;
-  line-height: 1.3;
-  font-size: 0.95rem;
+.abz-uebungen a {
+  padding: 10px 0;
+  margin: -10px 0;
+  color: var(--moos);
+  font-weight: 700;
 }
-.fund-stufen li > span:last-child {
-  display: flex;
-  flex-direction: column;
-}
-.fund-stufen small {
-  font-size: 0.85rem;
-  color: var(--tinte-3);
-}
-.fund-haken {
+.abz-haken {
   flex: none;
-  width: 20px;
-  height: 20px;
-  margin-top: 1px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
   border: 2px solid var(--zeile);
   border-radius: 50%;
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 16px;
-  text-align: center;
 }
-.fund-stufen li.an .fund-haken {
+.abz-stufen li.an > .abz-haken,
+.abz-haken.an {
   border-color: var(--moos);
   background: var(--moos);
   color: #fff;
@@ -2386,8 +2440,7 @@ html[data-kopf='klein'] .seite::before {
 /* ---------- Karten allgemein ---------- */
 .heute-karte,
 .noten-karte,
-.fund-karte,
-.thema-fund {
+.thema-ernte {
   border-radius: var(--rad);
 }
 
@@ -2661,7 +2714,7 @@ a.themen-eintrag:hover {
   }
 }
 
-/* ---------- Ich: Fundstücke und Einstellungen ---------- */
+/* ---------- Umschalter und Einstellungen ---------- */
 .umschalter {
   display: inline-flex;
   gap: 4px;
@@ -2688,10 +2741,6 @@ a.themen-eintrag:hover {
   background: var(--blatt);
   color: var(--moos);
   box-shadow: 0 1px 3px rgba(38, 43, 30, 0.14);
-}
-.seite-scheune .seiten-kopf,
-.seite-einstellungen .seiten-kopf {
-  padding-top: 0;
 }
 .einstellung-gruppe {
   margin-bottom: 14px;
@@ -2723,13 +2772,9 @@ a.themen-eintrag:hover {
     align-items: start;
   }
   .seite-einstellungen::before,
-  .seite-einstellungen > .umschalter,
   .seite-einstellungen > .seiten-kopf,
   .seite-einstellungen > .einstellung-gruppe:first-of-type {
     grid-column: 1 / -1;
-  }
-  .seite-einstellungen > .umschalter {
-    justify-self: start;
   }
   .seite-einstellungen .stimm-wahl {
     grid-template-columns: repeat(4, 1fr);
@@ -3302,15 +3347,9 @@ a.themen-eintrag:hover {
   border-radius: 4px;
 }
 
-/* ---------- Üben und Ich: der Umschalter oben über die ganze Breite statt eines Titels ---------- */
-.seite-themen,
-.seite-scheune,
-.seite-einstellungen {
-  padding-top: 16px;
-}
+/* ---------- Üben: der Umschalter oben über die ganze Breite statt eines Titels ---------- */
 .seite-themen > .umschalter,
 .seite-scheune > .umschalter,
-.seite-einstellungen > .umschalter,
 .garten-kopf > .umschalter {
   display: flex;
   width: 100%;
@@ -3318,7 +3357,6 @@ a.themen-eintrag:hover {
 }
 .seite-themen > .umschalter .umschalter-teil,
 .seite-scheune > .umschalter .umschalter-teil,
-.seite-einstellungen > .umschalter .umschalter-teil,
 .garten-kopf > .umschalter .umschalter-teil {
   flex: 1;
   justify-content: center;
@@ -3329,14 +3367,32 @@ a.themen-eintrag:hover {
   margin: 0 6px 0 10px;
 }
 /* Gleiche Höhe wie im Garten, damit der Umschalter beim Wechseln nicht springt */
-.seite-themen {
+.seite-themen,
+.seite-scheune {
   padding-top: calc(6px + env(safe-area-inset-top));
 }
 @media (min-width: 1000px) {
   .seite-themen,
-  .seite-scheune,
-  .seite-einstellungen {
+  .seite-scheune {
     padding-top: 44px;
+  }
+  /* Bild links, was als Nächstes kommt rechts daneben */
+  .seite-scheune {
+    display: grid;
+    grid-template-columns: minmax(0, 484px) minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: start;
+  }
+  .seite-scheune > .umschalter,
+  .seite-scheune > .seiten-kopf {
+    grid-column: 1 / -1;
+  }
+  .scheune {
+    margin: 0;
+    border-radius: var(--rad);
+  }
+  .scheune-unten > .abschnitt:first-child {
+    margin-top: 0;
   }
 }
 
@@ -3904,13 +3960,6 @@ body.in-runde {
   align-items: center;
   gap: 6px;
   color: var(--gold-tief);
-}
-.lp-gruppen + .thema-fund {
-  margin-top: 20px;
-}
-/* Vier Fundstücke je Brett: die Plätze etwas schmaler */
-.regal.eng .fund-platz {
-  width: 17%;
 }
 
 /* ---------- Garten (23.12.2026, js/views/garten.js) ---------- */

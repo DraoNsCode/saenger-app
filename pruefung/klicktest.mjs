@@ -28,7 +28,7 @@ const PC = { name: 'pc', viewport: { width: 1280, height: 800 }, stimme: 'Tenor'
 const GERAETE = SCHNELL ? [{ ...HANDY, ganzeRunden: false }] : [HANDY, PC];
 // Die Themenseiten sind erst frei, wenn das Thema geschafft ist (Baustein J); sie kommen weiter unten mit Fortschritt.
 // Die Reiter heißen Üben (Garten und Themen), Lieder, Singen, Ich; „Lieder“ und „Singen“ kommen unten.
-const ANSICHTEN = ['weg', 'themen', 'abzeichen', 'einstellungen'];
+const ANSICHTEN = ['weg', 'themen', 'scheune', 'einstellungen'];
 
 // Ausgedachte Klangfassung für „Anhören“ (Format: js/lieder/musicxml.js): vier Takte 3/4, Takt 1 und 2 werden wiederholt
 const DREIKLANG = (ti, s, a, t, b) => [[ti, 0, 3, s, 0], [ti, 0, 3, a, 0], [ti, 0, 3, t, 0], [ti, 0, 3, b, 0]];
@@ -416,11 +416,11 @@ async function pruefeGeraet(browser, basis, geraet) {
     await geheZu(`#/station/${letzte.id}`);
     await spieleRunde('abschluss', geraet.ganzeRunden);
     if (!geraet.ganzeRunden) return;
-    if (!(await seite.locator('.neue-abzeichen').count())) probleme.push(`${geraet.name}, ${wo}: kein Fundstück nach dem geschafften Thema`);
+    if (!(await seite.locator('.neue-abzeichen').count())) probleme.push(`${geraet.name}, ${wo}: kein Abzeichen nach dem geschafften Thema`);
     await geheZu('#/themen');
     await bild('themen-eins-frei');
-    await geheZu('#/abzeichen');
-    await bild('abzeichen-eins');
+    await geheZu('#/scheune');
+    await bild('scheune-eins');
   });
 
   // Gezielt üben (Baustein J): alle Themen geschafft, dazu Pflege (eine Station mit Fehler, Thema 1 lange nicht geübt),
@@ -430,8 +430,16 @@ async function pruefeGeraet(browser, basis, geraet) {
     await setze(wegStationen().map((s) => s.id), { ...alt, [wegStationen(thema2)[1].id]: { wackelt: true } });
     await geheZu('#/themen');
     await bild('themen-frei');
-    await geheZu('#/abzeichen');
-    await bild('abzeichen-voll');
+    await geheZu('#/scheune');
+    await seite.waitForTimeout(2200); // bis das Neue aufgeleuchtet ist
+    await bild('scheune-voll');
+    // Ein Abzeichen antippen: Das Blatt nennt Namen und wofür es steht
+    await seite.locator('.scheune-platz').first().click();
+    await seite.locator('.blatt-inhalt').waitFor();
+    await seite.waitForTimeout(300);
+    await bild('scheune-blatt', { ganz: false });
+    await seite.keyboard.press('Escape');
+    await seite.waitForTimeout(300);
     await geheZu('#/weg');
     await bild('weg-fertig', { ganz: false });
     await geheZu('#/liste');

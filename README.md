@@ -12,6 +12,7 @@ Eine Lern-App für die Sängerinnen und Sänger des Gemeindechors: Noten lesen, 
 - [OPTIK.md](OPTIK.md): Vorschlag für die Optik in Worten (Phase 3): Neubewertung der Methode, der Garten als Ganzes
 - [GARTEN-PLAN.md](GARTEN-PLAN.md): Vorschlag für den neuen Garten mit 14 Bereichen: Bewertung der früheren Wege, Vorgehen, drei Varianten eines Bereichs (17.12.2026)
 - [GARTEN-NEUSTART.md](GARTEN-NEUSTART.md): Vorschlag für den Prozess, mit dem der Garten neu entsteht (10.12.2026), mit Protokoll
+- [ABZEICHEN.md](ABZEICHEN.md): die Sammlung der Abzeichen in der Scheune (23.12.2026)
 - [GARTEN-IDEOGRAM.md](GARTEN-IDEOGRAM.md): Anleitung für Daniels Versuche mit Ideogram (11.12.2026)
 - [inhalt/stimmbildung.md](inhalt/stimmbildung.md): Vorschlag für die Texte der Stimmbildung: 18 Übungen, 7 Erklärungen, 2 Abläufe (Baustein D)
 - [CLAUDE.md](CLAUDE.md): Hinweise für Arbeitssitzungen
@@ -22,15 +23,17 @@ Eine Lern-App für die Sängerinnen und Sänger des Gemeindechors: Noten lesen, 
 
 Der Stand steht nur hier. CLAUDE.md verweist darauf.
 
-**Lernweg (17.12.2026):** Die 14 Themen aus [THEMEN-NEU.md](THEMEN-NEU.md) sind der Weg der App (Daniel: „Baue den neuen Lernweg ein.“): 48 Pflichtstationen, 14 gemischte Abschlüsse, 93 freiwillige Stationen. Alle auf einen Blick: `geruest/uebungsliste.html`. Am 17.12.2026 neu (Daniel): zwei Übungen zu italienischen Wörtern im Thema „Das Chorblatt“, und „Im Schlag bleiben“ hat in jeder Aufgabe ein anderes Tempo. Themen, „Heute üben“, Pflege und Fundstücke hängen daran. Der frühere Weg mit elf Etappen und seine Übungen sind aus dem Code entfernt (letzter Stand: Commit `2dcca61`). Den Klang, das Tempo und wie sich die Übungen anfühlen, hat noch niemand geprüft; das macht Daniel in der App. Dafür gibt es unter „Ich“, Einstellungen, den Schalter „Alle Stationen öffnen“.
+**Lernweg (17.12.2026):** Die 14 Themen aus [THEMEN-NEU.md](THEMEN-NEU.md) sind der Weg der App (Daniel: „Baue den neuen Lernweg ein.“): 48 Pflichtstationen, 14 gemischte Abschlüsse, 93 freiwillige Stationen. Alle auf einen Blick: `geruest/uebungsliste.html`. Am 17.12.2026 neu (Daniel): zwei Übungen zu italienischen Wörtern im Thema „Das Chorblatt“, und „Im Schlag bleiben“ hat in jeder Aufgabe ein anderes Tempo. Themen, „Heute üben“, Pflege und Abzeichen hängen daran. Der frühere Weg mit elf Etappen und seine Übungen sind aus dem Code entfernt (letzter Stand: Commit `2dcca61`). Den Klang, das Tempo und wie sich die Übungen anfühlen, hat noch niemand geprüft; das macht Daniel in der App. Dafür gibt es unter „Ich“, Einstellungen, den Schalter „Alle Stationen öffnen“.
 
 **Garten (Stand 23.12.2026):** Der gemalte Garten ist die erste Ansicht im Reiter „Üben“ (Daniel: „Ja, einbauen“, ENTSCHEIDUNGEN.md, „Garten in die App einbauen“). 14 Bereiche und die Kapelle stehen übereinander, je Bereich ein gemaltes Bild und darüber als Ebenen nur, was durch Üben dazukommt: Pflicht lässt Beete blühen, jede freiwillige Übung bringt ein kleines Bild, ein ganz geschafftes Thema ein großes Stück. Zeichenstil ist das Bilderbuch (Daniel, 17.12.2026). Die Stationen sind kleine, schlichte Zeichen (schwarzer Ring offen, geschafft nur ein Hauch Grün auf dem Weg), über noch nicht offenen Bereichen liegt Nebel (Daniel, 23.12.2026). Ansicht: `js/views/garten.js`, Regeln für Wachsen und Nebel: `js/garten.js`, Lagen und Bilder: `js/garten-daten.js` (erzeugt, nach jeder Änderung an den Bildern `node garten/bau/app.mjs`). Bilder in `garten/bau/teile/`, Werkzeuge und Eingaben in `garten/bau/`, Vorgehen in [GARTEN-PLAN.md](GARTEN-PLAN.md). Der Weg als Liste steht unter `#/liste` (`js/views/weg.js`). Der ganze Garten zum Durchsehen ohne Anmeldung: `geruest/garten-bisher.html`, mit `#voll` gleich fertig. Die Bilder der früheren Gärten sind seit dem 23.12.2026 nicht mehr im Repository (Daniel: „Ja, aufräumen“, [ARCHIV.md](ARCHIV.md)).
+
+**Abzeichen (23.12.2026):** Statt der zwei Regale gibt es eine gemalte Scheune, dritter Teil von „Üben“ (`#/scheune`, `js/views/scheune.js`). 31 Abzeichen, nur für das Üben (Daniel, ENTSCHEIDUNGEN.md, „Abzeichen neu entwickeln“), Sammlung in [ABZEICHEN.md](ABZEICHEN.md), Bedingungen in `js/abzeichen.js`. Jedes Ding ist eine Ebene über der leeren Scheune, Lagen und Bilder in `js/scheune-daten.js` (erzeugt, nach jeder Änderung an den Bildern `node garten/scheune/app.mjs`). Malen und Lösen: `garten/scheune/setzen2.py`, `ebenen2.py`, `raum2.py`. Daniels Urteil zur neuen Fassung steht aus.
 
 **Nächster Schritt:** Daniel probiert den Garten und die Übungen in der App auf seinem Handy aus. Auf einem echten Handy und in Safari ist der Garten noch nicht geprüft. Offen ist sein Urteil zu Schildkröte, größeren Hütten und Holzbrücke.
 
 Umgesetzt:
 
-- Startseite mit Stimmwahl, dann vier Reiter: Üben (Garten und Themen), Lieder (Chorlieder üben), Singen (Besser singen) und Ich (Fundstücke und Einstellungen). Auf breiten Bildschirmen stehen die Reiter als Seitenleiste links.
+- Startseite mit Stimmwahl, dann vier Reiter: Üben (Garten, Themen und Scheune), Lieder (Chorlieder üben), Singen (Besser singen) und Ich (Einstellungen). Auf breiten Bildschirmen stehen die Reiter als Seitenleiste links.
 - Oberfläche und Struktur (23.12.2026, Claudes Wahl, ENTSCHEIDUNGEN.md „Oberfläche und Struktur“): vier statt fünf Reiter; die App öffnet sich dort, wo man zuletzt geübt hat (`startAdresse` in `js/speicher.js`); „Meine Lieder“ mit Stern (`js/views/lieder.js`); am Handy die Einstellungen eines Lieds als Blatt über den Noten; Listen behalten ihre Stelle (`rolle` in `js/app.js`).
 - Konten (27.11.2026): Die App beginnt mit Anmelden oder Konto anlegen (mit Chor-Code), ohne Anmeldung keine App (Daniel, 27.11.2026). Eigenes Supabase-Projekt, FAHRPLAN.md „Konten: Umsetzung“. Code: `js/konto.js`, `js/views/anmeldung.js`.
 - Supabase wach halten (07.12.2026): Die GitHub Action `.github/workflows/supabase-wach-halten.yml` fragt das Sänger-Projekt alle drei Tage an, damit es im kostenlosen Tarif nicht pausiert (Daniel, 07.12.2026).
@@ -59,7 +62,7 @@ Umgesetzt:
 
 - Farbwelt B (07.12.2026): die ganze App in Papier, Moosgrün und Tinte aus dem Bilderbuch, Überschriften in EB Garamond. Ein gemalter Streifen aus dem Garten steht nur noch auf Anmelden und Start (`setzeStreifen` in `js/app.js`).
 
-- Fundstücke in der Gartenscheune (07.12.2026, seit 17.12.2026 je Thema; Claudes Wahl): zwei gemalte Regale (`js/views/abzeichen.js`, Bilder in `garten/fundstuecke/`). „Aus dem Garten“: je Thema ein Fundstück, bis zu dreimal (Thema geschafft, alle freiwilligen Stationen, 30 Runden im Thema), am Ziel die Glocke. „Besonderes“: zwölf Errungenschaften.
+- Abzeichen in der Scheune (23.12.2026): je Thema eine Ernte in zwei Stufen, dazu Urkunden, Instrumente, Tiere und Festschmuck, am Ende die Glocke. Die Fundstücke in zwei Regalen vom 07.12.2026 sind abgelöst, ihre Bilder in `garten/fundstuecke/` lädt die App nicht mehr.
 
 - Gezielt üben (07.12.2026, Baustein J, Claudes Wahl in ENTSCHEIDUNGEN.md, „Gezielt üben: Umsetzung“): Unter „Üben“, „Themen“ ist ein Thema frei, sobald es auf dem Weg geschafft ist. Oben „Heute üben“ mit einem Vorschlag der App (`js/gezielt.js`). Runden dort zählen wie auf dem Weg (`#/frei/<station>`, `#/heute/<station>`). Pflege: Was lange nicht geübt wurde oder zuletzt misslang, trägt eine Gießkanne.
 
@@ -128,7 +131,7 @@ Lieder aus dem Chorliederbuch ohne Handarbeit: Rohfassung mit dem Buchleser im N
 | `js/abzeichen.js` | Abzeichen und ihre Bedingungen |
 | `js/speicher.js` | Fortschritt im Browser |
 | `js/klang.js`, `js/noten.js`, `js/musik.js` | Klang, Notenbild, Tonhöhen |
-| `js/views/` | die Ansichten (Garten, Weg als Liste, Themen, Abzeichen, Üben, Einstellungen) |
+| `js/views/` | die Ansichten (Garten, Weg als Liste, Themen, Scheune, Üben, Einstellungen) |
 | `js/garten.js`, `js/garten-daten.js` | Garten: wann ein Bild wächst und wo Nebel liegt; Lagen und Bilder (erzeugt von `garten/bau/app.mjs`) |
 | `pruefung/` | Tests und Klick-Test |
 | `js/ueben/` | Übe-Teil: Inhalte der Stimmbildung (`stimmbildung.js`) und Begleitung (`spieler.js`) |
@@ -143,7 +146,7 @@ Lieder aus dem Chorliederbuch ohne Handarbeit: Rohfassung mit dem Buchleser im N
 | `geruest/abzeichen-ideen.html`, `geruest/abzeichen-scheune.html`, `garten/entwurf/abzeichen/` | Phase 3, Abzeichen: drei Ideen, die Gartenscheune genauer, Siegel-Probe; nachgebaute Ansichten in der Farbwelt B, nicht Teil der App |
 | `geruest/app-richtungen.html`, `geruest/app-farbwelt.html`, `geruest/richtungen/` | Phase 3, Schritt 3: echte Ansichten der App in den Richtungen A, B und C (Stylesheets zum Darüberlegen, Hilfsseite für Aufnahmen, Bilder), nicht Teil der App |
 | `geruest/garten-steckbriefe.html`, `garten/entwurf/steckbrief/` | Phase 3, Schritt 2: Steckbriefe der Bereiche 1 bis 11 mit Probebildern frisch und voll, nicht Teil der App |
-| `garten/` | der gemalte Garten mit Werkzeugen und Eingaben (`bau/`, die App lädt `bau/teile/`), Bildstreifen über den Seiten (`streifen/`), Fundstücke (`fundstuecke/`). Aus der Vorarbeit: Werkzeuge und Prüfnotizen zum Garten aus dem Lageplan (`neu/`, ohne Bilder, siehe ARCHIV.md), Probebilder der Phase 3 (`entwurf/`), kleiner Server zum Ablegen von Bildern (`werkstatt/server.py`), Freistellen von Fundstücken (`werkstatt/freistellen.py`, braucht Pillow, helle Gegenstände mit `--maske`), Einpassen von Beet-Ebenen in ein Probebild, auch aus Ausschnitten (`werkstatt/einpassen.py`) |
+| `garten/` | der gemalte Garten mit Werkzeugen und Eingaben (`bau/`, die App lädt `bau/teile/`), die Scheune mit den Abzeichen (`scheune/`, die App lädt `scheune/teile/`), Bildstreifen über den Seiten (`streifen/`), die früheren Fundstücke (`fundstuecke/`, nicht mehr in der App). Aus der Vorarbeit: Werkzeuge und Prüfnotizen zum Garten aus dem Lageplan (`neu/`, ohne Bilder, siehe ARCHIV.md), Probebilder der Phase 3 (`entwurf/`), kleiner Server zum Ablegen von Bildern (`werkstatt/server.py`), Freistellen von Fundstücken (`werkstatt/freistellen.py`, braucht Pillow, helle Gegenstände mit `--maske`), Einpassen von Beet-Ebenen in ein Probebild, auch aus Ausschnitten (`werkstatt/einpassen.py`) |
 | `.claude/skills/garten-grafik/` | Stand, Werkzeuge und Erfahrungen zur Gartengrafik, später die gewählten Stilregeln |
 
 ### Eine Übung im Lernweg
@@ -170,7 +173,7 @@ npm run klicktest           # voller Klick-Test der App, Handy und PC, einige Mi
 npm run klicktest:uebungen  # löst jede Station des Lernwegs im Browser, etwa sieben Minuten
 ```
 
-- **`npm test`** erzeugt für jede Station und Stimme viele Zufallsaufgaben und prüft, ob die richtige Lösung genau einmal dasteht, ob Notenbild und Klang zusammenpassen und ob jede Stimme ihren Schlüssel bekommt. Außerdem prüft er den Lernweg (Umfang, Freischalten, Hilfe, 6 von 8 und 3 von 4), „Heute üben“, Pflege, Fundstücke und den Abgleich mit dem Konto.
+- **`npm test`** erzeugt für jede Station und Stimme viele Zufallsaufgaben und prüft, ob die richtige Lösung genau einmal dasteht, ob Notenbild und Klang zusammenpassen und ob jede Stimme ihren Schlüssel bekommt. Außerdem prüft er den Lernweg (Umfang, Freischalten, Hilfe, 6 von 8 und 3 von 4), „Heute üben“, Pflege, Abzeichen und den Abgleich mit dem Konto.
 - **`npm run klicktest`** öffnet die App in Chrome, Chromium oder Edge ohne Fenster, in Handy-Größe mit Sopran und in PC-Größe mit Tenor. Er besucht alle Ansichten, spielt einige Runden und legt Screenshots und `bericht.txt` in `pruefung/ausgabe/` ab. Probleme sind Fehler in der Konsole, fehlende Dateien, hängende Abläufe und Seiten, die breiter sind als der Bildschirm oder in einer Übung rollen. `npm run klicktest:schnell` prüft nur die Handy-Größe und von jeder Runde nur die erste Aufgabe.
 - **`npm run klicktest:uebungen`** spielt jede Station des Lernwegs auf Handy-Größe und löst jede Aufgabe richtig, auch das Tippen im Takt. Er meldet, wenn eine richtige Antwort nicht gilt, eine Seite rollt oder eine Runde hängt, und legt je Station Bilder in `pruefung/ausgabe-uebungen/` ab. Einzelne Themen: `npm run klicktest:uebungen -- takt achtel`, nur je eine Aufgabe: `-- --kurz`.
 - Nicht geprüft werden Klang, musikalischer Inhalt und wie sich das Üben anfühlt.

@@ -172,17 +172,16 @@ export function bestaetigen(frage, jaText, neinText = 'Abbrechen') {
   });
 }
 
-// Umschalter oben in einem Reiter, der zwei Ansichten enthält (Claudes Wahl): „Ich“ seit 10.12.2026, „Üben“ seit 23.12.2026.
-// Garten und Themen zeigen dieselben 14 Themen, einmal als Weg, einmal als Liste. Deshalb teilen sie sich einen Reiter.
-const umschalter = (name, aktiv, teile) =>
-  h('nav', { class: 'umschalter', 'aria-label': name }, ...teile.map(([id, href, text]) => h('a', { href, class: 'umschalter-teil', 'aria-current': aktiv === id ? 'page' : null }, text)));
-export const uebenUmschalter = (aktiv) => umschalter('Üben', aktiv, [['garten', '#/weg', 'Garten'], ['themen', '#/themen', 'Themen']]);
-export const ichUmschalter = (aktiv) => umschalter('Ich', aktiv, [['fundstuecke', '#/abzeichen', 'Fundstücke'], ['einstellungen', '#/einstellungen', 'Einstellungen']]);
+// Umschalter oben im Reiter „Üben“ (Claudes Wahl, 23.12.2026): Garten und Themen zeigen dieselben 14 Themen, einmal als
+// Weg, einmal als Liste. In der Scheune stehen die Abzeichen, die es nur für dieses Üben gibt.
+const UEBEN = [['garten', '#/weg', 'Garten'], ['themen', '#/themen', 'Themen'], ['scheune', '#/scheune', 'Scheune']];
+export const uebenUmschalter = (aktiv) =>
+  h('nav', { class: 'umschalter', 'aria-label': 'Üben' }, ...UEBEN.map(([id, href, text]) => h('a', { href, class: 'umschalter-teil', 'aria-current': aktiv === id ? 'page' : null }, text)));
 
 // Seitenkopf (10.12.2026, Claudes Wahl, ENTSCHEIDUNGEN.md „Fünf Störungen“): Titel und rechts ein „?“. Die Erklärung
 // steht im Blatt hinter dem „?“ statt als Absatz, der bei jedem Besuch wieder dasteht.
 // zurueck: [href, text]; zeile: eine kurze Zeile unter dem Titel (ein Stand, keine Erklärung);
-// hilfe: { titel, absaetze }; bild: Element links vom Titel; versteckt: Titel nur für Vorlesehilfen (etwa unter „Ich“,
+// hilfe: { titel, absaetze }; bild: Element links vom Titel; versteckt: Titel nur für Vorlesehilfen (etwa unter „Üben“,
 // wo der Umschalter schon sagt, wo man ist).
 export function seitenKopf({ titel, zurueck = null, zeile = null, hilfe = null, bild = null, versteckt = false }) {
   const knopf = hilfe

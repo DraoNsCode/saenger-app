@@ -16,7 +16,6 @@ import { abmelden, lieder, filtere, meldung, klang, HERKUNFT } from '../konto.js
 import { plane, stellen, einsatz, hatLage, stelleFuer } from '../lieder/plan.js';
 import { spieleLied } from '../lieder/abspielen.js';
 import { notenAnsicht } from '../lieder/noten.js';
-import { liedAngehoert } from '../abzeichen.js';
 
 let suche = '';
 let herkunft = null;
@@ -339,9 +338,7 @@ function anhoerTeil(kf, geprueft, noten = null) {
           if (noten) noten.markiere(e.takt.takt);
         } else if (e.art === 'ende') {
           spieler = null;
-          // Bis zum Ende angehört: Fundstück „Gesangbuch“ in der Gartenscheune (Baustein F)
-          const neu = liedAngehoert();
-          aufhoeren(neu.some((n) => n.fund.id === 'gesangbuch') ? 'Fertig. Neues Fundstück: ein Gesangbuch. Du findest es unter „Ich“.' : 'Fertig. Mit „Start“ hörst du es noch einmal.');
+          aufhoeren('Fertig. Mit „Start“ hörst du es noch einmal.');
         }
       },
     });

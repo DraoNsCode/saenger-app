@@ -8,7 +8,7 @@ import { icon, blatt, h } from './ui.js';
 import { zeigeGarten } from './views/garten.js';
 import { zeigeListe } from './views/weg.js';
 import { zeigeThemen, zeigeThema } from './views/themen.js';
-import { zeigeAbzeichen } from './views/abzeichen.js';
+import { zeigeScheune } from './views/scheune.js';
 import { zeigeUeben, seitenTitel } from './views/ueben.js';
 import { zeigeEinstellungen, zeigeStart } from './views/einstellungen.js';
 import { zeigeAnmeldung } from './views/anmeldung.js';
@@ -142,10 +142,14 @@ function zeige() {
       seite(thema(a)?.titel || 'Thema', 'garten');
       zeigeThema(inhalt, a);
       break;
-    case 'abzeichen':
-      seite('Fundstücke', 'ich');
-      zeigeAbzeichen(inhalt);
+    case 'scheune':
+      seite('Scheune', 'garten');
+      aufraeumen = zeigeScheune(inhalt);
       break;
+    // Bis 23.12.2026 „Fundstücke“ im Reiter „Ich“
+    case 'abzeichen':
+      location.replace('#/scheune');
+      return;
     case 'ueben': {
       // Seit 10.12.2026 (Claudes Wahl) zwei Reiter statt der Übersicht „Üben“: „Lieder“ (Chorlieder üben) und „Singen“
       // (Besser singen). Die Adressen bleiben, #/ueben führt zu „Singen“.

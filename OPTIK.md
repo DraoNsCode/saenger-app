@@ -400,6 +400,8 @@ Daniel hat B gewählt (ENTSCHEIDUNGEN.md, 01.12.2026). Hier steht, was B genau h
 
 ## Abzeichen (Schritt 4, Bildprobe 01.12.2026)
 
+**Am 23.12.2026 abgelöst:** Die Abzeichen stehen in einer gemalten Scheune (ENTSCHEIDUNGEN.md, „Abzeichen neu entwickeln“, Sammlung in ABZEICHEN.md). Dieser Abschnitt beschreibt den früheren Stand.
+
 Welche Abzeichen es gibt und wofür, fasst Baustein F neu (heute: Themen mit Bronze, Silber, Gold; Etappe geschafft und „Am Ziel“; Übungstage; Runden ohne Fehler). Hier geht es nur um Ort, Aussehen und Stufen. Bildprobe: [geruest/abzeichen-ideen.html](geruest/abzeichen-ideen.html), jede Idee als nachgebaute Abzeichen-Ansicht in der Farbwelt B. Bilder in `garten/entwurf/abzeichen/`.
 
 | Idee | Ort und Aussehen | Stufen | Vorteil | Nachteil |

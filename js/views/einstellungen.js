@@ -1,4 +1,4 @@
-import { h, bestaetigen, ichUmschalter } from '../ui.js';
+import { h, bestaetigen, seitenKopf } from '../ui.js';
 import { STIMMEN, SCHLUESSEL_NAME } from '../musik.js';
 import { zustand, aendere, zuruecksetzen, leeren } from '../speicher.js';
 import { setzeLautstaerke, spieleFolge, audio } from '../klang.js';
@@ -61,15 +61,13 @@ export function zeigeEinstellungen(wurzel) {
     aendere((s) => (s.einstellungen.lautstaerke = v));
   });
   const neuZeichnen = () => zeigeEinstellungen(wurzel);
-  // Reiter „Ich“, Teil „Einstellungen“; je Thema eine Karte (10.12.2026, Claudes Wahl)
+  // Reiter „Ich“; je Thema eine Karte (10.12.2026, Claudes Wahl)
   const gruppe = (titel, ...inhalt) => h('div', { class: 'einstellung-gruppe' }, h('h2', { class: 'abschnitt-titel' }, titel), ...inhalt);
   wurzel.replaceChildren(
     h(
       'section',
       { class: 'seite seite-einstellungen' },
-      ichUmschalter('einstellungen'),
-      // Der Umschalter oben sagt schon, wo man ist; der Titel bleibt für Vorlesehilfen (10.12.2026)
-      h('h1', { class: 'sr' }, 'Einstellungen'),
+      ...seitenKopf({ titel: 'Einstellungen' }),
       gruppe(
         'Deine Stimme',
         h('p', { class: 'unterzeile' }, 'Die Übungen zeigen dir die Noten in deinem Schlüssel. Bei den Chorliedern ist deine Stimme vorgewählt.'),
@@ -146,7 +144,7 @@ export function zeigeEinstellungen(wurzel) {
             class: 'knopf warnung-text',
             type: 'button',
             onclick: async () => {
-              const ja = await bestaetigen('Fortschritt und Fundstücke löschen, auf diesem Gerät und im Konto? Das lässt sich nicht rückgängig machen.', 'Löschen');
+              const ja = await bestaetigen('Fortschritt und Abzeichen löschen, auf diesem Gerät und im Konto? Das lässt sich nicht rückgängig machen.', 'Löschen');
               if (ja) {
                 zuruecksetzen();
                 sichern().catch(() => {});
