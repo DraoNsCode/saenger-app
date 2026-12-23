@@ -209,7 +209,7 @@ export const BEREICHE = [
       { wann: 'einsatzton-summen', bild: 'kreuzgang/klein7.webp?v=97157d52', lage: [774, 211, 116, 104] },
       { wann: 'bereich', bild: 'kreuzgang/glocke.webp?v=05efb826', lage: [660, 1423, 275, 355] },
     ],
-    stationen: [{ id: 'dur-moll', x: 440, y: 1535 }, { id: 'ziffern-moll', x: 742, y: 1060 }, { id: 'einsatzton', x: 540, y: 665 }, { id: 'dreiklang-gemischt', x: 520, y: 290 }] },
+    stationen: [{ id: 'dur-moll', x: 440, y: 1535 }, { id: 'ziffern-moll', x: 730, y: 1060 }, { id: 'einsatzton', x: 540, y: 665 }, { id: 'dreiklang-gemischt', x: 520, y: 290 }] },
   { thema: "stimme-chor", name: "Weinberg im Herbst", farbe: '#a9573a', y: 3436,
     grund: 'wein/grund.webp?v=ca0f61e7', oben: 'wein/oben.webp?v=5d08eaad',
     ebenen: [
