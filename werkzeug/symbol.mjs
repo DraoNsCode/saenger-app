@@ -9,7 +9,7 @@ const svg = await readFile(path.join(WURZEL, 'icon.svg'), 'utf8');
 // Ohne runde Ecken, für Geräte, die das Symbol selbst zuschneiden (iPhone, Android)
 const eckig = svg.replace('rx="112"', '');
 // Android schneidet bis auf einen Kreis mit 80 % Durchmesser weg, deshalb dort kleiner
-const mitRand = eckig.replace('scale(1.04)', 'scale(0.8)');
+const mitRand = eckig.replace('scale(1.08)', 'scale(0.8)');
 
 const browser = await chromium.launch({ executablePath: findeBrowser() });
 const seite = await browser.newPage();

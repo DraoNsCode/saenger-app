@@ -29,7 +29,7 @@ Der Stand steht nur hier. CLAUDE.md verweist darauf.
 
 **Abzeichen (23.12.2026):** Statt der zwei Regale gibt es eine gemalte Scheune, dritter Teil von „Üben“ (`#/scheune`, `js/views/scheune.js`). 31 Abzeichen, nur für das Üben (Daniel, ENTSCHEIDUNGEN.md, „Abzeichen neu entwickeln“), Sammlung in [ABZEICHEN.md](ABZEICHEN.md), Bedingungen in `js/abzeichen.js`. Jedes Ding ist eine Ebene über der leeren Scheune, Lagen und Bilder in `js/scheune-daten.js` (erzeugt, nach jeder Änderung an den Bildern `node garten/scheune/app.mjs`). Malen und Lösen: `garten/scheune/setzen2.py`, `ebenen2.py`, `raum2.py`. Daniels Urteil zur neuen Fassung steht aus.
 
-**Name und Symbol (23.12.2026):** Die App heißt „Sänger-App“ (Daniel), vorher „Choristen-App“. Das Symbol zeigt ein offenes Chorliederbuch mit kleinen Noten in Grün, Gold und Beige (Daniel); die genauen Farbtöne sind geschätzt. Vorlage `icon.svg`, nach jeder Änderung `node werkzeug/symbol.mjs`. Die Schlüssel im Browser-Speicher heißen weiter `choristen-app/…`, sonst ginge der Fortschritt verloren.
+**Name und Symbol (23.12.2026):** Die App heißt „Sänger-App“ (Daniel), vorher „Choristen-App“. Das Symbol zeigt ein offenes Chorliederbuch mit Notenzeilen und Text darunter in Grün, Gold und Beige (Daniel); die genauen Farbtöne sind geschätzt. Vorlage `icon.svg`, nach jeder Änderung `node werkzeug/symbol.mjs`. Die Schlüssel im Browser-Speicher heißen weiter `choristen-app/…`, sonst ginge der Fortschritt verloren.
 
 **Nächster Schritt:** Daniel probiert den Garten und die Übungen in der App auf seinem Handy aus. Auf einem echten Handy und in Safari ist der Garten noch nicht geprüft. Offen ist sein Urteil zu Schildkröte, größeren Hütten und Holzbrücke.
 
