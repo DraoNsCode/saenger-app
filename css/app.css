@@ -4176,41 +4176,46 @@ body.in-runde {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
+/* Halb durchsichtige Kreise in einem Hauch der Bereichsfarbe, nur die aktuelle Übung hat einen Rahmen (Daniel, 23.12.2026).
+   Die Farben setzt js/views/garten.js je Bereich: --rahmen und --hauch */
 .garten-zeichen {
-  position: relative;
   flex: none;
-  width: 44px;
-  height: 40px;
-  background: center / contain no-repeat;
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--hauch);
+  opacity: 0.3;
 }
-/* geschafft: nur ein Hauch Grün auf dem Weg (Daniel, 23.12.2026) */
-.garten-station.geschafft .garten-zeichen { background-image: url(../garten/bau/teile/zeichen/geschafft.svg); }
-/* offen: schwarzer Ring, durch die Mitte sieht man den Weg */
-.garten-station.offen .garten-zeichen,
-.garten-station.jetzt .garten-zeichen { background-image: url(../garten/bau/teile/zeichen/offen.svg); }
-/* die nächste: etwas größer, ein Ring geht ruhig nach außen */
+.garten-station.offen .garten-zeichen { opacity: 0.5; }
+.garten-station.geschafft .garten-zeichen {
+  width: 14px;
+  height: 14px;
+  opacity: 0.38;
+}
+/* die aktuelle: Rahmen deckend, Füllung durchsichtig */
 .garten-station.jetzt .garten-zeichen {
-  width: 53px;
-  height: 48px;
+  position: relative;
+  width: 24px;
+  height: 24px;
+  background: none;
+  opacity: 1;
 }
+.garten-station.jetzt .garten-zeichen::before,
 .garten-station.jetzt .garten-zeichen::after {
   content: '';
   position: absolute;
-  left: calc(50% - 18px);
-  top: calc(50% - 15.5px);
-  box-sizing: border-box;
-  width: 36px;
-  height: 26px;
-  border: 2.5px solid #1a1a1a;
   border-radius: 50%;
-  animation: garten-ruft 2.4s ease-out infinite;
 }
-@keyframes garten-ruft {
-  from { transform: scale(1); opacity: 0.6; }
-  70%, to { transform: scale(1.7); opacity: 0; }
+.garten-station.jetzt .garten-zeichen::before {
+  inset: 1px; /* reicht etwas unter den Rahmen, sonst blitzt dazwischen der Weg durch */
+  background: var(--hauch);
+  opacity: 0.62;
 }
-/* im offenen Bereich, aber noch nicht dran */
-.garten-station.zu .garten-zeichen { background-image: url(../garten/bau/teile/zeichen/spaeter.svg); }
+.garten-station.jetzt .garten-zeichen::after {
+  inset: 0;
+  box-shadow: inset 0 0 0 1.5px var(--rahmen); /* kein border: Der Browser rundet 1.5px auf 1px ab */
+}
 .garten-schloss {
   color: #262b30;
   opacity: 0.8;
@@ -4259,7 +4264,6 @@ body.in-runde {
   text-align: center;
 }
 @media (prefers-reduced-motion: reduce) {
-  .garten-station.jetzt .garten-zeichen::after,
   .nebel-schwaden,
   .garten-schein.da { animation: none; }
   .garten-ebene.neu,

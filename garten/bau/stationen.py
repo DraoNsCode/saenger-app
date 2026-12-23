@@ -1,4 +1,4 @@
-# Plätze der Stationen auf dem Weg (23.12.2026, Vorschlag von Claude). app.mjs übernimmt sie in js/garten-daten.js, die Zeichen malt die App (css/app.css).
+# Plätze der Stationen auf dem Weg (23.12.2026, Vorschlag von Claude). app.mjs übernimmt sie in js/garten-daten.js, die Zeichen zeichnet die App (css/app.css).
 #   python garten/bau/stationen.py ziel.jpg  zeichnet sie zur Kontrolle auf alle Bereiche, leer und voll
 # Alle liegen in der Mitte des Weges (Daniel, 23.12.2026: „Die Symbole sollen überall in der Mitte des Weges sein“), gemessen am unbepflanzten Bild,
 # an Toren in der Mitte der Öffnung, am Teich in der Mitte des Trittsteins.
@@ -10,6 +10,23 @@ import sys
 import cv2
 import numpy as np
 from gesamt import ORDNER
+# TON: Farbe der Zeichen je Bereich, aus seinen Blüten, Früchten oder seinem Licht: Rahmen der aktuellen Übung, Füllung aller Kreise (fast weiß, 23.12.2026)
+TON = {
+ "obst": ("#d9638c", "#fce7e8"),  # Blütenrosa
+ "hof": ("#c9482f", "#fce3d8"),  # Ziegelrot
+ "gemuese": ("#d8412f", "#fcded5"),  # Tomatenrot
+ "kraeuter": ("#7d5cc4", "#eee6f2"),  # Lavendelblau
+ "korn": ("#3f68c2", "#e2e8f1"),  # Kornblumenblau
+ "lavendel": ("#7c5fbb", "#ede6f0"),  # Lavendel
+ "terrassen": ("#b5303a", "#fdf1d1"),  # Dahlienrot
+ "rosen": ("#d2546a", "#fbe6e3"),  # Rosenrot
+ "hecken": ("#c55f86", "#fbeae9"),  # Altrosa
+ "teich": ("#2f8fb3", "#e5f2f1"),  # Wasserblau
+ "stein": ("#2f78c8", "#e9f1f3"),  # Enzianblau
+ "kreuzgang": ("#7f62bd", "#f0e9f2"),  # Flieder
+ "wein": ("#8a3f9c", "#eedfea"),  # Traubenviolett
+ "abend": ("#ffc95c", "#fff3d7"),  # Laternengelb
+}
 PLATZ = {
  "obst": [(437, 1650), (493, 1318), (450, 986), (586, 670), (533, 339)],
  "hof": [(474, 1735), (538, 1376), (462, 1017), (570, 659), (513, 300)],

@@ -1,6 +1,6 @@
 // Schreibt js/garten-daten.js für die App (23.12.2026): node garten/bau/app.mjs
 // Quellen: Lernweg (js/lernplan/plan.js), Namen und Bodenfarben (liste.json), Ebenen (teile/<ordner>/plan.json),
-// Überlappung (verbinden.py), Plätze der Stationen (stationen.py), Nebel (nebel.py). Nach jeder Änderung an einem Bild neu laufen lassen:
+// Überlappung (verbinden.py), Plätze und Farben der Stationen (stationen.py), Nebel (nebel.py). Nach jeder Änderung an einem Bild neu laufen lassen:
 // Die Prüfsumme in der Adresse sorgt dafür, dass der Browser das neue Bild lädt.
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -15,6 +15,7 @@ const NAHT = 3; // so viele Bildpunkte rücken die Bereiche zusätzlich zusammen
 const ordner = Object.fromEntries([...lies('gesamt.py').match(/^ORDNER = \{(.*)\}/m)[1].matchAll(/(\d+): "(\w+)"/g)].map((m) => [m[1], m[2]]));
 const ueber = Object.fromEntries([...lies('verbinden.py').matchAll(/"(\w+)": dict\(ueber=(\d+)/g)].map((m) => [m[1], +m[2]]));
 const plaetze = Object.fromEntries([...lies('stationen.py').matchAll(/^ "(\w+)": (\[\(.*\)\])[,}]/gm)].map((m) => [m[1], JSON.parse(m[2].replaceAll('(', '[').replaceAll(')', ']'))]));
+const toene = Object.fromEntries([...lies('stationen.py').matchAll(/^ "(\w+)": \("(#\w{6})", "(#\w{6})"\)/gm)].map((m) => [m[1], [m[2], m[3]]]));
 
 function bild(pfad) {
   const summe = createHash('md5').update(readFileSync(new URL(`teile/${pfad}`, hier))).digest('hex').slice(0, 8);
@@ -47,6 +48,7 @@ for (let n = THEMEN.length + 1; n >= 1; n--) {
     thema: t?.id ?? null,
     name: angabe.name,
     farbe: angabe.boden,
+    ton: t ? toene[o] : null, // Zeichen der Stationen: Rahmen der aktuellen Übung, Füllung
     y,
     grund: bild(`${o}/grund.webp`),
     oben: t ? bild(`${o}/oben.webp`) : null, // Mauer oder Hecke mit durchsichtigem Hintergrund, liegt vor dem nächsten Bereich
@@ -57,7 +59,7 @@ for (let n = THEMEN.length + 1; n >= 1; n--) {
 }
 const nebel = ['decke', 'rand', 'schwaden'].map((n) => `${n}: '${bild(`nebel/${n}.webp`)}'`).join(', ');
 
-const zeile = (b) => `  { thema: ${JSON.stringify(b.thema)}, name: ${JSON.stringify(b.name)}, farbe: '${b.farbe}', y: ${b.y},\n    grund: '${b.grund}', oben: ${b.oben ? `'${b.oben}'` : null},\n    ebenen: [\n${b.ebenen.map((e) => `      { wann: '${e.wann}', bild: '${e.bild}', lage: [${e.lage.join(', ')}] },`).join('\n')}\n    ],\n    stationen: [${b.stationen.map((s) => `{ id: '${s.id}', x: ${s.x}, y: ${s.y} }`).join(', ')}] },`;
+const zeile = (b) => `  { thema: ${JSON.stringify(b.thema)}, name: ${JSON.stringify(b.name)}, farbe: '${b.farbe}', ton: ${b.ton ? `['${b.ton.join("', '")}']` : null}, y: ${b.y},\n    grund: '${b.grund}', oben: ${b.oben ? `'${b.oben}'` : null},\n    ebenen: [\n${b.ebenen.map((e) => `      { wann: '${e.wann}', bild: '${e.bild}', lage: [${e.lage.join(', ')}] },`).join('\n')}\n    ],\n    stationen: [${b.stationen.map((s) => `{ id: '${s.id}', x: ${s.x}, y: ${s.y} }`).join(', ')}] },`;
 writeFileSync(new URL('../../js/garten-daten.js', hier), `// Erzeugt von garten/bau/app.mjs, nicht von Hand ändern.
 // Alle Maße in Bildpunkten bei ${1024} Breite. y: Oberkante des Bereichs im ganzen Garten, darin zählen lage [x, y, Breite, Höhe] und stationen.
 // Reihenfolge wie der Weg: zuerst die Obstwiese (unten), zuletzt die Kapelle (oben). wann: siehe js/garten.js.
