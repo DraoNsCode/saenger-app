@@ -84,7 +84,7 @@ test('Ablauf: Wiederholung mit erster und zweiter Klammer', () => {
   assert.deepEqual(kf.ablauf, [0, 1, 2, 3, 1, 2, 4, 5]);
   assert.deepEqual(
     stellen(kf).map((s) => s.text),
-    ['Auftakt', 'Takt 1', 'Takt 2', 'Takt 3', 'Takt 1, beim 2. Mal', 'Takt 2, beim 2. Mal', 'Takt 4', 'Takt 5']
+    ['Auftakt', 'Takt 1', 'Takt 2', 'Takt 3', 'Takt 1 (Wiederholung)', 'Takt 2 (Wiederholung)', 'Takt 4', 'Takt 5']
   );
 });
 

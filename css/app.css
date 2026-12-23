@@ -1300,7 +1300,6 @@ a {
     animation: none !important;
     transition: none !important;
   }
-  
 }
 
 /* Klaviatur (Etappe 3, „Taste am Klavier“). Weiße Tasten als Reihe, schwarze darüber an den Grenzen. */
@@ -1678,11 +1677,7 @@ a {
   outline: 3px solid var(--tinte-3);
   outline-offset: 2px;
 }
-.lied-symbol {
-  flex: none;
-  display: flex;
-  color: var(--moos);
-}
+
 .lied-text {
   display: flex;
   flex-direction: column;
@@ -1701,10 +1696,7 @@ a {
   font-size: 0.85rem;
   color: var(--tinte-3);
 }
-.lied-ohne {
-  font-size: 0.85rem;
-  color: var(--tinte-3);
-}
+
 /* Zettel-Lieder und Anhören (28.11.2026), Optik vorläufig */
 .lied-marke {
   margin-left: 6px;
@@ -1715,80 +1707,6 @@ a {
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--tinte-2);
-}
-.lied-seite > .knopf {
-  align-self: flex-start;
-  margin-top: 4px;
-}
-.lied-frage {
-  margin: 14px 0 6px;
-  font-weight: 700;
-}
-.lied-anhoeren .sb-varianten {
-  margin-bottom: 6px;
-}
-.lied-art-text {
-  margin: 0 0 6px;
-  color: var(--tinte-2);
-}
-.lied-fortschritt {
-  height: 6px;
-  border-radius: 999px;
-  background: var(--linie);
-  overflow: hidden;
-}
-.lied-fortschritt-balken {
-  height: 100%;
-  width: 0;
-  background: var(--tinte);
-  transition: width 0.25s linear;
-}
-.lied-stelle,
-.lied-tipp {
-  margin: 14px 0 10px;
-  padding: 10px 14px;
-  border-radius: var(--rad);
-  background: var(--blatt);
-}
-.lied-stelle summary,
-.lied-tipp summary {
-  font-weight: 700;
-  cursor: pointer;
-  min-height: 32px;
-  display: flex;
-  align-items: center;
-}
-.lied-stelle-felder {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 8px 0 10px;
-}
-.lied-stelle-felder .feld {
-  flex: 1 1 140px;
-}
-.lied-anhoeren .schalter-zeile {
-  margin-top: 8px;
-}
-/* Überarbeitung 08.12.2026: ganze Zeile antippbar, „Zuletzt geöffnet“, ruhiger Hinweis */
-
-.lieder-zuletzt .sb-abschnitt {
-  margin: 18px 0 2px;
-}
-.lied-ohne {
-  flex: none;
-}
-.lied-schritte {
-  margin: 8px 0 4px;
-  padding-left: 1.3em;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.lied-hinweis {
-  margin: 18px 0 0;
-  font-size: 0.85rem;
-  color: var(--tinte-3);
 }
 
 /* Selbst singen im Lernweg (27.11.2026) */
@@ -1833,7 +1751,7 @@ h2, .abschnitt-titel, .runde-titel, .blatt-titel, .stimm-knopf strong {
 .stimm-knopf strong { font-size: 1.35rem; }
 
 /* Hauptknöpfe und gefüllte Flächen in Moosgrün */
-.knopf.haupt, .ablauf-karte, .chip.an, .tipp-flaeche.gedrueckt, .lied-fortschritt-balken { background: var(--moos); }
+.knopf.haupt, .ablauf-karte, .chip.an, .tipp-flaeche.gedrueckt { background: var(--moos); }
 .chip.an { border-color: var(--moos); }
 .knopf.haupt:hover { background: #33491f; }
 .weiter-leiste { background: linear-gradient(to top, var(--papier) 62%, rgba(238, 240, 229, 0)); }
@@ -1883,24 +1801,15 @@ html[data-streifen='aus'] .runde::before { display: none; }
 .reiter a[aria-current='page'] { color: var(--moos); }
 .reiter a[aria-current='page']::before { background: var(--moos); }
 
-/* Lied-Seite mit Noten und Abspielleiste (08.12.2026). Daniel: Noten in derselben Ansicht ansehen und anhören.
-   Aufbau Claudes Wahl: Handy und Tablet hochkant Noten zuerst, die Leiste fest unten (statt der Reiter),
-   die Einstellungen unter den Noten. Ab 960 px Noten links, Leiste und Einstellungen rechts daneben. */
+/* Lied-Seite (08.12.2026): Die Reiter sind ausgeblendet, dort steht die Abspielleiste. Noten hier, Kopf und Leiste
+   am Ende der Datei („Lieder-Bereich“). */
 body.ohne-reiter .reiter {
   display: none;
 }
 body.ohne-reiter #inhalt {
   padding-bottom: calc(24px + env(safe-area-inset-bottom));
 }
-#inhalt:has(.lied-seite.mit-noten) {
-  max-width: 1240px;
-}
-.lied-seite.mit-leiste {
-  padding-bottom: 150px;
-}
-.lied-seite .seiten-kopf {
-  margin-bottom: 10px;
-}
+
 .lied-noten {
   margin: 0 0 18px;
 }
@@ -1981,11 +1890,7 @@ body.ohne-reiter #inhalt {
 .lied-blaetter.antippbar .lied-bild {
   cursor: pointer;
 }
-.lied-noten-hinweis {
-  margin: 0 0 8px;
-  font-size: 0.9rem;
-  color: var(--tinte-2);
-}
+
 .lied-seiten {
   display: flex;
   align-items: center;
@@ -2008,109 +1913,8 @@ body.ohne-reiter #inhalt {
   margin: 12px 0 6px;
   color: var(--tinte-3);
 }
-.lied-anhoeren {
-  scroll-margin-top: 12px;
-}
-.lied-anhoeren > .lied-frage:first-child {
-  margin-top: 4px;
-}
 
-/* Abspielleiste: auf dem Handy fest am unteren Rand */
-.lied-leiste {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 20;
-  display: grid;
-  gap: 6px;
-  padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
-  background: var(--blatt);
-  border-top: 1px solid var(--linie);
-  box-shadow: 0 -4px 16px rgba(38, 43, 30, 0.08);
-}
-.lied-leiste-oben {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 12px;
-  flex-wrap: wrap;
-  font-size: 0.9rem;
-}
-.lied-leiste .sb-status {
-  min-height: 0;
-  margin-left: auto;
-  text-align: right;
-  font-size: 0.9rem;
-}
-.lied-art-knopf {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  min-height: 32px;
-  padding: 0;
-  border: none;
-  background: none;
-  color: var(--tinte);
-  font: 700 0.95rem/1.2 var(--schrift);
-  cursor: pointer;
-  text-align: left;
-}
-.lied-du-hoerst {
-  font-weight: 400;
-  color: var(--tinte-2);
-}
-.lied-aendern {
-  color: var(--tinte-2);
-  font-weight: 400;
-  font-size: 0.85rem;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.lied-leiste .lied-fortschritt {
-  height: 5px;
-}
 /* Reicht die Breite nicht (schmale Handys), rutscht das Tempo in eine eigene Zeile */
-.lied-leiste-knoepfe {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-}
-.lied-leiste-knoepfe > .knopf {
-  flex: 1 1 0;
-  min-width: max-content;
-  min-height: 48px;
-  padding: 0 8px;
-  font-size: 1rem;
-}
-.lied-tempo {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.lied-tempo .knopf.klein {
-  min-width: 38px;
-  min-height: 48px;
-  padding: 0;
-  font-size: 1.2rem;
-}
-.lied-tempo-wert {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 3.6em;
-  font-weight: 700;
-  font-size: 0.95rem;
-  line-height: 1.15;
-}
-.lied-tempo-wert small {
-  font-weight: 400;
-  font-size: 0.75rem;
-  color: var(--tinte-3);
-}
 
 @media (max-width: 699px) {
   /* Auf dem Handy reichen die Noten bis an den Rand */
@@ -2122,90 +1926,6 @@ body.ohne-reiter #inhalt {
   .lied-blatt canvas {
     border: 1px solid var(--linie);
     border-radius: 6px;
-  }
-}
-@media (min-width: 640px) and (max-width: 959px) {
-  /* Breiter (Handy quer, Tablet): Leiste in einer Zeile, damit die Noten Platz behalten */
-  .lied-leiste {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas: 'knoepfe oben' 'knoepfe balken';
-    align-items: center;
-    column-gap: 16px;
-    padding-top: 6px;
-  }
-  .lied-leiste-oben {
-    grid-area: oben;
-  }
-  .lied-leiste .lied-fortschritt {
-    grid-area: balken;
-  }
-  .lied-leiste-knoepfe {
-    grid-area: knoepfe;
-  }
-  .lied-leiste-knoepfe > .knopf {
-    flex: none;
-    padding: 0 18px;
-  }
-  .lied-seite.mit-leiste {
-    padding-bottom: 100px;
-  }
-}
-@media (min-width: 700px) and (max-width: 959px) {
-  .lied-leiste {
-    left: 50%;
-    right: auto;
-    width: min(900px, calc(100vw - 24px));
-    transform: translateX(-50%);
-    border: 1px solid var(--linie);
-    border-bottom: none;
-    border-radius: 16px 16px 0 0;
-  }
-}
-@media (min-width: 960px) {
-  /* Breit: Noten links, rechts Leiste und Einstellungen, die beim Lesen der Noten stehen bleiben */
-  .lied-seite.mit-noten .lied-raster {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 360px;
-    gap: 28px;
-    align-items: start;
-  }
-  .lied-seite.mit-noten .lied-seitenteil {
-    grid-row: 1;
-    grid-column: 2;
-    position: sticky;
-    top: 12px;
-    max-height: calc(100dvh - 24px);
-    overflow-y: auto;
-    padding: 2px 4px 12px 2px;
-  }
-  .lied-seite.mit-noten .lied-noten {
-    grid-row: 1;
-    grid-column: 1;
-  }
-  .lied-leiste {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    margin-bottom: 14px;
-    padding: 12px 14px;
-    border: 1px solid var(--linie);
-    border-radius: var(--rad);
-    box-shadow: var(--schatten);
-  }
-  .lied-art-knopf {
-    display: none;
-  }
-  .lied-leiste .sb-status {
-    margin-left: 0;
-    text-align: left;
-  }
-  /* In der Spalte rechts: Start und Einsatzton nebeneinander, das Tempo darunter */
-  .lied-tempo {
-    flex-basis: 100%;
-    justify-content: center;
-  }
-  .lied-seite.mit-leiste {
-    padding-bottom: 0;
   }
 }
 
@@ -2346,10 +2066,7 @@ body.ohne-reiter #inhalt {
     max-width: 960px;
     margin-inline: auto;
   }
-  
-  #inhalt > .lied-seite.mit-noten {
-    max-width: 1240px;
-  }
+
   /* Runden, Anmelden und Start: ohne Leiste, ruhig in der Mitte */
   body.in-runde #inhalt {
     max-width: 640px;
@@ -2482,10 +2199,7 @@ html[data-kopf='klein'] .seite::before {
   padding-left: 44px;
   background: var(--blatt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6' fill='none' stroke='%23666d58' stroke-width='2'/%3E%3Cpath d='M15 15l5 5' stroke='%23666d58' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") 14px center / 20px no-repeat;
 }
-.lieder-zuletzt .lieder-liste {
-  margin-bottom: 6px;
-}
-.lieder-zuletzt .sb-abschnitt,
+
 .seite-lieder > .sb-status {
   margin: 14px 2px 8px;
   font-size: 0.9rem;
@@ -2549,9 +2263,7 @@ html[data-kopf='klein'] .seite::before {
   color: var(--gold-tief);
   font-size: 0.75rem;
 }
-.lied-ohne {
-  font-size: 0.8rem;
-}
+
 @media (min-width: 1000px) {
   /* Breit: zwei Spalten in einer Karte */
   .seite-lieder .lieder-liste {
@@ -2569,13 +2281,6 @@ html[data-kopf='klein'] .seite::before {
   }
 }
 
-/* ---------- Lied-Seite: Titel kleiner, damit die Noten weiter oben beginnen ---------- */
-.lied-seite h1 {
-  font-size: 1.8rem;
-}
-.lied-seite .unterzeile {
-  margin-top: 2px;
-}
 .lied-noten-kopf h2 {
   font-size: 1.15rem;
 }
@@ -2802,8 +2507,7 @@ a.themen-eintrag:hover {
   background: var(--moos) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4L18 8' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat;
 }
 .lautstaerke input[type='range'],
-.schalter-zeile input,
-.lied-anhoeren input[type='checkbox'] {
+.schalter-zeile input {
   accent-color: var(--moos);
 }
 
@@ -2871,78 +2575,13 @@ a.themen-eintrag:hover {
   padding: 0 8px;
   font-size: 0.95rem;
 }
-.lied-noten-hinweis {
-  margin: 0 0 6px;
-  font-size: 0.85rem;
-  color: var(--tinte-3);
-}
+
 @media (max-width: 699px) {
   .lied-groesse-text {
     display: none;
   }
-  /* Kein Streifen über der Lied-Seite: oben gleich Rückweg und Titel */
-  .lied-seite::before {
-    display: none;
-  }
-  .lied-seite h1 {
-    font-size: 1.6rem;
-  }
-  .lied-seite .seiten-kopf {
-    margin-bottom: 6px;
-  }
-  .lied-seite .unterzeile {
-    font-size: 0.9rem;
-  }
-}
-@media (max-width: 639px) {
-  /* Abspielleiste flacher: der Fortschritt als Linie ganz oben, darunter eine Zeile Text und die Knöpfe */
-  .lied-leiste {
-    gap: 4px;
-    padding-top: 0;
-  }
-  .lied-leiste .lied-fortschritt {
-    order: -1;
-    height: 4px;
-    margin: 0 -12px 4px;
-    border-radius: 0;
-  }
-  .lied-leiste-oben {
-    flex-wrap: nowrap;
-    align-items: center;
-    min-height: 30px;
-  }
-  .lied-art-knopf {
-    flex: 1 1 auto;
-    min-width: 0;
-    min-height: 30px;
-    align-items: center;
-    overflow: hidden;
-    white-space: nowrap;
-  }
-  .lied-art-knopf > * {
-    flex: none;
-  }
-  .lied-leiste .sb-status {
-    flex: 0 1 auto;
-    min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    font-size: 0.82rem;
-  }
-  .lied-leiste-knoepfe > .knopf,
-  .lied-tempo .knopf.klein {
-    min-height: 46px;
-  }
-  .lied-seite.mit-leiste {
-    padding-bottom: 118px;
-  }
-}
-@media (max-width: 419px) {
-  /* Schmal: „Du hörst:“ weglassen, der Name der Art reicht */
-  .lied-du-hoerst {
-    display: none;
-  }
+
+  
 }
 
 /* ---------- Übungen in „Besser singen“ auf Handy und Tablet (10.12.2026, Claudes Wahl) ----------
@@ -3184,8 +2823,7 @@ a.themen-eintrag:hover {
 }
 
 /* ---------- 5. Abschnitte: klein, Großbuchstaben, moosgrün ---------- */
-.seite .abschnitt,
-.lieder-zuletzt .sb-abschnitt {
+.seite .abschnitt {
   margin: 26px 2px 10px;
   font: 700 0.78rem/1.2 var(--schrift);
   letter-spacing: 0.09em;
@@ -4270,40 +3908,627 @@ body.in-runde {
   .garten-nebel.geht { transition: none; }
 }
 
-/* ---------- Eigene Lieder (23.12.2026, js/views/lieder.js) ---------- */
+/* =====================================================================================================
+   Lieder-Bereich (23.12.2026, Claudes Wahl, ENTSCHEIDUNGEN.md „Lieder-Bereich“): js/views/lieder.js und lied.js
+   ===================================================================================================== */
+
+/* ---------- Liste ---------- */
 .stern-knopf {
   flex: none;
   display: grid;
   justify-items: center;
   align-content: center;
   gap: 1px;
-  min-width: 64px;
+  min-width: 52px;
   min-height: 48px;
-  padding: 0 4px;
+  padding: 0;
   border: 0;
   border-radius: 12px;
   background: none;
-  color: var(--moos);
-  font: 400 0.78rem/1.2 var(--schrift);
+  color: var(--tinte-3);
+  font: 400 0.75rem/1.2 var(--schrift);
   cursor: pointer;
+}
+.stern-knopf[aria-pressed='true'] {
+  color: var(--gold);
 }
 .stern-knopf:hover {
   background: var(--hover);
 }
+.stern-knopf:focus-visible {
+  outline-offset: -3px;
+}
+.lieder-liste {
+  gap: 0;
+}
+.lieder-liste > li > .stern-knopf {
+  flex: 0 0 56px;
+  border-radius: 0;
+}
+.lieder-liste .lied {
+  grid-template-columns: 3.4em minmax(0, 1fr);
+  padding-right: 4px;
+}
+.seite-lieder > .sb-status {
+  margin: 4px 2px 8px;
+  min-height: 0;
+  font-size: 0.9rem;
+}
+.seite-lieder .lieder-eigene > .abschnitt:first-child {
+  margin-top: 8px;
+}
+/* Zuletzt geöffnet: eine Reihe zum Wischen, bis an den Bildschirmrand */
+.lieder-reihe {
+  display: flex;
+  gap: 10px;
+  margin: 0 -18px;
+  padding: 0 18px 6px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding: 18px;
+  scrollbar-width: none;
+}
+.lieder-reihe::-webkit-scrollbar {
+  display: none;
+}
+.lied-karte {
+  flex: 0 0 152px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 104px;
+  padding: 12px;
+  border: var(--rand);
+  border-radius: var(--rad);
+  background: var(--blatt);
+  color: inherit;
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+.lied-karte:hover {
+  background: var(--hover);
+}
+.lied-karte .lied-kennung {
+  min-height: 26px;
+  padding: 0 9px;
+  border-radius: 8px;
+}
+.lied-karte.zettel .lied-kennung {
+  background: #f1ead9;
+  color: var(--gold-tief);
+}
+.lied-karte .lied-titel {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
 .lieder-merken {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 10px 2px 0;
-  font-size: 0.9rem;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px dashed var(--zeile);
+  border-radius: var(--rad);
   color: var(--tinte-2);
+  font-size: 0.95rem;
 }
 .lieder-merken svg {
   flex: none;
+  color: var(--gold);
+}
+.lieder-leer {
+  padding: 28px 0;
+  text-align: center;
+  color: var(--tinte-2);
+}
+@media (min-width: 1000px) {
+  .lieder-reihe {
+    margin: 0;
+    padding: 0 0 6px;
+    flex-wrap: wrap;
+  }
+  .lied-karte {
+    flex: 1 1 140px;
+    max-width: 180px;
+  }
+  .seite-lieder .lieder-filter {
+    flex-direction: row;
+    align-items: center;
+  }
+  .seite-lieder .lieder-filter .eingabe {
+    flex: 1;
+  }
+}
+
+/* ---------- Lied-Seite: Kopf ---------- */
+#inhalt:has(.lied-seite.mit-noten) {
+  max-width: 1240px;
+}
+.lied-seite::before {
+  display: none;
+}
+.lied-kopf {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 60px;
+  margin: 0 -18px;
+  padding: calc(4px + env(safe-area-inset-top)) 8px 4px 4px;
+  background: var(--papier);
+}
+.lied-zurueck {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 48px;
+  border-radius: 12px;
   color: var(--moos);
 }
-/* Einstellungen als Blatt über den Noten: Die aufklappbaren Zeilen heben sich vom Blatt ab */
-.blatt .lied-stelle,
-.blatt .lied-tipp {
+.lied-zurueck:hover {
+  background: var(--hover);
+}
+.lied-kopf-text {
+  flex: 1;
+  min-width: 0;
+}
+.lied-kopf h1 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+  padding-bottom: 0.1em;
+  font-size: 1.25rem;
+  line-height: 1.12;
+}
+.lied-kopf p {
+  margin: 1px 0 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  color: var(--tinte-2);
+}
+.lied-stimm-knopf {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1px;
+  min-width: 54px;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--tinte-3);
+  font: 400 0.75rem/1.2 var(--schrift);
+  cursor: pointer;
+}
+.lied-stimm-knopf:hover {
+  background: var(--hover);
+}
+.lied-fehler {
+  list-style: none;
+  padding: 0;
+}
+.lied-nur-noten {
+  margin: 4px 0 10px;
+  color: var(--tinte-2);
+}
+.lied-noten {
+  margin-bottom: 0;
+}
+.lied-noten-kopf {
+  min-height: 42px;
+  margin-bottom: 2px;
+}
+.lied-seiten .knopf,
+.lied-groesse .knopf {
+  min-width: 42px;
+  min-height: 42px;
+}
+/* Die Stelle, die man übt: ocker, darüber der klingende Takt in Grün */
+.lied-geuebt {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(214, 160, 50, 0.24);
+  mix-blend-mode: multiply;
+}
+
+/* ---------- Lied-Seite: Abspielleiste ---------- */
+.lied-seite.mit-leiste {
+  padding-bottom: calc(var(--leiste-hoehe, 190px) + 8px);
+}
+body.ohne-reiter #inhalt:has(.mit-leiste) {
+  padding-bottom: 0;
+}
+.lied-leiste {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 10px max(12px, calc(50% - 330px)) calc(8px + env(safe-area-inset-bottom));
+  background: var(--blatt);
+  border-top: 1px solid var(--linie);
+  box-shadow: 0 -4px 16px rgba(38, 43, 30, 0.1);
+}
+/* Was man hört: vier gleich breite Felder */
+.lied-arten {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  border-radius: 14px;
   background: var(--papier);
+}
+.lied-art {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 46px;
+  padding: 2px;
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  color: var(--tinte-2);
+  font: 700 0.86rem/1.2 var(--schrift);
+  cursor: pointer;
+}
+.lied-art:hover {
+  background: var(--hover);
+}
+.lied-art[aria-pressed='true'] {
+  background: var(--moos);
+  color: #fff;
+}
+/* Wo man ist */
+.lied-lauf-text {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  font-size: 0.88rem;
+}
+.lied-ort {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.lied-zeit {
+  flex: none;
+  color: var(--tinte-2);
+  font-variant-numeric: tabular-nums;
+}
+.lied-weiter {
+  min-height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gruen-hell);
+  color: var(--moos);
+  font: 700 0.88rem/1 var(--schrift);
+  cursor: pointer;
+}
+.lied-strahl {
+  --bis: 0%;
+  --bahn: linear-gradient(to right, var(--moos) var(--bis), var(--linie) var(--bis));
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.lied-strahl.mit-stelle {
+  --bahn: linear-gradient(to right, var(--linie) var(--sv), #d9ae52 var(--sv), #d9ae52 var(--sb), var(--linie) var(--sb));
+}
+.lied-strahl::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bahn);
+}
+.lied-strahl::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bahn);
+}
+.lied-strahl::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border: 3px solid var(--blatt);
+  border-radius: 50%;
+  background: var(--moos);
+  box-shadow: 0 0 0 1px var(--moos);
+}
+.lied-strahl::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--blatt);
+  border-radius: 50%;
+  background: var(--moos);
+  box-shadow: 0 0 0 1px var(--moos);
+}
+/* Fünf Knöpfe, Start in der Mitte */
+.lied-knoepfe {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+}
+.lied-knopf {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--tinte);
+  font: 400 0.75rem/1.2 var(--schrift);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.lied-knopf-zeichen {
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  height: 40px;
+  padding: 0 6px;
+  border-radius: 12px;
+}
+.lied-knopf-zeichen b {
+  font-size: 1rem;
+}
+.lied-knopf:hover:not(:disabled) .lied-knopf-zeichen {
+  background: var(--hover);
+}
+.lied-knopf:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.lied-knopf[aria-expanded='true'] .lied-knopf-zeichen {
+  background: var(--gruen-hell);
+}
+.lied-knopf.an .lied-knopf-zeichen {
+  background: #f1ead9;
+  color: var(--gold-tief);
+}
+.lied-start .lied-knopf-zeichen,
+.lied-start:hover:not(:disabled) .lied-knopf-zeichen {
+  width: 60px;
+  height: 52px;
+  border-radius: 18px;
+  background: var(--moos);
+  color: #fff;
+}
+.lied-start {
+  font-weight: 700;
+}
+.lied-start.laeuft .lied-knopf-zeichen,
+.lied-start.laeuft:hover:not(:disabled) .lied-knopf-zeichen {
+  background: var(--tinte);
+}
+/* Fach über der Leiste: Stelle oder Tempo */
+.lied-fach {
+  position: relative;
+  margin: -10px calc(-1 * max(12px, calc(50vw - 330px))) 2px;
+  padding: 10px calc(max(12px, calc(50vw - 330px)) + 40px) 10px max(12px, calc(50vw - 330px));
+  background: #f6efdd;
+  border-bottom: 1px solid var(--linie);
+}
+.lied-fach-zu {
+  position: absolute;
+  top: 2px;
+  right: max(2px, calc(50vw - 336px));
+}
+.lied-fach-text {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+.lied-fach .knopf.klein {
+  min-height: 42px;
+}
+.lied-fach-knoepfe,
+.lied-tempo-zeile,
+.lied-fach-felder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lied-fach-felder {
+  gap: 6px;
+  margin-right: -40px;
+  font-size: 0.9rem;
+  color: var(--tinte-2);
+}
+.lied-fach-felder .eingabe {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 6px;
+  font-size: 0.95rem;
+}
+.lied-tempo-zeile strong {
+  min-width: 3.4em;
+  text-align: center;
+  font-size: 1.15rem;
+}
+.lied-tempo-zeile .knopf:not(:last-child) {
+  min-width: 56px;
+  font-size: 1.3rem;
+}
+.lied-tempo-zeile .knopf:last-child {
+  margin-left: auto;
+}
+
+/* ---------- Lied-Seite: Stimme, Klavier, Tipps ---------- */
+.lied-einstellungen .abschnitt {
+  margin: 22px 0 10px;
+  font: 700 0.78rem/1.2 var(--schrift);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--moos);
+}
+.lied-einstellungen .abschnitt:first-child {
+  margin-top: 4px;
+}
+.lied-schritte {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.3em;
+}
+.lied-klein {
+  margin: 16px 0 0;
+  font-size: 0.88rem;
+  color: var(--tinte-2);
+}
+@media (max-width: 959px) {
+  .lied-raster .lied-einstellungen {
+    display: none;
+  }
+}
+@media (min-width: 640px) and (max-width: 959px) {
+  /* Tablet und Handy quer: die Hörarten neben den Knöpfen, damit die Leiste flach bleibt */
+  .lied-leiste {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 20px;
+    padding-inline: 16px;
+  }
+  .lied-fach,
+  .lied-lauf {
+    grid-column: 1 / -1;
+  }
+  .lied-fach {
+    margin-inline: -16px;
+    padding: 10px 56px 10px 16px;
+  }
+  .lied-fach-zu {
+    right: 6px;
+  }
+  .lied-lauf {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .lied-lauf-text {
+    flex: 0 0 21em;
+  }
+  /* erste Zeile: Fach, dann der Zeitstrahl, darunter Hörarten und Knöpfe nebeneinander */
+  .lied-lauf {
+    order: 1;
+  }
+  .lied-arten {
+    order: 2;
+    align-self: center;
+  }
+  .lied-knoepfe {
+    order: 3;
+  }
+  .lied-arten[hidden] + .lied-lauf + .lied-knoepfe {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-height: 480px) and (max-width: 959px) {
+  /* Handy quer: Der Kopf rollt mit weg, die Leiste wird so flach wie möglich */
+  .lied-kopf {
+    position: static;
+  }
+  .lied-leiste {
+    gap: 0 20px;
+    padding-top: 2px;
+    padding-bottom: calc(2px + env(safe-area-inset-bottom));
+  }
+  .lied-knopf-zeichen {
+    height: 30px;
+  }
+  .lied-start .lied-knopf-zeichen,
+  .lied-start:hover:not(:disabled) .lied-knopf-zeichen {
+    height: 34px;
+  }
+  .lied-art {
+    min-height: 40px;
+  }
+}
+@media (min-width: 960px) {
+  /* Breit: Noten links, Leiste und Einstellungen rechts daneben; sie bleiben beim Lesen stehen */
+  .lied-kopf {
+    position: static;
+    margin: 0;
+    padding: 14px 0 8px;
+  }
+  .lied-zurueck {
+    margin-left: -10px;
+  }
+  .lied-kopf h1 {
+    font-size: 1.8rem;
+  }
+  .lied-kopf p {
+    font-size: 0.92rem;
+  }
+  .lied-stimm-knopf {
+    display: none;
+  }
+  .lied-seite.mit-leiste {
+    padding-bottom: 0;
+  }
+  .lied-seite.mit-noten .lied-raster {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 372px;
+    gap: 28px;
+    align-items: start;
+  }
+  .lied-seite.mit-noten .lied-seitenteil {
+    grid-row: 1;
+    grid-column: 2;
+    position: sticky;
+    top: 12px;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    padding: 2px 4px 12px 2px;
+  }
+  .lied-seite.mit-noten .lied-noten {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .lied-leiste {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 18px;
+    padding: 14px;
+    border: 1px solid var(--linie);
+    border-radius: var(--rad);
+    box-shadow: var(--schatten);
+    overflow: hidden;
+  }
+  .lied-fach {
+    margin: -14px -14px 6px;
+    padding: 12px 46px 12px 14px;
+  }
+  .lied-fach-zu {
+    right: 4px;
+  }
 }

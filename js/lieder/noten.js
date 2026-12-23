@@ -81,9 +81,9 @@ function hochkant(s) {
   return ((s.rahmen.y1 - s.rahmen.y0) * v.height) / ((s.rahmen.x1 - s.rahmen.x0) * v.width);
 }
 
-// Die Noten eines Liedes. untenFrei(): wie viel unten am Bildschirm verdeckt ist (feste Abspielleiste).
-// Ergebnis: { el, takte(kf, beiAntippen), markiere(taktindex | null), aufraeumen }
-export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0 } = {}) {
+// Die Noten eines Liedes. untenFrei() und obenFrei(): wie viel am Bildschirm verdeckt ist (Abspielleiste, stehender Kopf).
+// Ergebnis: { el, takte(kf, beiAntippen), markiere(taktindex | null), stelle([taktindex]), aufraeumen }
+export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0, obenFrei = () => 0 } = {}) {
   const blaetter = h('div', { class: 'lied-blaetter', tabindex: '0', 'aria-label': 'Notenseiten. Zum Blättern seitlich wischen.' });
   const status = h('p', { class: 'lied-noten-status' }, 'Noten werden geladen …');
   const kleiner = h('button', { class: 'knopf zweit klein', type: 'button', 'aria-label': 'Noten kleiner' }, '−');
@@ -93,13 +93,11 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0 } = {})
   const vor = h('button', { class: 'knopf zweit klein', type: 'button', 'aria-label': 'Nächste Seite' }, '›');
   const seitenText = h('span', { class: 'lied-seiten-text', 'aria-live': 'polite' });
   const blaettern = h('div', { class: 'lied-seiten', hidden: true }, zurueck, seitenText, vor);
-  const hinweis = h('p', { class: 'lied-noten-hinweis', hidden: true }, 'Tippe in die Noten, um dort zu starten.');
   // Blättern und Größe in einer Zeile über den Noten (10.12.2026, Claudes Wahl), damit die Noten weiter oben beginnen
   const el = h(
     'section',
     { class: 'lied-noten', 'aria-label': titel },
     h('div', { class: 'lied-noten-kopf' }, h('h2', { class: 'sr' }, 'Noten'), blaettern, steuerung),
-    hinweis,
     blaetter,
     status
   );
@@ -143,7 +141,6 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0 } = {})
     steuerung.hidden = true;
     blaettern.hidden = true;
     blaetter.hidden = true;
-    hinweis.hidden = true;
     status.hidden = false;
     status.replaceChildren(
       'Die Noten lassen sich hier nicht anzeigen. ',
@@ -177,7 +174,8 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0 } = {})
       ruhig = setTimeout(() => {
         if (aktuell === ruhigeSeite) return;
         ruhigeSeite = aktuell;
-        if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const dy = blaetter.getBoundingClientRect().top - obenFrei() - 8;
+        if (dy < 0) window.scrollBy({ top: dy, behavior: 'smooth' });
       }, 160);
     },
     { passive: true }
@@ -190,8 +188,9 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0 } = {})
   let markiert = null; // Taktindex, der gerade klingt
   let abspielSeite = null; // Seite (ab 0), auf der das Abspielen zuletzt war
   let marken = [];
+  let geuebt = []; // Takte der Stelle, die man gerade übt (23.12.2026): ocker hinterlegt, unter der grünen Markierung
+  let stellenMarken = [];
 
-  const zeigeHinweis = () => (hinweis.hidden = !(lage && beiAntippen && seiten.length && status.hidden && !blaetter.hidden));
   // Rahmen in PDF-Punkten -> Lage auf dem Bild der Seite (ohne weißen Rand) in Prozent
   const anteile = (s, [, x0, y0, x1, y1]) => {
     const v = s.seite.getViewport({ scale: 1 });
@@ -206,18 +205,22 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0 } = {})
     const u = p((y1 + RAND_Y - by) / bh);
     return { left: `${l}%`, top: `${o}%`, width: `${r - l}%`, height: `${u - o}%` };
   };
-  const zeigeMarke = () => {
-    for (const m of marken) m.remove();
-    marken = [];
-    const t = lage && markiert != null ? lage.takte[markiert] : null;
-    for (const r of t?.r || []) {
+  const lege = (ti, klasse) =>
+    (lage?.takte[ti]?.r || []).flatMap((r) => {
       const s = seiten[r[0] - 1];
-      if (!s) continue;
-      const m = h('div', { class: 'lied-takt', 'aria-hidden': 'true' });
+      if (!s) return [];
+      const m = h('div', { class: klasse, 'aria-hidden': 'true' });
       Object.assign(m.style, anteile(s, r));
       s.bild.appendChild(m);
-      marken.push(m);
-    }
+      return [m];
+    });
+  const zeigeMarke = () => {
+    for (const m of marken) m.remove();
+    marken = markiert != null ? lege(markiert, 'lied-takt') : [];
+  };
+  const zeigeStelle = () => {
+    for (const m of stellenMarken) m.remove();
+    stellenMarken = geuebt.flatMap((ti) => lege(ti, 'lied-geuebt'));
   };
   const seiteVon = (ti) => (lage?.takte[ti]?.r?.[0]?.[0] ?? 0) - 1;
 
@@ -236,11 +239,12 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0 } = {})
     const links = r.left - blatt.getBoundingClientRect().left;
     if (links < 0 || links + r.width > blatt.clientWidth) blatt.scrollTo({ left: blatt.scrollLeft + links - 16, behavior: 'smooth' });
     const unten = window.innerHeight - untenFrei() - 8;
-    if (r.top >= 8 && r.bottom <= unten) return;
+    const oben = obenFrei() + 8;
+    if (r.top >= oben && r.bottom <= unten) return;
     // Passt der Takt zusammen mit dem Anfang der Seite auf den Bildschirm, den Anfang zeigen, sonst etwas Luft über dem
     // Takt lassen (dort steht oft Liedtext)
     const seiteOben = blaetter.getBoundingClientRect().top;
-    const dy = r.bottom - seiteOben + 16 <= unten ? seiteOben - 8 : r.top - Math.min(80, unten * 0.2);
+    const dy = r.bottom - seiteOben + oben + 8 <= unten ? seiteOben - oben : r.top - oben - Math.min(72, (unten - oben) * 0.2);
     window.scrollBy({ top: dy, behavior: 'smooth' });
   };
 
@@ -378,11 +382,11 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0 } = {})
     blaettern.hidden = seiten.length < 2;
     zeigeSeite();
     zeigeMarke();
+    zeigeStelle();
     await zeichneAlle();
     if (weg) return;
     status.hidden = true;
     steuerung.hidden = false;
-    zeigeHinweis();
     if (markiert != null) markiere(markiert); // das Abspielen lief schon, bevor die Noten da waren
   })().catch(fehler);
 
@@ -395,9 +399,13 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0 } = {})
       beiAntippen = beim;
       blaetter.classList.add('antippbar');
       zeigeMarke();
-      zeigeHinweis();
+      zeigeStelle();
     },
     markiere,
+    stelle: (takte) => {
+      geuebt = takte;
+      zeigeStelle();
+    },
     aufraeumen: () => {
       weg = true;
       clearTimeout(spaeter);

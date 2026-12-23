@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import { filtere } from '../js/konto.js';
 import { mische } from '../js/abgleich.js';
 import { ersetzeZustand, zustand, aendere, merkeBereich, startAdresse, ergebnisErfassen, zuruecksetzen } from '../js/speicher.js';
+import { liedWahl, merkeWahl } from '../js/lieder/merken.js';
+import { stelleAus } from '../js/lieder/plan.js';
 import { wegStationen } from '../js/lernplan/plan.js';
 
 test('Suche nach der Kategorie: Treffer im Titel stehen vorn, sonst bleibt die Reihenfolge', () => {
@@ -37,4 +39,35 @@ test('Fortschritt zurücksetzen lässt „Meine Lieder“ stehen', () => {
   ersetzeZustand({ stimme: 'A', ueben: { ablauf: {}, gemerkt: { 'D 1': { an: true, am: 1 } } } });
   zuruecksetzen();
   assert.deepEqual(zustand().ueben.gemerkt, { 'D 1': { an: true, am: 1 } });
+});
+
+test('Suche nach der Nummer: Beim Tippen steht das genaue Lied vorn, dann die mit demselben Anfang', () => {
+  const l = (n) => ({ id: n, sprache: 'D', kennung: `D ${n}`, nummer: n, titel: 'Lied', kategorie: null });
+  assert.deepEqual(filtere([l(1), l(14), l(40), l(4), l(47)], '4').map((x) => x.id), [4, 40, 47]);
+});
+
+test('Einstellungen je Lied: auf zwei Geräten gilt die letzte Wahl, Zurücksetzen lässt sie stehen', () => {
+  const a = { stimme: 'A', ueben: { ablauf: {}, wahl: { 'D 1': { tempo: 0.8, am: 10 }, 'D 2': { art: 'nur', am: 9 } } } };
+  const b = { stimme: 'A', ueben: { ablauf: {}, wahl: { 'D 1': { tempo: 1, am: 20 }, 'R 3': { art: 'alle', am: 1 } } } };
+  const soll = { 'D 1': { tempo: 1, am: 20 }, 'D 2': { art: 'nur', am: 9 }, 'R 3': { art: 'alle', am: 1 } };
+  assert.deepEqual(mische(a, b).ueben.wahl, soll);
+  assert.deepEqual(mische(b, a).ueben.wahl, soll);
+  ersetzeZustand({ stimme: 'A', ueben: { ablauf: {}, wahl: soll } });
+  zuruecksetzen();
+  assert.deepEqual(zustand().ueben.wahl, soll);
+  merkeWahl('D 2', { tempo: 0.7 });
+  assert.equal(liedWahl('D 2').art, 'nur');
+  assert.equal(liedWahl('D 2').tempo, 0.7);
+});
+
+test('Eine Stelle aus zwei angetippten Takten: das kürzeste Stück, auch rund um eine Wiederholung', () => {
+  const kf = { ablauf: [0, 1, 2, 0, 1, 2, 3, 4] };
+  assert.deepEqual(stelleAus(kf, 0, 1), { von: 0, bis: 1 });
+  assert.deepEqual(stelleAus(kf, 1, 1), { von: 1, bis: 1 });
+  // Takt 2 und 3 liegen erst nach der Wiederholung nebeneinander
+  assert.deepEqual(stelleAus(kf, 2, 3), { von: 5, bis: 6 });
+  // verkehrt herum angetippt
+  assert.deepEqual(stelleAus(kf, 4, 2), { von: 5, bis: 7 });
+  // zweiter Schluss: Takt 1 kommt nie vor Takt 2 dieses Durchgangs
+  assert.deepEqual(stelleAus({ ablauf: [3, 1] }, 1, 3), { von: 0, bis: 1 });
 });

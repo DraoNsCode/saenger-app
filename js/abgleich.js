@@ -70,6 +70,10 @@ export function mische(a, b) {
   const gemerkt = { ...(b.ueben?.gemerkt || {}) };
   for (const [k, g] of Object.entries(a.ueben?.gemerkt || {})) if (!gemerkt[k] || g.am >= gemerkt[k].am) gemerkt[k] = g;
   if (Object.keys(gemerkt).length) ergebnis.ueben.gemerkt = gemerkt;
+  // Einstellungen je Lied (js/lieder/merken.js): ebenso
+  const wahl = { ...(b.ueben?.wahl || {}) };
+  for (const [k, w] of Object.entries(a.ueben?.wahl || {})) if (!wahl[k] || w.am >= wahl[k].am) wahl[k] = w;
+  if (Object.keys(wahl).length) ergebnis.ueben.wahl = wahl;
   return ergebnis;
 }
 

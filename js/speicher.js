@@ -86,11 +86,12 @@ export function aendere(fn) {
 export function zuruecksetzen() {
   const stimme = z.stimme;
   const einstellungen = z.einstellungen;
-  const gemerkt = z.ueben?.gemerkt; // „Meine Lieder“ sind kein Fortschritt
+  const { gemerkt, wahl } = z.ueben || {}; // „Meine Lieder“ und die Einstellungen je Lied sind kein Fortschritt
   z = leer();
   z.stimme = stimme;
   z.einstellungen = einstellungen;
   if (gemerkt) z.ueben.gemerkt = gemerkt;
+  if (wahl) z.ueben.wahl = wahl;
   speichere();
 }
 

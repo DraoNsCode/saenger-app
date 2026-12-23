@@ -253,94 +253,127 @@ async function pruefeGeraet(browser, basis, geraet) {
     await bild('ueben-lieder-zettel');
     await seite.locator('.lieder-filter .chip', { hasText: 'Alle' }).click();
   });
-  // Ein Lied mit Noten anhören (Stufe 2, Noten in der Seite seit 08.12.2026): Seite, Start, umschalten, blättern,
-  // Noten größer, Stelle, Stopp. Die Leiste steht fest unten (Handy) oder rechts (PC), deshalb auch Bilder nur vom Bildschirm.
+  // Ein Lied mit Noten anhören (Lieder-Bereich, 23.12.2026): Start, umschalten, blättern, Größe, Antippen, Weiter,
+  // Stelle, Tempo. Die Leiste steht fest unten (Handy) oder rechts (PC), deshalb Bilder nur vom Bildschirm.
   await schritt('ueben-lied', async () => {
+    const melde = (text) => probleme.push(`${geraet.name}, ${wo}: ${text}`);
+    const ort = () => seite.locator('.lied-ort').textContent();
+    const start = seite.locator('.lied-start');
+    const seiteNr = () => seite.locator('.lied-seiten-text').textContent();
     await geheZu('#/ueben/lied/1');
-    await seite.waitForSelector('.lied-anhoeren');
-    await seite.waitForSelector('.lied-blaetter canvas');
+    await seite.waitForSelector('.lied-leiste');
     await seite.waitForSelector('.lied-groesse:not([hidden])');
-    if ((await seite.locator('.lied-blaetter canvas').count()) !== 2) probleme.push(`${geraet.name}, ueben-lied: Das Noten-PDF hat zwei Seiten, gezeigt werden ${await seite.locator('.lied-blaetter canvas').count()}`);
+    const zahl = await seite.locator('.lied-blaetter canvas').count();
+    if (zahl !== 2) melde(`Das Noten-PDF hat zwei Seiten, gezeigt werden ${zahl}`);
     // Auf dem Handy steht die Abspielleiste statt der Reiter unten; am PC bleibt die Seitenleiste (10.12.2026)
-    if (geraet.name === 'handy' && (await seite.locator('.reiter').isVisible())) probleme.push(`${geraet.name}, ueben-lied: Die Reiter unten sind auf der Lied-Seite noch zu sehen`);
-    await bild('ueben-lied');
-    await bild('ueben-lied-bildschirm', { ganz: false });
-    await seite.locator('.lied-leiste .knopf', { hasText: 'Start' }).click();
-    await seite.waitForTimeout(1500);
-    await seite.locator('.lied-anhoeren .chip', { hasText: 'Ohne meine Stimme' }).click();
-    await seite.waitForTimeout(600);
-    // Seiten einzeln (08.12.2026): zur zweiten Seite blättern
+    if (geraet.name === 'handy' && (await seite.locator('.reiter').isVisible())) melde('Die Reiter unten sind auf der Lied-Seite noch zu sehen');
+    if (!(await ort()).startsWith('Tippe in die Noten')) melde('Der Hinweis zum Antippen der Noten fehlt');
+    await bild('ueben-lied', { ganz: false });
+    await start.click();
+    await seite.locator('.lied-art[data-art="ohne"]').click();
+    if ((await seite.locator('.lied-art[data-art="ohne"]').getAttribute('aria-pressed')) !== 'true') melde('Umschalten während des Spielens geht nicht');
+    // Mitlaufender Takt (Daniel, 08.12.2026): markiert, frei blättern, Antippen startet dort, beim Seitenwechsel blättert es mit
+    await seite.waitForSelector('.lied-takt');
     await seite.locator('.lied-seiten .knopf[aria-label="Nächste Seite"]').click();
     await seite.waitForFunction(() => document.querySelector('.lied-seiten-text')?.textContent === 'Seite 2 von 2');
-    await seite.waitForTimeout(400);
-    await bild('ueben-lied-laeuft', { ganz: false });
+    await start.click();
+    if (await seite.locator('.lied-takt').count()) melde('Die Markierung bleibt nach „Stopp“ stehen');
     await seite.locator('.lied-groesse .knopf[aria-label="Noten größer"]').click();
     await seite.waitForTimeout(700);
     await bild('ueben-lied-noten-groesser', { ganz: false });
     await seite.locator('.lied-groesse .knopf[aria-label="Noten kleiner"]').click();
-    await seite.locator('.lied-leiste .knopf', { hasText: 'Stopp' }).click();
-    await seite.locator('.lied-stelle summary').click();
-    await seite.locator('.lied-stelle select').first().selectOption({ index: 2 });
-    // nur der Bildschirm: Die Ganzseiten-Aufnahme verschiebt die seitlich gerollten Notenseiten
-    await bild('ueben-lied-stelle', { ganz: false });
-    // Mitlaufender Takt (Daniel, 08.12.2026): markiert, Antippen startet dort, beim Seitenwechsel blättert die Ansicht mit
-    await seite.locator('.lied-stelle select').first().selectOption({ index: 0 });
-    if (!(await seite.locator('.lied-noten-hinweis').isVisible())) probleme.push(`${geraet.name}, ueben-lied: Der Hinweis zum Antippen der Noten fehlt`);
-    await seite.locator('.lied-leiste .knopf', { hasText: 'Start' }).click();
+    await seite.waitForTimeout(500);
+    await start.click();
     await seite.waitForSelector('.lied-takt');
     await seite.waitForTimeout(700);
-    if ((await seite.locator('.lied-seiten-text').textContent()) !== 'Seite 1 von 2') probleme.push(`${geraet.name}, ueben-lied: Beim Start zeigt die Ansicht nicht die Seite des ersten Takts`);
+    if ((await seiteNr()) !== 'Seite 1 von 2') melde('Beim Start zeigt die Ansicht nicht die Seite des ersten Takts');
     const marke = await seite.locator('.lied-takt').first().boundingBox();
+    const tippeTakt = (n) => seite.mouse.click(marke.x + marke.width * (n - 0.5), marke.y + marke.height / 2);
     await bild('ueben-lied-takt', { ganz: false });
-    await seite.mouse.click(marke.x + marke.width * 2.5, marke.y + marke.height / 2); // Takt 3
+    await tippeTakt(3);
     await seite.waitForTimeout(300);
-    const nachTippen = await seite.locator('.lied-leiste .sb-status').textContent();
-    if (!nachTippen.startsWith('Takt 3')) probleme.push(`${geraet.name}, ueben-lied: Antippen von Takt 3 startet nicht dort („${nachTippen}“)`);
+    if ((await ort()) !== 'Takt 3') melde(`Antippen von Takt 3 startet nicht dort („${await ort()}“)`);
     await seite
       .waitForFunction(() => document.querySelector('.lied-seiten-text')?.textContent === 'Seite 2 von 2', null, { timeout: 5000 })
-      .catch(() => probleme.push(`${geraet.name}, ueben-lied: Bei Takt 4 auf Seite 2 blättert die Ansicht nicht mit`));
-    await seite.waitForTimeout(500);
-    await bild('ueben-lied-takt-seite2', { ganz: false });
-    await seite.locator('.lied-leiste .knopf', { hasText: 'Stopp' }).click();
-    if (await seite.locator('.lied-takt').count()) probleme.push(`${geraet.name}, ueben-lied: Die Markierung bleibt nach „Stopp“ stehen`);
-    await bild('ueben-lied-takt-gestoppt', { ganz: false });
+      .catch(() => melde('Bei Takt 4 auf Seite 2 blättert die Ansicht nicht mit'));
+    await start.click();
+    // Danach beginnt „Start“ wieder bei Takt 3 (Daniel, 08.12.2026), „Weiter“ geht ab der Stelle, an der man gestoppt hat
+    if ((await seite.locator('.lied-start .lied-knopf-wort').textContent()) !== 'Ab Takt 3') melde('„Start“ beginnt nach dem Antippen nicht wieder bei Takt 3');
+    if ((await seite.locator('.lied-weiter').textContent()) !== 'Weiter ab Takt 4') melde('„Weiter ab Takt 4“ fehlt nach „Stopp“');
+    await bild('ueben-lied-gestoppt', { ganz: false });
+    await seite.locator('.lied-weiter').click();
+    await seite.waitForTimeout(300);
+    if ((await ort()) !== 'Takt 4') melde('„Weiter“ setzt nicht an der alten Stelle fort');
+    await start.click();
+    await seite.locator('.lied-vorn').click();
+    if ((await seite.locator('.lied-start .lied-knopf-wort').textContent()) !== 'Start') melde('„Zum Anfang“ führt nicht an den Anfang');
+    // Eine Stelle durch zweimal Antippen: Takt 2 bis 3 läuft immer wieder (je Takt 1,5 Sekunden)
+    await seite.locator('.lied-seiten .knopf[aria-label="Vorige Seite"]').click();
+    await seite.waitForTimeout(600);
+    await seite.locator('.lied-stelle').click();
+    await tippeTakt(2);
+    await tippeTakt(3);
+    await seite.waitForTimeout(400);
+    if ((await seite.locator('.lied-geuebt').count()) !== 2) melde('Die gewählte Stelle ist in den Noten nicht markiert');
+    await bild('ueben-lied-stelle', { ganz: false });
+    await seite.waitForFunction(() => document.querySelector('.lied-ort').textContent === 'Takt 3');
+    await seite
+      .waitForFunction(() => document.querySelector('.lied-ort').textContent.startsWith('Takt 2'), null, { timeout: 4000 })
+      .catch(() => melde('Die Stelle wiederholt sich nicht'));
+    await seite.getByRole('button', { name: 'Ganzes Lied' }).click();
+    if (await seite.locator('.lied-geuebt').count()) melde('Die Stelle bleibt nach „Ganzes Lied“ markiert');
+    // Tempo, für dieses Lied gemerkt
+    await seite.locator('.lied-tempo').click();
+    await seite.getByRole('button', { name: 'Langsamer' }).click();
+    await bild('ueben-lied-tempo', { ganz: false });
+    await geheZu('#/ueben/lied/4');
+    await seite.waitForSelector('.lied-leiste');
+    if ((await seite.locator('.lied-tempo b').textContent()) !== '100 %') melde('Das Tempo gilt auch für ein anderes Lied');
+    await geheZu('#/ueben/lied/1');
+    await seite.waitForSelector('.lied-leiste');
+    if ((await seite.locator('.lied-tempo b').textContent()) !== '90 %') melde('Das Tempo des Lieds ist nicht gemerkt');
     // Ein Lied ohne Klang: Hinweis und Noten
     await geheZu('#/ueben/lied/2');
     await seite.waitForSelector('.lied-blaetter canvas');
     await bild('ueben-lied-ohne-klang');
     // Zurück zur Liste: das Lied steht jetzt unter „Zuletzt geöffnet“
     await geheZu('#/ueben/lieder');
-    await seite.waitForSelector('.lieder-zuletzt:not([hidden]) .lied');
+    await seite.waitForSelector('.lieder-reihe .lied-karte');
     await bild('ueben-lieder-zuletzt');
   });
-  // Umbau vom 23.12.2026: Einstellungen als Blatt über den Noten, Stern und „Meine Lieder“, zurück an dieselbe Stelle der
-  // Liste, die App öffnet sich bei den Liedern
+  // Stimme als Blatt über den Noten, Stern in Lied und Liste, zurück an dieselbe Stelle der Liste, die App öffnet sich bei
+  // den Liedern (23.12.2026)
   await schritt('eigene-lieder', async () => {
     const melde = (text) => probleme.push(`${geraet.name}, ${wo}: ${text}`);
     await geheZu('#/ueben/lied/1');
-    await seite.waitForSelector('.lied-anhoeren');
+    await seite.waitForSelector('.lied-leiste');
     if (geraet.name === 'handy') {
-      const vorher = await seite.evaluate(() => window.scrollY);
-      await seite.locator('.lied-art-knopf').click();
-      await seite.waitForSelector('.blatt .lied-anhoeren');
+      await seite.locator('.lied-stimm-knopf').click();
+      await seite.waitForSelector('.blatt .lied-einstellungen');
       await seite.waitForTimeout(300);
-      await bild('lied-einstellungen', { ganz: false });
-      await seite.locator('.blatt .chip', { hasText: 'Alle Stimmen' }).click();
+      await bild('lied-stimme', { ganz: false });
+      await seite.locator('.blatt .chip', { hasText: 'Tenor' }).click();
       await seite.locator('.blatt-zu').click();
-      await seite.waitForSelector('.lied-raster .lied-anhoeren');
-      if (!(await seite.locator('.lied-art-knopf').textContent()).includes('Alle Stimmen')) melde('Die Wahl im Blatt kommt nicht in der Leiste an');
-      if ((await seite.evaluate(() => window.scrollY)) !== vorher) melde('Die Noten sind nach dem Blatt verschoben');
+      await seite.waitForSelector('.lied-raster .lied-einstellungen', { state: 'attached' });
+      if (!(await seite.locator('.lied-arten').textContent()).includes('Tenor')) melde('Die Wahl im Blatt kommt nicht in der Leiste an');
     }
     await seite.locator('.stern-knopf').click();
     if ((await seite.locator('.stern-knopf').getAttribute('aria-pressed')) !== 'true') melde('Der Stern ist nach dem Antippen nicht an');
-    await bild('lied-gemerkt', { ganz: false });
     // Niedriges Fenster, damit die kurze Liste rollt
     await seite.setViewportSize({ width: geraet.viewport.width, height: 420 });
     await geheZu('#/ueben/lieder');
-    await seite.locator('.lieder-zuletzt h2', { hasText: 'Meine Lieder' }).waitFor();
+    await seite.locator('.lieder-liste.meine .lied', { hasText: 'Vater unser' }).waitFor();
+    // Merken in der Liste: Die Zeile unter dem Finger bleibt stehen, obwohl darüber eine dazukommt
+    const zeile = seite.locator('.lieder-liste:not(.meine) > li', { hasText: 'Отче наш' });
+    await zeile.scrollIntoViewIfNeeded();
+    const vorher = (await zeile.boundingBox()).y;
+    await zeile.locator('.stern-knopf').click();
+    if ((await seite.locator('.lieder-liste.meine > li').count()) !== 2) melde('Der Stern in der Liste merkt das Lied nicht');
+    if (Math.abs((await zeile.boundingBox()).y - vorher) > 1) melde('Die Liste springt beim Merken');
+    await zeile.locator('.stern-knopf').click();
     await seite.evaluate(() => window.scrollTo(0, 150));
     await geheZu('#/ueben/lied/1');
-    await seite.waitForSelector('.lied-anhoeren');
+    await seite.waitForSelector('.lied-leiste');
     await geheZu('#/ueben/lieder');
     await seite.waitForTimeout(200);
     const stelle = await seite.evaluate(() => window.scrollY);
@@ -348,6 +381,10 @@ async function pruefeGeraet(browser, basis, geraet) {
     await seite.setViewportSize(geraet.viewport);
     await seite.evaluate(() => window.scrollTo(0, 0));
     await bild('meine-lieder', { ganz: false });
+    // Suche ohne Treffer
+    await seite.locator('.lieder-filter input').fill('xyz');
+    await seite.getByRole('button', { name: 'Alle Lieder zeigen' }).click();
+    if (!(await seite.locator('.lieder-liste:not(.meine) .lied').count())) melde('Nach „Alle Lieder zeigen“ bleibt die Liste leer');
     await seite.goto('about:blank');
     await seite.goto(basis, { waitUntil: 'networkidle' });
     if ((await seite.evaluate(() => location.hash)) !== '#/ueben/lieder') melde('Nach einem Lied öffnet sich die App nicht bei den Liedern');

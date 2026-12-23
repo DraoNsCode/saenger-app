@@ -34,7 +34,8 @@ Der Stand steht nur hier. CLAUDE.md verweist darauf.
 Umgesetzt:
 
 - Startseite mit Stimmwahl, dann vier Reiter: Üben (Garten, Themen und Scheune), Lieder (Chorlieder üben), Singen (Besser singen) und Ich (Einstellungen). Auf breiten Bildschirmen stehen die Reiter als Seitenleiste links.
-- Oberfläche und Struktur (23.12.2026, Claudes Wahl, ENTSCHEIDUNGEN.md „Oberfläche und Struktur“): vier statt fünf Reiter; die App öffnet sich dort, wo man zuletzt geübt hat (`startAdresse` in `js/speicher.js`); „Meine Lieder“ mit Stern (`js/views/lieder.js`); am Handy die Einstellungen eines Lieds als Blatt über den Noten; Listen behalten ihre Stelle (`rolle` in `js/app.js`).
+- Oberfläche und Struktur (23.12.2026, Claudes Wahl, ENTSCHEIDUNGEN.md „Oberfläche und Struktur“): vier statt fünf Reiter; die App öffnet sich dort, wo man zuletzt geübt hat (`startAdresse` in `js/speicher.js`); „Meine Lieder“ mit Stern (`js/views/lieder.js`); Listen behalten ihre Stelle (`rolle` in `js/app.js`).
+- Lieder-Bereich (23.12.2026, Claudes Wahl, ENTSCHEIDUNGEN.md „Lieder-Bereich“; löst die Beschreibungen von Liste und Lied-Seite in den Punkten unten teilweise ab): schmaler Kopf, alle Übe-Knöpfe offen in der Abspielleiste, Zeitstrahl, „Weiter ab Takt …“, eine Stelle durch zweimal Antippen wiederholen, Einstellungen je Lied gemerkt, Bildschirm bleibt beim Abspielen an, Stern in jeder Zeile der Liste. Code: `js/views/lieder.js` (Liste), `js/views/lied.js` (ein Lied), `js/lieder/merken.js`, `js/lieder/wach.js`. Auf einem echten Handy und mit echten Liedern noch nicht geprüft.
 - Konten (27.11.2026): Die App beginnt mit Anmelden oder Konto anlegen (mit Chor-Code), ohne Anmeldung keine App (Daniel, 27.11.2026). Eigenes Supabase-Projekt, FAHRPLAN.md „Konten: Umsetzung“. Code: `js/konto.js`, `js/views/anmeldung.js`.
 - Supabase wach halten (07.12.2026): Die GitHub Action `.github/workflows/supabase-wach-halten.yml` fragt das Sänger-Projekt alle drei Tage an, damit es im kostenlosen Tarif nicht pausiert (Daniel, 07.12.2026).
 - Fortschritt im Konto (27.11.2026): Der Browser bleibt der erste Speicher. Nach dem Anmelden, beim Start und kurz nach jeder Änderung gleicht die App mit dem Konto ab, zusammengeführt ohne Verlust (`js/abgleich.js`, Tabelle `fortschritt`). Abmelden in den Einstellungen löscht den Stand auf dem Gerät, im Konto bleibt er.
@@ -136,7 +137,7 @@ Lieder aus dem Chorliederbuch ohne Handarbeit: Rohfassung mit dem Buchleser im N
 | `pruefung/` | Tests und Klick-Test |
 | `js/ueben/` | Übe-Teil: Inhalte der Stimmbildung (`stimmbildung.js`) und Begleitung (`spieler.js`) |
 | `js/konto.js` | Anmeldung, Konto anlegen, Liedliste, Klangfassungen laden |
-| `js/lieder/` | Chorlieder anhören: MusicXML lesen (`musicxml.js`), Zeitplan (`plan.js`), Abspielen (`abspielen.js`) |
+| `js/lieder/` | Chorlieder anhören: MusicXML lesen (`musicxml.js`), Zeitplan (`plan.js`), Abspielen (`abspielen.js`), Noten zeichnen (`noten.js`), Meine Lieder und Einstellungen je Lied (`merken.js`), Bildschirm anlassen (`wach.js`) |
 | `werkzeug/klangfassung.mjs` | macht aus MusicXML die Klangfassung und das SQL zum Eintragen |
 | `js/abgleich.js` | Fortschritt mit dem Konto abgleichen und zusammenführen |
 | `inhalt/stimmbildung.md` | Texte der Stimmbildung zum Lesen, erzeugt aus `js/ueben/stimmbildung.js` |

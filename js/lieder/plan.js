@@ -14,7 +14,7 @@ export function stellen(kf) {
     // Auftakt: Takt 0 oder ein kürzerer erster Takt. Zählt das Notenprogramm ihn als Takt 1, bleibt die Nummer wie im Druck.
     const auftakt = n === '0' || (ti === 0 && l < (z * 4) / t - EPS);
     const name = auftakt ? (n === '0' || !n ? 'Auftakt' : `Takt ${n} (Auftakt)`) : `Takt ${n}`;
-    return { pos, takt: ti, text: mal > 1 ? `${name}, beim ${mal}. Mal` : name };
+    return { pos, takt: ti, text: mal > 2 ? `${name} (${mal}. Durchgang)` : mal > 1 ? `${name} (Wiederholung)` : name };
   });
 }
 
@@ -119,6 +119,23 @@ export function taktAn(kf, seite, x, y, rand = 18) {
     }
   });
   return abstand <= rand ? best : -1;
+}
+
+// Eine Stelle zum Üben aus zwei angetippten Takten: { von, bis } im Ablauf. Kommen die Takte mehrmals vor, gilt das kürzeste
+// Stück, sonst liefe eine Stelle rund um ein Wiederholungszeichen erst durch die ganze Wiederholung. Die Reihenfolge beim
+// Antippen ist egal.
+export function stelleAus(kf, a, b) {
+  const kuerzeste = (x, y) => {
+    let best = null;
+    let von = -1;
+    kf.ablauf.forEach((t, pos) => {
+      if (t === x) von = pos;
+      if (t === y && von >= 0 && (!best || pos - von < best.bis - best.von)) best = { von, bis: pos };
+    });
+    return best;
+  };
+  // Erst in der Reihenfolge der Noten suchen
+  return a <= b ? kuerzeste(a, b) || kuerzeste(b, a) : kuerzeste(b, a) || kuerzeste(a, b);
 }
 
 // Stelle im Ablauf für einen angetippten Takt: beim ersten Mal. Während des Spielens (aktuell = Stelle, die gerade

@@ -47,6 +47,12 @@ const SVG = {
   // Lied merken („Meine Lieder“): leer und gefüllt
   stern: '<path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   sternVoll: '<path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  // Abspielleiste der Chorlieder
+  abspielen: '<path d="M8 4.8v14.4a.8.8 0 0 0 1.2.7l11.4-7.2a.8.8 0 0 0 0-1.4L9.2 4.1a.8.8 0 0 0-1.2.7z" fill="currentColor"/>',
+  stopp: '<rect x="6" y="6" width="12" height="12" rx="1.8" fill="currentColor"/>',
+  anfang: '<path d="M6 5.5v13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M18.5 6.2v11.6a.6.6 0 0 1-1 .5L9.7 12.5a.6.6 0 0 1 0-1l7.8-5.8a.6.6 0 0 1 1 .5z" fill="currentColor"/>',
+  einsatz: '<path d="M8.5 3v6.5a3.5 3.5 0 0 0 7 0V3M12 13v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  schleife: '<path d="M4.5 11.5V10a3.5 3.5 0 0 1 3.5-3.5h10.5M15.5 3.2l3.3 3.3-3.3 3.3M19.5 12.5V14a3.5 3.5 0 0 1-3.5 3.5H5.5M8.5 20.8l-3.3-3.3 3.3-3.3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
   haken: '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
   // Pflege-Zeichen (Baustein J): eine Übung zum Wiederholen
   giesskanne: '<path d="M5 10h9.5v9a1.2 1.2 0 0 1-1.2 1.2H6.2A1.2 1.2 0 0 1 5 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 11.8H3.9a1.6 1.6 0 0 0-1.6 1.6v1.8a1.6 1.6 0 0 0 1.6 1.6H5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14.5 17.5l5.2-6.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18.2 9.6l3.2 2.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M21.6 7.6v.01M19.6 6.4v.01M22.8 9.9v.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',

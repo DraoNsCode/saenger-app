@@ -8,7 +8,8 @@ import { zeichne, notenElemente, entmarkiere } from '../noten.js';
 import { sichtbarAb, stopAlles } from '../klang.js';
 import { THEMEN, UEBUNGEN, ERKLAERUNGEN, ABLAEUFE } from '../ueben/stimmbildung.js';
 import { starte, plane, notierterTon, abcFuerStimme, visuelleVerschiebung } from '../ueben/spieler.js';
-import { zeigeLieder, zeigeLied } from './lieder.js';
+import { zeigeLieder } from './lieder.js';
+import { zeigeLied } from './lied.js';
 
 const TONARTEN = ['C', 'Des', 'D', 'Es', 'E', 'F', 'Fis', 'G', 'As', 'A', 'B', 'H'];
 const uebung = (id) => UEBUNGEN.find((u) => u.id === id);
