@@ -80,8 +80,9 @@ function hochkant(s) {
 }
 
 // Die Noten eines Liedes. untenFrei() und obenFrei(): wie viel am Bildschirm verdeckt ist (Abspielleiste, stehender Kopf).
+// laden(): das PDF als ArrayBuffer. url: Link für „PDF öffnen“, ohne Internet null, dann öffnet der Link das Gespeicherte.
 // Ergebnis: { el, takte(kf, beiAntippen), markiere(taktindex | null), stelle([taktindex]), adresse(url), aufraeumen }
-export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0, obenFrei = () => 0 } = {}) {
+export function notenAnsicht({ url, laden }, { titel = 'Noten', untenFrei = () => 0, obenFrei = () => 0 } = {}) {
   const blaetter = h('div', { class: 'lied-blaetter', tabindex: '0', 'aria-label': 'Notenseiten. Zum Blättern seitlich wischen.' });
   const status = h('p', { class: 'lied-noten-status' }, 'Noten werden geladen …');
   const pdfLink = h('a', { class: 'lied-pdf', href: url, target: '_blank', rel: 'noopener', 'aria-label': 'Noten als PDF öffnen, in einem neuen Fenster' }, icon('oeffnen', 20), 'PDF öffnen');
@@ -128,15 +129,20 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0, obenFr
     vor.disabled = aktuell >= seiten.length - 1;
   };
 
-  const fehler = () => {
+  let eigeneAdresse = null; // blob:-Adresse des gespeicherten PDFs
+  const fehler = (e) => {
     if (weg) return;
     pdfLink.hidden = true; // der Link steht dann im Hinweis
     blaettern.hidden = true;
     blaetter.hidden = true;
     status.hidden = false;
+    if (!pdfLink.getAttribute('href')) {
+      status.replaceChildren(e?.art === 'netz' ? 'Für die Noten brauchst du Internet.' : 'Die Noten lassen sich gerade nicht laden.');
+      return;
+    }
     status.replaceChildren(
       'Die Noten lassen sich hier nicht anzeigen. ',
-      h('a', { href: url, target: '_blank', rel: 'noopener' }, 'Noten als PDF öffnen')
+      h('a', { href: pdfLink.getAttribute('href'), target: '_blank', rel: 'noopener' }, 'Noten als PDF öffnen')
     );
   };
 
@@ -357,9 +363,13 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0, obenFr
   window.addEventListener('resize', pruefeGroesse);
 
   (async () => {
-    const pdfjs = await ladePdfjs();
+    const [pdfjs, bytes] = await Promise.all([ladePdfjs(), laden()]);
     if (weg) return;
-    ladeAufgabe = pdfjs.getDocument({ url, wasmUrl: `${ORDNER}wasm/`, isEvalSupported: false, enableXfa: false });
+    if (!pdfLink.getAttribute('href')) {
+      eigeneAdresse = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+      pdfLink.href = eigeneAdresse;
+    }
+    ladeAufgabe = pdfjs.getDocument({ data: bytes, wasmUrl: `${ORDNER}wasm/`, isEvalSupported: false, enableXfa: false });
     pdf = await ladeAufgabe.promise;
     for (let n = 1; n <= pdf.numPages; n++) {
       const seite = await pdf.getPage(n);
@@ -410,6 +420,7 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0, obenFr
       window.removeEventListener('resize', pruefeGroesse);
       for (const s of seiten) if (s.aufgabe) s.aufgabe.cancel();
       if (ladeAufgabe) ladeAufgabe.destroy();
+      if (eigeneAdresse) setTimeout(() => URL.revokeObjectURL(eigeneAdresse), 60000); // das neue Fenster lädt vielleicht noch
       seiten = [];
     },
   };

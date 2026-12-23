@@ -3,6 +3,7 @@
 // wenn der Chor-Code stimmt (Quelle: supabase/saenger/konto-anlegen). Die übrige App bleibt ohne Konto nutzbar.
 // Beides ist Claudes Wahl (Daniel, 27.11.2026: „Setze jetzt alles so um, wie du es für am sinnvollsten hältst“).
 // Ohne Bibliothek, nur mit fetch gegen die Auth-Schnittstelle von Supabase.
+import { merkeListe, gespeicherteListe, merkeKlang, gespeicherterKlang, merkeNoten, gespeicherteNoten, gehoertAufsGeraet, fuelleGeraet, vergissLieder, netzOderGeraet } from './lieder/geraet.js';
 
 export const SAENGER_URL = 'https://riykqydzhrdgkweesrze.supabase.co';
 // Öffentlicher Schlüssel, für den Browser gedacht (gibt ohne Anmeldung keinen Zugriff auf Daten)
@@ -123,6 +124,7 @@ export function abmelden() {
   schreibe(null);
   liederZwischenspeicher = null;
   klangSpeicher.clear();
+  vergissLieder();
   if (s) {
     fetch(`${SAENGER_URL}/auth/v1/logout`, { method: 'POST', headers: { apikey: SAENGER_SCHLUESSEL, Authorization: `Bearer ${s.token}` } }).catch(() => {});
   }
@@ -131,8 +133,27 @@ export function abmelden() {
 let liederZwischenspeicher = null;
 
 // Liedliste mit befristeten Links auf die Noten. Bleibt bis kurz vor Ablauf der Links im Speicher.
+// Ohne Internet kommt die Liste vom Gerät (js/lieder/geraet.js): { lieder, vomGeraet: true }, die Lieder ohne Links, mit aufGeraet.
 export async function lieder({ neu = false } = {}) {
   if (!neu && liederZwischenspeicher && Date.now() < liederZwischenspeicher.gueltigBis - 5 * 60000) return liederZwischenspeicher;
+  return netzOderGeraet(liederAusDemNetz, async () => {
+    const liste = await gespeicherteListe();
+    return liste && { lieder: liste, vomGeraet: true, gueltigBis: 0 };
+  }, 5000);
+}
+// Die Liste vom Gerät, falls es eine gibt: damit „Chorlieder“ sofort dasteht, während die neue lädt
+export async function liederVomGeraet() {
+  if (liederZwischenspeicher) return liederZwischenspeicher;
+  const liste = await gespeicherteListe();
+  return liste && { lieder: liste, vomGeraet: true, gueltigBis: 0 };
+}
+// Läuft schon eine Anfrage, warten alle auf dieselbe
+let liederAnfrage = null;
+function liederAusDemNetz() {
+  liederAnfrage ??= holeLieder().finally(() => (liederAnfrage = null));
+  return liederAnfrage;
+}
+async function holeLieder() {
   const t = await token();
   const { r, daten } = await anfrage(LIEDER_URL, { headers: { Authorization: `Bearer ${t}` } });
   if (r.status === 401) {
@@ -148,7 +169,9 @@ export async function lieder({ neu = false } = {}) {
     l.anhoeren = klang.has(l.kennung);
   }
   daten.lieder.sort((a, b) => Number(a.zettel) - Number(b.zettel));
+  if (!angemeldetAls()) throw new KontoFehler('anmelden'); // inzwischen abgemeldet
   liederZwischenspeicher = daten;
+  merkeListe(daten.lieder);
   return daten;
 }
 
@@ -173,10 +196,46 @@ const klangSpeicher = new Map();
 // Klangfassung eines Liedes (js/lieder/musicxml.js): { daten, geprueft } oder null
 export async function klang(kennung) {
   if (klangSpeicher.has(kennung)) return klangSpeicher.get(kennung);
+  return netzOderGeraet(() => klangAusDemNetz(kennung), () => gespeicherterKlang(kennung));
+}
+async function klangAusDemNetz(kennung) {
   const [z] = await rest(`lieder_klang?select=daten,geprueft&kennung=eq.${encodeURIComponent(kennung)}`);
   const ergebnis = z ? { daten: z.daten, geprueft: z.geprueft } : null;
+  if (!angemeldetAls()) throw new KontoFehler('anmelden');
   klangSpeicher.set(kennung, ergebnis);
+  if (ergebnis && gehoertAufsGeraet().includes(kennung)) await merkeKlang(kennung, ergebnis);
   return ergebnis;
+}
+
+// Das Noten-PDF eines Liedes als ArrayBuffer
+export function noten(lied) {
+  return netzOderGeraet(() => notenAusDemNetz(lied), () => gespeicherteNoten(lied.kennung));
+}
+async function notenAusDemNetz(lied) {
+  // Kam die Liste vom Gerät, fehlt der Link: aus der neuen Liste nehmen, sobald das Netz sie bringt
+  const link = lied.noten || (await liederAusDemNetz()).lieder.find((l) => l.kennung === lied.kennung)?.noten;
+  if (!link) throw new KontoFehler('nicht-erreichbar');
+  let bytes;
+  try {
+    const r = await fetch(link);
+    if (!r.ok) throw new KontoFehler('nicht-erreichbar', r.status);
+    bytes = await r.arrayBuffer();
+  } catch (e) {
+    throw e instanceof KontoFehler ? e : new KontoFehler('netz');
+  }
+  if (angemeldetAls() && gehoertAufsGeraet().includes(lied.kennung)) await merkeNoten(lied.kennung, bytes);
+  return bytes;
+}
+
+// „Meine Lieder“ und die zuletzt geöffneten im Hintergrund aufs Gerät holen: nach dem Start und nach dem Merken
+let fuellt = null;
+export function holeAufsGeraet() {
+  fuellt = (fuellt || Promise.resolve()).then(async () => {
+    if (!angemeldetAls()) return;
+    const d = await lieder();
+    if (!d.vomGeraet) await fuelleGeraet(d.lieder, { holeKlang: klangAusDemNetz, holeNoten: notenAusDemNetz });
+  }).catch(() => {});
+  return fuellt;
 }
 
 // Mehrere Klangfassungen auf einmal, nur Takte und Stimmen: Map Kennung -> { takte, linien }

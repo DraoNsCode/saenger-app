@@ -49,8 +49,8 @@ function einSchritt(k) {
     frage: 'Ganzton oder Halbton?',
     klang: schritt(start, ziel),
     optionen: [
-      { text: 'Ganzton', wert: 'ganz' },
-      { text: 'Halbton', wert: 'halb' },
+      { text: 'Ganzton', wert: 'ganz', hoeren: schritt(start, start + 2 * Math.sign(ziel - start)) },
+      { text: 'Halbton', wert: 'halb', hoeren: schritt(start, start + Math.sign(ziel - start)) },
     ],
     loesung: halb ? 'halb' : 'ganz',
     warum: halb ? `Es war ein Halbton. ${NACHBARN}` : 'Es war ein Ganzton. Zwischen den beiden Tasten liegt noch eine.',

@@ -17,9 +17,12 @@ const TYPEN = {
   '.woff2': 'font/woff2',
   '.webmanifest': 'application/manifest+json',
   '.json': 'application/json',
+  '.wasm': 'application/wasm',
 };
 
-export function starteServer() {
+// stand: Zeit der Veröffentlichung wie bei GitHub Pages, für alle Dateien dieselbe (pruefung/klicktest-offline.mjs). Als Funktion, damit
+// der Test eine neue Veröffentlichung nachstellen kann. ersetze(pfad, inhalt): geänderter Inhalt einer Datei
+export function starteServer({ stand = null, ersetze = (_, inhalt) => inhalt, melde = () => {} } = {}) {
   const server = createServer(async (req, res) => {
     const pfad = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     let datei = path.join(WURZEL, pfad.endsWith('/') ? pfad + 'index.html' : pfad);
@@ -27,9 +30,10 @@ export function starteServer() {
       res.writeHead(403).end();
       return;
     }
+    melde(pfad);
     try {
-      const inhalt = await readFile(datei);
-      res.writeHead(200, { 'Content-Type': TYPEN[path.extname(datei)] || 'application/octet-stream' });
+      const inhalt = ersetze(pfad, await readFile(datei));
+      res.writeHead(200, { 'Content-Type': TYPEN[path.extname(datei)] || 'application/octet-stream', ...(stand && { 'Last-Modified': stand().toUTCString() }) });
       res.end(inhalt);
     } catch {
       res.writeHead(404).end();
@@ -61,4 +65,41 @@ export async function eingeblendet(seite) {
   await seite
     .waitForFunction(() => document.getAnimations().every((x) => x.playState !== 'running' || x.effect.getTiming().iterations === Infinity), null, { timeout: 3000 })
     .catch(() => {});
+}
+
+// WebKit für Windows kann kein Web Audio. Dieser Ersatz bleibt stumm, hat aber eine laufende Uhr und meldet das Ende der Töne.
+// So lässt sich dort alles außer dem Klang prüfen. Läuft im Browser (addInitScript).
+export function stummerKlang() {
+  if (window.AudioContext || window.webkitAudioContext) return;
+  const regler = () => ({ value: 1, setValueAtTime() {}, linearRampToValueAtTime() {}, exponentialRampToValueAtTime() {}, setTargetAtTime() {}, cancelScheduledValues() {}, cancelAndHoldAtTime() {} });
+  window.AudioContext = class extends EventTarget {
+    #ab = performance.now();
+    state = 'running';
+    sampleRate = 48000;
+    baseLatency = 0;
+    destination = {};
+    get currentTime() {
+      return (performance.now() - this.#ab) / 1000;
+    }
+    resume = async () => {};
+    suspend = async () => {};
+    close = async () => {};
+    #knoten(quelle = false) {
+      let uhr;
+      const k = { context: this, gain: regler(), frequency: regler(), detune: regler(), Q: regler(), pan: regler(), threshold: regler(), ratio: regler(), knee: regler(), attack: regler(), release: regler(), connect: (z) => z, disconnect() {}, setPeriodicWave() {} };
+      if (!quelle) return k;
+      const ende = (wann = 0) => {
+        clearTimeout(uhr);
+        uhr = setTimeout(() => k.onended?.(), Math.max(0, wann - this.currentTime) * 1000);
+      };
+      return Object.assign(k, { start() {}, stop: ende });
+    }
+    createGain = () => this.#knoten();
+    createDynamicsCompressor = () => this.#knoten();
+    createBiquadFilter = () => this.#knoten();
+    createOscillator = () => this.#knoten(true);
+    createBufferSource = () => this.#knoten(true);
+    createPeriodicWave = () => ({});
+    createBuffer = (_, laenge) => ({ getChannelData: () => new Float32Array(laenge) });
+  };
 }

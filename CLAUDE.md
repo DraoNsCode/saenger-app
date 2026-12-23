@@ -19,6 +19,7 @@ Dieses Repository enthält die Sänger-App (bis 23.12.2026 „Choristen-App“) 
   - `npm run klicktest` (voll, einige Minuten, länger als die Standardzeit eines Befehls, also im Hintergrund starten) nur vor dem Abschluss eines Bausteins oder nach größeren Umbauten.
   - Schneller in vier Teilen gleichzeitig, zusammen prüfen sie alles: `node pruefung/klicktest.mjs --teil=singen`, `--teil=uebungen`, `--teil=lieder`, `--teil=weg` (jeweils auch mit `--schnell`). Bilder in `pruefung/ausgabe-teil-<teil>/`.
   - `npm run klicktest:uebungen` löst jede Station des Lernwegs, auch einzelne Themen: `npm run klicktest:uebungen -- takt`.
+  - `npm run klicktest:offline`, wenn sich `sw.js`, `js/vorrat.js`, `js/konto.js` oder `js/lieder/geraet.js` ändern. Mit `--safari` läuft `klicktest.mjs` in WebKit (README.md, „Prüfen“).
   - Die Screenshots in `pruefung/ausgabe/` ansehen, bevor die Änderung als fertig gilt.
 - Daniel Belege zeigen statt nur „fertig“ zu melden: Testausgabe, Bericht, Screenshots der geänderten Stellen.
 - Claude kann nichts hören. Klang, musikalischen Inhalt und wie sich das Üben anfühlt, prüft Daniel. Bei Änderungen daran sagen, was er ausprobieren soll.

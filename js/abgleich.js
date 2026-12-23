@@ -33,13 +33,25 @@ function mischeStationen(a, b) {
   return stationen;
 }
 
+// Ein Stand von vor dem Zurücksetzen: Es bleibt nur, was kein Fortschritt ist (wie zuruecksetzen in js/speicher.js)
+function ohneFortschritt(s) {
+  const { gemerkt, wahl } = s.ueben || {};
+  return { version: s.version, stimme: s.stimme, einstellungen: s.einstellungen, ueben: { ablauf: {}, ...(gemerkt && { gemerkt }), ...(wahl && { wahl }) } };
+}
+
 // Zwei Stände zusammenführen. a ist der Stand auf diesem Gerät, b der im Konto.
 export function mische(a, b) {
   if (!b) return a;
   if (!a) return b;
   const neuesGeraet = !a.stimme && !Object.keys(a.plan?.stationen || {}).length;
+  // „Fortschritt zurücksetzen“ gilt überall. Ohne das käme alles zurück, wenn beim Zurücksetzen kein Internet da war oder ein
+  // zweites Gerät den alten Stand noch hat (Fehler bis 23.12.2026).
+  const neuAb = max(a.neuAb, b.neuAb);
+  if ((a.neuAb || 0) < neuAb) a = ohneFortschritt(a);
+  if ((b.neuAb || 0) < neuAb) b = ohneFortschritt(b);
   const ergebnis = { ...b, ...a };
   ergebnis.stimme = a.stimme || b.stimme || null;
+  if (neuAb) ergebnis.neuAb = neuAb;
 
   const runden = { ...(b.plan?.runden || {}) };
   for (const [id, n] of Object.entries(a.plan?.runden || {})) runden[id] = max(runden[id], n);

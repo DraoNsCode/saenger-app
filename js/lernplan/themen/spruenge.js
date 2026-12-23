@@ -159,7 +159,7 @@ function sprungHoeren(k, paare, { tipp = null, spalten = 1, anzahl = paare.lengt
     hinweis: 'Zuerst hörst du 1 3 5 3 1, dann den Sprung.',
     tipp,
     klang: { folge: [{ klang: geruest(grund), pause: 0.8 }, { klang: gehoert }] },
-    optionen: sortiert.map((p) => ({ text: sprungText(p), wert: paarText(p) })),
+    optionen: sortiert.map((p) => ({ text: sprungText(p), wert: paarText(p), hoeren: tonfolge(p.map(m), { dauern: [1.5, 2.5], tempo: 80 }) })),
     spalten,
     loesung: paarText(ziel),
     warum: `${inWorten(ziel)} Du hörst jetzt alle Töne dazwischen und dann noch einmal den Sprung.`,

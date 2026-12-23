@@ -45,7 +45,7 @@ function mitHaltebogen(k) {
     frage: 'Welchen Rhythmus hast du gehört?',
     hinweis: 'Die Noten sind überall gleich. Nur der Bogen sitzt anders oder fehlt.',
     klang,
-    ...rhythmusWahl(muster, { takt: `${n}/4`, breite: 280 }),
+    ...rhythmusWahl(muster, { takt: `${n}/4`, breite: 280, klang: (t) => rhythmusKlang(k, t, { tempo: 80, ein: n, takt: n }) }),
     warum:
       richtig == null
         ? 'Hier hast du jede Note neu gehört. Es gibt keinen Haltebogen.'

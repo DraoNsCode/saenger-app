@@ -754,3 +754,13 @@ Antwort auf Claudes Vorschlag, die neuen Themen neben dem heutigen Lernweg unter
 
 - **Auftrag (Daniel, 23.12.2026):** „Ändere so, dass man über die Zurückgeste nur zurück auf die Hauptansicht kommt, nicht auf alle letzten Seiten, die man geöffnet hat“.
 - **Claudes Wahl, was die Hauptansicht ist:** die erste Seite des Reiters. Aus einem Lied geht es zu den Chorliedern, aus einer Übung unter „Singen“ zu „Singen“, aus allem unter „Üben“ (Themen, Scheune, Station) zum Garten. Von „Lieder“, „Singen“ und „Ich“ führt die Geste zum Garten, vom Garten aus der App. Die Rückwege oben auf den Seiten bleiben, wie sie sind.
+
+## Ohne Internet (23.12.2026)
+
+- **Auftrag (Daniel, 23.12.2026):** „Verbessere die Sänger-App. Take it as far as it gets“. Alles Folgende ist Claudes Wahl.
+- **Claudes Wahl, Grund:** Ohne Netz ließ sich die App gar nicht öffnen, bei schlechtem Netz dauerte der Start im Test rund 11 Sekunden. Im Gemeindehaus oder unterwegs ist das Netz oft schwach.
+- **Claudes Wahl, die App:** Nach dem ersten Besuch liegt sie auf dem Gerät. Jeder Start fragt kurz, ob es eine neue Fassung gibt, und nimmt dann die neue. Kommt drei Sekunden lang keine Antwort, startet die gespeicherte. Die Bilder von Garten und Scheune (rund 8 MB) lädt sie einmal im Hintergrund nach, außer wenn am Handy „Daten sparen“ eingeschaltet ist.
+- **Claudes Wahl, die Lieder:** Ohne Internet gehen die Liste aller Lieder, dazu „Meine Lieder“ und die zuletzt geöffneten mit Noten und Ton (höchstens 60). Die übrigen sind dann blass. Beim Abmelden löscht die App alle Noten vom Gerät. Die befristeten Links auf die Noten speichert sie nicht.
+- **Behoben, Fortschritt zurücksetzen:** War dabei kein Internet da oder hatte ein zweites Gerät noch den alten Stand, kam der alte Fortschritt zurück. Jetzt gilt das Zurücksetzen überall. Was ein anderes Gerät davor geschafft und noch nicht abgeglichen hat, zählt dann nicht mehr.
+- **Claudes Wahl, falsche Antwort bei Hörübungen:** „Das Richtige“ und „Deine Wahl“ stehen nebeneinander zum Vergleichen da.
+- **Bitte ausprobieren (Daniel):** Die App am Handy mit WLAN öffnen und eine halbe Minute offen lassen, ein Lied mit Stern merken, dann in den Flugmodus: Startet die App, sind Garten und Lied da, spielt das Lied?

@@ -69,7 +69,7 @@ function langKurz(k, um) {
     frage: 'Welchen Rhythmus hast du gehört?',
     tipp: 'Zwei gleich lange Töne klingen wie Gehen, lang und kurz klingt wie Hüpfen. Auf welchem Schlag wird gehüpft?',
     klang,
-    ...rhythmusWahl(worte.map((w) => [takt(w)]), { breite: 230 }),
+    ...rhythmusWahl(worte.map((w) => [takt(w)]), { breite: 230, klang: (t) => rhythmusKlang(k, t, { tempo: 58 }) }),
     warum: `Lang, kurz kam auf Schlag ${aufzaehlung(auf('P'))}.${auf('A').length ? ` Auf Schlag ${aufzaehlung(auf('A'))} waren die zwei Töne gleich lang.` : ''}`,
     nachher: klang,
     kennung: worte.join(),

@@ -130,7 +130,7 @@ export function rhythmusHoeren(k, muster, { tempo = 84, worte = true, breite = 1
     frage: 'Welchen Rhythmus hast du gehört?',
     tipp: 'Achte auf den langen Ton: Kommt er am Anfang, in der Mitte oder am Schluss?',
     klang,
-    ...rhythmusWahl(takte, { breite }),
+    ...rhythmusWahl(takte, { breite, klang: (t) => rhythmusKlang(k, t, { tempo }) }),
     warum: worte ? `Richtig ist: ${inWorten(muster[0])}.` : 'Hör es dir noch einmal an und lies im richtigen Bild mit.',
     nachher: klang,
     kennung: JSON.stringify(muster),

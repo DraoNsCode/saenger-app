@@ -106,7 +106,7 @@ function wegText(g) {
 function notenbildWahl(k, anzahl, mehr = {}) {
   const { start, alle } = tonfolgenWahl(k, anzahl, mehr);
   const takte = alle.map((g) => [g.map((x, i) => ({ d: i === g.length - 1 ? 2 : 1, dia: start + x }))]);
-  const optionen = mische(takte.map((t, i) => ({ ...notenbild(k, t), wert: String(i), breite: anzahl > 3 ? 190 : 160, scale: 1.25 })));
+  const optionen = mische(takte.map((t, i) => ({ ...notenbild(k, t), wert: String(i), breite: anzahl > 3 ? 190 : 160, scale: 1.25, hoeren: zeilenKlang(t, { tempo: 84 }) })));
   return {
     frage: 'Welches Bild hast du gehört?',
     hinweis: 'Alle drei beginnen mit demselben Ton.',

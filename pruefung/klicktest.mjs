@@ -7,17 +7,19 @@
 // Ergebnis: pruefung/ausgabe/ (Screenshots und bericht.txt, nicht im Repository)
 // Ein Teil allein: --teil=singen, --teil=uebungen (jede Übung unter „Singen“), --teil=lieder oder --teil=weg (alles Übrige), Ergebnis in pruefung/ausgabe-teil-<teil>/.
 // Die vier Teile hängen nicht voneinander ab und dürfen gleichzeitig laufen; zusammen prüfen sie alles.
+// Mit --safari läuft derselbe Test in WebKit, der Technik hinter Safari und dem iPhone (einmal vorher: npx playwright-core install webkit).
+// Der Klang bleibt dabei stumm (stummerKlang in browser.mjs). Ein echtes iPhone ersetzt das nicht. Ergebnis in pruefung/ausgabe-safari…/.
 // Braucht Chrome, Chromium oder Edge. Anderer Pfad: Umgebungsvariable CHROME_PATH setzen.
 //
 // Was der Test nicht prüft: Klang, musikalischen Inhalt und wie sich das Üben anfühlt.
 
 import { rm, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { chromium } from 'playwright-core';
+import { chromium, webkit } from 'playwright-core';
 import { THEMEN, wegStationen, pflichtStationen, freieZu } from '../js/lernplan/plan.js';
 import { UEBUNGEN as SB_UEBUNGEN, ERKLAERUNGEN as SB_ERKLAERUNGEN, RAT as SB_RAT } from '../js/ueben/stimmbildung.js';
 import { testnotenPdf } from './testnoten.mjs';
-import { WURZEL, starteServer, findeBrowser, eingeblendet } from './browser.mjs';
+import { WURZEL, starteServer, findeBrowser, eingeblendet, stummerKlang } from './browser.mjs';
 import { loese, merkeAufgabe } from './loesen.mjs';
 
 const TEIL = process.argv.find((x) => x.startsWith('--teil='))?.slice(7) || null;
@@ -26,7 +28,8 @@ if (TEIL && !['singen', 'uebungen', 'lieder', 'weg'].includes(TEIL)) {
   process.exit(2);
 }
 const dran = (teil) => !TEIL || TEIL === teil;
-const AUSGABE = path.join(WURZEL, 'pruefung', TEIL ? `ausgabe-teil-${TEIL}` : 'ausgabe');
+const SAFARI = process.argv.includes('--safari');
+const AUSGABE = path.join(WURZEL, 'pruefung', ['ausgabe', SAFARI && 'safari', TEIL && `teil-${TEIL}`].filter(Boolean).join('-'));
 
 const SCHNELL = process.argv.includes('--schnell');
 const HANDY = { name: 'handy', viewport: { width: 390, height: 844 }, stimme: 'Sopran', ganzeRunden: true };
@@ -72,7 +75,11 @@ async function pruefeGeraet(browser, basis, geraet) {
     if (m.type() === 'error') probleme.push(`${geraet.name}, ${wo}: Konsole: ${m.text()}`);
     else if (m.type() === 'warning') hinweise.push(`${geraet.name}, ${wo}: Konsole: ${m.text()}`);
   });
-  seite.on('pageerror', (e) => probleme.push(`${geraet.name}, ${wo}: Fehler im Skript: ${e.message}`));
+  seite.on('pageerror', (e) => {
+    // So meldet WebKit eine Anfrage, die beim Neuladen der Seite abbricht
+    if (SAFARI && /fortschritt.* due to access control checks/.test(e.message)) return;
+    probleme.push(`${geraet.name}, ${wo}: Fehler im Skript: ${e.message}`);
+  });
   seite.on('response', (r) => {
     if (r.status() >= 400) probleme.push(`${geraet.name}, ${wo}: Datei fehlt (${r.status()}): ${r.url()}`);
   });
@@ -252,6 +259,7 @@ async function pruefeGeraet(browser, basis, geraet) {
   }
 
   await seite.addInitScript(merkeAufgabe);
+  if (SAFARI) await seite.addInitScript(stummerKlang);
 
   // Supabase ohne Netz: Konto, Fortschritt und Liederliste werden gespielt (kein echtes Konto, nichts wird gesendet)
   await seite.route('**/rest/v1/fortschritt**', (r) =>
@@ -650,12 +658,27 @@ async function pruefeGeraet(browser, basis, geraet) {
     await geheZu(`#/station/${THEMEN.at(-1).stationen[0].id}`);
     await seite.waitForSelector('.runde');
   });
+  // Nach einer falschen Antwort lässt sich die eigene Wahl anhören (BEWERTUNG.md, N4), ohne dass die Seite rollt
+  await schritt('deine-wahl', async () => {
+    for (const id of ['notenbild', 'rhythmus-hoeren', 'ziffern-hoeren', 'sprung-hoeren']) {
+      await geheZu(`#/station/${id}`);
+      const vor = seite.locator('.lp-wissen-knoepfe .haupt');
+      await seite.waitForSelector('.lp-wissen, .runde-body .frage', { timeout: 10000 });
+      while (await vor.count()) await vor.click();
+      await seite.waitForSelector('.runde-body .option');
+      const falsch = await seite.evaluate(() => window.aufgabe.optionen.findIndex((o) => o.wert !== window.aufgabe.loesung));
+      await seite.locator('.runde-body .option').nth(falsch).click();
+      await seite.locator('.lp-deine-wahl').click({ timeout: 3000 });
+      await passtAufDenBildschirm(`nach einer falschen Antwort (${id})`);
+      await bild(`deine-wahl-${id}`);
+    }
+  });
 
   await kontext.close();
 }
 
-const browserPfad = findeBrowser();
-if (!browserPfad) {
+const browserPfad = SAFARI ? null : findeBrowser();
+if (!SAFARI && !browserPfad) {
   console.error('Kein Chrome, Chromium oder Edge gefunden. Pfad mit CHROME_PATH angeben.');
   process.exit(2);
 }
@@ -665,10 +688,12 @@ await rm(AUSGABE, { recursive: true, force: true });
 await mkdir(AUSGABE, { recursive: true });
 const server = await starteServer();
 const basis = `http://127.0.0.1:${server.address().port}/`;
-const browser = await chromium.launch({
-  executablePath: browserPfad,
-  args: ['--autoplay-policy=no-user-gesture-required', '--no-sandbox'],
-});
+const browser = SAFARI
+  ? await webkit.launch()
+  : await chromium.launch({
+      executablePath: browserPfad,
+      args: ['--autoplay-policy=no-user-gesture-required', '--no-sandbox'],
+    });
 
 try {
   // Gleichzeitig: Jedes Gerät hat einen eigenen Kontext und Stand

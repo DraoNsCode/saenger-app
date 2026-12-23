@@ -80,3 +80,20 @@ test('Misslungene Runden hintereinander gelten nur, solange die Station nirgends
   assert.equal(m.y.daneben, 2);
   assert.ok(mische(a, { stimme: 'A', stationen: {} }).plan.stationen.x.geschafft, 'Konto ohne neuen Lernweg');
 });
+
+test('Zurückgesetzt bleibt zurückgesetzt, auch wenn das Konto oder ein anderes Gerät den alten Stand noch hat', () => {
+  const alt = { ...konto, ueben: { ablauf: { einsingen: 4 }, lieder: ['D 9'], gemerkt: { 'D 1': { an: true, am: 5 } }, wahl: { 'D 1': { tempo: 0.8, am: 5 } } } };
+  const neu = { stimme: 'T', neuAb: 1000, plan: { stationen: {}, gesehen: {}, runden: {} }, tage: [], fehlerfrei: 0, abzeichen: {}, gesehen: {}, heute: null, einstellungen: {}, ueben: { ablauf: {} } };
+  for (const m of [mische(neu, alt), mische(alt, neu)]) {
+    assert.deepEqual(m.plan, { stationen: {}, gesehen: {}, runden: {} });
+    assert.deepEqual([m.tage, m.fehlerfrei, m.abzeichen, m.heute, m.stationen], [[], 0, {}, null, undefined]);
+    assert.deepEqual(m.ueben.ablauf, {});
+    assert.equal(m.neuAb, 1000);
+    assert.equal(m.stimme, 'T');
+    assert.ok(m.ueben.gemerkt['D 1'].an && m.ueben.wahl['D 1'].tempo === 0.8, '„Meine Lieder“ sind kein Fortschritt');
+  }
+  // Was nach dem Zurücksetzen geschafft wird, zählt wieder auf beiden Geräten
+  const weiter = { ...neu, plan: { stationen: { a: { geschafft: true, beste: 8, gesamt: 8, versuche: 1 } }, gesehen: {}, runden: {} } };
+  assert.ok(mische(neu, weiter).plan.stationen.a.geschafft);
+  assert.deepEqual(mische(mische(weiter, alt), alt), mische(weiter, alt));
+});

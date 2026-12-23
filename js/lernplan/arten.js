@@ -2,6 +2,7 @@
 // daraus die Oberfläche. Gemeinsame Felder:
 //   frage, hinweis, tipp (nur mit Hilfe), bild { abc, breite, scale, rechts, marke: [i], v }, klang (js/lernplan/spielen.js),
 //   auto (false: nicht von selbst spielen), hoerText, vergleich [{ text, klang }],
+//   optionen[].hoeren (so klingt diese Antwort: nach einer falschen Wahl stehen oben „Das Richtige“ und „Deine Wahl“),
 //   gut / warum (Text nach richtiger / falscher Antwort), nachher (Klang nach der Antwort)
 // Arten: wahl (Antworten als Text, Notenbild oder Klang), noten (im Notenbild antippen), beschriften (jeder Note eine
 // Ziffer geben), taste (Klaviertaste), singen (selbst singen und vergleichen), dazu die Tipp-Arten in klopfen.js.
@@ -198,6 +199,11 @@ function wahl(el, a, fertig) {
       spiele(a.nachher, { karte: bildKarte });
     }
     const loes = a.optionen[l];
+    // Den Unterschied hören: das Richtige und die eigene Wahl nebeneinander (BEWERTUNG.md, N4)
+    if (!ok && o.hoeren && loes.hoeren) {
+      const vergleiche = (text, x, knopf, klasse) => hoerKnopf(text, () => { halt(); spiele(x.hoeren, { karte: x.abc ? knopf : null }); }, klasse);
+      el.querySelector('.lp-haupt-hoeren')?.parentElement.replaceChildren(vergleiche('Das Richtige', loes, knoepfe[l], 'lp-das-richtige'), vergleiche('Deine Wahl', o, b, 'lp-deine-wahl'));
+    }
     fertig({
       richtig: ok,
       text: ok ? a.gut || null : a.warum,

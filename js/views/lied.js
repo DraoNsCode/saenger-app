@@ -8,7 +8,7 @@
 import { h, icon, blatt } from '../ui.js';
 import { zustand } from '../speicher.js';
 import { stopAlles, audio, ton, akkord } from '../klang.js';
-import { lieder, klang } from '../konto.js';
+import { lieder, klang, noten as notenLaden, meldung } from '../konto.js';
 import { plane, stellen, einsatz, hatLage, stelleFuer, stelleAus } from '../lieder/plan.js';
 import { spieleLied } from '../lieder/abspielen.js';
 import { notenAnsicht } from '../lieder/noten.js';
@@ -31,23 +31,37 @@ export function zeigeLied(wurzel, id) {
         status.textContent = 'Dieses Lied gibt es nicht (mehr).';
         return;
       }
-      const k = lied.anhoeren ? await klang(lied.kennung) : null;
+      merkeGeoeffnet(lied.kennung); // vor dem Laden, damit es auf dem Gerät bleibt (js/lieder/geraet.js)
+      let klangFehler = null;
+      const k = lied.anhoeren
+        ? await klang(lied.kennung).catch((e) => {
+            // Sind die Noten da, zeigt die Seite wenigstens sie
+            if (e.art === 'anmelden' || (d.vomGeraet && !lied.aufGeraet)) throw e;
+            klangFehler = e;
+            return null;
+          })
+        : null;
       if (weg) return;
-      aufraeumen = liedSeite(wurzel, lied, k);
+      aufraeumen = liedSeite(wurzel, lied, k, klangFehler && { text: meldung(klangFehler), nochmal: () => zeigeLied(wurzel, id) });
     })
-    .catch((e) => fehlerBehandeln(e, () => zeigeLied(wurzel, id), status, platz));
+    .catch((e) => {
+      if (weg) return;
+      fehlerBehandeln(e, () => zeigeLied(wurzel, id), status, platz);
+      if (e.art === 'netz') status.textContent = 'Dieses Lied ist nicht auf deinem Gerät. Dafür brauchst du Internet.';
+    });
   return () => {
     weg = true;
     if (aufraeumen) aufraeumen();
   };
 }
 
-function liedSeite(wurzel, lied, k) {
+function liedSeite(wurzel, lied, k, klangFehler = null) {
   const fest = (el, art) => (el && getComputedStyle(el).position === art ? el.offsetHeight : 0);
   // Was Kopf und Abspielleiste von den Noten verdecken
   const untenFrei = () => fest(wurzel.querySelector('.lied-leiste'), 'fixed');
   const obenFrei = () => fest(wurzel.querySelector('.lied-kopf'), 'sticky');
-  const noten = lied.noten ? notenAnsicht(lied.noten, { titel: `Noten zu ${lied.titel}`, untenFrei, obenFrei }) : null;
+  const hatNoten = !!lied.noten || !!lied.hatNoten;
+  const noten = hatNoten ? notenAnsicht({ url: lied.noten, laden: () => notenLaden(lied) }, { titel: `Noten zu ${lied.titel}`, untenFrei, obenFrei }) : null;
   // Die Links auf die PDFs gelten drei Stunden. Kommt man später zurück, einen neuen holen (sonst nimmt lieder() die Liste aus dem Speicher)
   const frischerLink = () => {
     if (document.hidden) return;
@@ -59,9 +73,8 @@ function liedSeite(wurzel, lied, k) {
       .catch(() => {});
   };
   if (noten) document.addEventListener('visibilitychange', frischerLink);
-  const ohneNoten = lied.noten ? null : h('p', { class: 'lied-ohne-noten' }, 'Zu diesem Lied gibt es keine Noten.');
+  const ohneNoten = hatNoten ? null : h('p', { class: 'lied-ohne-noten' }, 'Zu diesem Lied gibt es keine Noten.');
   const hatKlang = !!k?.daten?.linien?.length;
-  merkeGeoeffnet(lied.kennung);
   const spiel = hatKlang ? abspielTeil(lied, k.daten, k.geprueft, noten) : null;
 
   const kopf = h(
@@ -74,7 +87,7 @@ function liedSeite(wurzel, lied, k) {
   );
   const seitenteil = spiel
     ? h('div', { class: 'lied-seitenteil' }, spiel.leiste, ohneNoten, spiel.einstellungen)
-    : h('div', { class: 'lied-seitenteil' }, h('p', { class: 'lied-nur-noten' }, 'Dieses Lied kann die App noch nicht abspielen.'), ohneNoten);
+    : h('div', { class: 'lied-seitenteil' }, h('p', { class: 'lied-nur-noten' }, klangFehler ? `Anhören geht gerade nicht. ${klangFehler.text}` : 'Dieses Lied kann die App noch nicht abspielen.'), klangFehler ? h('button', { class: 'knopf zweit', type: 'button', onclick: klangFehler.nochmal }, 'Noch einmal versuchen') : null, ohneNoten);
   const klasse = ['seite', 'lied-seite', noten ? 'mit-noten' : '', spiel ? 'mit-leiste' : ''].filter(Boolean).join(' ');
   const raster = h('div', { class: 'lied-raster' }, ...(spiel ? [noten?.el, seitenteil] : [seitenteil, noten?.el]).filter(Boolean));
   const seite = h('section', { class: klasse }, kopf, raster);

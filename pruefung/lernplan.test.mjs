@@ -155,7 +155,12 @@ function pruefeAufgabe(a, k, s, hilfe) {
     for (const o of a.optionen) {
       if (o.abc) pruefeBild(o, k, s, wo);
       if (o.klang) pruefeKlang(o.klang, null, wo, false);
+      if (o.hoeren) pruefeKlang(o.hoeren, o.abc ? o : null, wo, !!o.abc && o.zeile?.schluessel !== 'none');
     }
+    // „Deine Wahl“ nach einer falschen Antwort: jede Antwort klingt anders
+    const klaenge = a.optionen.filter((o) => o.hoeren).map((o) => JSON.stringify(o.hoeren.spuren.map((sp) => sp.noten.map((n) => [n.t, n.d, n.m]))));
+    assert.ok(!klaenge.length || klaenge.length === a.optionen.length, `${wo}: „Deine Wahl“ fehlt bei einer Antwort`);
+    assert.equal(new Set(klaenge).size, klaenge.length, `${wo}: zwei Antworten klingen gleich`);
     assert.ok(a.warum, `${wo}: Erklärung nach falscher Antwort fehlt`);
     if (hilfe && !s.freiwillig) assert.ok(a.optionen.length <= 3, `${wo}: mit Hilfe ${a.optionen.length} Antworten`);
   }

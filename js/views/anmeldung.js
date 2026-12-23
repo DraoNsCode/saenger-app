@@ -68,7 +68,7 @@ export function zeigeAnmeldung(wurzel, angemeldet, modus = 'anmelden') {
       'section',
       { class: 'seite seite-start seite-anmeldung' },
       h('h1', { class: 'start-titel' }, 'Sänger-App'),
-      h('p', { class: 'start-text' }, 'Noten lesen, Rhythmus und Gehör üben: ein paar Minuten, wann du willst. Ein Leitfaden zeigt dir, was als Nächstes kommt.'),
+      h('p', { class: 'start-text' }, 'Noten lesen, Rhythmus und Gehör üben: ein paar Minuten, wann du willst. Ein Garten zeigt dir, was als Nächstes kommt. Dazu findest du die Lieder des Chors, zum Ansehen und Anhören.'),
       h(
         'div',
         { class: 'anmelde-karte' },

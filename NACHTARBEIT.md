@@ -46,7 +46,7 @@ Meine Einschätzung (Claudes Wahl). Die Spalte „Stand“ trägt die Sitzung na
 | W12 | Einsingen: „Weiter“, Tonart, Text | übernehmen | umgesetzt |
 | W13 | Barrierefreiheit | deutscher Titel der Notenbilder, Tastenkürzel nennen: übernehmen | umgesetzt (Namen der schwarzen Tasten offen) |
 | N1–N3, N5 | Sprachliche Kleinigkeiten, „oder Leertaste“ am Handy, Hinweis bei gesperrter Station, „Weiter“ nach Wiederholung | übernehmen | umgesetzt |
-| N4 | Eigene Wahl anhören | später | – |
+| N4 | Eigene Wahl anhören | später | umgesetzt am 23.12.2026 („Das Richtige“, „Deine Wahl“) |
 | N6 | Ladezeit | nicht übernommen: Bündeln bräuchte einen Build-Schritt. Besser am Handy im Mobilnetz messen | – |
 
 ### Bitte ausprobieren

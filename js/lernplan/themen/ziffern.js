@@ -82,17 +82,20 @@ export function ziffernHoeren(k, stufen, { leiter = B.DUR, optionen = null, spal
   const x = waehle(stufen);
   const grund = B.grundMidi(k, Math.max(7, halbtoene(Math.max(...stufen), leiter)));
   const ton = grund + halbtoene(x, leiter);
-  const hin = weg(x).map((y) => grund + halbtoene(y, leiter));
+  const hinauf = (z) => {
+    const hin = weg(z).map((y) => grund + halbtoene(y, leiter));
+    return tonfolge(hin, { dauern: hin.map((_, i) => (i === hin.length - 1 ? 2 : 0.8)), tempo: 100 });
+  };
   return {
     frage: 'Welche Ziffer hatte der letzte Ton?',
     hinweis: 'Zuerst hörst du 1 3 5 3 1, dann einen einzelnen Ton.',
     tipp,
     klang: { folge: [{ klang: geruest(grund, { leiter }), pause: 0.7 }, { klang: tonfolge([ton], { dauern: 2.5, tempo: 88 }) }] },
-    optionen: optionen || texte(stufen.map((y) => y + 1)),
+    optionen: (optionen || texte(stufen.map((y) => y + 1))).map((o) => ({ ...o, hoeren: hinauf(Number(o.wert) - 1) })),
     spalten: spalten || stufen.length,
     loesung: String(x + 1),
     warum: x === 0 ? 'Es war die 1, der Grundton. Du hörst ihn noch einmal.' : `Es war die ${ziffer(x)}${x === 7 ? ', die obere 1' : ''}. Du hörst jetzt den Weg von der 1 hinauf.`,
-    nachher: tonfolge(x === 0 ? [grund] : hin, { dauern: hin.map((_, i) => (i === hin.length - 1 ? 2 : 0.8)), tempo: 100 }),
+    nachher: hinauf(x),
     kennung: `${x}:${grund}`,
     antwort: String(x),
   };

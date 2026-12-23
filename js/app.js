@@ -13,7 +13,9 @@ import { zeigeScheune } from './views/scheune.js';
 import { zeigeUeben, seitenTitel } from './views/ueben.js';
 import { zeigeEinstellungen, zeigeStart } from './views/einstellungen.js';
 import { zeigeAnmeldung } from './views/anmeldung.js';
-import { angemeldetAls } from './konto.js';
+import { angemeldetAls, holeAufsGeraet } from './konto.js';
+import { vergissLieder } from './lieder/geraet.js';
+import { starteVorrat } from './vorrat.js';
 import { starteAbgleich } from './abgleich.js';
 import { ladeRepertoire, vergissRepertoire } from './lernplan/repertoire.js';
 
@@ -123,6 +125,7 @@ function zeige() {
   // Ohne Anmeldung keine App (Daniel, 27.11.2026: „Die App an sich soll ja über Konten laufen“)
   if (!angemeldetAls()) {
     vergissRepertoire();
+    vergissLieder();
     seite('Anmelden', '', true);
     setzeStreifen(true);
     zeigeAnmeldung(inhalt, async () => {
@@ -130,6 +133,7 @@ function zeige() {
       await starteAbgleich();
       setzeLautstaerke(zustand().einstellungen.lautstaerke);
       geheZu(startAdresse());
+      holeAufsGeraet();
     });
     return;
   }
@@ -248,4 +252,7 @@ if (angemeldetAls()) {
   starteAbgleich(() => {
     if (!document.body.classList.contains('in-runde')) zeige();
   });
+  // Lieder fürs Üben ohne Internet: erst wenn die App steht (js/lieder/geraet.js)
+  setTimeout(holeAufsGeraet, 6000);
 }
+starteVorrat();

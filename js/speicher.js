@@ -8,6 +8,7 @@ function leer() {
   return {
     version: 1,
     stimme: null,
+    neuAb: 0, // wann der Fortschritt zuletzt zurückgesetzt wurde (ms): Älteres aus dem Konto oder von anderen Geräten zählt nicht mehr
     tage: [], // Tage, an denen geübt wurde (JJJJ-MM-TT)
     fehlerfrei: 0,
     abzeichen: {}, // Abzeichen in der Scheune: „scheune-<id>-<stufe>“ -> Datum (js/abzeichen.js), „fund-…“ aus der Zeit davor
@@ -91,6 +92,7 @@ export function zuruecksetzen() {
   z = leer();
   z.stimme = stimme;
   z.einstellungen = einstellungen;
+  z.neuAb = Date.now();
   if (gemerkt) z.ueben.gemerkt = gemerkt;
   if (wahl) z.ueben.wahl = wahl;
   speichere();

@@ -61,8 +61,9 @@ export const texte = (liste) => liste.map((x) => ({ text: String(x), wert: Strin
 export const bildAntworten = (bilder, mehr = {}) => bilder.map((b, i) => ({ wert: String(i), abc: b.abc, zeile: b.zeile, ...mehr }));
 
 // Drei Rhythmusbilder, das erste ist richtig. Gibt die gemischten Antworten und den Wert der Lösung zurück.
-export function rhythmusWahl(muster, { takt = null, breite = 190, scale = 1.25 } = {}) {
-  const optionen = mische(muster.map((m, i) => ({ ...rhythmusbild(m, { takt }), wert: String(i), breite, scale })));
+// klang(takte): So klingt ein Bild, für „Deine Wahl“ nach einer falschen Antwort (js/lernplan/arten.js)
+export function rhythmusWahl(muster, { takt = null, breite = 190, scale = 1.25, klang = null } = {}) {
+  const optionen = mische(muster.map((m, i) => ({ ...rhythmusbild(m, { takt }), wert: String(i), breite, scale, ...(klang && { hoeren: klang(m) }) })));
   return { optionen, loesung: '0', spalten: 1 };
 }
 

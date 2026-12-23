@@ -3910,6 +3910,19 @@ body.in-runde {
   flex: none;
   color: var(--gold);
 }
+.lieder-offline {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: var(--rad);
+  background: #f1ead9;
+  color: var(--tinte-2);
+  font-size: 0.95rem;
+}
+/* Ohne Verbindung: Lieder, die nicht auf dem Gerät liegen (js/lieder/geraet.js) */
+.lied.fern,
+.lied-karte.fern {
+  opacity: 0.55;
+}
 .lieder-leer {
   padding: 28px 0;
   text-align: center;

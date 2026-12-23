@@ -8,6 +8,7 @@
     "klicktest": "node pruefung/klicktest.mjs",
     "klicktest:schnell": "node pruefung/klicktest.mjs --schnell",
     "klicktest:uebungen": "node pruefung/klicktest-uebungen.mjs",
+    "klicktest:offline": "node pruefung/klicktest-offline.mjs",
     "pruefen": "node --test pruefung/*.test.mjs && node pruefung/klicktest.mjs"
   },
   "devDependencies": {

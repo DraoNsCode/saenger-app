@@ -38,6 +38,8 @@ Umgesetzt:
 - Startseite mit Stimmwahl, dann vier Reiter: Üben (Garten, Themen und Scheune), Lieder (Chorlieder üben), Singen (Besser singen) und Ich (Einstellungen). Auf breiten Bildschirmen stehen die Reiter als Seitenleiste links.
 - Oberfläche und Struktur (23.12.2026, Claudes Wahl, ENTSCHEIDUNGEN.md „Oberfläche und Struktur“): vier statt fünf Reiter; die App öffnet sich dort, wo man zuletzt geübt hat (`startAdresse` in `js/speicher.js`); „Meine Lieder“ mit Stern (`js/views/lieder.js`); Listen behalten ihre Stelle (`rolle` in `js/app.js`).
 - Zurückgeste (23.12.2026, Daniel, ENTSCHEIDUNGEN.md „Zurückgeste“): Sie führt nur zur Hauptansicht des Reiters, von dort zum Garten, nicht durch alle geöffneten Seiten (`js/verlauf.js`). Seitenwechsel im Code immer mit `geheZu`, nicht mit `location.hash`.
+- Ohne Internet (23.12.2026, Claudes Wahl, ENTSCHEIDUNGEN.md „Ohne Internet“): Nach dem ersten Besuch liegt die App auf dem Gerät (`sw.js`, `js/vorrat.js`), mit allen Bildern von Garten und Scheune (rund 8 MB). Lieder mit Stern und die zuletzt geöffneten gehen ohne Netz mit Noten und Ton (`js/lieder/geraet.js`), bis man sich abmeldet. Nach einem Push zeigt der nächste Start gleich den neuen Stand. Geprüft in Chrome am PC, noch nicht auf einem echten Handy.
+- „Deine Wahl“ (23.12.2026, BEWERTUNG.md N4): Nach einer falschen Antwort stehen bei Hörübungen „Das Richtige“ und „Deine Wahl“ zum Vergleichen da (`hoeren` an den Antworten, `js/lernplan/arten.js`).
 - Lieder-Bereich (23.12.2026, Claudes Wahl, ENTSCHEIDUNGEN.md „Lieder-Bereich“; löst die Beschreibungen von Liste und Lied-Seite in den Punkten unten teilweise ab): schmaler Kopf, alle Übe-Knöpfe offen in der Abspielleiste, Zeitstrahl, „Weiter ab Takt …“, eine Stelle durch zweimal Antippen wiederholen, Einstellungen je Lied gemerkt, Bildschirm bleibt beim Abspielen an, Stern in jeder Zeile der Liste. „PDF öffnen“ über den Noten statt „−“ und „+“ (Daniel), der klingende Takt bleibt im Bild; weder zwei Finger noch Doppeltippen vergrößern die App (`touch-action` in `css/app.css`). Code: `js/views/lieder.js` (Liste), `js/views/lied.js` (ein Lied), `js/lieder/merken.js`, `js/lieder/wach.js`. Auf einem echten Handy und mit echten Liedern noch nicht geprüft.
 - Konten (27.11.2026): Die App beginnt mit Anmelden oder Konto anlegen (mit Chor-Code), ohne Anmeldung keine App (Daniel, 27.11.2026). Eigenes Supabase-Projekt, FAHRPLAN.md „Konten: Umsetzung“. Code: `js/konto.js`, `js/views/anmeldung.js`.
 - Supabase wach halten (07.12.2026): Die GitHub Action `.github/workflows/supabase-wach-halten.yml` fragt das Sänger-Projekt alle drei Tage an, damit es im kostenlosen Tarif nicht pausiert (Daniel, 07.12.2026).
@@ -134,6 +136,7 @@ Lieder aus dem Chorliederbuch ohne Handarbeit: Rohfassung mit dem Buchleser im N
 | `index.html` | Gerüst der Seite |
 | `css/app.css` | Gestaltung |
 | `js/app.js` | Einstieg und Navigation |
+| `sw.js`, `js/vorrat.js` | Service Worker: die App ohne Internet, und was er nach dem Start noch holt |
 | `js/verlauf.js` | Seitenwechsel und Zurückgeste |
 | `js/lernplan/` | der Lernweg: `plan.js` (Themen und Stationen, wie viele richtig sein müssen), `themen/` (eine Datei je Thema), `zeile.js` (Notenzeile als Daten, daraus Bild und Klang), `bauen.js` (Melodien, Begleitung, eigene Sätze), `repertoire.js` (welche Lieder und Takte aus dem Repertoire, lädt deren Noten), `lieder.js` (allgemein bekannte Lieder, Auswahl und Klang aller Lieder), `spielen.js` (Klang), `arten.js` und `klopfen.js` (Bedienung), `runde.js` (Ablauf, Rückmeldung, Ergebnis), `namen.js` (Notennamen), `tippen.js` (Tippzeiten vergleichen) |
 | `js/gezielt.js` | „Heute üben“ und Pflege |
@@ -145,7 +148,7 @@ Lieder aus dem Chorliederbuch ohne Handarbeit: Rohfassung mit dem Buchleser im N
 | `pruefung/` | Tests und Klick-Test |
 | `js/ueben/` | Übe-Teil: Inhalte der Stimmbildung (`stimmbildung.js`) und Begleitung (`spieler.js`) |
 | `js/konto.js` | Anmeldung, Konto anlegen, Liedliste, Klangfassungen laden |
-| `js/lieder/` | Chorlieder anhören: MusicXML lesen (`musicxml.js`), Zeitplan (`plan.js`), Abspielen (`abspielen.js`), Noten zeichnen (`noten.js`), Meine Lieder und Einstellungen je Lied (`merken.js`), Bildschirm anlassen (`wach.js`) |
+| `js/lieder/` | Chorlieder anhören: MusicXML lesen (`musicxml.js`), Zeitplan (`plan.js`), Abspielen (`abspielen.js`), Noten zeichnen (`noten.js`), Meine Lieder und Einstellungen je Lied (`merken.js`), Lieder auf dem Gerät (`geraet.js`), Bildschirm anlassen (`wach.js`) |
 | `werkzeug/symbol.py`, `werkzeug/symbol.webp` | Vorlage des App-Symbols und daraus alle Fassungen (`icon-*.png`) |
 | `werkzeug/klangfassung.mjs` | macht aus MusicXML die Klangfassung und das SQL zum Eintragen |
 | `js/abgleich.js` | Fortschritt mit dem Konto abgleichen und zusammenführen |
@@ -181,11 +184,15 @@ npm install                 # einmal, für den Klick-Test
 npm run klicktest:schnell   # kurzer Klick-Test, unter einer Minute
 npm run klicktest           # voller Klick-Test der App, Handy und PC, einige Minuten
 npm run klicktest:uebungen  # löst jede Station des Lernwegs im Browser, etwa sieben Minuten
+npm run klicktest:offline   # Start, Lieder und neue Fassung ohne Netz, unter einer Minute
 ```
 
 - **`npm test`** erzeugt für jede Station und Stimme viele Zufallsaufgaben und prüft, ob die richtige Lösung genau einmal dasteht, ob Notenbild und Klang zusammenpassen und ob jede Stimme ihren Schlüssel bekommt. Außerdem prüft er den Lernweg (Umfang, Freischalten, Hilfe, 6 von 8 und 3 von 4), „Heute üben“, Pflege, Abzeichen und den Abgleich mit dem Konto.
 - **`npm run klicktest`** öffnet die App in Chrome, Chromium oder Edge ohne Fenster, in Handy-Größe mit Sopran und in PC-Größe mit Tenor. Er besucht alle Ansichten, spielt einige Runden und legt Screenshots und `bericht.txt` in `pruefung/ausgabe/` ab. Probleme sind Fehler in der Konsole, fehlende Dateien, hängende Abläufe und Seiten, die breiter sind als der Bildschirm oder in einer Übung rollen. `npm run klicktest:schnell` prüft nur die Handy-Größe und von jeder Runde nur die erste Aufgabe.
 - **`npm run klicktest:uebungen`** spielt jede Station des Lernwegs auf Handy-Größe und löst jede Aufgabe richtig, auch das Tippen im Takt. Er meldet, wenn eine richtige Antwort nicht gilt, eine Seite rollt oder eine Runde hängt, und legt je Station Bilder in `pruefung/ausgabe-uebungen/` ab. Einzelne Themen: `npm run klicktest:uebungen -- takt achtel`, nur je eine Aufgabe: `-- --kurz`.
+- **`npm run klicktest:offline`** stellt nach: erster Besuch, Start ohne Netz, ein Lied ohne Netz, eine neue Veröffentlichung, sehr langsames Netz, Abmelden. Auf `localhost` ist der Service Worker sonst aus.
+- **Safari:** `node pruefung/klicktest.mjs --schnell --safari` läuft in WebKit, der Technik hinter Safari (einmal vorher `npx playwright-core install webkit`), ohne Klang. Ein echtes iPhone ersetzt das nicht.
+- Ändert sich etwas in `vendor/` oder `fonts/`, nennt `npm test` den neuen Fingerabdruck für `sw.js`.
 - Nicht geprüft werden Klang, musikalischer Inhalt und wie sich das Üben anfühlt.
 
 ## Veröffentlichen

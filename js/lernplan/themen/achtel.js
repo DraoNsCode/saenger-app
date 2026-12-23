@@ -98,7 +98,7 @@ export function rhythmusAus(k, worte, { tempo = 80, warum, tipp = null, breite =
     frage: 'Welchen Rhythmus hast du gehört?',
     tipp,
     klang,
-    ...rhythmusWahl(takte, { breite }),
+    ...rhythmusWahl(takte, { breite, klang: (t) => rhythmusKlang(k, t, { tempo }) }),
     warum,
     nachher: klang,
     kennung: worte.join(),

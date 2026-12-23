@@ -6,7 +6,7 @@
 // dann „Meine Lieder“, dann alle. Merken geht mit dem Stern gleich in der Liste.
 import { h, icon, seitenKopf } from '../ui.js';
 import { geheZu } from '../verlauf.js';
-import { abmelden, lieder, filtere, meldung, HERKUNFT } from '../konto.js';
+import { abmelden, lieder, liederVomGeraet, holeAufsGeraet, filtere, meldung, HERKUNFT } from '../konto.js';
 import { zuletztGeoeffnet, gemerkteLieder, istGemerkt, setzeGemerkt } from '../lieder/merken.js';
 
 let suche = '';
@@ -27,6 +27,7 @@ export function sternKnopf(lied, { text = false, beiWechsel = () => {} } = {}) {
     setzeGemerkt(lied.kennung, !istGemerkt(lied.kennung));
     zeichne();
     beiWechsel();
+    holeAufsGeraet(); // „Meine Lieder“ gehen auch ohne Internet
   };
   zeichne();
   return knopf;
@@ -52,6 +53,7 @@ export function zeigeLieder(wurzel) {
       absaetze: [
         'Tippe auf ein Lied. Dort siehst du die Noten und kannst es anhören: mit allen Stimmen oder nur deine. Tipps zum Üben stehen dort oben rechts unter „Stimme“.',
         'Mit dem **Stern** rechts merkst du dir ein Lied. Es steht dann oben unter „Meine Lieder“.',
+        'Deine Lieder mit Stern und die zuletzt geöffneten funktionieren auch **ohne Internet**. Die App speichert sie von selbst auf deinem Gerät.',
         'Du kannst auch nach einem Stichwort suchen, zum Beispiel „Trost“. Die Stichwörter stehen klein unter dem Titel.',
         'Vor dem Titel steht die Nummer im Chorliederbuch: **D** für deutsche Lieder, **R** für russische. Nummern mit **Z** sind Lieder, die nicht im Buch stehen, sondern auf einem eigenen Blatt (Zettel).',
         'Steht unter dem Titel „nur Noten“, kann die App dieses Lied noch nicht abspielen.',
@@ -66,16 +68,19 @@ export function zeigeLieder(wurzel) {
   const eingabe = h('input', { class: 'eingabe', type: 'search', enterkeyhint: 'search', placeholder: 'Nummer oder Titel', value: suche, 'aria-label': 'Lied suchen: Nummer, Titel oder Stichwort' });
   const filter = h('div', { class: 'sb-varianten' });
   let alle = [];
+  let ohneNetz = false; // die Liste kommt vom Gerät: Was nicht gespeichert ist, lässt sich nicht öffnen
+  const ohneNetzZeile = h('p', { class: 'lieder-offline', hidden: true, role: 'status' }, 'Keine Verbindung. Blasse Lieder kannst du gerade nicht öffnen.');
+  const fern = (l) => (ohneNetz && !l.aufGeraet ? ' fern' : '');
 
   // Eine Zeile: Das Lied führt zur Lied-Seite, der Stern merkt es. Nummer links, darunter klein das Stichwort.
   const liedZeile = (l, ausListe = true) => {
-    const klein = [l.kategorie, l.anhoeren ? null : 'nur Noten'].filter(Boolean).join(' · ');
+    const klein = [l.kategorie, l.anhoeren ? null : 'nur Noten', fern(l) ? 'braucht Internet' : null].filter(Boolean).join(' · ');
     return h(
       'li',
       { 'data-kennung': l.kennung },
       h(
         'a',
-        { class: 'lied' + (l.zettel ? ' zettel' : ''), href: `#/ueben/lied/${l.id}` },
+        { class: 'lied' + (l.zettel ? ' zettel' : '') + fern(l), href: `#/ueben/lied/${l.id}` },
         h('span', { class: 'lied-kennung' }, l.kennung),
         h(
           'span',
@@ -88,7 +93,7 @@ export function zeigeLieder(wurzel) {
     );
   };
   const karte = (l) =>
-    h('a', { class: 'lied-karte' + (l.zettel ? ' zettel' : ''), href: `#/ueben/lied/${l.id}` }, h('span', { class: 'lied-kennung' }, l.kennung), h('span', { class: 'lied-titel' }, l.titel));
+    h('a', { class: 'lied-karte' + (l.zettel ? ' zettel' : '') + fern(l), href: `#/ueben/lied/${l.id}` }, h('span', { class: 'lied-kennung' }, l.kennung), h('span', { class: 'lied-titel' }, l.titel));
 
   const fuelleEigene = () => {
     const finde = (kennungen) => kennungen.map((k) => alle.find((l) => l.kennung === k)).filter(Boolean);
@@ -142,14 +147,38 @@ export function zeigeLieder(wurzel) {
     window.scrollTo({ top: 0 });
   });
 
-  wurzel.replaceChildren(h('section', { class: 'seite seite-lieder' }, ...kopf, h('div', { class: 'lieder-filter' }, eingabe, filter), eigene, zustandZeile, liste, leer));
+  wurzel.replaceChildren(h('section', { class: 'seite seite-lieder' }, ...kopf, h('div', { class: 'lieder-filter' }, eingabe, filter), ohneNetzZeile, eigene, zustandZeile, liste, leer));
 
+  // Die Liste vom Gerät steht sofort da, die aus dem Netz ersetzt sie, wenn sich etwas geändert hat
+  let gezeigt = '';
+  let fertig = false;
+  const uebernimm = (d) => {
+    const neu = !!d.vomGeraet && fertig;
+    const inhalt = JSON.stringify([neu, d.lieder.map((l) => [l.id, l.kennung, l.titel, l.kategorie, !!l.anhoeren, neu && l.aufGeraet])]);
+    alle = d.lieder;
+    ohneNetz = neu;
+    ohneNetzZeile.hidden = !ohneNetz;
+    if (inhalt === gezeigt) return;
+    gezeigt = inhalt;
+    fuelle();
+  };
   const lade = () =>
     lieder()
       .then((d) => {
-        alle = d.lieder;
-        fuelle();
+        fertig = true;
+        uebernimm(d);
+        // Langsames Netz statt keinem: bald noch einmal nachsehen
+        if (d.vomGeraet && navigator.onLine) setTimeout(() => liste.isConnected && ohneNetz && lade(), 8000);
       })
-      .catch((e) => fehlerBehandeln(e, () => zeigeLieder(wurzel), zustandZeile, liste));
+      .catch((e) => {
+        fertig = true;
+        fehlerBehandeln(e, () => zeigeLieder(wurzel), zustandZeile, liste);
+      });
+  liederVomGeraet()
+    .then((d) => d && !fertig && uebernimm(d))
+    .catch(() => {});
   lade();
+  const wiederDa = () => ohneNetz && lade();
+  window.addEventListener('online', wiederDa);
+  return () => window.removeEventListener('online', wiederDa);
 }
