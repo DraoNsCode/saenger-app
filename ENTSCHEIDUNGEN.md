@@ -621,14 +621,17 @@ Antwort auf Claudes Vorschlag, die neuen Themen neben dem heutigen Lernweg unter
   - Umgesetzt am selben Tag: schwarzer Ring für offen, grüner Kreis für geschafft. Über allen Bereichen hinter dem eigenen Thema liegt Nebel.
   - Claudes Wahl dazu (Annahmen, keine Entscheidungen):
     - Im grünen Kreis steht ein kleiner weißer Haken, damit man ihn auch ohne Farbe erkennt. **Abgelöst am selben Tag** (nächster Eintrag). Alle Zeichen haben einen feinen weißen Rand, sonst verschwänden sie im Abendgarten.
-    - Die nächste Station ist etwas größer, ihr Ring geht ruhig nach außen. Was im offenen Bereich noch nicht dran ist, ist ein kleiner grauer Punkt (inzwischen weiß, nächster Eintrag).
+    - Die nächste Station ist etwas größer, ihr Ring geht ruhig nach außen. Was im offenen Bereich noch nicht dran ist, ist ein kleiner grauer Punkt (inzwischen ein kleiner Ring, übernächster Eintrag).
     - Durch den Nebel ahnt man den Bereich. Ein kleines Schloss sagt beim Antippen, wann er aufgeht. Ist ein Thema geschafft, zieht der Nebel über dem nächsten vor den Augen ab.
     - Auch die Kapelle liegt im Nebel, bis alle 14 Themen geschafft sind.
     - Mit „Alle Stationen öffnen“ in den Einstellungen gibt es keinen Nebel.
 - **Zeichen in der Wegmitte, grüne Kreise mit Tiefe (Daniel, 23.12.2026):** „Die Symbole sollen überall in der Mitte des Weges sein. Die grünen Kreise könnten etwas mehr Räumlichkeit haben, evtl. auch ohne Haken“.
   - Kurz darauf Daniel: „Achte auf die Abstände der Punkte untereinander“ und „Ich finde die Punkte auch nicht schön“.
   - Umgesetzt am selben Tag: Alle 62 Stationen liegen in der Mitte des Weges, an Toren in der Mitte der Öffnung, am Teich in der Mitte des Trittsteins. Von Tor zu Tor sind die Abstände gleich, nur an Stämmen, Beeten auf dem Weg und am Brunnen weichen sie etwas ab.
-  - Claudes Wahl für die Form (Annahme, Daniel hat Kugel, Knopf, Nadel und Spross zur Auswahl): Der grüne Kreis ist leicht gewölbt, wirft einen weichen Schatten und trägt statt des Hakens einen kleinen weißen Spross. Was noch nicht dran ist, ist ein kleiner weißer Punkt statt eines grauen.
+  - Claudes erste Wahl für die Form war ein grüner Kreis mit weißem Spross. **Von Daniel abgelehnt** („Sieht ganz schlecht aus“).
+- **Form der Stationen: Knopf und Ring (Daniel, 23.12.2026):** Aus Spross, Kugel, Knopf und Nadel: „Den Knopf finde ich am besten, außer den weißen, der müsste lieber in der Mitte durchsichtig sein.“
+  - Umgesetzt am selben Tag: Geschafft ist ein grüner Knopf, der flach auf dem Weg liegt. Offen ist ein schwarzer Ring, durch den man den Weg sieht.
+  - Claudes Wahl dazu (Annahme, keine Entscheidung): Was im offenen Bereich noch nicht dran ist, ist derselbe Ring in klein.
 - **Frühere Gärten aufräumen (Daniel, 23.12.2026):** Auf die Frage, ob die Bilder der früheren, abgelösten Gärten aus dem Projekt sollen: „Ja, aufräumen“. Umgesetzt am selben Tag, was wegfiel und wie man es zurückholt, steht in ARCHIV.md.
 - **Abzeichen neu entwickeln (Daniel, 23.12.2026):** „Entwickle die Abzeichen und alles was damit zusammenhängt, eigenständig neu. Aktuell sind es einfach 2 Schränke untereinander. Ich könnte mir ein zusammenhängendes Bild (z.B. Scheune) vorstellen, in dem die Abzeichen gesammelt werden“. Dazu zur Reihenfolge: „Bevor du die Scheune planst und malst, solltest du eine neue Sammlung an Abzeichen festlegen“.
   - Claudes Vorschlag für die Sammlung (keine Entscheidung): [ABZEICHEN.md](ABZEICHEN.md), 34 Abzeichen in sieben Gruppen. Bis er eingebaut ist, gilt in der App die Sammlung vom 07.12.2026.
