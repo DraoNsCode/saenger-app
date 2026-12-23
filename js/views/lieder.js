@@ -9,8 +9,8 @@
 // Bildschirmen rechts neben den Noten (Claudes Wahl).
 // Mitlaufender Takt (Daniel, 08.12.2026): Beim Abspielen ist der klingende Takt in den Noten markiert, Antippen eines
 // Takts startet dort und setzt „Von“ auf ihn (js/lieder/noten.js). Nur bei Liedern mit Lage der Takte (takte[].r).
-import { h, icon, seitenKopf } from '../ui.js';
-import { zustand, aendere } from '../speicher.js';
+import { h, icon, seitenKopf, blatt } from '../ui.js';
+import { zustand, aendere, merkeBereich } from '../speicher.js';
 import { stopAlles, audio, ton, akkord } from '../klang.js';
 import { abmelden, lieder, filtere, meldung, klang, HERKUNFT } from '../konto.js';
 import { plane, stellen, einsatz, hatLage, stelleFuer } from '../lieder/plan.js';
@@ -23,16 +23,48 @@ let herkunft = null;
 
 const zurueckZurListe = () => h('a', { class: 'zurueck-link', href: '#/ueben/lieder' }, icon('zurueck', 20), 'Chorlieder');
 
-// Zuletzt geöffnete Lieder (Kennungen, neueste zuerst), im Übe-Zustand und damit im Konto
+// Zuletzt geöffnete Lieder (Kennungen, neueste zuerst), im Übe-Zustand und damit im Konto. Gemerkt werden mehr als gezeigt,
+// weil die Lieder unter „Meine Lieder“ hier nicht noch einmal stehen.
 const ZULETZT = 3;
+const ZULETZT_GEMERKT = 12;
 function zuletztGeuebt() {
   return zustand().ueben?.lieder || [];
 }
 function merkeLied(kennung) {
   aendere((z) => {
     z.ueben = z.ueben || { ablauf: {} };
-    z.ueben.lieder = [kennung, ...(z.ueben.lieder || []).filter((k) => k !== kennung)].slice(0, ZULETZT);
+    z.ueben.lieder = [kennung, ...(z.ueben.lieder || []).filter((k) => k !== kennung)].slice(0, ZULETZT_GEMERKT);
+    merkeBereich(z, 'lieder');
   });
+}
+
+// „Meine Lieder“ (Claudes Wahl, 23.12.2026): Lieder mit Stern, die neuesten zuerst. Auch das Entfernen steht mit Zeit da,
+// damit es beim Abgleich zweier Geräte gilt (js/abgleich.js).
+const istGemerkt = (kennung) => !!zustand().ueben?.gemerkt?.[kennung]?.an;
+function gemerkteLieder() {
+  return Object.entries(zustand().ueben?.gemerkt || {})
+    .filter(([, g]) => g.an)
+    .sort((a, b) => b[1].am - a[1].am)
+    .map(([kennung]) => kennung);
+}
+function sternKnopf(lied) {
+  const knopf = h('button', { class: 'stern-knopf', type: 'button' });
+  const zeichne = () => {
+    const an = istGemerkt(lied.kennung);
+    knopf.setAttribute('aria-pressed', an ? 'true' : 'false');
+    knopf.setAttribute('aria-label', 'In „Meine Lieder“ merken');
+    knopf.replaceChildren(icon(an ? 'sternVoll' : 'stern', 24), h('span', { 'aria-hidden': 'true' }, an ? 'Gemerkt' : 'Merken'));
+  };
+  knopf.onclick = () => {
+    const an = !istGemerkt(lied.kennung);
+    aendere((z) => {
+      z.ueben = z.ueben || { ablauf: {} };
+      z.ueben.gemerkt = { ...z.ueben.gemerkt, [lied.kennung]: { an, am: Date.now() } };
+    });
+    zeichne();
+  };
+  zeichne();
+  return knopf;
 }
 
 function fehlerBehandeln(e, wiederholen, zeile, liste) {
@@ -54,6 +86,8 @@ export function zeigeLieder(wurzel) {
       titel: 'Chorlieder',
       absaetze: [
         'Tippe auf ein Lied. Dort kannst du es mit allen Stimmen hören oder deine Stimme üben und siehst die Noten.',
+        'Mit dem **Stern** in einem Lied merkst du es dir. Es steht dann hier oben unter „Meine Lieder“.',
+        'Du kannst auch nach einem Stichwort suchen, zum Beispiel „Trost“. Die Stichwörter stehen klein unter dem Titel.',
         'Vor dem Titel steht die Nummer im Chorliederbuch: **D** für deutsche Lieder, **R** für russische. Nummern mit **Z** sind Lieder, die nicht im Buch stehen, sondern auf einem eigenen Blatt (Zettel).',
         'Der Lautsprecher rechts zeigt: Dieses Lied kannst du anhören. Steht rechts „ohne Ton“, kann die App es noch nicht abspielen.',
       ],
@@ -84,7 +118,7 @@ const liedZeile = (l) =>
 
 function zeigeListe(wurzel, kopf) {
   const liste = h('ul', { class: 'lieder-liste', 'aria-live': 'polite' });
-  const zuletztTeil = h('div', { class: 'lieder-zuletzt', hidden: true });
+  const eigene = h('div', { class: 'lieder-zuletzt', hidden: true });
   const zustandZeile = h('p', { class: 'sb-status' }, 'Lieder werden geladen …');
   const eingabe = h('input', { class: 'eingabe', type: 'search', placeholder: 'Nummer (z. B. 47) oder Titel', value: suche, 'aria-label': 'Lied suchen' });
   let alle = [];
@@ -98,10 +132,18 @@ function zeigeListe(wurzel, kopf) {
     liste.replaceChildren(...treffer.map(liedZeile));
     const zahl = (n) => `${n} ${n === 1 ? 'Lied' : 'Lieder'}`;
     zustandZeile.textContent = !alle.length ? '' : treffer.length === alle.length ? zahl(alle.length) : `${zahl(treffer.length)} gefunden`;
-    // Zuletzt geöffnet: nur ohne Suche, damit die Trefferliste oben steht
-    const zuletzt = zuletztGeuebt().map((k) => alle.find((l) => l.kennung === k)).filter(Boolean);
-    zuletztTeil.hidden = !zuletzt.length || !!suche.trim() || herkunft != null;
-    zuletztTeil.replaceChildren(h('h2', { class: 'sb-abschnitt' }, 'Zuletzt geöffnet'), h('ul', { class: 'lieder-liste' }, ...zuletzt.map(liedZeile)), h('h2', { class: 'sb-abschnitt' }, 'Alle Lieder'));
+    // Die eigenen Lieder: nur ohne Suche, damit die Trefferliste oben steht
+    const finde = (kennungen) => kennungen.map((k) => alle.find((l) => l.kennung === k)).filter(Boolean);
+    const meine = finde(gemerkteLieder());
+    const zuletzt = finde(zuletztGeuebt()).filter((l) => !meine.includes(l)).slice(0, ZULETZT);
+    const teil = (titel, lieder) => (lieder.length ? [h('h2', { class: 'sb-abschnitt' }, titel), h('ul', { class: 'lieder-liste' }, ...lieder.map(liedZeile))] : []);
+    eigene.hidden = !(meine.length || zuletzt.length) || !!suche.trim() || herkunft != null;
+    eigene.replaceChildren(
+      ...teil('Meine Lieder', meine),
+      ...teil('Zuletzt geöffnet', zuletzt),
+      ...(meine.length ? [] : [h('p', { class: 'lieder-merken' }, icon('stern', 18), h('span', {}, 'Tippe in einem Lied auf den Stern, dann bleibt es hier oben stehen.'))]),
+      h('h2', { class: 'sb-abschnitt' }, 'Alle Lieder')
+    );
   };
   eingabe.addEventListener('input', () => {
     suche = eingabe.value;
@@ -114,7 +156,7 @@ function zeigeListe(wurzel, kopf) {
       { class: 'seite seite-lieder' },
       ...kopf,
       h('div', { class: 'lieder-filter' }, eingabe, h('div', { class: 'sb-varianten' }, ...HERKUNFT.map(herkunftKnopf))),
-      zuletztTeil,
+      eigene,
       zustandZeile,
       liste
     )
@@ -171,7 +213,7 @@ function liedSeite(wurzel, lied, k) {
   const kopfZeile = [lied.kennung, lied.zettel ? 'Zettel-Lied' : null, lied.kategorie].filter(Boolean).join(' · ');
   const kopf = [
     zurueckZurListe(),
-    h('header', { class: 'seiten-kopf mit-zurueck' }, h('div', {}, h('h1', {}, lied.titel), h('p', { class: 'unterzeile' }, kopfZeile))),
+    h('header', { class: 'seiten-kopf mit-zurueck' }, h('div', {}, h('h1', {}, lied.titel), h('p', { class: 'unterzeile' }, kopfZeile)), sternKnopf(lied)),
   ];
   // Auf dem Handy verdeckt die feste Abspielleiste den unteren Rand: so viel Platz fehlt einer Notenseite
   const untenFrei = () => {
@@ -181,7 +223,7 @@ function liedSeite(wurzel, lied, k) {
   const noten = lied.noten ? notenAnsicht(lied.noten, { titel: `Noten zu ${lied.titel}`, untenFrei }) : null;
   const ohneNoten = lied.noten ? null : h('p', { class: 'lied-ohne-noten' }, 'Zu diesem Lied gibt es keine Noten.');
   const hatKlang = !!k?.daten?.linien?.length;
-  if (hatKlang) merkeLied(lied.kennung);
+  merkeLied(lied.kennung);
   const anhoeren = hatKlang ? anhoerTeil(k.daten, k.geprueft, noten) : null;
   const seitenteil = anhoeren
     ? h('div', { class: 'lied-seitenteil' }, anhoeren.leiste, ohneNoten, anhoeren.einstellungen)
@@ -299,7 +341,7 @@ function anhoerTeil(kf, geprueft, noten = null) {
           spieler = null;
           // Bis zum Ende angehört: Fundstück „Gesangbuch“ in der Gartenscheune (Baustein F)
           const neu = liedAngehoert();
-          aufhoeren(neu.some((n) => n.fund.id === 'gesangbuch') ? 'Fertig. Neues Fundstück: ein Gesangbuch. Du findest es unter „Abzeichen“.' : 'Fertig. Mit „Start“ hörst du es noch einmal.');
+          aufhoeren(neu.some((n) => n.fund.id === 'gesangbuch') ? 'Fertig. Neues Fundstück: ein Gesangbuch. Du findest es unter „Ich“.' : 'Fertig. Mit „Start“ hörst du es noch einmal.');
         }
       },
     });
@@ -382,7 +424,7 @@ function anhoerTeil(kf, geprueft, noten = null) {
     artWahl.replaceChildren(...ARTEN.map((a) => chip(art === a.id, a.name(andere), () => { art = a.id; zeichneWahl(); mischen(); })));
     const gewaehlt = ARTEN.find((a) => a.id === art);
     artText.textContent = gewaehlt.text(andere);
-    // In der Leiste: was gerade klingt. Antippen führt zu den Einstellungen unter den Noten.
+    // In der Leiste: was gerade klingt. Antippen öffnet die Einstellungen als Blatt.
     artKnopf.replaceChildren(h('span', { class: 'lied-du-hoerst' }, 'Du hörst:'), h('span', {}, gewaehlt.name(andere)), h('span', { class: 'lied-aendern' }, 'ändern'));
     rollenWahl.replaceChildren(
       ...vorhanden.map((r) => chip(rolle === r, r === eigeneStimme ? `${ROLLEN_NAME[r]} (deine Stimme)` : ROLLEN_NAME[r], () => { rolle = r; teilLinie = null; zeichneWahl(); mischen(); }))
@@ -443,6 +485,13 @@ function anhoerTeil(kf, geprueft, noten = null) {
     // Fast alle Lieder sind automatisch aus dem Chorliederbuch übertragen (08.12.2026): ein ruhiger Hinweis statt einer Warnung
     geprueft ? null : h('p', { class: 'lied-hinweis' }, 'Die Töne wurden vom Computer aus den Noten gelesen. Einzelne Töne können falsch sein. Dann gelten die gedruckten Noten und das, was ihr in der Probe singt.')
   );
-  artKnopf.onclick = () => einstellungen.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // Handy und Tablet: Die Einstellungen kommen als Blatt über die Noten (23.12.2026, Claudes Wahl), damit man beim Umstellen
+  // seine Stelle nicht verliert. Sie stehen weiter auch unter den Noten; solange das Blatt offen ist, liegen sie darin.
+  const platz = document.createComment('Einstellungen');
+  artKnopf.onclick = () => {
+    if (platz.parentNode) return;
+    einstellungen.replaceWith(platz);
+    blatt(h('div', { class: 'blatt-inhalt' }, einstellungen), { beiSchliessen: () => setTimeout(() => platz.replaceWith(einstellungen), 180) });
+  };
   return { leiste, einstellungen, aufraeumen: () => aufhoeren() };
 }

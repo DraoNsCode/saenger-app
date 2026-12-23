@@ -66,6 +66,10 @@ export function mische(a, b) {
   const ablauf = { ...(b.ueben?.ablauf || {}) };
   for (const [id, n] of Object.entries(a.ueben?.ablauf || {})) ablauf[id] = max(ablauf[id], n);
   ergebnis.ueben = { ...(b.ueben || {}), ...(a.ueben || {}), ablauf };
+  // „Meine Lieder“: je Lied gilt, was zuletzt gewählt wurde, auch das Entfernen
+  const gemerkt = { ...(b.ueben?.gemerkt || {}) };
+  for (const [k, g] of Object.entries(a.ueben?.gemerkt || {})) if (!gemerkt[k] || g.am >= gemerkt[k].am) gemerkt[k] = g;
+  if (Object.keys(gemerkt).length) ergebnis.ueben.gemerkt = gemerkt;
   return ergebnis;
 }
 

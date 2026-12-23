@@ -1,9 +1,9 @@
 // Übe-Teil: nicht als Spiel gedacht, sondern als Hilfe beim eigenen Üben (ENTSCHEIDUNGEN.md, 15.11.2026).
 // Zwei Bereiche: „Besser singen“ (Stimmbildung) und „Chorlieder üben“. Inhalte: js/ueben/stimmbildung.js.
-// Seit 10.12.2026 (Claudes Wahl) ist jeder ein eigener Reiter („Singen“, „Lieder“), die Übersicht „Üben“ gibt es nicht mehr.
+// Seit 10.12.2026 (Claudes Wahl) ist jeder ein eigener Reiter („Singen“, „Lieder“), die Übersicht darüber gibt es nicht mehr. Der Reiter „Üben“ (seit 23.12.2026) meint Garten und Themen.
 // Aufbau der Seiten: Claudes Wahl (Daniel, 27.11.2026: „Setze jetzt alles so um, wie du es für am sinnvollsten hältst“).
 import { h, icon, seitenKopf, abschnitt } from '../ui.js';
-import { zustand, aendere } from '../speicher.js';
+import { zustand, aendere, merkeBereich } from '../speicher.js';
 import { zeichne, notenElemente, entmarkiere } from '../noten.js';
 import { sichtbarAb, stopAlles } from '../klang.js';
 import { THEMEN, UEBUNGEN, ERKLAERUNGEN, ABLAEUFE } from '../ueben/stimmbildung.js';
@@ -282,6 +282,7 @@ function zeigeAblauf(wurzel, a) {
   aendere((s) => {
     s.ueben = s.ueben || { ablauf: {} };
     s.ueben.ablauf[a.id] = nummer + 1;
+    merkeBereich(s, 'singen');
   });
   const schritte = ablaufAuswahl(a, nummer);
   let aufraeumen = null;

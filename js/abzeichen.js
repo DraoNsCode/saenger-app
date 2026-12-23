@@ -163,7 +163,7 @@ export function liedAngehoert() {
   return neueFunde({ lied: true });
 }
 
-// Das Fundstück eines Themas (für den Reiter „Themen“)
+// Das Fundstück eines Themas (für „Themen“)
 export function fundDesThemas(themaId) {
   return alleFunde()[0].funde.find((f) => f.themaId === themaId) || null;
 }

@@ -1799,7 +1799,8 @@ h2, .abschnitt-titel, .runde-titel, .blatt-titel, .stimm-knopf strong {
 .seite-start { padding-top: 0; }
 .seite-start::before { height: 170px; }
 html[data-streifen='aus'] .seite::before { display: none; }
-html[data-streifen='aus'] .seite .seiten-kopf { padding-top: 28px; }
+/* Nicht unter einem Rückweg oder Umschalter: Dort steht der Titel gleich darunter */
+html[data-streifen='aus'] .seite .seiten-kopf:not(.mit-zurueck, .titel-versteckt) { padding-top: 28px; }
 
 /* In der Runde nur ein schmaler Streifen oben, die Aufgabe bleibt ruhig */
 .runde::before {
@@ -2157,7 +2158,7 @@ body.ohne-reiter #inhalt {
 /* =====================================================================================================
    Umbau der Optik (10.12.2026, Claudes Wahl). Daniel: „Gib der Sänger-App eine praktischere und schönere
    Optik. Du darfst alles ändern“ und „lieber große Änderungen als kleine Details“. Die Farbwelt B bleibt.
-   - Reiter: Garten, Themen, Lieder, Singen, Ich (Lieder und Singen direkt statt über „Üben“).
+   - Reiter: Üben (Garten und Themen), Lieder, Singen, Ich.
    - Ab 1000 px Breite eine Seitenleiste links statt der Leiste unten, der Inhalt nutzt die Breite.
    - Großer gemalter Kopf nur auf den Hauptseiten der Reiter, Unterseiten mit schmalem Streifen und
      einem Rückweg, der beim Scrollen oben stehen bleibt.
@@ -2177,7 +2178,7 @@ body.ohne-reiter #inhalt {
 
 /* ---------- Reiter unten (Handy, Tablet) ---------- */
 .reiter {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   padding-inline: max(0px, calc(50% - 330px));
   box-shadow: 0 -6px 20px rgba(38, 43, 30, 0.06);
 }
@@ -3301,23 +3302,38 @@ a.themen-eintrag:hover {
   border-radius: 4px;
 }
 
-/* ---------- Ich: der Umschalter oben über die ganze Breite statt eines Titels ---------- */
+/* ---------- Üben und Ich: der Umschalter oben über die ganze Breite statt eines Titels ---------- */
+.seite-themen,
 .seite-scheune,
 .seite-einstellungen {
   padding-top: 16px;
 }
+.seite-themen > .umschalter,
 .seite-scheune > .umschalter,
-.seite-einstellungen > .umschalter {
+.seite-einstellungen > .umschalter,
+.garten-kopf > .umschalter {
   display: flex;
   width: 100%;
   max-width: 420px;
 }
+.seite-themen > .umschalter .umschalter-teil,
 .seite-scheune > .umschalter .umschalter-teil,
-.seite-einstellungen > .umschalter .umschalter-teil {
+.seite-einstellungen > .umschalter .umschalter-teil,
+.garten-kopf > .umschalter .umschalter-teil {
   flex: 1;
   justify-content: center;
 }
+/* Im Garten flacher und in derselben festen Zeile wie das Thema, damit viel vom Bild zu sehen ist */
+.garten-kopf > .umschalter {
+  max-width: none;
+  margin: 0 6px 0 10px;
+}
+/* Gleiche Höhe wie im Garten, damit der Umschalter beim Wechseln nicht springt */
+.seite-themen {
+  padding-top: calc(6px + env(safe-area-inset-top));
+}
 @media (min-width: 1000px) {
+  .seite-themen,
   .seite-scheune,
   .seite-einstellungen {
     padding-top: 44px;
@@ -3909,10 +3925,11 @@ body.in-runde {
   top: 0;
   z-index: 10;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 2px 8px;
   margin: 0 -18px;
-  padding: calc(6px + env(safe-area-inset-top)) 12px 6px 8px;
+  padding: calc(6px + env(safe-area-inset-top)) 12px 4px 8px;
   background: var(--papier);
   box-shadow: 0 2px 10px rgba(38, 43, 30, 0.12);
 }
@@ -4209,4 +4226,42 @@ body.in-runde {
   .garten-schein.da { animation: none; }
   .garten-ebene.neu,
   .garten-nebel.geht { transition: none; }
+}
+
+/* ---------- Eigene Lieder (23.12.2026, js/views/lieder.js) ---------- */
+.stern-knopf {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1px;
+  min-width: 64px;
+  min-height: 48px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--moos);
+  font: 400 0.78rem/1.2 var(--schrift);
+  cursor: pointer;
+}
+.stern-knopf:hover {
+  background: var(--hover);
+}
+.lieder-merken {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 2px 0;
+  font-size: 0.9rem;
+  color: var(--tinte-2);
+}
+.lieder-merken svg {
+  flex: none;
+  color: var(--moos);
+}
+/* Einstellungen als Blatt über den Noten: Die aufklappbaren Zeilen heben sich vom Blatt ab */
+.blatt .lied-stelle,
+.blatt .lied-tipp {
+  background: var(--papier);
 }

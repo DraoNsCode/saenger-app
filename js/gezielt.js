@@ -1,6 +1,6 @@
 // Gezielt üben nach dem Weg (Baustein J): Ausbau und Pflege nebeneinander (Richtung 3, Daniel, 19.11.2026).
 // Festgelegt (ENTSCHEIDUNGEN.md, „Gezielt üben nach dem Weg“):
-// - Ein Thema ist im Reiter „Themen“ und in der automatischen Auswahl frei, sobald es auf dem Weg geschafft ist.
+// - Ein Thema ist unter „Themen“ (Reiter „Üben“) und in der automatischen Auswahl frei, sobald es auf dem Weg geschafft ist.
 // - Ausbau: Was geschafft ist, bleibt geschafft. Pflege: Die App stößt Wiederholungen an für Übungen, die lange nicht
 //   geübt wurden oder Fehler hatten. Verloren geht dabei nichts.
 // Die Einzelheiten sind Claudes Wahl vom 07.12.2026 (ENTSCHEIDUNGEN.md, „Gezielt üben: Umsetzung“):

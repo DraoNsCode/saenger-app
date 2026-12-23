@@ -13,7 +13,9 @@ function leer() {
     heute: null, // { tag, runden }: geschaffte Runden am heutigen Tag (Fundstück „Schubkarre“)
     gesehen: {}, // was schon einmal aufgeleuchtet hat (neue Fundstücke)
     einstellungen: { lautstaerke: 0.8 }, // dazu allesOffen: zum Ausprobieren alle Stationen frei (js/views/einstellungen.js)
-    ueben: { ablauf: {} }, // Übe-Teil: wie oft jeder Ablauf gestartet wurde (für die Auswahl reihum)
+    // Übe-Teil: ablauf: wie oft jeder Ablauf gestartet wurde (für die Auswahl reihum), lieder: zuletzt geöffnete Lieder,
+    // gemerkt: „Meine Lieder“, Kennung -> { an, am } (js/views/lieder.js), zuletzt: wo zuletzt geübt wurde (startAdresse)
+    ueben: { ablauf: {} },
     // Lernweg (js/lernplan/): stationen: id -> { geschafft, beste, gesamt, versuche, zuletzt, daneben, wackelt },
     // gesehen: Erklärungen, die schon gezeigt wurden, runden: Thema -> geschaffte Runden.
     // Stände von vor dem 17.12.2026 enthalten noch stationen, runden und uebungen der elf Etappen; die App liest sie nicht.
@@ -84,10 +86,21 @@ export function aendere(fn) {
 export function zuruecksetzen() {
   const stimme = z.stimme;
   const einstellungen = z.einstellungen;
+  const gemerkt = z.ueben?.gemerkt; // „Meine Lieder“ sind kein Fortschritt
   z = leer();
   z.stimme = stimme;
   z.einstellungen = einstellungen;
+  if (gemerkt) z.ueben.gemerkt = gemerkt;
   speichere();
+}
+
+// Die App öffnet sich dort, wo man zuletzt geübt hat (Claudes Wahl, 23.12.2026): am Anfang im Garten, später, wenn man vor
+// allem Lieder lernt, bei den Liedern. Es zählt, was man getan hat (Runde, Lied, Ablauf), nicht, wo man nur geschaut hat.
+const START = { weg: '#/weg', lieder: '#/ueben/lieder', singen: '#/ueben/singen' };
+export const startAdresse = () => START[z.ueben?.zuletzt] || START.weg;
+export function merkeBereich(s, bereich) {
+  s.ueben = s.ueben || { ablauf: {} };
+  s.ueben.zuletzt = bereich;
 }
 
 export function heute() {
@@ -105,6 +118,7 @@ export function ergebnisErfassen({ station: id, richtig, gesamt }) {
   aendere((s) => {
     const tag = heute();
     if (!s.tage.includes(tag)) s.tage.push(tag);
+    merkeBereich(s, 'weg');
     if (richtig === gesamt) s.fehlerfrei += 1;
     if (geschafft) {
       const themaId = station(id).themaId;

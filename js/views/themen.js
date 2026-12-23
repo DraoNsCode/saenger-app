@@ -6,7 +6,7 @@
 // - Die freien Themen, je eine Zeile Stand. Die gesperrten in einer aufklappbaren Zeile. Erklärungen hinter dem „?“.
 // - Auf der Seite eines Themas jede Pflichtstation mit ihren freiwilligen; man wählt selbst, die Runde zählt wie auf
 //   dem Weg (#/frei/<station>).
-import { h, icon, seitenKopf, abschnitt } from '../ui.js';
+import { h, icon, seitenKopf, abschnitt, uebenUmschalter } from '../ui.js';
 import { THEMEN, thema, pflichtStationen, freieZu, HILFE_AB } from '../lernplan/plan.js';
 import { wissenBlatt, wissenKarten } from '../lernplan/runde.js';
 import { zustand, stationStand, stationSichtbar, naechsteStation, wegFortschritt, themaGeschafft } from '../speicher.js';
@@ -102,7 +102,7 @@ function gesperrtListe(themen) {
 const THEMEN_HILFE = {
   titel: 'Themen',
   absaetze: [
-    'Hier wiederholst du und baust aus, was du auf dem Weg gelernt hast. Jede Runde hier zählt auch auf dem Weg.',
+    'Das sind dieselben Themen wie im Garten, als Liste. Hier wiederholst du und baust aus, was du auf dem Weg gelernt hast. Jede Runde hier zählt auch auf dem Weg.',
     'Ein Thema wird frei, sobald du es auf dem Weg geschafft hast. Gezählt werden alle Stationen eines Themas, auch die freiwilligen.',
     '**Heute üben** schlägt dir vor, was gerade dran ist. Nach jeder Runde schlägt die App das Nächste vor. Die Gießkanne zeigt, was du wiederholen kannst.',
   ],
@@ -113,11 +113,14 @@ export function zeigeThemen(wurzel) {
   const jetzt = THEMEN.find((t) => t.id === naechsteStation()?.themaId && !freie.includes(t)) || null;
   const gesperrte = THEMEN.filter((t) => !freie.includes(t) && t !== jetzt);
   const fJetzt = jetzt && wegFortschritt(jetzt);
+  const geschafft = THEMEN.filter((t) => themaGeschafft(t.id)).length;
   wurzel.replaceChildren(
     h(
       'section',
       { class: 'seite seite-themen' },
-      ...seitenKopf({ titel: 'Themen', hilfe: THEMEN_HILFE }),
+      // Seit 23.12.2026 mit dem Garten in einem Reiter: Der Umschalter sagt, wo man ist, der Titel bleibt für Vorlesehilfen
+      uebenUmschalter('themen'),
+      ...seitenKopf({ titel: 'Themen', versteckt: true, zeile: `${geschafft} von ${THEMEN.length} Themen geschafft`, hilfe: THEMEN_HILFE }),
       freie.length ? heuteKarte() : wegKarte(jetzt),
       freie.length ? abschnitt('Frei zum Üben') : null,
       freie.length ? h('ol', { class: 'themen-liste' }, ...freie.map(freiZeile)) : null,

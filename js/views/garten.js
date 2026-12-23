@@ -1,10 +1,10 @@
-// Der Garten: erster Reiter seit 23.12.2026 (Daniel: „Ja, einbauen“). Man beginnt unten bei der Obstwiese und geht nach
+// Der Garten: seit 23.12.2026 in der App (Daniel: „Ja, einbauen“), mit „Themen“ im ersten Reiter „Üben“. Man beginnt unten bei der Obstwiese und geht nach
 // oben bis zur Kapelle. Auf dem Weg liegen die Pflichtstationen und „Alles gemischt“, freiwillige stehen im Blatt ihrer
 // Station. Alles ist HTML über gemalten Bildern: je Bereich ein Grund, darüber nur, was schon gewachsen ist.
 // Die Stationen sind schlichte Zeichen und nicht gemalt, über noch nicht offenen Bereichen liegt Nebel (Daniel, 23.12.2026).
 // Daniels Regeln (25.11. und 10.12.2026, ENTSCHEIDUNGEN.md): „Zu mir“ nur nach dem Wegscrollen, „Weiter“ nur im eigenen
 // Bereich, kein Gartenplan. Die Themen als Liste stehen unter #/liste (js/views/weg.js).
-import { h, icon, blatt, hilfeBlatt } from '../ui.js';
+import { h, icon, blatt, hilfeBlatt, uebenUmschalter } from '../ui.js';
 import { THEMEN, thema, station, wegStationen } from '../lernplan/plan.js';
 import { stationGeschafft, stationOffen, naechsteStation, wegFortschritt, themaGeschafft } from '../speicher.js';
 import { naechsterVorschlag } from '../gezielt.js';
@@ -188,7 +188,7 @@ export function zeigeGarten(wurzel) {
   const heute = weg ? h('a', { class: 'knopf haupt', href: `#/heute/${weg.station.id}` }, 'Heute üben') : null;
   const leiste = h('div', { class: 'weiter-leiste garten-leiste', hidden: !heute }, zuMir, weiter, heute);
 
-  const kopf = h('header', { class: 'garten-kopf' }, h('h1', { class: 'sr' }, 'Dein Garten'), ort, h('button', { class: 'hilfe-knopf', type: 'button', 'aria-label': 'Kurz erklärt: Dein Garten', onclick: () => hilfeBlatt(HILFE) }, icon('hilfe', 22)));
+  const kopf = h('header', { class: 'garten-kopf' }, h('h1', { class: 'sr' }, 'Dein Garten'), uebenUmschalter('garten'), ort, h('button', { class: 'hilfe-knopf', type: 'button', 'aria-label': 'Kurz erklärt: Dein Garten', onclick: () => hilfeBlatt(HILFE) }, icon('hilfe', 22)));
   wurzel.replaceChildren(h('section', { class: 'seite seite-garten' }, kopf, bild), leiste);
 
   // ---------- Scrollen ----------
@@ -204,7 +204,7 @@ export function zeigeGarten(wurzel) {
     zeigeOrt(b);
     if (!naechste) return;
     const y = aufBildschirm(meinOrt);
-    const da = b === hier || (y > 90 && y < window.innerHeight - 170); // im eigenen Bereich, oder die eigene Station ist zu sehen
+    const da = b === hier || (y > 140 && y < window.innerHeight - 170); // im eigenen Bereich, oder die eigene Station ist zu sehen
     zuMir.hidden = da;
     weiter.hidden = !da;
     leiste.hidden = false;

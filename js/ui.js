@@ -29,7 +29,7 @@ export function text(t) {
 }
 
 const SVG = {
-  // Reiter (10.12.2026, Claudes Wahl): Garten, Themen, Lieder, Singen, Ich
+  // Reiter: Üben (Zeichen „garten“), Lieder, Singen, Ich
   garten: '<path d="M12 21v-8.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M12 12.5c0-4.3 2.6-7 7.4-7 0 4.7-2.9 7-7.4 7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 15.5c0-3.4-2.1-5.6-6.6-5.6 0 3.8 2.5 5.6 6.6 5.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.5 21h11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
   lieder: '<path d="M9 3v11.5a3 3 0 1 1-2-2.8V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9 3h9v9.5a3 3 0 1 1-2-2.8V6H9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   singen: '<path d="M7.4 21v-3.4C4.9 16.5 3.2 14.2 3.2 11.4 3.2 7.3 6.4 4 10.4 4c3.2 0 5.6 2.1 6.1 5l1.3 2.3c.2.4 0 .8-.5.8h-.9v2.1c0 1.1-.9 2-2 2h-1.6V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.6 9.4c.8.9.8 2.5 0 3.4M21.6 7.6c1.6 1.9 1.6 5.1 0 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
@@ -44,6 +44,9 @@ const SVG = {
   anhoeren: '<path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   zurueck: '<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
   weiter: '<path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  // Lied merken („Meine Lieder“): leer und gefüllt
+  stern: '<path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  sternVoll: '<path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   haken: '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
   // Pflege-Zeichen (Baustein J): eine Übung zum Wiederholen
   giesskanne: '<path d="M5 10h9.5v9a1.2 1.2 0 0 1-1.2 1.2H6.2A1.2 1.2 0 0 1 5 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 11.8H3.9a1.6 1.6 0 0 0-1.6 1.6v1.8a1.6 1.6 0 0 0 1.6 1.6H5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14.5 17.5l5.2-6.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18.2 9.6l3.2 2.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M21.6 7.6v.01M19.6 6.4v.01M22.8 9.9v.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
@@ -169,11 +172,12 @@ export function bestaetigen(frage, jaText, neinText = 'Abbrechen') {
   });
 }
 
-// Umschalter im Reiter „Ich“ (10.12.2026, Claudes Wahl): Fundstücke und Einstellungen teilen sich einen Reiter
-export function ichUmschalter(aktiv) {
-  const eintrag = (id, href, text) => h('a', { href, class: 'umschalter-teil', 'aria-current': aktiv === id ? 'page' : null }, text);
-  return h('nav', { class: 'umschalter', 'aria-label': 'Ich' }, eintrag('fundstuecke', '#/abzeichen', 'Fundstücke'), eintrag('einstellungen', '#/einstellungen', 'Einstellungen'));
-}
+// Umschalter oben in einem Reiter, der zwei Ansichten enthält (Claudes Wahl): „Ich“ seit 10.12.2026, „Üben“ seit 23.12.2026.
+// Garten und Themen zeigen dieselben 14 Themen, einmal als Weg, einmal als Liste. Deshalb teilen sie sich einen Reiter.
+const umschalter = (name, aktiv, teile) =>
+  h('nav', { class: 'umschalter', 'aria-label': name }, ...teile.map(([id, href, text]) => h('a', { href, class: 'umschalter-teil', 'aria-current': aktiv === id ? 'page' : null }, text)));
+export const uebenUmschalter = (aktiv) => umschalter('Üben', aktiv, [['garten', '#/weg', 'Garten'], ['themen', '#/themen', 'Themen']]);
+export const ichUmschalter = (aktiv) => umschalter('Ich', aktiv, [['fundstuecke', '#/abzeichen', 'Fundstücke'], ['einstellungen', '#/einstellungen', 'Einstellungen']]);
 
 // Seitenkopf (10.12.2026, Claudes Wahl, ENTSCHEIDUNGEN.md „Fünf Störungen“): Titel und rechts ein „?“. Die Erklärung
 // steht im Blatt hinter dem „?“ statt als Absatz, der bei jedem Besuch wieder dasteht.

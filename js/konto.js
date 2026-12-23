@@ -182,16 +182,21 @@ export const HERKUNFT = [
   ['zettel', 'Zettel'],
 ];
 
-// Suche in der Liste: Nummer („47“, „D 47“, „ZD 2“), „Zettel“ oder Teile des Titels; herkunft: 'D', 'R', 'zettel' oder null
+// Suche in der Liste: Nummer („47“, „D 47“, „ZD 2“), „Zettel“, Teile des Titels oder der Kategorie („Trost“);
+// Treffer im Titel stehen vor denen in der Kategorie. herkunft: 'D', 'R', 'zettel' oder null
 export function filtere(liste, suche = '', herkunft = null) {
   const s = suche.trim().toLowerCase().replace(/\s+/g, ' ');
-  return liste.filter((l) => {
+  const imTitel = (l) => l.titel.toLowerCase().includes(s);
+  const inKategorie = (l) => !!l.kategorie?.toLowerCase().includes(s);
+  const treffer = liste.filter((l) => {
     const zettel = l.zettel ?? /^Z/.test(l.kennung);
     if (herkunft === 'zettel' && !zettel) return false;
     if (herkunft && herkunft !== 'zettel' && (zettel || l.sprache !== herkunft)) return false;
     if (!s) return true;
     if (/^\d+$/.test(s)) return String(l.nummer) === s;
     if (s === 'zettel') return zettel;
-    return l.titel.toLowerCase().includes(s) || l.kennung.toLowerCase() === s || l.kennung.toLowerCase().replace(' ', '') === s.replace(' ', '');
+    return imTitel(l) || inKategorie(l) || l.kennung.toLowerCase().replace(' ', '') === s.replace(' ', '');
   });
+  const hinten = (l) => Number(!!s && inKategorie(l) && !imTitel(l));
+  return treffer.sort((a, b) => hinten(a) - hinten(b));
 }

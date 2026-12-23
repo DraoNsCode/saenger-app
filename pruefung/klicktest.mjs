@@ -27,7 +27,7 @@ const PC = { name: 'pc', viewport: { width: 1280, height: 800 }, stimme: 'Tenor'
 // Schnell: nur das Handy und nur die erste Aufgabe, keine ganzen und keine gemischten Runden.
 const GERAETE = SCHNELL ? [{ ...HANDY, ganzeRunden: false }] : [HANDY, PC];
 // Die Themenseiten sind erst frei, wenn das Thema geschafft ist (Baustein J); sie kommen weiter unten mit Fortschritt.
-// Die Reiter heißen Garten, Themen, Lieder, Singen, Ich; „Lieder“ und „Singen“ kommen unten.
+// Die Reiter heißen Üben (Garten und Themen), Lieder, Singen, Ich; „Lieder“ und „Singen“ kommen unten.
 const ANSICHTEN = ['weg', 'themen', 'abzeichen', 'einstellungen'];
 
 // Ausgedachte Klangfassung für „Anhören“ (Format: js/lieder/musicxml.js): vier Takte 3/4, Takt 1 und 2 werden wiederholt
@@ -179,8 +179,11 @@ async function pruefeGeraet(browser, basis, geraet) {
   await schritt('start', async () => {
     await seite.goto(basis, { waitUntil: 'networkidle' });
     await bild('start');
+    // Nach dem Anmelden steht in der Adresse schon #/weg: Die Wahl der Stimme muss trotzdem weiterführen
+    await seite.evaluate(() => (location.hash = '#/weg'));
+    await seite.waitForTimeout(150);
     await seite.locator('.stimm-knopf', { hasText: geraet.stimme }).click();
-    await seite.waitForTimeout(200);
+    await seite.waitForSelector('.seite-garten', { timeout: 3000 });
   });
 
   for (const ansicht of ANSICHTEN) {
@@ -309,6 +312,45 @@ async function pruefeGeraet(browser, basis, geraet) {
     await geheZu('#/ueben/lieder');
     await seite.waitForSelector('.lieder-zuletzt:not([hidden]) .lied');
     await bild('ueben-lieder-zuletzt');
+  });
+  // Umbau vom 23.12.2026: Einstellungen als Blatt über den Noten, Stern und „Meine Lieder“, zurück an dieselbe Stelle der
+  // Liste, die App öffnet sich bei den Liedern
+  await schritt('eigene-lieder', async () => {
+    const melde = (text) => probleme.push(`${geraet.name}, ${wo}: ${text}`);
+    await geheZu('#/ueben/lied/1');
+    await seite.waitForSelector('.lied-anhoeren');
+    if (geraet.name === 'handy') {
+      const vorher = await seite.evaluate(() => window.scrollY);
+      await seite.locator('.lied-art-knopf').click();
+      await seite.waitForSelector('.blatt .lied-anhoeren');
+      await seite.waitForTimeout(300);
+      await bild('lied-einstellungen', { ganz: false });
+      await seite.locator('.blatt .chip', { hasText: 'Alle Stimmen' }).click();
+      await seite.locator('.blatt-zu').click();
+      await seite.waitForSelector('.lied-raster .lied-anhoeren');
+      if (!(await seite.locator('.lied-art-knopf').textContent()).includes('Alle Stimmen')) melde('Die Wahl im Blatt kommt nicht in der Leiste an');
+      if ((await seite.evaluate(() => window.scrollY)) !== vorher) melde('Die Noten sind nach dem Blatt verschoben');
+    }
+    await seite.locator('.stern-knopf').click();
+    if ((await seite.locator('.stern-knopf').getAttribute('aria-pressed')) !== 'true') melde('Der Stern ist nach dem Antippen nicht an');
+    await bild('lied-gemerkt', { ganz: false });
+    // Niedriges Fenster, damit die kurze Liste rollt
+    await seite.setViewportSize({ width: geraet.viewport.width, height: 420 });
+    await geheZu('#/ueben/lieder');
+    await seite.locator('.lieder-zuletzt h2', { hasText: 'Meine Lieder' }).waitFor();
+    await seite.evaluate(() => window.scrollTo(0, 150));
+    await geheZu('#/ueben/lied/1');
+    await seite.waitForSelector('.lied-anhoeren');
+    await geheZu('#/ueben/lieder');
+    await seite.waitForTimeout(200);
+    const stelle = await seite.evaluate(() => window.scrollY);
+    if (stelle !== 150) melde(`Aus dem Lied zurück steht die Liste bei ${stelle} statt 150`);
+    await seite.setViewportSize(geraet.viewport);
+    await seite.evaluate(() => window.scrollTo(0, 0));
+    await bild('meine-lieder', { ganz: false });
+    await seite.goto('about:blank');
+    await seite.goto(basis, { waitUntil: 'networkidle' });
+    if ((await seite.evaluate(() => location.hash)) !== '#/ueben/lieder') melde('Nach einem Lied öffnet sich die App nicht bei den Liedern');
   });
 
   // Der Weg: erste Station ganz spielen, erst zweimal daneben (dann gibt es Hilfe), dann geschafft.

@@ -1,5 +1,5 @@
 // Einstieg und Navigation (Hash-Adressen, damit GitHub Pages ohne Server-Regeln reicht)
-import { zustand, stationOffen, stationGeschafft, naechsteStation, allesOffen } from './speicher.js';
+import { zustand, stationOffen, stationGeschafft, naechsteStation, allesOffen, startAdresse } from './speicher.js';
 import { station, thema, danach } from './lernplan/plan.js';
 import { starteStation } from './lernplan/runde.js';
 import { themaFrei, naechsterVorschlag } from './gezielt.js';
@@ -23,6 +23,30 @@ document.querySelectorAll('.reiter a').forEach((a) => a.prepend(icon(a.dataset.r
 setzeLautstaerke(zustand().einstellungen.lautstaerke);
 klangFreischalten();
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+// Listen merken sich, wie weit man gerollt war (23.12.2026, Claudes Wahl): Aus einem Lied zurück steht man wieder beim Lied,
+// nicht am Anfang von 160 Zeilen. Gilt, bis die App neu geladen wird. Der Garten springt selbst zur eigenen Station.
+const MERKT_STELLE = /^#\/(themen|thema\/.+|ueben\/lieder|ueben\/singen)$/;
+const stellen = new Map();
+let gezeigteAdresse = null;
+function rolle() {
+  const adresse = location.hash;
+  const oben = (MERKT_STELLE.test(adresse) && stellen.get(adresse)) || 0;
+  window.scrollTo({ top: 0 });
+  // Die Liederliste füllt sich erst gleich danach
+  if (oben) requestAnimationFrame(() => location.hash === adresse && window.scrollTo({ top: oben }));
+}
+// Tippt man auf den Reiter, in dem man schon ist, geht es an den Anfang der Seite
+document.querySelectorAll('.reiter a').forEach((a) =>
+  a.addEventListener('click', () => {
+    if (a.getAttribute('href') === location.hash && MERKT_STELLE.test(location.hash)) window.scrollTo({ top: 0, behavior: 'smooth' });
+  })
+);
+
+function geheZu(adresse) {
+  if (location.hash === adresse) zeige();
+  else location.hash = adresse;
+}
 
 function reiterMarkieren(name) {
   document.querySelectorAll('.reiter a').forEach((a) => {
@@ -66,6 +90,8 @@ function zeigeGesperrt(s) {
 }
 
 function zeige() {
+  if (gezeigteAdresse != null) stellen.set(gezeigteAdresse, window.scrollY);
+  gezeigteAdresse = location.hash;
   if (aufraeumen) aufraeumen();
   aufraeumen = null;
   stopAlles();
@@ -82,8 +108,7 @@ function zeige() {
     zeigeAnmeldung(inhalt, async () => {
       await starteAbgleich();
       setzeLautstaerke(zustand().einstellungen.lautstaerke);
-      if (location.hash === '#/weg') zeige();
-      else location.hash = '#/weg';
+      geheZu(startAdresse());
     });
     return;
   }
@@ -91,12 +116,14 @@ function zeige() {
   if (!zustand().stimme) {
     seite('', '', true);
     setzeStreifen(true);
-    zeigeStart(inhalt);
+    zeigeStart(inhalt, () => geheZu(startAdresse()));
     return;
   }
 
   switch (name) {
     case undefined:
+      location.replace(startAdresse());
+      return;
     case 'weg':
       seite('Garten', 'garten');
       aufraeumen = zeigeGarten(inhalt);
@@ -108,11 +135,11 @@ function zeige() {
       zeigeListe(inhalt);
       break;
     case 'themen':
-      seite('Themen', 'themen');
+      seite('Themen', 'garten');
       zeigeThemen(inhalt);
       break;
     case 'thema':
-      seite(thema(a)?.titel || 'Thema', 'themen');
+      seite(thema(a)?.titel || 'Thema', 'garten');
       zeigeThema(inhalt, a);
       break;
     case 'abzeichen':
@@ -157,7 +184,7 @@ function zeige() {
       });
       break;
     }
-    // Gezielt üben (Baustein J, Claudes Wahl 07.12.2026): Im Reiter „Themen“ übt man eine Station eines freien Themas,
+    // Gezielt üben (Baustein J, Claudes Wahl 07.12.2026): Unter „Themen“ übt man eine Station eines freien Themas,
     // die Runde zählt wie auf dem Weg. #/frei/<station> aus der Themenseite, #/heute/<station> aus „Heute üben“
     // (danach „Nächster Vorschlag“). Gesperrte Themen führen zurück zur Liste.
     case 'frei':
@@ -168,7 +195,7 @@ function zeige() {
         return;
       }
       const vonHeute = name === 'heute';
-      seite(s.titel, 'themen', true);
+      seite(s.titel, 'garten', true);
       aufraeumen = starteStation(inhalt, {
         station: s,
         ausThemen: true,
@@ -185,7 +212,7 @@ function zeige() {
       location.replace('#/weg');
       return;
   }
-  if (!document.body.classList.contains('in-runde')) window.scrollTo({ top: 0 });
+  if (!document.body.classList.contains('in-runde')) rolle();
 }
 
 window.addEventListener('hashchange', zeige);
