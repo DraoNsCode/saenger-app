@@ -102,6 +102,15 @@ body {
   }
 }
 
+/* Doppeltippen vergrößert nichts (Daniel, 23.12.2026). Mit zwei Fingern geht es weiter, außer auf der Lied-Seite: dort
+   vergrößern zwei Finger nur die Noten (js/lieder/noten.js), Kopf und Abspielleiste bleiben stehen. */
+* {
+  touch-action: manipulation;
+}
+html:not(.browser-gross) .lied-seite.mit-noten {
+  touch-action: pan-x pan-y;
+}
+
 #inhalt {
   max-width: 600px;
   margin: 0 auto;
@@ -1825,20 +1834,6 @@ body.ohne-reiter #inhalt {
   margin: 0;
   font-size: 1.05rem;
 }
-.lied-groesse {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.lied-groesse-text {
-  margin-right: 2px;
-  font-size: 0.9rem;
-  color: var(--tinte-2);
-}
-.lied-groesse .knopf {
-  min-width: 48px;
-  font-size: 1.3rem;
-}
 .lied-noten-status {
   margin: 0 0 8px;
   color: var(--tinte-2);
@@ -1872,7 +1867,19 @@ body.ohne-reiter #inhalt {
 .lied-blatt canvas {
   display: block;
   margin: 0 auto;
+  pointer-events: none; /* Berührungen gehören .lied-bild, das beim Neuzeichnen stehen bleibt */
   background: #fff;
+}
+/* Vergrößert (23.12.2026): der Rahmen bleibt stehen, darin schiebt man die Seite in jede Richtung */
+.lied-blaetter.gross .lied-blatt {
+  overflow: auto;
+}
+.lied-blaetter.gross .lied-bild {
+  cursor: grab;
+}
+.lied-blaetter.zieht,
+.lied-blaetter.zieht .lied-blatt {
+  overflow: hidden;
 }
 /* Mitlaufender Takt (Daniel, 08.12.2026: „Fläche“): eine Ebene über dem Bild der Seite, so groß wie das Bild */
 .lied-bild {
@@ -2548,7 +2555,7 @@ a.themen-eintrag:hover {
 }
 
 /* ---------- Lied-Seite auf Handy und Tablet (10.12.2026): mehr Platz für die Noten ---------- */
-/* Blättern links, Größe rechts, in einer Zeile */
+/* Blättern links, Vergrößern rechts, in einer Zeile */
 .lied-noten-kopf {
   gap: 8px;
   min-height: 46px;
@@ -2559,11 +2566,27 @@ a.themen-eintrag:hover {
   gap: 2px;
   justify-content: flex-start;
 }
-.lied-noten-kopf .lied-groesse {
+.lied-lupe {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
   margin-left: auto;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 21px;
+  background: none;
+  color: var(--moos);
+  font: 700 0.95rem/1 var(--schrift);
+  cursor: pointer;
 }
-.lied-seiten .knopf,
-.lied-groesse .knopf {
+.lied-lupe[hidden] {
+  display: none;
+}
+.lied-lupe:hover {
+  background: var(--hover);
+}
+.lied-seiten .knopf {
   min-width: 44px;
   min-height: 44px;
   padding: 0;
@@ -2574,14 +2597,6 @@ a.themen-eintrag:hover {
   min-width: 0;
   padding: 0 8px;
   font-size: 0.95rem;
-}
-
-@media (max-width: 699px) {
-  .lied-groesse-text {
-    display: none;
-  }
-
-  
 }
 
 /* ---------- Übungen in „Besser singen“ auf Handy und Tablet (10.12.2026, Claudes Wahl) ----------
@@ -4133,8 +4148,7 @@ body.in-runde {
   min-height: 42px;
   margin-bottom: 2px;
 }
-.lied-seiten .knopf,
-.lied-groesse .knopf {
+.lied-seiten .knopf {
   min-width: 42px;
   min-height: 42px;
 }

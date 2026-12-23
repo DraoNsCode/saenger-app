@@ -253,7 +253,7 @@ async function pruefeGeraet(browser, basis, geraet) {
     await bild('ueben-lieder-zettel');
     await seite.locator('.lieder-filter .chip', { hasText: 'Alle' }).click();
   });
-  // Ein Lied mit Noten anhören (Lieder-Bereich, 23.12.2026): Start, umschalten, blättern, Größe, Antippen, Weiter,
+  // Ein Lied mit Noten anhören (Lieder-Bereich, 23.12.2026): Start, umschalten, blättern, Vergrößern, Antippen, Weiter,
   // Stelle, Tempo. Die Leiste steht fest unten (Handy) oder rechts (PC), deshalb Bilder nur vom Bildschirm.
   await schritt('ueben-lied', async () => {
     const melde = (text) => probleme.push(`${geraet.name}, ${wo}: ${text}`);
@@ -262,7 +262,7 @@ async function pruefeGeraet(browser, basis, geraet) {
     const seiteNr = () => seite.locator('.lied-seiten-text').textContent();
     await geheZu('#/ueben/lied/1');
     await seite.waitForSelector('.lied-leiste');
-    await seite.waitForSelector('.lied-groesse:not([hidden])');
+    await seite.waitForSelector('.lied-lupe:not([hidden])');
     const zahl = await seite.locator('.lied-blaetter canvas').count();
     if (zahl !== 2) melde(`Das Noten-PDF hat zwei Seiten, gezeigt werden ${zahl}`);
     // Auf dem Handy steht die Abspielleiste statt der Reiter unten; am PC bleibt die Seitenleiste (10.12.2026)
@@ -278,11 +278,35 @@ async function pruefeGeraet(browser, basis, geraet) {
     await seite.waitForFunction(() => document.querySelector('.lied-seiten-text')?.textContent === 'Seite 2 von 2');
     await start.click();
     if (await seite.locator('.lied-takt').count()) melde('Die Markierung bleibt nach „Stopp“ stehen');
-    await seite.locator('.lied-groesse .knopf[aria-label="Noten größer"]').click();
-    await seite.waitForTimeout(700);
-    await bild('ueben-lied-noten-groesser', { ganz: false });
-    await seite.locator('.lied-groesse .knopf[aria-label="Noten kleiner"]').click();
+    // Vergrößern (23.12.2026): Knopf und zwei Finger, nur die Noten, nie die ganze App. Doppeltippen vergrößert nichts.
+    const notenBreite = () => seite.evaluate(() => document.querySelector('.lied-blatt canvas').getBoundingClientRect().width);
+    const lupe = seite.locator('.lied-lupe');
+    const ganz = await notenBreite();
+    await lupe.click();
     await seite.waitForTimeout(500);
+    if ((await notenBreite()) < ganz * 1.2 || (await lupe.textContent()) !== 'Ganze Seite') melde('„Vergrößern“ macht die Noten nicht größer');
+    await bild('ueben-lied-noten-groesser', { ganz: false });
+    await lupe.click();
+    await seite.waitForTimeout(500);
+    if (Math.abs((await notenBreite()) - ganz) > 1) melde('„Ganze Seite“ stellt die Noten nicht zurück');
+    const ohne = await seite.evaluate(() => [...document.querySelectorAll('button, a, .lied-blaetter')].filter((x) => getComputedStyle(x).touchAction === 'auto').length);
+    if (ohne) melde(`Doppeltippen kann die App vergrößern (${ohne} Elemente ohne touch-action)`);
+    if (geraet.name === 'handy') {
+      const cdp = await seite.context().newCDPSession(seite);
+      const finger = (type, d) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: d ? [{ x: 195 - d, y: 300, id: 0 }, { x: 195 + d, y: 300, id: 1 }] : [] });
+      const ziehe = async (von, bis) => {
+        await finger('touchStart', von);
+        for (let i = 1; i <= 8; i++) await finger('touchMove', von + ((bis - von) * i) / 8);
+        await finger('touchEnd');
+        await seite.waitForTimeout(500);
+      };
+      await ziehe(40, 80);
+      if (Math.abs((await notenBreite()) / ganz - 2) > 0.15) melde('Zwei Finger vergrößern die Noten nicht');
+      if ((await seite.evaluate(() => window.visualViewport.scale)) !== 1) melde('Zwei Finger auf den Noten vergrößern die ganze App');
+      await ziehe(120, 30);
+      if (Math.abs((await notenBreite()) - ganz) > 1) melde('Zwei Finger verkleinern die Noten nicht zurück');
+      await cdp.detach();
+    }
     await start.click();
     await seite.waitForSelector('.lied-takt');
     await seite.waitForTimeout(700);
