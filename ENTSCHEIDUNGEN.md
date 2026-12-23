@@ -744,9 +744,11 @@ Antwort auf Claudes Vorschlag, die neuen Themen neben dem heutigen Lernweg unter
 - **Auftrag (Daniel, 23.12.2026):** „Gib der App einen passenden Namen und ein passendes Symbol“.
 - **Name (Daniel, 23.12.2026):** „Nenne die App Sänger-App“. Sie hieß vorher „Choristen-App“.
 - **Claudes Wahl, Symbol (abgelöst durch den nächsten Eintrag):** Zwei rote Kirschen an einem grünen Blatt, zugleich zwei verbundene Noten: der Garten und das Singen in einem Bild. Hellgrüner Grund aus der Farbwelt der App. Es ersetzt die Notenlinien auf Dunkelblau.
-- **Symbol: offenes Chorliederbuch (Daniel, 23.12.2026):** „Die Kirsche passt nicht. […] Mein Vorschlag: Offenes Chorliederbuch, Farben der Gemeinde grün gold beige“. Nach sechs Vorschlägen und acht Varianten: „1, aber keine große Noten“. Nummer 1 war das offene Buch mit goldenem Einband auf grünem Grund, mit einer großen Note.
+- **Symbol: offenes Chorliederbuch (Daniel, 23.12.2026, abgelöst durch „Symbol: singendes Rotkehlchen“):** „Die Kirsche passt nicht. […] Mein Vorschlag: Offenes Chorliederbuch, Farben der Gemeinde grün gold beige“. Nach sechs Vorschlägen und acht Varianten: „1, aber keine große Noten“. Nummer 1 war das offene Buch mit goldenem Einband auf grünem Grund, mit einer großen Note.
   - Claudes erste Fassung (vier kleine Noten ohne Linien, darunter Textzeilen) lehnte Daniel ab: „Sieht unrealistischer aus. Noten noch kleiner, oder etwas, das ähnlich mit 1c ist.“ 1c war das Buch mit echten Notenlinien.
   - Claudes Wahl dazu: je Seite zwei Notenzeilen mit fünf Linien, kleinen Noten und Text darunter. Die Farbtöne sind geschätzt (Grün #24492F, Gold #D3A63F, Beige #F7F0DE).
+- **Symbol: singendes Rotkehlchen (Daniel, 23.12.2026):** Zum gezeichneten Buch: „Ist in Ordnung. Versuche noch alternativ einige Bilder mit huggingface zu erstellen.“ Dann: „6,7,9 ist interessant. Probiere noch mehr aus, auch losgelöst von dem Buch“ (Hände mit Buch, Rotkehlchen, Kirchenfenster). Aus zwölf weiteren Bildern: „B“, das Rotkehlchen ganz nah, mit drei goldenen Noten auf Grün. Es ersetzt das Buch.
+  - Claudes Wahl dazu: Android bekommt eine Fassung mit mehr Rand, der Browser-Tab nur den Kopf.
 
 ## Zurückgeste (23.12.2026)
 

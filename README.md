@@ -29,7 +29,7 @@ Der Stand steht nur hier. CLAUDE.md verweist darauf.
 
 **Abzeichen (23.12.2026):** Statt der zwei Regale gibt es eine gemalte Scheune, dritter Teil von „Üben“ (`#/scheune`, `js/views/scheune.js`). 31 Abzeichen, nur für das Üben (Daniel, ENTSCHEIDUNGEN.md, „Abzeichen neu entwickeln“), Sammlung in [ABZEICHEN.md](ABZEICHEN.md), Bedingungen in `js/abzeichen.js`. Jedes Ding ist eine Ebene über der leeren Scheune, Lagen und Bilder in `js/scheune-daten.js` (erzeugt, nach jeder Änderung an den Bildern `node garten/scheune/app.mjs`). Malen und Lösen: `garten/scheune/setzen2.py`, `ebenen2.py`, `raum2.py`. Daniels Urteil zur neuen Fassung steht aus.
 
-**Name und Symbol (23.12.2026):** Die App heißt „Sänger-App“ (Daniel), vorher „Choristen-App“. Das Symbol zeigt ein offenes Chorliederbuch mit Notenzeilen und Text darunter in Grün, Gold und Beige (Daniel); die genauen Farbtöne sind geschätzt. Vorlage `icon.svg`, nach jeder Änderung `node werkzeug/symbol.mjs`. Die Schlüssel im Browser-Speicher heißen weiter `choristen-app/…`, sonst ginge der Fortschritt verloren.
+**Name und Symbol (23.12.2026):** Die App heißt „Sänger-App“ (Daniel), vorher „Choristen-App“. Das Symbol ist ein singendes Rotkehlchen mit goldenen Noten auf Grün (Daniel), gemalt mit Z-Image-Turbo. Vorlage `werkzeug/symbol.webp`, nach jeder Änderung `python werkzeug/symbol.py`. Die Schlüssel im Browser-Speicher heißen weiter `choristen-app/…`, sonst ginge der Fortschritt verloren.
 
 **Nächster Schritt:** Daniel probiert den Garten und die Übungen in der App auf seinem Handy aus. Auf einem echten Handy und in Safari ist der Garten noch nicht geprüft. Offen ist sein Urteil zu Schildkröte, größeren Hütten und Holzbrücke.
 
@@ -146,7 +146,7 @@ Lieder aus dem Chorliederbuch ohne Handarbeit: Rohfassung mit dem Buchleser im N
 | `js/ueben/` | Übe-Teil: Inhalte der Stimmbildung (`stimmbildung.js`) und Begleitung (`spieler.js`) |
 | `js/konto.js` | Anmeldung, Konto anlegen, Liedliste, Klangfassungen laden |
 | `js/lieder/` | Chorlieder anhören: MusicXML lesen (`musicxml.js`), Zeitplan (`plan.js`), Abspielen (`abspielen.js`), Noten zeichnen (`noten.js`), Meine Lieder und Einstellungen je Lied (`merken.js`), Bildschirm anlassen (`wach.js`) |
-| `werkzeug/symbol.mjs` | rechnet aus `icon.svg` die PNG-Fassungen des App-Symbols |
+| `werkzeug/symbol.py`, `werkzeug/symbol.webp` | Vorlage des App-Symbols und daraus alle Fassungen (`icon-*.png`) |
 | `werkzeug/klangfassung.mjs` | macht aus MusicXML die Klangfassung und das SQL zum Eintragen |
 | `js/abgleich.js` | Fortschritt mit dem Konto abgleichen und zusammenführen |
 | `inhalt/stimmbildung.md` | Texte der Stimmbildung zum Lesen, erzeugt aus `js/ueben/stimmbildung.js` |
