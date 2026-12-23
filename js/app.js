@@ -94,7 +94,7 @@ function setzeStreifen(an) {
 
 // ohneReiter: die Reiter unten ausblenden. Auf der Lied-Seite steht dort die Abspielleiste (08.12.2026, Claudes Wahl).
 function seite(titel, reiter, inRunde = false, ohneReiter = false) {
-  document.title = titel ? `${titel} – Choristen-App` : 'Choristen-App';
+  document.title = titel ? `${titel} – Sänger-App` : 'Sänger-App';
   document.body.classList.toggle('in-runde', inRunde);
   document.body.classList.toggle('ohne-reiter', ohneReiter);
   reiterMarkieren(reiter);

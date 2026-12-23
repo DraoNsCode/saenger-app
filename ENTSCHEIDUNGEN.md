@@ -738,3 +738,9 @@ Antwort auf Claudes Vorschlag, die neuen Themen neben dem heutigen Lernweg unter
 - **Claudes Wahl, Heiserkeit:** „länger als drei Wochen“ statt „einige Wochen“, dann ärztlich abklären lassen.
 - **Texte:** Eine frische Sitzung hat sie aus Sicht eines Sängers ohne Notenkenntnis gelesen. Daraufhin geändert unter anderem: zwei Klicks zum Einatmen vor „Jetzt allein“, in der Leiste „Nur im Kopf“ während der Stille, eigener Hilfetext beim Abkühlen („tiefer“ statt „höher“), keine Ziffern mehr ohne Erklärung („Weiter hinauf“ statt „Bis zur oberen 1“), Hinweise zu Schwindel, dünnen Strohhalmen und Heiserkeit.
 - **Bitte ausprobieren (Daniel):** das kurze Einsingen einmal ganz, dann „Auf dem eigenen Ton bleiben“ und „Im Kopf weitersingen“. Passt die Lage für die Stimme, hört man bei zwei Stimmen die eigene gut heraus, reicht die Zeit zum Einatmen?
+
+## Name und Symbol (23.12.2026)
+
+- **Auftrag (Daniel, 23.12.2026):** „Gib der App einen passenden Namen und ein passendes Symbol“.
+- **Name (Daniel, 23.12.2026):** „Nenne die App Sänger-App“. Sie hieß vorher „Choristen-App“.
+- **Claudes Wahl, Symbol:** Zwei rote Kirschen an einem grünen Blatt, zugleich zwei verbundene Noten: der Garten und das Singen in einem Bild. Hellgrüner Grund aus der Farbwelt der App. Es ersetzt die Notenlinien auf Dunkelblau.

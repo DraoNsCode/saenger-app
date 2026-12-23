@@ -1,6 +1,7 @@
 // Fortschritt im Browser (localStorage). Mit dem Konto gleicht js/abgleich.js ihn ab (Daniel, 27.11.2026: Die App läuft über Konten).
 import { THEMEN, station, wegStationen, noetigeRichtige } from './lernplan/plan.js';
 
+// Der alte Name der App bleibt in den Schlüsseln, sonst ginge der gespeicherte Fortschritt verloren (23.12.2026)
 const SCHLUESSEL = 'choristen-app/v1';
 
 function leer() {

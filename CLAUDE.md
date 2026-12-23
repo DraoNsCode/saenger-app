@@ -1,6 +1,6 @@
 # Hinweise für Arbeitssitzungen
 
-Dieses Repository enthält die Choristen-App (Sänger-App) für Daniels Gemeindechor.
+Dieses Repository enthält die Sänger-App (bis 23.12.2026 „Choristen-App“) für Daniels Gemeindechor.
 
 ## Welche Datei gilt
 

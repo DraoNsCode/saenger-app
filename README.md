@@ -1,4 +1,4 @@
-# Choristen-App
+# Sänger-App
 
 Eine Lern-App für die Sängerinnen und Sänger des Gemeindechors: Noten lesen, Rhythmus und Gehör spielerisch üben. Ein Leitfaden führt durch die Themen, jedes Thema lässt sich auch gezielt üben, und es gibt Abzeichen.
 
@@ -28,6 +28,8 @@ Der Stand steht nur hier. CLAUDE.md verweist darauf.
 **Garten (Stand 23.12.2026):** Der gemalte Garten ist die erste Ansicht im Reiter „Üben“ (Daniel: „Ja, einbauen“, ENTSCHEIDUNGEN.md, „Garten in die App einbauen“). 14 Bereiche und die Kapelle stehen übereinander, je Bereich ein gemaltes Bild und darüber als Ebenen nur, was durch Üben dazukommt: Pflicht lässt Beete blühen, jede freiwillige Übung bringt ein kleines Bild, ein ganz geschafftes Thema ein großes Stück. Zeichenstil ist das Bilderbuch (Daniel, 17.12.2026). Die Stationen sind kleine, schlichte Zeichen (halb durchsichtige helle Kreise, nur die aktuelle Übung hat einen dünnen Rahmen in der Farbe des Bereichs), über noch nicht offenen Bereichen liegt Nebel (Daniel, 23.12.2026). Ansicht: `js/views/garten.js`, Regeln für Wachsen und Nebel: `js/garten.js`, Lagen und Bilder: `js/garten-daten.js` (erzeugt, nach jeder Änderung an den Bildern `node garten/bau/app.mjs`). Bilder in `garten/bau/teile/`, Werkzeuge und Eingaben in `garten/bau/`, Vorgehen in [GARTEN-PLAN.md](GARTEN-PLAN.md). Der Weg als Liste steht unter `#/liste` (`js/views/weg.js`). Der ganze Garten zum Durchsehen ohne Anmeldung: `geruest/garten-bisher.html`, mit `#voll` gleich fertig. Die Bilder der früheren Gärten sind seit dem 23.12.2026 nicht mehr im Repository (Daniel: „Ja, aufräumen“, [ARCHIV.md](ARCHIV.md)).
 
 **Abzeichen (23.12.2026):** Statt der zwei Regale gibt es eine gemalte Scheune, dritter Teil von „Üben“ (`#/scheune`, `js/views/scheune.js`). 31 Abzeichen, nur für das Üben (Daniel, ENTSCHEIDUNGEN.md, „Abzeichen neu entwickeln“), Sammlung in [ABZEICHEN.md](ABZEICHEN.md), Bedingungen in `js/abzeichen.js`. Jedes Ding ist eine Ebene über der leeren Scheune, Lagen und Bilder in `js/scheune-daten.js` (erzeugt, nach jeder Änderung an den Bildern `node garten/scheune/app.mjs`). Malen und Lösen: `garten/scheune/setzen2.py`, `ebenen2.py`, `raum2.py`. Daniels Urteil zur neuen Fassung steht aus.
+
+**Name und Symbol (23.12.2026):** Die App heißt „Sänger-App“ (Daniel), vorher „Choristen-App“. Das Symbol zeigt zwei Kirschen an einem Blatt, zugleich zwei verbundene Noten (Claudes Wahl). Vorlage `icon.svg`, nach jeder Änderung `node werkzeug/symbol.mjs`. Die Schlüssel im Browser-Speicher heißen weiter `choristen-app/…`, sonst ginge der Fortschritt verloren.
 
 **Nächster Schritt:** Daniel probiert den Garten und die Übungen in der App auf seinem Handy aus. Auf einem echten Handy und in Safari ist der Garten noch nicht geprüft. Offen ist sein Urteil zu Schildkröte, größeren Hütten und Holzbrücke.
 
@@ -142,6 +144,7 @@ Lieder aus dem Chorliederbuch ohne Handarbeit: Rohfassung mit dem Buchleser im N
 | `js/ueben/` | Übe-Teil: Inhalte der Stimmbildung (`stimmbildung.js`) und Begleitung (`spieler.js`) |
 | `js/konto.js` | Anmeldung, Konto anlegen, Liedliste, Klangfassungen laden |
 | `js/lieder/` | Chorlieder anhören: MusicXML lesen (`musicxml.js`), Zeitplan (`plan.js`), Abspielen (`abspielen.js`), Noten zeichnen (`noten.js`), Meine Lieder und Einstellungen je Lied (`merken.js`), Bildschirm anlassen (`wach.js`) |
+| `werkzeug/symbol.mjs` | rechnet aus `icon.svg` die PNG-Fassungen des App-Symbols |
 | `werkzeug/klangfassung.mjs` | macht aus MusicXML die Klangfassung und das SQL zum Eintragen |
 | `js/abgleich.js` | Fortschritt mit dem Konto abgleichen und zusammenführen |
 | `inhalt/stimmbildung.md` | Texte der Stimmbildung zum Lesen, erzeugt aus `js/ueben/stimmbildung.js` |

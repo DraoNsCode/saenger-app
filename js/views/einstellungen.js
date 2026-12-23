@@ -33,7 +33,7 @@ export function zeigeStart(wurzel, beiWahl) {
     h(
       'section',
       { class: 'seite seite-start' },
-      h('h1', { class: 'start-titel' }, 'Choristen-App'),
+      h('h1', { class: 'start-titel' }, 'Sänger-App'),
       h('p', { class: 'start-text' }, 'Noten lesen, Rhythmus und Gehör üben: ein paar Minuten, wann du willst. Der Garten zeigt dir, was als Nächstes kommt. Dazu findest du alle Chorlieder, die meisten auch zum Anhören, und Übungen für deine Stimme.'),
       h('h2', {}, 'Welche Stimme singst du?'),
       h('p', { class: 'unterzeile' }, 'Die Übungen zeigen dir die Noten so, wie sie für deine Stimme geschrieben werden. Bei den Liedern kannst du deine Stimme lauter oder allein hören. Du kannst das später ändern: in der Leiste unter „Ich“.'),

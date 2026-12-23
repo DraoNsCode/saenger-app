@@ -1,8 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#15233F"/>
-  <g stroke="#94A2BB" stroke-width="9" fill="none">
-    <path d="M60 196h392M60 236h392M60 276h392M60 316h392M60 356h392"/>
+  <!-- Symbol der Sänger-App (23.12.2026, Claudes Wahl): zwei Kirschen an einem Blatt, zugleich zwei verbundene Noten.
+       Nach jeder Änderung: node werkzeug/symbol.mjs -->
+  <rect id="grund" width="512" height="512" rx="112" fill="#CFE0B4"/>
+  <g id="kirschen" transform="translate(256 256) scale(1.07) translate(-248 -248)">
+    <g fill="none" stroke="#3A5226" stroke-width="24" stroke-linecap="round">
+      <path d="M212 352C217 284 208 220 194 158"/>
+      <path d="M396 318C400 250 390 184 370 122"/>
+    </g>
+    <path d="M160 168C202 88 302 54 412 88C366 180 258 214 160 168Z" fill="#4A7A2E"/>
+    <path d="M196 155C252 148 314 130 368 105" fill="none" stroke="#CFE0B4" stroke-width="9" stroke-linecap="round"/>
+    <g fill="#B92F28">
+      <ellipse cx="156" cy="372" rx="76" ry="60" transform="rotate(-20 156 372)"/>
+      <ellipse cx="340" cy="338" rx="76" ry="60" transform="rotate(-20 340 338)"/>
+    </g>
+    <path d="M112 366C116 346 132 332 152 328M296 332C300 312 316 298 336 294" fill="none" stroke="#F3B5A4" stroke-width="13" stroke-linecap="round"/>
   </g>
-  <ellipse cx="200" cy="296" rx="62" ry="44" transform="rotate(-24 200 296)" fill="#FFFFFF"/>
-  <ellipse cx="322" cy="216" rx="62" ry="44" transform="rotate(-24 322 216)" fill="#D4AF37"/>
 </svg>
