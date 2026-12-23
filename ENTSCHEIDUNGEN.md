@@ -612,11 +612,19 @@ Antwort auf Claudes Vorschlag, die neuen Themen neben dem heutigen Lernweg unter
   - Umgesetzt am selben Tag: Der gemalte Garten ist der erste Reiter und heißt „Garten“ (`js/views/garten.js`). Man beginnt unten bei der Obstwiese und geht nach oben zur Kapelle. Es gelten Daniels frühere Regeln: nur die nötigen Stationen auf dem Weg, „Zu mir“ nur nach dem Wegscrollen, „Weiter“ nur im eigenen Bereich, Gießkanne für die Pflege, kein Gartenplan.
   - Claudes Wahl dazu (Annahmen, keine Entscheidungen):
     - Was wann wächst, gilt so, wie es gemalt ist (GARTEN-PLAN.md, Abschnitt 5).
-    - Die Stationen sind gemalte Trittsteine auf dem Weg: Haken für geschafft, goldener Ring und Licht für die nächste. Freiwillige Übungen stehen im Blatt ihres Steins.
+    - Die Stationen sind gemalte Trittsteine auf dem Weg: Haken für geschafft, goldener Ring und Licht für die nächste. **Abgelöst am selben Tag durch Daniel** (nächster Eintrag). Freiwillige Übungen stehen im Blatt ihrer Station.
     - Thema und Stand stehen in einer festen Zeile oben, damit kein Schild das Bild verdeckt. Antippen zeigt die Stationen des Themas.
     - Kommt man nach einer Runde zurück, blüht das Neue vor den Augen auf.
     - Der Weg als Liste bleibt unter `#/liste`, erreichbar über die Zeile oben.
     - Am PC ist der Garten höchstens 520 Punkte breit.
+- **Stationen als schlichte Zeichen, Nebel über Verschlossenem (Daniel, 23.12.2026):** „Du hast die einzelnen Übungen im Garten als stilistisch angepasste Steine umgesetzt. Das sieht nicht gut aus. Nutze stattdessen einfache, kleine Symbole außerhalb des gemalten Stils. Bspw. schwarzer Ring für offen, grüner Kreis für erledigt. Außerdem sollen noch nicht freigeschaltete Ebenen verschlossen sein, bspw. durch eine Art Nebel“.
+  - Umgesetzt am selben Tag: schwarzer Ring für offen, grüner Kreis für geschafft. Über allen Bereichen hinter dem eigenen Thema liegt Nebel.
+  - Claudes Wahl dazu (Annahmen, keine Entscheidungen):
+    - Im grünen Kreis steht ein kleiner weißer Haken, damit man ihn auch ohne Farbe erkennt. Alle Zeichen haben einen feinen weißen Rand, sonst verschwänden sie im Abendgarten.
+    - Die nächste Station ist etwas größer, ihr Ring geht ruhig nach außen. Was im offenen Bereich noch nicht dran ist, ist ein kleiner grauer Punkt.
+    - Durch den Nebel ahnt man den Bereich. Ein kleines Schloss sagt beim Antippen, wann er aufgeht. Ist ein Thema geschafft, zieht der Nebel über dem nächsten vor den Augen ab.
+    - Auch die Kapelle liegt im Nebel, bis alle 14 Themen geschafft sind.
+    - Mit „Alle Stationen öffnen“ in den Einstellungen gibt es keinen Nebel.
 - **Frühere Gärten aufräumen (Daniel, 23.12.2026):** Auf die Frage, ob die Bilder der früheren, abgelösten Gärten aus dem Projekt sollen: „Ja, aufräumen“. Umgesetzt am selben Tag, was wegfiel und wie man es zurückholt, steht in ARCHIV.md.
 - **Italienische Wörter (Daniel, 17.12.2026):** „Ich habe noch 1-2 Übungen hinzuzufügen, nämlich gängige italienische Tempo- und Charakterbeschreibungen“. Damit sind es 48 Pflichtstationen und 93 freiwillige.
   - Claudes Wahl dazu (Annahmen): zwei Übungen am Ende des Themas 4 „Das Chorblatt“. Pflicht ist „Andante oder Allegro?“ (Largo, Adagio, Andante, Moderato, Allegro, Presto), freiwillig „Dolce oder maestoso?“ (dolce, tranquillo, cantabile, maestoso, giocoso, marcato, espressivo, legato, con moto). Man liest das Wort über den Noten, hört ein passendes Beispiel oder vergleicht drei Wörter. Daniel dazu, auf die Bitte, sie anzuhören (17.12.2026): „passt“.

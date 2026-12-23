@@ -1,4 +1,4 @@
-// Der Garten: Zu jeder Station gehören ein Trittstein und genau ein Bild, und js/garten-daten.js passt zu den Bildern.
+// Der Garten: Zu jeder Station gehören ein Zeichen auf dem Weg und genau ein Bild, und js/garten-daten.js passt zu den Bildern.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -9,15 +9,15 @@ globalThis.localStorage ??= { getItem: (k) => speicher.get(k) ?? null, setItem: 
 
 const { THEMEN, wegStationen, alleStationen } = await import('../js/lernplan/plan.js');
 const { aendere } = await import('../js/speicher.js');
-const { waechst } = await import('../js/garten.js');
-const { ORT, BREITE, HOEHE, BEREICH_HOCH, STEINE, BEREICHE } = await import('../js/garten-daten.js');
+const { waechst, bereichOffen } = await import('../js/garten.js');
+const { ORT, BREITE, HOEHE, BEREICH_HOCH, NEBEL, BEREICHE } = await import('../js/garten-daten.js');
 
 const geschafft = (ids) => aendere((z) => (z.plan.stationen = Object.fromEntries(ids.map((id) => [id, { geschafft: true, beste: 8, gesamt: 8, versuche: 1 }]))));
 const zuSehen = () => BEREICHE.flatMap((b) => b.ebenen.filter((e) => waechst(e.wann, b.thema)).map((e) => e.wann));
 
 test('ein Bereich je Thema in der Reihenfolge des Weges, am Ende die Kapelle', () => {
   assert.deepEqual(BEREICHE.map((b) => b.thema), [...THEMEN.map((t) => t.id), null]);
-  for (const b of BEREICHE.slice(0, -1)) assert.deepEqual(b.steine.map((s) => s.id), wegStationen(THEMEN.find((t) => t.id === b.thema)).map((s) => s.id), b.name);
+  for (const b of BEREICHE.slice(0, -1)) assert.deepEqual(b.stationen.map((s) => s.id), wegStationen(THEMEN.find((t) => t.id === b.thema)).map((s) => s.id), b.name);
 });
 
 test('jede Station lässt genau ein Bild wachsen, jeder Bereich hat ein großes Stück', () => {
@@ -28,8 +28,8 @@ test('jede Station lässt genau ein Bild wachsen, jeder Bereich hat ein großes 
   assert.deepEqual([...new Set(BEREICHE.at(-1).ebenen.map((e) => e.wann))].sort(), ['ganz', 'weg']);
 });
 
-test('die Steine führen nach oben, liegen im Bild und lassen sich einzeln antippen', () => {
-  const alle = BEREICHE.flatMap((b) => b.steine.map((s) => ({ ...s, y: b.y + s.y })));
+test('die Stationen führen nach oben, liegen im Bild und lassen sich einzeln antippen', () => {
+  const alle = BEREICHE.flatMap((b) => b.stationen.map((s) => ({ ...s, y: b.y + s.y })));
   alle.forEach((s, i) => {
     assert.ok(s.x > 90 && s.x < BREITE - 90 && s.y > 0 && s.y < HOEHE, s.id);
     if (!i) return;
@@ -41,7 +41,7 @@ test('die Steine führen nach oben, liegen im Bild und lassen sich einzeln antip
 });
 
 test('js/garten-daten.js ist aktuell (sonst: node garten/bau/app.mjs)', () => {
-  const bilder = [...STEINE, ...BEREICHE.flatMap((b) => [b.grund, b.oben, ...b.ebenen.map((e) => e.bild)])].filter(Boolean);
+  const bilder = [...Object.values(NEBEL), ...BEREICHE.flatMap((b) => [b.grund, b.oben, ...b.ebenen.map((e) => e.bild)])].filter(Boolean);
   for (const b of bilder) {
     const [pfad, summe] = b.split('?v=');
     assert.equal(createHash('md5').update(readFileSync(new URL(`../${ORT}${pfad}`, import.meta.url))).digest('hex').slice(0, 8), summe, pfad);
@@ -65,4 +65,27 @@ test('der Garten wächst mit: Beet, kleines Bild, großes Stück, Kapelle', () =
   assert.ok(zuSehen().includes('weg') && !zuSehen().includes('ganz') && !zuSehen().includes('bereich'));
   geschafft(alleStationen().map((s) => s.id));
   assert.equal(zuSehen().length, BEREICHE.flatMap((b) => b.ebenen).length);
+});
+
+test('Nebel liegt über allem hinter dem eigenen Thema, die Kapelle öffnet sich am Schluss', () => {
+  const offen = () => BEREICHE.filter((b) => bereichOffen(b.thema)).map((b) => b.thema);
+  geschafft([]);
+  assert.deepEqual(offen(), [THEMEN[0].id]);
+  const eins = wegStationen(THEMEN[0]).map((s) => s.id);
+  geschafft(eins.slice(0, -1));
+  assert.deepEqual(offen(), [THEMEN[0].id]);
+  geschafft(eins);
+  assert.deepEqual(offen(), [THEMEN[0].id, THEMEN[1].id]);
+  // eine spätere Station, die mit „Alle Stationen öffnen“ geschafft wurde, hebt den Nebel nicht
+  geschafft([...eins, wegStationen(THEMEN[9])[0].id]);
+  assert.equal(offen().length, 2);
+  const alle = wegStationen().map((s) => s.id);
+  geschafft(alle.slice(0, -1));
+  assert.equal(offen().length, THEMEN.length);
+  geschafft(alle);
+  assert.equal(offen().length, BEREICHE.length);
+  geschafft([]);
+  aendere((z) => (z.einstellungen.allesOffen = true));
+  assert.equal(offen().length, BEREICHE.length);
+  aendere((z) => (z.einstellungen.allesOffen = false));
 });

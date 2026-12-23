@@ -1,14 +1,15 @@
 // Der Garten: erster Reiter seit 23.12.2026 (Daniel: „Ja, einbauen“). Man beginnt unten bei der Obstwiese und geht nach
-// oben bis zur Kapelle. Auf dem Weg liegen die Pflichtstationen und „Alles gemischt“ als Trittsteine, freiwillige stehen im
-// Blatt ihrer Station. Alles ist HTML über gemalten Bildern: je Bereich ein Grund, darüber nur, was schon gewachsen ist.
+// oben bis zur Kapelle. Auf dem Weg liegen die Pflichtstationen und „Alles gemischt“, freiwillige stehen im Blatt ihrer
+// Station. Alles ist HTML über gemalten Bildern: je Bereich ein Grund, darüber nur, was schon gewachsen ist.
+// Die Stationen sind schlichte Zeichen und nicht gemalt, über noch nicht offenen Bereichen liegt Nebel (Daniel, 23.12.2026).
 // Daniels Regeln (25.11. und 10.12.2026, ENTSCHEIDUNGEN.md): „Zu mir“ nur nach dem Wegscrollen, „Weiter“ nur im eigenen
 // Bereich, kein Gartenplan. Die Themen als Liste stehen unter #/liste (js/views/weg.js).
 import { h, icon, blatt, hilfeBlatt } from '../ui.js';
 import { THEMEN, thema, station, wegStationen } from '../lernplan/plan.js';
 import { stationGeschafft, stationOffen, naechsteStation, wegFortschritt, themaGeschafft } from '../speicher.js';
 import { naechsterVorschlag } from '../gezielt.js';
-import { waechst } from '../garten.js';
-import { ORT, BREITE, HOEHE, BEREICH_HOCH, STEINE, BEREICHE } from '../garten-daten.js';
+import { waechst, bereichOffen } from '../garten.js';
+import { ORT, BREITE, HOEHE, BEREICH_HOCH, NEBEL, BEREICHE } from '../garten-daten.js';
 import { stationBlatt, themaNummer, pflegeIn, wegStation } from './weg.js';
 
 const adresse = (bild) => new URL(`../../${ORT}${bild}`, import.meta.url).href;
@@ -18,16 +19,23 @@ const lage = (x, y, b, hoch) => `left:${prozent(x, BREITE)};top:${prozent(y, HOE
 const OBEN_HOCH = 200; // Höhe der oben.webp
 const OBEN_DECKT = 196; // darüber zeigt oben.webp die Grenze, darunter der Grund
 
-// Was beim letzten Mal schon zu sehen war. Kommt man aus einer Runde zurück, wächst das Neue vor den Augen auf.
+const NEBEL_RAND = 1024; // so hoch läuft der Nebel an der Grenze aus
+const NEBEL_UEBER = 150; // so weit reicht er über die Mauer oder Hecke des offenen Bereichs
+
+// Was beim letzten Mal schon zu sehen war: { bilder, grenze }. Kommt man aus einer Runde zurück, wächst das Neue vor den
+// Augen auf, und der Nebel über einem neuen Bereich zieht ab.
 let gesehen = null;
 
 const HILFE = {
   titel: 'Dein Garten',
   absaetze: [
-    'Der Weg führt dich durch 14 Themen bis zur Kapelle. Jeder Stein ist eine Station. Tippe darauf, um zu sehen, worum es geht, und um zu üben.',
-    'Mit jeder geschafften Station blüht dein Garten weiter auf.',
-    'Zu fast jeder Station gibt es freiwillige Übungen. Du findest sie, wenn du auf einen Stein mit Haken tippst. Für jede, die du schaffst, kommt etwas Kleines in den Garten.',
-    'Steht eine Gießkanne an einem Stein, tippe auf den Stein. Dort kannst du etwas wiederholen.',
+    'Der Weg führt dich durch 14 Themen bis zur Kapelle. Die kleinen Zeichen auf dem Weg sind die Stationen, also die Übungen.',
+    '**Schwarzer Ring:** Hier kannst du üben. Tippe darauf.',
+    '**Grüner Kreis:** Geschafft. Dafür wächst in deinem Garten etwas Neues.',
+    '**Grauer Punkt:** Kommt später dran.',
+    'Zu fast jeder Station gibt es freiwillige Übungen. Du findest sie, wenn du auf einen grünen Kreis tippst. Auch dafür kommt jedes Mal etwas Kleines dazu.',
+    'Im Nebel liegen die Themen, die noch kommen. Er zieht ab, wenn du die Themen davor geschafft hast.',
+    'Steht eine Gießkanne an einem grünen Kreis, kannst du dort etwas wiederholen, wenn du magst.',
   ],
 };
 
@@ -48,6 +56,25 @@ function themaBlatt(t) {
   zu = blatt(inhalt);
 }
 
+// Antippen eines Schlosses im Nebel
+function nebelBlatt(b) {
+  const t = b.thema && thema(b.thema);
+  const n = naechsteStation();
+  let zu;
+  zu = blatt(
+    h(
+      'div',
+      { class: 'blatt-inhalt' },
+      h('p', { class: 'blatt-ueber' }, t ? `Thema ${THEMEN.indexOf(t) + 1}` : 'Am Ende des Weges'),
+      h('h2', { class: 'blatt-titel' }, t ? t.titel : 'Die Kapelle'),
+      t ? h('p', {}, t.ziel) : null,
+      h('p', { class: 'blatt-hinweis' }, t ? 'Hier liegt noch Nebel. Er zieht ab, wenn du die Themen davor geschafft hast.' : 'Hier liegt noch Nebel. Er zieht ab, wenn du alle 14 Themen geschafft hast.'),
+      h('div', { class: 'knopfreihe' }, h('a', { class: 'knopf haupt', href: `#/station/${n.id}`, onclick: () => zu() }, 'Zur nächsten offenen Station')),
+      h('p', { class: 'garten-zur-liste' }, h('a', { class: 'text-knopf', href: '#/liste' }, 'Der ganze Weg als Liste'))
+    )
+  );
+}
+
 export function zeigeGarten(wurzel) {
   const naechste = naechsteStation();
   const f = wegFortschritt();
@@ -58,6 +85,7 @@ export function zeigeGarten(wurzel) {
   const bild = h('div', { class: 'garten', style: `aspect-ratio:${BREITE}/${HOEHE}` });
   const jetztDa = new Set();
   const neu = []; // seit dem letzten Besuch gewachsen: { el, schein, mitte }
+  const zuletzt = gesehen;
   // Der untere Bereich liegt vorn, seine Mauer oder Hecke verdeckt den Anfang des nächsten. Deshalb von oben nach unten.
   for (const b of [...BEREICHE].reverse()) {
     const teile = [
@@ -69,7 +97,7 @@ export function zeigeGarten(wurzel) {
       const [x, y, breit, hoch] = e.lage;
       const wo = `left:${prozent(x, BREITE)};top:${prozent(y, BEREICH_HOCH)};width:${prozent(breit, BREITE)};height:${prozent(hoch, BEREICH_HOCH)}`;
       jetztDa.add(e.bild);
-      const istNeu = gesehen && !gesehen.has(e.bild);
+      const istNeu = zuletzt && !zuletzt.bilder.has(e.bild);
       const el = h('img', { class: `garten-ebene${istNeu ? ' neu' : ''}`, 'data-src': adresse(e.bild), alt: '', style: wo });
       teile.push(el);
       if (!istNeu) continue;
@@ -81,15 +109,35 @@ export function zeigeGarten(wurzel) {
     const frei = b.oben ? OBEN_DECKT : 0;
     bild.append(h('div', { class: 'garten-bereich', role: 'img', 'aria-label': b.name, style: `${lage(0, b.y, BREITE, BEREICH_HOCH)};--boden:${b.farbe};--frei:${prozent(frei, BEREICH_HOCH)}` }, ...teile));
   }
-  gesehen = jetztDa;
+
+  // ---------- Nebel über allem, was noch nicht offen ist ----------
+  const grenze = BEREICHE.find((b, i) => !bereichOffen(BEREICHE[i + 1]?.thema ?? null))?.y ?? 0;
+  const nebel = (von, bis, klasse = '') =>
+    h(
+      'div',
+      { class: `garten-nebel ${klasse}`, 'aria-hidden': 'true', style: `top:${prozent(von, HOEHE)};height:${prozent(bis + NEBEL_UEBER - von, HOEHE)}` },
+      h('div', { class: 'nebel-decke', style: `background-image:url("${adresse(NEBEL.decke)}")` }),
+      h('div', { class: 'nebel-rand', style: `background-image:url("${adresse(NEBEL.rand)}")` }),
+      h('div', { class: 'nebel-schwaden', style: `background-image:url("${adresse(NEBEL.schwaden)}")` })
+    );
+  let abziehend = null;
+  if (grenze) bild.append(nebel(0, grenze));
+  if (zuletzt && zuletzt.grenze > grenze) bild.append((abziehend = nebel(Math.max(0, grenze - NEBEL_RAND), zuletzt.grenze, grenze ? 'geht oben-weich' : 'geht')));
+  gesehen = { bilder: jetztDa, grenze };
 
   // ---------- Stationen, in der Reihenfolge des Weges (auch für Tastatur und Vorlesehilfen) ----------
-  const liste = h('ol', { class: 'garten-steine' });
-  let nr = 0;
+  const liste = h('ol', { class: 'garten-stationen' });
   for (const b of BEREICHE) {
+    if (!bereichOffen(b.thema)) {
+      const name = b.thema ? `Thema ${THEMEN.indexOf(thema(b.thema)) + 1}: ${thema(b.thema).titel}` : 'Die Kapelle';
+      liste.append(
+        h('li', { style: `left:50%;top:${prozent(b.y + BEREICH_HOCH / 2, HOEHE)}` }, h('button', { class: 'garten-schloss', type: 'button', 'aria-label': `${name}, noch verschlossen`, onclick: () => nebelBlatt(b) }, icon('schloss', 28)))
+      );
+      continue;
+    }
     if (!b.thema) continue;
     const pflege = pflegeIn(thema(b.thema));
-    for (const st of b.steine) {
+    for (const st of b.stationen) {
       const s = station(st.id);
       const art = stationGeschafft(s.id) ? 'geschafft' : naechste === s ? 'jetzt' : stationOffen(s.id) ? 'offen' : 'zu';
       const giessen = [s, ...thema(b.thema).stationen.filter((x) => x.zu === s.id)].some((x) => pflege.has(x.id));
@@ -97,13 +145,12 @@ export function zeigeGarten(wurzel) {
       liste.append(
         h(
           'li',
-          { class: b.dunkel ? 'dunkel' : null, style: `left:${prozent(st.x, BREITE)};top:${prozent(b.y + st.y, HOEHE)}` },
+          { style: `left:${prozent(st.x, BREITE)};top:${prozent(b.y + st.y, HOEHE)}` },
           h(
             'button',
-            { class: `garten-stein ${art}`, type: 'button', 'aria-label': `${s.titel}, ${sagt}${giessen ? ', zum Wiederholen' : ''}`, onclick: () => stationBlatt(s) },
-            h('img', { src: adresse(STEINE[nr++ % STEINE.length]), alt: '' }),
-            art === 'geschafft' ? icon('haken', 26) : null,
-            giessen ? h('span', { class: 'garten-pflege' }, icon('giesskanne', 18)) : null
+            { class: `garten-station ${art}`, type: 'button', 'aria-label': `${s.titel}, ${sagt}${giessen ? ', zum Wiederholen' : ''}`, onclick: () => stationBlatt(s) },
+            h('span', { class: 'garten-zeichen' }, art === 'geschafft' ? icon('haken', 14) : null),
+            giessen ? h('span', { class: 'garten-pflege' }, icon('giesskanne', 15)) : null
           )
         )
       );
@@ -123,12 +170,13 @@ export function zeigeGarten(wurzel) {
       return;
     }
     const stand = wegFortschritt(t);
+    const offen = bereichOffen(t.id);
     ort.replaceChildren(
       h(
         'button',
-        { class: 'garten-ort-knopf', type: 'button', onclick: () => themaBlatt(t) },
+        { class: 'garten-ort-knopf', type: 'button', onclick: () => (offen ? themaBlatt(t) : nebelBlatt(b)) },
         themaNummer(t, themaGeschafft(t.id) ? 'geschafft' : naechste?.themaId === t.id ? 'jetzt' : 'zu'),
-        h('span', { class: 'garten-ort-text' }, h('strong', {}, t.titel), h('span', {}, `${stand.geschafft} von ${stand.gesamt} Stationen geschafft`)),
+        h('span', { class: 'garten-ort-text' }, h('strong', {}, t.titel), h('span', {}, offen ? `${stand.geschafft} von ${stand.gesamt} Stationen geschafft` : 'Noch im Nebel')),
         h('span', { class: 'garten-ort-pfeil', 'aria-hidden': 'true' }, icon('weiter', 18))
       )
     );
@@ -144,7 +192,7 @@ export function zeigeGarten(wurzel) {
   wurzel.replaceChildren(h('section', { class: 'seite seite-garten' }, kopf, bild), leiste);
 
   // ---------- Scrollen ----------
-  const meinStein = hier && hier.y + hier.steine.find((s) => s.id === naechste.id).y;
+  const meinOrt = hier && hier.y + hier.stationen.find((s) => s.id === naechste.id).y;
   // Höhe im Garten (Bildpunkte) -> Höhe auf dem Bildschirm
   const aufBildschirm = (y) => {
     const r = bild.getBoundingClientRect();
@@ -155,25 +203,25 @@ export function zeigeGarten(wurzel) {
     const b = BEREICHE.find((x) => aufBildschirm(x.y + (x.oben ? OBEN_HOCH / 2 : 0)) <= linie) ?? BEREICHE.at(-1);
     zeigeOrt(b);
     if (!naechste) return;
-    const y = aufBildschirm(meinStein);
-    const da = b === hier || (y > 90 && y < window.innerHeight - 170); // im eigenen Bereich, oder der eigene Stein ist zu sehen
+    const y = aufBildschirm(meinOrt);
+    const da = b === hier || (y > 90 && y < window.innerHeight - 170); // im eigenen Bereich, oder die eigene Station ist zu sehen
     zuMir.hidden = da;
     weiter.hidden = !da;
     leiste.hidden = false;
   }
-  function springe(sanft, y = meinStein) {
+  function springe(sanft, y = meinOrt) {
     // Ist alles geschafft, öffnet sich der Garten am Ziel
     const ziel = y == null ? 0 : aufBildschirm(y) + window.scrollY - window.innerHeight * 0.5;
     const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: Math.max(0, ziel), behavior: sanft && !ruhig ? 'smooth' : 'instant' });
   }
-  // Wohin beim Öffnen: zum eigenen Stein. Ist etwas gewachsen, so, dass man es sieht, möglichst mit dem eigenen Stein.
+  // Wohin beim Öffnen: zur eigenen Station. Ist etwas gewachsen, so, dass man es sieht, möglichst mit der eigenen Station.
   function start() {
     if (!neu.length) return springe(false);
-    const von = meinStein ?? 0;
+    const von = meinOrt ?? 0;
     const y = neu.map((n) => n.mitte).sort((a, b) => Math.abs(a - von) - Math.abs(b - von))[0];
     const platz = ((window.innerHeight * 0.5) / bild.getBoundingClientRect().height) * HOEHE;
-    springe(false, meinStein != null && Math.abs(y - meinStein) < platz ? (y + meinStein) / 2 : y);
+    springe(false, meinOrt != null && Math.abs(y - meinOrt) < platz ? (y + meinOrt) / 2 : y);
   }
 
   // Bilder erst laden, wenn man in die Nähe kommt
@@ -205,17 +253,20 @@ export function zeigeGarten(wurzel) {
     },
     { threshold: 0.4 }
   );
+  let nebelUhr;
   const bild1 = requestAnimationFrame(() => {
     start(); // nach dem Sprung nach oben in js/app.js
     beimScrollen();
     bild.querySelectorAll('.garten-bereich').forEach((el) => lader.observe(el));
     requestAnimationFrame(() => neu.forEach(({ el }) => aufbluehen.observe(el)));
+    if (abziehend) nebelUhr = setTimeout(() => abziehend.classList.add('weg'), 900);
   });
   window.addEventListener('scroll', beimScrollen, { passive: true });
   window.addEventListener('resize', beimScrollen);
 
   return () => {
     cancelAnimationFrame(bild1);
+    clearTimeout(nebelUhr);
     lader.disconnect();
     aufbluehen.disconnect();
     window.removeEventListener('scroll', beimScrollen);

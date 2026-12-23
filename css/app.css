@@ -4036,97 +4036,145 @@ body.in-runde {
 @keyframes garten-schein {
   30% { opacity: 1; }
 }
-.garten-steine {
+/* Nebel über den Bereichen, die noch nicht offen sind (Daniel, 23.12.2026). Bilder: garten/bau/nebel.py.
+   100cqw = 1024 Bildpunkte im Garten: Die Decke wiederholt sich alle 200cqw, der Rand schließt unten an */
+.garten-nebel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.nebel-decke,
+.nebel-rand,
+.nebel-schwaden {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.nebel-decke {
+  top: 0;
+  bottom: 100cqw; /* genau: jede Überlappung gäbe eine helle Linie */
+  background: 0 100% / 100cqw 200cqw repeat-y;
+}
+.nebel-rand {
+  bottom: 0;
+  height: 100cqw;
+  background: 0 0 / 100% 100% no-repeat;
+}
+.nebel-schwaden {
+  right: -100cqw;
+  bottom: 0;
+  height: 50cqw;
+  background: 0 0 / 100cqw 100% repeat-x;
+  animation: nebel-zieht 80s linear infinite;
+}
+@keyframes nebel-zieht {
+  to { transform: translateX(-100cqw); }
+}
+/* Ein neuer Bereich öffnet sich: Der Nebel zieht ab */
+.garten-nebel.oben-weich {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40cqw);
+  mask-image: linear-gradient(to bottom, transparent, #000 40cqw);
+}
+.garten-nebel.geht {
+  transition: opacity 3s ease;
+}
+.garten-nebel.geht.weg {
+  opacity: 0;
+}
+.garten-stationen {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.garten-steine li {
+.garten-stationen li {
   position: absolute;
-  isolation: isolate; /* das Licht liegt unter dem Stein, aber über dem Bild */
   width: 0;
   height: 0;
 }
-.garten-stein {
+/* Stationen: kleine, schlichte Zeichen, bewusst nicht gemalt (Daniel, 23.12.2026). Tippfläche 48 Punkte */
+.garten-station,
+.garten-schloss {
   position: absolute;
-  left: -8.7cqw;
-  top: -6.6cqw;
+  left: -24px;
+  top: -24px;
   display: grid;
   place-items: center;
-  width: 17.4cqw;
-  height: 13.2cqw;
+  width: 48px;
+  height: 48px;
   padding: 0;
   border: 0;
   border-radius: 50%;
   background: none;
-  color: #35521f;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.garten-stein > * {
-  grid-area: 1 / 1;
-}
-.garten-stein img {
+.garten-zeichen {
   position: relative;
-  width: 100%;
-  transition: transform 0.15s ease;
-}
-.garten-stein:hover img {
-  filter: brightness(1.05);
-}
-.garten-stein:active img {
-  transform: translateY(1px);
-}
-.garten-stein > svg {
-  position: relative;
-  width: 7cqw;
-  height: 7cqw;
-  margin-top: -2.6cqw;
-}
-.garten-steine .dunkel img {
-  filter: brightness(0.74) saturate(0.8);
-}
-/* Der nächste Stein: warmes Licht darum und ein goldener Rand */
-.garten-stein.jetzt::before,
-.garten-stein.jetzt::after {
-  content: '';
-  grid-area: 1 / 1;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
 }
-.garten-stein.jetzt::after {
+/* offen: schwarzer Ring */
+.garten-station.offen .garten-zeichen,
+.garten-station.jetzt .garten-zeichen {
+  border: 4.5px solid #1a1a1a;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+/* die nächste: etwas größer, der Ring geht ruhig nach außen */
+.garten-station.jetzt .garten-zeichen {
+  width: 28px;
+  height: 28px;
+}
+.garten-station.jetzt .garten-zeichen::after {
+  content: '';
   position: absolute;
-  width: 27cqw;
-  height: 19cqw;
-  background: radial-gradient(closest-side, rgba(255, 246, 200, 1) 40%, rgba(255, 224, 120, 0.7) 62%, rgba(255, 214, 90, 0));
-  z-index: -1;
-  animation: garten-puls 2.6s ease-in-out infinite;
+  inset: -4.5px;
+  border: 3px solid #1a1a1a;
+  border-radius: 50%;
+  animation: garten-ruft 2.4s ease-out infinite;
 }
-.garten-stein.jetzt::before {
-  position: absolute;
-  z-index: 1;
-  width: 17.2cqw;
-  height: 11.4cqw;
-  margin-top: -0.4cqw;
-  border: 3px solid #fff7dc;
-  box-shadow: 0 0 0 2.5px var(--gold-tief);
+@keyframes garten-ruft {
+  from { transform: scale(1); opacity: 0.6; }
+  70%, to { transform: scale(1.7); opacity: 0; }
 }
-@keyframes garten-puls {
-  50% { transform: scale(1.14); opacity: 0.75; }
+/* geschafft: grüner Kreis */
+.garten-station.geschafft .garten-zeichen {
+  background: #2f8a35;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
+  color: #fff;
 }
-.garten-stein:focus-visible {
+/* im offenen Bereich, aber noch nicht dran: kleiner grauer Punkt */
+.garten-station.zu .garten-zeichen {
+  width: 11px;
+  height: 11px;
+  background: rgba(26, 26, 26, 0.5);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+.garten-schloss {
+  color: #262b30;
+  opacity: 0.8;
+}
+.garten-station:focus-visible,
+.garten-schloss:focus-visible {
   outline: 3px solid var(--gold);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 /* Gießkanne: hier gibt es etwas zu wiederholen */
 .garten-pflege {
   position: absolute;
-  right: 0.6cqw;
-  top: -1cqw;
+  right: -3px;
+  top: -3px;
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 23px;
+  height: 23px;
   border-radius: 50%;
   background: var(--blatt);
   box-shadow: 0 1px 4px rgba(38, 43, 30, 0.4);
@@ -4156,7 +4204,9 @@ body.in-runde {
   text-align: center;
 }
 @media (prefers-reduced-motion: reduce) {
-  .garten-stein.jetzt::after,
+  .garten-station.jetzt .garten-zeichen::after,
+  .nebel-schwaden,
   .garten-schein.da { animation: none; }
-  .garten-ebene.neu { transition: none; }
+  .garten-ebene.neu,
+  .garten-nebel.geht { transition: none; }
 }

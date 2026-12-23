@@ -583,10 +583,6 @@
    }
   }
  },
- "stationen": {
-  "_hinweis": "Trittsteine der Stationen (23.12.2026): Z Image Turbo, txt2img, 1024 x 1024, Seed 42, zwei Bögen (blatt/stationen/), geschnitten von stationen.py.",
-  "steine": "Opaque gouache storybook illustration, thick matte paint, visible broad brush strokes, simplified rounded shapes, no outlines, soft morning light from the upper left. High-angle view from above at about 45 degrees, looking down. A sheet with four separate flat round garden stepping stones, each a single low thick slab of pale warm grey sandstone with a smooth wide empty top, slightly irregular rounded edge, seen as wide ovals, a darker side edge at the bottom. Far apart from each other, two on top and two below, on a plain flat solid bright pink background. Nothing else, no moss, no grass, no people, no text."
- },
  "besser": {
   "_hinweis": "Nachbesserung nach Daniels Hinweisen vom 22.12.2026: img2img mit Tongyi-MAI/Z Image Turbo, Vorlage garten/bau/vorgabe/<name>.webp, zwei Bilder je Auftrag. Weizen und Mohn zuerst mit 0,52, dabei wurden Ähren und Blüten zu groß; gültig ist die Fassung mit 0,4.",
   "hof-grund": {

@@ -279,7 +279,7 @@ export function starteStation(wurzel, opt) {
       // Nur beim ersten Mal (BEWERTUNG.md, W10)
       const frei = neu && !ausThemen && !station.freiwillig && !station.mischung && freieZu(station).some((f) => stationSichtbar(f.id));
       if (frei && !zustand().einstellungen.freiwilligErklaert) {
-        satz += ' Dazu gibt es jetzt freiwillige Übungen. Du findest sie, wenn du im Garten auf den Stein dieser Station tippst.';
+        satz += ' Dazu gibt es jetzt freiwillige Übungen. Du findest sie, wenn du im Garten auf diese Station tippst.';
         aendere((z) => (z.einstellungen.freiwilligErklaert = true));
       }
     } else {

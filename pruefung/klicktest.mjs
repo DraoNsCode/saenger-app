@@ -344,12 +344,12 @@ async function pruefeGeraet(browser, basis, geraet) {
     await setze([erste.id], { [s.id]: { geschafft: false, beste: 4, gesamt: 8, versuche: 2, daneben: 2 } });
     await geheZu('#/weg');
     await bild('weg-angefangen', { ganz: false });
-    await seite.locator('.garten-stein.geschafft').first().click();
+    await seite.locator('.garten-station.geschafft').first().click();
     await seite.waitForSelector('.freiwillig-liste');
     await bild('weg-blatt-freiwillig');
     await seite.keyboard.press('Escape');
     await seite.waitForTimeout(300);
-    await seite.locator('.garten-stein.jetzt').click();
+    await seite.locator('.garten-station.jetzt').click();
     await bild('weg-blatt-hilfe');
     await seite.locator('.blatt-inhalt a', { hasText: 'Mit Hilfe üben' }).click();
     await spieleRunde('weg-hilfe', geraet.ganzeRunden);
@@ -359,6 +359,12 @@ async function pruefeGeraet(browser, basis, geraet) {
     await geheZu(`#/station/${freieZu(pflichtStationen(thema2)[0])[0].id}`);
     await seite.waitForSelector('.blatt-inhalt');
     await bild('weg-gesperrt');
+    await seite.keyboard.press('Escape');
+    await seite.waitForTimeout(300);
+    // Was noch nicht offen ist, liegt im Nebel: Das Schloss sagt, wann der Bereich aufgeht
+    await seite.locator('.garten-schloss').first().click();
+    await seite.locator('.blatt-inhalt', { hasText: 'Hier liegt noch Nebel' }).waitFor();
+    await bild('weg-nebel');
     await seite.keyboard.press('Escape');
     await seite.waitForTimeout(300);
   });
