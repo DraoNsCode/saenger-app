@@ -5,6 +5,7 @@ import { starteStation } from './lernplan/runde.js';
 import { themaFrei, naechsterVorschlag } from './gezielt.js';
 import { setzeLautstaerke, stopAlles, klangFreischalten } from './klang.js';
 import { icon, blatt, h } from './ui.js';
+import { geheZu, starteVerlauf } from './verlauf.js';
 import { zeigeGarten } from './views/garten.js';
 import { zeigeListe } from './views/weg.js';
 import { zeigeThemen, zeigeThema } from './views/themen.js';
@@ -64,11 +65,6 @@ if (window.visualViewport) {
   vv.addEventListener('resize', pruefeTastatur);
   document.addEventListener('focusin', pruefeTastatur);
   document.addEventListener('focusout', () => setTimeout(pruefeTastatur)); // danach ist erst bekannt, was den Fokus hat
-}
-
-function geheZu(adresse) {
-  if (location.hash === adresse) zeige();
-  else location.hash = adresse;
 }
 
 function reiterMarkieren(name) {
@@ -147,7 +143,7 @@ function zeige() {
 
   switch (name) {
     case undefined:
-      location.replace(startAdresse());
+      geheZu(startAdresse());
       return;
     case 'weg':
       seite('Garten', 'garten');
@@ -173,13 +169,13 @@ function zeige() {
       break;
     // Bis 23.12.2026 „Fundstücke“ im Reiter „Ich“
     case 'abzeichen':
-      location.replace('#/scheune');
+      geheZu('#/scheune');
       return;
     case 'ueben': {
       // Seit 10.12.2026 (Claudes Wahl) zwei Reiter statt der Übersicht „Üben“: „Lieder“ (Chorlieder üben) und „Singen“
       // (Besser singen). Die Adressen bleiben, #/ueben führt zu „Singen“.
       if (!a) {
-        location.replace('#/ueben/singen');
+        geheZu('#/ueben/singen');
         return;
       }
       const lieder = a === 'lieder' || a === 'lied';
@@ -197,18 +193,18 @@ function zeige() {
       const s = station(a);
       if (!s || !stationOffen(s.id)) {
         gesperrt = s;
-        location.replace('#/weg');
+        geheZu('#/weg');
         return;
       }
       seite(s.titel, 'garten', true);
       aufraeumen = starteStation(inhalt, {
         station: s,
         hilfe: name === 'hilfe',
-        zurueck: () => (location.hash = '#/weg'),
+        zurueck: () => geheZu('#/weg'),
         // Ist zum Ausprobieren alles offen, geht es in der Reihenfolge weiter, sonst zur nächsten offenen Station
         weiter: () => {
           const n = allesOffen() ? danach(s) : naechsteStation();
-          return n && { text: `Weiter: ${n.titel}`, los: () => (location.hash = `#/station/${n.id}`) };
+          return n && { text: `Weiter: ${n.titel}`, los: () => geheZu(`#/station/${n.id}`) };
         },
       });
       break;
@@ -220,7 +216,7 @@ function zeige() {
     case 'heute': {
       const s = station(a);
       if (!s || !themaFrei(s.themaId) || !stationOffen(s.id)) {
-        location.replace('#/themen');
+        geheZu('#/themen');
         return;
       }
       const vonHeute = name === 'heute';
@@ -228,23 +224,23 @@ function zeige() {
       aufraeumen = starteStation(inhalt, {
         station: s,
         ausThemen: true,
-        zurueck: () => (location.hash = vonHeute ? '#/themen' : `#/thema/${s.themaId}`),
+        zurueck: () => geheZu(vonHeute ? '#/themen' : `#/thema/${s.themaId}`),
         zurueckText: vonHeute ? 'Zu den Themen' : 'Zum Thema',
         weiter: () => {
           const v = vonHeute ? naechsterVorschlag(s.id) : null;
-          return v && { text: 'Nächster Vorschlag', los: () => (location.hash = `#/heute/${v.station.id}`) };
+          return v && { text: 'Nächster Vorschlag', los: () => geheZu(`#/heute/${v.station.id}`) };
         },
       });
       break;
     }
     default:
-      location.replace('#/weg');
+      geheZu('#/weg');
       return;
   }
   if (!document.body.classList.contains('in-runde')) rolle();
 }
 
-window.addEventListener('hashchange', zeige);
+starteVerlauf(zeige);
 if (angemeldetAls()) ladeRepertoire(); // Lieder aus dem Repertoire für die Übungen, vor der ersten Seite
 zeige();
 // Beim Start mit dem Konto abgleichen; hat ein anderes Gerät etwas geändert, die Seite neu zeigen (nicht mitten in einer Runde)

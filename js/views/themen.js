@@ -7,6 +7,7 @@
 // - Auf der Seite eines Themas jede Pflichtstation mit ihren freiwilligen; man wählt selbst, die Runde zählt wie auf
 //   dem Weg (#/frei/<station>).
 import { h, icon, seitenKopf, abschnitt, uebenUmschalter } from '../ui.js';
+import { geheZu } from '../verlauf.js';
 import { THEMEN, thema, pflichtStationen, freieZu, HILFE_AB } from '../lernplan/plan.js';
 import { wissenBlatt, wissenKarten } from '../lernplan/runde.js';
 import { zustand, stationStand, stationSichtbar, naechsteStation, wegFortschritt, themaGeschafft } from '../speicher.js';
@@ -154,7 +155,7 @@ function stationZeile(s, nr, grund) {
 export function zeigeThema(wurzel, id) {
   const t = thema(id);
   if (!t || !themaFrei(t.id)) {
-    location.replace('#/themen');
+    geheZu('#/themen');
     return;
   }
   const k = { stimme: zustand().stimme };

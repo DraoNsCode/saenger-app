@@ -306,6 +306,38 @@ async function pruefeGeraet(browser, basis, geraet) {
     await seite.waitForSelector('.seite-garten', { timeout: 3000 });
   });
 
+  // Die Zurückgeste führt nur zur Hauptansicht, nicht durch alle geöffneten Seiten (Daniel, 23.12.2026, js/verlauf.js)
+  const erwarte = async (hash, wann) => {
+    await seite.waitForFunction((h) => location.hash === h, hash, { timeout: 2000 }).catch(async () => probleme.push(`${geraet.name}, ${wo}: ${wann}: ${await seite.evaluate(() => location.hash)} statt ${hash}`));
+  };
+  const zurueck = async (hash, wann) => {
+    await seite.evaluate(() => history.back());
+    await erwarte(hash, wann);
+  };
+  if (dran('weg')) await schritt('zurueckgeste', async () => {
+    const tippe = async (href) => {
+      await seite.locator(`a[href="${href}"]:visible`).first().click({ timeout: 5000 });
+      await erwarte(href, `Tippen auf ${href}`);
+    };
+    // Mehrere Seiten im Reiter „Üben“, dann ein Schritt zurück: Garten
+    await tippe('#/themen');
+    await tippe('#/scheune');
+    await tippe('#/themen');
+    await tippe('#/scheune');
+    await zurueck('#/weg', 'Aus der Scheune zurück');
+    await seite.waitForSelector('.seite-garten');
+    // Durch die Reiter in eine Übung: Der gewählte Teil von „Singen“ bleibt offen, dann der Garten
+    await tippe('#/ueben/lieder');
+    await tippe('#/einstellungen');
+    await tippe('#/ueben/singen');
+    await tippe('#/ueben/singen/uebungen');
+    await tippe('#/ueben/uebung/sirene');
+    await zurueck('#/ueben/singen/uebungen', 'Aus der Übung zurück');
+    await seite.waitForSelector('.umschalter');
+    await zurueck('#/weg', 'Von „Singen“ zurück');
+    await seite.waitForSelector('.seite-garten');
+  });
+
   if (dran('weg')) for (const ansicht of ANSICHTEN) {
     await schritt(ansicht.replace('/', '-'), async () => {
       await geheZu(`#/${ansicht}`);
@@ -484,6 +516,13 @@ async function pruefeGeraet(browser, basis, geraet) {
     await seite.goto('about:blank');
     await seite.goto(basis, { waitUntil: 'networkidle' });
     if ((await seite.evaluate(() => location.hash)) !== '#/ueben/lieder') melde('Nach einem Lied öffnet sich die App nicht bei den Liedern');
+    // Zurückgeste, wenn die App bei den Liedern aufgeht: Lied, Chorlieder, Garten
+    await seite.locator('.lieder-liste .lied').first().click({ timeout: 5000 });
+    await seite.waitForSelector('.lied-leiste');
+    await zurueck('#/ueben/lieder', 'Aus dem Lied zurück');
+    await seite.waitForSelector('.lieder-filter');
+    await zurueck('#/weg', 'Von den Chorliedern zurück');
+    await seite.waitForSelector('.seite-garten');
   });
 
   }

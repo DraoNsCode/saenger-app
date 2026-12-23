@@ -37,6 +37,7 @@ Umgesetzt:
 
 - Startseite mit Stimmwahl, dann vier Reiter: Üben (Garten, Themen und Scheune), Lieder (Chorlieder üben), Singen (Besser singen) und Ich (Einstellungen). Auf breiten Bildschirmen stehen die Reiter als Seitenleiste links.
 - Oberfläche und Struktur (23.12.2026, Claudes Wahl, ENTSCHEIDUNGEN.md „Oberfläche und Struktur“): vier statt fünf Reiter; die App öffnet sich dort, wo man zuletzt geübt hat (`startAdresse` in `js/speicher.js`); „Meine Lieder“ mit Stern (`js/views/lieder.js`); Listen behalten ihre Stelle (`rolle` in `js/app.js`).
+- Zurückgeste (23.12.2026, Daniel, ENTSCHEIDUNGEN.md „Zurückgeste“): Sie führt nur zur Hauptansicht des Reiters, von dort zum Garten, nicht durch alle geöffneten Seiten (`js/verlauf.js`). Seitenwechsel im Code immer mit `geheZu`, nicht mit `location.hash`.
 - Lieder-Bereich (23.12.2026, Claudes Wahl, ENTSCHEIDUNGEN.md „Lieder-Bereich“; löst die Beschreibungen von Liste und Lied-Seite in den Punkten unten teilweise ab): schmaler Kopf, alle Übe-Knöpfe offen in der Abspielleiste, Zeitstrahl, „Weiter ab Takt …“, eine Stelle durch zweimal Antippen wiederholen, Einstellungen je Lied gemerkt, Bildschirm bleibt beim Abspielen an, Stern in jeder Zeile der Liste. „PDF öffnen“ über den Noten statt „−“ und „+“ (Daniel), der klingende Takt bleibt im Bild; weder zwei Finger noch Doppeltippen vergrößern die App (`touch-action` in `css/app.css`). Code: `js/views/lieder.js` (Liste), `js/views/lied.js` (ein Lied), `js/lieder/merken.js`, `js/lieder/wach.js`. Auf einem echten Handy und mit echten Liedern noch nicht geprüft.
 - Konten (27.11.2026): Die App beginnt mit Anmelden oder Konto anlegen (mit Chor-Code), ohne Anmeldung keine App (Daniel, 27.11.2026). Eigenes Supabase-Projekt, FAHRPLAN.md „Konten: Umsetzung“. Code: `js/konto.js`, `js/views/anmeldung.js`.
 - Supabase wach halten (07.12.2026): Die GitHub Action `.github/workflows/supabase-wach-halten.yml` fragt das Sänger-Projekt alle drei Tage an, damit es im kostenlosen Tarif nicht pausiert (Daniel, 07.12.2026).
@@ -133,6 +134,7 @@ Lieder aus dem Chorliederbuch ohne Handarbeit: Rohfassung mit dem Buchleser im N
 | `index.html` | Gerüst der Seite |
 | `css/app.css` | Gestaltung |
 | `js/app.js` | Einstieg und Navigation |
+| `js/verlauf.js` | Seitenwechsel und Zurückgeste |
 | `js/lernplan/` | der Lernweg: `plan.js` (Themen und Stationen, wie viele richtig sein müssen), `themen/` (eine Datei je Thema), `zeile.js` (Notenzeile als Daten, daraus Bild und Klang), `bauen.js` (Melodien, Begleitung, eigene Sätze), `repertoire.js` (welche Lieder und Takte aus dem Repertoire, lädt deren Noten), `lieder.js` (allgemein bekannte Lieder, Auswahl und Klang aller Lieder), `spielen.js` (Klang), `arten.js` und `klopfen.js` (Bedienung), `runde.js` (Ablauf, Rückmeldung, Ergebnis), `namen.js` (Notennamen), `tippen.js` (Tippzeiten vergleichen) |
 | `js/gezielt.js` | „Heute üben“ und Pflege |
 | `js/abzeichen.js` | Abzeichen und ihre Bedingungen |

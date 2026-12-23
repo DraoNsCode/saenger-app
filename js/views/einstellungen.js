@@ -1,4 +1,5 @@
 import { h, bestaetigen, seitenKopf } from '../ui.js';
+import { geheZu } from '../verlauf.js';
 import { STIMMEN, SCHLUESSEL_NAME } from '../musik.js';
 import { zustand, aendere, zuruecksetzen, leeren } from '../speicher.js';
 import { setzeLautstaerke, spieleFolge, audio } from '../klang.js';
@@ -123,7 +124,7 @@ export function zeigeEinstellungen(wurzel) {
               stoppeAbgleich();
               abmelden();
               leeren();
-              location.hash = '#/weg';
+              geheZu('#/weg');
             },
           },
           'Abmelden'
@@ -148,7 +149,7 @@ export function zeigeEinstellungen(wurzel) {
               if (ja) {
                 zuruecksetzen();
                 sichern().catch(() => {});
-                location.hash = '#/weg';
+                geheZu('#/weg');
               }
             },
           },

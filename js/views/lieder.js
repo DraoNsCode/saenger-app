@@ -5,6 +5,7 @@
 // Aufbau (Claudes Wahl, 23.12.2026, ENTSCHEIDUNGEN.md „Lieder-Bereich“): oben „Zuletzt geöffnet“ als Reihe zum Wischen,
 // dann „Meine Lieder“, dann alle. Merken geht mit dem Stern gleich in der Liste.
 import { h, icon, seitenKopf } from '../ui.js';
+import { geheZu } from '../verlauf.js';
 import { abmelden, lieder, filtere, meldung, HERKUNFT } from '../konto.js';
 import { zuletztGeoeffnet, gemerkteLieder, istGemerkt, setzeGemerkt } from '../lieder/merken.js';
 
@@ -35,7 +36,7 @@ export function fehlerBehandeln(e, wiederholen, zeile, liste) {
   // Anmeldung abgelaufen: zurück zur Anmeldung der App
   if (e.art === 'anmelden') {
     abmelden();
-    location.hash = '#/weg';
+    geheZu('#/weg');
     return;
   }
   zeile.textContent = meldung(e);

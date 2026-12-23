@@ -744,3 +744,8 @@ Antwort auf Claudes Vorschlag, die neuen Themen neben dem heutigen Lernweg unter
 - **Auftrag (Daniel, 23.12.2026):** „Gib der App einen passenden Namen und ein passendes Symbol“.
 - **Name (Daniel, 23.12.2026):** „Nenne die App Sänger-App“. Sie hieß vorher „Choristen-App“.
 - **Claudes Wahl, Symbol:** Zwei rote Kirschen an einem grünen Blatt, zugleich zwei verbundene Noten: der Garten und das Singen in einem Bild. Hellgrüner Grund aus der Farbwelt der App. Es ersetzt die Notenlinien auf Dunkelblau.
+
+## Zurückgeste (23.12.2026)
+
+- **Auftrag (Daniel, 23.12.2026):** „Ändere so, dass man über die Zurückgeste nur zurück auf die Hauptansicht kommt, nicht auf alle letzten Seiten, die man geöffnet hat“.
+- **Claudes Wahl, was die Hauptansicht ist:** die erste Seite des Reiters. Aus einem Lied geht es zu den Chorliedern, aus einer Übung unter „Singen“ zu „Singen“, aus allem unter „Üben“ (Themen, Scheune, Station) zum Garten. Von „Lieder“, „Singen“ und „Ich“ führt die Geste zum Garten, vom Garten aus der App. Die Rückwege oben auf den Seiten bleiben, wie sie sind.
