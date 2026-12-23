@@ -5,6 +5,7 @@
 // Start: npm run klicktest:uebungen                    alle Stationen, einige Minuten
 //        npm run klicktest:uebungen -- schlag takt     nur diese Themen
 //        npm run klicktest:uebungen -- --kurz          je Station nur die erste Aufgabe
+//        npm run klicktest:uebungen -- --ohne-lieder   als wäre das Repertoire noch nicht geladen
 // Ergebnis: pruefung/ausgabe-uebungen/ (je Station ein Bild der Aufgabe und der Antwort, bericht.txt; nicht im Repository)
 import { rm, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -12,9 +13,11 @@ import { chromium } from 'playwright-core';
 import { THEMEN, alleStationen } from '../js/lernplan/plan.js';
 import { WURZEL, starteServer, findeBrowser, eingeblendet } from './browser.mjs';
 import { loese, merkeAufgabe } from './loesen.mjs';
+import { probeAntworten } from './probelieder.mjs';
 
 const AUSGABE = path.join(WURZEL, 'pruefung', 'ausgabe-uebungen');
 const KURZ = process.argv.includes('--kurz');
+const REPERTOIRE = process.argv.includes('--ohne-lieder') ? { klang: [], liste: { lieder: [] } } : probeAntworten();
 const nur = process.argv.slice(2).filter((x) => !x.startsWith('--'));
 const ZUGLEICH = 6; // so viele Seiten spielen nebeneinander
 const GROSS = { width: 390, height: 844 };
@@ -32,6 +35,8 @@ async function neueSeite(browser, basis, { stimme, groesse }) {
   const seite = await kontext.newPage();
   const leer = (r) => r.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: r.request().url().includes('auth') ? '{}' : '[]' });
   await seite.route('**/rest/v1/**', leer);
+  await seite.route(/lieder_klang\?select=kennung,takte/, (r) => r.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify(REPERTOIRE.klang) }));
+  await seite.route('**/functions/v1/saenger-lieder', (r) => r.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' }, body: JSON.stringify(REPERTOIRE.liste) }));
   await seite.route('**/auth/v1/**', leer);
   await seite.addInitScript((st) => {
     // Ein gespieltes Konto, damit der Test hinter die Anmeldung kommt

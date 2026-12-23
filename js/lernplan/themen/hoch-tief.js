@@ -121,11 +121,15 @@ function notenbildWahl(k, anzahl, mehr = {}) {
   };
 }
 
-// Bekannte Liedanfänge aus acht Vierteln. Lange und kurze Noten kommen erst in Thema 2
-const ACHT = ['bruder-jakob', 'freude-schoener', 'fuchs', 'vom-himmel-hoch'].map(lied);
-const achtToene = (k, l) => inLage(k, [l.takte.flat().slice(0, 8)])[0].map((n) => n.dia);
+// Liedanfänge, deren erste acht Töne (fast) alle gleich lang sind. Hier stehen sie als Viertel, denn lange und kurze
+// Noten kommen erst in Thema 2
+const achtToene = (k, l) => {
+  const noten = l.takte.flat().slice(0, 8);
+  return noten.some((n) => n.pause) ? null : inLage(k, [noten])?.[0].map((n) => n.dia);
+};
+const acht = (k) => ['D 23', 'R 26', 'ZD 2', 'freude-schoener', 'vom-himmel-hoch'].map((id) => lied(id)).filter((l) => l && achtToene(k, l));
 
-// Mitlesen, bis die Musik anhält. l: das Lied, wenn es ein bekanntes ist
+// Mitlesen, bis die Musik anhält. l: das Lied, wenn es eines ist
 function woSindWir(k, g, { mind = 3, l = null } = {}) {
   const takte = [g.map(v)];
   const n = zufall(mind, g.length - 2);
@@ -323,16 +327,17 @@ export default {
       was: 'Du liest eine Melodie mit, bis sie plötzlich anhält.',
       wissen: [
         (k) => {
-          const takte = [achtToene(k, lied('bruder-jakob')).map(v)];
+          const l = lied('D 23', 'freude-schoener', (x) => achtToene(k, x));
+          const takte = [achtToene(k, l).map(v)];
           return {
             text: 'Beim Mitlesen gehst du mit den Augen bei jedem Ton eine Note weiter. Hier leuchtet die Note, die gerade klingt.',
-            bild: notenbild(k, takte, { breite: 290, scale: 1.2, unter: 'Der Anfang von „Bruder Jakob“' }),
+            bild: notenbild(k, takte, { breite: 290, scale: 1.2, unter: `Der Anfang von ${alsTitel(l)}` }),
             hoeren: [{ text: 'Anhören und mitlesen', klang: zeilenKlang(takte, { tempo: 92 }) }],
           };
         },
       ],
       neu: (k, um) => {
-        const l = liedFuer(um, ACHT);
+        const l = liedFuer(um, acht(k));
         if (l) return woSindWir(k, achtToene(k, l), { l });
         const g = B.melodie(8, { tief: 0, hoch: 5, ende: [0, 2, 4], spruenge: 1.2, gleich: 0.15 });
         const t = B.grundton(k, { hoch: 5 });

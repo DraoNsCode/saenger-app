@@ -117,7 +117,8 @@ function pruefeKlang(klang, bild, wo, mitHoehe) {
     for (const sp of teil.spuren) {
       for (const n of sp.noten) {
         // Begleitung nie so tief, dass ein Handy sie nicht mehr wiedergibt; Noten im Bild dürfen tiefer liegen
-        assert.ok(n.m >= (n.dia == null ? 40 : 33) && n.m <= 86 && n.d > 0 && n.t >= 0, `${wo}: Ton ${JSON.stringify(n)}`);
+        // Ein Auftakt darf schon beim Einzählen klingen
+        assert.ok(n.m >= (n.dia == null ? 40 : 33) && n.m <= 86 && n.d > 0 && n.t >= -(teil.ein || 0) * (teil.schlag || 1), `${wo}: Ton ${JSON.stringify(n)}`);
       }
       if (teil.ohneBild || sp.v == null || !bild) continue;
       const st = stimmenIm(bild)[sp.v];

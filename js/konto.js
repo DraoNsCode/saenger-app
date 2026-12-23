@@ -97,11 +97,16 @@ export async function kontoAnlegen(email, passwort, code) {
   return anmelden(email, passwort);
 }
 
-// Gültiges Zugangstoken, wenn nötig erneuert
+// Gültiges Zugangstoken, wenn nötig erneuert. Fragen beim Start mehrere zugleich, wird nur einmal erneuert
+let erneuerung = null;
 export async function token() {
   const s = lese();
   if (!s) throw new KontoFehler('anmelden');
   if (Date.now() < s.bis - 60000) return s.token;
+  erneuerung ??= erneuere(s).finally(() => (erneuerung = null));
+  return erneuerung;
+}
+async function erneuere(s) {
   try {
     return merke(await auth('token?grant_type=refresh_token', { refresh_token: s.erneuern })).token;
   } catch (e) {
@@ -172,6 +177,13 @@ export async function klang(kennung) {
   const ergebnis = z ? { daten: z.daten, geprueft: z.geprueft } : null;
   klangSpeicher.set(kennung, ergebnis);
   return ergebnis;
+}
+
+// Mehrere Klangfassungen auf einmal, nur Takte und Stimmen: Map Kennung -> { takte, linien }
+export async function klangAusschnitte(kennungen) {
+  const liste = kennungen.map((x) => `"${x}"`).join(',');
+  const zeilen = await rest(`lieder_klang?select=kennung,takte:daten->takte,linien:daten->linien&kennung=in.(${encodeURIComponent(liste)})`);
+  return new Map(zeilen.filter((z) => z.takte && z.linien).map((z) => [z.kennung, z]));
 }
 
 // Herkunft wie in der Dirigenten-App: 'D' und 'R' sind die Lieder im Chorliederbuch, 'zettel' die Zettel-Lieder

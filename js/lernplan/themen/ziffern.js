@@ -1,7 +1,7 @@
 // Thema 7: Grundton und Ziffern. Vorzeichen kommen erst in Thema 9. Deshalb stehen hier nur Töne im Bild, die auf den
 // weißen Tasten genau so klingen, wie es die Ziffer verlangt.
 import { STIMMEN, midi, notenname, zufall, waehle, mische, B, notenbild, zeilenKlang, tonfolge, texte, ORDNUNG } from './gemeinsam.js';
-import { VIERER, lied, alsTitel, anfang, inLage, ohneAchtel, liedFuer } from '../lieder.js';
+import { vierer, lied, alsTitel, anfang, inLage, ohneAchtel, liedFuer } from '../lieder.js';
 
 // Stufe ab dem Grundton (0 = 1, 2 = 3, -3 = tiefe 5) als Ziffer und als Wort
 export const ziffer = (x) => (((x % 7) + 7) % 7) + 1;
@@ -100,10 +100,10 @@ export function ziffernHoeren(k, stufen, { leiter = B.DUR, optionen = null, spal
 
 // ---------- Stimmt die Melodie? ----------
 
-// weite: um wie viele Schritte der falsche Ton daneben liegt. um: Ein Teil der Zeilen ist der Anfang eines bekannten Lieds
+// weite: um wie viele Schritte der falsche Ton daneben liegt. um: Ein Teil der Zeilen ist der Anfang eines Lieds
 function stimmtMelodie(k, { weite = [2, 3], takte: zahl = 2, licht = true, melodie = {}, imSprung = false, um = null } = {}) {
-  const bekannt = VIERER.filter((x) => !x.auftakt && ohneAchtel(anfang(x, zahl)) && inLage(k, anfang(x, zahl)));
-  const l = um && liedFuer(um, bekannt);
+  const taugt = (x, takte) => !x.auftakt && ohneAchtel(takte) && !takte.flat().some((n) => n.pause) && inLage(k, takte);
+  const l = um && liedFuer(um, vierer().filter((x) => taugt(x, anfang(x, zahl))));
   const vorlage = l && inLage(k, anfang(l, zahl));
   const [a, b] = STIMMEN[k.stimme].bereich;
   for (;;) {
@@ -154,11 +154,12 @@ export default {
       wissen: [
         (k) => {
           const g = { S: 60, A: 60, T: 48, B: 48 }[k.stimme];
-          // „Morgen kommt der Weihnachtsmann“, einmal ohne den letzten Ton
-          const noten = lied('weihnachtsmann').takte.flat();
-          const folge = (l) => tonfolge(l.map((n) => g + midi(n.dia) - midi(28)), { dauern: l.map((n) => n.d), tempo: 116 });
+          // Ein Liedschluss auf der 1, einmal ohne den letzten Ton
+          const l = lied('D 23 Schluss', 'lobe-den-herren', (x) => x.takte.flat().every((n) => n.pause || n.dia != null));
+          const noten = l.takte.flat().filter((n) => !n.pause);
+          const folge = (x) => tonfolge(x.map((n) => g + midi(n.dia) - midi(28)), { dauern: x.map((n) => n.d), tempo: 112 });
           return {
-            text: ['Jedes Lied hat einen **Grundton**. Bei ihm klingt die Musik angekommen. Er heißt **1**.', 'Diese 1 ist ein Ton, nicht der Schlag 1 beim Zählen.'],
+            text: ['Jedes Lied hat einen **Grundton**. Bei ihm klingt die Musik angekommen. Er heißt **1**. Diese 1 ist ein Ton, nicht der Schlag 1 beim Zählen.', `Hör ein Stück aus ${alsTitel(l)}, zuerst ohne den letzten Ton.`],
             hoeren: [
               { text: 'Noch nicht angekommen', klang: folge(noten.slice(0, -1)) },
               { text: 'Angekommen', klang: folge(noten) },

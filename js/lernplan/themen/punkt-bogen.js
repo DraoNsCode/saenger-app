@@ -2,7 +2,7 @@
 import { STIMMEN, waehle, mische, zufall, B, notenbild, rhythmusbild, rhythmusKlang, rhythmusWahl, zeilenKlang, klopfAufgabe, schlaege, gross, zahlen } from './gemeinsam.js';
 import { takt, laenge, beginn, verdreht, rhythmusAus } from './achtel.js';
 import { melodieAuf } from './takt.js';
-import { MIT_BOEGEN, lied, anfang, inLage, liedFuer } from '../lieder.js';
+import { MIT_BOEGEN, lied, alsTitel, anfang, gezaehlt, inLage, liedFuer } from '../lieder.js';
 
 const { r } = B;
 
@@ -184,12 +184,11 @@ export default {
           bild: rhythmusbild([[{ d: 2, unten: '2' }, { d: 3, unten: '3' }], [{ d: 1, unten: '1' }, { d: 1.5, unten: '1½' }]], { breite: 280, scale: 1.4, strich: false, unter: 'Darunter die Zahl der Schläge' }),
         },
         (k) => {
-          const t = inLage(k, anfang(lied('alle-jahre-wieder'), 1));
-          ['1', 'und', '3', '4'].forEach((x, i) => (t.flat()[i].unten = x));
+          const { l, takte: t } = gezaehlt(k, [['D 93', 1, ['4', '1', 'und', '3']], ['alle-jahre-wieder', 1, ['1', 'und', '3', '4']]]);
           return {
-            text: 'Eine **Viertel mit Punkt** dauert anderthalb Schläge. Danach kommt meist eine Achtel, hier auf „2 und“: lang, kurz. So beginnt „Alle Jahre wieder“.',
+            text: `Eine **Viertel mit Punkt** dauert anderthalb Schläge. Danach kommt meist eine Achtel, hier auf dem „und“ nach der 2: lang, kurz. So beginnt ${alsTitel(l)}.`,
             bild: notenbild(k, t, { takt: '4/4', breite: 270, scale: 1.5 }),
-            hoeren: [{ text: 'Anhören', klang: zeilenKlang(t, { tempo: 80, ein: 4, takt: 4, klicks: 4 }) }],
+            hoeren: [{ text: 'Anhören', klang: zeilenKlang(t, { tempo: 80, ein: 4 - l.auftakt, takt: 4, klicks: 4 }) }],
           };
         },
       ],

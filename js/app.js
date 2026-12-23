@@ -14,6 +14,7 @@ import { zeigeEinstellungen, zeigeStart } from './views/einstellungen.js';
 import { zeigeAnmeldung } from './views/anmeldung.js';
 import { angemeldetAls } from './konto.js';
 import { starteAbgleich } from './abgleich.js';
+import { ladeRepertoire, vergissRepertoire } from './lernplan/repertoire.js';
 
 const inhalt = document.getElementById('inhalt');
 let aufraeumen = null;
@@ -103,9 +104,11 @@ function zeige() {
 
   // Ohne Anmeldung keine App (Daniel, 27.11.2026: „Die App an sich soll ja über Konten laufen“)
   if (!angemeldetAls()) {
+    vergissRepertoire();
     seite('Anmelden', '', true);
     setzeStreifen(true);
     zeigeAnmeldung(inhalt, async () => {
+      ladeRepertoire();
       await starteAbgleich();
       setzeLautstaerke(zustand().einstellungen.lautstaerke);
       geheZu(startAdresse());
@@ -220,6 +223,7 @@ function zeige() {
 }
 
 window.addEventListener('hashchange', zeige);
+if (angemeldetAls()) ladeRepertoire(); // Lieder aus dem Repertoire für die Übungen, vor der ersten Seite
 zeige();
 // Beim Start mit dem Konto abgleichen; hat ein anderes Gerät etwas geändert, die Seite neu zeigen (nicht mitten in einer Runde)
 if (angemeldetAls()) {
