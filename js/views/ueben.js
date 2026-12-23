@@ -138,19 +138,27 @@ function zeigeSingen(wurzel, teilId = '') {
       }),
       h(
         'div',
-        { class: 'einsingen-karte' },
-        h('h2', {}, einsingen.titel),
-        h('p', {}, einsingen.kurz),
+        { class: 'spalte' },
         h(
           'div',
-          { class: 'einsingen-knoepfe' },
-          h('a', { class: 'knopf', href: '#/ueben/ablauf/einsingen-kurz' }, h('span', {}, 'Kurz'), h('small', {}, laenge(true))),
-          h('a', { class: 'knopf', href: '#/ueben/ablauf/einsingen' }, h('span', {}, 'Ausführlich'), h('small', {}, laenge(false)))
-        )
+          { class: 'einsingen-karte' },
+          h('h2', {}, einsingen.titel),
+          h('p', {}, einsingen.kurz),
+          h(
+            'div',
+            { class: 'einsingen-knoepfe' },
+            h('a', { class: 'knopf', href: '#/ueben/ablauf/einsingen-kurz' }, h('span', {}, 'Kurz'), h('small', {}, laenge(true))),
+            h('a', { class: 'knopf', href: '#/ueben/ablauf/einsingen' }, h('span', {}, 'Ausführlich'), h('small', {}, laenge(false)))
+          )
+        ),
+        h('div', { class: 'nachher-zeile' }, liste(zeile({ href: '#/ueben/ablauf/nachher', titel: nachher.titel, klein: nachher.kurz })))
       ),
-      h('div', { class: 'nachher-zeile' }, liste(zeile({ href: '#/ueben/ablauf/nachher', titel: nachher.titel, klein: nachher.kurz }))),
-      h('nav', { class: 'umschalter sb-umschalter', 'aria-label': 'Besser singen' }, ...TEILE.map(([t, name]) => h('a', { href: adresse(t), class: 'umschalter-teil', 'aria-current': t === id ? 'page' : null }, name))),
-      inhalt()
+      h(
+        'div',
+        { class: 'spalte' },
+        h('nav', { class: 'umschalter sb-umschalter', 'aria-label': 'Besser singen' }, ...TEILE.map(([t, name]) => h('a', { href: adresse(t), class: 'umschalter-teil', 'aria-current': t === id ? 'page' : null }, name))),
+        inhalt()
+      )
     )
   );
 }
@@ -165,16 +173,24 @@ function zeigeRat(wurzel, r) {
       'section',
       { class: 'seite seite-rat' },
       ...seitenKopf({ titel: r.titel, zurueck }),
-      h('p', { class: 'sb-wozu-gross' }, r.woran),
-      r.achtung ? h('div', { class: 'sb-box achtung' }, h('strong', {}, 'Achtung: '), r.achtung) : null,
-      abschnitt('Das hilft gleich'),
-      h('ul', { class: 'sb-hilft' }, ...r.hilft.map((t) => h('li', {}, icon('haken', 20), h('span', {}, mitStimme(t))))),
-      r.lieder ? h('a', { class: 'knopf zweit', href: '#/ueben/lieder' }, icon('lieder', 20), 'Zu den Liedern') : null,
-      abschnitt('Dazu üben'),
-      r.hinweis ? h('p', { class: 'sb-hinweis' }, r.hinweis) : null,
-      liste(...r.ueben.map(uebungsZeile)),
-      abschnitt('Nachlesen'),
-      liste(...r.lesen.map((id) => lesenZeile(erklaerung(id))))
+      h(
+        'div',
+        { class: 'spalte' },
+        h('p', { class: 'sb-wozu-gross' }, r.woran),
+        r.achtung ? h('div', { class: 'sb-box achtung' }, h('strong', {}, 'Achtung: '), r.achtung) : null,
+        abschnitt('Das hilft gleich'),
+        h('ul', { class: 'sb-hilft' }, ...r.hilft.map((t) => h('li', {}, icon('haken', 20), h('span', {}, mitStimme(t))))),
+        r.lieder ? h('a', { class: 'knopf zweit', href: '#/ueben/lieder' }, icon('lieder', 20), 'Zu den Liedern') : null
+      ),
+      h(
+        'div',
+        { class: 'spalte' },
+        abschnitt('Dazu üben'),
+        r.hinweis ? h('p', { class: 'sb-hinweis' }, r.hinweis) : null,
+        liste(...r.ueben.map(uebungsZeile)),
+        abschnitt('Nachlesen'),
+        liste(...r.lesen.map((id) => lesenZeile(erklaerung(id))))
+      )
     )
   );
 }
@@ -343,23 +359,26 @@ function uebungsInhalt(u, { variante = null, beiWahl = null, ablauf = null } = {
       : null;
   const el = h(
     'div',
-    { class: 'sb-uebung' },
+    { class: 'sb-uebung' + (abc || leiste ? ' mit-spalten' : '') },
     h('p', { class: 'sb-wozu-gross' }, u.wozu),
     wahl,
     v ? h('div', { class: 'sb-variante-text' }, h('strong', {}, v.name + ': '), v.text) : null,
-    abc ? notenFeld : null,
-    leiste,
-    schritte && v?.eigen
-      ? h('details', { class: 'sb-klappe' }, h('summary', {}, 'Die Grundübung dazu'), schritte)
-      : schritte && [h('h2', { class: 'sb-abschnitt' }, v ? 'So geht die Grundübung' : 'So geht’s'), schritte],
-    u.achtung ? h('div', { class: 'sb-box achtung' }, h('strong', {}, 'Achtung: '), u.achtung) : null,
+    abc || leiste ? h('div', { class: 'spalte sb-spielen' }, abc ? notenFeld : null, leiste) : null,
     h(
-      'dl',
-      { class: 'sb-merke' },
-      h('div', { class: 'gelingt' }, h('dt', {}, 'Es gelingt, wenn'), h('dd', {}, v?.gelingt || u.gelingt)),
-      h('div', {}, h('dt', {}, 'Typischer Fehler'), h('dd', {}, u.fehler)),
-      h('div', {}, h('dt', {}, 'Was hilft'), h('dd', {}, u.hilft)),
-      u.tipp ? h('div', {}, h('dt', {}, 'Tipp'), h('dd', {}, u.tipp)) : null
+      'div',
+      { class: 'spalte sb-text' },
+      schritte && v?.eigen
+        ? h('details', { class: 'sb-klappe' }, h('summary', {}, 'Die Grundübung dazu'), schritte)
+        : schritte && [h('h2', { class: 'sb-abschnitt' }, v ? 'So geht die Grundübung' : 'So geht’s'), schritte],
+      u.achtung ? h('div', { class: 'sb-box achtung' }, h('strong', {}, 'Achtung: '), u.achtung) : null,
+      h(
+        'dl',
+        { class: 'sb-merke' },
+        h('div', { class: 'gelingt' }, h('dt', {}, 'Es gelingt, wenn'), h('dd', {}, v?.gelingt || u.gelingt)),
+        h('div', {}, h('dt', {}, 'Typischer Fehler'), h('dd', {}, u.fehler)),
+        h('div', {}, h('dt', {}, 'Was hilft'), h('dd', {}, u.hilft)),
+        u.tipp ? h('div', {}, h('dt', {}, 'Tipp'), h('dd', {}, u.tipp)) : null
+      )
     )
   );
   return {

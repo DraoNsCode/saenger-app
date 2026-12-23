@@ -39,21 +39,26 @@ const HILFE = {
   ],
 };
 
-// Antippen der Zeile oben: das Thema mit allen Stationen
-function themaBlatt(t) {
+const NOCH_NEBEL = 'Hier liegt noch Nebel. Er zieht ab, wenn du die Themen davor geschafft hast.';
+const NOCH_NEBEL_KAPELLE = 'Hier liegt noch Nebel. Er zieht ab, wenn du alle 14 Themen geschafft hast.';
+const zurListe = () => h('p', { class: 'garten-zur-liste' }, h('a', { class: 'text-knopf', href: '#/liste' }, 'Der ganze Weg als Liste'));
+
+// Ein Thema mit allen Stationen, im Blatt und am PC neben dem Garten. vorher: vor dem Öffnen einer Station aufrufen
+function themaTeile(t, vorher = null) {
   const naechste = naechsteStation();
   const pflege = pflegeIn(t);
-  let zu;
-  const inhalt = h(
-    'div',
-    { class: 'blatt-inhalt' },
+  return [
     h('p', { class: 'blatt-ueber' }, `Thema ${THEMEN.indexOf(t) + 1}`),
     h('h2', { class: 'blatt-titel' }, t.titel),
     h('p', {}, t.ziel),
-    h('ol', { class: 'weg-linie' }, ...wegStationen(t).map((s) => wegStation(s, naechste, pflege, () => zu()))),
-    h('p', { class: 'garten-zur-liste' }, h('a', { class: 'text-knopf', href: '#/liste' }, 'Der ganze Weg als Liste'))
-  );
-  zu = blatt(inhalt);
+    h('ol', { class: 'weg-linie' }, ...wegStationen(t).map((s) => wegStation(s, naechste, pflege, vorher))),
+  ];
+}
+
+// Antippen der Zeile oben: das Thema mit allen Stationen
+function themaBlatt(t) {
+  let zu;
+  zu = blatt(h('div', { class: 'blatt-inhalt' }, ...themaTeile(t, () => zu()), zurListe()));
 }
 
 // Antippen eines Schlosses im Nebel
@@ -68,9 +73,9 @@ function nebelBlatt(b) {
       h('p', { class: 'blatt-ueber' }, t ? `Thema ${THEMEN.indexOf(t) + 1}` : 'Am Ende des Weges'),
       h('h2', { class: 'blatt-titel' }, t ? t.titel : 'Die Kapelle'),
       t ? h('p', {}, t.ziel) : null,
-      h('p', { class: 'blatt-hinweis' }, t ? 'Hier liegt noch Nebel. Er zieht ab, wenn du die Themen davor geschafft hast.' : 'Hier liegt noch Nebel. Er zieht ab, wenn du alle 14 Themen geschafft hast.'),
+      h('p', { class: 'blatt-hinweis' }, t ? NOCH_NEBEL : NOCH_NEBEL_KAPELLE),
       h('div', { class: 'knopfreihe' }, h('a', { class: 'knopf haupt', href: `#/station/${n.id}`, onclick: () => zu() }, 'Zur nächsten offenen Station')),
-      h('p', { class: 'garten-zur-liste' }, h('a', { class: 'text-knopf', href: '#/liste' }, 'Der ganze Weg als Liste'))
+      zurListe()
     )
   );
 }
@@ -160,11 +165,24 @@ export function zeigeGarten(wurzel) {
 
   // ---------- Zeile oben: wo man gerade ist ----------
   const ort = h('div', { class: 'garten-ort' });
+  // Am PC steht das Thema mit seinen Stationen fest neben dem Garten (23.12.2026, Claudes Wahl), darunter die Knöpfe
+  const tafel = h('div', { class: 'garten-tafel' });
+  const zeigeTafel = (b, t) => {
+    if (t && bereichOffen(t.id)) return tafel.replaceChildren(...themaTeile(t));
+    const kapelleOffen = !t && bereichOffen(null);
+    tafel.replaceChildren(
+      h('p', { class: 'blatt-ueber' }, t ? `Thema ${THEMEN.indexOf(t) + 1}` : 'Am Ende des Weges'),
+      h('h2', { class: 'blatt-titel' }, t ? t.titel : 'Die Kapelle'),
+      t ? h('p', {}, t.ziel) : h('p', {}, `Insgesamt ${f.geschafft} von ${f.gesamt} Stationen geschafft`),
+      ...(kapelleOffen ? [] : [h('p', { class: 'blatt-hinweis' }, t ? NOCH_NEBEL : NOCH_NEBEL_KAPELLE)])
+    );
+  };
   let gezeigt = null;
   function zeigeOrt(b) {
     if (b === gezeigt) return;
     gezeigt = b;
     const t = b.thema && thema(b.thema);
+    zeigeTafel(b, t);
     if (!t) {
       ort.replaceChildren(h('div', { class: 'garten-ort-text' }, h('strong', {}, naechste ? 'Das Ziel: die Kapelle' : 'Am Ziel: die Kapelle'), h('span', {}, `Insgesamt ${f.geschafft} von ${f.gesamt} Stationen geschafft`)));
       return;
@@ -189,7 +207,7 @@ export function zeigeGarten(wurzel) {
   const leiste = h('div', { class: 'weiter-leiste garten-leiste', hidden: !heute }, zuMir, weiter, heute);
 
   const kopf = h('header', { class: 'garten-kopf' }, h('h1', { class: 'sr' }, 'Dein Garten'), uebenUmschalter('garten'), ort, h('button', { class: 'hilfe-knopf', type: 'button', 'aria-label': 'Kurz erklärt: Dein Garten', onclick: () => hilfeBlatt(HILFE) }, icon('hilfe', 22)));
-  wurzel.replaceChildren(h('section', { class: 'seite seite-garten' }, kopf, bild), leiste);
+  wurzel.replaceChildren(h('section', { class: 'seite seite-garten' }, h('div', { class: 'garten-spalte' }, kopf, bild), h('aside', { class: 'garten-seite', 'aria-label': 'Thema und Stationen' }, tafel, leiste, zurListe())));
 
   // ---------- Scrollen ----------
   const meinOrt = hier && hier.y + hier.stationen.find((s) => s.id === naechste.id).y;
