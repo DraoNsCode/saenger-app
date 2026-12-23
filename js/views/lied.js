@@ -48,6 +48,17 @@ function liedSeite(wurzel, lied, k) {
   const untenFrei = () => fest(wurzel.querySelector('.lied-leiste'), 'fixed');
   const obenFrei = () => fest(wurzel.querySelector('.lied-kopf'), 'sticky');
   const noten = lied.noten ? notenAnsicht(lied.noten, { titel: `Noten zu ${lied.titel}`, untenFrei, obenFrei }) : null;
+  // Die Links auf die PDFs gelten drei Stunden. Kommt man später zurück, einen neuen holen (sonst nimmt lieder() die Liste aus dem Speicher)
+  const frischerLink = () => {
+    if (document.hidden) return;
+    lieder()
+      .then((d) => {
+        const neu = d.lieder.find((l) => l.id === lied.id)?.noten;
+        if (neu) noten.adresse(neu);
+      })
+      .catch(() => {});
+  };
+  if (noten) document.addEventListener('visibilitychange', frischerLink);
   const ohneNoten = lied.noten ? null : h('p', { class: 'lied-ohne-noten' }, 'Zu diesem Lied gibt es keine Noten.');
   const hatKlang = !!k?.daten?.linien?.length;
   merkeGeoeffnet(lied.kennung);
@@ -74,6 +85,7 @@ function liedSeite(wurzel, lied, k) {
   if (spiel) beobachter.observe(spiel.leiste);
   return () => {
     beobachter.disconnect();
+    document.removeEventListener('visibilitychange', frischerLink);
     if (noten) noten.aufraeumen();
     if (spiel) spiel.aufraeumen();
   };

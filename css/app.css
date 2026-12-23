@@ -102,13 +102,9 @@ body {
   }
 }
 
-/* Doppeltippen vergrößert nichts (Daniel, 23.12.2026). Mit zwei Fingern geht es weiter, außer auf der Lied-Seite: dort
-   vergrößern zwei Finger nur die Noten (js/lieder/noten.js), Kopf und Abspielleiste bleiben stehen. */
+/* Doppeltippen vergrößert nichts (Daniel, 23.12.2026). Mit zwei Fingern geht es weiter. */
 * {
   touch-action: manipulation;
-}
-html:not(.browser-gross) .lied-seite.mit-noten {
-  touch-action: pan-x pan-y;
 }
 
 #inhalt {
@@ -1870,17 +1866,6 @@ body.ohne-reiter #inhalt {
   pointer-events: none; /* Berührungen gehören .lied-bild, das beim Neuzeichnen stehen bleibt */
   background: #fff;
 }
-/* Vergrößert (23.12.2026): der Rahmen bleibt stehen, darin schiebt man die Seite in jede Richtung */
-.lied-blaetter.gross .lied-blatt {
-  overflow: auto;
-}
-.lied-blaetter.gross .lied-bild {
-  cursor: grab;
-}
-.lied-blaetter.zieht,
-.lied-blaetter.zieht .lied-blatt {
-  overflow: hidden;
-}
 /* Mitlaufender Takt (Daniel, 08.12.2026: „Fläche“): eine Ebene über dem Bild der Seite, so groß wie das Bild */
 .lied-bild {
   position: relative;
@@ -2555,7 +2540,7 @@ a.themen-eintrag:hover {
 }
 
 /* ---------- Lied-Seite auf Handy und Tablet (10.12.2026): mehr Platz für die Noten ---------- */
-/* Blättern links, Vergrößern rechts, in einer Zeile */
+/* Blättern links, „PDF öffnen“ rechts, in einer Zeile */
 .lied-noten-kopf {
   gap: 8px;
   min-height: 46px;
@@ -2566,24 +2551,34 @@ a.themen-eintrag:hover {
   gap: 2px;
   justify-content: flex-start;
 }
-.lied-lupe {
+.lied-pdf {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   min-height: 42px;
   margin-left: auto;
   padding: 0 12px;
-  border: 0;
   border-radius: 21px;
-  background: none;
   color: var(--moos);
   font: 700 0.95rem/1 var(--schrift);
-  cursor: pointer;
+  text-decoration: none;
 }
-.lied-lupe[hidden] {
+.lied-pdf,
+.lied-seiten-text {
+  white-space: nowrap;
+}
+@media (max-width: 389px) {
+  .lied-pdf {
+    padding: 0 4px;
+  }
+  .lied-pdf svg {
+    display: none;
+  }
+}
+.lied-pdf[hidden] {
   display: none;
 }
-.lied-lupe:hover {
+.lied-pdf:hover {
   background: var(--hover);
 }
 .lied-seiten .knopf {

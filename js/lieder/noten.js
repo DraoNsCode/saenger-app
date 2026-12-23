@@ -4,9 +4,8 @@
 // oder tippt auf die Pfeile.
 // Claudes Wahl: Jede Seite wird als Bild gezeichnet und der weiße Rand abgeschnitten (auf dem Handy werden die Noten
 // so größer). Wo der Bildschirm hoch genug ist (Tablet, PC), passt die ganze Seite auf den Bildschirm.
-// Vergrößern (23.12.2026, Claudes Wahl nach Daniels Rückmeldung, löst „−“ und „+“ ab): mit zwei Fingern aufziehen wie ein
-// Foto oder mit dem einen Knopf „Vergrößern“/„Ganze Seite“, am PC auch Strg und Mausrad. Der Rahmen bleibt stehen, darin
-// schiebt man die Seite mit einem Finger (oder der Maus) in jede Richtung und blättert am Rand weiter.
+// Oben rechts öffnet „PDF öffnen“ die Noten in einem neuen Fenster (Daniel, 23.12.2026, statt eigenem Vergrößern; dort
+// vergrößert das Handy selbst).
 // Mitlaufender Takt (Daniel, 08.12.2026, ENTSCHEIDUNGEN.md): Der Takt, der gerade klingt, ist hellgrün hinterlegt.
 // Wechselt das Abspielen auf eine andere Seite, zeigt die Ansicht diese Seite; dazwischen blättert man frei.
 // Der klingende Takt bleibt im Bild, solange man die Noten nicht selbst weggeschoben hat (23.12.2026, Claudes Wahl).
@@ -27,14 +26,11 @@ function ladePdfjs() {
   return bibliothek;
 }
 
-const MAX_GROESSE = 4;
-const KNOPF_GROESSE = 1.8; // „Vergrößern“ auf dem Handy, solange man noch nicht selbst aufgezogen hat
 const MIN_EINGEPASST = 360; // so schmal darf eine Seite werden, damit sie ganz auf den Bildschirm passt
 const MAX_PIXEL = 12e6; // je Seite: größere Flächen zeichnen manche Handys nicht
 const PROBE = 360; // Breite der kleinen Probe-Zeichnung, an der der Rand erkannt wird
 const RAND_X = 1.5; // so viele PDF-Punkte ragt die Markierung seitlich über den Takt hinaus
 const RAND_Y = 6; // und oben und unten über die Notenlinien (Hälse, Hilfslinien)
-let wunsch = null; // zuletzt aufgezogene Größe: „Vergrößern“ nimmt sie wieder, auch beim nächsten Lied
 
 // Rahmen des Inhalts als Anteile der Seite (0 bis 1). Eine Zeile oder Spalte zählt, wenn mindestens zwei Punkte
 // dunkel sind, damit einzelne Flecken in gescannten Noten den Rand nicht vergrößern.
@@ -84,22 +80,20 @@ function hochkant(s) {
 }
 
 // Die Noten eines Liedes. untenFrei() und obenFrei(): wie viel am Bildschirm verdeckt ist (Abspielleiste, stehender Kopf).
-// Ergebnis: { el, takte(kf, beiAntippen), markiere(taktindex | null), stelle([taktindex]), aufraeumen }
+// Ergebnis: { el, takte(kf, beiAntippen), markiere(taktindex | null), stelle([taktindex]), adresse(url), aufraeumen }
 export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0, obenFrei = () => 0 } = {}) {
   const blaetter = h('div', { class: 'lied-blaetter', tabindex: '0', 'aria-label': 'Notenseiten. Zum Blättern seitlich wischen.' });
   const status = h('p', { class: 'lied-noten-status' }, 'Noten werden geladen …');
-  const lupe = h('button', { class: 'lied-lupe', type: 'button', hidden: true });
-  const zeigeLupe = (gross) => lupe.replaceChildren(icon(gross ? 'kleiner' : 'groesser', 20), gross ? 'Ganze Seite' : 'Vergrößern');
-  zeigeLupe(false);
+  const pdfLink = h('a', { class: 'lied-pdf', href: url, target: '_blank', rel: 'noopener', 'aria-label': 'Noten als PDF öffnen, in einem neuen Fenster' }, icon('oeffnen', 20), 'PDF öffnen');
   const zurueck = h('button', { class: 'knopf zweit klein', type: 'button', 'aria-label': 'Vorige Seite' }, '‹');
   const vor = h('button', { class: 'knopf zweit klein', type: 'button', 'aria-label': 'Nächste Seite' }, '›');
   const seitenText = h('span', { class: 'lied-seiten-text', 'aria-live': 'polite' });
   const blaettern = h('div', { class: 'lied-seiten', hidden: true }, zurueck, seitenText, vor);
-  // Blättern und Vergrößern in einer Zeile über den Noten (10.12.2026, Claudes Wahl), damit die Noten weiter oben beginnen
+  // Blättern und „PDF öffnen“ in einer Zeile über den Noten (10.12.2026, Claudes Wahl), damit die Noten weiter oben beginnen
   const el = h(
     'section',
     { class: 'lied-noten', 'aria-label': titel },
-    h('div', { class: 'lied-noten-kopf' }, h('h2', { class: 'sr' }, 'Noten'), blaettern, lupe),
+    h('div', { class: 'lied-noten-kopf' }, h('h2', { class: 'sr' }, 'Noten'), blaettern, pdfLink),
     blaetter,
     status
   );
@@ -109,18 +103,15 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0, obenFr
   let seiten = []; // { seite, rahmen, blatt, bild, canvas, aufgabe }
   let lauf = 0; // jede neue Zeichnung macht die alte ungültig
   let breite = 0; // Breite, für die zuletzt gezeichnet wurde
-  let basis = 0; // Breite einer Seite bei Größe 1
-  let groesse = 1; // 1 = ganze Seite; jedes Lied beginnt so
+  let basis = 0; // Breite einer Seite
   let hoehe = 0; // Fensterhöhe, für die basis berechnet wurde
   let aktuell = 0; // sichtbare Seite
   let weg = false;
   let spaeter = null;
   let ruhig = null;
   let ziel = null; // Seite, zu der gerade geblättert wird
-  let finger = 0; // Finger auf den Noten
-  let letzteGeste = -1000; // Ende des letzten Aufziehens oder Schiebens mit der Maus
 
-  // Breite bei Größe 1: die volle Breite, außer die ganze Seite passt auf den Bildschirm und bleibt dabei groß genug.
+  // Breite einer Seite: die volle Breite, außer die ganze Seite passt auf den Bildschirm und bleibt dabei groß genug.
   // Auf dem Handy hochkant immer die volle Breite (dort ist die Breite knapper als die Höhe).
   const basisBreite = () => {
     const b = blaetter.clientWidth;
@@ -139,7 +130,7 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0, obenFr
 
   const fehler = () => {
     if (weg) return;
-    lupe.hidden = true;
+    pdfLink.hidden = true; // der Link steht dann im Hinweis
     blaettern.hidden = true;
     blaetter.hidden = true;
     status.hidden = false;
@@ -177,8 +168,6 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0, obenFr
       clearTimeout(ruhig);
       ruhig = setTimeout(() => {
         ziel = null;
-        // Vergrößerte Seiten, die man verlassen hat, beginnen beim nächsten Mal wieder oben links
-        seiten.forEach((s, n) => n !== aktuell && s.blatt.scrollTo(0, 0));
         if (aktuell === ruhigeSeite) return;
         ruhigeSeite = aktuell;
         const dy = blaetter.getBoundingClientRect().top - obenFrei() - 8;
@@ -189,7 +178,7 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0, obenFr
   );
 
   // ---------- Mitlaufender Takt ----------
-  // Die Markierung liegt als Ebene über dem Bild der Seite, in Prozent, damit sie beim Vergrößern mitwächst.
+  // Die Markierung liegt als Ebene über dem Bild der Seite, in Prozent, damit sie bei anderer Breite mitwächst.
   let lage = null; // Klangfassung mit takte[].r
   let beiAntippen = null;
   let markiert = null; // Taktindex, der gerade klingt
@@ -243,7 +232,7 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0, obenFr
     return quer > Math.min(r.width, v.rechts - v.links) * 0.3 && hoch > Math.min(r.height, v.unten - v.oben) * 0.3;
   };
 
-  // Zum Takt, der gerade klingt: seine Seite zeigen und ihn ins Bild schieben, wenn er nicht ganz zu sehen ist.
+  // Zum Takt, der gerade klingt: seine Seite zeigen und ihn ins Bild rollen, wenn er nicht ganz zu sehen ist.
   // vorher: wo der Takt davor auf dem Bildschirm lag
   const zurStelle = (vorher = null) => {
     const i = seiteVon(markiert);
@@ -253,30 +242,19 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0, obenFr
       ruhigeSeite = i; // nicht zusätzlich an den Anfang der Seite springen
       geheZuSeite(i);
     }
-    const { blatt, canvas } = seiten[i];
     const r = m.getBoundingClientRect();
     const v = sicht();
-    // Seitlich: auch der Anfang des nächsten Takts soll zu sehen sein, damit man vorauslesen kann
-    const links = r.left - blatt.getBoundingClientRect().left;
-    const voraus = Math.min(r.width / 2, Math.max(0, canvas.getBoundingClientRect().right - r.right));
-    const dx = links < -1 || links + r.width + voraus > blatt.clientWidth + 1 ? links - 16 : 0;
-    let dy = 0;
-    if (r.top < v.oben - 1 || r.bottom > v.unten + 1) {
-      const frei = v.unten - v.oben;
-      const seiteOben = blaetter.getBoundingClientRect().top;
-      const oben = obenFrei() + 8;
-      // Höher als das Bild: auf derselben Höhe bleiben wie der Takt davor (man hat sich seine Stimme zurechtgeschoben).
-      // Passt der Takt zusammen mit dem Anfang der Seite auf den Bildschirm, den Anfang zeigen, sonst etwas Luft über dem
-      // Takt lassen (dort steht oft Liedtext).
-      if (r.height > frei && vorher) dy = r.top - vorher.top;
-      else if (groesse === 1 && r.bottom - seiteOben + oben + 8 <= v.unten) dy = seiteOben - oben;
-      else dy = r.top - v.oben - Math.max(0, Math.min(72, frei * 0.2, frei - r.height));
-    }
-    if (!dx && !dy) return;
-    // Zuerst innerhalb der vergrößerten Seite schieben, den Rest mit der ganzen Ansicht
-    const innen = Math.min(blatt.scrollHeight - blatt.clientHeight, Math.max(0, blatt.scrollTop + dy)) - blatt.scrollTop;
-    blatt.scrollTo({ left: blatt.scrollLeft + dx, top: blatt.scrollTop + innen, behavior: 'smooth' });
-    if (Math.abs(dy - innen) > 1) window.scrollBy({ top: dy - innen, behavior: 'smooth' });
+    if (r.top >= v.oben - 1 && r.bottom <= v.unten + 1) return;
+    const frei = v.unten - v.oben;
+    const seiteOben = blaetter.getBoundingClientRect().top;
+    const oben = obenFrei() + 8;
+    // Höher als das Bild (Handy quer): auf derselben Höhe bleiben wie der Takt davor (man hat sich seine Stimme
+    // zurechtgeschoben). Passt der Takt zusammen mit dem Anfang der Seite auf den Bildschirm, den Anfang zeigen, sonst
+    // etwas Luft über dem Takt lassen (dort steht oft Liedtext).
+    let dy = r.top - v.oben - Math.max(0, Math.min(72, frei * 0.2, frei - r.height));
+    if (r.height > frei && vorher) dy = r.top - vorher.top;
+    else if (r.bottom - seiteOben + oben + 8 <= v.unten) dy = seiteOben - oben;
+    if (dy) window.scrollBy({ top: dy, behavior: 'smooth' });
   };
 
   // Ein Takt klingt (null: keiner mehr). Kommt das Abspielen auf eine andere Seite, geht die Ansicht mit. Innerhalb der
@@ -295,12 +273,12 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0, obenFr
       if (!seiten[i]?.canvas) return;
       abspielSeite = i;
       zurStelle();
-    } else if (vorher && !finger && zuSehen(vorher)) zurStelle(vorher);
+    } else if (vorher && zuSehen(vorher)) zurStelle(vorher);
   };
 
   // Antippen: der Takt an dieser Stelle der Seite
   const antippen = (s, i, e) => {
-    if (!lage || !beiAntippen || !s.canvas || performance.now() - letzteGeste < 350) return;
+    if (!lage || !beiAntippen || !s.canvas) return;
     const b = s.canvas.getBoundingClientRect();
     const v = s.seite.getViewport({ scale: 1 });
     const x = (s.rahmen.x0 + ((e.clientX - b.left) / b.width) * (s.rahmen.x1 - s.rahmen.x0)) * v.width;
@@ -319,22 +297,7 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0, obenFr
     }
   };
 
-  const seitenBreite = () => Math.floor(basis * groesse);
-  // Vergrößert bekommt die Seite einen festen Rahmen (so hoch wie die ganze Seite oder der freie Bildschirm), in dem man
-  // sie in alle Richtungen schiebt
-  const richteRahmen = () => {
-    const gross = groesse > 1;
-    if (gross !== blaetter.classList.contains('gross')) {
-      blaetter.classList.toggle('gross', gross);
-      zeigeLupe(gross);
-    }
-    const oben = blaetter.getBoundingClientRect().top - el.getBoundingClientRect().top;
-    const frei = window.innerHeight - obenFrei() - untenFrei() - oben - 8;
-    const rahmen = Math.max(frei, ...seiten.map((s) => hochkant(s) * Math.floor(basis)));
-    for (const s of seiten) s.blatt.style.height = gross ? `${Math.round(Math.min(hochkant(s) * seitenBreite(), rahmen))}px` : '';
-  };
-
-  // Alle Seiten in der aktuellen Breite und Größe zeichnen. Ein neues Bild ersetzt das alte erst, wenn es fertig ist.
+  // Alle Seiten in der aktuellen Breite zeichnen. Ein neues Bild ersetzt das alte erst, wenn es fertig ist.
   async function zeichneAlle() {
     verwerfen();
     const nr = lauf;
@@ -345,8 +308,7 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0, obenFr
     }
     basis = basisBreite();
     hoehe = window.innerHeight;
-    richteRahmen();
-    const css = seitenBreite();
+    const css = Math.floor(basis);
     // die sichtbare Seite zuerst
     const reihe = seiten.map((s, i) => [s, i]).sort((a, b) => (a[1] === aktuell ? -1 : b[1] === aktuell ? 1 : a[1] - b[1]));
     for (const [s, i] of reihe) {
@@ -381,137 +343,6 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0, obenFr
     clearTimeout(spaeter);
     spaeter = setTimeout(() => zeichneAlle().catch(fehler), warten);
   };
-
-  // ---------- Vergrößern ----------
-  // Der Punkt der Seite, der gerade bei (x, y) auf dem Bildschirm liegt, als Anteile der Seite
-  const punktBei = (s, x, y) => {
-    const b = s.canvas.getBoundingClientRect();
-    return [(x - b.left) / b.width, (y - b.top) / b.height];
-  };
-  // Sofort strecken und den Punkt [ax, ay] der Seite nach (x, y) legen; scharf gezeichnet wird danach (neuZeichnen)
-  const strecke = (g, s, [ax, ay], x, y) => {
-    verwerfen();
-    groesse = Math.min(MAX_GROESSE, Math.max(1, g));
-    richteRahmen();
-    const css = seitenBreite();
-    for (const n of seiten) {
-      if (!n.canvas) continue;
-      n.canvas.style.width = `${css}px`;
-      n.canvas.style.height = `${Math.round(hochkant(n) * css)}px`;
-    }
-    const b = s.canvas.getBoundingClientRect();
-    s.blatt.scrollLeft += b.left + ax * b.width - x;
-    s.blatt.scrollTop += b.top + ay * b.height - y;
-  };
-  const fertigGestreckt = (warten) => {
-    if (groesse < 1.06) groesse = 1;
-    else wunsch = groesse;
-    neuZeichnen(warten);
-  };
-
-  // Der Knopf: zur zuletzt aufgezogenen Größe (sonst etwa doppelt, am PC die volle Breite) und wieder zurück
-  let fahrt = 0;
-  lupe.onclick = () => {
-    const s = seiten[aktuell];
-    if (!s?.canvas) return;
-    const von = groesse;
-    const breit = (blaetter.clientWidth - 16) / basis;
-    const nach = von > 1 ? 1 : (wunsch ?? (breit > 1.25 ? Math.min(breit, MAX_GROESSE) : KNOPF_GROESSE));
-    const v = sicht();
-    const x = basis < blaetter.clientWidth - 2 ? (v.links + v.rechts) / 2 : v.links;
-    const punkt = punktBei(s, x, v.oben);
-    const beginn = performance.now();
-    const nr = ++fahrt;
-    const bild = () => {
-      if (weg || nr !== fahrt) return;
-      const w = Math.min(1, (performance.now() - beginn) / 180);
-      strecke(von + (nach - von) * w * (2 - w), s, punkt, x, v.oben);
-      if (w < 1) return void requestAnimationFrame(bild);
-      neuZeichnen(60);
-      if (markiert != null && seiteVon(markiert) === aktuell) zurStelle();
-    };
-    bild();
-  };
-
-  // Zwei Finger. Das Vergrößern der ganzen App durch den Browser ist auf der Lied-Seite aus (touch-action in css/app.css).
-  // Ist die App noch von einer anderen Seite her vergrößert, darf der Browser sie hier wieder verkleinern.
-  const browserGross = () => (window.visualViewport?.scale ?? 1) > 1.02;
-  const pruefeBrowser = () => document.documentElement.classList.toggle('browser-gross', browserGross());
-  pruefeBrowser();
-  window.visualViewport?.addEventListener('resize', pruefeBrowser);
-  let zug = null; // { s, abstand, von, punkt }
-  const lies = ([a, b]) => ({ abstand: Math.max(20, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)), x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 });
-  blaetter.addEventListener(
-    'touchstart',
-    (e) => {
-      finger = e.touches.length;
-      const s = seiten[aktuell];
-      if (finger !== 2 || !s?.canvas || browserGross()) return;
-      if (e.cancelable) e.preventDefault();
-      fahrt++;
-      blaetter.scrollLeft = aktuell * blaetter.clientWidth; // falls gerade ein Blättern begann
-      blaetter.classList.add('zieht');
-      const { abstand, x, y } = lies(e.touches);
-      zug = { s, abstand, von: groesse, punkt: punktBei(s, x, y) };
-    },
-    { passive: false }
-  );
-  blaetter.addEventListener(
-    'touchmove',
-    (e) => {
-      if (!zug || e.touches.length < 2) return;
-      if (e.cancelable) e.preventDefault();
-      const { abstand, x, y } = lies(e.touches);
-      strecke((zug.von * abstand) / zug.abstand, zug.s, zug.punkt, x, y);
-    },
-    { passive: false }
-  );
-  const losgelassen = (e) => {
-    finger = e.touches.length;
-    if (!zug || finger > 1) return;
-    zug = null;
-    blaetter.classList.remove('zieht');
-    letzteGeste = performance.now();
-    fertigGestreckt(120);
-  };
-  blaetter.addEventListener('touchend', losgelassen);
-  blaetter.addEventListener('touchcancel', losgelassen);
-  blaetter.addEventListener('gesturestart', (e) => !browserGross() && e.preventDefault()); // Safari
-
-  // PC: Strg und Mausrad (so melden sich auch zwei Finger auf dem Touchpad), schieben mit gedrückter Maustaste
-  blaetter.addEventListener(
-    'wheel',
-    (e) => {
-      const s = seiten[aktuell];
-      if (!e.ctrlKey || !s?.canvas) return;
-      e.preventDefault();
-      fahrt++;
-      strecke(groesse * Math.exp(-Math.max(-50, Math.min(50, e.deltaY)) * 0.006), s, punktBei(s, e.clientX, e.clientY), e.clientX, e.clientY);
-      fertigGestreckt(250);
-    },
-    { passive: false }
-  );
-  blaetter.addEventListener('pointerdown', (e) => {
-    const blatt = seiten[aktuell]?.blatt;
-    if (e.pointerType !== 'mouse' || e.button !== 0 || groesse === 1 || !blatt || !e.target.closest('.lied-bild')) return;
-    const [x, y, links, oben] = [e.clientX, e.clientY, blatt.scrollLeft, blatt.scrollTop];
-    let schiebt = false;
-    const bewege = (b) => {
-      if (!schiebt && Math.hypot(b.clientX - x, b.clientY - y) < 6) return;
-      schiebt = true;
-      blatt.scrollLeft = links - (b.clientX - x);
-      blatt.scrollTop = oben - (b.clientY - y);
-    };
-    const ende = () => {
-      window.removeEventListener('pointermove', bewege);
-      window.removeEventListener('pointerup', ende);
-      window.removeEventListener('pointercancel', ende);
-      if (schiebt) letzteGeste = performance.now();
-    };
-    window.addEventListener('pointermove', bewege);
-    window.addEventListener('pointerup', ende);
-    window.addEventListener('pointercancel', ende);
-  });
 
   // Andere Breite oder Höhe (Handy gedreht, Fenster verändert): neu zeichnen, wenn sich die Größe der Seiten ändert.
   // Kleine Höhenänderungen (Adressleiste fährt beim Scrollen ein und aus) zählen nicht.
@@ -548,7 +379,6 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0, obenFr
     await zeichneAlle();
     if (weg) return;
     status.hidden = true;
-    lupe.hidden = false;
     if (markiert != null) markiere(markiert); // das Abspielen lief schon, bevor die Noten da waren
   })().catch(fehler);
 
@@ -564,6 +394,10 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0, obenFr
       zeigeStelle();
     },
     markiere,
+    // Neuer Link auf das PDF, wenn der alte abgelaufen ist
+    adresse: (neu) => {
+      pdfLink.href = neu;
+    },
     stelle: (takte) => {
       geuebt = takte;
       zeigeStelle();
@@ -573,7 +407,6 @@ export function notenAnsicht(url, { titel = 'Noten', untenFrei = () => 0, obenFr
       clearTimeout(spaeter);
       clearTimeout(ruhig);
       beobachter.disconnect();
-      window.visualViewport?.removeEventListener('resize', pruefeBrowser);
       window.removeEventListener('resize', pruefeGroesse);
       for (const s of seiten) if (s.aufgabe) s.aufgabe.cancel();
       if (ladeAufgabe) ladeAufgabe.destroy();
