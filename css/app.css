@@ -4160,11 +4160,12 @@ body.in-runde {
   from { transform: scale(1); opacity: 0.6; }
   70%, to { transform: scale(1.7); opacity: 0; }
 }
-/* geschafft: grüner Kreis */
+/* geschafft: grüner Kreis, leicht gewölbt, Licht von links oben wie im Bild, ohne Haken (Daniel, 23.12.2026) */
 .garten-station.geschafft .garten-zeichen {
-  background: #2f8a35;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
-  color: #fff;
+  background: radial-gradient(circle at 34% 28%, #8fd58a 0, #4cab4e 32%, #2f8a35 62%, #1f6b28 100%);
+  box-shadow:
+    0 0 0 1.5px rgba(255, 255, 255, 0.9),
+    0 3px 5px 1px rgba(0, 0, 0, 0.45);
 }
 /* im offenen Bereich, aber noch nicht dran: kleiner grauer Punkt */
 .garten-station.zu .garten-zeichen {

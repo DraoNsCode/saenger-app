@@ -149,7 +149,7 @@ export function zeigeGarten(wurzel) {
           h(
             'button',
             { class: `garten-station ${art}`, type: 'button', 'aria-label': `${s.titel}, ${sagt}${giessen ? ', zum Wiederholen' : ''}`, onclick: () => stationBlatt(s) },
-            h('span', { class: 'garten-zeichen' }, art === 'geschafft' ? icon('haken', 14) : null),
+            h('span', { class: 'garten-zeichen' }),
             giessen ? h('span', { class: 'garten-pflege' }, icon('giesskanne', 15)) : null
           )
         )
