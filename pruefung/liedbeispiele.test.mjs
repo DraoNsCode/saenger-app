@@ -59,10 +59,10 @@ test('Repertoire: Jeder Ausschnitt passt zu seinen Angaben, Takte voll', () => {
   }
 });
 
-test('Repertoire: Haltebogen, Pause am Taktanfang, geteilte Stimme, falsche Taktart', () => {
-  const e = { id: 'X', takt: '4/4', von: 0, takte: 2, auftakt: 1, dur: 5, tempo: 90, vorn: [2] };
+test('Repertoire: Haltebogen, geteilte Stimme, falsche Taktart', () => {
+  const e = { id: 'X', takt: '4/4', von: 0, takte: 2, auftakt: 1, dur: 5, tempo: 90 };
   const takte = [{ z: 4, t: 4, l: 1 }, { z: 4, t: 4, l: 4 }, { z: 4, t: 4, l: 4 }];
-  const S = [[0, 0, 1, 60, 0], [1, 0, 2, 65, 0], [1, 2, 2, 67, 1], [2, 1, 1, 67, 0], [2, 2, 1, 69, 0], [2, 2, 1, 65, 0], [2, 3, 1, 66, 0]];
+  const S = [[0, 0, 1, 60, 0], [1, 0, 2, 65, 0], [1, 2, 2, 67, 1], [2, 0, 1, 67, 0], [2, 1, 1, 69, 0], [2, 1, 1, 65, 0], [2, 2, 1, 66, 0]];
   const l = alsLied(e, { titel: 'Probe', stimmen: ausschnitt(e, { takte, linien: [{ rolle: 'S', noten: S }] }) });
   assert.deepEqual(l.stimmen.S, [[-1, 1, 60], [0, 2, 65], [2, 3, 67], [5, 1, 69], [6, 1, 66]]);
   // f-Dur steht als C-Dur da, ein Ton außerhalb der Tonleiter hat keinen Platz im Bild

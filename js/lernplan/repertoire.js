@@ -9,7 +9,6 @@
 //   auftakt  Länge in Vierteln
 //   dur      Grundton der Dur-Tonart mit denselben Vorzeichen (0 = c, 3 = es …). Damit steht das Bild ohne Vorzeichen da
 //   tempo    Viertel je Minute
-//   vorn     Takte (Index), in denen die Klangfassung die Pause vorn statt hinten hat: Der Takt beginnt mit dem ersten Ton
 import { klangAusschnitte, lieder as liederListe, angemeldetAls } from '../konto.js';
 import { taktLaenge } from './zeile.js';
 
@@ -28,8 +27,8 @@ export const REPERTOIRE = [
   { id: 'D 10', takt: '4/4', von: 0, takte: 4, auftakt: 1, dur: 3, tempo: 80 },
   { id: 'D 22', takt: '4/4', von: 0, takte: 4, auftakt: 0, dur: 8, tempo: 116 },
   { id: 'D 23', takt: '4/4', von: 0, takte: 4, auftakt: 0, dur: 0, tempo: 104 },
-  { id: 'D 33', takt: '4/4', von: 0, takte: 4, auftakt: 1, dur: 8, tempo: 100, vorn: [2] },
-  { id: 'D 37', takt: '4/4', von: 0, takte: 4, auftakt: 0, dur: 0, tempo: 104, vorn: [3] },
+  { id: 'D 33', takt: '4/4', von: 0, takte: 4, auftakt: 1, dur: 8, tempo: 100 },
+  { id: 'D 37', takt: '4/4', von: 0, takte: 4, auftakt: 0, dur: 0, tempo: 104 },
   { id: 'D 75', takt: '4/4', von: 0, takte: 4, auftakt: 0, dur: 5, tempo: 88 },
   { id: 'D 77', takt: '4/4', von: 0, takte: 4, auftakt: 1.5, dur: 0, tempo: 92 },
   { id: 'D 93', takt: '4/4', von: 0, takte: 4, auftakt: 1, dur: 0, tempo: 112 },
@@ -65,14 +64,13 @@ export function ausschnitt(e, daten) {
   if (takte.some((t, i) => `${t.z}/${t.t}` !== e.takt || (i < e.takte - 1 ? Math.abs(t.l - voll) > 0.01 : t.l < voll - e.auftakt - 0.01))) return null;
   const linie = (rolle) => daten.linien.find((l) => l.rolle === rolle)?.noten || [];
   const beginn = (ti) => (ti < erster ? -daten.takte[ti].l : (ti - erster) * voll);
-  const vorn = new Map((e.vorn || []).map((ti) => [ti, Math.min(...linie('S').filter((n) => n[0] === ti).map((n) => n[1]))]));
   const stimmen = {};
   for (const rolle of 'SATB') {
     const noten = [];
     let gebunden = false;
     for (const [ti, pos, d, m, bogen] of [...linie(rolle)].sort((a, b) => a[0] - b[0] || a[1] - b[1] || b[3] - a[3])) {
       if (ti < e.von || ti >= erster + e.takte) continue;
-      const t = rund(beginn(ti) + pos - (vorn.get(ti) || 0));
+      const t = rund(beginn(ti) + pos);
       if (t < -e.auftakt - 0.01 || t >= ende - 0.01) continue;
       const letzte = noten.at(-1);
       if (letzte && letzte[0] === t) continue; // geteilte Stimme: nur der obere Ton
