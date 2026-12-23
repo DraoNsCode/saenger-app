@@ -31,6 +31,8 @@ Mit dem Einbau des gemalten Gartens sind die Bilder der früheren Gärten samt i
 
 Geblieben sind die Werkzeuge und Prüfnotizen in `garten/neu/`, weil der Skill `garten-grafik` und GARTEN-NEUSTART.md darauf verweisen, und die Probebilder in `garten/entwurf/`. Die Werkzeuge in `garten/neu/` und `naht.py`, `flicken.py`, `vorne.py`, `zuschneiden.py` in `garten/werkstatt/` brauchen die Bilder von oben. Einen Ordner zurückholen: `git checkout 8b845f0 -- garten/buehne`.
 
+Die Rohbilder und Zwischenstände auf Daniels PC (`garten/neu/plan/roh/`, `garten1/`, `garten2/`, `probe1/` bis `probe3/`, `garten/neu/bilder/`; 1713 Dateien, 2,2 GB) sind am selben Tag gelöscht (Daniel: „Ok, lösche, was nicht mehr gebraucht wird“). Sie waren nie im Repository und lassen sich nicht zurückholen. GARTEN-NEUSTART.md nennt sie noch.
+
 ## Wiederherstellen
 
 Einzelne Dateien:
