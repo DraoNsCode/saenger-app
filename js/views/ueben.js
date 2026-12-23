@@ -1,260 +1,182 @@
 // Übe-Teil: nicht als Spiel gedacht, sondern als Hilfe beim eigenen Üben (ENTSCHEIDUNGEN.md, 15.11.2026).
 // Zwei Bereiche: „Besser singen“ (Stimmbildung) und „Chorlieder üben“. Inhalte: js/ueben/stimmbildung.js.
 // Seit 10.12.2026 (Claudes Wahl) ist jeder ein eigener Reiter („Singen“, „Lieder“), die Übersicht darüber gibt es nicht mehr. Der Reiter „Üben“ (seit 23.12.2026) meint Garten und Themen.
-// Aufbau der Seiten: Claudes Wahl (Daniel, 27.11.2026: „Setze jetzt alles so um, wie du es für am sinnvollsten hältst“).
-import { h, icon, seitenKopf, abschnitt } from '../ui.js';
+// Aufbau von „Singen“ seit 23.12.2026 (Claudes Wahl, ENTSCHEIDUNGEN.md „Singen-Bereich“): oben das Einsingen, darunter
+// drei Teile (Wo hakt es?, Übungen, Nachlesen). In einer Übung stehen die Noten oben, die Bedienung unten.
+import { h, icon, seitenKopf, abschnitt, text } from '../ui.js';
 import { zustand, aendere, merkeBereich } from '../speicher.js';
 import { zeichne, notenElemente, entmarkiere } from '../noten.js';
 import { sichtbarAb, stopAlles } from '../klang.js';
-import { THEMEN, UEBUNGEN, ERKLAERUNGEN, ABLAEUFE } from '../ueben/stimmbildung.js';
-import { starte, plane, notierterTon, abcFuerStimme, visuelleVerschiebung } from '../ueben/spieler.js';
+import { STIMMEN } from '../musik.js';
+import { lieder } from '../konto.js';
+import { zuletztGeoeffnet } from '../lieder/merken.js';
+import { wachHalten } from '../lieder/wach.js';
+import { GRUPPEN, BEGLEITUNG, UEBUNGEN, ERKLAERUNGEN, RAT, ABLAEUFE } from '../ueben/stimmbildung.js';
+import { starte, plane, dauer, notierterTon, abcFuerStimme, visuelleVerschiebung } from '../ueben/spieler.js';
 import { zeigeLieder } from './lieder.js';
 import { zeigeLied } from './lied.js';
 
-const TONARTEN = ['C', 'Des', 'D', 'Es', 'E', 'F', 'Fis', 'G', 'As', 'A', 'B', 'H'];
 const uebung = (id) => UEBUNGEN.find((u) => u.id === id);
+const erklaerung = (id) => ERKLAERUNGEN.find((e) => e.id === id);
+const rat = (id) => RAT.find((r) => r.id === id);
+
+// „sirene~2“ meint die Variante 2 der Übung (gezählt ab 0)
+function zerlege(ziel = '') {
+  const [id, n] = ziel.split('~');
+  const u = uebung(id);
+  const variante = n != null && u?.varianten?.[+n] ? +n : null;
+  return { u, variante, v: variante != null ? u.varianten[variante] : null };
+}
+// „einsingen-kurz“ ist die kurze Fassung von „einsingen“
+function zerlegeAblauf(ziel = '') {
+  const kurz = ziel.endsWith('-kurz');
+  const a = ABLAEUFE.find((x) => x.id === ziel.replace(/-kurz$/, ''));
+  return a && (!kurz || a.laengen) ? { a, kurz } : null;
+}
 
 export function zeigeUeben(wurzel, teil, id) {
-  if (teil === 'singen') return zeigeSingen(wurzel);
-  if (teil === 'uebung' && uebung(id)) return zeigeUebung(wurzel, uebung(id));
-  if (teil === 'erklaerung' && ERKLAERUNGEN.find((e) => e.id === id)) return zeigeErklaerung(wurzel, ERKLAERUNGEN.find((e) => e.id === id));
-  if (teil === 'ablauf' && ABLAEUFE.find((a) => a.id === id)) return zeigeAblauf(wurzel, ABLAEUFE.find((a) => a.id === id));
+  if (teil === 'uebung' && zerlege(id).u) return zeigeUebung(wurzel, zerlege(id));
+  if (teil === 'erklaerung' && erklaerung(id)) return zeigeErklaerung(wurzel, erklaerung(id));
+  if (teil === 'rat' && rat(id)) return zeigeRat(wurzel, rat(id));
+  if (teil === 'ablauf' && zerlegeAblauf(id)) return zeigeAblauf(wurzel, zerlegeAblauf(id));
   if (teil === 'lieder') return zeigeLieder(wurzel, id);
   if (teil === 'lied' && id) return zeigeLied(wurzel, id);
-  return zeigeSingen(wurzel);
+  return zeigeSingen(wurzel, id);
 }
 
 export function seitenTitel(teil, id) {
   if (teil === 'singen') return 'Besser singen';
-  if (teil === 'uebung') return uebung(id)?.titel;
-  if (teil === 'erklaerung') return ERKLAERUNGEN.find((e) => e.id === id)?.titel;
-  if (teil === 'ablauf') return ABLAEUFE.find((a) => a.id === id)?.titel;
+  if (teil === 'uebung') return zerlege(id).u?.titel;
+  if (teil === 'erklaerung') return erklaerung(id)?.titel;
+  if (teil === 'rat') return rat(id)?.titel;
+  if (teil === 'ablauf') return zerlegeAblauf(id)?.a.titel;
   if (teil === 'lieder') return 'Chorlieder üben';
   if (teil === 'lied') return 'Chorlied';
   return 'Üben';
 }
 
-function kopf(titel, unterzeile, zurueck) {
-  return [
-    zurueck ? h('a', { class: 'zurueck-link', href: zurueck[0] }, icon('zurueck', 20), zurueck[1]) : null,
-    h('header', { class: 'seiten-kopf' + (zurueck ? ' mit-zurueck' : '') }, h('div', {}, h('h1', {}, titel), unterzeile ? h('p', { class: 'unterzeile' }, unterzeile) : null)),
-  ];
-}
+// Der Rückweg führt dorthin, woher man kam: in den Teil der Übersicht oder zu „Wo hakt es?“
+const UEBERSICHT = ['#/ueben/singen', 'Besser singen'];
+let herkunft = UEBERSICHT;
+// Eine Erklärung führt zur Seite zurück, auf der ihr Link stand, auch zu einer Übung
+let davor = UEBERSICHT;
 
-function zeigeSingen(wurzel) {
+const mitStimme = (t) => t.replaceAll('{stimme}', STIMMEN[zustand().stimme].name);
+
+// Noten und Begleitung einer Übung oder ihrer Variante
+function klangVon(u, v) {
+  return { b: v?.begleitung || u.begleitung, abc: v?.abc || (v?.begleitung ? null : u.abc) };
+}
+// Dauer in Minuten: aus der Begleitung gerechnet, ohne Begleitung aus den Angaben, sonst eine Minute
+export function minuten(u, v, stimme) {
+  const { b, abc } = klangVon(u, v);
+  const s = dauer(b, abc, stimme);
+  return s != null ? s / 60 : v?.minuten || u.minuten || 1;
+}
+const minutenText = (m) => `${Math.max(1, Math.round(m))} Min.`;
+
+// ---------- Übersicht ----------
+
+const zeile = ({ href, titel, klein = null, rechts = null }) =>
+  h(
+    'li',
+    {},
+    h(
+      'a',
+      { class: 'sb-eintrag', href },
+      h('span', { class: 'sb-eintrag-text' }, h('span', { class: 'sb-titel' }, titel), klein ? h('span', { class: 'sb-wozu' }, klein) : null),
+      rechts ? h('span', { class: 'sb-zeit' }, rechts) : null,
+      icon('weiter', 18)
+    )
+  );
+const uebungsZeile = (ziel) => {
+  const { u, v } = zerlege(ziel);
+  return zeile({ href: `#/ueben/uebung/${ziel}`, titel: v ? `${u.titel}: ${v.name}` : u.titel, klein: u.kurz, rechts: minutenText(minuten(u, v, zustand().stimme)) });
+};
+const lesenZeile = (e, mitKurz = false) => zeile({ href: `#/ueben/erklaerung/${e.id}`, titel: e.titel, klein: mitKurz ? e.kurz : null });
+const liste = (...zeilen) => h('ul', { class: 'sb-liste' }, ...zeilen);
+
+const TEILE = [
+  ['', 'Wo hakt es?', () => liste(...RAT.map((r) => zeile({ href: `#/ueben/rat/${r.id}`, titel: r.titel })))],
+  [
+    'uebungen',
+    'Übungen',
+    () =>
+      h(
+        'div',
+        { class: 'sb-themen' },
+        ...GRUPPEN.map((g) => h('div', { class: 'sb-thema' }, abschnitt(g.titel), liste(...g.themen.flatMap((t) => UEBUNGEN.filter((u) => u.thema === t)).map((u) => uebungsZeile(u.id)))))
+      ),
+  ],
+  ['nachlesen', 'Nachlesen', () => liste(...ERKLAERUNGEN.map((e) => lesenZeile(e, true)))],
+];
+
+function zeigeSingen(wurzel, teilId = '') {
+  const [id, , inhalt] = TEILE.find((t) => t[0] === teilId) || TEILE[0];
+  const adresse = (t) => '#/ueben/singen' + (t ? '/' + t : '');
+  davor = herkunft = [adresse(id), 'Besser singen'];
+  const [einsingen, nachher] = ABLAEUFE;
+  const laenge = (kurz) => {
+    const alle = ablaufAuswahl(einsingen, nummerVon(einsingen), kurz);
+    return minutenText(alle.reduce((s, x) => s + schrittMinuten(x), 0));
+  };
   wurzel.replaceChildren(
     h(
       'section',
       { class: 'seite seite-singen' },
-      // Die Erklärung steht seit 10.12.2026 hinter dem „?“ statt als Absatz über der Seite
       ...seitenKopf({
         titel: 'Besser singen',
         hilfe: {
           titel: 'Besser singen',
           absaetze: [
-            'Übungen zum Mitmachen, mit Begleitung aus der App, und kurze Erklärungen. Sie ersetzen keinen Gesangslehrer, helfen aber beim Üben zu Hause.',
-            'Die beiden grünen Karten oben, **Einsingen zu Hause** und **Nach dem Singen**, führen dich Schritt für Schritt durch mehrere Übungen hintereinander.',
+            'Hier wärmst du deine Stimme auf und übst, was dir beim Singen schwerfällt. Die App spielt dazu, du singst mit. Sie hört dich nicht.',
+            '**Einsingen zu Hause** führt dich durch mehrere Übungen hintereinander, gut vor dem Üben oder vor der Probe. Die Übungen wechseln von Mal zu Mal.',
+            '**Wo hakt es?** Du wählst, was dir schwerfällt, und bekommst Tipps und passende Übungen.',
+            'Das ersetzt keinen Gesangslehrer, hilft aber beim Üben zu Hause.',
           ],
         },
       }),
       h(
         'div',
-        { class: 'ablauf-knoepfe' },
-        ...ABLAEUFE.map((a) =>
-          h('a', { class: 'ablauf-karte', href: `#/ueben/ablauf/${a.id}` }, h('strong', {}, a.titel), h('span', {}, a.kurz.split('.')[0] + '.'))
-        )
-      ),
-      // Gruppen in einem Behälter, damit sie auf breiten Bildschirmen zwei Spalten bilden (10.12.2026)
-      h(
-        'div',
-        { class: 'sb-themen' },
-        ...THEMEN.map((t) =>
-          h(
-            'div',
-            { class: 'sb-thema' },
-            abschnitt(t.titel, { class: 'abschnitt-titel' }),
-            h(
-              'ul',
-              { class: 'sb-liste' },
-              ...UEBUNGEN.filter((u) => u.thema === t.id).map((u) =>
-                h('li', {}, h('a', { class: 'sb-eintrag', href: `#/ueben/uebung/${u.id}` }, h('span', { class: 'sb-titel' }, u.titel), h('span', { class: 'sb-wozu' }, u.wozu)))
-              )
-            )
-          )
-        ),
+        { class: 'einsingen-karte' },
+        h('h2', {}, einsingen.titel),
+        h('p', {}, einsingen.kurz),
         h(
           'div',
-          { class: 'sb-thema' },
-          abschnitt('Erklärungen', { class: 'abschnitt-titel' }),
-          h(
-            'ul',
-            { class: 'sb-liste' },
-            ...ERKLAERUNGEN.map((e) =>
-              h('li', {}, h('a', { class: 'sb-eintrag', href: `#/ueben/erklaerung/${e.id}` }, h('span', { class: 'sb-titel' }, e.titel), h('span', { class: 'sb-wozu' }, e.kurz)))
-            )
-          )
+          { class: 'einsingen-knoepfe' },
+          h('a', { class: 'knopf', href: '#/ueben/ablauf/einsingen-kurz' }, h('span', {}, 'Kurz'), h('small', {}, laenge(true))),
+          h('a', { class: 'knopf', href: '#/ueben/ablauf/einsingen' }, h('span', {}, 'Ausführlich'), h('small', {}, laenge(false)))
         )
-      )
+      ),
+      h('div', { class: 'nachher-zeile' }, liste(zeile({ href: '#/ueben/ablauf/nachher', titel: nachher.titel, klein: nachher.kurz }))),
+      h('nav', { class: 'umschalter sb-umschalter', 'aria-label': 'Besser singen' }, ...TEILE.map(([t, name]) => h('a', { href: adresse(t), class: 'umschalter-teil', 'aria-current': t === id ? 'page' : null }, name))),
+      inhalt()
     )
   );
 }
 
-// Inhalt einer Übung mit Begleitung. variante: Index oder null. Gibt { el, aufraeumen } zurück.
-// beiDurchgang(anzahlGesungen, fertig) meldet, wie viele Durchgänge mitgesungen wurden (für die Abläufe).
-function uebungsInhalt(u, { variante = null, mitVarianten = true, beiDurchgang = () => {}, beiWahl = () => {} } = {}) {
-  const stimme = zustand().stimme;
-  const v = variante != null ? u.varianten[variante] : null;
-  const b = v?.begleitung || u.begleitung;
-  const abc = v?.abc || (v?.begleitung && !v.abc ? null : u.abc);
-  let spieler = null;
-  let tempoFaktor = 1;
-  let gesungen = 0;
-  const merker = [];
+// ---------- Wo hakt es? ----------
 
-  const notenFeld = h('div', { class: 'sb-noten' });
-  const status = h('p', { class: 'sb-status', 'aria-live': 'polite' });
-  const startKnopf = h('button', { class: 'knopf haupt', type: 'button' }, 'Start');
-  const umkehrKnopf = h('button', { class: 'knopf zweit', type: 'button', hidden: true }, 'Nicht höher');
-  const tempoAnzeige = h('span', { class: 'sb-tempo-wert' });
-  const langsamer = h('button', { class: 'knopf zweit klein', type: 'button', 'aria-label': 'Langsamer' }, '−');
-  const schneller = h('button', { class: 'knopf zweit klein', type: 'button', 'aria-label': 'Schneller' }, '+');
-
-  const zeigeNoten = (verschiebung = 0) => {
-    if (!abc) return [];
-    zeichne(notenFeld, abcFuerStimme(abc, stimme, b.art), { breite: 300, scale: 1.4, transponieren: visuelleVerschiebung(stimme, b.art, verschiebung) });
-    return notenElemente(notenFeld, 0);
-  };
-  // Von Anfang an in der Tonart zeigen, in der es beginnt, damit sich beim Start nichts unerwartet ändert (W12).
-  let elemente = zeigeNoten(abc && b.art !== 'klicks' ? (plane(b, stimme, notierterTon(abc))[0]?.verschiebung ?? 0) : 0);
-
-  const tempo = () => Math.round((b.tempo || 72) * tempoFaktor);
-  const zeigeTempo = () => (tempoAnzeige.textContent = `Tempo ${tempo()}`);
-  zeigeTempo();
-  langsamer.onclick = () => {
-    tempoFaktor = Math.max(0.6, +(tempoFaktor - 0.1).toFixed(2));
-    zeigeTempo();
-  };
-  schneller.onclick = () => {
-    tempoFaktor = Math.min(1.5, +(tempoFaktor + 0.1).toFixed(2));
-    zeigeTempo();
-  };
-
-  const aufhoeren = (text = '') => {
-    if (spieler) spieler.stopp();
-    spieler = null;
-    stopAlles();
-    merker.forEach(clearTimeout);
-    merker.length = 0;
-    entmarkiere(notenFeld, 'markiert');
-    startKnopf.textContent = 'Start';
-    startKnopf.classList.replace('zweit', 'haupt');
-    umkehrKnopf.hidden = true;
-    langsamer.disabled = schneller.disabled = false;
-    status.textContent = text;
-  };
-
-  startKnopf.onclick = () => {
-    if (spieler) return aufhoeren('Gestoppt.');
-    gesungen = 0;
-    startKnopf.textContent = 'Stopp';
-    startKnopf.classList.replace('haupt', 'zweit');
-    langsamer.disabled = schneller.disabled = true;
-    spieler = starte(b, {
-      abc,
-      stimme,
-      tempoFaktor,
-      melde: (e) => {
-        if (e.art === 'durchgang') {
-          if (b.art === 'klicks') status.textContent = 'Läuft. Mit „Stopp“ hörst du auf.';
-          else if (b.art === 'anfangston') status.textContent = e.gesamt > 1 ? `Anfangston ${e.nr + 1} von ${e.gesamt}` : 'Hör den Ton und beginne.';
-          else if (e.zuhoeren) status.textContent = 'Zuhören';
-          else if (b.art === 'ton') status.textContent = `Mitsingen · Ton ${TONARTEN[(((e.verschiebung + 5) % 12) + 12) % 12].toLowerCase()}`;
-          else status.textContent = `Mitsingen · Tonart ${TONARTEN[((e.verschiebung % 12) + 12) % 12]}`;
-          if (!e.zuhoeren) gesungen++;
-          if (abc && b.art !== 'klicks') elemente = zeigeNoten(e.verschiebung);
-          umkehrKnopf.hidden = !(spieler && spieler.kannUmkehren);
-          beiDurchgang(gesungen, false);
-        } else if (e.art === 'note') {
-          const el = elemente[e.index];
-          if (!el) return;
-          const ab = Math.max(0, sichtbarAb(e.zeit) - performance.now());
-          merker.push(
-            setTimeout(() => {
-              entmarkiere(notenFeld, 'markiert');
-              el.classList.add('markiert');
-            }, ab)
-          );
-        } else if (e.art === 'ende') {
-          aufhoeren('Fertig.');
-          beiDurchgang(gesungen, true);
-        }
-      },
-    });
-    umkehrKnopf.hidden = !spieler.kannUmkehren;
-  };
-  umkehrKnopf.onclick = () => {
-    if (spieler) spieler.nichtHoeher();
-    umkehrKnopf.hidden = true;
-  };
-
-  const teile = [];
-  teile.push(h('p', { class: 'sb-wozu-gross' }, u.wozu));
-  if (mitVarianten && u.varianten?.length) {
-    teile.push(
-      h(
-        'div',
-        { class: 'sb-varianten', role: 'tablist', 'aria-label': 'Varianten' },
-        h('button', { type: 'button', role: 'tab', class: 'chip' + (variante == null ? ' an' : ''), 'aria-selected': variante == null ? 'true' : 'false', onclick: () => beiWahl(null) }, 'Grundübung'),
-        ...u.varianten.map((x, i) =>
-          h('button', { type: 'button', role: 'tab', class: 'chip' + (variante === i ? ' an' : ''), 'aria-selected': variante === i ? 'true' : 'false', onclick: () => beiWahl(i) }, x.name)
-        )
-      )
-    );
-  }
-  if (v) teile.push(h('div', { class: 'sb-variante-text' }, h('strong', {}, v.name + ': '), v.text));
-  if (u.schritte?.length) teile.push(h('h2', { class: 'sb-abschnitt' }, 'So geht’s'), h('ol', { class: 'sb-schritte' }, ...u.schritte.map((s) => h('li', {}, s))));
-  if (abc) teile.push(notenFeld);
-  if (b.art !== 'keine') {
-    teile.push(
-      h(
-        'div',
-        { class: 'sb-steuerung' },
-        h('div', { class: 'sb-knoepfe' }, startKnopf, umkehrKnopf),
-        b.art === 'anfangston' ? null : h('div', { class: 'sb-tempo' }, langsamer, tempoAnzeige, schneller),
-        status
-      )
-    );
-  }
-  const box = (klasse, titel, inhalt) => h('div', { class: 'sb-box ' + klasse }, h('strong', {}, titel), ' ', inhalt);
-  if (u.gelingt) teile.push(box('gelingt', 'Gelingt, wenn', u.gelingt));
-  if (u.fehler) teile.push(h('div', { class: 'sb-box fehler' }, h('strong', {}, 'Typischer Fehler: '), u.fehler, h('br'), h('strong', {}, 'Was hilft: '), u.hilft));
-  if (u.achtung) teile.push(box('achtung', 'Achtung:', u.achtung));
-  if (u.tipp) teile.push(box('tipp', 'Tipp:', u.tipp));
-
-  return { el: h('div', { class: 'sb-uebung' }, ...teile), aufraeumen: () => aufhoeren() };
-}
-
-function zeigeUebung(wurzel, u) {
-  let aufraeumen = null;
-  const zeichneSeite = (variante) => {
-    if (aufraeumen) aufraeumen();
-    const inhalt = uebungsInhalt(u, { variante, beiWahl: (i) => zeichneSeite(i) });
-    aufraeumen = inhalt.aufraeumen;
-    const erkl = ERKLAERUNGEN.filter((e) => e.passtZu?.includes(u.id));
-    wurzel.replaceChildren(
-      h(
-        'section',
-        { class: 'seite' },
-        ...kopf(u.titel, null, ['#/ueben/singen', 'Besser singen']),
-        inhalt.el,
-        erkl.length
-          ? h('div', { class: 'sb-mehr' }, h('h2', { class: 'sb-abschnitt' }, 'Zum Lesen'), ...erkl.map((e) => h('a', { class: 'sb-link', href: `#/ueben/erklaerung/${e.id}` }, e.titel)))
-          : null
-      )
-    );
-  };
-  zeichneSeite(null);
-  return () => aufraeumen && aufraeumen();
+function zeigeRat(wurzel, r) {
+  const zurueck = herkunft[0].startsWith('#/ueben/singen') ? herkunft : UEBERSICHT;
+  davor = herkunft = [`#/ueben/rat/${r.id}`, r.titel];
+  wurzel.replaceChildren(
+    h(
+      'section',
+      { class: 'seite seite-rat' },
+      ...seitenKopf({ titel: r.titel, zurueck }),
+      h('p', { class: 'sb-wozu-gross' }, r.woran),
+      r.achtung ? h('div', { class: 'sb-box achtung' }, h('strong', {}, 'Achtung: '), r.achtung) : null,
+      abschnitt('Das hilft gleich'),
+      h('ul', { class: 'sb-hilft' }, ...r.hilft.map((t) => h('li', {}, icon('haken', 20), h('span', {}, mitStimme(t))))),
+      r.lieder ? h('a', { class: 'knopf zweit', href: '#/ueben/lieder' }, icon('lieder', 20), 'Zu den Liedern') : null,
+      abschnitt('Dazu üben'),
+      r.hinweis ? h('p', { class: 'sb-hinweis' }, r.hinweis) : null,
+      liste(...r.ueben.map(uebungsZeile)),
+      abschnitt('Nachlesen'),
+      liste(...r.lesen.map((id) => lesenZeile(erklaerung(id))))
+    )
+  );
 }
 
 function zeigeErklaerung(wurzel, e) {
@@ -262,78 +184,313 @@ function zeigeErklaerung(wurzel, e) {
     h(
       'section',
       { class: 'seite' },
-      ...kopf(e.titel, null, ['#/ueben/singen', 'Besser singen']),
+      ...seitenKopf({ titel: e.titel, zurueck: davor }),
       h('p', { class: 'sb-kurz' }, e.kurz),
-      ...e.absaetze.map((a) => h('p', { class: 'sb-absatz' }, a)),
-      e.passtZu?.length
-        ? h('div', { class: 'sb-mehr' }, h('h2', { class: 'sb-abschnitt' }, 'Dazu üben'), ...e.passtZu.map((id) => h('a', { class: 'sb-link', href: `#/ueben/uebung/${id}` }, uebung(id).titel)))
-        : null
+      ...e.absaetze.map((a) => h('p', { class: 'sb-absatz' }, mitStimme(a))),
+      ...(e.passtZu?.length ? [abschnitt('Dazu üben'), liste(...e.passtZu.map(uebungsZeile))] : [])
     )
   );
 }
 
-// Welche Übung ein Ablauf in diesem Durchgang wählt: reihum
-export function ablaufAuswahl(a, nummer) {
-  return a.schritte.map((s) => ({ name: s.name, ...s.wahl[nummer % s.wahl.length] }));
-}
+// ---------- Eine Übung ----------
 
-function zeigeAblauf(wurzel, a) {
-  const z = zustand();
-  const nummer = z.ueben?.ablauf?.[a.id] || 0;
-  aendere((s) => {
-    s.ueben = s.ueben || { ablauf: {} };
-    s.ueben.ablauf[a.id] = nummer + 1;
-    merkeBereich(s, 'singen');
+// Was man gerade tut, groß in der Leiste. „anfangston“ und „klicks“ haben eigene Worte.
+const PHASE = { hoeren: 'Hör den Ton …', zuhoeren: 'Hör zu', einatmen: 'Einatmen …', vorzaehlen: 'Vier Klicks warten', mitsingen: 'Sing mit', imkopf: 'Nur im Kopf', allein: 'Jetzt allein' };
+
+// Inhalt einer Übung mit Begleitung. variante: Index oder null. beiWahl(i): eine Variante wurde gewählt, null blendet die Wahl aus.
+// ablauf: { weiter, letzter } im Einsingen, dann steht „Weiter“ mit in der Leiste.
+// Gibt { el, aufraeumen } zurück.
+function uebungsInhalt(u, { variante = null, beiWahl = null, ablauf = null } = {}) {
+  const stimme = zustand().stimme;
+  const v = variante != null ? u.varianten[variante] : null;
+  const { b, abc } = klangVon(u, v);
+  const mitKlang = b.art !== 'keine';
+  let spieler = null;
+  let tempoFaktor = 1;
+  const merker = [];
+
+  const notenFeld = h('div', { class: 'sb-noten' });
+  const zeigeNoten = (verschiebung = 0) => {
+    if (!abc) return [];
+    zeichne(notenFeld, abcFuerStimme(abc, stimme, b.art), { breite: 300, scale: 1.4, transponieren: visuelleVerschiebung(stimme, b.art, verschiebung) });
+    const el = notenElemente(notenFeld, 0);
+    if (b.stumm) el.slice(b.stumm[0], b.stumm[1] + 1).forEach((x) => x.classList.add('stumm'));
+    return el;
+  };
+  // Von Anfang an in der Tonart zeigen, in der es beginnt, damit sich beim Start nichts unerwartet ändert (W12).
+  let elemente = zeigeNoten(abc && b.art !== 'klicks' ? (plane(b, stimme, notierterTon(abc))[0]?.verschiebung ?? 0) : 0);
+
+  // ---- Leiste: Stand, Tempo, Knöpfe ----
+  const status = h('p', { class: 'sb-status', 'aria-live': 'polite' });
+  const lauf = h('span', { class: 'sb-lauf', 'aria-hidden': 'true' });
+  const knopf = (art, wort, onclick, zeichen = null) => h('button', { class: `knopf ${art}`, type: 'button', onclick }, zeichen ? icon(zeichen, 20) : null, wort);
+  const startKnopf = knopf('haupt', 'Start', () => los(), 'abspielen');
+  const stoppKnopf = knopf('zweit', 'Stopp', () => aufhoeren('Gestoppt.'), 'stopp');
+  const nochmalKnopf = knopf('zweit', 'Noch mal', () => {
+    spieler?.nochmal();
+    nochmalKnopf.disabled = true; // bis zum nächsten Durchgang
   });
-  const schritte = ablaufAuswahl(a, nummer);
-  let aufraeumen = null;
+  const umkehrKnopf = knopf('zweit', 'Nicht höher', () => {
+    spieler?.nichtHoeher();
+    zeigeKnoepfe();
+  });
+  const weiterKnopf = ablauf ? knopf('haupt', ablauf.letzter ? 'Fertig' : 'Weiter', ablauf.weiter) : null;
+  const knoepfe = h('div', { class: 'sb-knoepfe' });
+  let gespielt = !mitKlang;
 
-  const zeigeSchritt = (i) => {
-    if (aufraeumen) aufraeumen();
-    if (i >= schritte.length) {
-      wurzel.replaceChildren(
-        h(
-          'section',
-          { class: 'seite' },
-          ...kopf(a.titel, 'Geschafft.', ['#/ueben/singen', 'Besser singen']),
-          a.schluss ? h('p', { class: 'sb-kurz' }, a.schluss) : null,
-          h('a', { class: 'knopf haupt', href: '#/ueben/singen' }, 'Zurück zu „Besser singen“')
+  const zeigeKnoepfe = () => {
+    const laeuft = !!spieler;
+    const hatHoehen = laeuft && b.art !== 'klicks' && b.art !== 'anfangston';
+    umkehrKnopf.hidden = !(laeuft && spieler.kannHoeher);
+    // Im Einsingen ist nach dem Singen „Weiter“ der wichtige Knopf, vorher „Start“
+    startKnopf.classList.toggle('haupt', !ablauf || !gespielt);
+    startKnopf.classList.toggle('zweit', !!ablauf && gespielt);
+    weiterKnopf?.classList.toggle('haupt', gespielt);
+    weiterKnopf?.classList.toggle('zweit', !gespielt);
+    const neu = laeuft ? [stoppKnopf, hatHoehen ? nochmalKnopf : null, hatHoehen ? umkehrKnopf : null] : [mitKlang ? startKnopf : null, weiterKnopf];
+    const soll = neu.filter(Boolean);
+    if (soll.length !== knoepfe.children.length || soll.some((k, i) => k !== knoepfe.children[i])) knoepfe.replaceChildren(...soll);
+  };
+
+  const tempoWert = h('span', { class: 'sb-tempo-wert' });
+  const stelleTempo = (schritt) => {
+    tempoFaktor = Math.min(1.5, Math.max(0.6, +(tempoFaktor + schritt).toFixed(2)));
+    tempoWert.textContent = `${Math.round(tempoFaktor * 100)} %`;
+    spieler?.setzeTempo(tempoFaktor); // gilt ab dem nächsten Durchgang
+  };
+  stelleTempo(0);
+  const tempo =
+    mitKlang && b.art !== 'anfangston'
+      ? h(
+          'div',
+          { class: 'sb-tempo', role: 'group', 'aria-label': 'Tempo' },
+          h('button', { class: 'knopf zweit klein', type: 'button', 'aria-label': 'Langsamer', onclick: () => stelleTempo(-0.1) }, '−'),
+          h('span', { class: 'sb-tempo-mitte' }, h('small', {}, 'Tempo'), tempoWert),
+          h('button', { class: 'knopf zweit klein', type: 'button', 'aria-label': 'Schneller', onclick: () => stelleTempo(0.1) }, '+')
         )
-      );
-      window.scrollTo({ top: 0 });
-      return;
-    }
-    const s = schritte[i];
-    const u = uebung(s.uebung);
-    const v = s.variante != null ? u.varianten[s.variante] : null;
-    const b = v?.begleitung || u.begleitung;
-    const ohneDurchgaenge = b.art === 'keine' || b.art === 'klicks' || b.art === 'anfangston';
-    const weiterKnopf = h('button', { class: 'knopf haupt breit', type: 'button' }, i === schritte.length - 1 ? 'Fertig' : 'Weiter');
-    const hinweis = h('p', { class: 'sb-status' }, ohneDurchgaenge ? '' : 'Am besten singst du zwei Durchgänge mit. Du kannst aber jederzeit weiter.');
-    const inhalt = uebungsInhalt(u, {
-      variante: s.variante ?? null,
-      mitVarianten: false,
-      beiDurchgang: (n, fertig) => {
-        if (ohneDurchgaenge) return;
-        if (n > 2 || (fertig && n >= 2)) hinweis.textContent = 'Zwei Durchgänge geschafft.';
-        else if (n > 0) hinweis.textContent = `Durchgang ${n} von 2`;
+      : null;
+
+  const bereit = BEGLEITUNG[b.art]?.bereit || '';
+  const setzeStatus = (t, gross = false) => {
+    status.textContent = t;
+    status.classList.toggle('gross', gross);
+  };
+  setzeStatus(bereit);
+
+  function aufhoeren(meldung = bereit) {
+    spieler?.stopp();
+    spieler = null;
+    stopAlles();
+    wachHalten(!!ablauf); // im Einsingen bleibt der Bildschirm auch zwischen den Übungen an
+    merker.forEach(clearTimeout);
+    merker.length = 0;
+    entmarkiere(notenFeld, 'markiert');
+    lauf.style.width = '0';
+    setzeStatus(meldung);
+    zeigeKnoepfe();
+  }
+
+  // Erst tun, wenn der Ton dazu wirklich zu hören ist
+  const beiTon = (zeit, tu) => merker.push(setTimeout(tu, Math.max(0, sichtbarAb(zeit) - performance.now())));
+
+  function los() {
+    gespielt = true;
+    wachHalten(true);
+    if (b.art === 'klicks') setzeStatus('Mach mit', true);
+    spieler = starte(b, {
+      abc,
+      stimme,
+      tempoFaktor,
+      melde: (e) => {
+        if (e.art === 'durchgang') {
+          if (b.art === 'klicks') return;
+          lauf.style.width = `${(100 * (e.nr + 1)) / e.gesamt}%`;
+          if (abc) elemente = zeigeNoten(e.verschiebung);
+          nochmalKnopf.disabled = false;
+          queueMicrotask(zeigeKnoepfe); // danach steht der Durchgang im Spieler
+        } else if (e.art === 'phase') {
+          beiTon(e.zeit, () => setzeStatus(b.art === 'anfangston' ? 'Jetzt du' : PHASE[e.name], true));
+        } else if (e.art === 'note') {
+          const el = elemente[e.index];
+          if (!el) return;
+          beiTon(e.zeit, () => {
+            entmarkiere(notenFeld, 'markiert');
+            el.classList.add('markiert');
+          });
+        } else if (e.art === 'ende') aufhoeren(b.art === 'anfangston' ? bereit : 'Fertig.');
       },
     });
+    zeigeKnoepfe();
+  }
+
+  // ---- Seite: Wozu, Varianten, Noten, Leiste, dann der Text ----
+  const schritte = u.schritte?.length ? h('ol', { class: 'sb-schritte' }, ...u.schritte.map((s) => h('li', {}, s))) : null;
+  const wahl =
+    beiWahl && u.varianten?.length
+      ? h(
+          'div',
+          { class: 'sb-varianten eine-zeile', role: 'group', 'aria-label': 'Varianten' },
+          ...[{ name: 'Grundübung' }, ...u.varianten].map((x, i) => {
+            const an = i - 1 === (variante ?? -1);
+            return h('button', { type: 'button', class: 'chip' + (an ? ' an' : ''), 'aria-pressed': an ? 'true' : 'false', onclick: () => beiWahl(i ? i - 1 : null) }, x.name);
+          })
+        )
+      : null;
+  zeigeKnoepfe();
+  const leiste =
+    mitKlang || ablauf
+      ? h('div', { class: 'sb-steuerung' }, h('div', { class: 'sb-bahn' }, lauf), mitKlang ? h('div', { class: 'sb-stand' }, status, tempo) : null, knoepfe)
+      : null;
+  const el = h(
+    'div',
+    { class: 'sb-uebung' },
+    h('p', { class: 'sb-wozu-gross' }, u.wozu),
+    wahl,
+    v ? h('div', { class: 'sb-variante-text' }, h('strong', {}, v.name + ': '), v.text) : null,
+    abc ? notenFeld : null,
+    leiste,
+    schritte && v?.eigen
+      ? h('details', { class: 'sb-klappe' }, h('summary', {}, 'Die Grundübung dazu'), schritte)
+      : schritte && [h('h2', { class: 'sb-abschnitt' }, v ? 'So geht die Grundübung' : 'So geht’s'), schritte],
+    u.achtung ? h('div', { class: 'sb-box achtung' }, h('strong', {}, 'Achtung: '), u.achtung) : null,
+    h(
+      'dl',
+      { class: 'sb-merke' },
+      h('div', { class: 'gelingt' }, h('dt', {}, 'Es gelingt, wenn'), h('dd', {}, v?.gelingt || u.gelingt)),
+      h('div', {}, h('dt', {}, 'Typischer Fehler'), h('dd', {}, u.fehler)),
+      h('div', {}, h('dt', {}, 'Was hilft'), h('dd', {}, u.hilft)),
+      u.tipp ? h('div', {}, h('dt', {}, 'Tipp'), h('dd', {}, u.tipp)) : null
+    )
+  );
+  return {
+    el,
+    aufraeumen: () => {
+      aufhoeren();
+      wachHalten(false);
+    },
+  };
+}
+
+// Hinter dem „?“: wie die Begleitung läuft
+const begleitungHilfe = (u, v) => {
+  const { b } = klangVon(u, v);
+  const absaetze = BEGLEITUNG[b.tonarten?.[1] < b.tonarten?.[0] ? 'abwaerts' : b.art]?.hilfe;
+  return absaetze ? { titel: 'So läuft die Begleitung', absaetze } : null;
+};
+
+function zeigeUebung(wurzel, { u, variante: beginn }) {
+  let aufraeumen = null;
+  const zurueck = herkunft;
+  const zeichneSeite = (variante) => {
+    davor = [`#/ueben/uebung/${u.id}${variante == null ? '' : '~' + variante}`, u.titel];
+    const rollt = wurzel.querySelector('.sb-varianten')?.scrollLeft || 0;
+    if (aufraeumen) aufraeumen();
+    const inhalt = uebungsInhalt(u, { variante, beiWahl: zeichneSeite });
     aufraeumen = inhalt.aufraeumen;
-    weiterKnopf.onclick = () => zeigeSchritt(i + 1);
+    const erkl = ERKLAERUNGEN.filter((e) => e.passtZu?.includes(u.id));
     wurzel.replaceChildren(
       h(
         'section',
-        { class: 'seite' },
-        h('a', { class: 'zurueck-link', href: '#/ueben/singen' }, icon('zurueck', 20), 'Abbrechen'),
-        h('p', { class: 'ablauf-schritt' }, `${a.titel} · Schritt ${i + 1} von ${schritte.length}: ${s.name}`),
-        h('header', { class: 'seiten-kopf mit-zurueck' }, h('div', {}, h('h1', {}, v ? `${u.titel}: ${v.name}` : u.titel))),
+        { class: 'seite seite-uebung' },
+        ...seitenKopf({ titel: u.titel, zurueck, hilfe: begleitungHilfe(u, u.varianten?.[variante]) }),
         inhalt.el,
-        h('div', { class: 'ablauf-weiter' }, hinweis, weiterKnopf)
+        ...(erkl.length ? [abschnitt('Nachlesen'), liste(...erkl.map((e) => lesenZeile(e)))] : [])
       )
     );
+    // Die Reihe der Varianten bleibt, wo sie war, und zeigt die gewählte ganz
+    const reihe = wurzel.querySelector('.sb-varianten');
+    const an = reihe?.querySelector('.an');
+    if (an) reihe.scrollLeft = Math.min(Math.max(rollt, an.offsetLeft + an.offsetWidth + 24 - reihe.clientWidth), Math.max(0, an.offsetLeft - 24));
+  };
+  zeichneSeite(beginn);
+  return () => aufraeumen && aufraeumen();
+}
+
+// ---------- Einsingen und Nach dem Singen ----------
+
+const nummerVon = (a) => zustand().ueben?.ablauf?.[a.id] || 0;
+// Welche Übung ein Ablauf in diesem Durchgang wählt: reihum. kurz: nur die Schritte der kurzen Fassung
+export function ablaufAuswahl(a, nummer, kurz = false) {
+  return a.schritte.filter((s) => !kurz || s.kurz).map((s) => ({ name: s.name, ...s.wahl[nummer % s.wahl.length] }));
+}
+function schrittMinuten(s) {
+  const u = uebung(s.uebung);
+  return minuten(u, u.varianten?.[s.variante], zustand().stimme);
+}
+
+function zeigeAblauf(wurzel, { a, kurz }) {
+  const schritte = ablaufAuswahl(a, nummerVon(a), kurz);
+  let aufraeumen = null;
+  let gezaehlt = false;
+
+  const zeigeSchritt = (i) => {
+    if (aufraeumen) aufraeumen();
+    aufraeumen = null;
+    // Erst wer die erste Übung gemacht hat, bekommt beim nächsten Mal andere. Nur hineinschauen zählt nicht.
+    if (i > 0 && !gezaehlt) {
+      gezaehlt = true;
+      aendere((s) => {
+        s.ueben = s.ueben || { ablauf: {} };
+        s.ueben.ablauf[a.id] = nummerVon(a) + 1;
+        merkeBereich(s, 'singen');
+      });
+    }
     window.scrollTo({ top: 0 });
+    if (i >= schritte.length) return zeigeSchluss(wurzel, a);
+    const s = schritte[i];
+    const u = uebung(s.uebung);
+    const v = s.variante != null ? u.varianten[s.variante] : null;
+    const inhalt = uebungsInhalt(u, { variante: s.variante ?? null, ablauf: { weiter: () => zeigeSchritt(i + 1), letzter: i === schritte.length - 1 } });
+    aufraeumen = inhalt.aufraeumen;
+    wachHalten(true);
+    wurzel.replaceChildren(
+      h(
+        'section',
+        { class: 'seite seite-uebung' },
+        h('a', { class: 'zurueck-link', href: herkunft[0] }, icon('zurueck', 20), 'Beenden'),
+        h(
+          'div',
+          { class: 'ablauf-schritte' },
+          ...schritte.map((x, n) =>
+            n < i
+              ? h('button', { type: 'button', class: 'fertig', 'aria-label': `Zurück zu Schritt ${n + 1}: ${x.name}`, onclick: () => zeigeSchritt(n) })
+              : h('span', { class: n === i ? 'jetzt' : null })
+          )
+        ),
+        h('p', { class: 'ablauf-schritt' }, `Schritt ${i + 1} von ${schritte.length} · ${s.name}`),
+        ...seitenKopf({ titel: v ? `${u.titel}: ${v.name}` : u.titel, hilfe: begleitungHilfe(u, v) }),
+        inhalt.el
+      )
+    );
   };
   zeigeSchritt(0);
   return () => aufraeumen && aufraeumen();
+}
+
+// Nach dem Einsingen geht es mit einem Lied weiter, dafür hat man sich eingesungen
+function zeigeSchluss(wurzel, a) {
+  const einsingen = a.id === 'einsingen';
+  const zuletzt = h('div', {});
+  wurzel.replaceChildren(
+    h(
+      'section',
+      { class: 'seite' },
+      ...seitenKopf({ titel: einsingen ? 'Eingesungen' : 'Geschafft', zurueck: herkunft }),
+      h('p', { class: 'sb-wozu-gross' }, a.schluss),
+      zuletzt,
+      h(
+        'div',
+        { class: 'knopfspalte ablauf-ende' },
+        einsingen ? h('a', { class: 'knopf haupt', href: '#/ueben/lieder' }, icon('lieder', 20), 'Zu den Liedern') : null,
+        h('a', { class: `knopf ${einsingen ? 'zweit' : 'haupt'}`, href: '#/ueben/singen' }, 'Zurück zu „Besser singen“')
+      )
+    )
+  );
+  if (!einsingen || !zuletztGeoeffnet().length) return;
+  lieder()
+    .then((d) => {
+      const drei = zuletztGeoeffnet().map((k) => d.lieder.find((l) => l.kennung === k)).filter(Boolean).slice(0, 3);
+      if (drei.length) zuletzt.replaceChildren(abschnitt('Zuletzt geöffnet'), liste(...drei.map((l) => zeile({ href: `#/ueben/lied/${l.id}`, titel: l.titel, klein: l.kennung }))));
+    })
+    .catch(() => {}); // ohne Netz bleibt der Weg zur Liste
 }

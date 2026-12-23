@@ -29,7 +29,7 @@ document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 // Listen merken sich, wie weit man gerollt war (23.12.2026, Claudes Wahl): Aus einem Lied zurück steht man wieder beim Lied,
 // nicht am Anfang von 160 Zeilen. Gilt, bis die App neu geladen wird. Der Garten springt selbst zur eigenen Station.
-const MERKT_STELLE = /^#\/(themen|thema\/.+|ueben\/lieder|ueben\/singen)$/;
+const MERKT_STELLE = /^#\/(themen|thema\/.+|ueben\/lieder|ueben\/singen(\/.+)?|ueben\/rat\/.+)$/;
 const stellen = new Map();
 let gezeigteAdresse = null;
 function rolle() {

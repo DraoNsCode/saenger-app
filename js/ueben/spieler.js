@@ -90,8 +90,9 @@ export function plane(b, stimme, notierterTon = 65) {
   } else {
     const lo = von + a.unten;
     const hi = bis + a.oben;
-    for (let k = lo; k <= hi; k++) liste.push(k);
-    for (let k = hi - 1; k >= lo; k--) liste.push(k);
+    const weite = b.schritt || 1; // lange Übungen rücken einen ganzen Ton weiter, sonst dauern sie acht Minuten
+    for (let k = lo; k <= hi; k += weite) liste.push(k);
+    for (let k = liste[liste.length - 1] - weite; k >= lo; k -= weite) liste.push(k);
   }
   const plan = liste.map((k) => ({ verschiebung: k, zuhoeren: false }));
   if (b.art === 'muster' && plan.length) plan.unshift({ verschiebung: plan[0].verschiebung, zuhoeren: true });
@@ -121,14 +122,36 @@ export function notierterTon(abc) {
   return n ? n.midi : 65;
 }
 
+// Schläge zum Einatmen zwischen „Sing mit“ und „Jetzt allein“
+const ATEM = 2;
+
+// Wie lange eine Begleitung ganz durch läuft, in Sekunden; null, wenn sie kein eigenes Ende hat oder nur ein Ton ist.
+// Rechnet wie schritt() unten: Vorlauf, Übung, ein Schlag Pause.
+export function dauer(b, abc, stimme, tempoFaktor = 1) {
+  if (b.art === 'keine' || b.art === 'klicks') return null;
+  const plan = plane(b, stimme, notierterTon(abc));
+  if (b.art === 'anfangston') return plan.length > 1 ? plan.length * (b.abstand || 3) : null;
+  const laenge = abc ? notenAus(abc).gesamt : b.schlaege || 8;
+  const schlaege = {
+    muster: (b.vorlauf || 2) + laenge + 1,
+    ton: 2 + 4 + laenge + 1,
+    halteton: (b.ersteEins ? 2 : 0) + 4 + 2 * laenge + ATEM + 1,
+    gegen: 2 + 4 + 2 * laenge + ATEM + 1,
+  }[b.art];
+  return (plan.length * schlaege * 60) / ((b.tempo || 72) * tempoFaktor);
+}
+
 // ---------- Abspielen ----------
 
-// Spielt eine Begleitung ab. Rückgabe: { stopp, nichtHoeher }.
-// melde({ art: 'durchgang', nr, gesamt, zuhoeren, verschiebung }) und melde({ art: 'note', index, zeit }) und melde({ art: 'ende' })
+// Spielt eine Begleitung ab. Rückgabe: { stopp, nichtHoeher, nochmal, setzeTempo, kannHoeher }.
+// melde({ art: 'durchgang', nr, gesamt, zuhoeren, verschiebung }), melde({ art: 'note', index, zeit }), melde({ art: 'ende' })
+// und melde({ art: 'phase', name, zeit }): was man ab dieser Zeit tut (hoeren, zuhoeren, einatmen, vorzaehlen, mitsingen, imkopf, allein)
 export function starte(b, { abc = null, stimme = 'S', tempoFaktor = 1, melde = () => {} } = {}) {
   const c = audio();
-  const tempo = (b.tempo || 72) * tempoFaktor;
-  const sps = 60 / tempo;
+  const spsBei = (faktor) => 60 / ((b.tempo || 72) * faktor);
+  let faktor = tempoFaktor;
+  let sps = spsBei(faktor);
+  const phase = (name, zeit) => melde({ art: 'phase', name, zeit });
   const okt = anpassung(stimme).oktave;
   const noten = abc && b.art !== 'klicks' ? notenAus(abc) : null;
   let plan = b.art === 'klicks' ? null : plane(b, stimme, notierterTon(abc));
@@ -152,13 +175,13 @@ export function starte(b, { abc = null, stimme = 'S', tempoFaktor = 1, melde = (
     return start + anzahl * sps;
   }
 
-  function linie(liste, start, verschiebung, { art = 'klavier', meldeNoten = true } = {}) {
+  function linie(liste, start, verschiebung, { art = 'klavier', meldeNoten = true, staerke, stumm = null } = {}) {
     let t = start;
     liste.forEach((n, i) => {
       const dauer = n.schlaege * sps;
-      if (n.midi != null) {
+      if (n.midi != null && !(stumm && i >= stumm[0] && i <= stumm[1])) {
         const m = n.midi + verschiebung;
-        ton(m, t, n.kurz ? Math.min(dauer, 0.18) : dauer * 0.96, { art });
+        ton(m, t, n.kurz ? Math.min(dauer, 0.18) : dauer * 0.96, { art, staerke });
       }
       if (meldeNoten) melde({ art: 'note', index: i, zeit: t });
       t += dauer;
@@ -168,6 +191,7 @@ export function starte(b, { abc = null, stimme = 'S', tempoFaktor = 1, melde = (
 
   function schritt() {
     if (aus) return;
+    sps = spsBei(faktor); // ein neues Tempo gilt ab dem nächsten Durchgang
     if (b.art === 'klicks') {
       // vier Takte auf einmal, dann weiter
       const takt = b.takt || 4;
@@ -188,19 +212,34 @@ export function starte(b, { abc = null, stimme = 'S', tempoFaktor = 1, melde = (
 
     if (b.art === 'anfangston') {
       const m = (b.ton || 60) + d.verschiebung + okt + anpassung(stimme).unten;
+      phase('mitsingen', t);
       ton(m, t, 2.5, { art: 'klavier' });
       naechsterStart = t + (b.abstand || 3);
     } else if (b.art === 'muster') {
       const wurzel = 60 + d.verschiebung + okt;
-      akkord([wurzel, wurzel + 4, wurzel + 7], t, sps * 1.5);
-      t += sps * 2;
-      naechsterStart = linie(noten.stimmen[0], t, d.verschiebung + okt) + sps;
+      akkord([wurzel, wurzel + 4, wurzel + 7], t, sps * ((b.vorlauf || 2) - 0.5));
+      phase(d.zuhoeren ? 'zuhoeren' : 'einatmen', t);
+      t += sps * (b.vorlauf || 2);
+      phase(d.zuhoeren ? 'zuhoeren' : 'mitsingen', t);
+      // Stumme Töne (im Kopf weitersingen) klingen nur beim Zuhören; die Klicks zeigen, wann es weitergeht
+      if (b.stumm) {
+        klickreihe(t, noten.gesamt, noten.takt, true);
+        if (!d.zuhoeren) {
+          const bis = (n) => t + noten.stimmen[0].slice(0, n).reduce((s, x) => s + x.schlaege, 0) * sps;
+          phase('imkopf', bis(b.stumm[0]));
+          phase('mitsingen', bis(b.stumm[1] + 1));
+        }
+      }
+      naechsterStart = linie(noten.stimmen[0], t, d.verschiebung + okt, { stumm: d.zuhoeren ? null : b.stumm }) + sps;
     } else if (b.art === 'ton') {
       const grund = notierterTon(abc);
       const m = grund + d.verschiebung + okt;
       ton(m, t, sps * 1.2, { art: 'klavier' });
+      phase('hoeren', t);
       t += sps * 2;
+      phase('vorzaehlen', t);
       t = klickreihe(t, 4, 4);
+      phase('mitsingen', t);
       const laenge = noten ? noten.gesamt : b.schlaege || 8;
       const klingt = noten ? laenge - schlussPause(noten.stimmen[0]) : laenge;
       ton(m, t, klingt * sps, { art: 'orgel', staerke: 0.22 });
@@ -217,15 +256,42 @@ export function starte(b, { abc = null, stimme = 'S', tempoFaktor = 1, melde = (
       }
       // Der lange Ton liegt für Frauen eine Oktave unter ihrer 1, für Männer auf ihrer 1 (Handylautsprecher)
       const dron = unten[0].midi + v;
-      const gesamtDauer = (4 + laenge * 2) * sps;
+      const gesamtDauer = (4 + laenge * 2 + ATEM) * sps;
       ton(dron, t, gesamtDauer, { art: 'orgel', staerke: 0.3 });
+      phase('vorzaehlen', t);
       t = klickreihe(t, 4, 4);
+      phase('mitsingen', t);
       linie(oben, t, v + okt);
       klickreihe(t, laenge, noten.takt, true);
       t += laenge * sps;
+      phase('einatmen', t);
+      t = klickreihe(t, ATEM, noten.takt, true);
+      phase('allein', t);
       linie(oben.map((n) => ({ ...n, midi: null })), t, 0);
       klickreihe(t, laenge, noten.takt, true);
       naechsterStart = t + laenge * sps + sps;
+    } else if (b.art === 'gegen') {
+      // Die eigene Stimme als leiser Orgelton, die andere als Klavier, damit man beide auseinanderhält
+      const [eigene, andere] = noten.stimmen;
+      const laenge = noten.gesamt;
+      const v = d.verschiebung + okt;
+      phase('hoeren', t);
+      ton(eigene.find((n) => n.midi != null).midi + v, t, sps * 1.8, { art: 'orgel', staerke: 0.3 });
+      t += sps * 2;
+      phase('vorzaehlen', t);
+      t = klickreihe(t, 4, 4);
+      for (const allein of [false, true]) {
+        if (allein) {
+          phase('einatmen', t);
+          t = klickreihe(t, ATEM, noten.takt, true);
+        }
+        phase(allein ? 'allein' : 'mitsingen', t);
+        linie(allein ? eigene.map((n) => ({ ...n, midi: null })) : eigene, t, v, { art: 'orgel', staerke: 0.3 });
+        linie(andere, t, v, { meldeNoten: false });
+        klickreihe(t, laenge, noten.takt, true);
+        t += laenge * sps;
+      }
+      naechsterStart = t + sps;
     }
     nr++;
     weiter(naechsterStart);
@@ -244,11 +310,19 @@ export function starte(b, { abc = null, stimme = 'S', tempoFaktor = 1, melde = (
       const jetzt = plan[nr - 1].verschiebung;
       const start = plan.find((p) => !p.zuhoeren)?.verschiebung ?? jetzt;
       const rest = [];
-      for (let k = jetzt - 1; k >= start; k--) rest.push({ verschiebung: k, zuhoeren: false });
+      for (let k = jetzt - (b.schritt || 1); k >= start; k -= b.schritt || 1) rest.push({ verschiebung: k, zuhoeren: false });
       plan = plan.slice(0, nr).concat(rest);
     },
-    get kannUmkehren() {
-      return !!plan && plan.length > 1 && b.art !== 'anfangston';
+    // Dieselbe Höhe kommt gleich noch einmal
+    nochmal() {
+      if (plan && nr > 0) plan.splice(nr, 0, { ...plan[nr - 1], zuhoeren: false });
+    },
+    setzeTempo(neu) {
+      faktor = neu;
+    },
+    // Geht es noch weiter hinauf? Nur dann hilft „Nicht höher“.
+    get kannHoeher() {
+      return !!plan && nr > 0 && b.art !== 'anfangston' && plan.slice(nr).some((p) => p.verschiebung > plan[nr - 1].verschiebung);
     },
   };
 }
@@ -261,7 +335,11 @@ function schlussPause(liste) {
 
 // Für das Notenbild: ABC so umschreiben, dass es zur Stimme passt (Bassschlüssel für Männer)
 export function abcFuerStimme(abc, stimme, art) {
-  if (!abc || !MAENNER.has(stimme) || art === 'halteton' || /clef=perc/.test(abc)) return abc;
+  if (!abc) return abc;
+  // Ohne Tempoangabe: Das Tempo lässt sich ändern und steht in der Leiste
+  abc = abc.replace(/^Q:.*\n/m, '');
+  if (!MAENNER.has(stimme) || art === 'halteton' || /clef=perc/.test(abc)) return abc;
+  if (art === 'gegen') return abc.replace(/clef=treble/g, 'clef=bass');
   return abc.replace(/^K:([^\n]*)$/m, (z, rest) => (/clef=/.test(rest) ? z : `K:${rest} clef=bass`));
 }
 

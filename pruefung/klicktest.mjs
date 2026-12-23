@@ -5,6 +5,8 @@
 // Start: npm install (einmal), dann npm run klicktest (voll, Handy und PC)
 // oder npm run klicktest:schnell (nur Handy, von den Runden nur die erste Aufgabe, unter einer Minute)
 // Ergebnis: pruefung/ausgabe/ (Screenshots und bericht.txt, nicht im Repository)
+// Ein Teil allein: --teil=singen, --teil=uebungen (jede Übung unter „Singen“), --teil=lieder oder --teil=weg (alles Übrige), Ergebnis in pruefung/ausgabe-teil-<teil>/.
+// Die vier Teile hängen nicht voneinander ab und dürfen gleichzeitig laufen; zusammen prüfen sie alles.
 // Braucht Chrome, Chromium oder Edge. Anderer Pfad: Umgebungsvariable CHROME_PATH setzen.
 //
 // Was der Test nicht prüft: Klang, musikalischen Inhalt und wie sich das Üben anfühlt.
@@ -13,12 +15,18 @@ import { rm, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
 import { THEMEN, wegStationen, pflichtStationen, freieZu } from '../js/lernplan/plan.js';
-import { UEBUNGEN as SB_UEBUNGEN, ERKLAERUNGEN as SB_ERKLAERUNGEN } from '../js/ueben/stimmbildung.js';
+import { UEBUNGEN as SB_UEBUNGEN, ERKLAERUNGEN as SB_ERKLAERUNGEN, RAT as SB_RAT } from '../js/ueben/stimmbildung.js';
 import { testnotenPdf } from './testnoten.mjs';
 import { WURZEL, starteServer, findeBrowser, eingeblendet } from './browser.mjs';
 import { loese, merkeAufgabe } from './loesen.mjs';
 
-const AUSGABE = path.join(WURZEL, 'pruefung', 'ausgabe');
+const TEIL = process.argv.find((x) => x.startsWith('--teil='))?.slice(7) || null;
+if (TEIL && !['singen', 'uebungen', 'lieder', 'weg'].includes(TEIL)) {
+  console.error(`Teil „${TEIL}“ gibt es nicht: singen, uebungen, lieder, weg`);
+  process.exit(2);
+}
+const dran = (teil) => !TEIL || TEIL === teil;
+const AUSGABE = path.join(WURZEL, 'pruefung', TEIL ? `ausgabe-teil-${TEIL}` : 'ausgabe');
 
 const SCHNELL = process.argv.includes('--schnell');
 const HANDY = { name: 'handy', viewport: { width: 390, height: 844 }, stimme: 'Sopran', ganzeRunden: true };
@@ -131,6 +139,118 @@ async function pruefeGeraet(browser, basis, geraet) {
     }
   }
 
+  // „Singen“ (Umbau 23.12.2026): die drei Teile der Übersicht, „Wo hakt es?“, jede Übung (schnell: nur einige) mit
+  // Begleitung, eine Variante, eine Erklärung, beide Abläufe bis zum Schluss.
+  async function pruefeUebungen() {
+    const melde = (text) => probleme.push(`${geraet.name}, ${wo}: ${text}`);
+    const knopf = (name) => seite.locator('.sb-steuerung .knopf', { hasText: name });
+    const auswahl = SCHNELL ? SB_UEBUNGEN.filter((u) => ['summen', 'stoesse', 'vokalreihe', 'langer-ton', 'nacken', 'im-kopf', 'gegenstimme', 'lange-zeile'].includes(u.id)) : SB_UEBUNGEN;
+    for (const u of auswahl) {
+      await schritt(`singen-${u.id}`, async () => {
+        await geheZu(`#/ueben/uebung/${u.id}`);
+        await bild(`singen-${u.id}`);
+        if (await knopf('Start').count()) {
+          await knopf('Start').click();
+          await seite.waitForTimeout(1600);
+          await bild(`singen-${u.id}-laeuft`, { ganz: false });
+          await knopf('Stopp').click();
+          if (!(await knopf('Start').count())) melde('Nach „Stopp“ fehlt „Start“');
+        }
+        if (u.varianten?.length && (!SCHNELL || ['summen', 'im-kopf', 'nacken'].includes(u.id))) {
+          await seite.locator('.sb-varianten .chip').last().click();
+          await seite.waitForTimeout(150);
+          await bild(`singen-${u.id}-variante`);
+        }
+      });
+    }
+  }
+  async function pruefeSingen() {
+    const melde = (text) => probleme.push(`${geraet.name}, ${wo}: ${text}`);
+    const knopf = (name) => seite.locator('.sb-steuerung .knopf', { hasText: name });
+    const status = () => seite.locator('.sb-status').textContent();
+    await schritt('singen-uebersicht', async () => {
+      await geheZu('#/ueben/singen');
+      await bild('singen');
+      await bild('singen-bildschirm', { ganz: false });
+      for (const teil of ['Übungen', 'Nachlesen']) {
+        await seite.locator('.sb-umschalter a', { hasText: teil }).click();
+        await seite.waitForTimeout(150);
+        await bild(`singen-${teil.toLowerCase().replace('ü', 'ue')}`);
+      }
+      await seite.locator('.hilfe-knopf').click();
+      await seite.waitForSelector('.hilfe-inhalt');
+      await seite.keyboard.press('Escape');
+      await seite.waitForTimeout(300);
+    });
+    await schritt('singen-rat', async () => {
+      for (const r of SCHNELL ? SB_RAT.filter((x) => ['rutschen', 'heiser'].includes(x.id)) : SB_RAT) {
+        await geheZu(`#/ueben/rat/${r.id}`);
+        if ((await seite.locator('.seite').textContent()).includes('{')) melde(`Platzhalter in „${r.titel}“ nicht ersetzt`);
+        await bild(`singen-rat-${r.id}`);
+      }
+      // Aus einer Übung zu „Nachlesen“ und zurück in die Übung
+      await geheZu('#/ueben/uebung/sirene');
+      await seite.locator('.seite-uebung > .sb-liste .sb-eintrag').first().click();
+      await seite.waitForSelector('.sb-kurz');
+      await seite.locator('.zurueck-link').click();
+      await seite.waitForSelector('.sb-uebung', { timeout: 3000 });
+      // Von „Wo hakt es?“ in eine Übung und zurück
+      await geheZu('#/ueben/singen');
+      await geheZu('#/ueben/rat/rutschen');
+      await seite.locator('.sb-eintrag').first().click();
+      await seite.waitForSelector('.sb-uebung');
+      await seite.locator('.zurueck-link').click();
+      await seite.waitForSelector('.seite-rat');
+      if (!(await seite.evaluate(() => location.hash)).endsWith('/rat/rutschen')) melde('Aus der Übung führt der Rückweg nicht zu „Wo hakt es?“');
+    });
+    // Bedienung: erst zuhören, dann mitsingen, Tempo beim Laufen, „Noch mal“ und „Nicht höher“ bis zum Ende
+    await schritt('singen-bedienung', async () => {
+      await geheZu('#/ueben/uebung/kurze-ha~1');
+      if ((await seite.locator('.sb-varianten .an').textContent()) !== 'Weiter hinauf') melde('Der Link auf eine Variante öffnet sie nicht');
+      for (let i = 0; i < 6; i++) await seite.getByRole('button', { name: 'Schneller' }).click();
+      if ((await seite.locator('.sb-tempo-wert').textContent()) !== '150 %') melde('Das Tempo geht nicht bis 150 %');
+      await knopf('Start').click();
+      await seite.waitForFunction(() => document.querySelector('.sb-status').textContent === 'Hör zu', null, { timeout: 5000 });
+      await seite.waitForFunction(() => document.querySelector('.sb-status').textContent === 'Sing mit', null, { timeout: 9000 });
+      await seite.getByRole('button', { name: 'Langsamer' }).click(); // beim Laufen erlaubt
+      await seite.getByRole('button', { name: 'Schneller' }).click();
+      await knopf('Nicht höher').click();
+      if (await knopf('Nicht höher').count() && (await knopf('Nicht höher').isVisible())) melde('„Nicht höher“ bleibt nach dem Antippen stehen');
+      await knopf('Noch mal').click();
+      if (!(await knopf('Noch mal').isDisabled())) melde('„Noch mal“ zeigt nicht, dass es ankam');
+      await seite.waitForFunction(() => document.querySelector('.sb-status').textContent === 'Fertig.', null, { timeout: 20000 }).catch(async () => melde(`Die Übung endet nach „Nicht höher“ nicht („${await status()}“)`));
+    });
+    await schritt('singen-erklaerung', async () => {
+      await geheZu(`#/ueben/erklaerung/${SB_ERKLAERUNGEN[0].id}`);
+      await bild('singen-erklaerung');
+      await geheZu('#/ueben/erklaerung/zu-hause');
+      if ((await seite.locator('.seite').textContent()).includes('{')) melde('Platzhalter in „So übst du zu Hause“ nicht ersetzt');
+    });
+    for (const [ablauf, anzahl] of [['einsingen-kurz', 3], ['einsingen', 5], ['nachher', 2]]) {
+      await schritt(`singen-ablauf-${ablauf}`, async () => {
+        await geheZu(`#/ueben/ablauf/${ablauf}`);
+        for (let i = 1; i <= anzahl; i++) {
+          if (!(await seite.locator('.ablauf-schritt').textContent()).startsWith(`Schritt ${i} von ${anzahl}`)) melde(`Schritt ${i} von ${anzahl} fehlt`);
+          if (geraet.name === 'handy' && (await seite.locator('.reiter').isVisible())) melde('Die Reiter sind im Einsingen zu sehen');
+          if (i <= 2) await bild(`singen-ablauf-${ablauf}-${i}`, { ganz: false });
+          if (i === 2 && ablauf === 'einsingen-kurz') {
+            await knopf('Start').click();
+            await seite.waitForTimeout(500);
+            await knopf('Stopp').click();
+            await bild('singen-ablauf-nach-stopp', { ganz: false });
+            await seite.locator('.ablauf-schritte .fertig').click();
+            if (!(await seite.locator('.ablauf-schritt').textContent()).startsWith('Schritt 1')) melde('Zurück zu Schritt 1 geht nicht');
+            await knopf('Weiter').click();
+          }
+          await knopf(i === anzahl ? 'Fertig' : 'Weiter').click();
+          await seite.waitForTimeout(150);
+        }
+        await seite.waitForSelector('.ablauf-ende');
+        await bild(`singen-ablauf-${ablauf}-ende`, { ganz: false });
+      });
+    }
+  }
+
   await seite.addInitScript(merkeAufgabe);
 
   // Supabase ohne Netz: Konto, Fortschritt und Liederliste werden gespielt (kein echtes Konto, nichts wird gesendet)
@@ -186,7 +306,7 @@ async function pruefeGeraet(browser, basis, geraet) {
     await seite.waitForSelector('.seite-garten', { timeout: 3000 });
   });
 
-  for (const ansicht of ANSICHTEN) {
+  if (dran('weg')) for (const ansicht of ANSICHTEN) {
     await schritt(ansicht.replace('/', '-'), async () => {
       await geheZu(`#/${ansicht}`);
       await bild(ansicht.replace('/', '-'));
@@ -200,49 +320,9 @@ async function pruefeGeraet(browser, basis, geraet) {
     if (z !== 'zu') probleme.push(`${geraet.name}, klang-zu: Der Klang ist offen („${z}“), obwohl noch kein Ton kam`);
   });
 
-  // Übe-Teil „Besser singen“ (Baustein D): Übersicht, jede Übung (schnell: nur einige), Begleitung kurz anspielen,
-  // eine Variante, eine Erklärung, beide Abläufe und die Seite „Chorlieder üben“.
-  await schritt('ueben-singen', async () => {
-    await geheZu('#/ueben/singen');
-    await bild('ueben-singen');
-  });
-  const sbAuswahl = SCHNELL ? SB_UEBUNGEN.filter((u) => ['summen', 'stoesse', 'vokalreihe', 'langer-ton', 'nacken'].includes(u.id)) : SB_UEBUNGEN;
-  for (const u of sbAuswahl) {
-    await schritt(`ueben-${u.id}`, async () => {
-      await geheZu(`#/ueben/uebung/${u.id}`);
-      await bild(`ueben-${u.id}`);
-      const start = seite.locator('.sb-steuerung .knopf', { hasText: 'Start' });
-      if (await start.count()) {
-        await start.click();
-        await seite.waitForTimeout(1600);
-        await bild(`ueben-${u.id}-laeuft`);
-        await seite.locator('.sb-steuerung .knopf', { hasText: 'Stopp' }).click();
-      }
-      if (u.varianten?.length && (!SCHNELL || u.id === 'summen')) {
-        await seite.locator('.sb-varianten .chip').last().click();
-        await seite.waitForTimeout(150);
-        await bild(`ueben-${u.id}-variante`);
-      }
-    });
-  }
-  await schritt('ueben-erklaerung', async () => {
-    await geheZu(`#/ueben/erklaerung/${SB_ERKLAERUNGEN[0].id}`);
-    await bild('ueben-erklaerung');
-  });
-  for (const ablauf of ['einsingen', 'nachher']) {
-    await schritt(`ueben-ablauf-${ablauf}`, async () => {
-      await geheZu(`#/ueben/ablauf/${ablauf}`);
-      await bild(`ueben-ablauf-${ablauf}-1`);
-      // Weiter, solange der Knopf frei ist (Übungen ohne Begleitung); sonst Begleitung bis zwei Durchgänge nicht abwarten
-      for (let i = 0; i < 6; i++) {
-        const weiter = seite.locator('.ablauf-weiter .knopf.haupt:not([disabled])');
-        if (!(await weiter.count())) break;
-        await weiter.click();
-        await seite.waitForTimeout(150);
-      }
-      await bild(`ueben-ablauf-${ablauf}-weiter`);
-    });
-  }
+  if (dran('singen')) await pruefeSingen();
+  if (dran('uebungen')) await pruefeUebungen();
+  if (dran('lieder')) {
   // Liederliste mit der gespielten Antwort von oben
   await schritt('ueben-lieder', async () => {
     await geheZu('#/ueben/lieder');
@@ -406,6 +486,9 @@ async function pruefeGeraet(browser, basis, geraet) {
     if ((await seite.evaluate(() => location.hash)) !== '#/ueben/lieder') melde('Nach einem Lied öffnet sich die App nicht bei den Liedern');
   });
 
+  }
+  if (!dran('weg')) return void (await kontext.close());
+
   // Der Weg: erste Station ganz spielen, erst zweimal daneben (dann gibt es Hilfe), dann geschafft.
   const [thema1, thema2] = THEMEN;
   const weg1 = wegStationen(thema1);
@@ -558,8 +641,8 @@ try {
 
 const dauer = Math.round((Date.now() - beginn) / 1000);
 const zeilen = [
-  `Klick-Test (${SCHNELL ? 'schnell' : 'voll'}) vom ${new Date().toLocaleString('de-DE')}, Dauer ${dauer} s`,
-  `Screenshots: ${bilder} in pruefung/ausgabe/ (${GERAETE.map((g) => `${g.name}: ${g.stimme}`).join(', ')})`,
+  `Klick-Test (${SCHNELL ? 'schnell' : 'voll'}${TEIL ? `, Teil ${TEIL}` : ''}) vom ${new Date().toLocaleString('de-DE')}, Dauer ${dauer} s`,
+  `Screenshots: ${bilder} in ${path.relative(WURZEL, AUSGABE).replaceAll('\\', '/')}/ (${GERAETE.map((g) => `${g.name}: ${g.stimme}`).join(', ')})`,
   '',
   probleme.length ? `Probleme (${probleme.length}):` : 'Probleme: keine',
   ...probleme.map((p) => `- ${p}`),

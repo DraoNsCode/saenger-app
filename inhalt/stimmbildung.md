@@ -1,8 +1,8 @@
 # Stimmbildung: Texte für den Übe-Teil (Vorschlag)
 
-Stand 27.11.2026, Baustein D. Vorschlag von Claude. Festgelegt sind nur die Übungsliste (UEBEN.md, Bereich 1), die Form des Probestücks „Vom Summen ins a“ und die beiden Abläufe, siehe [ENTSCHEIDUNGEN.md](../ENTSCHEIDUNGEN.md), Abschnitt „Übe-Teil“. Die Texte unten prüft Daniel.
+Stand 27.11.2026, überarbeitet am 23.12.2026, Baustein D. Vorschlag von Claude. Festgelegt sind nur die Übungsliste (UEBEN.md, Bereich 1), die Form des Probestücks „Vom Summen ins a“ und die beiden Abläufe, siehe [ENTSCHEIDUNGEN.md](../ENTSCHEIDUNGEN.md), Abschnitt „Übe-Teil“. Die Texte unten prüft Daniel.
 
-**Diese Datei wird erzeugt** aus `js/ueben/stimmbildung.js` (`node pruefung/stimmbildung-md.mjs`). Änderungen dort vornehmen, nicht hier. In der App stehen die Übungen unter „Üben“, „Besser singen“.
+**Diese Datei wird erzeugt** aus `js/ueben/stimmbildung.js` (`node pruefung/stimmbildung-md.mjs`). Änderungen dort vornehmen, nicht hier. In der App stehen die Übungen im Reiter „Singen“.
 
 ## Für alle Übungen
 
@@ -16,12 +16,153 @@ Vorschlag, wie die Angaben gemeint sind:
   - **Übungen mit einem Muster aus mehreren Tönen:** Vor jedem Durchgang klingt kurz der Akkord der Tonart. Der erste Durchgang kommt zweimal, einmal zum Zuhören und einmal zum Mitsingen.
   - **Übungen auf einem Ton:** Die App spielt den Ton kurz vor und zählt vier Klicks vor. Während man singt, klingt der Ton leise weiter, und die Klicks laufen mit. So weiß man, wie lang jeder Teil dauert.
   - **Ende:** Ganz oben kehrt die App um, geht halbtonweise zurück bis zum Anfang und hört dann von selbst auf. „Nicht höher“ lässt sie sofort umkehren, „Stopp“ beendet die Übung.
-  - **Knöpfe:** „Start“, „Nicht höher“, „Stopp“, Tempo langsamer und schneller.
+  - **Knöpfe:** „Start“, „Stopp“, „Noch mal“ (dieselbe Höhe), „Nicht höher“, Tempo langsamer und schneller, auch während es läuft.
   - **„Klicks“** heißt: Die App gibt die Schläge im angegebenen Tempo hörbar vor. In den Texten für die Sänger steht „Klicks“, weil man sie hört. „Schlag“ lernen die Sänger erst in Etappe 2.
 - **Für die App:** Zeilen, die so beginnen, sind Angaben für die Umsetzung. Die Sänger sehen sie nicht. Sie sehen den Text und das Notenbild.
 - **Wörter**, die in den Texten für die Sänger vermieden werden (Prüfblicke vom 26. und 27.11.2026): „gebunden“, „absetzen“, „staccato“, „Phrase“ und „Stufen“ für Varianten, weil „Stufen“ im Chor die Ziffern meint. „Dreiklang“ kommt erst in Etappe 9 des Lernwegs und steht deshalb hier nicht.
 - **Ziffern** stehen in den Angaben für Daniel. Für die Sänger sind sie nur eine Hilfe, keine Bedingung.
 - **Prüfblick vom 27.11.2026:** Alle Texte sind aus Sicht eines Sängers ohne Notenkenntnis gelesen und danach überarbeitet worden: Dauer in Klicks, Ende jeder Übung, Widersprüche zwischen Übungen, Fachangaben aus den Texten genommen. Beim Probestück ist dadurch Schritt 4 um das Ende ergänzt.
+- **Seit 23.12.2026** (Claudes Wahl) steht die Bedienung nicht mehr in den Schritten jeder Übung, sondern einmal je Art der Begleitung (unten). „{stimme}“ ersetzt die App durch die eigene Stimme.
+
+---
+
+## So läuft die Begleitung
+
+Die Zeile über „Start“ und der Text hinter dem „?“, je Art.
+
+- **muster:** „Erst hörst du einmal zu, dann singst du mit.“ Die App spielt einen Akkord und dann die Töne der Übung. Beim ersten Mal hörst du nur zu, danach singst du mit. Danach geht es jedes Mal ein kleines Stück höher. Ganz oben kehrt die App um und geht zurück bis zum Anfang. **Nicht höher**: Es geht ab jetzt wieder abwärts, etwa wenn es anstrengend wird. **Noch mal**: Dieselbe Höhe kommt noch einmal. Das **Tempo** kannst du auch zwischendurch ändern.
+- **ton:** „Ton hören, vier Klicks abwarten, dann singen.“ Die App spielt den Ton kurz vor und zählt vier Klicks vor. Dann singst du. Der Ton klingt leise mit, und die Klicks laufen weiter. Danach geht es jedes Mal ein kleines Stück höher. Ganz oben kehrt die App um und geht zurück bis zum Anfang. **Nicht höher**: Es geht ab jetzt wieder abwärts, etwa wenn es anstrengend wird. **Noch mal**: Dieselbe Höhe kommt noch einmal. Das **Tempo** kannst du auch zwischendurch ändern.
+- **halteton:** „Erst singst du mit, dann allein.“ Die App zählt vier Klicks vor. Beim ersten Mal spielt sie deine Töne mit, beim zweiten Mal singst du allein. Dazwischen ist kurz Zeit zum Einatmen. Danach geht es jedes Mal ein kleines Stück höher. Ganz oben kehrt die App um und geht zurück bis zum Anfang. **Nicht höher**: Es geht ab jetzt wieder abwärts, etwa wenn es anstrengend wird. **Noch mal**: Dieselbe Höhe kommt noch einmal. Das **Tempo** kannst du auch zwischendurch ändern.
+- **gegen:** „Erst singst du mit, dann allein.“ Die App spielt deinen ersten Ton und zählt vier Klicks vor. Beim ersten Mal klingt deine Stimme leise mit, beim zweiten Mal singst du allein. Dazwischen ist kurz Zeit zum Einatmen. Danach geht es jedes Mal ein kleines Stück höher. Ganz oben kehrt die App um und geht zurück bis zum Anfang. **Nicht höher**: Es geht ab jetzt wieder abwärts, etwa wenn es anstrengend wird. **Noch mal**: Dieselbe Höhe kommt noch einmal. Das **Tempo** kannst du auch zwischendurch ändern.
+- **abwaerts:** „Erst hörst du einmal zu, dann singst du mit.“ Die App spielt einen Akkord und dann die Töne der Übung. Beim ersten Mal hörst du nur zu, danach singst du mit. Danach geht es jedes Mal ein kleines Stück tiefer. Ist es dir tief genug, tippe auf **Stopp**. **Noch mal**: Dieselbe Höhe kommt noch einmal. Das **Tempo** kannst du auch zwischendurch ändern.
+- **klicks:** „Die Klicks laufen, bis du auf „Stopp“ tippst.“
+- **anfangston:** „Die App spielt nur den Anfangston.“
+
+In der Liste stehen die Themen in vier Gruppen: Körper und Atem (Körper und Haltung, Atem); Stimme (Die Stimme in Gang bringen, Höhe und Tiefe, Beweglichkeit, Die Stimme pflegen); Klang (Vokale und Klang, Lauter und leiser); Im Chor (Sauber singen, Text und Aussprache).
+
+---
+
+## Wo hakt es?
+
+### Hohe Töne werden eng
+
+Oft wird nach oben immer mehr gedrückt. Der Hals wird eng, der Ton laut und scharf. Hohe Töne brauchen aber Leichtigkeit, nicht Kraft.
+
+**Das hilft gleich:**
+- Schon vor dem hohen Ton leiser und leichter werden.
+- Oben den Mund weiter öffnen, auch bei „e“ und „i“. Der Unterkiefer hängt locker.
+- Den Kopf gerade lassen, nicht nach oben recken.
+
+**Dazu üben:** Fünf Töne abwärts · Sirene · Lippenflattern
+
+**Nachlesen:** Brust- und Kopfstimme
+
+### Meine Stimme kippt um
+
+Zwischen der vollen Stimme unten und der leichten oben liegt ein Übergang. Wer mit viel Kraft hineinsingt, kippt dort um.
+
+**Das hilft gleich:**
+- Kurz vor der Stelle leichter werden, nicht lauter.
+- Die Stelle erst auf „u“ üben, dann mit Text.
+
+**Dazu üben:** Sirene · Fünf Töne abwärts: Abwärts gleiten · Lippenflattern: Gleiten
+
+**Nachlesen:** Brust- und Kopfstimme
+
+### Mir geht die Luft aus
+
+Meist ist nicht zu wenig Luft da, sondern am Anfang der Zeile geht zu viel davon verloren.
+
+**Das hilft gleich:**
+- Die Zeile leiser beginnen.
+- Vor dem Lied einmal ruhig ausatmen und die Luft dann von selbst kommen lassen. Zwischen den Zeilen nur kurz den Bauch loslassen.
+- Im Chor: Atme mitten in einem langen Ton, wenn die neben dir weitersingen, und steig leise wieder ein.
+
+**Dazu üben:** Langes Ausatmen auf „s“ · Eine lange Zeile in einem Atem · In die Flanken atmen
+
+**Nachlesen:** Atem und Stütze
+
+### Ich werde beim Singen tiefer
+
+Der Ton sinkt, wenn die Luft nachlässt, der Körper zusammensackt oder man nicht mehr genau hinhört. Oft passiert das abwärts und wenn derselbe Ton mehrmals kommt.
+
+**Das hilft gleich:**
+- Geht die Melodie abwärts, geh lieber etwas zu wenig hinunter als zu viel. Aufwärts darf es ein großes Stück sein.
+- Kommt derselbe Ton mehrmals, jeden neu beginnen, in Gedanken eher etwas höher.
+- Aufrecht bleiben, auch im Sitzen.
+
+**Dazu üben:** Gegen einen langen Ton · Im Kopf weitersingen · Auf einem Ton lauter und leiser
+
+**Nachlesen:** Atem und Stütze
+
+### Ich rutsche in eine andere Stimme
+
+Eine andere Stimme ist lauter oder hat die Melodie, und das Ohr geht mit. Das geht vielen so und lässt sich üben.
+
+**Das hilft gleich:**
+- Vor dem Einsatz den ersten Ton leise summen oder im Kopf hören.
+- Leiser singen, damit du dich und die anderen hörst.
+- Am Lied üben: im Reiter „Lieder“ erst „Nur {stimme}“, dann „{stimme} laut“, zuletzt „Ohne {stimme}“.
+
+**Dazu üben:** Auf dem eigenen Ton bleiben · Gegen einen langen Ton · Im Kopf weitersingen
+
+**Nachlesen:** So übst du zu Hause
+
+### Man versteht den Text nicht
+
+Die Vokale tragen den Klang, erst die Konsonanten machen daraus Wörter. Im Chor gehen vor allem die Laute am Wortende verloren.
+
+**Das hilft gleich:**
+- Konsonanten kurz und deutlich, etwas früher, als man denkt.
+- Ein „t“ am Ende der Zeile sprechen alle genau zusammen.
+- Den Text einmal ohne Töne im Rhythmus sprechen.
+
+**Dazu üben:** Konsonant vor den Schlag · Kurze Stöße: sch – sch – sch: p – t – k · Vokale auf einem Ton
+
+**Nachlesen:** Deutsch singen
+
+### Schnelle Töne verschwimmen
+
+Meist ist zu viel Kraft dabei. Schnelle Töne brauchen eine leichte, leise Stimme.
+
+**Das hilft gleich:**
+- Leiser singen.
+- Die Stelle erst langsam und kurz auf „ha“, dann schneller, dann mit Text.
+- Nicht jeden Ton gleich stark betonen.
+
+**Dazu üben:** Kurze Töne auf „ha“ · Kurze Töne auf „ha“: Lauf · Kurze Stöße: sch – sch – sch
+
+**Nachlesen:** So übst du zu Hause
+
+### Leise klingt es hauchig
+
+Leise heißt weniger laut, nicht schlaff. Lässt der Körper nach, geht Luft neben dem Ton verloren, und er sinkt.
+
+**Das hilft gleich:**
+- Aufrecht und innen weit bleiben, wie beim lauten Singen.
+- Die Stelle erst summen. Summen ist leise und trotzdem klar.
+- Die Konsonanten deutlich sprechen, auch wenn es leise ist.
+
+**Dazu üben:** Vom Summen ins „a“ · Auf einem Ton lauter und leiser · Konsonant vor den Schlag: Leise, aber deutlich
+
+**Nachlesen:** Atem und Stütze
+
+### Meine Stimme ist müde oder heiser
+
+Nach viel Sprechen oder Singen oder bei einer Erkältung sind die Stimmlippen gereizt. Dann hilft vor allem Schonen.
+
+**Achtung:** Tut das Singen weh, hör auf. Bist du länger als drei Wochen heiser, lass es ärztlich abklären.
+
+**Das hilft gleich:**
+- Heute leiser und weniger singen, oder gar nicht.
+- Trinken statt räuspern.
+- Ruhig und leise sprechen, aber nicht flüstern.
+
+**Vor den Übungen:** Nur wenn nichts wehtut und die Stimme noch leicht anspringt, und dann ganz leise und kurz. Bist du richtig heiser, lass das Singen heute aus.
+
+**Dazu üben:** Singen durch den Strohhalm: Nach dem Singen · Lippenflattern: Gleiten · Stimme abkühlen
+
+**Nachlesen:** Wenn die Stimme müde wird · Die Stimme pflegen
 
 ---
 
@@ -30,6 +171,8 @@ Vorschlag, wie die Angaben gemeint sind:
 ### Nacken und Schultern lösen
 
 *Für die App: Quelle D „Lockern“ · Begleitung: keine*
+
+**In der Liste:** Locker werden, bevor es losgeht
 
 **Wozu:** Spannung in Nacken und Schultern macht den Hals eng. Gelöst singt es sich leichter.
 
@@ -53,6 +196,8 @@ Vorschlag, wie die Angaben gemeint sind:
 
 *Für die App: Quelle D „Singhaltung“, Variante „Abrollen“ aus S „Aufrichten“ · Begleitung: keine*
 
+**In der Liste:** Aufrecht stehen, ohne steif zu sein
+
 **Wozu:** Aufrecht und locker hat der Atem Platz.
 
 **So geht's:**
@@ -67,7 +212,7 @@ Vorschlag, wie die Angaben gemeint sind:
 **Varianten:**
 - **Im Sitzen:** Setz dich vorn auf den Stuhl. Beide Füße stehen auf dem Boden, der Rücken lehnt nicht an.
 - **Mit Noten:** Halte die Noten so hoch, dass der Kopf oben bleibt. Nur die Augen schauen nach unten.
-- **Abrollen und aufrichten:** Lass den Kopf sinken und roll den Oberkörper langsam nach vorn ab, bis die Arme hängen. Dabei atmest du aus, die Knie sind leicht gebeugt. Dann rollst du dich langsam wieder auf, der Kopf kommt zuletzt. Mit Rückenbeschwerden rollst du nur ein kleines Stück.
+- **Abrollen und aufrichten:** Lass den Kopf sinken und roll den Oberkörper langsam nach vorn ab, bis die Arme hängen. Dabei atmest du aus, die Knie sind leicht gebeugt. Dann rollst du dich langsam wieder auf, der Kopf kommt zuletzt. Mit Rückenbeschwerden rollst du nur ein kleines Stück. Wird dir leicht schwindlig, lass diese Variante aus.
 
 ---
 
@@ -76,6 +221,8 @@ Vorschlag, wie die Angaben gemeint sind:
 ### In die Flanken atmen
 
 *Für die App: Quelle D „Einatmen“ · Begleitung: keine, bei der Variante „Schnell einatmen“ Klicks*
+
+**In der Liste:** Tief und leise einatmen
 
 **Wozu:** Tief und leise einatmen, ohne die Schultern zu heben.
 
@@ -91,13 +238,15 @@ Vorschlag, wie die Angaben gemeint sind:
 
 **Varianten:**
 - **Ohne Hände:** Dieselbe Weite, jetzt nur noch spüren.
-- **Schnell einatmen:** Die App gibt langsame Klicks. Vier Klicks lang atmest du auf „s“ aus, bis zum nächsten Klick atmest du leise ein. Mehrmals hintereinander, bis du auf „Stopp“ tippst.
+- **Schnell einatmen:** Die App gibt langsame Klicks. Vier Klicks lang atmest du auf „s“ aus, bis zum nächsten Klick atmest du leise ein. Mehrmals hintereinander.
 
 *Für die App, Varianten:* „Schnell einatmen“ mit Klicks, Viertel = 60.
 
 ### Langes Ausatmen auf „s“
 
 *Für die App: Quelle D „Luft führen“ · Begleitung: keine, bei der Variante „Vom s ins a“ ein Ton*
+
+**In der Liste:** Damit die Luft länger reicht
 
 **Wozu:** Die Luft gleichmäßig und lange abgeben. Das brauchst du für lange Töne und lange Zeilen.
 
@@ -113,7 +262,7 @@ Vorschlag, wie die Angaben gemeint sind:
 **Varianten:**
 - **Auf „sch“:** Dabei strömt mehr Luft, gleichmäßig zu bleiben ist schwerer.
 - **Leise, lauter, leise:** Beginne leise, werde lauter und wieder leiser, alles auf einem „s“.
-- **Vom s ins a:** Tippe auf „Start“, die App spielt einen Ton. Mach auf diesem Ton ein summendes „s“, wie am Anfang von „Sonne“ oder wie eine Biene. Dann öffnest du ohne Pause zum „a“. Nach jedem Durchgang geht der Ton einen halben Ton höher, mit „Stopp“ hörst du auf.
+- **Vom s ins a:** Die App spielt einen Ton. Mach auf diesem Ton ein summendes „s“, wie am Anfang von „Sonne“ oder wie eine Biene. Dann öffnest du ohne Pause zum „a“.
 
 *Für die App, Varianten:* „Vom s ins a“: ein Ton zwischen es′ und g′.
 
@@ -121,13 +270,13 @@ Vorschlag, wie die Angaben gemeint sind:
 
 *Für die App: Quelle D „Impuls“ · Begleitung: Klicks, bei der Variante „ha“ ein Ton*
 
+**In der Liste:** Klare Einsätze aus dem Bauch
+
 **Wozu:** Kurze, spürbare Stöße aus dem Bauch. Das macht Einsätze und kurze Töne leicht.
 
 **So geht's:**
 1. Leg eine Hand auf den Bauch.
-2. Tippe auf „Start“. Die App gibt Klicks.
-3. Auf jeden Klick ein kurzes „sch“. Nach jedem „sch“ lässt du den Bauch wieder los.
-4. Mit „Stopp“ hörst du auf.
+2. Auf jeden Klick ein kurzes „sch“. Nach jedem „sch“ lässt du den Bauch wieder los.
 
 **Gelingt, wenn** die Bauchdecke bei jedem „sch“ kurz nach innen federt und sich wieder löst und du zwischendurch nicht nach Luft schnappen musst.
 
@@ -192,6 +341,8 @@ w: ha ha ha
 
 *Für die App: Quelle D „Hecheln“ · Begleitung: keine*
 
+**In der Liste:** Die Muskeln für den Atem wecken
+
 **Wozu:** Die Muskeln für den Atem werden beweglich und wach.
 
 **So geht's:**
@@ -205,6 +356,52 @@ w: ha ha ha
 
 **Achtung:** Wird dir schwindlig, hör sofort auf und atme normal weiter.
 
+### Eine lange Zeile in einem Atem
+
+*Für die App: Quelle N (23.12.2026) · Begleitung: Tonarten C bis E*
+
+**In der Liste:** Die Luft bis zum Schluss einteilen
+
+**Wozu:** Die Luft so einteilen, dass sie bis zum Ende der Liedzeile reicht.
+
+**So geht's:**
+1. Hör dir die Töne einmal an: zwei Wellen hintereinander, ohne Pause.
+2. Atme ein, sobald der Akkord klingt.
+3. Dann singst du alles auf „nu“ in einem Atem. Beginne leise, damit für den Schluss genug Luft bleibt.
+
+**Gelingt, wenn** der letzte Ton noch ruhig klingt und du danach nicht nach Luft schnappst.
+
+**Typischer Fehler:** Am Anfang geht zu viel Luft weg, und der Schluss wird dünn oder gepresst. **Was hilft:** Leiser beginnen. Reicht die Luft noch nicht, stell das Tempo schneller.
+
+**Achtung:** Brauchst du eine Pause, setz ein Mal aus. Wird dir schwindlig, hör auf und atme normal weiter.
+
+*Für die App, Noten:* 1 – 2 – 3 – 4 – 5 – 4 – 3 – 4 – 5 – 4 – 3 – 2 – 1 auf „nu“, Viertel = 88, etwa elf Sekunden.
+
+```abc
+X:1
+M:4/4
+L:1/4
+Q:1/4=88
+K:C
+(C D E F | G F E F | G F E D | C4) |]
+w: nu _ _ _ _ _ _ _ _ _ _ _ _
+```
+
+**Varianten:**
+- **Auf „a“:** Dieselben Töne auf „a“. Beim offenen „a“ geht leicht mehr Luft verloren, beginne also noch sparsamer.
+
+*Noten zu „Auf „a““:*
+
+```abc
+X:1
+M:4/4
+L:1/4
+Q:1/4=88
+K:C
+(C D E F | G F E F | G F E D | C4) |]
+w: a _ _ _ _ _ _ _ _ _ _ _ _
+```
+
 ---
 
 ## Die Stimme in Gang bringen
@@ -213,13 +410,14 @@ w: ha ha ha
 
 *Für die App: Quelle D „Summen und öffnen“ · Begleitung: Tonarten C bis F · Probestück, von Daniel bestätigt (27.11.2026)*
 
+**In der Liste:** Sanft in Gang kommen
+
 **Wozu:** Die Stimme springt leicht an. Der leise, weiche Klang vom Summen soll im „a“ erhalten bleiben.
 
 **So geht's:**
 1. Schließe die Lippen locker. Die Zähne berühren sich nicht. Innen im Mund ist Platz, wie beim Gähnen mit geschlossenen Lippen.
-2. Tippe auf „Start“. Die App spielt einen Akkord und dann das Muster aus fünf Tönen: drei Töne hinauf und wieder zurück (1 – 2 – 3 – 2 – 1). Beim ersten Mal hörst du nur zu.
-3. Die App spielt das Muster noch einmal auf derselben Höhe. Jetzt summst du leise mit. Beim letzten Ton öffnest du die Lippen zum „a“. Der Ton läuft dabei weiter, ohne Pause und ohne neu zu atmen.
-4. Danach geht es jedes Mal einen halben Ton höher, und du singst wieder mit. Ganz oben kehrt die App um und geht wieder hinunter bis zum Anfang, dann hört sie auf. Wird es dir vorher anstrengend, tippe auf „Nicht höher“, dann geht es gleich wieder abwärts. Mit „Stopp“ hörst du jederzeit auf.
+2. Hör dir die fünf Töne einmal an: drei hinauf und wieder zurück. Dann summst du leise mit.
+3. Beim letzten Ton öffnest du die Lippen zum „a“. Der Ton läuft dabei weiter, ohne Pause und ohne neu zu atmen.
 
 **Gelingt, wenn** das „a“ so leise und weich bleibt wie das Summen davor.
 
@@ -240,7 +438,7 @@ w: mm _ _ _ a
 **Varianten:**
 - **Auf „o“ und „e“:** statt auf „a“ einmal auf „o“, ein andermal auf „e“ öffnen.
 - **Mit „ng“:** mit „ng“ statt „m“ summen, wie am Ende von „singen“. Der Mund ist dabei leicht offen.
-- **Länger:** neun Töne, bis zur 5 hinauf und wieder zurück. Das „a“ kommt erst auf dem letzten Ton.
+- **Länger:** neun Töne, fünf hinauf und wieder zurück. Das „a“ kommt erst auf dem letzten Ton.
 
 *Für die App, Varianten:* „Länger“: Tonarten C bis E.
 
@@ -272,13 +470,14 @@ w: mm _ _ _ _ _ _ _ a
 
 *Für die App: Quelle S „Lippenflattern“ (Entwurf, mit Quellen) · Begleitung: Tonarten B bis F (B = zwei Halbtöne unter C)*
 
+**In der Liste:** Ohne Druck warm werden
+
 **Wozu:** Die Stimme kommt ohne Druck in Gang, und die Töne verbinden sich wie von selbst.
 
 **So geht's:**
 1. Leg die Lippen locker aufeinander und lass sie flattern, ohne Ton, so wie ein Pferd schnaubt.
-2. Tippe auf „Start“ und hör dir das Muster einmal an: fünf Töne hinauf und wieder hinunter.
-3. Beim zweiten Mal flatterst du mit Ton mit. Die Lippen flattern ohne Unterbrechung, auch wenn der Ton wechselt.
-4. Danach geht es jedes Mal einen halben Ton höher. Ganz oben kehrt die App um und geht wieder hinunter bis zum Anfang, dann hört sie auf. Wird es dir vorher anstrengend, tippe auf „Nicht höher“, dann geht es gleich wieder abwärts. Mit „Stopp“ hörst du jederzeit auf.
+2. Jetzt mit Ton: Hör dir die fünf Töne einmal an, dann flatterst du sie mit.
+3. Die Lippen flattern ohne Unterbrechung, auch wenn der Ton wechselt.
 
 **Gelingt, wenn** die Lippen vom Anfang bis zum Ende flattern, auch beim Tonwechsel, und der Hals locker bleibt.
 
@@ -306,19 +505,20 @@ w: brr _ _ _ _
 
 *Für die App: Quelle S „Singen durch den Strohhalm“ (Entwurf, mit Quellen) · Begleitung: Tonarten C bis E*
 
+**In der Liste:** Entlastet die Stimme
+
 **Wozu:** Der Strohhalm nimmt den Druck von der Stimme. Das hilft beim Einsingen und nach viel Sprechen oder Singen.
 
 **So geht's:**
-1. Nimm einen dünnen Trinkhalm zwischen die Lippen. Die Lippen schließen rundum, daneben geht keine Luft vorbei.
-2. Tippe auf „Start“ und hör dir das Muster an. Es geht weit hinauf und wieder hinunter.
-3. Beim zweiten Mal singst du in den Strohhalm mit, als würdest du ein „u“ singen. Die ganze Luft geht durch den Strohhalm. Gleite von Ton zu Ton, ohne Pause.
-4. Danach geht es jedes Mal einen halben Ton höher. Ganz oben kehrt die App um und geht wieder hinunter bis zum Anfang, dann hört sie auf. Wird es dir vorher anstrengend, tippe auf „Nicht höher“, dann geht es gleich wieder abwärts. Mit „Stopp“ hörst du jederzeit auf.
+1. Nimm einen Trinkhalm zwischen die Lippen. Die Lippen schließen rundum, daneben geht keine Luft vorbei.
+2. Hör dir die Töne einmal an. Es geht weit hinauf und wieder hinunter.
+3. Dann singst du in den Strohhalm mit, als würdest du ein „u“ singen. Gleite von Ton zu Ton, ohne Pause.
 
 **Gelingt, wenn** sich der Klang vorn im Gesicht anfühlt und die Stimme danach leichter ist als vorher.
 
 **Typischer Fehler:** Ein Teil der Luft geht durch die Nase statt durch den Strohhalm. **Was hilft:** Halte dir kurz die Nase zu. Ändert sich dabei der Klang, ging Luft durch die Nase. Denk dann noch deutlicher an ein „u“ und schick alle Luft durch den Strohhalm.
 
-**Tipp:** Je dünner der Strohhalm, desto stärker die Wirkung.
+**Tipp:** Beginne mit einem normalen Trinkhalm. Ein dünnerer wirkt stärker. Musst du pressen, ist er zu dünn.
 
 *Für die App, Noten:* 1 – 5 – obere 1 – 5 – 3 – 1, gleitend auf „u“ in den Strohhalm, Viertel = 66.
 
@@ -344,13 +544,14 @@ w: u _ _ _ _ _
 
 *Für die App: Quelle D „Abwärts singen“ · Begleitung: Tonarten C bis G*
 
+**In der Liste:** Die Leichtigkeit von oben mitnehmen
+
 **Wozu:** Die leichte Stimme von oben mit nach unten nehmen. Dann klingen hohe und tiefe Töne gleich.
 
 **So geht's:**
-1. Tippe auf „Start“ und hör dir das Muster einmal an: fünf Töne abwärts.
-2. Beim zweiten Mal singst du leise mit, auf „nu“. Den ersten Ton beginnst du leise und sanft, wie einen leisen Seufzer. Du rutschst nicht von einem anderen Ton hinein.
+1. Hör dir die fünf Töne abwärts einmal an, dann singst du leise mit, auf „nu“.
+2. Den ersten Ton beginnst du sanft, wie einen leisen Seufzer. Du rutschst nicht von einem anderen Ton hinein.
 3. Nach unten wirst du nicht lauter und nicht schwerer.
-4. Danach geht es jedes Mal einen halben Ton höher. Ganz oben kehrt die App um und geht wieder hinunter bis zum Anfang, dann hört sie auf. Wird es dir vorher anstrengend, tippe auf „Nicht höher“, dann geht es gleich wieder abwärts. Mit „Stopp“ hörst du jederzeit auf.
 
 **Gelingt, wenn** der unterste Ton so leicht ist wie der oberste und es unterwegs keinen Knick im Klang gibt.
 
@@ -370,7 +571,7 @@ w: nu _ _ _ _
 
 **Varianten:**
 - **Auf „no“ und „na“:** Dieselben fünf Töne auf „no“, dann auf „na“. Der offenere Vokal darf nicht schwerer werden.
-- **Abwärts gleiten:** Von der 5 zur 1 langsam hinunterrutschen, ohne einzelne Töne, auf „u“.
+- **Abwärts gleiten:** Vom oberen zum unteren Ton langsam hinunterrutschen, ohne einzelne Töne, auf „u“.
 - **Die ganze Tonleiter abwärts:** Acht Töne hinunter auf „no“, genauso leicht beginnen.
 
 *Für die App, Varianten:* „Die ganze Tonleiter abwärts“ von der oberen 1, Tonarten C bis D.
@@ -403,13 +604,14 @@ w: no _ _ _ _ _ _ _
 
 *Für die App: Quelle S „Sirene durch den ganzen Umfang“ (Entwurf, mit Quellen) · Begleitung: nur ein Anfangston (Frauen c′, Männer c)*
 
+**In der Liste:** Hoch und tief ohne Bruch verbinden
+
 **Wozu:** Ohne feste Töne von tief nach hoch und zurück gleiten. So verbindest du tiefe und hohe Töne ohne Bruch.
 
 **So geht's:**
-1. Tippe auf „Start“. Die App spielt einen tiefen, bequemen Ton.
-2. Summe ihn leise auf „ng“, wie am Ende von „singen“. Der Mund ist dabei leicht offen.
-3. Gleite langsam nach oben, so hoch es leicht geht, und wieder zurück. Ohne einzelne Töne, wie eine leise Sirene in der Ferne.
-4. Tippe noch einmal auf „Start“ und mach dasselbe auf „u“.
+1. Die App spielt einen tiefen, bequemen Ton. Summe ihn leise auf „ng“, wie am Ende von „singen“. Der Mund ist dabei leicht offen.
+2. Gleite langsam nach oben, so hoch es leicht geht, und wieder zurück. Ohne einzelne Töne, wie eine leise Sirene in der Ferne.
+3. Tippe noch einmal auf „Start“ und mach dasselbe auf „u“.
 
 **Gelingt, wenn** du ohne Knick durch die Stelle gleitest, an der deine Stimme sonst umkippt.
 
@@ -417,8 +619,8 @@ w: no _ _ _ _ _ _ _
 
 **Varianten:**
 - **Mit flatternden Lippen:** Gleite mit flatternden Lippen statt auf „ng“.
-- **Nur abwärts:** Gleite nur von oben nach unten, wie ein langer Seufzer.
-- **Kleine Sirenen:** nur ein Stück hinauf und zurück. Die App spielt jedes Mal einen etwas höheren Anfangston, mit „Stopp“ hörst du auf.
+- **Nur abwärts:** Gleite nur von oben nach unten, wie ein langer Seufzer. Beginne oben, wo es noch leicht geht. Der Ton der App ist dein Ziel unten.
+- **Kleine Sirenen:** nur ein Stück hinauf und zurück. Die App spielt jedes Mal einen etwas höheren Anfangston.
 
 *Für die App, Varianten:* „Kleine Sirenen“: Anfangston halbtonweise aufwärts, C bis F.
 
@@ -430,13 +632,13 @@ w: no _ _ _ _ _ _ _
 
 *Für die App: Quelle D „Vokale angleichen“ · Begleitung: ein Ton zwischen es′ und g′*
 
+**In der Liste:** Alle Vokale klingen gleich rund
+
 **Wozu:** Alle Vokale klingen gleich rund. Es ändert sich nur der Vokal, nicht Klang und Lautstärke.
 
 **So geht's:**
-1. Tippe auf „Start“. Die App spielt den Ton kurz vor und zählt vier Klicks vor. Dann singst du. Der Ton klingt leise mit, und die Klicks laufen weiter.
-2. Sing auf diesem Ton ohne Pause nacheinander u – o – a – e – i. Jeder Vokal dauert zwei Klicks, das „i“ am Schluss vier.
-3. Der Unterkiefer bleibt ruhig. Den Vokal formen Zunge und Lippen.
-4. Nach jedem Durchgang geht der Ton einen halben Ton höher. Ganz oben kehrt die App um und geht wieder hinunter bis zum Anfang, dann hört sie auf. Mit „Nicht höher“ geht es gleich wieder abwärts, mit „Stopp“ hörst du jederzeit auf.
+1. Sing auf einem Ton ohne Pause nacheinander u – o – a – e – i. Jeder Vokal dauert zwei Klicks, das „i“ am Schluss vier.
+2. Der Unterkiefer bleibt ruhig. Den Vokal formen Zunge und Lippen.
 
 **Gelingt, wenn** der Ton beim Wechsel gleich laut bleibt und „e“ und „i“ so rund klingen wie das „u“.
 
@@ -456,7 +658,7 @@ w: u o a e i
 
 **Varianten:**
 - **Mit „n“ davor:** nu – no – na – ne – ni. Das „n“ vorn an den Zähnen hilft, dass alle Vokale gleich klar und nah klingen.
-- **Vom „u“ zum „i“:** nur u – i – u, danach u – e – u. Die engen Vokale entstehen aus dem Platz des „u“ und kehren dorthin zurück.
+- **Vom „u“ zum „i“:** Abwechselnd: einmal u – i – u, beim nächsten Mal u – e – u. Die engen Vokale entstehen aus dem Platz des „u“ und kehren dorthin zurück.
 - **Auf fünf Tönen:** Die App spielt fünf Töne vor, hinauf und wieder hinunter. Jeder Ton bekommt einen Vokal.
 
 *Für die App, Varianten:* „Auf fünf Tönen“: 1 – 2 – 3 – 2 – 1, Tonarten C bis F, mit Zuhör-Durchgang wie bei den Mustern.
@@ -501,13 +703,13 @@ w: u o a e i
 
 *Für die App: Quelle D „Klangfarben“ · Begleitung: ein Ton zwischen d′ und g′*
 
+**In der Liste:** Den Klang färben
+
 **Wozu:** Hören und spüren, wie sich der Klang färben lässt. Im Lied passt nicht zu jedem Text dieselbe Farbe.
 
 **So geht's:**
-1. Tippe auf „Start“. Die App spielt den Ton kurz vor und zählt vier Klicks vor. Dann singst du. Der Ton klingt leise mit, und die Klicks laufen weiter.
-2. Sing „no“ vier Klicks lang hell: Die Lippen sind etwas breiter, wie bei einem leichten Lächeln. Hier ist das helle Lächeln gewollt.
-3. Atme kurz und sing vier Klicks lang dunkel: Die Lippen sind rund, innen ist es weit wie beim Gähnen. Tonhöhe und Lautstärke bleiben gleich.
-4. Nach jedem Durchgang geht der Ton einen halben Ton höher. Ganz oben kehrt die App um und geht wieder hinunter bis zum Anfang, dann hört sie auf. Mit „Nicht höher“ geht es gleich wieder abwärts, mit „Stopp“ hörst du jederzeit auf.
+1. Sing „no“ vier Klicks lang hell: Die Lippen sind etwas breiter, wie bei einem leichten Lächeln. Hier ist das helle Lächeln gewollt.
+2. Atme kurz und sing vier Klicks lang dunkel: Die Lippen sind rund, innen ist es weit wie beim Gähnen. Tonhöhe und Lautstärke bleiben gleich.
 
 **Gelingt, wenn** hell und dunkel deutlich verschieden klingen, aber gleich hoch und gleich laut.
 
@@ -576,12 +778,13 @@ w: Lob und Dank sei Gott. Herr, er-bar-me dich.
 
 *Für die App: Quelle D „Beweglichkeit“ · Begleitung: Tonarten C bis A*
 
+**In der Liste:** Schnelle Töne klar singen
+
 **Wozu:** Jeder Ton bekommt einen kurzen Stoß aus dem Bauch, ohne Druck im Hals. Das macht die Stimme beweglich.
 
 **So geht's:**
-1. Tippe auf „Start“ und hör dir das Muster an: fünf kurze Töne, hinauf und wieder hinunter.
-2. Beim zweiten Mal singst du mit. Jeder Ton ist ein eigenes, kurzes „ha“. Die Töne hängen nicht zusammen.
-3. Danach geht es jedes Mal einen halben Ton höher. Ganz oben kehrt die App um und geht wieder hinunter bis zum Anfang, dann hört sie auf. Wird es dir vorher anstrengend, tippe auf „Nicht höher“, dann geht es gleich wieder abwärts. Mit „Stopp“ hörst du jederzeit auf.
+1. Hör dir die fünf kurzen Töne einmal an, hinauf und wieder hinunter.
+2. Dann singst du mit. Jeder Ton ist ein eigenes, kurzes „ha“. Die Töne hängen nicht zusammen.
 
 **Gelingt, wenn** die Bauchdecke bei jedem Ton kurz nach innen federt und die Töne kurz, klar und gleich laut sind.
 
@@ -603,10 +806,10 @@ w: ha ha ha ha ha
 
 **Varianten:**
 - **Erst kurz, dann verbunden:** Das Muster zuerst kurz auf „ha“, dann ohne Pause zwischen den Tönen auf „ja“. Auch verbunden bleibt der Hals so locker wie bei den kurzen Tönen.
-- **Bis zur oberen 1:** Sieben kurze Töne, weiter hinauf bis zur oberen 1 und zurück. Mehr Umfang, derselbe leichte Stoß.
+- **Weiter hinauf:** Sieben kurze Töne, höher hinauf als in der Grundübung und zurück. Mehr Umfang, derselbe leichte Stoß.
 - **Lauf:** Neun schnelle Töne hinauf und wieder hinunter, leise auf „no“, ohne Pause dazwischen. Die Töne perlen, statt einzeln gestoßen zu werden.
 
-*Für die App, Varianten:* „Bis zur oberen 1“: Tonarten C bis E. „Lauf“: Viertel = 100, Tonarten C bis G.
+*Für die App, Varianten:* „Weiter hinauf“: Tonarten C bis E. „Lauf“: Viertel = 100, Tonarten C bis G.
 
 *Noten zu „Erst kurz, dann verbunden“:*
 
@@ -620,7 +823,7 @@ K:C
 w: ha ha ha ha ha ja _ _ _ _
 ```
 
-*Noten zu „Bis zur oberen 1“:*
+*Noten zu „Weiter hinauf“:*
 
 ```abc
 X:1
@@ -652,13 +855,13 @@ w: no _ _ _ _ _ _ _ _
 
 *Für die App: Quelle D „Lauter und leiser“ · Begleitung: ein Ton zwischen d′ und g′, mit Klicks*
 
+**In der Liste:** Laut und leise, ohne zu sinken
+
 **Wozu:** Gleichmäßig lauter und leiser werden, ohne dass sich Tonhöhe und Klang ändern.
 
 **So geht's:**
-1. Tippe auf „Start“. Die App spielt den Ton kurz vor und zählt vier Klicks vor. Dann singst du. Der Ton klingt leise mit, und die Klicks laufen weiter.
-2. Sing „no“. Werde vier Klicks lang gleichmäßig lauter, dann halte das Laute vier Klicks lang.
-3. Atme schnell, beginne laut und werde vier Klicks lang leiser. Das Leise hältst du noch vier Klicks lang.
-4. Nach jedem Durchgang geht der Ton einen halben Ton höher. Ganz oben kehrt die App um und geht wieder hinunter bis zum Anfang, dann hört sie auf. Mit „Nicht höher“ geht es gleich wieder abwärts, mit „Stopp“ hörst du jederzeit auf.
+1. Sing „no“. Werde vier Klicks lang gleichmäßig lauter, dann halte das Laute vier Klicks lang.
+2. Atme schnell, beginne laut und werde vier Klicks lang leiser. Das Leise hältst du noch vier Klicks lang.
 
 **Gelingt, wenn** die Lautstärke über alle vier Klicks wächst, nicht erst am Ende, und der Ton laut und leise gleich hoch klingt.
 
@@ -714,19 +917,19 @@ w: no _ _ _ _ _ _ _ _
 
 ### Gegen einen langen Ton
 
-*Für die App: Quelle D „Die eigene Stimme halten“, Grundübung „Gegen einen Halteton“, für eine Person umgebaut · Begleitung: Tonarten C bis E, langer Ton als Orgelton, Klicks; je Tonart erst mit, dann ohne Tonleiter*
+*Für die App: Quelle D „Die eigene Stimme halten“, Grundübung „Gegen einen Halteton“, für eine Person umgebaut · Begleitung: Tonarten C bis E in Ganztonschritten, langer Ton als Orgelton, Klicks; je Tonart erst mit, dann ohne Tonleiter*
+
+**In der Liste:** Töne sauber treffen
 
 **Wozu:** Die eigenen Töne sauber treffen, während ein anderer Ton dazu klingt. Das brauchst du im Chor ständig.
 
 **So geht's:**
-1. Tippe auf „Start“. Die App spielt einen langen, tiefen Ton und zählt vier Klicks vor. Der lange Ton gibt dir die 1. Mit der 1 beginnst und endest du.
-2. Dann spielt die App die Tonleiter: von der 1 fünf Töne hinauf und wieder hinunter, neun Töne, jeder zwei Klicks lang. Sing mit, auf „no“ oder auf Ziffern, wenn du sie kennst.
-3. Gleich danach kommt dasselbe noch einmal, aber ohne Tonleiter. Der lange Ton und die Klicks bleiben. Du singst die Tonleiter allein und hörst, wie jeder Ton zum langen Ton klingt.
-4. Danach geht es einen halben Ton höher, wieder erst mit und dann ohne Tonleiter. Ganz oben kehrt die App um und geht wieder hinunter bis zum Anfang, dann hört sie auf. Mit „Nicht höher“ geht es gleich wieder abwärts, mit „Stopp“ hörst du jederzeit auf.
+1. Die App hält einen langen, tiefen Ton. Dazu spielt sie fünf Töne hinauf und wieder hinunter, jeder zwei Klicks lang. Sing diese Töne mit, auf „no“ oder auf Ziffern, wenn du sie kennst. Atme zwischendurch, wann du willst.
+2. Beim zweiten Mal singst du allein, nur der lange Ton und die Klicks bleiben. Hör, wie jeder deiner Töne zum langen Ton klingt.
 
-**Gelingt, wenn** du jeden Ton triffst und am Ende genau auf dem langen Ton ankommst, sodass beide wie ein Ton klingen.
+**Gelingt, wenn** dein letzter Ton mit dem langen Ton verschmilzt, auch wenn der tiefer klingt.
 
-**Typischer Fehler:** Deine Töne werden unterwegs tiefer, oder du landest am Ende neben dem langen Ton statt genau darauf. **Was hilft:** Leiser singen und genauer hinhören. Denk den nächsten Ton, bevor du ihn singst.
+**Typischer Fehler:** Deine Töne werden unterwegs tiefer, und der letzte passt nicht mehr zum langen Ton. **Was hilft:** Leiser singen und genauer hinhören. Denk den nächsten Ton, bevor du ihn singst.
 
 *Für die App, Noten:* oben deine Linie 1 – 2 – 3 – 4 – 5 – 4 – 3 – 2 – 1, unten der lange Ton eine Oktave tiefer. Viertel = 72. Hinweis für Phase 2: Für Männer läge der lange Ton dann sehr tief, und Handylautsprecher geben sehr tiefe Töne kaum wieder. Für sie klingt er besser auf der Höhe ihrer 1 oder eine Oktave darüber.
 
@@ -744,9 +947,9 @@ C,4- | C,4- | C,4- | C,4- | C,4 |]
 ```
 
 **Varianten:**
-- **Langer Ton auf der 5:** Die App spielt zuerst kurz deine 1 und hält dann einen höheren langen Ton, die 5. Du singst dieselbe Tonleiter. Bei der 4 klingen die beiden Töne unruhig zusammen. Bleib trotzdem genau auf deinem Ton.
+- **Ein anderer langer Ton:** Die App spielt zuerst kurz deinen ersten Ton und hält dann einen anderen langen Ton. Du singst dieselben Töne wie in der Grundübung. Beim vierten Ton reiben sich die beiden Töne. Bleib trotzdem genau auf deinem. (Gelingt, wenn du jeden Ton triffst und am Ende wieder auf deinem ersten Ton ankommst.)
 
-*Noten zu „Langer Ton auf der 5“:*
+*Noten zu „Ein anderer langer Ton“:*
 
 ```abc
 X:1
@@ -761,6 +964,116 @@ V:2 clef=bass
 G,4- | G,4- | G,4- | G,4- | G,4 |]
 ```
 
+### Auf dem eigenen Ton bleiben
+
+*Für die App: Quelle N (23.12.2026), nach D „Die eigene Stimme halten“ · Begleitung: Tonarten B bis D in Ganztonschritten (B = zwei Halbtöne unter C), zweite Stimme als Klavier, Klicks; je Tonart erst mit, dann ohne die eigene Stimme*
+
+**In der Liste:** Nicht in eine andere Stimme rutschen
+
+**Wozu:** Deine Stimme halten, während eine andere etwas anderes singt. So ist es im Chor fast immer.
+
+**So geht's:**
+1. Die App spielt kurz deinen Ton und zählt vier Klicks vor. Dann singst du fünfmal „no“, immer auf diesem Ton. Jedes „no“ dauert zwei Klicks, das letzte vier.
+2. Dazu bewegt sich eine zweite Stimme. Beim ersten Mal spielt die App auch deinen Ton leise mit, er klingt wie eine Orgel. Die andere Stimme klingt wie ein Klavier.
+3. Beim zweiten Mal singst du allein gegen die zweite Stimme. Bleib auf deinem Ton, egal wohin sie geht.
+
+**Gelingt, wenn** dein letztes „no“ genauso hoch ist wie dein erstes.
+
+**Typischer Fehler:** Du rutschst der anderen Stimme hinterher. **Was hilft:** Leiser singen und den eigenen Ton in Gedanken weiterhören. Du kannst dir auch ein Ohr locker zuhalten, dann hörst du dich besser.
+
+*Für die App, Noten:* oben deine Stimme, unten die andere. Viertel = 72.
+
+```abc
+X:1
+M:4/4
+L:1/4
+Q:1/4=72
+K:C
+V:1 clef=treble
+G2 G2 | G2 G2 | G4 |]
+w: no no no no no
+V:2 clef=treble
+E2 F2 | E2 D2 | C4 |]
+```
+
+**Varianten:**
+- **Über der anderen:** Jetzt bewegt sich auch deine Stimme: drei Töne hinauf und wieder zurück, immer ein Stück über der anderen. Deine Stimme klingt wie eine Orgel. Wenn du magst, hör erst nur zu und tippe auf „Noch mal“.
+- **Unter der anderen:** Dieselbe Bewegung, aber du singst die tiefere Stimme. Deine klingt wieder wie eine Orgel. Die höhere hört man leichter, deshalb ist das schwerer.
+
+*Noten zu „Über der anderen“:*
+
+```abc
+X:1
+M:4/4
+L:1/4
+Q:1/4=72
+K:C
+V:1 clef=treble
+E2 F2 | G2 F2 | E4 |]
+w: no no no no no
+V:2 clef=treble
+C2 D2 | E2 D2 | C4 |]
+```
+
+*Noten zu „Unter der anderen“:*
+
+```abc
+X:1
+M:4/4
+L:1/4
+Q:1/4=72
+K:C
+V:1 clef=treble
+C2 D2 | E2 D2 | C4 |]
+w: no no no no no
+V:2 clef=treble
+E2 F2 | G2 F2 | E4 |]
+```
+
+### Im Kopf weitersingen
+
+*Für die App: Quelle N (23.12.2026) · Begleitung: Tonarten C bis E, mit Klicks; beim Mitsingen schweigt die App in der Mitte*
+
+**In der Liste:** Den nächsten Ton schon vorher hören
+
+**Wozu:** Wer den nächsten Ton schon im Kopf hört, trifft ihn sicherer. Das hilft bei jedem Einsatz im Chor.
+
+**So geht's:**
+1. Hör dir die neun Töne einmal ganz an, fünf hinauf und wieder hinunter.
+2. Dann singst du auf „no“ mit: die ersten drei Töne hörbar, die drei blassen in der Mitte nur in Gedanken, die letzten drei wieder hörbar.
+3. In der Mitte schweigt auch die App. Nur die Klicks laufen weiter.
+
+**Gelingt, wenn** du nach der Stille denselben Ton singst wie die App.
+
+**Typischer Fehler:** In der Stille wartest du nur. Der nächste Ton kommt dann zu spät oder daneben. **Was hilft:** Bewege in der Stille die Lippen mit, als würdest du weitersingen.
+
+*Für die App, Noten:* 1 – 2 – 3 – (4 – 5 – 4) – 3 – 2 – 1, die Töne in Klammern stumm. Viertel = 72.
+
+```abc
+X:1
+M:4/4
+L:1/4
+Q:1/4=72
+K:C
+C D E F | G F E D | C4 |]
+w: no no no * * * no no no
+```
+
+**Varianten:**
+- **Nur Anfang und Ende:** Du singst nur den ersten und den letzten Ton. Alles dazwischen läuft im Kopf.
+
+*Noten zu „Nur Anfang und Ende“:*
+
+```abc
+X:1
+M:4/4
+L:1/4
+Q:1/4=72
+K:C
+C D E F | G F E D | C4 |]
+w: no * * * * * * * no
+```
+
 ---
 
 ## Text und Aussprache
@@ -769,13 +1082,13 @@ G,4- | G,4- | G,4- | G,4- | G,4 |]
 
 *Für die App: Quelle D „Konsonanten gemeinsam“ · Begleitung: ein Ton zwischen d′ und g′, mit Klicks*
 
+**In der Liste:** Damit man den Text versteht
+
 **Wozu:** Der Text wird verständlich, und der Rhythmus bleibt klar.
 
 **So geht's:**
-1. Tippe auf „Start“. Die App spielt den Ton kurz vor und zählt vier Klicks vor.
-2. Beim ersten Durchgang sprichst du die Zeile zu den Klicks, auf jeden Klick eine Silbe: Lob – und – Dank – sei – Gott. „Gott“ dauert zwei Klicks, auf den Klick danach kommt das „t“. Die Konsonanten sprichst du übertrieben deutlich.
-3. Ab dem zweiten Durchgang singst du die Zeile auf dem Ton, genauso verteilt. Jeder Konsonant kommt kurz vor dem Klick, der Vokal genau auf den Klick.
-4. Nach jedem Durchgang geht der Ton einen halben Ton höher. Ganz oben kehrt die App um und geht wieder hinunter bis zum Anfang, dann hört sie auf. Mit „Nicht höher“ geht es gleich wieder abwärts, mit „Stopp“ hörst du jederzeit auf.
+1. Beim ersten Mal sprichst du die Zeile nur zu den Klicks, auf jeden Klick eine Silbe: Lob – und – Dank – sei – Gott. „Gott“ dauert zwei Klicks, auf den Klick danach kommt das „t“. Die Konsonanten sprichst du übertrieben deutlich.
+2. Ab dem zweiten Mal singst du die Zeile auf dem Ton, genauso verteilt. Die Konsonanten kommen kurz vor dem Klick, damit der Vokal genau auf dem Klick liegt. Nur das letzte „t“ kommt genau auf den Klick.
 
 **Gelingt, wenn** die Vokale genau auf den Klicks liegen und das „t“ am Ende genau auf seinem Klick kommt.
 
@@ -794,7 +1107,7 @@ w: Lob und Dank sei Gott
 ```
 
 **Varianten:**
-- **Fünf Töne abwärts:** Die App spielt fünf Töne abwärts vor, du singst die Zeile darauf, eine Silbe je Ton. Die Konsonanten bleiben so deutlich, auch wenn sich der Ton bewegt.
+- **Fünf Töne abwärts:** Hier hörst du erst zu, statt zu sprechen: Die App spielt fünf Töne abwärts vor. Dann singst du die Zeile darauf, eine Silbe je Ton. Die Konsonanten bleiben so deutlich, auch wenn sich der Ton bewegt.
 - **Leise, aber deutlich:** Dieselbe Zeile leise. Die Vokale werden leise, die Konsonanten nicht.
 
 *Für die App, Varianten:* „Fünf Töne abwärts“: 5 – 4 – 3 – 2 – 1, Tonarten C bis E, mit Zuhör-Durchgang wie bei den Mustern.
@@ -831,13 +1144,14 @@ w: Lob und Dank sei Gott
 
 *Für die App: Quelle S „Stimme abkühlen“ (abgenommen) · Begleitung: Tonarten C abwärts bis G darunter*
 
+**In der Liste:** Nach langem Singen zur Ruhe kommen
+
 **Wozu:** Nach dem Singen die Stimme ruhig zur Sprechstimme zurückführen. Wie nach einem Lauf: langsam ausgehen, statt plötzlich stehen zu bleiben.
 
 **So geht's:**
-1. Tippe auf „Start“ und hör dir das Muster an: kleine Wellen nach unten.
-2. Summe leise auf „m“ mit, leiser als beim Einsingen.
-3. Die App geht jedes Mal einen halben Ton tiefer und hört nach sechs Durchgängen von selbst auf. Sind die Töne schon vorher ungefähr so tief wie deine Sprechstimme, tippe auf „Stopp“. Wie tief deine Sprechstimme ist, hörst du, wenn du einmal ganz entspannt „Hallo, wie geht’s?“ sagst.
-4. Sprich zum Schluss auf dieser Höhe ruhig ein paar Worte.
+1. Hör dir die Töne einmal an: kleine Wellen nach unten. Dann summst du leise auf „m“ mit, leiser als beim Einsingen.
+2. Es geht jedes Mal ein kleines Stück tiefer. Sind die Töne so tief wie deine Sprechstimme, tippe auf „Stopp“. Wie tief sie ist, hörst du, wenn du entspannt „Hallo, wie geht’s?“ sagst.
+3. Sprich zum Schluss auf dieser Höhe ruhig ein paar Worte.
 
 **Gelingt, wenn** sich deine Sprechstimme danach frei und ruhig anfühlt.
 
@@ -907,11 +1221,11 @@ Spannung in Nacken, Schultern und Kiefer überträgt sich auf den Hals. Der Ton 
 
 **Kurz:** Kurz und oft üben bringt mehr als selten und lang.
 
-Zehn Minuten an mehreren Tagen bringen mehr als eine Stunde am Abend vor der Probe. Am besten immer gleich: kurz lockern und atmen, die Stimme einsingen, dann eine Stelle üben. Der Ablauf „Einsingen zu Hause“ führt dich durch den Anfang.
+Zehn Minuten an mehreren Tagen bringen mehr als eine Stunde am Abend vor der Probe. Am besten immer gleich: kurz lockern und atmen, die Stimme einsingen, dann eine Stelle üben. Durch das Einsingen führt dich „Einsingen zu Hause“.
 
 Bei einem Lied nicht immer von vorn beginnen, sondern die zwei oder drei Stellen üben, die in der Probe unsicher waren. Erst den Rhythmus, dann die Töne, dann mit Text.
 
-Unter „Chorlieder üben“ hörst du zuerst deine Stimme laut und singst mit. Dann hörst du die anderen Stimmen und hältst deine Stimme dazu.
+Unter „Lieder“ hörst du zuerst „Nur {stimme}“ und singst mit, dann „{stimme} laut“. Zuletzt wählst du „Ohne {stimme}“ und hältst deine Stimme gegen die anderen. Mit „Stelle“ wiederholt die App nur die Takte, die noch nicht sitzen.
 
 Sich selbst mit dem Handy aufnehmen und anhören zeigt, was man beim Singen nicht hört.
 
@@ -927,7 +1241,7 @@ Räuspere dich nicht. Häufiges Räuspern reizt die Stimmlippen. Besser einen Sc
 
 Rede nicht gegen Lärm an und flüstere nicht gepresst. Beides strengt die Stimme mehr an als ruhiges Sprechen.
 
-Plane Pausen ein. Als Faustregel: etwa zehn Minuten Ruhe nach anderthalb Stunden Stimmgebrauch. Nach dem Singen hilft der Ablauf „Nach dem Singen“.
+Plane Pausen ein. Als Faustregel: etwa zehn Minuten Ruhe nach anderthalb Stunden Stimmgebrauch. Nach langem Singen hilft „Nach dem Singen“ zum Abkühlen.
 
 ### Wenn die Stimme müde wird
 
@@ -941,7 +1255,7 @@ Dann leiser und leichter singen, schwierige Stellen nur in Gedanken mitsingen, o
 
 Ein einfacher Test: mit flatternden Lippen von tief nach hoch gleiten. Geht das nicht frei, schone die Stimme.
 
-Hält Heiserkeit länger als einige Wochen an, gehört sie zum Arzt, am besten zum HNO-Arzt.
+Bist du länger als drei Wochen heiser, lass es ärztlich abklären, am besten in einer HNO-Praxis.
 
 ### Deutsch singen
 
@@ -963,23 +1277,25 @@ Konsonanten kommen kurz vor dem Schlag, damit der Vokal pünktlich ist (Übung �
 
 ## Abläufe
 
-Daniel: Beide Abläufe soll es geben (27.11.2026). Wie sie aufgebaut sind, ist Vorschlag. Je Schritt wählt die App von Mal zu Mal die nächste Möglichkeit. Bei Übungen mit Begleitung erscheint „Weiter“ nach zwei Durchgängen, bei Übungen ohne Begleitung gleich. Den Strohhalm wählt die App für alle; die Frage danach in den Einstellungen gibt es seit 10.12.2026 nicht mehr.
+Daniel: Beide Abläufe soll es geben (27.11.2026). Wie sie aufgebaut sind, ist Vorschlag. Je Schritt wählt die App von Mal zu Mal die nächste Möglichkeit. „Einsingen zu Hause“ gibt es kurz (Schritte mit „kurz“) und ausführlich (alle). „Weiter“ geht jederzeit. Den Strohhalm wählt die App für alle; die Frage danach in den Einstellungen gibt es seit 10.12.2026 nicht mehr.
 
 ### Einsingen zu Hause
 
-**Kurz:** Etwa fünf Minuten. Die App führt dich durch fünf Übungen. Mit „Weiter“ kommst du zur nächsten.
+**Kurz:** Die App führt dich Schritt für Schritt, von locker werden bis zum Singen.
 
 | Schritt | Möglichkeiten, von Mal zu Mal die nächste |
 | --- | --- |
-| Körper | Nacken und Schultern lösen · Nacken und Schultern lösen: Strecken und gähnen · Nacken und Schultern lösen: Ausschütteln |
+| Körper (kurz) | Nacken und Schultern lösen · Nacken und Schultern lösen: Strecken und gähnen · Nacken und Schultern lösen: Ausschütteln |
 | Atem | In die Flanken atmen · Langes Ausatmen auf „s“ · Kurze Stöße: sch – sch – sch |
-| Stimme in Gang bringen | Vom Summen ins „a“ · Lippenflattern · Singen durch den Strohhalm |
-| Von oben | Fünf Töne abwärts · Fünf Töne abwärts: Auf „no“ und „na“ |
+| Stimme in Gang bringen (kurz) | Vom Summen ins „a“ · Lippenflattern · Singen durch den Strohhalm |
+| Von oben nach unten (kurz) | Fünf Töne abwärts · Fünf Töne abwärts: Auf „no“ und „na“ |
 | Klang oder Beweglichkeit | Vokale auf einem Ton · Kurze Töne auf „ha“ |
+
+Zum Schluss: „Deine Stimme ist wach. Jetzt ist ein guter Moment für ein Lied.“
 
 ### Nach dem Singen
 
-**Kurz:** Etwa drei Minuten, nach der Probe oder nach langem Singen.
+**Kurz:** Die Stimme abkühlen, nach der Probe oder nach langem Singen.
 
 | Schritt | Möglichkeiten, von Mal zu Mal die nächste |
 | --- | --- |

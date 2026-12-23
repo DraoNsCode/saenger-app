@@ -1434,26 +1434,6 @@ body.tastatur :is(.reiter, .weiter-leiste) {
 .seiten-kopf.mit-zurueck {
   padding-top: 4px;
 }
-.ablauf-knoepfe {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-.ablauf-karte {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 14px;
-  border-radius: var(--rad);
-  background: var(--tinte);
-  color: #fff;
-  text-decoration: none;
-}
-.ablauf-karte span {
-  font-size: 0.9rem;
-  opacity: 0.85;
-}
 .sb-liste {
   list-style: none;
   margin: 0;
@@ -1576,19 +1556,6 @@ body.tastatur :is(.reiter, .weiter-leiste) {
 .sb-box.achtung {
   border-left: 4px solid var(--rot);
 }
-.sb-box.gelingt {
-  border-left: 4px solid var(--gruen);
-}
-.sb-mehr {
-  margin-top: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.sb-link {
-  color: var(--tinte);
-  font-weight: 700;
-}
 .sb-kurz {
   font-size: 1.12rem;
   font-weight: 700;
@@ -1600,12 +1567,6 @@ body.tastatur :is(.reiter, .weiter-leiste) {
   margin: 8px 0 0;
   color: var(--tinte-2);
   font-size: 0.95rem;
-}
-.ablauf-weiter {
-  margin-top: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
 }
 .schalter-zeile {
   display: flex;
@@ -1761,7 +1722,7 @@ h2, .abschnitt-titel, .runde-titel, .blatt-titel, .stimm-knopf strong {
 .stimm-knopf strong { font-size: 1.35rem; }
 
 /* Hauptknöpfe und gefüllte Flächen in Moosgrün */
-.knopf.haupt, .ablauf-karte, .chip.an, .tipp-flaeche.gedrueckt { background: var(--moos); }
+.knopf.haupt, .chip.an, .tipp-flaeche.gedrueckt { background: var(--moos); }
 .chip.an { border-color: var(--moos); }
 .knopf.haupt:hover { background: #33491f; }
 .weiter-leiste { background: linear-gradient(to top, var(--papier) 62%, rgba(238, 240, 229, 0)); }
@@ -2371,19 +2332,6 @@ a.themen-eintrag:hover {
 }
 
 /* ---------- Singen ---------- */
-.ablauf-karte {
-  position: relative;
-  min-height: 112px;
-  padding: 16px;
-  background: linear-gradient(135deg, #4b6b31, var(--moos) 70%);
-  box-shadow: 0 6px 18px rgba(38, 43, 30, 0.16);
-}
-.ablauf-karte strong {
-  font: 600 1.3rem/1.15 var(--titel);
-}
-.ablauf-karte:hover {
-  background: var(--moos);
-}
 .sb-themen {
   display: flex;
   flex-direction: column;
@@ -2401,9 +2349,6 @@ a.themen-eintrag:hover {
   background: var(--hover);
 }
 @media (min-width: 1000px) {
-  .ablauf-knoepfe {
-    max-width: 640px;
-  }
   /* Breit: die Gruppen in zwei Spalten */
   .sb-themen {
     display: block;
@@ -2597,76 +2542,6 @@ a.themen-eintrag:hover {
   min-width: 0;
   padding: 0 8px;
   font-size: 0.95rem;
-}
-
-/* ---------- Übungen in „Besser singen“ auf Handy und Tablet (10.12.2026, Claudes Wahl) ----------
-   Start, Stopp und Tempo stehen fest unten wie die Abspielleiste der Chorlieder; man liest die Anleitung und
-   kann jederzeit starten oder aufhören, ohne zu scrollen. Dafür sind die Reiter dort ausgeblendet, oben bleibt der Rückweg. */
-@media (max-width: 999px) {
-  body:has(.sb-steuerung) .reiter {
-    display: none;
-  }
-  body:has(.sb-steuerung) #inhalt {
-    padding-bottom: calc(132px + env(safe-area-inset-bottom));
-  }
-  .sb-steuerung {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 20;
-    margin: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: 'status status' 'knoepfe tempo';
-    align-items: center;
-    gap: 4px 10px;
-    padding: 8px max(12px, calc(50% - 320px)) calc(10px + env(safe-area-inset-bottom));
-    background: var(--blatt);
-    border-top: 1px solid var(--linie);
-    box-shadow: 0 -4px 16px rgba(38, 43, 30, 0.08);
-  }
-  .sb-steuerung .sb-status {
-    grid-area: status;
-    min-height: 1.3em;
-    font-size: 0.85rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .sb-steuerung .sb-status:empty::before {
-    content: 'Tippe auf „Start“.';
-  }
-  .sb-steuerung .sb-knoepfe {
-    grid-area: knoepfe;
-    flex-wrap: nowrap;
-    gap: 6px;
-  }
-  .sb-steuerung .sb-knoepfe .knopf {
-    flex: 1 1 0;
-    min-width: 0;
-    min-height: 48px;
-    padding: 0 10px;
-  }
-  .sb-steuerung .sb-tempo {
-    grid-area: tempo;
-    gap: 4px;
-  }
-  .sb-steuerung .sb-tempo .knopf.klein {
-    min-height: 48px;
-    border-radius: 50%;
-    padding: 0;
-    font-size: 1.2rem;
-  }
-  .sb-steuerung .sb-tempo-wert {
-    min-width: 4.6em;
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
-  /* Ohne Tempo (Anfangston) füllen die Knöpfe die Zeile */
-  .sb-steuerung:not(:has(.sb-tempo)) .sb-knoepfe {
-    grid-column: 1 / -1;
-  }
 }
 
 /* ---------- Anmeldung: eine Karte mit Umschalter und Formular (10.12.2026, Claudes Wahl) ---------- */
@@ -4544,4 +4419,337 @@ body.ohne-reiter #inhalt:has(.mit-leiste) {
   .lied-fach-zu {
     right: 4px;
   }
+}
+
+/* ---------- Singen-Bereich (23.12.2026, Claudes Wahl, ENTSCHEIDUNGEN.md „Singen-Bereich“) ---------- */
+.einsingen-karte {
+  padding: 18px;
+  border-radius: var(--rad);
+  background: linear-gradient(135deg, #4b6b31, var(--moos) 70%);
+  box-shadow: 0 6px 18px rgba(38, 43, 30, 0.16);
+  color: #fff;
+}
+.einsingen-karte h2 {
+  margin: 0;
+  font: 600 1.5rem/1.15 var(--titel);
+}
+.einsingen-karte p {
+  margin: 4px 0 14px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.einsingen-knoepfe {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.einsingen-knoepfe .knopf {
+  flex-direction: column;
+  gap: 1px;
+  min-height: 58px;
+  padding: 0 8px;
+  color: var(--moos);
+}
+.einsingen-knoepfe .knopf:hover {
+  background: #fff;
+}
+.einsingen-knoepfe small {
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--tinte-2);
+}
+.nachher-zeile {
+  margin: 10px 0 24px;
+}
+.sb-umschalter {
+  display: flex;
+}
+.sb-umschalter .umschalter-teil {
+  flex: 1 1 auto;
+  justify-content: center;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+.seite-singen .sb-thema:first-child .abschnitt {
+  margin-top: 8px;
+}
+.sb-eintrag {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 12px 10px 16px;
+}
+.sb-eintrag > svg {
+  flex: none;
+  color: var(--tinte-3);
+}
+.sb-eintrag-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.sb-titel {
+  line-height: 1.3;
+}
+.sb-wozu {
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+.sb-zeit {
+  flex: none;
+  font-size: 0.88rem;
+  color: var(--tinte-2);
+}
+/* Wo hakt es? */
+.sb-hilft {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.sb-hilft li {
+  display: flex;
+  gap: 10px;
+}
+.sb-hilft svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--gruen);
+}
+.sb-hinweis {
+  margin: 0 2px 12px;
+}
+/* Eine Übung: Noten oben, Text darunter */
+.sb-varianten.eine-zeile {
+  position: relative;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -18px 12px;
+  padding: 0 18px;
+}
+.sb-varianten.eine-zeile::-webkit-scrollbar {
+  display: none;
+}
+.sb-varianten.eine-zeile .chip {
+  flex: none;
+  min-height: 44px;
+}
+.sb-variante-text {
+  border-left-color: var(--moos);
+}
+.seite-uebung .sb-noten {
+  margin: 0 0 14px;
+  border: var(--rand);
+}
+.sb-noten .stumm {
+  opacity: 0.35;
+}
+.sb-klappe {
+  margin: 6px 0 12px;
+}
+.sb-klappe summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--moos);
+  font-weight: 700;
+  cursor: pointer;
+}
+.sb-klappe summary::before {
+  content: '›';
+  width: 1.1em;
+  font-size: 1.3rem;
+}
+.sb-klappe[open] summary::before {
+  transform: rotate(90deg) translate(2px, 4px);
+}
+.sb-merke {
+  margin: 18px 0 0;
+  border: var(--rand);
+  border-radius: var(--rad);
+  background: var(--blatt);
+  overflow: hidden;
+}
+.sb-merke > div {
+  padding: 11px 16px;
+}
+.sb-merke > div + div {
+  border-top: 1px solid var(--linie);
+}
+.sb-merke dt {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--tinte-2);
+}
+.sb-merke .gelingt {
+  background: var(--gruen-hell);
+}
+.sb-merke .gelingt dt {
+  color: var(--moos);
+}
+.sb-merke dd {
+  margin: 1px 0 0;
+}
+/* Leiste: Stand und Tempo, darunter die Knöpfe */
+.sb-stand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+}
+.sb-stand .sb-status {
+  flex: 1;
+  min-height: 0;
+  line-height: 1.3;
+}
+.sb-stand .sb-status.gross {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--moos);
+}
+.sb-tempo {
+  flex: none;
+  gap: 2px;
+}
+.sb-tempo .knopf.klein {
+  width: 44px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.2rem;
+}
+.sb-tempo-mitte {
+  display: grid;
+  justify-items: center;
+  min-width: 3.6em;
+  line-height: 1.15;
+}
+.sb-tempo-mitte small {
+  font-size: 0.72rem;
+  color: var(--tinte-2);
+}
+.sb-tempo-wert {
+  min-width: 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--tinte);
+}
+.sb-bahn {
+  height: 3px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.sb-lauf {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--gruen);
+  transition: width 0.4s;
+}
+.sb-steuerung .sb-knoepfe {
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+.sb-steuerung .sb-knoepfe .knopf {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+@media (max-width: 400px) {
+  .sb-steuerung .sb-knoepfe .knopf {
+    font-size: 0.98rem;
+    gap: 5px;
+  }
+}
+@media (max-width: 999px) {
+  body:has(.sb-steuerung) .reiter {
+    display: none;
+  }
+  body:has(.sb-steuerung) #inhalt {
+    padding-bottom: calc(148px + env(safe-area-inset-bottom));
+  }
+  .sb-steuerung {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    margin: 0;
+    gap: 6px;
+    padding: 0 max(12px, calc(50% - 320px)) calc(10px + env(safe-area-inset-bottom));
+    background: var(--blatt);
+    border-top: 1px solid var(--linie);
+    box-shadow: 0 -4px 16px rgba(38, 43, 30, 0.08);
+  }
+  .sb-bahn {
+    margin: 0 calc(-1 * max(12px, calc(50vw - 320px)));
+    border-radius: 0;
+  }
+}
+@media (min-width: 1000px) {
+  .einsingen-karte,
+  .nachher-zeile,
+  .sb-umschalter,
+  .seite-singen > .sb-liste {
+    max-width: 640px;
+  }
+  /* Beide Spalten beginnen auf derselben Höhe */
+  .seite-singen .sb-thema .abschnitt {
+    margin-top: 8px;
+  }
+  .seite-singen .sb-thema {
+    padding-bottom: 22px;
+  }
+  .seite-uebung .sb-uebung,
+  .seite-uebung > .sb-liste,
+  .seite-rat > * {
+    max-width: 640px;
+  }
+  .seite-rat > .knopf {
+    width: max-content;
+  }
+  .sb-steuerung {
+    padding: 8px 16px 14px;
+    border: var(--rand);
+    border-radius: var(--rad);
+    background: var(--blatt);
+    margin: 0 0 18px;
+  }
+  .sb-varianten.eine-zeile {
+    flex-wrap: wrap;
+    margin: 0 0 14px;
+    padding: 0;
+  }
+}
+/* Einsingen: wie weit man ist; zurück durch Antippen */
+.ablauf-schritte {
+  display: flex;
+  gap: 5px;
+  max-width: 640px;
+}
+.ablauf-schritte > * {
+  flex: 1;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(var(--linie), var(--linie)) center / 100% 5px no-repeat;
+}
+.ablauf-schritte .fertig {
+  background-image: linear-gradient(var(--gruen), var(--gruen));
+  cursor: pointer;
+}
+.ablauf-schritte .jetzt {
+  background-image: linear-gradient(var(--gold), var(--gold));
+}
+.ablauf-schritt + .seiten-kopf {
+  padding-top: 0;
+  margin-top: 4px;
+}
+.ablauf-ende {
+  margin: 24px 0 0;
 }

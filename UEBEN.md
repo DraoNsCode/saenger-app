@@ -60,6 +60,8 @@ Für alle drei gilt als Vorschlag: keine Punkte, keine Runden, kein Fortschritt,
 
 ### Themen und Übungen
 
+Stand 27.11.2026. Seit 23.12.2026 sind drei Übungen dazugekommen und „Wo hakt es?“, siehe ENTSCHEIDUNGEN.md „Singen-Bereich“. Der gültige Text steht in [inhalt/stimmbildung.md](inhalt/stimmbildung.md).
+
 Quelle: **D** = Familie aus „dirigenten-app-uebungen“, **S** = Übung oder Erklärung aus dem Steinbruch „chor-uebungen“, **N** = neu. Begleitung: **ja** = die App spielt Töne, **Takt** = die App gibt nur Schläge, **–** = ohne Klang.
 
 **Körper und Haltung**
