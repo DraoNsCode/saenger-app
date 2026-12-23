@@ -323,6 +323,11 @@ a {
   }
 }
 
+/* Bei offener Tastatur keine Leisten unten (js/app.js) */
+body.tastatur :is(.reiter, .weiter-leiste) {
+  display: none;
+}
+
 /* Der Weg: Knopf „Weiter“ unten */
 .weiter-leiste {
   position: fixed;

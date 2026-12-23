@@ -44,6 +44,26 @@ document.querySelectorAll('.reiter a').forEach((a) =>
   })
 );
 
+// Solange die Tastatur offen ist, sind die Reiter weg (Daniel, 23.12.2026: „Wenn ich scrolle, während die Tastatur oben ist,
+// kommt die Menüleiste von unten in die Mitte des Bildes“). Die Tastatur verkleinert nur den sichtbaren Ausschnitt, nicht die
+// Seite; beim Rollen wandert der Ausschnitt nach unten, und die unten festgemachte Leiste kommt mit ins Bild.
+const FELD = 'textarea, input:not([type=checkbox], [type=radio], [type=range], [type=button])';
+if (window.visualViewport) {
+  const vv = window.visualViewport;
+  let breite = 0;
+  let hoch = 0; // Höhe ohne Tastatur
+  const pruefeTastatur = () => {
+    const h = vv.height * vv.scale;
+    if (window.innerWidth !== breite) hoch = 0; // gedreht
+    breite = window.innerWidth;
+    hoch = Math.max(hoch, h, document.documentElement.clientHeight);
+    document.body.classList.toggle('tastatur', !!document.activeElement?.matches(FELD) && h < hoch * 0.8);
+  };
+  vv.addEventListener('resize', pruefeTastatur);
+  document.addEventListener('focusin', pruefeTastatur);
+  document.addEventListener('focusout', () => setTimeout(pruefeTastatur)); // danach ist erst bekannt, was den Fokus hat
+}
+
 function geheZu(adresse) {
   if (location.hash === adresse) zeige();
   else location.hash = adresse;

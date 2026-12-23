@@ -252,6 +252,21 @@ async function pruefeGeraet(browser, basis, geraet) {
     await seite.waitForSelector('.lied-marke');
     await bild('ueben-lieder-zettel');
     await seite.locator('.lieder-filter .chip', { hasText: 'Alle' }).click();
+    // Offene Tastatur (nachgestellt, der Test-Browser hat keine): Die Reiter dürfen beim Rollen nicht ins Bild kommen
+    if (geraet.name === 'handy') {
+      const tastatur = (hoehe) => seite.evaluate((v) => {
+        if (v) Object.defineProperty(visualViewport, 'height', { value: v, configurable: true });
+        else delete visualViewport.height;
+        visualViewport.dispatchEvent(new Event('resize'));
+      }, hoehe);
+      const reiter = seite.locator('.reiter');
+      await seite.locator('input[type=search]').focus();
+      if (!(await reiter.isVisible())) probleme.push(`${geraet.name}, ${wo}: Die Reiter fehlen ohne Tastatur`);
+      await tastatur(480);
+      if (await reiter.isVisible()) probleme.push(`${geraet.name}, ${wo}: Die Reiter sind bei offener Tastatur zu sehen`);
+      await tastatur(null);
+      if (!(await reiter.isVisible())) probleme.push(`${geraet.name}, ${wo}: Die Reiter kommen nach der Tastatur nicht zurück`);
+    }
   });
   // Ein Lied mit Noten anhören (Lieder-Bereich, 23.12.2026): Start, umschalten, blättern, PDF öffnen, Antippen, Weiter,
   // Stelle, Tempo. Die Leiste steht fest unten (Handy) oder rechts (PC), deshalb Bilder nur vom Bildschirm.
