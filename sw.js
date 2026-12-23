@@ -1,7 +1,7 @@
 // Service Worker: Die App startet auch ohne Internet und bei schlechtem Netz schnell (Claudes Wahl, 23.12.2026).
 // Er kommt ohne Build-Schritt aus und ohne eine Liste von Dateien, die jemand pflegen müsste:
 //
-//   Code (index.html, js, css)  Gehört zu einer Veröffentlichung. GitHub Pages gibt allen Dateien einer Veröffentlichung
+//   Code (index.html, js, css)  Gehört zu einer Veröffentlichung. GitHub Pages gibt allen Dateien einer Veröffentlichung fast
 //                               dieselbe Zeit (Last-Modified). Bei jedem Start fragt die App kurz nach index.html: gleiche
 //                               Zeit, dann kommt alles vom Gerät; neue Zeit, dann alles aus dem Netz. Nach einem Push sieht
 //                               man also sofort den neuen Stand. Antwortet das Netz nicht, startet der letzte vollständige.
@@ -16,6 +16,8 @@
 const FEST = 'saenger-app/fest-b75c539bc2bb';
 const BILDER = 'saenger-app/bilder';
 const CODE = 'saenger-app/code-';
+// Innerhalb einer Veröffentlichung liegen die Zeiten bis zu 4 s auseinander, zwei folgen frühestens nach 47 s (gemessen am 23.12.2026)
+const SPANNE = 15000;
 const FRIST = 3000; // so lange wartet der Start auf das Netz, wenn ein Stand auf dem Gerät liegt (ms)
 
 const START = new URL('./', self.registration.scope).href;
@@ -23,11 +25,18 @@ const MARKE = new URL('./vollstaendig', START).href; // liegt in einem Code-Spei
 
 let stand = null; // Name des Code-Speichers, aus dem die offene Seite kommt
 
-const zeitVon = (antwort) => antwort?.headers.get('Last-Modified') || null;
+const zeitVon = (antwort) => Date.parse(antwort?.headers.get('Last-Modified')) || 0;
+const gleicheFassung = (a, b) => a > 0 && b > 0 && Math.abs(a - b) <= SPANNE;
+const zeitImNamen = (name) => Number(name.slice(CODE.length));
 
 // Code-Speicher, der neueste zuerst
 async function staende() {
-  return (await caches.keys()).filter((n) => n.startsWith(CODE)).sort((a, b) => Number(b.slice(CODE.length)) - Number(a.slice(CODE.length)));
+  return (await caches.keys()).filter((n) => n.startsWith(CODE)).sort((a, b) => zeitImNamen(b) - zeitImNamen(a));
+}
+// Der Speicher, zu dem diese Startseite gehört, sonst der Name für einen neuen
+async function speicherZu(startseite) {
+  const zeit = zeitVon(startseite) || Date.now();
+  return (await staende()).find((n) => gleicheFassung(zeitImNamen(n), zeit)) || CODE + zeit;
 }
 async function vollstaendiger() {
   for (const n of await staende()) if (await (await caches.open(n)).match(MARKE)) return n;
@@ -63,7 +72,7 @@ async function seite(e) {
   };
   const netz = fetch(START, { cache: 'no-cache' }).then(async (r) => {
     if (!r.ok) throw new Error(`Start ${r.status}`);
-    const name = CODE + (Date.parse(zeitVon(r)) || Date.now());
+    const name = await speicherZu(r);
     const c = await caches.open(name);
     if (!(await c.match(START))) {
       await c.put(START, r.clone());
@@ -97,7 +106,7 @@ async function code(url) {
   const c = await caches.open(name);
   const da = await c.match(url);
   // Passt die Zeit nicht zur Startseite (mitten in einer Veröffentlichung geladen), lieber noch einmal nachsehen
-  if (da && zeitVon(da) && zeitVon(da) === zeitVon(await c.match(START))) return da;
+  if (da && gleicheFassung(zeitVon(da), zeitImNamen(name))) return da;
   try {
     const r = await hole(url, name);
     return r.ok || !da ? r : da;
@@ -157,7 +166,7 @@ async function vorrat({ code: codeDateien, fest: feste, bilder }) {
     // Der allererste Besuch: Die Seite kam noch ohne dieses Skript
     const r = await fetch(START, { cache: 'no-cache' });
     if (!r.ok) return;
-    name = CODE + (Date.parse(zeitVon(r)) || Date.now());
+    name = await speicherZu(r);
     await (await caches.open(name)).put(START, r);
     stand ??= name;
   }
@@ -166,7 +175,7 @@ async function vorrat({ code: codeDateien, fest: feste, bilder }) {
   // Ohne die Schriften und die Bibliothek für die Notenbilder läuft die App nicht
   if (!(await holeFehlende(feste.filter((u) => !/pdfjs/.test(u)), FEST, 2))) return;
   await (await caches.open(name)).put(MARKE, new Response('ja'));
-  for (const n of await staende()) if (Number(n.slice(CODE.length)) < Number(name.slice(CODE.length))) await caches.delete(n);
+  for (const n of await staende()) if (zeitImNamen(n) < zeitImNamen(name)) await caches.delete(n);
   for (const n of await caches.keys()) if (n.startsWith('saenger-app/fest-') && n !== FEST) await caches.delete(n);
 
   await holeFehlende(feste, FEST, 1);

@@ -20,7 +20,7 @@ const TYPEN = {
   '.wasm': 'application/wasm',
 };
 
-// stand: Zeit der Veröffentlichung wie bei GitHub Pages, für alle Dateien dieselbe (pruefung/klicktest-offline.mjs). Als Funktion, damit
+// stand(pfad): Zeit der Veröffentlichung wie bei GitHub Pages (pruefung/klicktest-offline.mjs). Als Funktion, damit
 // der Test eine neue Veröffentlichung nachstellen kann. ersetze(pfad, inhalt): geänderter Inhalt einer Datei
 export function starteServer({ stand = null, ersetze = (_, inhalt) => inhalt, melde = () => {} } = {}) {
   const server = createServer(async (req, res) => {
@@ -33,7 +33,7 @@ export function starteServer({ stand = null, ersetze = (_, inhalt) => inhalt, me
     melde(pfad);
     try {
       const inhalt = ersetze(pfad, await readFile(datei));
-      res.writeHead(200, { 'Content-Type': TYPEN[path.extname(datei)] || 'application/octet-stream', ...(stand && { 'Last-Modified': stand().toUTCString() }) });
+      res.writeHead(200, { 'Content-Type': TYPEN[path.extname(datei)] || 'application/octet-stream', ...(stand && { 'Last-Modified': stand(pfad).toUTCString() }) });
       res.end(inhalt);
     } catch {
       res.writeHead(404).end();

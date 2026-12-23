@@ -18,8 +18,12 @@ let stand = new Date('2026-12-20T10:00:00Z');
 let fassung = 'Üben';
 let traege = 0; // ms, die der Server vor jeder Antwort wartet
 let anfragen = [];
+// Wie bei GitHub Pages (gemessen am 23.12.2026): Innerhalb einer Veröffentlichung liegen die Zeiten einige Sekunden auseinander, und
+// auch dieselbe Datei kann beim nächsten Mal eine andere tragen, je nachdem, welcher Server antwortet
+let server3 = 0;
+const zeitFuer = (p) => new Date(stand.getTime() + [0, 3000, 4000][/^\/(index\.html)?$/.test(p) ? server3++ % 3 : p.length % 3]);
 const server = await starteServer({
-  stand: () => stand,
+  stand: zeitFuer,
   melde: (p) => anfragen.push(p),
   ersetze: (p, inhalt) => (p === '/' || p === '/index.html' ? Buffer.from(inhalt.toString().replace('<span>Üben</span>', `<span>${fassung}</span>`)) : inhalt),
 });
