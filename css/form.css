@@ -1,0 +1,2005 @@
+/* Sänger-App – Bühne und Blatt (Daniel, 25.12.2026: „Sieht sehr gut aus, baue das so ein.“, ENTSCHEIDUNGEN.md „Bereich 12“).
+   Jede Seite hat zwei Flächen: die dunkle Bühne mit dem, was jetzt dran ist, und das helle Blatt mit der gewölbten Kante, auf
+   dem man liest und auswählt. Am Handy liegt das Blatt unten, am PC rechts.
+   Feste Formen: oranger Kreis = hier klingt etwas · Pille = weiter · Zeile ohne Kasten = Liste und Auswahl · Wort mit Strich =
+   gewählter Teil · höchstens ein gemaltes Bild je Seite.
+   Diese Datei liegt über der Schicht „grund“ (css/app.css) und gewinnt immer. Sie gilt nur mit der Klasse „app“ an html:
+   Anmelden, Stimmwahl und Vorstellung (js/app.js, setzeStreifen) behalten ihr eigenes Bild. */
+
+.app {
+  --papier: #faf6ea;
+  --blatt: #faf6ea;
+  --weiss: #fffdf6;
+  --creme: #f3e8cb;
+  --creme-leise: rgba(243, 232, 203, 0.78);
+  --nacht: #26392c;
+  --linie: #ddd5bd;
+  --klang: #c4500f; /* Weiß darauf 4,8 : 1 */
+  --moos: #3c5a2a;
+  --gold: #b5480f;
+  --gold-tief: #b5480f;
+  --schatten: none;
+  --reiter-hoehe: 78px;
+  --rundung: 50% 50% 0 0 / 30px 30px 0 0;
+  background: var(--nacht);
+}
+.app body {
+  background: none; /* sonst läge er am PC über der Fläche des Blatts */
+}
+.app #inhalt {
+  max-width: none;
+  padding: 0;
+}
+.app .seite {
+  max-width: none;
+}
+
+/* ---------- Knöpfe ---------- */
+.app .knopf.haupt {
+  border-radius: 30px;
+  background: var(--moos);
+  box-shadow: none;
+}
+.app .knopf.haupt:hover {
+  background: #2f4820;
+}
+.app .knopf:disabled {
+  opacity: 1;
+}
+.app .knopf.zweit:disabled {
+  color: #77745f;
+}
+.app .knopf.haupt:disabled {
+  background: #ddd8c4;
+  color: #6d6a58;
+  cursor: default;
+}
+.app .knopf.zweit {
+  border: 1.5px solid #a9a68c;
+  border-radius: 30px;
+  background: none;
+}
+.app .knopf.zweit:hover {
+  border-color: var(--tinte);
+}
+/* Hier klingt etwas: heller Knopf mit orangem Kreis. Er liegt sichtbar auf, damit man sieht, dass man darauf drückt
+   (Daniel, 25.12.2026, zu den runden Knöpfen fürs Einsingen). */
+.klang-knopf {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 6px 22px 6px 7px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--creme);
+  box-shadow: 0 3px 0 #b9a777, 0 9px 18px rgba(12, 22, 15, 0.28);
+  color: #22301f;
+  font: 700 1.05rem/1.2 var(--schrift);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.klang-knopf:hover {
+  background: #fbf3dc;
+}
+.klang-knopf:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 #b9a777, 0 3px 8px rgba(12, 22, 15, 0.28);
+}
+.klang-kreis {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--klang);
+  color: #fff;
+}
+.klang-knopf strong,
+.klang-knopf small {
+  display: block;
+  line-height: 1.2;
+}
+.klang-knopf small {
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+.bogen .klang-knopf {
+  background: var(--weiss);
+  box-shadow: 0 0 0 1.5px var(--linie), 0 3px 0 1px #d3c9a8;
+}
+.bogen .klang-knopf:active {
+  box-shadow: 0 0 0 1.5px var(--linie), 0 0 0 1px #d3c9a8;
+}
+
+/* ---------- Bühne ---------- */
+.app .kopf {
+  position: relative;
+  margin: 0;
+  color: var(--creme);
+}
+.app .kopf h1 {
+  font-size: 2.35rem;
+  line-height: 1.06;
+  color: var(--creme);
+  overflow-wrap: break-word;
+}
+.app .kopf .kopf-zeile {
+  color: var(--creme-leise);
+}
+.app .kopf .zurueck-link {
+  margin: 0;
+  color: var(--creme);
+}
+.app :is(.kopf, .garten-kopf) .hilfe-knopf {
+  border: 0;
+  background: none;
+  color: var(--creme);
+  opacity: 0.85;
+}
+.app :is(.kopf, .garten-kopf) .hilfe-knopf:hover {
+  opacity: 1;
+}
+.app :is(.kopf, .garten-kopf, .runde-kopf, .runde-buehne, .lied-kopf) :focus-visible,
+.app .reiter a:focus-visible {
+  outline-color: #ffd98a;
+}
+.vogel,
+.lauscher {
+  pointer-events: none;
+  background: left bottom / contain no-repeat;
+}
+.vogel {
+  position: absolute;
+}
+.vogel-lieder {
+  background-image: url('../bilder/buehne-lieder.webp');
+}
+.vogel-singen {
+  background-image: url('../bilder/buehne-singen.webp');
+}
+.vogel-hoch,
+.lauscher {
+  background-image: url('../bilder/buehne-hoch.webp');
+  -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent);
+  mask-image: linear-gradient(90deg, #000 78%, transparent);
+}
+
+/* ---------- Listen: Zeilen mit Trennlinie, kein Kasten ---------- */
+.app :is(.lieder-liste, .sb-liste, .themen-liste, .themen-gesperrt, .einstellung-gruppe, .abz-zeilen, .weg-thema, .lp-gruppe, .heute-karte, .weg-karte, .heute-ruhig, .einsingen-karte) {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+.app :is(.lieder-liste, .themen-liste) {
+  display: block;
+}
+.app :is(.lieder-liste, .sb-liste, .themen-liste) > li {
+  border: 0;
+  border-top: 1px solid var(--linie);
+}
+.app :is(.lieder-liste, .sb-liste, .themen-liste) > li:first-child {
+  border-top: 0;
+}
+.app :is(.lied, .sb-eintrag, .themen-eintrag, .themen-gesperrt summary, .gesperrt-liste, .weg-thema summary, .weg-linie, .abz-zeile) {
+  padding-inline: 0;
+  background: none;
+}
+@media (hover: hover) {
+  .app :is(.lied, .sb-eintrag, .themen-eintrag):hover :is(.lied-titel, .sb-titel, strong) {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+}
+.app :is(.lied-titel, .sb-titel) {
+  font-weight: 700;
+}
+.app .seite .abschnitt,
+.app .blatt .abschnitt {
+  margin: 34px 0 10px;
+  font: 600 1.4rem/1.2 var(--titel);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--tinte);
+}
+
+/* Teile und Filter: Wörter, das gewählte mit Strich */
+.app :is(.umschalter, .lied-arten) {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.app :is(.umschalter-teil, .chip) {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-weight: 400;
+  color: var(--tinte-2);
+}
+.app :is(.umschalter-teil[aria-current='page'], .chip.an) {
+  font-weight: 700;
+  color: var(--tinte);
+}
+.app :is(.umschalter-teil[aria-current='page'], .chip.an, .lied-art[aria-pressed='true'])::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 28px;
+  height: 3px;
+  margin-left: -14px;
+  border-radius: 2px;
+  background: var(--klang);
+}
+.app :is(.kopf, .garten-kopf) .umschalter-teil {
+  font-size: 1.05rem;
+  color: var(--creme-leise);
+}
+.app :is(.kopf, .garten-kopf) .umschalter-teil[aria-current='page'] {
+  color: var(--creme);
+}
+.app :is(.kopf, .garten-kopf) .umschalter-teil[aria-current='page']::after,
+.reiter a[aria-current='page']::after {
+  background: #e8732c;
+}
+.app :is(.seite, .blatt) .eingabe {
+  border: 0;
+  border-bottom: 1.5px solid var(--tinte-3);
+  border-radius: 0;
+  background-color: transparent;
+}
+
+/* ---------- Menüleiste: gemalte Bilder (Daniel, 25.12.2026) ---------- */
+.app .reiter {
+  border: 0;
+  background: var(--nacht);
+  box-shadow: 0 -1px 0 rgba(243, 232, 203, 0.16), 0 -10px 24px rgba(20, 32, 22, 0.2);
+}
+.reiter img {
+  display: block;
+  width: 44px;
+  height: 44px;
+  opacity: 0.62;
+  filter: saturate(0.45);
+  transition: transform 0.18s ease-out, opacity 0.18s, filter 0.18s;
+}
+.app .reiter a {
+  gap: 2px;
+  font-size: 0.88rem;
+  color: var(--creme-leise);
+}
+.app .reiter a:hover {
+  color: var(--creme);
+}
+.reiter a:hover img {
+  opacity: 0.85;
+}
+.app .reiter a[aria-current='page'] {
+  color: var(--creme);
+}
+.reiter a[aria-current='page'] img {
+  opacity: 1;
+  filter: none;
+  transform: scale(1.12);
+}
+.reiter a[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- Lieder ---------- */
+/* Die Nummer steht in einer Zeile, klein und ohne Kasten: Groß untereinander sah sie aus wie ein Kalendertag
+   (Daniel, 25.12.2026). „Zuletzt geöffnet“ sind kleine Notenblätter mit der Nummer am Fuß. */
+.app .lieder-liste .lied {
+  grid-template-columns: 3.6em minmax(0, 1fr);
+  gap: 10px;
+}
+.app .lied-kennung {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--moos);
+  font: 700 1rem/1.3 var(--schrift);
+}
+.app .lied.zettel .lied-kennung {
+  background: none;
+  color: var(--gold-tief);
+}
+.stern-knopf[aria-pressed='false'] {
+  opacity: 0.75;
+}
+.app .lieder-reihe {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+.app .lied-karte {
+  display: flex;
+  max-width: none;
+  min-height: 140px;
+  gap: 0;
+  padding: 12px 10px 10px;
+  border: 0;
+  border-radius: 3px;
+  background: linear-gradient(225deg, #e4dabd 0 11px, transparent 11.5px) top right / 100% 100% no-repeat, #fffdf6;
+  clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%);
+  box-shadow: inset 0 0 0 1px #ddd3b6;
+  color: var(--tinte);
+}
+.app .lied-karte:hover {
+  background-color: #fff;
+}
+.app .lied-karte .lied-titel {
+  -webkit-line-clamp: 3;
+  padding-right: 8px;
+  font: 600 1.05rem/1.15 var(--titel);
+  hyphens: auto;
+}
+.lied-noten-bild {
+  flex: 1;
+  align-self: stretch;
+  min-height: 30px;
+  margin: 8px 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 30'%3E%3Cpath d='M0 5h96M0 10h96M0 15h96M0 20h96M0 25h96' stroke='%23c8bfa2' stroke-width='.8'/%3E%3Cg fill='%238d886f' stroke='%238d886f' stroke-width='1.1'%3E%3Cpath d='M20.500 19V4M40.500 14V0M60.500 17V2M80.500 22V7' fill='none'/%3E%3Cellipse cx='17.500' cy='19.500' rx='3.300' ry='2.300' transform='rotate(-20 17.500 19.500)'/%3E%3Cellipse cx='37.500' cy='14.500' rx='3.300' ry='2.300' transform='rotate(-20 37.500 14.500)'/%3E%3Cellipse cx='57.500' cy='17.500' rx='3.300' ry='2.300' transform='rotate(-20 57.500 17.500)'/%3E%3Cellipse cx='77.500' cy='22.500' rx='3.300' ry='2.300' transform='rotate(-20 77.500 22.500)'/%3E%3C/g%3E%3C/svg%3E") left center / 96px 30px repeat-x;
+}
+.app .lied-karte .lied-kennung {
+  font-size: 0.9rem;
+}
+.app .lieder-merken {
+  padding-inline: 0;
+  border: 0;
+}
+.app .lieder-offline {
+  background: #f1e6c8;
+}
+
+/* ---------- Singen ---------- */
+.app .einsingen-karte {
+  margin: 0;
+  padding: 0;
+  color: var(--creme);
+}
+.app .einsingen-karte h2 {
+  margin: 0;
+  font: 600 1.5rem/1.15 var(--titel);
+  color: var(--creme);
+}
+.app .einsingen-karte p {
+  margin: 4px 0 0;
+  color: var(--creme-leise);
+}
+.app .einsingen-knoepfe {
+  display: flex;
+  gap: 14px;
+  margin: 16px 0 0;
+}
+.app .sb-liste .sb-zeit {
+  color: var(--tinte-2);
+}
+.app .sb-merke {
+  overflow: visible;
+  border: 0;
+  border-top: 1px solid var(--linie);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.app .sb-merke > div {
+  padding-inline: 0;
+  background: none;
+}
+.app .sb-merke .gelingt {
+  box-shadow: none;
+}
+.app .sb-abschnitt {
+  font: 600 1.4rem/1.2 var(--titel);
+}
+.app .sb-noten {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.app .sb-knoepfe .knopf.haupt:not(:disabled):has(svg) {
+  background: var(--klang);
+}
+.app .ablauf-schritte > * {
+  background-image: linear-gradient(rgba(243, 232, 203, 0.3), rgba(243, 232, 203, 0.3));
+}
+.app .ablauf-schritte .fertig {
+  background-image: linear-gradient(#a9c97c, #a9c97c);
+}
+.app .ablauf-schritte .jetzt {
+  background-image: linear-gradient(#e8732c, #e8732c);
+}
+.app .ablauf-schritt {
+  margin: 0 0 10px;
+  color: var(--creme-leise);
+}
+
+/* ---------- Themen, Weg, Scheune ---------- */
+.app :is(.heute-karte, .weg-karte, .heute-ruhig) {
+  margin: 0;
+  padding: 0;
+  color: var(--creme);
+}
+.app :is(.heute-karte, .weg-karte) h2 {
+  font: 600 1.7rem/1.12 var(--titel);
+  color: var(--creme);
+}
+.app :is(.heute-karte, .weg-karte) .knopf.haupt {
+  align-self: flex-start;
+  justify-self: start;
+  width: auto;
+  min-width: 170px;
+  background: var(--creme);
+  color: #22301f;
+}
+.app :is(.heute-karte, .weg-karte) .knopf.haupt:hover {
+  background: #fff8e4;
+}
+.app :is(.heute-karte, .weg-karte, .heute-ruhig) :is(p, span, .weg-karte-ueber, .weg-karte-wann, .weg-karte-stand, .heute-grund, .text-knopf) {
+  color: var(--creme-leise);
+}
+.app .lp-nr {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--moos);
+  font: 600 1.9rem/1 var(--titel);
+  font-variant-numeric: lining-nums;
+}
+.app .lp-nr.jetzt {
+  color: var(--klang);
+}
+.app .lp-nr.zu {
+  color: var(--tinte-3);
+}
+.app :is(.kopf, .garten-kopf) .lp-nr {
+  color: var(--creme);
+}
+.app .themen-balken {
+  height: 4px;
+}
+.app .kopf .themen-balken {
+  background: rgba(243, 232, 203, 0.25);
+}
+.app .kopf .themen-balken > * {
+  background: #a9c97c;
+}
+.app .kopf .thema-stand {
+  margin: 0;
+  color: var(--creme);
+}
+.app .themen-gesperrt {
+  border-top: 1px solid var(--linie);
+}
+.app .weg-thema {
+  margin: 0;
+  border-top: 1px solid var(--linie);
+}
+.app .weg-thema:first-child {
+  border-top: 0;
+}
+.app .lp-gruppen {
+  gap: 0;
+}
+.app .lp-gruppe + .lp-gruppe {
+  border-top: 1px solid var(--linie);
+}
+.app .lp-station {
+  padding-inline: 0;
+}
+.app .lp-station.frei,
+.app :is(.lp-neben, .lp-frei-titel) {
+  padding-left: 52px;
+}
+.app .thema-ernte {
+  border: 0;
+  border-top: 1px solid var(--linie);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  padding-inline: 0;
+}
+.scheune-stand {
+  margin: 0;
+  font: 600 1.45rem/1.2 var(--titel);
+}
+
+/* ---------- Einstellungen ---------- */
+.app .einstellung-gruppe {
+  margin: 0;
+  padding: 22px 0 24px;
+  border-top: 1px solid var(--linie);
+}
+.app .einstellung-gruppe:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.app .einstellung-gruppe .abschnitt-titel {
+  margin: 0 0 8px;
+  font: 600 1.4rem/1.2 var(--titel);
+}
+.app .stimm-wahl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.app .stimm-knopf {
+  align-items: center;
+  padding: 12px 4px 18px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  text-align: center;
+}
+.app .stimm-knopf:nth-child(even) {
+  border-left: 1px solid var(--linie);
+}
+.app .stimm-knopf:nth-child(n + 3) {
+  border-top: 1px solid var(--linie);
+}
+.app .stimm-knopf strong {
+  font-size: 1.25rem;
+}
+.app .stimm-knopf.gewaehlt strong {
+  color: var(--moos);
+}
+.app .stimm-knopf.gewaehlt::after {
+  inset: auto auto 8px 50%;
+  width: 34px;
+  height: 3px;
+  margin-left: -17px;
+  border-radius: 2px;
+  background: var(--klang);
+}
+
+/* ---------- Runde ---------- */
+.app .runde {
+  padding: 0;
+  background: none;
+}
+.app .runde-kopf {
+  background: none;
+}
+.app .runde-kopf .icon-knopf {
+  color: var(--creme);
+}
+.app .runde-kopf .icon-knopf:hover {
+  background: rgba(243, 232, 203, 0.12);
+}
+.fortschritt {
+  position: relative;
+}
+.app .fp {
+  border-color: rgba(243, 232, 203, 0.62);
+}
+.app .fp.jetzt {
+  border-color: var(--creme);
+  background: var(--creme);
+}
+.app .fp.gut {
+  border-color: #a9c97c;
+  background: #a9c97c;
+}
+.app .fp.schlecht {
+  border-color: #f0894b;
+  background: none;
+}
+.app .runde-titel {
+  color: var(--creme-leise);
+}
+.app .runde-titel.doppelt {
+  display: none;
+}
+.app .runde-titel .runde-stufe {
+  margin-top: 6px;
+  color: inherit;
+}
+.app .aufgabe-art {
+  color: var(--creme-leise);
+}
+.app .frage {
+  margin: 0;
+  font: 600 1.9rem/1.14 var(--titel);
+  color: var(--creme);
+}
+.app .frage-hinweis {
+  margin: 8px 0 0;
+  color: var(--creme-leise);
+}
+.app .lp-tipp {
+  margin: 12px 0 0;
+  border-left-color: #e8732c;
+  background: rgba(243, 232, 203, 0.12);
+  color: var(--creme);
+}
+.app .lp-hoeren {
+  gap: 14px;
+  margin: 16px 0 0;
+}
+.app .anhoeren {
+  margin: 0;
+}
+.app .noten-karte {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.erklaert .runde-titel {
+  font: 600 1.9rem/1.14 var(--titel);
+  color: var(--creme);
+}
+.lp-wissen .klang-knopf {
+  margin: 0 auto 16px;
+}
+.app .lp-wissen-knoepfe .knopf.haupt {
+  flex: 1;
+}
+/* Antworten: Zeilen oder Felder zwischen feinen Linien, links ein Kreis zum Wählen */
+.app .optionen:not(.klaviatur) {
+  gap: 0;
+  margin-top: 0;
+  padding-top: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--linie);
+}
+.app .optionen:not(.klaviatur) .option {
+  position: relative;
+  gap: 10px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: 1px 1px 0 var(--linie);
+  outline-offset: -4px;
+}
+@media (hover: hover) {
+  .app .optionen:not(.beantwortet):not(.klaviatur) .option:hover {
+    background: #f3ecd6;
+  }
+}
+.spalten-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+/* direkt unter der gewölbten Kante braucht es keine Linie */
+.app .runde-blatt > .optionen:first-child {
+  border-top-color: transparent;
+}
+.app .option::before {
+  content: '';
+  flex: none;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #9c9478;
+  border-radius: 50%;
+}
+.app .option.mit-bild {
+  padding-left: 34px;
+}
+.app .option.mit-bild::before {
+  position: absolute;
+  left: 10px;
+  top: calc(50% - 12px);
+}
+/* Beim Selbersingen steht die zweite Frage auf dem Blatt */
+.app .runde-blatt > .frage-hinweis {
+  margin: 14px 0 12px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--tinte);
+}
+.app .lp-ziffern {
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+}
+.lauscher.zu-klein {
+  visibility: hidden;
+}
+.app .lp-ziffern .option::before {
+  display: none;
+}
+.app .lp-ziffern .option {
+  font-size: 1.5rem;
+}
+.app .option:is(.richtig, .loesung)::before {
+  border-color: var(--moos);
+  background: var(--moos) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4'%3E%3Cpath d='M6 13l4 4 8-10'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+.app .option.falsch::before {
+  border-color: var(--rot);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23a3472f' stroke-width='4'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+.app .optionen:not(.klaviatur) .option:is(.richtig, .loesung) {
+  background: #e9eed6;
+  color: #2f4820;
+}
+.app .optionen:not(.klaviatur) .option.falsch {
+  background: #f6e3d5;
+  color: #7c2f1c;
+}
+.app :is(.spalten-1, .lp-klangwahl) .option {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 16px;
+  text-align: left;
+}
+.app .lp-klangzeile {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0;
+  box-shadow: 0 1px 0 var(--linie);
+}
+.app .lp-klangzeile .option {
+  box-shadow: none;
+}
+.app .lp-klangknopf {
+  width: 50px;
+  height: 50px;
+  margin-left: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--klang);
+  color: #fff;
+}
+.app .klingt-gerade {
+  background: #f8e7c4;
+}
+.app .klingt-gerade .option {
+  background: none;
+}
+.app .klingt-gerade .lp-klangknopf {
+  box-shadow: 0 0 0 5px rgba(196, 80, 15, 0.25);
+}
+.app .tipp-flaeche {
+  border: 2px solid var(--moos);
+  border-radius: 28px;
+  background: var(--weiss);
+}
+.app .tipp-flaeche.laeuft {
+  border-color: var(--klang);
+}
+.app .tipp-flaeche.gedrueckt {
+  border-color: var(--moos);
+  background: var(--moos);
+}
+.app .runde-fuss {
+  margin: 0;
+  border-top: 1px solid var(--linie);
+  background: var(--papier);
+  box-shadow: none;
+}
+
+/* ---------- Ergebnis: was gewachsen ist (js/garten-bild.js) ---------- */
+.ergebnis-buehne {
+  position: relative;
+  container-type: size;
+}
+.garten-bild {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100cqw, 100cqh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.garten-bild:is(.waechst, .steht) {
+  opacity: 1;
+}
+.garten-bild-rand {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask: url('../bilder/pinselrand.webp') center / 100% 100% no-repeat;
+  mask: url('../bilder/pinselrand.webp') center / 100% 100% no-repeat;
+}
+.garten-bild canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Erst die Stelle wie vorher, dann wächst das Neue, und das Bild kommt ein Stück näher */
+.garten-bild.waechst canvas {
+  animation: bild-naeher 2.6s 0.5s ease-out both;
+}
+.garten-bild.waechst canvas + canvas {
+  animation: bild-waechst 1.5s 1s ease-in-out both, bild-naeher 2.6s 0.5s ease-out both;
+}
+.garten-bild .garten-schein {
+  inset: 18%;
+  transform: none;
+}
+.garten-bild.waechst .garten-schein {
+  animation: garten-schein 2.4s 0.8s ease-out;
+}
+@keyframes bild-waechst {
+  from { opacity: 0; }
+}
+@keyframes bild-naeher {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .garten-bild,
+  .garten-bild canvas,
+  .garten-bild.waechst canvas + canvas,
+  .garten-bild .garten-schein {
+    animation: none;
+    transition: none;
+  }
+  .klang-knopf,
+  .reiter img {
+    transition: none;
+  }
+}
+.app .ergebnis {
+  text-align: center;
+}
+.ergebnis-ueber {
+  margin: 0;
+  font: 600 1.4rem/1.2 var(--titel);
+  color: var(--moos);
+}
+.app .ergebnis-zahl {
+  margin: 4px 0 0;
+  font-size: 2.9rem;
+}
+.app .ergebnis > .knopfspalte {
+  position: static;
+  display: flex;
+  max-width: 380px;
+  margin: 18px auto 0;
+  padding: 0;
+  gap: 4px;
+  background: none;
+}
+.app .ergebnis > .knopfspalte .knopf.haupt {
+  box-shadow: none;
+}
+.app .ergebnis > .knopfspalte .knopf.zweit {
+  min-height: 46px;
+  border: 0;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Garten ---------- */
+.app .garten-kopf {
+  background: var(--nacht);
+  box-shadow: none;
+}
+.app .garten-ort-knopf,
+.app .garten-ort-text strong {
+  color: var(--creme);
+}
+.app .garten-ort-text span,
+.app .garten-ort-pfeil {
+  color: var(--creme-leise);
+}
+.app .garten-ort-knopf:hover {
+  background: rgba(243, 232, 203, 0.08);
+}
+.app .garten::after,
+.app .garten-spalte::after {
+  display: none;
+}
+/* Die Stationen: Samenkorn, Keimling, Blüte (Daniel, 25.12.2026). Weiter still: ein heller Ton des Bereichs, halb durchsichtig,
+   mit einem Hauch Schatten, damit sie auf hellem Sand und dunklem Laub zu sehen sind. */
+.app .garten-station .garten-zeichen {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  background: none;
+  opacity: 0.72;
+}
+.app .garten-station .garten-zeichen::before,
+.app .garten-station .garten-zeichen::after {
+  display: none;
+}
+.garten-zeichen svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--hauch);
+  stroke: var(--rahmen);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+.app .garten-station.offen .garten-zeichen {
+  opacity: 0.95;
+}
+.app .garten-station.geschafft .garten-zeichen {
+  width: 28px;
+  height: 28px;
+  opacity: 0.9;
+}
+.garten-zeichen .mitte {
+  fill: #e0a02c;
+  stroke: none;
+}
+.app .garten-station.jetzt .garten-zeichen {
+  width: 42px;
+  height: 42px;
+  opacity: 1;
+  background: none;
+}
+.garten-station.jetzt svg circle {
+  fill: rgba(255, 252, 238, 0.86);
+  stroke: var(--rahmen);
+  stroke-width: 1.2;
+}
+.garten-station.jetzt svg path {
+  fill: #4f7d2f;
+  stroke: none;
+}
+.garten-station.jetzt svg .stiel {
+  fill: none;
+  stroke: #4f7d2f;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* ---------- Lied-Seite ---------- */
+.app .lied-kopf {
+  background: var(--nacht);
+}
+.app .lied-kopf :is(h1, p, .lied-zurueck, .lied-stimm-knopf),
+.app .lied-noten-kopf :is(h2, .lied-seiten-text, .lied-pdf, .knopf) {
+  color: var(--creme);
+}
+.app .lied-kopf p {
+  opacity: 0.8;
+}
+.app .lied-noten-status {
+  color: var(--creme);
+}
+.app .lied-noten-status a {
+  color: inherit;
+}
+@media (max-width: 999px) {
+  .app .lied-nur-noten {
+    color: var(--creme-leise);
+  }
+}
+.app .knopf.warnung,
+.app .knopf.warnung-text {
+  border-radius: 999px;
+}
+.app .lied-kopf .stern-knopf {
+  opacity: 1;
+  color: var(--creme);
+}
+.app .lied-kopf .stern-knopf[aria-pressed='true'] {
+  color: #f3a45c;
+}
+.app .lied-noten-kopf .knopf {
+  border: 0;
+  background: none;
+}
+.app .lied-art {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-weight: 400;
+  color: var(--tinte-2);
+}
+.app .lied-art[aria-pressed='true'] {
+  font-weight: 700;
+  color: var(--tinte);
+}
+.app .lied-start .lied-knopf-zeichen,
+.app .lied-start:hover:not(:disabled) .lied-knopf-zeichen {
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  background: var(--klang);
+}
+.app .lied-start.laeuft .lied-knopf-zeichen {
+  background: var(--nacht);
+}
+.app .lied-einstellungen .abschnitt {
+  margin-top: 26px;
+}
+
+/* =====================================================================================================
+   Handy und Tablet: Bühne oben, Blatt unten
+   ===================================================================================================== */
+@media (max-width: 999px) {
+  .app .seite:has(> .bogen),
+  .app .runde {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+  .bogen {
+    position: relative;
+    flex: 1;
+    padding: 34px max(22px, calc(50% - 300px)) calc(var(--reiter-hoehe) + 34px + env(safe-area-inset-bottom));
+    border-radius: var(--rundung);
+    background: var(--papier);
+  }
+  .bogen > :first-child,
+  .bogen > :first-child > :first-child,
+  .app .bogen > .abschnitt:first-child,
+  .app .bogen > :first-child > .abschnitt:first-child {
+    margin-top: 0;
+  }
+  .app .seite .kopf {
+    display: block;
+    min-height: 96px;
+    padding: calc(24px + env(safe-area-inset-top)) max(22px, calc(50% - 300px)) 28px;
+  }
+  .app .kopf .hilfe-knopf {
+    position: absolute;
+    right: max(10px, calc(50% - 312px));
+    top: calc(12px + env(safe-area-inset-top));
+  }
+  .app .kopf:has(.hilfe-knopf) :is(h1, .zurueck-link) {
+    margin-right: 40px;
+  }
+  .app .kopf .zurueck-link {
+    margin: -14px 0 6px -6px;
+  }
+  .app .kopf > .umschalter {
+    display: flex;
+    margin: -14px 40px 18px -14px;
+  }
+  .vogel-hoch {
+    display: none;
+  }
+
+  /* Lieder: das Rotkehlchen mit dem Liederbuch sitzt auf der Kante des Blatts */
+  .app .seite-lieder .kopf {
+    min-height: 150px;
+  }
+  .app .seite-lieder .kopf h1 {
+    padding-top: 42px;
+  }
+  .vogel-lieder {
+    right: max(12px, calc(50% - 300px));
+    bottom: -14px;
+    z-index: 1;
+    width: 186px;
+    height: 118px;
+  }
+  .app .seite-lieder .lieder-filter {
+    z-index: 6;
+    margin: 0 -22px 10px;
+    padding: 6px 22px 2px;
+    background: var(--papier);
+    box-shadow: none;
+    clip-path: none;
+  }
+  .app .seite-lieder .lieder-filter .chip {
+    padding-inline: 11px;
+  }
+  .app .seite-lieder .lieder-filter .chip:first-child {
+    margin-left: -11px;
+  }
+  .lieder-zuletzt {
+    margin-bottom: 4px;
+  }
+
+  /* Singen */
+  .app .seite-singen .einsingen-karte {
+    margin-top: 16px;
+  }
+  .app .seite-singen .einsingen-karte p {
+    max-width: 24em;
+  }
+  .app .seite-singen .einsingen-knoepfe {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .app .seite-singen .klang-knopf {
+    min-width: 176px;
+  }
+  .app .seite-schluss > .kopf {
+    min-height: 236px;
+  }
+  .vogel-singen {
+    right: max(0px, calc(50% - 330px));
+    bottom: -8px;
+    z-index: 1;
+    width: 190px;
+    height: 128px;
+    background-size: 302px auto;
+    background-position: -66px 100%;
+  }
+  .app .sb-umschalter {
+    display: flex;
+    margin: 18px -12px 14px;
+  }
+  .app .sb-umschalter .umschalter-teil {
+    padding: 0 12px;
+  }
+  .app #inhalt:has(.sb-steuerung) .bogen {
+    padding-bottom: calc(168px + env(safe-area-inset-bottom));
+  }
+  .app .sb-steuerung {
+    border-top: 1px solid var(--linie);
+    background: var(--papier);
+    box-shadow: none;
+  }
+
+  /* Themen und Scheune */
+  .app .seite-themen .kopf-zeile {
+    display: none;
+  }
+  .app :is(.seite-scheune, .seite-garten) > .garten-kopf,
+  .app .garten-spalte > .garten-kopf {
+    margin: 0;
+  }
+  .app .seite-scheune .garten-kopf {
+    padding-bottom: 8px;
+  }
+  .app .seite-scheune .garten-kopf > .umschalter {
+    flex: 1;
+  }
+  .app .seite-scheune {
+    padding-top: 0;
+  }
+  .app .scheune {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto -30px;
+  }
+  .app .garten {
+    margin-inline: 0;
+  }
+  .app #inhalt > .seite-garten {
+    max-width: 520px;
+  }
+  .app #inhalt:has(> .seite-garten) {
+    padding-bottom: calc(var(--reiter-hoehe) + env(safe-area-inset-bottom));
+  }
+  .app .weiter-leiste {
+    background: none;
+  }
+
+  /* Runde */
+  .app .runde-kopf {
+    margin: 0;
+    padding: max(8px, env(safe-area-inset-top)) max(12px, calc(50% - 312px)) 4px;
+    background: var(--nacht);
+  }
+  .app .runde-titel {
+    margin: 2px 22px 8px;
+  }
+  .app .runde-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 0;
+  }
+  .runde-buehne {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2px max(22px, calc(50% - 300px)) 22px;
+  }
+  .runde-buehne > :not(.lauscher) {
+    max-width: 100%;
+  }
+  .app .frage {
+    text-align: center;
+  }
+  .runde .bogen {
+    display: flex;
+    flex-direction: column;
+    padding: 22px 0 0;
+  }
+  .runde-blatt {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+    padding: 0 22px calc(14px + env(safe-area-inset-bottom));
+  }
+  .runde-blatt > :not(button) {
+    width: 100%;
+  }
+  .app .runde-blatt > .noten-karte {
+    margin: auto 0;
+    padding: 12px 0 18px;
+  }
+  .app .runde-blatt > .optionen {
+    margin-top: auto;
+  }
+  .app .runde-blatt > .noten-karte ~ .optionen {
+    margin-top: 0;
+  }
+  .app .runde-blatt > .optionen:not(.klaviatur) {
+    width: auto;
+    margin-inline: -22px;
+  }
+  .app .runde-blatt .option {
+    min-height: 70px;
+    font-size: 1.15rem;
+  }
+  .app :is(.spalten-1, .lp-klangwahl) .option {
+    padding-inline: 34px 20px;
+  }
+  .app .lp-klangzeile .option {
+    padding-left: 18px;
+  }
+  .runde-blatt > .lp-fertig {
+    margin-top: auto;
+  }
+  .runde-blatt > .lp-flaeche {
+    margin-top: 10px;
+  }
+  .runde-blatt > .lp-hoeren {
+    justify-content: center;
+  }
+  .app .runde-fuss {
+    padding-inline: max(22px, calc(50% - 300px));
+  }
+  /* Nur zu hören: Die Bühne bekommt den Platz, das Rotkehlchen lauscht */
+  .runde-buehne .lauscher {
+    display: none;
+  }
+  .hoert .runde-buehne {
+    flex: 1;
+    padding-bottom: 0;
+  }
+  .hoert .bogen {
+    flex: none;
+  }
+  .hoert .runde-buehne .lauscher {
+    display: block;
+    flex: 1 1 0;
+    align-self: flex-start;
+    width: 86%;
+    min-height: 0;
+    max-height: 270px;
+    margin: auto 0 -8px -22px;
+  }
+  .hoert .runde-buehne > .lp-hoeren {
+    margin-bottom: 12px;
+  }
+  .erklaert .runde-titel {
+    margin: 8px 22px 6px;
+  }
+  .erklaert .bogen {
+    padding-top: 34px;
+  }
+  .app .lp-wissen-knoepfe {
+    margin-top: auto;
+    padding-top: 12px;
+  }
+
+  /* Zu wenig Platz: passeEin (js/lernplan/runde.js) setzt die Stufen nur, wenn die Seite sonst rollen würde */
+  .eng .runde-titel {
+    margin-bottom: 4px;
+  }
+  .app .eng .frage {
+    font-size: 1.55rem;
+  }
+  .app .eng .frage-hinweis {
+    margin-top: 4px;
+    line-height: 1.3;
+  }
+  .app .eng .lp-tipp {
+    margin-top: 8px;
+    padding-block: 5px;
+    line-height: 1.35;
+  }
+  .app .eng .lp-hoeren {
+    margin-top: 10px;
+  }
+  .eng .runde-buehne {
+    padding-bottom: 12px;
+  }
+  .eng .bogen {
+    padding-top: 14px;
+  }
+  .eng .klang-knopf {
+    min-height: 50px;
+    padding-block: 4px;
+  }
+  .eng .klang-kreis {
+    width: 40px;
+    height: 40px;
+  }
+  .app .eng .runde-blatt > .noten-karte {
+    padding-block: 4px 8px;
+  }
+  .app .eng .runde-blatt .option:not(.mit-bild) {
+    min-height: 52px;
+    padding-block: 5px;
+  }
+  .app .eng .runde-blatt .option.mit-bild {
+    padding-block: 0;
+  }
+  .app .eng .lp-klangknopf {
+    width: 42px;
+    height: 42px;
+  }
+  .app .eng .runde-blatt .lp-flaeche {
+    min-height: 150px;
+  }
+  .eng .lp-wissen p {
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+  .app .eng .runde-fuss {
+    gap: 8px;
+    padding-block: 10px calc(10px + env(safe-area-inset-bottom));
+    line-height: 1.4;
+  }
+  .eng .runde-blatt {
+    padding-bottom: 8px;
+  }
+  /* Ab hier ist die Aufgabe beantwortet: Was man nur zum Lösen brauchte, fällt weg */
+  .app .enger :is(.runde-titel, .aufgabe-art, .frage-hinweis, .tipp-status, .tipp-flaeche, .lp-tipp) {
+    display: none;
+  }
+  .app .enger .runde-blatt > .frage-hinweis:not([hidden]) {
+    display: block;
+    margin: 8px 0;
+  }
+  .app .enger .frage {
+    font-size: 1.3rem;
+  }
+  .app .enger .runde-blatt .option:not(.mit-bild) {
+    min-height: 42px;
+    font-size: 1.05rem;
+  }
+  .app .enger .runde-blatt .optionen.klaviatur {
+    height: 150px;
+  }
+  .app .enger .runde-blatt > .noten-karte .noten-huelle {
+    width: 84%;
+  }
+  .app .engst .runde-body:has(.runde-fuss:not([hidden])) .runde-blatt > :is(.singen-knoepfe, .frage-hinweis),
+  .app .engst .optionen.beantwortet .option:not(.richtig):not(.falsch):not(.loesung),
+  .engst .beantwortet .lp-klangzeile:not(:has(.richtig, .falsch, .loesung)) {
+    display: none;
+  }
+
+  /* Ergebnis */
+  .ergebnis-buehne {
+    flex: 1 1 0;
+    min-height: 240px;
+    margin: max(10px, env(safe-area-inset-top)) 0 -12px;
+  }
+  .ergebnis-buehne .lauscher {
+    position: absolute;
+    left: 0;
+    bottom: 4px;
+    width: 80%;
+    height: min(100% - 24px, 270px);
+  }
+  .app .ergebnis {
+    flex: none;
+    padding: 28px max(22px, calc(50% - 300px)) calc(14px + env(safe-area-inset-bottom));
+  }
+
+  /* Lied: die Abspielleiste ist das Blatt */
+  .app #inhalt:has(.lied-seite) {
+    max-width: 640px;
+    padding-inline: 18px;
+  }
+  .app .lied-leiste {
+    border: 0;
+    border-radius: 50% 50% 0 0 / 20px 20px 0 0;
+    background: var(--papier);
+    box-shadow: 0 -8px 22px rgba(12, 22, 15, 0.3);
+    padding-top: 16px;
+  }
+}
+@media (max-width: 999px) and (max-height: 600px) {
+  .app {
+    --reiter-hoehe: 64px;
+  }
+  .eng .runde-titel {
+    display: none;
+  }
+  .eng .klang-knopf {
+    min-height: 44px;
+  }
+  .eng .klang-kreis {
+    width: 34px;
+    height: 34px;
+  }
+  .eng .bogen {
+    padding-top: 16px;
+  }
+  .app .eng .runde-blatt .option:not(.mit-bild) {
+    min-height: 46px;
+  }
+  .reiter img {
+    width: 36px;
+    height: 36px;
+  }
+  .ergebnis-buehne {
+    min-height: 190px;
+  }
+}
+
+/* =====================================================================================================
+   PC: Bühne links, Blatt rechts
+   ===================================================================================================== */
+@media (min-width: 1000px) {
+  .app {
+    --leiste: 112px;
+    --st: clamp(360px, 36vw, 640px); /* Breite der Bühne */
+  }
+  .app:has(body.in-runde) {
+    --leiste: 0px;
+    --st: clamp(420px, 42vw, 820px);
+  }
+  .app:has(.seite-garten) {
+    --st: clamp(480px, 50vw, 860px);
+  }
+  .app:has(.seite-scheune) {
+    --st: clamp(440px, 42vw, 760px);
+  }
+  .app:has(.lied-seite) {
+    --st: calc(100vw - 112px - clamp(400px, 34vw, 560px));
+  }
+  /* Das Blatt: eine Fläche über die ganze Höhe, die linke Kante gewölbt */
+  .app body::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 0 calc(var(--leiste) + var(--st));
+    z-index: -1;
+    border-radius: 46px 0 0 46px / 50% 0 0 50%;
+    background: var(--papier);
+  }
+  .app #inhalt {
+    margin-left: var(--leiste);
+  }
+  .app body.in-runde #inhalt {
+    max-width: none;
+    padding: 0;
+  }
+  .app #inhalt > .seite {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Menü */
+  .app .reiter {
+    width: 112px;
+    padding: 34px 0;
+    gap: 10px;
+    background: none;
+    box-shadow: none;
+  }
+  .reiter-marke::before {
+    display: none;
+  }
+  .app .reiter-marke {
+    margin: 0 0 16px;
+  }
+  .app .reiter-marke span {
+    margin: 0;
+    padding: 0;
+    font-size: 1.12rem;
+    text-align: center;
+    color: var(--creme);
+  }
+  .app .reiter a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 112px;
+    height: 92px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    font-size: 0.95rem;
+  }
+  .reiter img {
+    width: 54px;
+    height: 54px;
+  }
+  .reiter a[aria-current='page']::after {
+    left: 0;
+    top: 22px;
+    bottom: 22px;
+    width: 4px;
+    height: auto;
+    border-radius: 0 3px 3px 0;
+  }
+
+  /* Seiten */
+  .app .seite:has(> .bogen) {
+    display: grid;
+    grid-template-columns: var(--st) minmax(0, 1fr);
+    column-gap: 0;
+  }
+  .app .seite > .kopf {
+    grid-column: 1;
+    grid-row: 1;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    height: 100dvh;
+    min-width: 0;
+    padding: 44px 44px 0 28px;
+  }
+  .app .seite > .bogen {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    min-height: 100dvh;
+    padding: 52px clamp(40px, 5vw, 96px) 60px clamp(72px, 6vw, 120px);
+  }
+  .bogen > * {
+    max-width: 760px;
+  }
+  .bogen > :first-child,
+  .app .bogen > .abschnitt:first-child,
+  .app .bogen > :first-child > .abschnitt:first-child {
+    margin-top: 0;
+  }
+  .app .kopf h1 {
+    font-size: 3.1rem;
+  }
+  .app .kopf .kopf-text {
+    flex: none;
+    max-width: 100%;
+  }
+  .app .kopf:not(.titel-versteckt):not(:has(> .zurueck-link, > .ablauf-oben)) .kopf-text {
+    padding-right: 34px;
+  }
+  .app .kopf .hilfe-knopf {
+    position: absolute;
+    right: 24px;
+    top: 46px;
+  }
+  .app .kopf > .umschalter {
+    display: inline-flex;
+    width: auto;
+    margin: 0 0 34px -14px;
+  }
+  .app .kopf > .umschalter .umschalter-teil {
+    flex: none;
+    padding-inline: 14px;
+  }
+  .app .kopf .zurueck-link {
+    margin-bottom: 14px;
+  }
+  .ablauf-oben {
+    width: 100%;
+    padding-right: 40px;
+  }
+  .app .kopf > .vogel {
+    left: 0;
+    right: 30px;
+    bottom: 0;
+    height: 40dvh;
+  }
+  .app .seite-themen > .kopf > .vogel {
+    height: min(40dvh, calc(100dvh - 410px));
+  }
+  .app .kopf > .vogel-lieder {
+    bottom: 36px;
+    height: min(38dvh, calc(100dvh - 520px));
+    background-position: center bottom;
+  }
+  .app .kopf > .vogel-singen {
+    left: -112px;
+    right: 0;
+    bottom: 40px;
+    height: calc(100dvh - 430px);
+    max-height: 46dvh;
+  }
+  .app .kopf > .vogel-hoch {
+    left: -112px;
+    bottom: 30px;
+    -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent 92%);
+    mask-image: linear-gradient(90deg, #000 60%, transparent 92%);
+  }
+
+  .lieder-buehne {
+    width: 100%;
+  }
+  .app .kopf .abschnitt {
+    margin: 36px 0 14px;
+    font-size: 1.3rem;
+    color: var(--creme);
+  }
+  .app .seite-lieder .lieder-filter {
+    position: static;
+    flex-wrap: wrap;
+    margin: 0 0 8px;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    clip-path: none;
+  }
+  .app .seite-lieder .lieder-filter .eingabe {
+    flex: 1 1 280px;
+  }
+  .app .lied-karte {
+    min-height: 168px;
+    padding: 14px 13px 12px;
+  }
+
+  .app .einsingen-karte {
+    max-width: none;
+    margin-top: 28px;
+  }
+  .app .einsingen-karte h2,
+  .app :is(.heute-karte, .weg-karte) h2 {
+    font-size: 1.8rem;
+  }
+  .app .einsingen-knoepfe {
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .app .sb-umschalter {
+    margin: 26px 0 16px -18px;
+  }
+  .app :is(.nachher-zeile, .sb-themen, .sb-liste, .seite-uebung .sb-uebung, .seite-uebung .sb-liste, .seite-rat .sb-liste) {
+    max-width: 760px;
+  }
+  .app .seite-singen .sb-themen {
+    columns: 1;
+  }
+  .app .sb-uebung.mit-spalten {
+    display: block;
+  }
+  .app .sb-steuerung {
+    margin: 10px 0 30px;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .app .sb-steuerung .sb-knoepfe .knopf {
+    flex: 0 1 200px;
+  }
+  .app .seite-rat .bogen > .knopf {
+    width: max-content;
+  }
+
+  .app .seite-themen,
+  .app .seite-scheune {
+    padding: 0;
+  }
+  .app .seite-themen .kopf-zeile {
+    margin: 0 0 26px;
+  }
+  .app .kopf .thema-stand {
+    width: 100%;
+    margin-top: 22px;
+  }
+
+  .app .stimm-wahl {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .app .stimm-knopf + .stimm-knopf {
+    border-top: 0;
+    border-left: 1px solid var(--linie);
+  }
+
+  /* Garten und Scheune: das Bild füllt die Bühne bis unter die gewölbte Kante */
+  .app:has(.seite-garten, .seite-scheune) body::before {
+    z-index: 2;
+  }
+  .app #inhalt > .seite-garten,
+  .app #inhalt > .seite-scheune {
+    display: grid;
+    grid-template-columns: var(--st) minmax(0, 1fr);
+    justify-content: stretch;
+    column-gap: 0;
+  }
+  .app #inhalt:has(> .seite-garten) {
+    padding: 0;
+  }
+  .garten-spalte {
+    margin-right: -46px;
+  }
+  .app .garten-kopf {
+    z-index: 1;
+    margin: 0;
+    padding: 16px 70px 12px 10px;
+  }
+  .app .garten-kopf > .umschalter {
+    flex: 1;
+    max-width: 460px;
+    margin: 0;
+  }
+  .app .garten-ort {
+    display: none;
+  }
+  .app .garten-kopf .hilfe-knopf {
+    margin-left: auto;
+  }
+  .app .garten {
+    margin: 0;
+    border-radius: 0;
+  }
+  .app .garten-seite {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+    height: 100dvh;
+    max-height: none;
+    padding: 40px 48px 40px 84px;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    overflow-y: auto;
+  }
+  .garten-seite > * {
+    width: 100%;
+    max-width: 440px;
+  }
+  .app .garten-tafel,
+  .app .garten-seite > .garten-zur-liste {
+    display: block;
+  }
+  .app .garten-seite .garten-leiste {
+    position: static;
+    flex-direction: column;
+    margin-top: 16px;
+    padding: 0;
+  }
+  .app .garten-seite .garten-leiste .knopf {
+    flex: none;
+    width: 100%;
+    max-width: none;
+    box-shadow: none;
+  }
+  .app #inhalt > .seite-scheune {
+    grid-template-rows: auto 1fr;
+  }
+  .app .seite-scheune > .garten-kopf {
+    grid-column: 1;
+    grid-row: 1;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  .app .seite-scheune > .scheune {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    width: calc(100% + 46px);
+    margin: 0;
+    border-radius: 0;
+  }
+  .app .seite-scheune > .bogen {
+    grid-row: 1 / -1;
+    position: relative;
+    z-index: 3;
+    padding-left: 90px;
+  }
+
+  /* Runde */
+  .app .runde {
+    display: grid;
+    grid-template-columns: var(--st) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    max-width: none;
+    margin: 0;
+    min-height: 100dvh;
+  }
+  .app .runde-body {
+    display: contents;
+  }
+  .app .runde-kopf {
+    position: static;
+    grid-column: 1;
+    margin: 0;
+    padding: 28px 56px 0 30px;
+  }
+  .app .runde-titel {
+    grid-column: 1;
+    margin: 22px 60px 0 36px;
+    font-size: 1.05rem;
+  }
+  .runde-buehne {
+    position: relative;
+    grid-column: 1;
+    grid-row: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 60dvh;
+    padding: 6dvh 60px 0 36px;
+  }
+  .app .frage {
+    font-size: 2.5rem;
+    text-align: center;
+  }
+  .app .frage-hinweis {
+    font-size: 1.1rem;
+    margin-top: 14px;
+  }
+  .app .runde-buehne .lp-hoeren {
+    margin-top: 4dvh;
+  }
+  .runde-buehne .klang-knopf {
+    min-height: 74px;
+    padding: 8px 30px 8px 9px;
+    font-size: 1.2rem;
+  }
+  .runde-buehne .klang-kreis {
+    width: 58px;
+    height: 58px;
+  }
+  .runde-buehne .lauscher,
+  .ergebnis-buehne .lauscher {
+    position: absolute;
+    left: 0;
+    bottom: 24px;
+    width: min(88%, 56dvh);
+    height: calc(100% - 330px);
+    max-height: 38dvh;
+  }
+  .runde > .ergebnis-buehne {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+  }
+  .ergebnis-buehne .garten-bild {
+    left: calc(50% - 8px);
+    width: min(92cqw, 88cqh);
+  }
+  .runde .bogen {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 40px clamp(40px, 5vw, 96px) 40px clamp(72px, 6vw, 120px);
+  }
+  .runde .bogen > * {
+    width: 100%;
+    max-width: 780px;
+    margin-inline: auto;
+  }
+  .runde-blatt > .noten-karte .noten-huelle {
+    max-width: 640px;
+  }
+  .app .runde-blatt > .noten-karte {
+    margin: 0 0 22px;
+  }
+  .app .runde-blatt > .optionen:not(.klaviatur) {
+    border-bottom: 1px solid var(--linie);
+  }
+  .app .runde-blatt .option {
+    min-height: 88px;
+    font-size: 1.3rem;
+  }
+  .app .runde-blatt :is(.spalten-1, .lp-klangwahl) .option {
+    padding-inline: 24px;
+  }
+  .app .lp-klangknopf {
+    margin-left: 12px;
+  }
+  .runde-blatt > .lp-fertig {
+    max-width: 340px;
+    display: flex;
+    margin-inline: auto;
+  }
+  .app .lp-flaeche {
+    min-height: 300px;
+  }
+  .app .runde-fuss {
+    position: static;
+    margin-top: 22px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 1.1rem;
+  }
+  .app .runde-fuss .knopf {
+    width: auto;
+    min-width: 240px;
+    align-self: flex-start;
+  }
+  .erklaert .runde-titel {
+    margin-top: 6dvh;
+    text-align: center;
+    font-size: 2.6rem;
+  }
+  .erklaert .runde-buehne {
+    padding-top: 16px;
+  }
+  .lp-wissen {
+    font-size: 1.1rem;
+  }
+  .app .lp-wissen-knoepfe .knopf.haupt {
+    flex: 0 1 300px;
+  }
+  .app .runde .ergebnis {
+    padding-block: 40px;
+  }
+  .app .ergebnis-zahl {
+    font-size: 4.2rem;
+  }
+  .ergebnis-ueber {
+    font-size: 1.8rem;
+  }
+  .app .ergebnis > .knopfspalte {
+    width: 380px;
+  }
+
+  /* Lied: Noten auf der Bühne, Abspielen und Einstellungen auf dem Blatt */
+  .app .lied-seite.mit-noten .lied-raster {
+    grid-template-columns: var(--st) minmax(0, 1fr);
+    gap: 0;
+  }
+  .app .lied-kopf {
+    width: calc(var(--st) - 40px);
+    margin: 0;
+    padding: 20px 24px 6px 10px;
+    background: none;
+  }
+  .app .lied-seite .lied-noten {
+    padding: 0 50px 30px 14px;
+  }
+  .app .lied-seite.mit-noten .lied-seitenteil {
+    top: 40px;
+    margin-top: -40px;
+    max-height: calc(100dvh - 60px);
+    padding: 0 40px 40px 76px;
+  }
+  .app .lied-seitenteil .lied-leiste {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+}
+@media (min-width: 1700px) and (min-height: 950px) {
+  .app .seite > .bogen > *,
+  .garten-seite > *,
+  .runde .bogen > *,
+  .app .seite > .kopf > :not(.vogel):not(.hilfe-knopf),
+  .runde-buehne > :not(.lauscher) {
+    zoom: 1.2;
+  }
+}

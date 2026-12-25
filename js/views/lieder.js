@@ -2,9 +2,9 @@
 // Die Noten sind nicht öffentlich (ENTSCHEIDUNGEN.md, 26.11.2026), man sieht sie nur angemeldet. Eine eigene Anmeldung gibt
 // es hier nicht, die App läuft als Ganzes über Konten (27.11.2026). Mit den Zettel-Liedern aus der Dirigenten-App
 // (28.11.2026). Lieder der Woche: vorerst nicht (27.11.2026).
-// Aufbau (Claudes Wahl, 23.12.2026, ENTSCHEIDUNGEN.md „Lieder-Bereich“): oben „Zuletzt geöffnet“ als Reihe zum Wischen,
-// dann „Meine Lieder“, dann alle. Merken geht mit dem Stern gleich in der Liste.
-import { h, icon, seitenKopf } from '../ui.js';
+// Aufbau (Claudes Wahl, 23.12.2026, ENTSCHEIDUNGEN.md „Lieder-Bereich“): oben „Zuletzt geöffnet“ als kleine Notenblätter,
+// am PC auf der Bühne neben der Liste (25.12.2026), dann „Meine Lieder“, dann alle. Merken geht mit dem Stern gleich in der Liste.
+import { h, icon, seitenKopf, bogen } from '../ui.js';
 import { geheZu } from '../verlauf.js';
 import { abmelden, lieder, liederVomGeraet, holeAufsGeraet, filtere, meldung, HERKUNFT } from '../konto.js';
 import { zuletztGeoeffnet, gemerkteLieder, istGemerkt, setzeGemerkt } from '../lieder/merken.js';
@@ -12,7 +12,8 @@ import { zuletztGeoeffnet, gemerkteLieder, istGemerkt, setzeGemerkt } from '../l
 let suche = '';
 let herkunft = null;
 
-const ZULETZT = 6; // so viele zuletzt geöffnete Lieder stehen oben
+const ZULETZT = 3; // so viele zuletzt geöffnete Lieder stehen oben, bis 25.12.2026 sechs zum Wischen
+const BREIT = globalThis.matchMedia?.('(min-width: 1000px)');
 
 // Stern zum Merken. beiWechsel: was die Seite danach neu zeigt. text: „Merken“ steht darunter (Lied-Seite).
 export function sternKnopf(lied, { text = false, beiWechsel = () => {} } = {}) {
@@ -45,9 +46,12 @@ export function fehlerBehandeln(e, wiederholen, zeile, liste) {
 }
 
 export function zeigeLieder(wurzel) {
+  const buehne = h('div', { class: 'lieder-buehne' });
   // Eigener Reiter „Lieder“ seit 10.12.2026 (Claudes Wahl), deshalb ohne Rückweg. Die Erklärung steht hinter dem „?“.
   const kopf = seitenKopf({
     titel: 'Chorlieder',
+    vogel: 'lieder',
+    dazu: [buehne],
     hilfe: {
       titel: 'Chorlieder',
       absaetze: [
@@ -93,7 +97,7 @@ export function zeigeLieder(wurzel) {
     );
   };
   const karte = (l) =>
-    h('a', { class: 'lied-karte' + (l.zettel ? ' zettel' : '') + fern(l), href: `#/ueben/lied/${l.id}` }, h('span', { class: 'lied-kennung' }, l.kennung), h('span', { class: 'lied-titel' }, l.titel));
+    h('a', { class: 'lied-karte' + (l.zettel ? ' zettel' : '') + fern(l), href: `#/ueben/lied/${l.id}` }, h('span', { class: 'lied-titel' }, l.titel), h('span', { class: 'lied-noten-bild', 'aria-hidden': 'true' }), h('span', { class: 'lied-kennung' }, l.kennung));
 
   const fuelleEigene = () => {
     const finde = (kennungen) => kennungen.map((k) => alle.find((l) => l.kennung === k)).filter(Boolean);
@@ -102,8 +106,10 @@ export function zeigeLieder(wurzel) {
     const titel = (t) => h('h2', { class: 'abschnitt' }, t);
     // Nur ohne Suche und Filter, damit die Trefferliste oben steht
     eigene.hidden = !alle.length || !!suche.trim() || herkunft != null;
+    const blaetter = zuletzt.length ? h('div', { class: 'lieder-zuletzt' }, titel('Zuletzt geöffnet'), h('div', { class: 'lieder-reihe' }, ...zuletzt.map(karte))) : '';
+    buehne.replaceChildren(BREIT?.matches ? blaetter : '');
     eigene.replaceChildren(
-      ...(zuletzt.length ? [titel('Zuletzt geöffnet'), h('div', { class: 'lieder-reihe' }, ...zuletzt.map(karte))] : []),
+      BREIT?.matches ? '' : blaetter,
       titel('Meine Lieder'),
       meine.length
         ? h('ul', { class: 'lieder-liste meine' }, ...meine.map((l) => liedZeile(l, false)))
@@ -147,7 +153,7 @@ export function zeigeLieder(wurzel) {
     window.scrollTo({ top: 0 });
   });
 
-  wurzel.replaceChildren(h('section', { class: 'seite seite-lieder' }, ...kopf, h('div', { class: 'lieder-filter' }, eingabe, filter), ohneNetzZeile, eigene, zustandZeile, liste, leer));
+  wurzel.replaceChildren(h('section', { class: 'seite seite-lieder' }, kopf, bogen(h('div', { class: 'lieder-filter' }, eingabe, filter), ohneNetzZeile, eigene, zustandZeile, liste, leer)));
 
   // Die Liste vom Gerät steht sofort da, die aus dem Netz ersetzt sie, wenn sich etwas geändert hat
   let gezeigt = '';
@@ -180,5 +186,9 @@ export function zeigeLieder(wurzel) {
   lade();
   const wiederDa = () => ohneNetz && lade();
   window.addEventListener('online', wiederDa);
-  return () => window.removeEventListener('online', wiederDa);
+  BREIT?.addEventListener('change', fuelleEigene);
+  return () => {
+    window.removeEventListener('online', wiederDa);
+    BREIT?.removeEventListener('change', fuelleEigene);
+  };
 }

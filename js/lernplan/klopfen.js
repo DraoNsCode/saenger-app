@@ -6,16 +6,17 @@
 //   einsatz: einmal tippen, wenn man einsetzt. { ziel: Viertel, ziffer: 'die 1' }
 //   halten:  den Finger so lange auflegen, wie der Ton dauert. { toene: [{ t, d, m, i }], dauer }
 // klang: siehe js/lernplan/spielen.js. zaehlen: die Fläche zählt mit (Hilfe).
-import { h, text, hatTastatur } from '../ui.js';
+import { h, icon, text, hatTastatur } from '../ui.js';
 import { zeichne, notenElemente } from '../noten.js';
 import { audio, zeitAusEreignis, ton, kanal, ausblenden, jetzt } from '../klang.js';
 import { vergleiche, halteHinweis } from './tippen.js';
 import { spiele, halt, um } from './spielen.js';
 
-function buehne(el, a, { sagt, waehrend, fertigIn, beiEnde, druck = null }) {
-  el.append(h('h2', { class: 'frage' }, a.frage));
-  if (a.hinweis) el.append(h('p', { class: 'frage-hinweis' }, text(a.hinweis)));
-  if (a.tipp) el.append(h('p', { class: 'lp-tipp' }, h('strong', {}, 'Tipp: '), text(a.tipp)));
+// oben: die dunkle Bühne für die Frage, el: das helle Blatt für Noten und Fläche
+function buehne(el, oben, a, { sagt, waehrend, fertigIn, beiEnde, druck = null }) {
+  oben.append(h('h2', { class: 'frage' }, a.frage));
+  if (a.hinweis) oben.append(h('p', { class: 'frage-hinweis' }, text(a.hinweis)));
+  if (a.tipp) oben.append(h('p', { class: 'lp-tipp' }, h('strong', {}, 'Tipp: '), text(a.tipp)));
   let karte = null;
   if (a.bild) {
     karte = h('div', { class: 'noten-karte lp-karte' });
@@ -76,7 +77,7 @@ function buehne(el, a, { sagt, waehrend, fertigIn, beiEnde, druck = null }) {
     flaeche.hidden = true;
     const e = beiEnde(l, { karte, els: karte ? notenElemente(karte, a.bild.v || 0) : [] });
     if (a.nachher) {
-      const knopf = h('button', { class: 'knopf zweit anhoeren', type: 'button' }, a.nachherText || 'So klingt es richtig');
+      const knopf = h('button', { class: 'klang-knopf anhoeren', type: 'button' }, h('span', { class: 'klang-kreis' }, icon('anhoeren', 22)), h('span', {}, a.nachherText || 'So klingt es richtig'));
       knopf.addEventListener('click', () => {
         halt();
         spiele(a.nachher, { karte });
@@ -119,19 +120,19 @@ function buehne(el, a, { sagt, waehrend, fertigIn, beiEnde, druck = null }) {
     e.preventDefault();
     if (!e.repeat) ab(e);
   };
-  const oben = (e) => {
+  const taste = (e) => {
     if (e.key !== ' ' && e.key !== 'Enter') return;
     if (lauf) e.preventDefault();
     auf(e);
   };
   document.addEventListener('keydown', unten);
-  document.addEventListener('keyup', oben);
+  document.addEventListener('keyup', taste);
   if (hatTastatur()) klein.textContent += '. Mit Tastatur: Leertaste';
   return () => {
     lauf = null;
     vorbei = true;
     document.removeEventListener('keydown', unten);
-    document.removeEventListener('keyup', oben);
+    document.removeEventListener('keyup', taste);
   };
 }
 
@@ -164,9 +165,9 @@ export function schlagUrteil(tipps, { s, anzahl, still }) {
   return { richtig: false, text: danach < 0 ? 'In der Stille bist du schneller geworden.' : 'In der Stille bist du langsamer geworden.' };
 }
 
-function schlag(el, a, fertig) {
+function schlag(el, a, fertig, oben) {
   const still = a.still;
-  return buehne(el, { startText: 'Antippen, dann hörst du erst nur zu', ...a }, {
+  return buehne(el, oben, { startText: 'Antippen, dann hörst du erst nur zu', ...a }, {
     sagt: fertig,
     waehrend: (i) => (still && i >= still[0] && i < still[1] ? 'Still. Tipp weiter!' : 'Tipp mit!'),
     fertigIn: (l) => a.anzahl * l.schlag,
@@ -183,8 +184,8 @@ export function klopfUrteil(e, { n, hinweis = '' }) {
   return { richtig, text: 'Rot sind die Noten, die noch nicht gepasst haben.' };
 }
 
-function klopfen(el, a, fertig) {
-  return buehne(el, a, {
+function klopfen(el, a, fertig, oben) {
+  return buehne(el, oben, a, {
     sagt: fertig,
     waehrend: () => (a.zaehlen ? 'Klopf mit' : a.ohneSchlag ? 'Klopf weiter!' : 'Klopf!'),
     fertigIn: (l) => a.dauer * l.sps,
@@ -208,8 +209,8 @@ export function einsatzUrteil(diff, { wo }) {
   return { richtig: false, text: `Du warst ${n === 1 ? 'einen Schlag' : `${n} Schläge`} zu ${richtung}. Dein Ton kam auf ${wo}.` };
 }
 
-function einsatz(el, a, fertig) {
-  return buehne(el, a, {
+function einsatz(el, a, fertig, oben) {
+  return buehne(el, oben, a, {
     sagt: fertig,
     waehrend: () => 'Zähl mit',
     fertigIn: (l) => a.ziel * l.sps + 1.5 * l.schlag,
@@ -245,13 +246,13 @@ export function halteUrteil(drucke, toene, s) {
   return { ergebnisse, richtig: false, text };
 }
 
-function halten(el, a, fertig) {
+function halten(el, a, fertig, oben) {
   let regler = null;
   const loslassen = () => {
     if (regler) ausblenden(regler);
     regler = null;
   };
-  const abbau = buehne(el, a, {
+  const abbau = buehne(el, oben, a, {
     sagt: fertig,
     waehrend: (i) => {
       // Nur mit Hilfe sagt die Fläche, wann man hält und wann man loslässt

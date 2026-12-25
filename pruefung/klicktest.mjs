@@ -197,7 +197,7 @@ async function pruefeGeraet(browser, basis, geraet) {
       }
       // Aus einer Übung zu „Nachlesen“ und zurück in die Übung
       await geheZu('#/ueben/uebung/sirene');
-      await seite.locator('.seite-uebung > .sb-liste .sb-eintrag').first().click();
+      await seite.locator('.seite-uebung .bogen > .sb-liste .sb-eintrag').first().click();
       await seite.waitForSelector('.sb-kurz');
       await seite.locator('.zurueck-link').click();
       await seite.waitForSelector('.sb-uebung', { timeout: 3000 });

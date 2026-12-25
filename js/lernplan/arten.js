@@ -6,6 +6,8 @@
 //   gut / warum (Text nach richtiger / falscher Antwort), nachher (Klang nach der Antwort)
 // Arten: wahl (Antworten als Text, Notenbild oder Klang), noten (im Notenbild antippen), beschriften (jeder Note eine
 // Ziffer geben), taste (Klaviertaste), singen (selbst singen und vergleichen), dazu die Tipp-Arten in klopfen.js.
+// Jede Art bekommt zwei Plätze (25.12.2026): oben die dunkle Bühne für die Frage und den Hörknopf, el das helle Blatt für
+// Noten und Antworten.
 import { h, icon, text } from '../ui.js';
 import { zeichne, notenElemente } from '../noten.js';
 import { audio, ton, jetzt } from '../klang.js';
@@ -36,8 +38,9 @@ function kopfteil(el, a) {
   if (a.tipp) el.append(h('p', { class: 'lp-tipp' }, h('strong', {}, 'Tipp: '), text(a.tipp)));
 }
 
-function hoerKnopf(beschriftung, fn, klasse = '') {
-  return h('button', { class: `knopf zweit anhoeren ${klasse}`, type: 'button', onclick: fn }, icon('anhoeren', 22), beschriftung);
+// Ein Knopf, hinter dem etwas klingt: immer mit dem orangen Kreis
+export function hoerKnopf(beschriftung, fn, klasse = '') {
+  return h('button', { class: `klang-knopf anhoeren ${klasse}`, type: 'button', onclick: fn }, h('span', { class: 'klang-kreis' }, icon('anhoeren', 22)), h('span', {}, beschriftung));
 }
 
 // Reihe mit „Noch einmal“ und den Vergleichsklängen
@@ -118,10 +121,10 @@ export function klavier({ von, bis, an = [], namen = false, beschriftet = {} }, 
 
 const ERST = ['Erster', 'Zweiter', 'Dritter'];
 
-function wahl(el, a, fertig) {
+function wahl(el, a, fertig, oben) {
   let beantwortet = false;
   const abbau = [];
-  kopfteil(el, a);
+  kopfteil(oben, a);
   const karte = a.bild ? notenKarte(el, a.bild) : null;
   if (a.klavier) el.append(klavier(a.klavier));
   const mitKlang = a.optionen.some((o) => o.klang);
@@ -138,7 +141,7 @@ function wahl(el, a, fertig) {
     const ab = a.klang ? 1 : 0;
     spiele({ folge }, { karte, beiTeil: (n) => zeilen.forEach((z, i) => z.classList.toggle('klingt-gerade', n != null && i === n - ab)) });
   };
-  hoerReihe(el, mitKlang && !a.klang ? { ...a, klang: { folge: [] }, hoerText: a.hoerText || (a.optionen.length === 2 ? 'Beide noch einmal' : 'Alle noch einmal') } : a, spieleHaupt);
+  hoerReihe(oben, mitKlang && !a.klang ? { ...a, klang: { folge: [] }, hoerText: a.hoerText || (a.optionen.length === 2 ? 'Beide noch einmal' : 'Alle noch einmal') } : a, spieleHaupt);
   el.append(raster);
 
   a.optionen.forEach((o, i) => {
@@ -202,7 +205,7 @@ function wahl(el, a, fertig) {
     // Den Unterschied hören: das Richtige und die eigene Wahl nebeneinander (BEWERTUNG.md, N4)
     if (!ok && o.hoeren && loes.hoeren) {
       const vergleiche = (text, x, knopf, klasse) => hoerKnopf(text, () => { halt(); spiele(x.hoeren, { karte: x.abc ? knopf : null }); }, klasse);
-      el.querySelector('.lp-haupt-hoeren')?.parentElement.replaceChildren(vergleiche('Das Richtige', loes, knoepfe[l], 'lp-das-richtige'), vergleiche('Deine Wahl', o, b, 'lp-deine-wahl'));
+      oben.querySelector('.lp-haupt-hoeren')?.parentElement.replaceChildren(vergleiche('Das Richtige', loes, knoepfe[l], 'lp-das-richtige'), vergleiche('Deine Wahl', o, b, 'lp-deine-wahl'));
     }
     fertig({
       richtig: ok,
@@ -248,7 +251,7 @@ function koepfe(karte, v) {
 // ziel: [i] oder [[v, i]]; gruppen: [[i …]] Noten, die zusammen angetippt werden (ein Schlag); nur: auf diese beschränken (Hilfe)
 // v: Stimme im Bild; alleStimmen: jede Stimme lässt sich antippen; mehrere: mehr als eine Note suchen
 // stopp: die Musik hält an, erst danach wird getippt
-function noten(el, a, fertig) {
+function noten(el, a, fertig, oben) {
   const abbau = [];
   const eigene = a.v || 0;
   const norm = (x) => (Array.isArray(x) ? x : [eigene, x]);
@@ -259,7 +262,7 @@ function noten(el, a, fertig) {
   let frei = !a.stopp;
   const gewaehlt = new Map();
 
-  kopfteil(el, a);
+  kopfteil(oben, a);
   const karte = notenKarte(el, a.bild);
   karte.classList.add('antippbar');
   const status = a.stopp ? h('p', { class: 'tipp-status lp-status', 'aria-live': 'polite' }, 'Lies mit …') : null;
@@ -277,7 +280,7 @@ function noten(el, a, fertig) {
       status.textContent = a.danach || 'Tipp auf die Note, die du zuletzt gehört hast.';
     });
   };
-  hoerReihe(el, a, spieleHaupt);
+  hoerReihe(oben, a, spieleHaupt);
   const weiter = h('button', { class: 'knopf haupt breit lp-fertig', type: 'button', disabled: true }, a.knopf || 'Fertig');
   el.append(weiter);
   if (a.klang && a.auto !== false) abbau.push(spaeter(spieleHaupt, a.stopp ? 1.4 : VORLAUF));
@@ -398,8 +401,8 @@ function noten(el, a, fertig) {
 
 // ---------- Jeder Note ihre Ziffer geben ----------
 
-function beschriften(el, a, fertig) {
-  kopfteil(el, a);
+function beschriften(el, a, fertig, oben) {
+  kopfteil(oben, a);
   const karte = notenKarte(el, a.bild);
   const ebene = h('div', { class: 'lp-marken' });
   karte.append(ebene);
@@ -456,9 +459,9 @@ function beschriften(el, a, fertig) {
 // ---------- Klaviertaste ----------
 
 // ziel: [midi …] alle richtigen Tasten; tasten: { von, bis }
-function taste(el, a, fertig) {
+function taste(el, a, fertig, oben) {
   let beantwortet = false;
-  kopfteil(el, a);
+  kopfteil(oben, a);
   if (a.bild) notenKarte(el, a.bild);
   const brett = klavier(a.tasten, (m, b) => {
     ton(m, jetzt() + 0.02, 0.9);
@@ -484,9 +487,9 @@ function taste(el, a, fertig) {
 // ---------- Selbst singen ----------
 
 // klang: was man vor dem Singen hört; nachher: zum Vergleichen. Die App prüft nichts, man schätzt sich selbst ein.
-function singen(el, a, fertig) {
+function singen(el, a, fertig, oben) {
   let beantwortet = false;
-  kopfteil(el, a);
+  kopfteil(oben, a);
   const karte = a.bild ? notenKarte(el, a.bild) : null;
   const abstopp = spaeter(() => spiele(a.klang, { karte: a.mitBild ? karte : null }));
   const antworten = h('div', { class: 'optionen spalten-2', role: 'group', 'aria-label': 'Wie war es?', hidden: true });
@@ -509,20 +512,12 @@ function singen(el, a, fertig) {
     },
     'Vergleichen'
   );
-  el.append(
-    h(
-      'div',
-      { class: 'singen-knoepfe' },
-      hoerKnopf(a.hoerText || 'Noch einmal hören', () => {
-        abstopp();
-        halt();
-        spiele(a.klang, { karte: a.mitBild ? karte : null });
-      }),
-      vergleichen
-    ),
-    frage,
-    antworten
-  );
+  hoerReihe(oben, a, () => {
+    abstopp();
+    halt();
+    spiele(a.klang, { karte: a.mitBild ? karte : null });
+  });
+  el.append(h('div', { class: 'singen-knoepfe' }, vergleichen), frage, antworten);
   const antwort = (getroffen) => {
     if (beantwortet) return;
     beantwortet = true;
@@ -538,10 +533,10 @@ function singen(el, a, fertig) {
 
 export const ARTEN = { wahl, noten, beschriften, taste, singen, ...KLOPFARTEN };
 
-// Eine Aufgabe zeigen. Liefert die Funktion zum Aufräumen.
-export function zeigeArt(el, a, fertig) {
+// Eine Aufgabe zeigen, el: das Blatt, oben: die Bühne. Liefert die Funktion zum Aufräumen.
+export function zeigeArt(el, a, fertig, oben) {
   document.dispatchEvent(new CustomEvent('lernplan:aufgabe', { detail: a })); // für den Klick-Test (pruefung/klicktest-uebungen.mjs)
-  const abbau = ARTEN[a.art || 'wahl'](el, a, fertig);
+  const abbau = ARTEN[a.art || 'wahl'](el, a, fertig, oben);
   return () => {
     if (abbau) abbau();
     halt();

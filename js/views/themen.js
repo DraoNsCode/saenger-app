@@ -6,7 +6,7 @@
 // - Die freien Themen, je eine Zeile Stand. Die gesperrten in einer aufklappbaren Zeile. Erklärungen hinter dem „?“.
 // - Auf der Seite eines Themas jede Pflichtstation mit ihren freiwilligen; man wählt selbst, die Runde zählt wie auf
 //   dem Weg (#/frei/<station>).
-import { h, icon, seitenKopf, abschnitt, uebenUmschalter } from '../ui.js';
+import { h, icon, seitenKopf, bogen, abschnitt, uebenUmschalter } from '../ui.js';
 import { geheZu } from '../verlauf.js';
 import { THEMEN, thema, pflichtStationen, freieZu, HILFE_AB } from '../lernplan/plan.js';
 import { wissenBlatt, wissenKarten } from '../lernplan/runde.js';
@@ -120,14 +120,14 @@ export function zeigeThemen(wurzel) {
       'section',
       { class: 'seite seite-themen' },
       // Seit 23.12.2026 mit dem Garten in einem Reiter: Der Umschalter sagt, wo man ist, der Titel bleibt für Vorlesehilfen
-      uebenUmschalter('themen'),
-      ...seitenKopf({ titel: 'Themen', versteckt: true, zeile: `${geschafft} von ${THEMEN.length} Themen geschafft`, hilfe: THEMEN_HILFE }),
-      freie.length ? heuteKarte() : wegKarte(jetzt),
-      freie.length ? abschnitt('Frei zum Üben') : null,
-      freie.length ? h('ol', { class: 'themen-liste' }, ...freie.map(freiZeile)) : null,
-      freie.length && jetzt ? abschnitt('Als Nächstes frei') : null,
-      freie.length && jetzt ? h('ol', { class: 'themen-liste' }, zeile(jetzt, { href: '#/weg', art: 'jetzt', f: fJetzt, stand: wegText(fJetzt) })) : null,
-      gesperrte.length ? gesperrtListe(gesperrte) : null
+      seitenKopf({ titel: 'Themen', oben: uebenUmschalter('themen'), versteckt: true, zeile: `${geschafft} von ${THEMEN.length} Themen geschafft`, hilfe: THEMEN_HILFE, dazu: [freie.length ? heuteKarte() : wegKarte(jetzt)], vogel: 'hoch' }),
+      bogen(
+        freie.length ? abschnitt('Frei zum Üben') : null,
+        freie.length ? h('ol', { class: 'themen-liste' }, ...freie.map(freiZeile)) : null,
+        freie.length && jetzt ? abschnitt('Als Nächstes frei') : null,
+        freie.length && jetzt ? h('ol', { class: 'themen-liste' }, zeile(jetzt, { href: '#/weg', art: 'jetzt', f: fJetzt, stand: wegText(fJetzt) })) : null,
+        gesperrte.length ? gesperrtListe(gesperrte) : null
+      )
     )
   );
 }
@@ -188,8 +188,10 @@ export function zeigeThema(wurzel, id) {
     h(
       'section',
       { class: 'seite seite-thema' },
-      ...seitenKopf({
+      seitenKopf({
         titel: t.titel,
+        vogel: 'hoch',
+        dazu: [h('div', { class: 'thema-stand' }, balken(f, freiText(f)))],
         zurueck: ['#/themen', 'Themen'],
         zeile: freiText(f),
         hilfe: {
@@ -201,13 +203,14 @@ export function zeigeThema(wurzel, id) {
           ],
         },
       }),
-      h('div', { class: 'thema-stand' }, balken(f, freiText(f))),
-      h('ol', { class: 'lp-gruppen' }, ...karten, h('li', { class: 'lp-gruppe' }, stationZeile(t.stationen.at(-1), icon('haken', 18)))),
-      h(
-        'div',
-        { class: 'thema-ernte' },
-        abzeichenBild(ernte, undefined, !ernte.anzahl),
-        h('div', {}, h('h3', {}, `${ernte.anzahl ? 'In deiner' : 'Für deine'} Scheune: ${ernte.name}`), stufenListe(ernte))
+      bogen(
+        h('ol', { class: 'lp-gruppen' }, ...karten, h('li', { class: 'lp-gruppe' }, stationZeile(t.stationen.at(-1), icon('haken', 18)))),
+        h(
+          'div',
+          { class: 'thema-ernte' },
+          abzeichenBild(ernte, undefined, !ernte.anzahl),
+          h('div', {}, h('h3', {}, `${ernte.anzahl ? 'In deiner' : 'Für deine'} Scheune: ${ernte.name}`), stufenListe(ernte))
+        )
       )
     )
   );

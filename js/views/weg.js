@@ -1,7 +1,7 @@
 // Der Weg als Liste (#/liste): alle 14 Themen von oben nach unten, das eigene ist aufgeklappt. Vom 17. bis 23.12.2026 war
 // sie der erste Reiter, seitdem steht dort der gemalte Garten (js/views/garten.js). Sie bleibt als Überblick erreichbar,
 // über die Zeile oben im Garten. Das Blatt einer Station (stationBlatt) und die Zeilen (wegStation) nutzt der Garten mit.
-import { h, icon, blatt, seitenKopf, abschnitt } from '../ui.js';
+import { h, icon, blatt, seitenKopf, bogen, abschnitt } from '../ui.js';
 import { THEMEN, TEILE, thema, wegStationen, freieZu, aufgabenZahl, noetigeRichtige, HILFE_AB } from '../lernplan/plan.js';
 import { wissenBlatt, wissenKarten } from '../lernplan/runde.js';
 import { zustand, stationStand, stationGeschafft, stationOffen, stationSichtbar, naechsteStation, wegFortschritt, themaGeschafft } from '../speicher.js';
@@ -159,7 +159,7 @@ export function zeigeListe(wurzel) {
   const vorschlag = naechste ? null : naechsterVorschlag();
   const knopf = naechste ? [`#/station/${naechste.id}`, `Weiter: ${naechste.titel}`] : vorschlag ? [`#/heute/${vorschlag.station.id}`, 'Heute üben'] : ['#/themen', 'Zu den Themen'];
   wurzel.replaceChildren(
-    h('section', { class: 'seite seite-weg' }, ...seitenKopf({ titel: 'Dein Weg', zurueck: ['#/weg', 'Zum Garten'], zeile: `${f.geschafft} von ${f.gesamt} Stationen geschafft`, hilfe: HILFE }), ...teile),
+    h('section', { class: 'seite seite-weg' }, seitenKopf({ titel: 'Dein Weg', zurueck: ['#/weg', 'Zum Garten'], zeile: `${f.geschafft} von ${f.gesamt} Stationen geschafft`, hilfe: HILFE, vogel: 'hoch' }), bogen(...teile)),
     h('div', { class: 'weiter-leiste' }, h('a', { class: 'knopf haupt breit', href: knopf[0] }, knopf[1]))
   );
   // Zum eigenen Thema springen, sobald man nicht mehr ganz am Anfang ist (nach dem Sprung nach oben in js/app.js)

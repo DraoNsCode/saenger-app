@@ -29,14 +29,28 @@ let gesehen = null;
 const HILFE = {
   titel: 'Dein Garten',
   absaetze: [
-    'Der Weg führt dich durch 14 Themen bis zur Kapelle. Die Kreise auf dem Weg sind die Stationen. An jeder Station übst du etwas.',
-    '**Großer Kreis mit farbigem Rand:** Hier geht es weiter. Tippe darauf.',
-    '**Mittlerer Kreis:** Geschafft. Dafür wächst in deinem Garten etwas Neues.',
-    '**Kleiner Kreis:** Kommt später dran.',
-    'Hast du eine Station geschafft, findest du dort oft noch freiwillige Übungen. Tippe dafür auf den Kreis. Auch für sie kommt jedes Mal etwas Kleines dazu.',
+    'Der Weg führt dich durch 14 Themen bis zur Kapelle. Die kleinen Zeichen auf dem Weg sind die Stationen. An jeder Station übst du etwas.',
+    '**Keimling im Kreis:** Hier geht es weiter. Tippe darauf.',
+    '**Blüte auf dem Weg:** Geschafft. Dafür wächst in deinem Garten etwas Neues.',
+    '**Samenkorn:** Kommt später dran.',
+    'Hast du eine Station geschafft, findest du dort oft noch freiwillige Übungen. Tippe dafür auf die Blüte. Auch für sie kommt jedes Mal etwas Kleines dazu.',
     'Im Nebel liegen die Themen, die noch kommen. Er zieht ab, wenn du die Themen davor geschafft hast.',
     'Steht eine Gießkanne auf dem Weg, kannst du dort etwas wiederholen, wenn du magst. Tippe darauf.',
   ],
+};
+
+// Zeichen der Stationen (Daniel, 25.12.2026: „vielleicht findest du noch passende Symbole für die Übungspunkte im Garten“):
+// Samenkorn, Keimling, Blüte, gezeichnet in zwei Tönen des Bereichs. Aussehen: css/form.css
+const BLATT = 'M0 0C1.7-1.5 2.1-4.6 0-7.2C-2.1-4.6-1.7-1.5 0 0Z';
+const ZEICHEN = {
+  zu: '<path d="M0-5.6C3.6-2.6 4.2 3.4 0 5.6C-4.2 3.4-3.6-2.6 0-5.6Z" transform="rotate(32)"/>',
+  jetzt: '<circle r="13.2"/><path class="stiel" d="M0 9V-.5"/><path d="M0 0C-1-5.4-5.4-7.6-9.4-6.6C-8.8-2-5 1 0 0Z"/><path d="M0-1.4C.6-6.2 4.6-9.2 8.8-8.8C8.8-4.2 5-.6 0-1.4Z"/>',
+  geschafft: [0, 72, 144, 216, 288].map((w) => `<path d="${BLATT}" transform="rotate(${w}) scale(1.75 1.6)"/>`).join('') + '<circle class="mitte" r="3"/>',
+};
+const zeichen = (art) => {
+  const el = h('span', { class: 'garten-zeichen' });
+  el.innerHTML = `<svg viewBox="-15 -15 30 30" aria-hidden="true">${ZEICHEN[art] || ZEICHEN.zu}</svg>`;
+  return el;
 };
 
 const NOCH_NEBEL = 'Hier liegt noch Nebel. Er zieht ab, wenn du die Themen davor geschafft hast.';
@@ -154,7 +168,7 @@ export function zeigeGarten(wurzel) {
           h(
             'button',
             { class: `garten-station ${art}`, type: 'button', 'aria-label': `${s.titel}, ${sagt}${giessen ? ', zum Wiederholen' : ''}`, onclick: () => stationBlatt(s) },
-            h('span', { class: 'garten-zeichen' }),
+            zeichen(art),
             giessen ? h('span', { class: 'garten-pflege' }, icon('giesskanne', 15)) : null
           )
         )

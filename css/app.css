@@ -2,7 +2,11 @@
    Farbwelt B „Garten als Farbwelt“ (Daniel, 01.12.2026, ENTSCHEIDUNGEN.md; Regeln in OPTIK.md, „Richtung B in Worten“),
    eingebaut am 07.12.2026: Papier, Farben und Überschriften aus dem gemalten Bilderbuch, ein gemalter Streifen aus dem
    Garten über den Seiten (garten/streifen/, gesetzt in js/app.js). Übungen und Noten bleiben auf ruhigem Grund.
-   Schrift für gute Lesbarkeit: Atkinson Hyperlegible, Überschriften in EB Garamond. */
+   Schrift für gute Lesbarkeit: Atkinson Hyperlegible, Überschriften in EB Garamond. 
+   Seit 25.12.2026 liegt das Aussehen der Seiten in css/form.css darüber (Bühne und Blatt, Daniel: „baue das so ein“). Damit es
+   ohne „!important“ gilt, steht hier alles in der Schicht „grund“: Was in form.css steht, gewinnt immer. */
+
+@layer grund {
 
 @font-face {
   font-family: 'Atkinson Hyperlegible';
@@ -2433,7 +2437,7 @@ a.themen-eintrag:hover {
 .stimm-knopf.gewaehlt {
   border-color: var(--moos);
   box-shadow: inset 0 0 0 1px var(--moos);
-  background: var(--gruen-hell) !important;
+  background: var(--gruen-hell);
 }
 .stimm-knopf.gewaehlt::after {
   content: '';
@@ -4954,7 +4958,7 @@ body.in-runde #inhalt:has(> .seite-start) {
 .schritte li > span {
   padding-top: 2px;
 }
-.taste {
+.bild-taste {
   display: inline-grid;
   place-content: center;
   width: 30px;
@@ -5313,7 +5317,7 @@ body.in-runde #inhalt:has(> .seite-start) {
     font-size: clamp(1.8rem, 6.4dvh, 3.4rem);
     color: #f7e9bd;
   }
-  .vorstellung-fenster h1 svg {
+  .vorstellung-fenster h1 img {
     width: 1em;
     height: 1em;
   }
@@ -5524,4 +5528,5 @@ body.in-runde #inhalt:has(> .seite-start) {
     max-width: none;
     box-shadow: none;
   }
+}
 }

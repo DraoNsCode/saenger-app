@@ -2,7 +2,7 @@
 // Bild (z.B. Scheune) …, in dem die Abzeichen gesammelt werden“). Dritter Teil von „Üben“, weil die Abzeichen nur dafür
 // gelten. Einzelheiten sind Claudes Wahl: Jedes Ding ist eine Ebene über der leeren Scheune (js/scheune-daten.js). Wie im
 // Garten ist nur zu sehen, was man sich erübt hat; was noch fehlt, steht in der Liste. Antippen erklärt, wofür es etwas gibt.
-import { h, icon, blatt, seitenKopf, abschnitt, uebenUmschalter } from '../ui.js';
+import { h, icon, blatt, hilfeBlatt, bogen, abschnitt, uebenUmschalter } from '../ui.js';
 import { alleAbzeichen, neueAbzeichen, naechsteZiele, GRUPPEN } from '../abzeichen.js';
 import { zustand, aendere, stationOffen, naechsteStation } from '../speicher.js';
 import { THEMEN, station } from '../lernplan/plan.js';
@@ -175,17 +175,16 @@ export function zeigeScheune(wurzel) {
     h(
       'section',
       { class: 'seite seite-scheune' },
-      uebenUmschalter('scheune'),
-      ...seitenKopf({
-        titel: 'Deine Scheune',
-        versteckt: true,
-        zeile: da.length ? `${da.length} von ${alle.length} Abzeichen${reiche ? `, ${reiche} von ${THEMEN.length} reichen Ernten` : ''}` : 'Noch ist die Scheune leer. Mit der ersten geschafften Station kommt ein Tier.',
-        hilfe: HILFE,
-      }),
-      bild,
       h(
-        'div',
-        { class: 'scheune-unten' },
+        'header',
+        { class: 'garten-kopf' },
+        h('h1', { class: 'sr' }, 'Deine Scheune'),
+        uebenUmschalter('scheune'),
+        h('button', { class: 'hilfe-knopf', type: 'button', 'aria-label': 'Kurz erklärt: Deine Scheune', onclick: () => hilfeBlatt(HILFE) }, icon('hilfe', 22))
+      ),
+      bild,
+      bogen(
+        h('p', { class: 'scheune-stand' }, da.length ? `${da.length} von ${alle.length} Abzeichen${reiche ? `, ${reiche} von ${THEMEN.length} reichen Ernten` : ''}` : 'Noch ist die Scheune leer. Mit der ersten geschafften Station kommt ein Tier.'),
         ziele.length ? abschnitt('Bald so weit') : null,
         ziele.length ? h('ul', { class: 'abz-zeilen' }, ...ziele.map(({ abzeichen, stufe }) => zeile(abzeichen, stufe.soll ? { text: `${stufe.text} ${standText(stufe)}`, f: stufe } : { text: `Reiche Ernte: Du kannst „Alles gemischt“ in Thema ${THEMEN.findIndex((t) => t.id === abzeichen.themaId) + 1} jetzt noch einmal üben.` }))) : null,
         liste

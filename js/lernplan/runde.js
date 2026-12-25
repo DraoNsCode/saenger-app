@@ -2,18 +2,24 @@
 // Geschafft ist sie ab 6 von 8 richtigen Antworten, bei Tipp-Übungen ab 3 von 4 (noetigeRichtige in plan.js).
 // Nach zwei misslungenen Runden gibt es Hilfe: dieselbe Station mit weniger Antworten und einem Tipp, sie zählt auch
 // als geschafft (Daniel, 16.12.2026, ENTSCHEIDUNGEN.md).
-import { h, icon, text, blatt, bestaetigen } from '../ui.js';
+// Seit 25.12.2026 (Daniel: „baue das so ein“) liegt die Runde auf zwei Flächen: auf der dunklen Bühne Frage und Hörknopf mit
+// dem lauschenden Rotkehlchen, auf dem hellen Blatt Noten, Antworten und Rückmeldung. Aussehen: css/form.css.
+import { h, icon, text, blatt, bogen, bestaetigen } from '../ui.js';
 import { audio } from '../klang.js';
 import { zustand, aendere, ergebnisErfassen, stationStand, stationSichtbar } from '../speicher.js';
 import { neueAbzeichen } from '../abzeichen.js';
 import { abzeichenBild } from '../views/scheune.js';
 import { waehler, mischPlan } from '../auswahl.js';
-import { zeigeArt, mitHilfe, notenKarte, klavier } from './arten.js';
+import { gartenBild, gewachsenes } from '../garten-bild.js';
+import { zeigeArt, mitHilfe, notenKarte, klavier, hoerKnopf } from './arten.js';
 import { spiele, halt } from './spielen.js';
 import { thema, pflichtStationen, freieZu, aufgabenZahl, noetigeRichtige, HILFE_AB } from './plan.js';
 
 const LOB = ['Richtig.', 'Genau.', 'Stimmt.', 'Gut gemacht.'];
 const ENG = ['eng', 'enger', 'engst']; // rückt zusammen, wenn eine Aufgabe nicht auf den Bildschirm passt
+
+// Das Rotkehlchen auf der Bühne, es hört zu
+const lauscher = () => h('span', { class: 'lauscher', 'aria-hidden': 'true' });
 
 // ---------- Erklärung ----------
 
@@ -37,9 +43,7 @@ function karteInhalt(w) {
         h(
           'div',
           { class: 'lp-hoeren' },
-          ...w.hoeren.map((x) =>
-            h('button', { class: 'knopf zweit anhoeren', type: 'button', onclick: () => { halt(); spiele(x.klang, { karte }); } }, icon('anhoeren', 22), x.text)
-          )
+          ...w.hoeren.map((x) => hoerKnopf(x.text, () => { halt(); spiele(x.klang, { karte }); }))
         )
       );
     }
@@ -55,14 +59,14 @@ export function wissenBlatt(station, k) {
 }
 
 // Vor der ersten Runde: eine Karte nach der anderen
-function zeigeWissen(body, station, k, los, passeEin) {
+function zeigeWissen(buehne, blattEl, station, k, los, passeEin) {
   const karten = wissenKarten(station, k);
   let i = 0;
   const zeige = () => {
     halt();
     const letzte = i === karten.length - 1;
-    body.replaceChildren(
-      h('p', { class: 'aufgabe-art' }, karten.length > 1 ? `Kurz erklärt, ${i + 1} von ${karten.length}` : 'Kurz erklärt'),
+    buehne.replaceChildren(h('p', { class: 'aufgabe-art' }, karten.length > 1 ? `Kurz erklärt, ${i + 1} von ${karten.length}` : 'Kurz erklärt'), lauscher());
+    blattEl.replaceChildren(
       karteInhalt(karten[i]),
       h(
         'div',
@@ -73,7 +77,7 @@ function zeigeWissen(body, station, k, los, passeEin) {
     );
     requestAnimationFrame(passeEin); // nach dem Bild, das karteInhalt im selben Schritt zeichnet
     window.scrollTo({ top: 0 });
-    body.querySelector('.knopf.haupt').focus({ preventScroll: true });
+    blattEl.querySelector('.knopf.haupt').focus({ preventScroll: true });
   };
   zeige();
 }
@@ -168,16 +172,17 @@ export function starteStation(wurzel, opt) {
   let selbst = 0;
   let aufraeumen = null;
   let fussTaste = null;
-  const ergebnisse = [];
   const fehler = [];
 
   const punkte = h('div', { class: 'fortschritt', 'aria-label': `Aufgabe 1 von ${anzahl}` }, ...plan.map(() => h('span', { class: 'fp' })));
   const schliessen = h('button', { class: 'icon-knopf', type: 'button', 'aria-label': 'Runde beenden' }, icon('schliessen'));
   const frage = h('button', { class: 'icon-knopf', type: 'button', 'aria-label': 'Kurz erklärt' }, icon('hilfe'));
-  const body = h('div', { class: 'runde-body' });
+  const buehne = h('div', { class: 'runde-buehne' });
+  const blattEl = h('div', { class: 'runde-blatt' });
   const fuss = h('footer', { class: 'runde-fuss', hidden: true, 'aria-live': 'polite' });
+  const body = h('div', { class: 'runde-body' }, buehne, bogen(blattEl, fuss));
   const ueber = h('p', { class: 'runde-titel' }, station.mischung ? `Alles gemischt: ${thema(station.themaId).titel}` : station.titel, hilfe ? h('span', { class: 'runde-stufe' }, 'Mit Hilfe') : null);
-  const seite = h('section', { class: 'runde lp-runde' }, h('header', { class: 'runde-kopf' }, schliessen, punkte, frage), ueber, body, fuss);
+  const seite = h('section', { class: 'runde lp-runde' }, h('header', { class: 'runde-kopf' }, schliessen, punkte, frage), ueber, body);
   wurzel.replaceChildren(seite);
 
   schliessen.addEventListener('click', async () => {
@@ -202,12 +207,19 @@ export function starteStation(wurzel, opt) {
 
   // Passt die Seite nicht auf den Bildschirm, rückt sie zusammen. Reicht das nicht, wird zuletzt das Notenbild kleiner.
   function passeEin() {
+    rueckeZusammen();
+    // Bleibt für das Rotkehlchen kaum Platz, sitzt es lieber gar nicht da
+    const l = buehne.querySelector('.lauscher');
+    l?.classList.toggle('zu-klein', l.offsetHeight > 0 && l.offsetHeight < 84);
+  }
+  function rueckeZusammen() {
     seite.classList.remove(...ENG);
-    const huelle = body.querySelector(':scope > .noten-karte .noten-huelle, :scope > .lp-wissen .noten-huelle');
+    const huelle = blattEl.querySelector(':scope > .noten-karte .noten-huelle, :scope > .lp-wissen .noten-huelle');
     if (huelle) huelle.style.width = '';
     const platz = parseFloat(getComputedStyle(seite).minHeight);
     const zuviel = () => seite.getBoundingClientRect().height - platz;
-    for (const e of fuss.hidden ? ENG.slice(0, 1) : ENG) {
+    const verglichen = blattEl.querySelector('.loesung-hoeren.zweit'); // die Anleitung ist dann schon befolgt
+    for (const e of fuss.hidden && !verglichen ? ENG.slice(0, 1) : ENG) {
       if (zuviel() <= 0.1) return;
       seite.classList.add(e);
     }
@@ -218,13 +230,19 @@ export function starteStation(wurzel, opt) {
 
   function zeigeAufgabe() {
     allesWeg();
-    body.replaceChildren();
+    buehne.replaceChildren();
+    blattEl.replaceChildren();
     fuss.hidden = true;
     fuss.className = 'runde-fuss';
     punkte.setAttribute('aria-label', `Aufgabe ${i + 1} von ${anzahl}`);
     [...punkte.children].forEach((p, j) => p.classList.toggle('jetzt', j === i));
-    if (station.mischung) body.append(h('p', { class: 'aufgabe-art' }, plan[i].titel));
-    aufraeumen = zeigeArt(body, gib(plan[i]), fertig);
+    if (station.mischung) buehne.append(h('p', { class: 'aufgabe-art' }, plan[i].titel));
+    aufraeumen = zeigeArt(blattEl, gib(plan[i]), fertig, buehne);
+    buehne.append(lauscher());
+    // Gibt es auf dem Blatt nichts zu sehen außer den Antworten, bekommt die Bühne den Platz
+    seite.classList.remove('erklaert');
+    seite.classList.toggle('hoert', !blattEl.querySelector('.noten-karte, .klaviatur, .option-noten, .tipp-flaeche'));
+    ueber.classList.toggle('doppelt', ueber.textContent === buehne.querySelector('.frage')?.textContent);
     passeEin();
     window.addEventListener('resize', passeEin);
     window.scrollTo({ top: 0 });
@@ -233,7 +251,6 @@ export function starteStation(wurzel, opt) {
   function fertig({ richtig: ok, text: t, titel = null, selbst: s = false, rueckblick = null }) {
     if (s) selbst++;
     else if (!ok) fehler.push({ ...(rueckblick || { frage: plan[i].titel }), text: t });
-    ergebnisse.push(ok);
     if (ok) richtig++;
     punkte.children[i].classList.remove('jetzt');
     punkte.children[i].classList.add(ok ? 'gut' : 'schlecht');
@@ -257,7 +274,7 @@ export function starteStation(wurzel, opt) {
     };
     setTimeout(() => fussTaste && document.addEventListener('keydown', fussTaste), 150);
     knopf.focus({ preventScroll: true });
-    const letztes = body.lastElementChild;
+    const letztes = blattEl.lastElementChild;
     if (letztes) {
       const verdeckt = letztes.getBoundingClientRect().bottom - (window.innerHeight - fuss.offsetHeight) + 8;
       if (verdeckt > 0) window.scrollBy({ top: verdeckt, behavior: 'smooth' });
@@ -269,6 +286,7 @@ export function starteStation(wurzel, opt) {
     const noetig = noetigeRichtige(anzahl);
     neueAbzeichen(); // früher Erreichtes still eintragen, damit unten nur steht, was aus dieser Runde kommt
     const danebenVorher = stationStand(station.id).daneben || 0;
+    const standVorher = gewachsenes();
     const { geschafft, neu } = ergebnisErfassen({ station: station.id, richtig, gesamt: anzahl });
     const abzeichen = neueAbzeichen({ stunde: new Date().getHours(), station: station.id, geschafft, danebenVorher });
     const stand = stationStand(station.id);
@@ -299,13 +317,16 @@ export function starteStation(wurzel, opt) {
       knoepfe.push(h('button', { class: 'knopf zweit', type: 'button', onclick: nochmal(hilfe && !geschafft) }, 'Noch einmal'));
     } else knoepfe.push(h('button', { class: 'knopf haupt', type: 'button', onclick: nochmal(hilfe && !geschafft) }, 'Noch einmal'));
     knoepfe.push(h('button', { class: 'knopf text', type: 'button', onclick: zurueck }, zurueckText));
+    // Was in der Runde gewachsen ist, steht gleich hier (Daniel, 25.12.2026)
+    const bild = geschafft ? gartenBild(station.id, standVorher) : null;
+    seite.classList.add('am-ende');
     seite.replaceChildren(
+      h('div', { class: 'ergebnis-buehne' }, bild ? bild.el : lauscher()),
       h(
         'div',
-        { class: 'ergebnis' + (geschafft ? ' geschafft' : '') },
-        h('p', { class: 'runde-titel' }, station.titel),
+        { class: 'ergebnis bogen' + (geschafft ? ' geschafft' : '') },
+        h('p', { class: 'ergebnis-ueber' }, bild?.neu ? 'Neu in deinem Garten' : station.titel),
         h('h1', { class: 'ergebnis-zahl' }, selbst === anzahl ? `${anzahl} von ${anzahl}` : `${richtig} von ${anzahl}`),
-        h('div', { class: 'ergebnis-punkte', 'aria-hidden': 'true' }, ...ergebnisse.map((ok) => h('span', { class: 'fp ' + (ok ? 'gut' : 'schlecht') }))),
         h('p', { class: 'ergebnis-satz' }, satz),
         abzeichen.length ? abzeichenEl(abzeichen) : null,
         h('div', { class: 'knopfspalte' }, ...knoepfe),
@@ -320,7 +341,8 @@ export function starteStation(wurzel, opt) {
   if (hatWissen && !(zustand().plan.gesehen || {})[station.id]) {
     aendere((s) => (s.plan.gesehen[station.id] = true));
     window.addEventListener('resize', passeEin);
-    zeigeWissen(body, station, k, zeigeAufgabe, passeEin);
+    seite.classList.add('erklaert');
+    zeigeWissen(buehne, blattEl, station, k, zeigeAufgabe, passeEin);
   } else zeigeAufgabe();
 
   return allesWeg;

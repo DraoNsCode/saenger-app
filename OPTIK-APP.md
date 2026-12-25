@@ -1,8 +1,8 @@
-# Optik der ganzen App (Vorschlag)
+# Optik der ganzen App
 
-**Vorschlag von Claude, 25.12.2026.** Erster Teil von Bereich 12 ([BEREICHE.md](BEREICHE.md)). Daniels Auftrag: „Anmeldebildschirm usw. sieht jetzt sehr gut aus, viel besser als vorher. Jetzt prüfe mit ähnlichem Ansatz und Maßstab die Optik der ganzen App.“ An der App ist nichts geändert.
+**Vorschlag von Claude, 25.12.2026.** Erster Teil von Bereich 12 ([BEREICHE.md](BEREICHE.md)). Daniels Auftrag: „Anmeldebildschirm usw. sieht jetzt sehr gut aus, viel besser als vorher. Jetzt prüfe mit ähnlichem Ansatz und Maßstab die Optik der ganzen App.“
 
-**Stand:** Daniel zur ersten Runde: „A sieht gut aus. Ich würde mir aber an einigen Stellen mehr Ruhe wünschen.“ Daraus ist die zweite Runde entstanden, sie steht zuerst. Ob A so eingebaut wird, ist offen.
+**Stand:** Daniel zur ersten Runde: „A sieht gut aus. Ich würde mir aber an einigen Stellen mehr Ruhe wünschen.“ Daraus ist die zweite Runde entstanden. Dazu Daniel: „Sieht sehr gut aus, baue das so ein.“ **Seit 25.12.2026 in der App**, mit fünf Änderungen auf Daniels Hinweise (ENTSCHEIDUNGEN.md, „Bereich 12“): keine großen Ziffern bei Liedern, Knöpfe zum Hören mit Beschriftung und Dicke, Pinselrand statt Torbogen mit wachsendem Gegenstand, neue Zeichen im Garten, gemalte Menüleiste. Der Text unten beschreibt die Entwürfe, den heutigen Stand zeigt der Code (`css/form.css`).
 
 ## Zweite Runde: A mit eigenen Formen und mehr Ruhe
 
@@ -29,7 +29,7 @@ Daniels Hinweise und was daraus wurde:
 
 **Warum der Gegenstand fehlte:** Seit 07.12.2026 zeigte das Ergebnis das Beet der Station. Beim Einbau des neuen Lernwegs (16.12.2026) ist das weggefallen und nicht zurückgekommen. Es fehlt also auch in der App, nicht nur im Entwurf. Dort sieht man das Neue erst, wenn man in den Garten geht.
 
-**Noch offen:** Die Runde ist in sieben Größen aufgenommen, auf echten Geräten ist nichts geprüft. Nicht entworfen sind die Abläufe beim Einsingen, das Klopfen, Dialoge und Hilfefenster. Die Überschrift „Neu in deinem Garten“ ist neu und noch nicht von einem Außenstehenden gelesen. Vor dem Einbau Kontraste und Ladezeit messen.
+**Nach dem Einbau:** Alle 42 Arten von Aufgaben sind am kleinen Handy und am PC angesehen, die Hauptseiten in sieben Größen, Kontraste gemessen. Auf echten Geräten ist nichts geprüft.
 
 # Erste Runde
 

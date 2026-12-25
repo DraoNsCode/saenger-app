@@ -33,11 +33,12 @@ Der Stand steht nur hier. CLAUDE.md verweist darauf.
 
 **Optik der ganzen App (25.12.2026):** Geprüft am Maßstab des Login-Bildschirms, Entwürfe in [OPTIK-APP.md](OPTIK-APP.md). Daniel gefällt Richtung A, die zweite Runde davon hat eigene Formen und ist ruhiger. Noch nichts davon ist eingebaut. Das Ergebnis einer Übung zeigt in der App zurzeit nicht, was im Garten gewachsen ist.
 
-**Nächster Schritt:** Daniel wählt eine Richtung für die Optik. Außerdem probiert er den Garten und die Übungen in der App auf seinem Handy aus. Auf einem echten Handy und in Safari ist der Garten noch nicht geprüft. Offen ist sein Urteil zu Schildkröte, größeren Hütten und Holzbrücke.
+**Nächster Schritt:** Daniel sieht sich die neue Optik in der App an, danach der Rest von Bereich 12 (BEREICHE.md). Außerdem probiert er den Garten und die Übungen in der App auf seinem Handy aus. Auf einem echten Handy und in Safari ist der Garten noch nicht geprüft. Offen ist sein Urteil zu Schildkröte, größeren Hütten und Holzbrücke.
 
 Umgesetzt:
 
 - Startseite mit Stimmwahl, dann vier Reiter: Üben (Garten, Themen und Scheune), Lieder (Chorlieder üben), Singen (Besser singen) und Ich (Einstellungen). Auf breiten Bildschirmen stehen die Reiter als Seitenleiste links.
+- Optik der ganzen App (25.12.2026, Daniel: „baue das so ein“, ENTSCHEIDUNGEN.md „Bereich 12“): dunkelgrüne Bühne mit Rotkehlchen, helles Blatt mit gewölbter Kante, am PC nebeneinander (`css/form.css`, gilt nur mit der Klasse `app` am `<html>`; Anmeldung, Stimmwahl und Vorstellung bleiben davon unberührt). Seiten bestehen aus `seitenKopf` und `bogen` (`js/ui.js`). Das Ergebnis zeigt das Gewachsene mittig und lässt es wachsen (`js/garten-bild.js`). Gemalte Menübilder `bilder/menue-*.webp`. Ältere Beschreibungen von Farben, Reiterzeichen und Stationskreisen unten sind damit abgelöst.
 - Menüleiste, Anmeldung, PC (23.12.2026, Claudes Wahl, ENTSCHEIDUNGEN.md „Menüleiste, Anmeldung, PC“): neue Zeichen, gefüllt beim gewählten Reiter (`js/ui.js`, Namen mit „Voll“); Anmelden, Stimmwahl und Seitenleiste mit dem Tor des neuen Gartens (`garten/streifen/eingang*.webp`, aus `garten/bau/eingang.py`); am PC ab 1180 Punkten das Thema mit seinen Stationen neben dem Garten, „Singen“ in zwei Spalten.
 - Oberfläche und Struktur (23.12.2026, Claudes Wahl, ENTSCHEIDUNGEN.md „Oberfläche und Struktur“): vier statt fünf Reiter; die App öffnet sich dort, wo man zuletzt geübt hat (`startAdresse` in `js/speicher.js`); „Meine Lieder“ mit Stern (`js/views/lieder.js`); Listen behalten ihre Stelle (`rolle` in `js/app.js`).
 - Zurückgeste (23.12.2026, Daniel, ENTSCHEIDUNGEN.md „Zurückgeste“): Sie führt nur zur Hauptansicht des Reiters, von dort zum Garten, nicht durch alle geöffneten Seiten (`js/verlauf.js`). Seitenwechsel im Code immer mit `geheZu`, nicht mit `location.hash`.
@@ -138,7 +139,8 @@ Lieder aus dem Chorliederbuch ohne Handarbeit: Rohfassung mit dem Buchleser im N
 | Pfad | Inhalt |
 | --- | --- |
 | `index.html` | Gerüst der Seite |
-| `css/app.css` | Gestaltung |
+| `css/app.css`, `css/form.css` | Gestaltung: Grundlage (in `@layer grund`) und darüber Farben und Formen seit 25.12.2026 |
+| `js/garten-bild.js` | Ausschnitt aus dem Garten auf der Ergebnisseite, mit Wachsen |
 | `js/app.js` | Einstieg und Navigation |
 | `sw.js`, `js/vorrat.js` | Service Worker: die App ohne Internet, und was er nach dem Start noch holt |
 | `js/verlauf.js` | Seitenwechsel und Zurückgeste |

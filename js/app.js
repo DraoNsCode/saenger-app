@@ -4,7 +4,7 @@ import { station, thema, danach } from './lernplan/plan.js';
 import { starteStation } from './lernplan/runde.js';
 import { themaFrei, naechsterVorschlag } from './gezielt.js';
 import { setzeLautstaerke, stopAlles, klangFreischalten } from './klang.js';
-import { icon, blatt, h } from './ui.js';
+import { blatt, h } from './ui.js';
 import { geheZu, starteVerlauf } from './verlauf.js';
 import { zeigeGarten } from './views/garten.js';
 import { zeigeListe } from './views/weg.js';
@@ -23,11 +23,6 @@ import { ladeRepertoire, vergissRepertoire } from './lernplan/repertoire.js';
 
 const inhalt = document.getElementById('inhalt');
 let aufraeumen = null;
-
-// Je Reiter ein Umriss und ein gefülltes Zeichen, css/app.css zeigt das passende
-document.querySelectorAll('.reiter a').forEach((a) =>
-  a.prepend(h('span', { class: 'reiter-zeichen' }, icon(a.dataset.reiter, 28), icon(`${a.dataset.reiter}Voll`, 28)))
-);
 
 setzeLautstaerke(zustand().einstellungen.lautstaerke);
 klangFreischalten();
@@ -82,12 +77,13 @@ function reiterMarkieren(name) {
 }
 
 // Gemaltes Bild: seit 10.12.2026 nur noch auf Anmelden und Start, als Titelbild der App; seit 25.12.2026 das Rotkehlchen aus
-// dem App-Symbol (Daniel: „Nimm E“, bilder/, gesetzt in css/app.css). Die Leiste des Handys nimmt dort das Grün des Bilds an. Über den übrigen Seiten stand bis dahin ein Streifen je Ansicht; er hatte mit dem Inhalt nichts zu tun
-// und kostete ein Viertel des Bildschirms (Daniel: „Ja, alle fünf“, ENTSCHEIDUNGEN.md „Fünf Störungen“).
+// dem App-Symbol (Daniel: „Nimm E“, bilder/, gesetzt in css/app.css). Alle übrigen Seiten haben die dunkle Bühne und das helle
+// Blatt (css/form.css, Klasse „app“ an html). Die Leiste des Handys nimmt das Grün der jeweiligen Seite an.
 function setzeStreifen(an) {
   if (an) delete document.documentElement.dataset.streifen;
   else document.documentElement.dataset.streifen = 'aus';
-  document.querySelector('meta[name=theme-color]').content = an ? '#2c4a31' : '#EEF0E5';
+  document.documentElement.classList.toggle('app', !an);
+  document.querySelector('meta[name=theme-color]').content = an ? '#2c4a31' : '#26392c';
 }
 
 // ohneReiter: die Reiter unten ausblenden. Auf der Lied-Seite steht dort die Abspielleiste (08.12.2026, Claudes Wahl).

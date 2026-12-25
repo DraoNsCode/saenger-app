@@ -17,7 +17,7 @@ Geteilt ist so, dass jeder Bereich für sich bewertet und geändert werden kann.
 | 9 | Lieder: Bedienung | Liste, Suche, „Meine Lieder“, Noten, Abspielleiste, Tempo, Stelle wiederholen | Lernt man damit eine Stimme schnell und ohne Umwege? | offen |
 | 10 | Lieder: Klang | die Klangfassungen aller 160 Lieder | Stimmen Töne, Ablauf und Tempo? Ist die eigene Stimme gut zu hören? | offen |
 | 11 | Singen | Einsingen kurz und ausführlich, „Nach dem Singen“, „Wo hakt es?“, 21 Übungen, „Nachlesen“ | Fachlich richtig? Passt die Lage je Stimme? Reicht die Zeit zum Atmen? | offen |
-| 12 | Rahmen und Geräte | Menüleiste, Farben und Schrift, Zurückgeste, „Ich“, ohne Internet, PC, iPhone | Wirkt alles wie aus einem Guss? Läuft es auf den Geräten der Sänger? | in Arbeit, zuerst die Optik der ganzen App ([OPTIK-APP.md](OPTIK-APP.md)) |
+| 12 | Rahmen und Geräte | Menüleiste, Farben und Schrift, Zurückgeste, „Ich“, ohne Internet, PC, iPhone | Wirkt alles wie aus einem Guss? Läuft es auf den Geräten der Sänger? | in Arbeit. Optik der ganzen App: „Sieht sehr gut aus, baue das so ein.“ (25.12.2026), eingebaut mit Daniels fünf Hinweisen ([OPTIK-APP.md](OPTIK-APP.md)) |
 
 ## Was je Bereich noch aussteht (25.12.2026)
 

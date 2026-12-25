@@ -29,17 +29,9 @@ export function text(t) {
 }
 
 const SVG = {
-  // Reiter: Üben (Zeichen „garten“), Lieder, Singen, Ich. Umriss, und gefüllt („…Voll“) für den gewählten Reiter
-  // (Claudes Wahl, 23.12.2026). Alle auf derselben Höhe (3 bis 21) und gleich kräftig. Augen und Mund im gefüllten
-  // Gesicht haben die Farbe der Kapsel dahinter.
-  garten: '<path d="M12 20.6v-8M7 20.6h10M12 12.6c0-5 3.1-8.1 8.6-8.1 0 5.3-3.2 8.1-8.6 8.1zM12 16.2c0-3.9-2.8-6.5-8.4-6.5 0 4.3 3 6.5 8.4 6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
-  gartenVoll: '<path d="M12 20.6v-8M7 20.6h10M12 12.6c0-5 3.1-8.1 8.6-8.1 0 5.3-3.2 8.1-8.6 8.1zM12 16.2c0-3.9-2.8-6.5-8.4-6.5 0 4.3 3 6.5 8.4 6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  // Die Reiter haben seit 25.12.2026 gemalte Bilder (bilder/menue-*.webp)
   lieder: '<path d="M9.3 17V6.2l10-2.4v11M9.3 9.4l10-2.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6.7" cy="17.6" rx="2.7" ry="2.1" transform="rotate(-20 6.7 17.6)" fill="none" stroke="currentColor" stroke-width="1.7"/><ellipse cx="16.7" cy="15.4" rx="2.7" ry="2.1" transform="rotate(-20 16.7 15.4)" fill="none" stroke="currentColor" stroke-width="1.7"/>',
-  liederVoll: '<path d="M9.3 17V6.2l10-2.4v11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.3 6.2l10-2.4V7l-10 2.4z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="6.7" cy="17.6" rx="2.7" ry="2.1" transform="rotate(-20 6.7 17.6)" fill="currentColor" stroke="currentColor" stroke-width="1.7"/><ellipse cx="16.7" cy="15.4" rx="2.7" ry="2.1" transform="rotate(-20 16.7 15.4)" fill="currentColor" stroke="currentColor" stroke-width="1.7"/>',
-  singen: '<circle cx="12" cy="12" r="8.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.9 9.9c.7-1 2.1-1 2.8 0M14.3 9.9c.7-1 2.1-1 2.8 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><ellipse cx="12" cy="15" rx="2.5" ry="2.9" fill="currentColor"/>',
-  singenVoll: '<circle cx="12" cy="12" r="8.8" fill="currentColor" stroke="currentColor" stroke-width="1.8"/><path d="M6.9 9.9c.7-1 2.1-1 2.8 0M14.3 9.9c.7-1 2.1-1 2.8 0" fill="none" stroke="var(--gruen-hell)" stroke-width="1.7" stroke-linecap="round"/><ellipse cx="12" cy="15" rx="2.5" ry="2.9" fill="var(--gruen-hell)"/>',
   ich: '<circle cx="12" cy="7.6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.6 20.4c.5-4 3.4-6.3 7.4-6.3s6.9 2.3 7.4 6.3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
-  ichVoll: '<circle cx="12" cy="7.6" r="3.9" fill="currentColor" stroke="currentColor" stroke-width="1.8"/><path d="M4.6 20.4c.5-4 3.4-6.3 7.4-6.3s6.9 2.3 7.4 6.3z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   weg: '<path d="M6 20c0-4 4-4 6-8s6-4 6-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><ellipse cx="6" cy="20" rx="2.6" ry="1.9" transform="rotate(-20 6 20)" fill="currentColor"/><ellipse cx="18" cy="4" rx="2.6" ry="1.9" transform="rotate(-20 18 4)" fill="none" stroke="currentColor" stroke-width="1.6"/>',
   themen: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
   abzeichen: '<circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 14l-2 7 5.5-2.5L17.5 21l-2-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
@@ -198,33 +190,35 @@ const UEBEN = [['garten', '#/weg', 'Garten'], ['themen', '#/themen', 'Themen'], 
 export const uebenUmschalter = (aktiv) =>
   h('nav', { class: 'umschalter', 'aria-label': 'Üben' }, ...UEBEN.map(([id, href, text]) => h('a', { href, class: 'umschalter-teil', 'aria-current': aktiv === id ? 'page' : null }, text)));
 
-// Seitenkopf (10.12.2026, Claudes Wahl, ENTSCHEIDUNGEN.md „Fünf Störungen“): Titel und rechts ein „?“. Die Erklärung
-// steht im Blatt hinter dem „?“ statt als Absatz, der bei jedem Besuch wieder dasteht.
-// zurueck: [href, text]; zeile: eine kurze Zeile unter dem Titel (ein Stand, keine Erklärung);
-// hilfe: { titel, absaetze }; bild: Element links vom Titel; versteckt: Titel nur für Vorlesehilfen (etwa unter „Üben“,
-// wo der Umschalter schon sagt, wo man ist).
-export function seitenKopf({ titel, zurueck = null, zeile = null, hilfe = null, bild = null, versteckt = false }) {
+// Seitenkopf: die dunkle Bühne jeder Seite (Daniel, 25.12.2026, ENTSCHEIDUNGEN.md „Bereich 12“). Am Handy oben, am PC links.
+// Darauf steht, wo man ist und was jetzt dran ist, alles Übrige liegt daneben auf dem hellen Blatt (bogen).
+// oben: Umschalter oder Schritte über dem Titel; zurueck: [href, text]; zeile: eine kurze Zeile unter dem Titel (ein Stand,
+// keine Erklärung); hilfe: { titel, absaetze } hinter dem „?“; dazu: Elemente unter dem Titel; vogel: lieder, singen oder
+// hoch, das gemalte Rotkehlchen dieser Seite; versteckt: Titel nur für Vorlesehilfen (wo der Umschalter schon sagt, wo man ist).
+export function seitenKopf({ titel, oben = null, zurueck = null, zeile = null, hilfe = null, dazu = [], vogel = null, versteckt = false }) {
   const knopf = hilfe
     ? h('button', { class: 'hilfe-knopf', type: 'button', 'aria-label': `Kurz erklärt: ${hilfe.titel}`, onclick: () => hilfeBlatt(hilfe) }, icon('hilfe', 22))
     : null;
-  return [
+  return h(
+    'header',
+    { class: 'kopf' + (versteckt ? ' titel-versteckt' : '') },
+    oben,
     zurueck ? h('a', { class: 'zurueck-link', href: zurueck[0] }, icon('zurueck', 20), zurueck[1]) : null,
-    h(
-      'header',
-      { class: 'seiten-kopf kopf' + (zurueck ? ' mit-zurueck' : '') + (bild ? ' mit-bild' : '') + (versteckt ? ' titel-versteckt' : '') },
-      bild,
-      h('div', { class: 'kopf-text' }, h('h1', { class: versteckt ? 'sr' : null }, titel), zeile ? h('p', { class: 'kopf-zeile' }, zeile) : null),
-      knopf
-    ),
-  ];
+    h('div', { class: 'kopf-text' }, h('h1', { class: versteckt ? 'sr' : null }, titel), zeile ? h('p', { class: 'kopf-zeile' }, zeile) : null),
+    knopf,
+    ...dazu,
+    vogel ? h('span', { class: `vogel vogel-${vogel}`, 'aria-hidden': 'true' }) : null
+  );
 }
+
+// Das helle Blatt mit der gewölbten Kante, auf dem alles liegt, was man liest und auswählt
+export const bogen = (...kinder) => h('div', { class: 'bogen' }, ...kinder);
 
 export function hilfeBlatt({ titel, absaetze }) {
   return blatt(h('div', { class: 'blatt-inhalt hilfe-inhalt' }, h('h2', { class: 'blatt-titel' }, titel), ...absaetze.map((a) => h('p', {}, text(a)))));
 }
 
-// Abschnittstitel in Listen: klein, in Großbuchstaben, moosgrün. Damit unterscheidet er sich deutlich vom Seitentitel
-// und von den Kartentiteln (10.12.2026, Claudes Wahl).
+// Abschnittstitel in Listen
 export function abschnitt(titel, attrs = {}) {
   return h('h2', { ...attrs, class: 'abschnitt' + (attrs.class ? ' ' + attrs.class : '') }, titel);
 }

@@ -58,7 +58,7 @@ const NAME = { S: 'Sopran', A: 'Alt', T: 'Tenor', B: 'Bass' };
 const fenster = (name) => [
   {
     id: 'ueben',
-    zeichen: 'garten',
+    zeichen: 'ueben',
     titel: 'Üben',
     schritte: [
       [foto('anfang-garten-leer'), 'Im leeren Garten beginnen', 'Dein Garten zeigt dir, wie weit du bist.'],
@@ -96,7 +96,7 @@ export function zeigeWillkommen(wurzel, fertig) {
     h(
       'div',
       { class: 'vorstellung-fenster' },
-      h('h1', {}, icon(f.zeichen, 30), f.titel),
+      h('h1', {}, h('img', { src: `bilder/menue-${f.zeichen}.webp`, alt: '', width: 44, height: 44 }), f.titel),
       h('ol', {}, ...f.schritte.map(([bild, text, dazu]) => h('li', {}, h('span', { class: 'vorstellung-bild', 'aria-hidden': 'true' }, bild), h('p', {}, h('strong', {}, text), h('span', {}, dazu)))))
     )
   );
@@ -147,7 +147,7 @@ export function zeigeWillkommen(wurzel, fertig) {
 }
 
 // ---------- Startbildschirm ----------
-const taste = (name, wort) => h('span', { class: 'taste', role: 'img', 'aria-label': wort }, icon(name, 20));
+const taste = (name, wort) => h('span', { class: 'bild-taste', role: 'img', 'aria-label': wort }, icon(name, 20));
 
 // So heißt er auf dem Gerät selbst
 export const schirm = () => (geraet().system === 'android' ? 'Startbildschirm' : 'Home-Bildschirm');

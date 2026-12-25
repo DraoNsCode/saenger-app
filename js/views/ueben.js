@@ -3,7 +3,8 @@
 // Seit 10.12.2026 (Claudes Wahl) ist jeder ein eigener Reiter („Singen“, „Lieder“), die Übersicht darüber gibt es nicht mehr. Der Reiter „Üben“ (seit 23.12.2026) meint Garten und Themen.
 // Aufbau von „Singen“ seit 23.12.2026 (Claudes Wahl, ENTSCHEIDUNGEN.md „Singen-Bereich“): oben das Einsingen, darunter
 // drei Teile (Wo hakt es?, Übungen, Nachlesen). In einer Übung stehen die Noten oben, die Bedienung unten.
-import { h, icon, seitenKopf, abschnitt, text } from '../ui.js';
+// Seit 25.12.2026 steht das Einsingen auf der dunklen Bühne, alles andere auf dem Blatt (css/form.css).
+import { h, icon, seitenKopf, bogen, abschnitt, text } from '../ui.js';
 import { zustand, aendere, merkeBereich } from '../speicher.js';
 import { zeichne, notenElemente, entmarkiere } from '../noten.js';
 import { sichtbarAb, stopAlles } from '../klang.js';
@@ -120,12 +121,23 @@ function zeigeSingen(wurzel, teilId = '') {
     const alle = ablaufAuswahl(einsingen, nummerVon(einsingen), kurz);
     return minutenText(alle.reduce((s, x) => s + schrittMinuten(x), 0));
   };
+  // Zwei Klangknöpfe: am Abspielzeichen sieht man, dass man darauf drückt (Daniel, 25.12.2026)
+  const klang = (href, name, dauer) => h('a', { class: 'klang-knopf', href }, h('span', { class: 'klang-kreis' }, icon('abspielen', 22)), h('span', {}, h('strong', {}, name), h('small', {}, dauer)));
+  const einsingenKarte = h(
+    'div',
+    { class: 'einsingen-karte' },
+    h('h2', {}, einsingen.titel),
+    h('p', {}, einsingen.kurz),
+    h('div', { class: 'einsingen-knoepfe' }, klang('#/ueben/ablauf/einsingen-kurz', 'Kurz', laenge(true)), klang('#/ueben/ablauf/einsingen', 'Ausführlich', laenge(false)))
+  );
   wurzel.replaceChildren(
     h(
       'section',
       { class: 'seite seite-singen' },
-      ...seitenKopf({
+      seitenKopf({
         titel: 'Besser singen',
+        vogel: 'singen',
+        dazu: [einsingenKarte],
         hilfe: {
           titel: 'Besser singen',
           absaetze: [
@@ -136,26 +148,8 @@ function zeigeSingen(wurzel, teilId = '') {
           ],
         },
       }),
-      h(
-        'div',
-        { class: 'spalte' },
-        h(
-          'div',
-          { class: 'einsingen-karte' },
-          h('h2', {}, einsingen.titel),
-          h('p', {}, einsingen.kurz),
-          h(
-            'div',
-            { class: 'einsingen-knoepfe' },
-            h('a', { class: 'knopf', href: '#/ueben/ablauf/einsingen-kurz' }, h('span', {}, 'Kurz'), h('small', {}, laenge(true))),
-            h('a', { class: 'knopf', href: '#/ueben/ablauf/einsingen' }, h('span', {}, 'Ausführlich'), h('small', {}, laenge(false)))
-          )
-        ),
-        h('div', { class: 'nachher-zeile' }, liste(zeile({ href: '#/ueben/ablauf/nachher', titel: nachher.titel, klein: nachher.kurz })))
-      ),
-      h(
-        'div',
-        { class: 'spalte' },
+      bogen(
+        h('div', { class: 'nachher-zeile' }, liste(zeile({ href: '#/ueben/ablauf/nachher', titel: nachher.titel, klein: nachher.kurz }))),
         h('nav', { class: 'umschalter sb-umschalter', 'aria-label': 'Besser singen' }, ...TEILE.map(([t, name]) => h('a', { href: adresse(t), class: 'umschalter-teil', 'aria-current': t === id ? 'page' : null }, name))),
         inhalt()
       )
@@ -172,19 +166,13 @@ function zeigeRat(wurzel, r) {
     h(
       'section',
       { class: 'seite seite-rat' },
-      ...seitenKopf({ titel: r.titel, zurueck }),
-      h(
-        'div',
-        { class: 'spalte' },
+      seitenKopf({ titel: r.titel, zurueck, vogel: 'hoch' }),
+      bogen(
         h('p', { class: 'sb-wozu-gross' }, r.woran),
         r.achtung ? h('div', { class: 'sb-box achtung' }, h('strong', {}, 'Achtung: '), r.achtung) : null,
         abschnitt('Das hilft gleich'),
         h('ul', { class: 'sb-hilft' }, ...r.hilft.map((t) => h('li', {}, icon('haken', 20), h('span', {}, mitStimme(t))))),
-        r.lieder ? h('a', { class: 'knopf zweit', href: '#/ueben/lieder' }, icon('lieder', 20), 'Zu den Liedern') : null
-      ),
-      h(
-        'div',
-        { class: 'spalte' },
+        r.lieder ? h('a', { class: 'knopf zweit', href: '#/ueben/lieder' }, icon('lieder', 20), 'Zu den Liedern') : null,
         abschnitt('Dazu üben'),
         r.hinweis ? h('p', { class: 'sb-hinweis' }, r.hinweis) : null,
         liste(...r.ueben.map(uebungsZeile)),
@@ -200,10 +188,12 @@ function zeigeErklaerung(wurzel, e) {
     h(
       'section',
       { class: 'seite' },
-      ...seitenKopf({ titel: e.titel, zurueck: davor }),
-      h('p', { class: 'sb-kurz' }, e.kurz),
-      ...e.absaetze.map((a) => h('p', { class: 'sb-absatz' }, mitStimme(a))),
-      ...(e.passtZu?.length ? [abschnitt('Dazu üben'), liste(...e.passtZu.map(uebungsZeile))] : [])
+      seitenKopf({ titel: e.titel, zurueck: davor, vogel: 'hoch' }),
+      bogen(
+        h('p', { class: 'sb-kurz' }, e.kurz),
+        ...e.absaetze.map((a) => h('p', { class: 'sb-absatz' }, mitStimme(a))),
+        ...(e.passtZu?.length ? [abschnitt('Dazu üben'), liste(...e.passtZu.map(uebungsZeile))] : [])
+      )
     )
   );
 }
@@ -411,9 +401,8 @@ function zeigeUebung(wurzel, { u, variante: beginn }) {
       h(
         'section',
         { class: 'seite seite-uebung' },
-        ...seitenKopf({ titel: u.titel, zurueck, hilfe: begleitungHilfe(u, u.varianten?.[variante]) }),
-        inhalt.el,
-        ...(erkl.length ? [abschnitt('Nachlesen'), liste(...erkl.map((e) => lesenZeile(e)))] : [])
+        seitenKopf({ titel: u.titel, zurueck, hilfe: begleitungHilfe(u, u.varianten?.[variante]), vogel: 'hoch' }),
+        bogen(inhalt.el, ...(erkl.length ? [abschnitt('Nachlesen'), liste(...erkl.map((e) => lesenZeile(e)))] : []))
       )
     );
     // Die Reihe der Varianten bleibt, wo sie war, und zeigt die gewählte ganz
@@ -466,19 +455,27 @@ function zeigeAblauf(wurzel, { a, kurz }) {
       h(
         'section',
         { class: 'seite seite-uebung' },
-        h('a', { class: 'zurueck-link', href: herkunft[0] }, icon('zurueck', 20), 'Beenden'),
-        h(
-          'div',
-          { class: 'ablauf-schritte' },
-          ...schritte.map((x, n) =>
-            n < i
-              ? h('button', { type: 'button', class: 'fertig', 'aria-label': `Zurück zu Schritt ${n + 1}: ${x.name}`, onclick: () => zeigeSchritt(n) })
-              : h('span', { class: n === i ? 'jetzt' : null })
-          )
-        ),
-        h('p', { class: 'ablauf-schritt' }, `Schritt ${i + 1} von ${schritte.length} · ${s.name}`),
-        ...seitenKopf({ titel: v ? `${u.titel}: ${v.name}` : u.titel, hilfe: begleitungHilfe(u, v) }),
-        inhalt.el
+        seitenKopf({
+          titel: v ? `${u.titel}: ${v.name}` : u.titel,
+          hilfe: begleitungHilfe(u, v),
+          vogel: 'hoch',
+          oben: h(
+            'div',
+            { class: 'ablauf-oben' },
+            h('a', { class: 'zurueck-link', href: herkunft[0] }, icon('zurueck', 20), 'Beenden'),
+            h(
+              'div',
+              { class: 'ablauf-schritte' },
+              ...schritte.map((x, n) =>
+                n < i
+                  ? h('button', { type: 'button', class: 'fertig', 'aria-label': `Zurück zu Schritt ${n + 1}: ${x.name}`, onclick: () => zeigeSchritt(n) })
+                  : h('span', { class: n === i ? 'jetzt' : null })
+              )
+            ),
+            h('p', { class: 'ablauf-schritt' }, `Schritt ${i + 1} von ${schritte.length} · ${s.name}`)
+          ),
+        }),
+        bogen(inhalt.el)
       )
     );
   };
@@ -493,15 +490,17 @@ function zeigeSchluss(wurzel, a) {
   wurzel.replaceChildren(
     h(
       'section',
-      { class: 'seite' },
-      ...seitenKopf({ titel: einsingen ? 'Eingesungen' : 'Geschafft', zurueck: herkunft }),
-      h('p', { class: 'sb-wozu-gross' }, a.schluss),
-      zuletzt,
-      h(
-        'div',
-        { class: 'knopfspalte ablauf-ende' },
-        einsingen ? h('a', { class: 'knopf haupt', href: '#/ueben/lieder' }, icon('lieder', 20), 'Zu den Liedern') : null,
-        h('a', { class: `knopf ${einsingen ? 'zweit' : 'haupt'}`, href: '#/ueben/singen' }, 'Zurück zu „Besser singen“')
+      { class: 'seite seite-schluss' },
+      seitenKopf({ titel: einsingen ? 'Eingesungen' : 'Geschafft', zurueck: herkunft, vogel: 'singen' }),
+      bogen(
+        h('p', { class: 'sb-wozu-gross' }, a.schluss),
+        zuletzt,
+        h(
+          'div',
+          { class: 'knopfspalte ablauf-ende' },
+          einsingen ? h('a', { class: 'knopf haupt', href: '#/ueben/lieder' }, icon('lieder', 20), 'Zu den Liedern') : null,
+          h('a', { class: `knopf ${einsingen ? 'zweit' : 'haupt'}`, href: '#/ueben/singen' }, 'Zurück zu „Besser singen“')
+        )
       )
     )
   );

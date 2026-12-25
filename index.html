@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#EEF0E5">
+  <meta name="theme-color" content="#26392c">
   <meta name="description" content="Noten lesen, Rhythmus und Gehör üben, Chorlieder anhören und lernen – für die Sängerinnen und Sänger des Chors.">
   <title>Sänger-App</title>
   <link rel="icon" href="icon-48.png" sizes="48x48" type="image/png">
@@ -12,19 +12,20 @@
   <link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/form.css">
   <script src="vendor/abcjs-basic-min.js" defer></script>
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
   <main id="inhalt"></main>
   <!-- Reiter (Claudes Wahl, seit 23.12.2026 vier): „Üben“ enthält Garten und Themen, „Ich“ Fundstücke und Einstellungen.
-       Auf breiten Bildschirmen wird die Leiste zur Seitenleiste links (css/app.css). -->
+       Auf breiten Bildschirmen steht die Leiste links. Gemalte Bilder seit 25.12.2026 (Daniel: „Evtl. neue, generierte Bilder“). -->
   <nav class="reiter" aria-label="Bereiche">
     <div class="reiter-marke" aria-hidden="true"><span>Sänger-App</span></div>
-    <a href="#/weg" data-reiter="garten"><span>Üben</span></a>
-    <a href="#/ueben/lieder" data-reiter="lieder"><span>Lieder</span></a>
-    <a href="#/ueben/singen" data-reiter="singen"><span>Singen</span></a>
-    <a href="#/einstellungen" data-reiter="ich"><span>Ich</span></a>
+    <a href="#/weg" data-reiter="garten"><img src="bilder/menue-ueben.webp" width="44" height="44" alt=""><span>Üben</span></a>
+    <a href="#/ueben/lieder" data-reiter="lieder"><img src="bilder/menue-lieder.webp" width="44" height="44" alt=""><span>Lieder</span></a>
+    <a href="#/ueben/singen" data-reiter="singen"><img src="bilder/menue-singen.webp" width="44" height="44" alt=""><span>Singen</span></a>
+    <a href="#/einstellungen" data-reiter="ich"><img src="bilder/menue-ich.webp" width="44" height="44" alt=""><span>Ich</span></a>
   </nav>
   <noscript><p style="padding:24px">Die Sänger-App braucht JavaScript.</p></noscript>
 </body>

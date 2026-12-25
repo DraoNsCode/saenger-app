@@ -1,7 +1,7 @@
 // Service Worker: Die App startet auch ohne Internet und bei schlechtem Netz schnell (Claudes Wahl, 23.12.2026).
 // Er kommt ohne Build-Schritt aus und ohne eine Liste von Dateien, die jemand pflegen müsste:
 //
-//   Code (index.html, js, css)  Gehört zu einer Veröffentlichung. GitHub Pages gibt allen Dateien einer Veröffentlichung fast
+//   Code (index.html, js, css)  Auch die Bilder in bilder/. Gehört zu einer Veröffentlichung. GitHub Pages gibt allen Dateien einer Veröffentlichung fast
 //                               dieselbe Zeit (Last-Modified). Bei jedem Start fragt die App kurz nach index.html: gleiche
 //                               Zeit, dann kommt alles vom Gerät; neue Zeit, dann alles aus dem Netz. Nach einem Push sieht
 //                               man also sofort den neuen Stand. Antwortet das Netz nicht, startet der letzte vollständige.
@@ -124,7 +124,7 @@ function speicherFuer(url) {
   const pfad = url.href.slice(START.length);
   if (/^(vendor|fonts)\//.test(pfad)) return FEST;
   if (/^garten\/.+\.webp$/.test(url.pathname.slice(new URL(START).pathname.length)) && url.searchParams.has('v')) return BILDER;
-  if (/^(js|css)\/|^(index\.html|manifest\.webmanifest|icon-[\w-]+\.png)$|^garten\/streifen\//.test(pfad)) return CODE;
+  if (/^(js|css)\/|^(index\.html|manifest\.webmanifest|icon-[\w-]+\.png)$|^bilder\/.+\.webp$|^garten\/streifen\//.test(pfad)) return CODE;
   return null; // alles Übrige im Repository (Entwürfe, Texte) geht wie immer ins Netz
 }
 
