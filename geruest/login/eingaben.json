@@ -1,0 +1,20 @@
+{
+ "modell": "Z-Image-Turbo, 2048x1152, 8 Schritte",
+ "rotkehlchen-breit": {
+  "seed": 42,
+  "nachher": "Noten ausgeschnitten und rechts vom Formular neu verteilt",
+  "text": "Wide oil painting on a very dark green plain background. On the far left edge one European robin with bright orange breast, painted with visible brush strokes, head raised, beak wide open, singing toward the right. From its beak a long loose trail of small golden music notes drifts across the whole picture to the far right edge, rising gently. The middle of the picture is calm, dark and empty. Very soft light from the upper left. No text, no letters, no branches."
+ },
+ "chor": {
+  "seed": 11,
+  "text": "Modern mid-century poster illustration, flat simplified shapes with subtle paper grain, limited palette of warm cream, terracotta, mustard, dusty blue and deep navy. A joyful church choir standing close together in two rows, men and women, some elderly with grey hair, glasses and beards, some young, front view from the chest up, each holding an open songbook, eyes closed, singing with wide happy smiles. The choir fills the lower third across the entire width. The upper two thirds are completely empty plain warm cream background. No text, no letters."
+ },
+ "leinen": {
+  "seed": 7,
+  "text": "Fine woven linen fabric in deep midnight blue, photographed straight from above, filling the whole picture edge to edge, even fine weave, soft light from the upper left, slightly darker toward the edges, plain, nothing else, no text."
+ },
+ "see": {
+  "seed": 42,
+  "text": "Wide calm photograph of a misty lake at sunrise, seen from the shore, soft layers of pale blue and warm peach light, distant low hills fading into the haze, still water with a gentle reflection, a few tiny birds flying far away in the upper left. Large quiet empty areas, very soft contrast, no people, no buildings, no text."
+ }
+}
