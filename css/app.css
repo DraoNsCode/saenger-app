@@ -3701,9 +3701,9 @@ body.in-runde {
   -webkit-tap-highlight-color: transparent;
 }
 /* Scheiben in den Hauptfarben der App (Daniel, 25.12.2026: „Nutze zum Beispiel die jetzt neuen Hauptfarben grün und
-   orange“): grün = geschafft, orange mit durchsichtigem Hof = hier geht es weiter, klein und hell = später. Sie liegen flach
-   auf dem Weg, in derselben Schräge wie Beete und Brunnen (Daniel, 25.12.2026): rund gezeichnet, dann samt Rand und Hof
-   gestaucht. Der feine helle Rand hält sie auf Sand, Stein und am Abend sichtbar. */
+   orange“): grün = geschafft, orange und größer = hier geht es weiter, klein und hell = später. Sie liegen flach
+   auf dem Weg, in derselben Schräge wie Beete und Brunnen (Daniel, 25.12.2026): rund gezeichnet, dann samt Ring
+   gestaucht. Der schmale Ring ist hell und durchscheinend, nicht weiß, einen großen gibt es nicht (Daniel, 25.12.2026). */
 .garten-zeichen {
   flex: none;
   width: 12px;
@@ -3721,13 +3721,13 @@ body.in-runde {
   width: 18px;
   height: 18px;
   background: var(--moos);
-  box-shadow: 0 0 0 1.8px rgba(251, 244, 223, 0.65);
+  box-shadow: 0 0 0 2.5px rgba(251, 244, 223, 0.38);
 }
 .garten-station.jetzt .garten-zeichen {
   width: 26px;
   height: 26px;
   background: var(--klang, #c4500f);
-  box-shadow: 0 0 0 2px #fbf4df, 0 0 0 10px rgba(251, 244, 223, 0.38);
+  box-shadow: 0 0 0 3px rgba(251, 244, 223, 0.38);
 }
 .garten-schloss {
   color: #262b30;
