@@ -1,0 +1,45 @@
+{
+ "modell": "Z-Image-Turbo, 8 Schritte",
+ "a-grund": "gerechnet aus a-hoch: nur der gemalte Grund, ohne Vogel und Ast",
+ "b": "b-Bilder danach auf Weiß abgeglichen, damit sie auf dem Papier liegen können",
+ "a-bluete": {
+  "seed": 42,
+  "groesse": "1472x1104",
+  "text": "Classical oil painting, visible brush strokes. One European robin with bright orange breast carrying a small pink cherry blossom twig in its beak, wings slightly open, just landing on a mossy branch, seen from the side, small in the middle of the picture. Plain dark forest green painted background, softly lit from the left, lots of empty dark green space around the bird. No text."
+ },
+ "a-hoch": {
+  "seed": 42,
+  "groesse": "864x1536",
+  "text": "Classical oil painting, visible brush strokes. One small European robin with bright orange breast sitting on a thin bare branch in the lower quarter of the picture, listening with its head tilted. Everything above is a plain empty dark forest green painted background with soft brush texture, a faint glow of light from the left. Tall picture, very calm, no text."
+ },
+ "b-zweig": {
+  "seed": 42,
+  "groesse": "1472x1104",
+  "text": "Antique copperplate engraving from an old natural history book, fine black ink lines and hatching on plain cream paper. One European robin on a blossoming cherry twig, side view, only its breast is hand-tinted in warm vermilion red, everything else is black ink. Wide empty cream paper around it, no frame, no text, no letters."
+ },
+ "b-drei": {
+  "seed": 42,
+  "groesse": "1536x864",
+  "text": "Antique copperplate engraving from an old natural history book, fine black ink lines and hatching on plain cream paper. Three European robins sitting side by side on one long horizontal twig, singing with open beaks, only their breasts are hand-tinted in warm vermilion red, everything else is black ink. Wide empty cream paper around them, no frame, no text, no letters."
+ },
+ "c-blau": {
+  "seed": 42,
+  "groesse": "1536x864",
+  "text": "Modern flat gouache poster illustration, bold simple shapes, matte paint, bright morning. One round cheerful European robin with orange breast singing with open beak, side view facing left, on a plain solid sky blue background, a single white cherry blossom twig below it. Large empty solid blue area on the left. No text."
+ },
+ "c-gelb": {
+  "seed": 42,
+  "groesse": "1536x864",
+  "text": "Modern flat gouache poster illustration, bold simple shapes, matte paint, bright morning. Three round cheerful European robins with orange breasts side by side on a wire, singing with open beaks, on a plain solid warm yellow background. Large empty solid yellow area on the left. No text."
+ },
+ "c-gruen": {
+  "seed": 42,
+  "groesse": "1536x864",
+  "text": "Modern flat gouache poster illustration, bold simple shapes, matte paint, bright morning. One round cheerful European robin with orange breast standing on the ground next to three small spring flowers and a green watering can, on a plain solid fresh light green background. Large empty solid light green area on the left. No text."
+ },
+ "b-buch": {
+  "seed": 42,
+  "groesse": "1472x1104",
+  "text": "Antique copperplate engraving from an old natural history book, fine black ink lines and hatching on plain cream paper. One European robin standing on an open old songbook, only its breast is hand-tinted in warm vermilion red, everything else is black ink. Wide empty cream paper around it, no frame, no text, no letters."
+ }
+}

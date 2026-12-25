@@ -31,7 +31,9 @@ Der Stand steht nur hier. CLAUDE.md verweist darauf.
 
 **Name und Symbol (23.12.2026):** Die App heißt „Sänger-App“ (Daniel), vorher „Choristen-App“. Das Symbol ist ein singendes Rotkehlchen mit goldenen Noten auf Grün (Daniel), gemalt mit Z-Image-Turbo. Vorlage `werkzeug/symbol.webp`, nach jeder Änderung `python werkzeug/symbol.py`. Die Schlüssel im Browser-Speicher heißen weiter `choristen-app/…`, sonst ginge der Fortschritt verloren.
 
-**Nächster Schritt:** Daniel probiert den Garten und die Übungen in der App auf seinem Handy aus. Auf einem echten Handy und in Safari ist der Garten noch nicht geprüft. Offen ist sein Urteil zu Schildkröte, größeren Hütten und Holzbrücke.
+**Optik der ganzen App (25.12.2026):** Geprüft am Maßstab des Login-Bildschirms, drei Richtungen als Entwurf in [OPTIK-APP.md](OPTIK-APP.md). Noch nichts davon ist gewählt oder eingebaut.
+
+**Nächster Schritt:** Daniel wählt eine Richtung für die Optik. Außerdem probiert er den Garten und die Übungen in der App auf seinem Handy aus. Auf einem echten Handy und in Safari ist der Garten noch nicht geprüft. Offen ist sein Urteil zu Schildkröte, größeren Hütten und Holzbrücke.
 
 Umgesetzt:
 

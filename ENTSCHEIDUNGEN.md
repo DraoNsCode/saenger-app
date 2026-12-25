@@ -797,3 +797,8 @@ Daniels Bewertung zu sechs Punkten von Claude (Bereiche: BEREICHE.md).
   - **In Schritten erklären (Daniel):** „Etwas ausführlicher. Z.B. für Üben: in einigen Schritten das Prinzip erklären mit kleinen Bildchen. Du fängst in einem leeren Garten an, daneben karger Baum. Du führst Übungen durch, daneben eine Beispielübung. Der Garten füllt sich mit Leben, daneben der selbe Baum voll. So in der Art“
   - **Rotkehlchen, Texte, Baum, Lieder (Daniel):** „Ich fand die Variation des Rotkehlchens für alle drei Fenster gut, behalte das irgendwie bei. Formuliere die Texte besser. Generiere für den Baum extra Bilder, der Ausschnitt sieht nicht gut aus.“ Die Schritte bei Lieder: „1. Chorlied finden 2. Noten anschauen 3. Noten abspielen“.
   - Claudes Wahl: je Fenster drei Schritte, auch bei Lieder und Singen. Oben (am PC links) das Rotkehlchen des Fensters: mit Blumen, auf dem Liederbuch, zu dritt singend. Jeder Schritt hat eine kurze Überschrift und einen Satz. Reihenfolge Üben, Lieder, Singen wie in der Leiste. „Weiter“, „Zurück“ und „Überspringen“, am Handy auch wischen, am PC auch die Pfeiltasten. Danach geht es in den Garten. Noch einmal ansehen: „Ich“, „Vorstellung der App ansehen“.
+
+## Bereich 12: Optik der ganzen App (25.12.2026)
+
+- **Start und Vorstellung (Daniel):** „Anmeldebildschirm usw. sieht jetzt sehr gut aus, viel besser als vorher.“
+- **Auftrag (Daniel):** „Jetzt prüfe mit ähnlichem Ansatz und Maßstab die Optik der ganzen App. Oder mach ds als Teil von 12. So, wie du es für richtig hälst“. Claudes Wahl: als erster Teil von Bereich 12. Befund und drei Richtungen stehen als Vorschlag in OPTIK-APP.md. Gewählt ist noch keine.

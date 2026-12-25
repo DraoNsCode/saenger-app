@@ -79,7 +79,7 @@ Das KI-Kontingent (Hugging Face PRO) braucht es erst hier.
 
 ### Phase 5: Abschluss
 
-Daniel bewertet die App Bereich für Bereich, Aufteilung in [BEREICHE.md](BEREICHE.md) (Vorschlag, 25.12.2026). Mikrofon als Zusatz (G), wenn Daniel es dann noch will. Lieder im Übe-Teil vervollständigen. Feinschliff nach Daniels Tests. Einführung im Chor (I).
+Daniel bewertet die App Bereich für Bereich, Aufteilung in [BEREICHE.md](BEREICHE.md) (Vorschlag, 25.12.2026). Bereich 1 ist bewertet, in Arbeit ist Bereich 12, zuerst die Optik der ganzen App ([OPTIK-APP.md](OPTIK-APP.md), Vorschlag). Mikrofon als Zusatz (G), wenn Daniel es dann noch will. Lieder im Übe-Teil vervollständigen. Feinschliff nach Daniels Tests. Einführung im Chor (I).
 
 ## Bausteine
 
