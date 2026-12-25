@@ -13,6 +13,7 @@ import { plane, stellen, einsatz, hatLage, stelleFuer, stelleAus } from '../lied
 import { spieleLied } from '../lieder/abspielen.js';
 import { notenAnsicht } from '../lieder/noten.js';
 import { merkeGeoeffnet, liedWahl, merkeWahl } from '../lieder/merken.js';
+import { mischungFuer } from '../lieder/mischung.js';
 import { wachHalten } from '../lieder/wach.js';
 import { sternKnopf, fehlerBehandeln } from './lieder.js';
 
@@ -147,15 +148,7 @@ function abspielTeil(lied, kf, geprueft, noten) {
     const l = linien.map((x, i) => (x.rolle === rolle ? i : -1)).filter((i) => i >= 0);
     return teilLinie != null && l.includes(teilLinie) ? [teilLinie] : l;
   };
-  const mischung = (i) => {
-    const l = linien[i];
-    if (l.rolle === 'klavier') return { laut: mitKlavier && art !== 'nur' ? 0.55 : 0, art: 'klavier' };
-    const meine = eigene().includes(i);
-    if (art === 'alle' || !rolle) return { laut: 0.62, art: 'chor' };
-    if (art === 'laut') return meine ? { laut: 1, art: 'stimme' } : { laut: 0.26, art: 'chor' };
-    if (art === 'nur') return meine ? { laut: 1, art: 'stimme' } : { laut: 0, art: 'chor' };
-    return meine ? { laut: 0, art: 'chor' } : { laut: 0.62, art: 'chor' };
-  };
+  const mischung = (i) => mischungFuer(linien, { art, eigene: rolle ? eigene() : [], mitKlavier })[i];
 
   // ---------- Bedienelemente ----------
   // Knopf mit Zeichen und Wort darunter

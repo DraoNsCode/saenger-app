@@ -8,7 +8,7 @@ const TAKT_MS = 60;
 
 const STAERKE = { chor: 0.42, stimme: 0.45, klavier: 0.5 };
 
-// mischung(linie) -> { laut: 0 … 1, art: 'chor' | 'stimme' | 'klavier', farbe: nur zum Vergleichen (js/klang.js) }
+// mischung(linie) -> { laut: 0 … 1, art: 'chor' | 'stimme' | 'klavier' } (js/lieder/mischung.js)
 // Ohne Einzählen (Daniel, 08.12.2026): das Lied beginnt sofort.
 export function spieleLied(plan, { linien, mischung, tempoFaktor = 1, schleife = false, melde = () => {} }) {
   const c = audio();
@@ -31,7 +31,7 @@ export function spieleLied(plan, { linien, mischung, tempoFaktor = 1, schleife =
       // Nur vor demselben Ton absetzen, damit er hörbar neu beginnt. Sonst gebunden, wie gesungen: Der Ton endet genau, wo
       // der nächste beginnt. Bis 23.12.2026 riss der Klang nach jedem Ton kurz ab.
       const klingt = n.wieder ? Math.max(0.06, dauer - Math.min(0.08, dauer * 0.12)) : Math.max(0.06, dauer - 0.01);
-      ton(n.midi, start, klingt, { art: m.art, staerke: STAERKE[m.art], farbe: m.farbe, ziel: regler[n.linie] });
+      ton(n.midi, start, klingt, { art: m.art, staerke: STAERKE[m.art], ziel: regler[n.linie] });
     }
   };
 

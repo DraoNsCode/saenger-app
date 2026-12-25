@@ -206,14 +206,10 @@ export function kanal(wert = 1) {
 // - Obertöne nehmen gleichmäßig ab und enden weich. Viele fast gleich starke Obertöne klingen bei tiefen Tönen wie ein Schnarren.
 // - Die Teiltöne sind gegeneinander verschoben, damit sie sich nicht zu einer hohen Spitze addieren.
 // - Jede Tonhöhe ist für das Ohr ungefähr gleich laut.
-// In der App gilt FARBE. Daniel sucht statt dieser berechneten Töne einen ganz anderen Klang (geruest/klaenge.html). neigung: wie schnell die Obertöne abnehmen.
-// hoch: ab hier (Hz) enden sie. bleibt/fall: worauf und wie schnell (s) der Anschlag der eigenen Stimme zurückgeht.
-export const KLANGFARBEN = {
-  weich: { pegel: 1, neigung: 1.25, hoch: 1300, an: 0.025, aus: 0.03, bleibt: 0.72, fall: 0.25 },
-  gesang: { pegel: 0.85, neigung: 0.7, hoch: 1500, an: 0.09, aus: 0.06, bleibt: 0.9, fall: 0.3, vokal: true, beben: 22 },
-  gezupft: { pegel: 1.5, neigung: 0.95, hoch: 2400, an: 0.004, aus: 0.07, bleibt: 0.1, fall: 0.4, alle: true },
-};
-const FARBE = 'weich';
+// Daniel hat am 26.12.2026 auch andere berechnete Töne und Aufnahmen (Chor, Flügel, Orgel, Streicher) gehört und bleibt bei diesem.
+const NEIGUNG = 1.25; // so schnell nehmen die Obertöne ab
+const HOCH = 1300; // ab hier (Hz) enden sie
+const CHOR = { an: 0.025, aus: 0.03, bleibt: 0.72, fall: 0.25 }; // bleibt/fall: worauf und wie schnell (s) der Anschlag der eigenen Stimme zurückgeht
 const TIEF = 230;
 
 // Was das Ohr von einer Frequenz mitbekommt (Bewertung A), 1 bei 1000 Hz
@@ -223,20 +219,18 @@ function gehoer(f) {
 }
 
 // Teiltöne einer Tonhöhe: [Sinus-Anteil, Cosinus-Anteil] je Teilton
-export function teiltoene(m, eigen, farbe = FARBE) {
-  const k = KLANGFARBEN[farbe];
+export function teiltoene(m, eigen) {
   const f0 = 440 * 2 ** ((m - 69) / 12);
-  const hoch = k.hoch * (eigen ? 1.35 : 1);
+  const hoch = HOCH * (eigen ? 1.35 : 1);
   const a = [];
   for (let n = 1; n <= 16 && n * f0 < 5000; n++) {
     const f = n * f0;
-    let w = n ** -k.neigung / Math.sqrt(1 + (TIEF / f) ** 4) / Math.sqrt(1 + (f / hoch) ** 4);
-    if (k.vokal) w *= 0.12 + Math.exp(-(((f - 620) / 260) ** 2)) + 0.6 * Math.exp(-(((f - 1080) / 220) ** 2)); // etwa ein offenes „o“
+    const w = n ** -NEIGUNG / Math.sqrt(1 + (TIEF / f) ** 4) / Math.sqrt(1 + (f / hoch) ** 4);
     a.push(w);
   }
   const laut = Math.sqrt(a.reduce((s, w, i) => s + (w * gehoer((i + 1) * f0)) ** 2, 0));
   // Ganz gleich laut hieße, tiefe Töne weit anzuheben. Deshalb nicht ganz.
-  const mass = (0.62 * k.pegel) / laut ** 0.88;
+  const mass = 0.62 / laut ** 0.88;
   return a.map((w, i) => {
     const phase = (-Math.PI * i * (i + 1)) / a.length;
     return [w * mass * Math.cos(phase), w * mass * Math.sin(phase)];
@@ -245,11 +239,11 @@ export function teiltoene(m, eigen, farbe = FARBE) {
 
 // Eine Schwingung je Tonhöhe, für jeden Klang (AudioContext) neu
 let chorWellen = null;
-function welleChor(c, m, eigen, farbe) {
+function welleChor(c, m, eigen) {
   if (chorWellen?.c !== c) chorWellen = { c, je: new Map() };
-  const name = `${farbe} ${m} ${eigen}`;
+  const name = `${m} ${eigen}`;
   if (!chorWellen.je.has(name)) {
-    const t = teiltoene(m, eigen, farbe);
+    const t = teiltoene(m, eigen);
     const welle = c.createPeriodicWave(new Float32Array([0, ...t.map((x) => x[1])]), new Float32Array([0, ...t.map((x) => x[0])]), { disableNormalization: true });
     chorWellen.je.set(name, welle);
   }
@@ -257,14 +251,14 @@ function welleChor(c, m, eigen, farbe) {
 }
 
 // Ein Ton. m = MIDI-Nummer, start in Sekunden (Audio-Zeit), dauer in Sekunden. art: 'klavier', 'orgel',
-// 'chor' oder 'stimme' (Klang der Chorlieder, siehe KLANGFARBEN)
-export function ton(m, start, dauer, { art = 'klavier', staerke = 0.55, ziel = null, farbe = FARBE } = {}) {
+// 'chor' oder 'stimme' (Klang der Chorlieder)
+export function ton(m, start, dauer, { art = 'klavier', staerke = 0.55, ziel = null } = {}) {
   const c = audio();
   const f = 440 * 2 ** ((m - 69) / 12);
   const huelle = c.createGain();
   huelle.connect(ziel || gruppe);
   const spitze = staerke * 0.3;
-  const k = art === 'chor' || art === 'stimme' ? KLANGFARBEN[farbe] : null;
+  const k = art === 'chor' || art === 'stimme' ? CHOR : null;
   const anschlag = k ? Math.min(k.an, dauer / 3) : art === 'orgel' ? 0.012 : 0.004;
   huelle.gain.value = 0; // auch vor `start` still, die Schwingung läuft dort schon (rasterStart)
   huelle.gain.setValueAtTime(0, start);
@@ -289,18 +283,9 @@ export function ton(m, start, dauer, { art = 'klavier', staerke = 0.55, ziel = n
   }
   if (k) {
     const o = schwinger();
-    o.setPeriodicWave(welleChor(c, m, art === 'stimme', farbe));
+    o.setPeriodicWave(welleChor(c, m, art === 'stimme'));
     o.frequency.value = f;
-    if (k.beben) {
-      const lfo = schwinger();
-      lfo.frequency.value = 5.2;
-      const hub = c.createGain(); // Cent
-      hub.gain.setValueAtTime(0, start);
-      hub.gain.setTargetAtTime(k.beben, start + 0.15, 0.15);
-      lfo.connect(hub);
-      hub.connect(o.detune);
-    }
-    if (art === 'stimme' || k.alle) {
+    if (art === 'stimme') {
       const g = c.createGain();
       g.gain.setValueAtTime(1, start);
       g.gain.setTargetAtTime(k.bleibt, start + anschlag, k.fall);
