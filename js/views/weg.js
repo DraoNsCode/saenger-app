@@ -1,11 +1,11 @@
 // Der Weg als Liste (#/liste): alle 14 Themen von oben nach unten, das eigene ist aufgeklappt. Vom 17. bis 23.12.2026 war
 // sie der erste Reiter, seitdem steht dort der gemalte Garten (js/views/garten.js). Sie bleibt als Überblick erreichbar,
 // über die Zeile oben im Garten. Das Blatt einer Station (stationBlatt) und die Zeilen (wegStation) nutzt der Garten mit.
-import { h, icon, blatt, seitenKopf, bogen, abschnitt } from '../ui.js';
+import { h, icon, kanne, blatt, seitenKopf, bogen, abschnitt } from '../ui.js';
 import { THEMEN, TEILE, thema, wegStationen, freieZu, aufgabenZahl, noetigeRichtige, HILFE_AB } from '../lernplan/plan.js';
 import { wissenBlatt, wissenKarten } from '../lernplan/runde.js';
 import { zustand, stationStand, stationGeschafft, stationOffen, stationSichtbar, naechsteStation, wegFortschritt, themaGeschafft } from '../speicher.js';
-import { themaStand, naechsterVorschlag, GRUND } from '../gezielt.js';
+import { themaStand, naechsterVorschlag, grundText } from '../gezielt.js';
 
 export function balken(f, beschriftung) {
   return h('span', { class: 'themen-balken', role: 'img', 'aria-label': beschriftung }, h('span', { style: `width:${Math.round((f.geschafft / f.gesamt) * 100)}%` }));
@@ -14,10 +14,10 @@ export function balken(f, beschriftung) {
 // Nummer eines Themas. art: 'geschafft', 'jetzt' oder 'zu'
 export const themaNummer = (t, art = 'geschafft') => h('span', { class: `lp-nr ${art}`, 'aria-hidden': 'true' }, String(THEMEN.indexOf(t) + 1));
 
-const giesskanne = () => h('span', { class: 'gb-pflege', role: 'img', 'aria-label': 'zum Wiederholen' }, icon('giesskanne', 20));
+const giesskanne = () => h('span', { class: 'gb-pflege', role: 'img', 'aria-label': 'zum Wiederholen' }, kanne('klein'));
 
-// Stationen zum Wiederholen in einem Thema: Id -> Grund
-export const pflegeIn = (t) => new Map(themaStand(t).pflege.map((p) => [p.station.id, p.grund]));
+// Stationen zum Wiederholen in einem Thema: Id -> Grund als Text, bei „Alles gemischt“ das Auffrischen des Themas
+export const pflegeIn = (t) => new Map(themaStand(t).pflege.map((p) => [p.station.id, grundText(p).replace(/^./, (x) => x.toLowerCase())])); // steht hinter einem Doppelpunkt
 
 export function stationBlatt(s) {
   const t = thema(s.themaId);
@@ -40,7 +40,7 @@ export function stationBlatt(s) {
   } else {
     if (st.geschafft) teile.push(h('p', { class: 'blatt-hinweis' }, `Geschafft. Bestes Ergebnis: ${st.beste} von ${st.gesamt}.`));
     else teile.push(h('p', { class: 'blatt-hinweis' }, `Ab ${noetigeRichtige(anzahl)} richtigen Antworten ist die Station geschafft.`));
-    if (pflege.has(s.id)) teile.push(h('p', { class: 'blatt-hinweis gb-pflege-hinweis' }, icon('giesskanne', 20), `Zum Wiederholen: ${GRUND[pflege.get(s.id)]}.`));
+    if (pflege.has(s.id)) teile.push(h('p', { class: 'blatt-hinweis gb-pflege-hinweis' }, kanne('klein'), `${s.mischung ? 'Zum Auffrischen' : 'Zum Wiederholen'}: ${pflege.get(s.id)}.`));
     teile.push(
       h(
         'div',
@@ -118,12 +118,16 @@ export function wegStation(s, naechste, pflege, vorher = null) {
   );
 }
 
+// Was die Gießkanne heißt, in jeder Hilfe gleich
+export const KANNE_HILFE =
+  '**Gießkanne:** Hier lohnt es sich, wieder einmal zu üben. Bei „Alles gemischt“ frischst du ein ganzes Thema auf, weil du diese Runde seit einigen Wochen nicht geübt hast. Eine einzelne Übung hattest du schon geschafft, aber beim letzten Mal hat sie nicht geklappt. Sie bleibt trotzdem geschafft.';
+
 const HILFE = {
   titel: 'Dein Weg',
   absaetze: [
     'Der Weg führt dich durch 14 Themen. Tippe auf eine Station, um zu sehen, worum es geht, und um zu üben.',
     'Die Stationen öffnen sich nacheinander. Zu jeder gibt es freiwillige Übungen. Du findest sie, wenn du auf eine geschaffte Station tippst.',
-    'Die Gießkanne zeigt, was du wiederholen kannst.',
+    KANNE_HILFE,
   ],
 };
 

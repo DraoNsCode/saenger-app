@@ -6,17 +6,30 @@
 // - Die freien Themen, je eine Zeile Stand. Die gesperrten in einer aufklappbaren Zeile. Erklärungen hinter dem „?“.
 // - Auf der Seite eines Themas jede Pflichtstation mit ihren freiwilligen; man wählt selbst, die Runde zählt wie auf
 //   dem Weg (#/frei/<station>).
-import { h, icon, seitenKopf, bogen, abschnitt, uebenUmschalter } from '../ui.js';
+import { h, icon, kanne, seitenKopf, bogen, abschnitt, uebenUmschalter } from '../ui.js';
 import { geheZu } from '../verlauf.js';
-import { THEMEN, thema, pflichtStationen, freieZu, HILFE_AB } from '../lernplan/plan.js';
+import { THEMEN, thema, pflichtStationen, freieZu, HILFE_AB, aufgabenZahl } from '../lernplan/plan.js';
 import { wissenBlatt, wissenKarten } from '../lernplan/runde.js';
 import { zustand, stationStand, stationSichtbar, naechsteStation, wegFortschritt, themaGeschafft } from '../speicher.js';
-import { themaFrei, themaFortschritt, themaStand, vorschlaege, GRUND } from '../gezielt.js';
+import { themaFrei, themaFortschritt, themaStand, vorschlaege, grundText, vorschlagName } from '../gezielt.js';
 import { ernteVon } from '../abzeichen.js';
 import { abzeichenBild, stufenListe } from './scheune.js';
-import { balken, themaNummer, pflegeIn } from './weg.js';
+import { balken, themaNummer, pflegeIn, KANNE_HILFE } from './weg.js';
 
-const wiederholenText = (n) => (n === 1 ? '1 Übung zum Wiederholen' : `${n} Übungen zum Wiederholen`);
+// Was in einem Thema zu wiederholen ist: das ganze Thema auffrischen, einzelne Übungen oder beides
+function pflegeText(pflege) {
+  const n = pflege.filter((p) => p.grund === 'fehler').length;
+  const uebungen = n && (n === 1 ? '1 Übung wiederholen' : `${n} Übungen wiederholen`);
+  return [n < pflege.length && 'Thema auffrischen', uebungen].filter(Boolean).join(', ');
+}
+
+// Was nach dem ersten Vorschlag noch zu wiederholen ist, sonst wie viele freiwillige Stationen offen sind
+function danachText(v) {
+  const namen = v.slice(1).filter((x) => x.grund !== 'ausbau').map(vorschlagName);
+  if (namen.length) return `Auch wieder dran: ${namen.length > 3 ? `${namen.slice(0, 2).join(', ')} und ${namen.length - 2} weitere` : namen.join(', ').replace(/, ([^,]*)$/, ' und $1')}.`;
+  const offen = v.filter((x) => x.grund === 'ausbau').length;
+  return offen ? `Es gibt noch ${offen === 1 ? '1 freiwillige Station' : `${offen} freiwillige Stationen`}, wenn du magst.` : null;
+}
 
 // „Heute üben“: der erste Vorschlag der App, ein Knopf, darunter, was danach noch ansteht.
 // Gibt es keinen Vorschlag, steht statt einer großen leeren Karte nur eine ruhige Zeile (10.12.2026).
@@ -29,19 +42,17 @@ function heuteKarte() {
     return h('p', { class: 'heute-ruhig' }, icon('haken', 20), h('span', {}, text));
   }
   const s = v[0].station;
-  const offen = v.filter((x) => x.grund === 'ausbau').length;
-  const pflege = v.length - offen;
-  const teile = [];
-  if (offen) teile.push(offen === 1 ? '1 freiwillige Station noch offen' : `${offen} freiwillige Stationen noch offen`);
-  if (pflege) teile.push(wiederholenText(pflege));
+  const frisch = v[0].grund === 'auffrischen';
+  const danach = danachText(v);
   return h(
     'div',
-    { class: 'heute-karte' },
+    { class: `heute-karte${v[0].grund === 'ausbau' ? '' : ' mit-kanne'}` },
     h('h2', {}, 'Heute üben'),
-    h('p', { class: 'heute-was' }, h('strong', {}, s.titel), h('span', {}, s.was)),
-    h('p', { class: 'heute-grund' }, `${thema(s.themaId).titel} · ${GRUND[v[0].grund]}`),
+    v[0].grund === 'ausbau' ? null : kanne('gross'),
+    h('p', { class: 'heute-was' }, h('strong', {}, frisch ? `${vorschlagName(v[0])} auffrischen` : s.titel), h('span', {}, frisch ? `Die Runde „Alles gemischt“: ${aufgabenZahl(s)} Aufgaben aus dem ganzen Thema.` : s.was)),
+    h('p', { class: 'heute-grund' }, frisch ? grundText(v[0]).replace('Zuletzt', 'Diese Runde zuletzt') : `${thema(s.themaId).titel} · ${grundText(v[0])}`),
     h('a', { class: 'knopf haupt breit', href: `#/heute/${s.id}` }, 'Los'),
-    h('p', { class: 'heute-mehr' }, `Insgesamt: ${teile.join(', ')}.`)
+    danach ? h('p', { class: 'heute-mehr' }, danach) : null
   );
 }
 
@@ -62,7 +73,7 @@ function wegKarte(t) {
 }
 
 // Eine Zeile der Liste: Nummer, Titel, Stand, dazu Pflege und Ernte aus der Scheune
-function zeile(t, { href, art, f, stand, pflege = 0, ernte = null }) {
+function zeile(t, { href, art, f, stand, pflege = '', ernte = null }) {
   return h(
     'li',
     {},
@@ -70,19 +81,20 @@ function zeile(t, { href, art, f, stand, pflege = 0, ernte = null }) {
       'a',
       { class: 'themen-eintrag', href },
       themaNummer(t, art),
-      h('span', { class: 'themen-text' }, h('strong', {}, t.titel), h('span', {}, stand), balken(f, stand), pflege ? h('span', { class: 'themen-pflege' }, icon('giesskanne', 18), wiederholenText(pflege)) : null),
+      h('span', { class: 'themen-text' }, h('strong', {}, t.titel), h('span', {}, stand), balken(f, stand), pflege ? h('span', { class: 'themen-pflege' }, kanne('klein'), pflege) : null),
       ernte?.anzahl ? h('span', { class: 'themen-ernte' }, abzeichenBild(ernte)) : null,
       h('span', { class: 'themen-pfeil', 'aria-hidden': 'true' }, icon('weiter', 20))
     )
   );
 }
 
-// „freiwillige mitgezählt“: sonst springt die Zahl unerklärt, sobald das Thema frei ist
+// „freiwillige mitgezählt“ steht auf der Seite des Themas, in der Liste seit 25.12.2026 nicht mehr (die Hilfe sagt es auch)
 const freiText = (f) => `${f.geschafft} von ${f.gesamt} Stationen geschafft, freiwillige mitgezählt`;
 
 function freiZeile(t) {
   const f = themaFortschritt(t);
-  return zeile(t, { href: `#/thema/${t.id}`, art: themaGeschafft(t.id) ? 'geschafft' : 'zu', f, stand: freiText(f), pflege: themaStand(t).pflege.length, ernte: ernteVon(t.id) });
+  const stand = `${f.geschafft} von ${f.gesamt} Stationen geschafft`;
+  return zeile(t, { href: `#/thema/${t.id}`, art: themaGeschafft(t.id) ? 'geschafft' : 'zu', f, stand, pflege: pflegeText(themaStand(t).pflege), ernte: ernteVon(t.id) });
 }
 
 // Die gesperrten Themen in einer Zeile, aufklappbar zu den Namen
@@ -105,7 +117,8 @@ const THEMEN_HILFE = {
   absaetze: [
     'Das sind dieselben Themen wie im Garten, als Liste. Hier wiederholst du und baust aus, was du auf dem Weg gelernt hast. Jede Runde hier zählt auch auf dem Weg.',
     'Ein Thema wird frei, sobald du es auf dem Weg geschafft hast. Gezählt werden alle Stationen eines Themas, auch die freiwilligen.',
-    '**Heute üben** schlägt dir vor, was gerade dran ist. Nach jeder Runde schlägt die App das Nächste vor. Die Gießkanne zeigt, was du wiederholen kannst.',
+    '**Heute üben** schlägt dir vor, was gerade dran ist. Nach jeder Runde schlägt die App das Nächste vor.',
+    KANNE_HILFE,
   ],
 };
 
@@ -146,7 +159,7 @@ function stationZeile(s, nr, grund) {
       h('span', {}, s.was),
       st.versuche && !st.geschafft ? h('small', {}, `Bisher ${st.beste} von ${st.gesamt} richtig`) : null,
       // Geschafft bleibt geschafft: Zum Wiederholen kommt die Gießkanne zum Haken dazu
-      grund ? h('small', { class: 'station-pflege' }, icon('giesskanne', 16), `Wiederholen: ${GRUND[grund]}`) : null
+      grund ? h('small', { class: 'station-pflege' }, kanne('klein'), `${s.mischung ? 'Auffrischen' : 'Wiederholen'}: ${grund}`) : null
     ),
     h('span', { class: 'station-marke' }, st.geschafft ? icon('haken', 18) : null, h('span', { class: 'sr' }, st.geschafft ? 'Geschafft' : 'Noch offen'))
   );
@@ -199,12 +212,13 @@ export function zeigeThema(wurzel, id) {
           absaetze: [
             `Darum geht es: ${t.ziel}`,
             'Tippe auf eine Zeile, um sie zu üben. Jede Runde hier zählt auch auf dem Weg. Geschafft bleibt geschafft.',
-            'Ein Haken zeigt, was du geschafft hast, ein leerer Kreis, was noch offen ist. Die Gießkanne zeigt, was du wiederholen kannst.',
+            'Ein Haken zeigt, was du geschafft hast, ein leerer Kreis, was noch offen ist.',
+            KANNE_HILFE,
           ],
         },
       }),
       bogen(
-        h('ol', { class: 'lp-gruppen' }, ...karten, h('li', { class: 'lp-gruppe' }, stationZeile(t.stationen.at(-1), icon('haken', 18)))),
+        h('ol', { class: 'lp-gruppen' }, ...karten, h('li', { class: 'lp-gruppe' }, stationZeile(t.stationen.at(-1), icon('haken', 18), pflege.get(t.stationen.at(-1).id)))),
         h(
           'div',
           { class: 'thema-ernte' },

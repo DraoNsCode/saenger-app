@@ -1,17 +1,20 @@
 // Prüft das gezielte Üben (js/gezielt.js, Baustein J): Freischalten, Ausbau und Pflege.
 // Festgelegt von Daniel (19.11.2026): frei mit geschafftem Thema, geschafft bleibt geschafft, Pflege für lange nicht
-// Geübtes und Fehler. Schwellen und Reihenfolge sind Claudes Wahl vom 07.12.2026 (ENTSCHEIDUNGEN.md).
+// Geübtes und Fehler. Am 25.12.2026: ganze Themen auffrischen nach 4, 8, 16 Wochen, nach einem Fehlschlag nach einer Woche;
+// zuerst Fehler, dann Auffrischen, dann Freiwilliges (ENTSCHEIDUNGEN.md, „Wiederholen: ganze Themen, wachsende Abstände“).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { THEMEN, wegStationen, pflichtStationen, freieZu } from '../js/lernplan/plan.js';
 import { ersetzeZustand, zustand, ergebnisErfassen } from '../js/speicher.js';
-import { themaFrei, themaFortschritt, themaStand, vorschlaege, naechsterVorschlag, PFLEGE_TAGE } from '../js/gezielt.js';
+import { themaFrei, themaFortschritt, themaStand, vorschlaege, naechsterVorschlag, grundText } from '../js/gezielt.js';
+import { PAUSEN, NACH_FEHLER, istFaellig, stufeNach } from '../js/auffrischen.js';
 import { mische } from '../js/abgleich.js';
 
 const leer = () => ({ plan: { stationen: {}, gesehen: {}, runden: {} }, tage: [], fehlerfrei: 0, abzeichen: {}, gesehen: {}, einstellungen: {}, ueben: { ablauf: {} } });
 const [t1, t2] = THEMEN;
 const [erste, zweite] = pflichtStationen(t1);
 const [frei] = freieZu(erste);
+const gemischt = t1.stationen.at(-1);
 const geschafft = (zuletzt) => ({ geschafft: true, beste: 8, gesamt: 8, versuche: 1, ...(zuletzt ? { zuletzt } : {}) });
 const JETZT = '2027-03-01';
 const vor = (tage) => new Date(Date.parse(JETZT) - tage * 86400000).toISOString().slice(0, 10);
@@ -53,22 +56,50 @@ test('Ausbau: die freiwilligen Stationen eines freien Themas', () => {
   assert.deepEqual(themaStand(t1, JETZT).pflege, [], 'gestern geübt: keine Pflege');
 });
 
-test('Pflege: lange nicht geübt, ab PFLEGE_TAGE, je Übung die letzte geschaffte Station', () => {
-  const z = thema1(vor(PFLEGE_TAGE - 1));
-  z.plan.stationen[frei.id] = geschafft(vor(PFLEGE_TAGE - 1));
+test('Auffrischen: ein ganzes Thema mit „Alles gemischt“, nach 4, 8 und 16 Wochen', () => {
+  assert.deepEqual(PAUSEN, [28, 56, 112]);
+  PAUSEN.forEach((tage, stufe) => {
+    const mit = (zuletzt) => {
+      const z = thema1(vor(200)); // die einzelnen Übungen sind lange her, das allein stößt nichts an
+      z.plan.stationen[gemischt.id] = { ...geschafft(zuletzt), ...(stufe && { stufe }) };
+      ersetzeZustand(z);
+      return themaStand(t1, JETZT).pflege;
+    };
+    assert.deepEqual(mit(vor(tage - 1)), []);
+    const pflege = mit(vor(tage));
+    assert.deepEqual(pflege.map((p) => [p.station.id, p.grund]), [[gemischt.id, 'auffrischen']]);
+    assert.equal(grundText(pflege[0]), `Zuletzt vor ${tage / 7} Wochen geübt`);
+  });
+});
+
+test('Auffrischen: wann die Stufe steigt, und was nach einem Fehlschlag geschieht', () => {
+  const st = (tage, mehr = {}) => ({ ...geschafft(vor(tage)), ...mehr });
+  assert.equal(stufeNach({ geschafft: false }, true, JETZT), 0, 'zum ersten Mal geschafft');
+  assert.equal(stufeNach(st(28), true, JETZT), 1);
+  assert.equal(stufeNach(st(56, { stufe: 1 }), true, JETZT), 2);
+  assert.equal(stufeNach(st(112, { stufe: 2 }), true, JETZT), 2, 'mehr als 16 Wochen gibt es nicht');
+  assert.equal(stufeNach(st(3), true, JETZT), 0, 'zu früh geübt zählt nicht als Stufe');
+  assert.equal(stufeNach(st(112, { stufe: 2 }), false, JETZT), 1);
+  assert.equal(stufeNach(st(7, { stufe: 1, wackelt: true }), false, JETZT), 1, 'zweimal misslungen: nur eine Stufe zurück');
+  assert.equal(stufeNach(st(7, { stufe: 1, wackelt: true }), true, JETZT), 1);
+  assert.equal(NACH_FEHLER, 7);
+  assert.equal(istFaellig(st(6, { stufe: 2, wackelt: true }), JETZT), false);
+  assert.equal(istFaellig(st(7, { stufe: 2, wackelt: true }), JETZT), true);
+});
+
+test('Eine Runde „Alles gemischt“ trägt die Stufe ein, andere Stationen haben keine', () => {
+  const z = thema1('2026-01-01');
   ersetzeZustand(z);
-  assert.deepEqual(themaStand(t1, JETZT).pflege, []);
-  const z2 = thema1(vor(PFLEGE_TAGE));
-  z2.plan.stationen[frei.id] = geschafft(vor(PFLEGE_TAGE));
-  ersetzeZustand(z2);
-  const pflege = themaStand(t1, JETZT).pflege;
-  assert.equal(pflege.length, pflichtStationen(t1).length, 'eine je Übung, der Abschluss nicht');
-  assert.equal(pflege[0].station.id, frei.id);
-  assert.ok(pflege.every((p) => p.grund === 'lange'));
-  // Eine Runde an irgendeiner Station der Übung zählt als geübt
-  z2.plan.stationen[freieZu(erste).at(-1).id] = { geschafft: false, beste: 4, gesamt: 8, versuche: 1, zuletzt: vor(2) };
-  ersetzeZustand(z2);
-  assert.equal(themaStand(t1, JETZT).pflege.length, pflichtStationen(t1).length - 1);
+  assert.equal(vorschlaege()[0].station.id, gemischt.id);
+  ergebnisErfassen({ station: gemischt.id, richtig: 8, gesamt: 8 });
+  assert.equal(zustand().plan.stationen[gemischt.id].stufe, 1);
+  assert.deepEqual(themaStand(t1).pflege, [], 'danach steht nichts mehr an');
+  ergebnisErfassen({ station: gemischt.id, richtig: 2, gesamt: 8 });
+  assert.equal(zustand().plan.stationen[gemischt.id].stufe, undefined);
+  assert.equal(zustand().plan.stationen[gemischt.id].geschafft, true, 'geschafft bleibt geschafft');
+  assert.deepEqual(themaStand(t1).pflege, [], 'erst nach einer Woche wieder');
+  ergebnisErfassen({ station: zweite.id, richtig: 8, gesamt: 8 });
+  assert.equal('stufe' in zustand().plan.stationen[zweite.id], false);
 });
 
 test('Pflege nach Fehler: geschafft bleibt geschafft, eine geschaffte Runde nimmt das Zeichen weg', () => {
@@ -90,8 +121,9 @@ test('Eine nicht geschaffte Runde an einer offenen Station ist Ausbau, keine Pfl
   assert.ok(themaStand(t1).ausbau.some((v) => v.station.id === frei.id));
 });
 
-test('Heute üben: zuerst Fehler, dann abwechselnd Ausbau und lange nicht Geübtes, heute Geübtes zuletzt', () => {
+test('Heute üben: zuerst Fehler, dann Themen zum Auffrischen, dann Ausbau, heute Geübtes zuletzt', () => {
   const z = thema1(vor(40));
+  for (const s of wegStationen(t2)) z.plan.stationen[s.id] = geschafft(vor(50));
   z.plan.stationen[zweite.id] = { ...geschafft(vor(3)), wackelt: true };
   const heute = t1.stationen.filter((s) => s.freiwillig && !s.ab).at(-1);
   z.plan.stationen[heute.id] = { geschafft: false, beste: 3, gesamt: 8, versuche: 1, zuletzt: JETZT };
@@ -99,7 +131,8 @@ test('Heute üben: zuerst Fehler, dann abwechselnd Ausbau und lange nicht Geübt
   const v = vorschlaege(JETZT);
   assert.equal(v[0].grund, 'fehler');
   assert.equal(v[0].station.id, zweite.id);
-  assert.deepEqual(v.slice(1, 4).map((x) => x.grund), ['ausbau', 'lange', 'ausbau']);
+  assert.deepEqual(v.slice(1, 3).map((x) => [x.grund, x.station.themaId]), [['auffrischen', t2.id], ['auffrischen', t1.id]], 'das am längsten fällige zuerst');
+  assert.ok(v.slice(3).every((x) => x.grund === 'ausbau'));
   assert.equal(v.at(-1).station.id, heute.id, 'heute schon geübt: ans Ende');
   assert.equal(new Set(v.map((x) => x.station.id)).size, v.length, 'keine Station doppelt');
 });
@@ -122,4 +155,13 @@ test('Abgleich: der spätere Tag, und ob es wackelt, sagt die spätere Runde', (
   assert.equal(x.wackelt, undefined);
   assert.equal(y.wackelt, true, 'am selben Tag: eine von beiden');
   assert.equal(x.geschafft, true);
+});
+
+test('Abgleich: die Stufe beim Auffrischen sagt die spätere Runde', () => {
+  const mit = (x) => ({ ...leer(), stimme: 'S', plan: { stationen: { x }, gesehen: {}, runden: {} } });
+  const stufe = (a, b) => mische(mit(a), mit(b)).plan.stationen.x.stufe;
+  const a = { ...geschafft('2027-01-05'), stufe: 2 };
+  assert.equal(stufe(a, { ...geschafft('2027-02-05'), stufe: 1 }), 1);
+  assert.equal(stufe({ ...geschafft('2027-02-05') }, a), undefined);
+  assert.equal(stufe(a, geschafft('2027-01-05')), 2, 'am selben Tag, gleich viele Versuche: die höhere');
 });

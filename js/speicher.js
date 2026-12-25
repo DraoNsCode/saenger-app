@@ -1,4 +1,5 @@
 // Fortschritt im Browser (localStorage). Mit dem Konto gleicht js/abgleich.js ihn ab (Daniel, 27.11.2026: Die App läuft über Konten).
+import { stufeNach } from './auffrischen.js';
 import { THEMEN, station, wegStationen, noetigeRichtige } from './lernplan/plan.js';
 
 // Der alte Name der App bleibt in den Schlüsseln, sonst ginge der gespeicherte Fortschritt verloren (23.12.2026)
@@ -18,7 +19,7 @@ function leer() {
     // Übe-Teil: ablauf: wie oft jeder Ablauf gestartet wurde (für die Auswahl reihum), lieder: zuletzt geöffnete Lieder,
     // gemerkt: „Meine Lieder“, Kennung -> { an, am } (js/views/lieder.js), zuletzt: wo zuletzt geübt wurde (startAdresse)
     ueben: { ablauf: {} },
-    // Lernweg (js/lernplan/): stationen: id -> { geschafft, beste, gesamt, versuche, zuletzt, daneben, wackelt },
+    // Lernweg (js/lernplan/): stationen: id -> { geschafft, beste, gesamt, versuche, zuletzt, daneben, wackelt, stufe },
     // gesehen: Erklärungen, die schon gezeigt wurden, runden: Thema -> geschaffte Runden.
     // Stände von vor dem 17.12.2026 enthalten noch stationen, runden und uebungen der elf Etappen; die App liest sie nicht.
     plan: { stationen: {}, gesehen: {}, runden: {} },
@@ -115,7 +116,7 @@ export function heute() {
 // Ergebnis einer Runde eintragen. Üben unter „Themen“ zählt genauso wie auf dem Weg (Daniel, 19.11.2026).
 // zuletzt und wackelt: für die Pflege (js/gezielt.js), der Tag der letzten Runde und ob sie an einer schon geschafften
 // Station misslang. daneben: misslungene Runden hintereinander, solange die Station offen ist; ab zwei gibt es Hilfe
-// (Daniel, 16.12.2026). Geschafft bleibt geschafft. neu: die Station ist jetzt zum ersten Mal geschafft.
+// (Daniel, 16.12.2026). stufe: nur bei „Alles gemischt“, siehe js/auffrischen.js. Geschafft bleibt geschafft. neu: die Station ist jetzt zum ersten Mal geschafft.
 export function ergebnisErfassen({ station: id, richtig, gesamt }) {
   const geschafft = richtig >= noetigeRichtige(gesamt);
   let neu = false;
@@ -130,6 +131,11 @@ export function ergebnisErfassen({ station: id, richtig, gesamt }) {
       s.heute = { tag, runden: (s.heute?.tag === tag ? s.heute.runden : 0) + 1 };
     }
     const st = (s.plan.stationen[id] = s.plan.stationen[id] || { geschafft: false, beste: 0, gesamt, versuche: 0 });
+    if (station(id).mischung) {
+      const stufe = stufeNach(st, geschafft, tag);
+      if (stufe) st.stufe = stufe;
+      else delete st.stufe;
+    }
     st.versuche += 1;
     st.gesamt = gesamt;
     st.beste = Math.max(st.beste, richtig);

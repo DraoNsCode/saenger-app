@@ -30,6 +30,9 @@ function mischeStationen(a, b) {
     const spaeter = zx !== zy ? (zx > zy ? x : y) : (x.versuche || 0) !== (y.versuche || 0) ? ((x.versuche || 0) > (y.versuche || 0) ? x : y) : null;
     const wackelt = spaeter ? !!spaeter.wackelt : !!(x.wackelt || y.wackelt);
     if (wackelt) stationen[id].wackelt = true;
+    // Wie oft „Alles gemischt“ schon aufgefrischt ist (js/auffrischen.js), sagt ebenso die spätere Runde
+    const stufe = spaeter ? spaeter.stufe : max(x.stufe, y.stufe);
+    if (stufe) stationen[id].stufe = stufe;
     // Misslungene Runden hintereinander zählen nur, solange die Station auf keinem Gerät geschafft ist
     const daneben = max(x.daneben, y.daneben);
     if (daneben && !stationen[id].geschafft) stationen[id].daneben = daneben;

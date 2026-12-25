@@ -739,7 +739,7 @@ async function pruefeGeraet(browser, basis, geraet) {
     await bild('scheune-eins');
   });
 
-  // Gezielt üben (Baustein J): alle Themen geschafft, dazu Pflege (eine Station mit Fehler, Thema 1 lange nicht geübt),
+  // Gezielt üben (Baustein J): alle Themen geschafft, dazu Pflege (eine Station mit Fehler, Thema 1 zum Auffrischen),
   // dann Themenliste, jede Themenseite, der Weg mit Gießkannen und „Heute üben“.
   await schritt('themen-frei', async () => {
     const alt = Object.fromEntries(weg1.map((s) => [s.id, { zuletzt: '2026-01-01' }]));

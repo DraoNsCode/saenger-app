@@ -945,10 +945,9 @@ body.tastatur :is(.reiter, .weiter-leiste) {
 .themen-pflege {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   margin-top: 6px !important;
   font-weight: 700;
-  color: var(--gold-tief) !important;
 }
 .heute-karte {
   display: flex;
@@ -960,6 +959,17 @@ body.tastatur :is(.reiter, .weiter-leiste) {
   background: var(--blatt);
   box-shadow: var(--schatten);
   border-left: 5px solid var(--moos);
+}
+.heute-karte.mit-kanne {
+  position: relative;
+}
+.heute-karte > .kanne {
+  position: absolute;
+  top: 44px;
+  right: 0;
+}
+.heute-karte.mit-kanne .heute-was {
+  padding-right: 108px;
 }
 .heute-karte h2 {
   margin: 0;
@@ -1698,7 +1708,18 @@ body.tastatur :is(.reiter, .weiter-leiste) {
   50% { box-shadow: 0 0 0 3px #fff, 0 0 0 9px var(--tinte); }
 }
 
-/* Pflege-Zeichen (Baustein J): die Gießkanne */
+/* Pflege-Zeichen: die gemalte Gießkanne (js/ui.js, kanne) */
+.kanne {
+  display: block;
+  flex: none;
+  height: auto;
+}
+.kanne.klein {
+  width: 28px;
+}
+.kanne.gross {
+  width: 92px;
+}
 
 .gb-pflege {
   display: grid;
@@ -1709,10 +1730,6 @@ body.tastatur :is(.reiter, .weiter-leiste) {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-}
-.gb-pflege-hinweis svg {
-  flex: none;
-  color: var(--gold-tief);
 }
 
 /* Farbwelt B (07.12.2026, aus geruest/richtungen/b.css übernommen) */
@@ -3739,19 +3756,22 @@ body.in-runde {
   outline-offset: -2px;
 }
 /* Gießkanne: hier gibt es etwas zu wiederholen */
-.garten-pflege {
+.garten-station .garten-pflege {
+  /* steht rechts neben der Station am Weg */
   position: absolute;
-  left: 12.5px; /* genau auf der Station */
-  top: 12.5px;
+  left: calc(50% + 11px);
+  top: calc(50% - 25px);
   z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 23px;
-  height: 23px;
-  border-radius: 50%;
-  background: var(--blatt);
-  box-shadow: 0 1px 4px rgba(38, 43, 30, 0.4);
-  color: var(--gold-tief);
+  width: 46px;
+}
+.garten-station .garten-pflege.links {
+  left: auto;
+  right: calc(50% + 9px);
+}
+.garten-station .garten-pflege.stein {
+  left: calc(50% - 13px);
+  top: calc(50% - 26px);
+  width: 32px;
 }
 .garten-leiste {
   display: flex;

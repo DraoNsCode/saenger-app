@@ -138,7 +138,7 @@ Daniel hält am 19.11.2026 alle diese Möglichkeiten für vorstellbar. Welche di
 
 ## Vorschlag vom 25.12.2026: weniger, dafür sinnvolle Erinnerungen
 
-Vorschlag von Claude, nicht entschieden und nicht umgesetzt.
+Vorschlag von Claude. Von Daniel am 25.12.2026 angenommen und umgesetzt (ENTSCHEIDUNGEN.md, „Wiederholen: ganze Themen, wachsende Abstände“).
 
 **Befund.** Heute wird jede der 48 Übungen nach 21 Tagen einzeln fällig, immer wieder. Nachgerechnet für ein Jahr (15 % der Runden misslingen, 30 % der Runden gehen ins Wiederholen, solange der Weg läuft):
 

@@ -12,7 +12,7 @@ Geteilt ist so, dass jeder Bereich für sich bewertet und geändert werden kann.
 | 4 | Übungen, Themen 1 bis 5: Das Notenblatt verstehen | Hoch und tief, Der Schlag, Der Takt, Das Chorblatt, Notennamen (61 Stationen) | Verständlich ohne Notenkenntnis? Musikalisch richtig? Klang, Tempo, Schwierigkeit | offen |
 | 5 | Übungen, Themen 6 bis 10: Töne und Rhythmen | Achtel, Grundton und Ziffern, Punkt und Bogen, Halbton, Kreuz und Be, Sprünge (48 Stationen) | wie 4 | offen |
 | 6 | Übungen, Themen 11 bis 14: Sicher im Chor | Schnelle Noten und 6/8-Takt, Dreiklang, Dur und Moll, Deine Stimme im Chor, Ein neues Lied (46 Stationen) | wie 4, dazu: Hilft es wirklich beim Singen im Chor? | offen |
-| 7 | Wiederholen | „Themen“, „Heute üben“, Gießkannen | Sinnvolle Vorschläge? Ist klar, was die Gießkanne heißt? | geprüft am 25.12.2026, Vorschlag liegt bei Daniel (GEZIELT-UEBEN.md, „Vorschlag vom 25.12.2026“) |
+| 7 | Wiederholen | „Themen“, „Heute üben“, Gießkannen | Sinnvolle Vorschläge? Ist klar, was die Gießkanne heißt? | umgesetzt am 25.12.2026 (ENTSCHEIDUNGEN.md, „Wiederholen: ganze Themen, wachsende Abstände“) |
 | 8 | Scheune | 31 Abzeichen, das gemalte Bild, die Liste der Abzeichen | Gefällt das Bild? Sind die Abzeichen den Aufwand wert? | offen |
 | 9 | Lieder: Bedienung | Liste, Suche, „Meine Lieder“, Noten, Abspielleiste, Tempo, Stelle wiederholen | Lernt man damit eine Stimme schnell und ohne Umwege? | offen |
 | 10 | Lieder: Klang | die Klangfassungen aller 160 Lieder | Stimmen Töne, Ablauf und Tempo? Ist die eigene Stimme gut zu hören? | offen |

@@ -4,18 +4,23 @@
 // Die Stationen sind schlichte Zeichen und nicht gemalt, über noch nicht offenen Bereichen liegt Nebel (Daniel, 23.12.2026).
 // Daniels Regeln (25.11. und 10.12.2026, ENTSCHEIDUNGEN.md): „Zu mir“ nur nach dem Wegscrollen, „Weiter“ nur im eigenen
 // Bereich, kein Gartenplan. Die Themen als Liste stehen unter #/liste (js/views/weg.js).
-import { h, icon, blatt, hilfeBlatt, uebenUmschalter } from '../ui.js';
+import { h, icon, kanne, blatt, hilfeBlatt, uebenUmschalter } from '../ui.js';
 import { THEMEN, thema, station, wegStationen } from '../lernplan/plan.js';
 import { stationGeschafft, stationOffen, naechsteStation, wegFortschritt, themaGeschafft } from '../speicher.js';
 import { naechsterVorschlag } from '../gezielt.js';
 import { waechst, bereichOffen } from '../garten.js';
 import { ORT, BREITE, HOEHE, BEREICH_HOCH, OBEN_HOCH, OBEN_DECKT, NEBEL, BEREICHE } from '../garten-daten.js';
-import { stationBlatt, themaNummer, pflegeIn, wegStation } from './weg.js';
+import { stationBlatt, themaNummer, pflegeIn, wegStation, KANNE_HILFE } from './weg.js';
 
 const adresse = (bild) => new URL(`../../${ORT}${bild}`, import.meta.url).href;
 const prozent = (v, ganz) => `${((v / ganz) * 100).toFixed(4)}%`;
 const lage = (x, y, b, hoch) => `left:${prozent(x, BREITE)};top:${prozent(y, HOEHE)};width:${prozent(b, BREITE)};height:${prozent(hoch, HOEHE)}`;
 
+
+// Wo die Gießkanne steht: sonst rechts neben der Station, hier links (rechts stünde sie in Blumen oder vor einer Laterne)
+// oder klein auf dem Trittstein im Teich
+const KANNE_WO = { links: ['wie-lang', 'dreier-vierer', 'zwei-drei-vier', 'schlag-sechsachtel', 'ton-behalten', 'stimme-hoeren', 'neues-lied-gemischt'], stein: ['wie-gross', 'ziffer-zu-ziffer', 'sprung-hoeren'] };
+const kanneWo = (id) => Object.keys(KANNE_WO).find((wo) => KANNE_WO[wo].includes(id)) || '';
 
 const NEBEL_RAND = 1024; // so hoch läuft der Nebel an der Grenze aus
 const NEBEL_UEBER = 150; // so weit reicht er über die Mauer oder Hecke des offenen Bereichs
@@ -33,7 +38,7 @@ const HILFE = {
     '**Kleiner heller Kreis:** Kommt später dran.',
     'Hast du eine Station geschafft, findest du dort oft noch freiwillige Übungen. Tippe dafür auf den grünen Kreis. Auch für sie kommt jedes Mal etwas Kleines dazu.',
     'Im Nebel liegen die Themen, die noch kommen. Er zieht ab, wenn du die Themen davor geschafft hast.',
-    'Steht eine Gießkanne auf dem Weg, kannst du dort etwas wiederholen, wenn du magst. Tippe darauf.',
+    KANNE_HILFE,
   ],
 };
 
@@ -153,7 +158,7 @@ export function zeigeGarten(wurzel) {
             'button',
             { class: `garten-station ${art}`, type: 'button', 'aria-label': `${s.titel}, ${sagt}${giessen ? ', zum Wiederholen' : ''}`, onclick: () => stationBlatt(s) },
             h('span', { class: 'garten-zeichen' }),
-            giessen ? h('span', { class: 'garten-pflege' }, icon('giesskanne', 15)) : null
+            giessen ? kanne(`garten-pflege ${kanneWo(s.id)}`) : null
           )
         )
       );

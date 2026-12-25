@@ -57,8 +57,6 @@ const SVG = {
   haken: '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
   // In einem neuen Fenster öffnen
   oeffnen: '<path d="M10 5.5H6.5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V14M13.5 4.5h6v6M19 5l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
-  // Pflege-Zeichen (Baustein J): eine Übung zum Wiederholen
-  giesskanne: '<path d="M5 10h9.5v9a1.2 1.2 0 0 1-1.2 1.2H6.2A1.2 1.2 0 0 1 5 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 11.8H3.9a1.6 1.6 0 0 0-1.6 1.6v1.8a1.6 1.6 0 0 0 1.6 1.6H5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14.5 17.5l5.2-6.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18.2 9.6l3.2 2.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M21.6 7.6v.01M19.6 6.4v.01M22.8 9.9v.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   // Zeichen aus den Menüs von Safari und Chrome (js/views/willkommen.js)
   teilen: '<path d="M8.5 9.5H7a1.6 1.6 0 0 0-1.6 1.6v7.8A1.6 1.6 0 0 0 7 20.5h10a1.6 1.6 0 0 0 1.6-1.6v-7.8A1.6 1.6 0 0 0 17 9.5h-1.5M12 15V3.5M8.5 6.8L12 3.4l3.5 3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
   dazu: '<rect x="4" y="4" width="16" height="16" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8.2v7.6M8.2 12h7.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -194,6 +192,9 @@ export function bestaetigen(frage, jaText, neinText = 'Abbrechen') {
 const UEBEN = [['garten', '#/weg', 'Garten'], ['themen', '#/themen', 'Themen'], ['scheune', '#/scheune', 'Scheune']];
 export const uebenUmschalter = (aktiv) =>
   h('nav', { class: 'umschalter', 'aria-label': 'Üben' }, ...UEBEN.map(([id, href, text]) => h('a', { href, class: 'umschalter-teil', 'aria-current': aktiv === id ? 'page' : null }, text)));
+
+// Das Zeichen fürs Wiederholen, überall dieselbe gemalte Gießkanne (Daniel, 25.12.2026: Entwurf A), aus dem Lavendelgarten
+export const kanne = (klasse) => h('img', { class: `kanne ${klasse}`, src: new URL('../bilder/kanne.webp', import.meta.url).href, alt: '', width: 280, height: 182, decoding: 'async' });
 
 // Seitenkopf: die dunkle Bühne jeder Seite (Daniel, 25.12.2026, ENTSCHEIDUNGEN.md „Bereich 12“). Am Handy oben, am PC links.
 // Darauf steht, wo man ist und was jetzt dran ist, alles Übrige liegt daneben auf dem hellen Blatt (bogen).

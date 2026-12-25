@@ -79,7 +79,7 @@ Umgesetzt:
 
 - Abzeichen in der Scheune (23.12.2026): je Thema eine Ernte in zwei Stufen, dazu Urkunden, Instrumente, Tiere und Festschmuck, am Ende die Glocke. Die Fundstücke in zwei Regalen vom 07.12.2026 sind abgelöst, ihre Bilder in `garten/fundstuecke/` lädt die App nicht mehr.
 
-- Gezielt üben (07.12.2026, Baustein J, Claudes Wahl in ENTSCHEIDUNGEN.md, „Gezielt üben: Umsetzung“): Unter „Üben“, „Themen“ ist ein Thema frei, sobald es auf dem Weg geschafft ist. Oben „Heute üben“ mit einem Vorschlag der App (`js/gezielt.js`). Runden dort zählen wie auf dem Weg (`#/frei/<station>`, `#/heute/<station>`). Pflege: Was lange nicht geübt wurde oder zuletzt misslang, trägt eine Gießkanne.
+- Gezielt üben (07.12.2026, Baustein J, Claudes Wahl in ENTSCHEIDUNGEN.md, „Gezielt üben: Umsetzung“): Unter „Üben“, „Themen“ ist ein Thema frei, sobald es auf dem Weg geschafft ist. Oben „Heute üben“ mit einem Vorschlag der App (`js/gezielt.js`). Runden dort zählen wie auf dem Weg (`#/frei/<station>`, `#/heute/<station>`). Pflege (neu seit 25.12.2026, `js/auffrischen.js`): Ein geschafftes Thema wird nach 4, 8 und 16 Wochen mit „Alles gemischt“ aufgefrischt, einzelne Übungen nur, wenn sie zuletzt misslangen. Beides trägt die gemalte Gießkanne (`bilder/kanne.webp`).
 
 Abgelöst: der Lernweg mit elf Etappen samt Übungen und Notenzeile, der alte Garten und der Garten aus dem Lageplan in der App (seit 17.12.2026 nicht mehr im Code).
 
@@ -146,6 +146,7 @@ Lieder aus dem Chorliederbuch ohne Handarbeit: Rohfassung mit dem Buchleser im N
 | `js/verlauf.js` | Seitenwechsel und Zurückgeste |
 | `js/lernplan/` | der Lernweg: `plan.js` (Themen und Stationen, wie viele richtig sein müssen), `themen/` (eine Datei je Thema), `zeile.js` (Notenzeile als Daten, daraus Bild und Klang), `bauen.js` (Melodien, Begleitung, eigene Sätze), `repertoire.js` (welche Lieder und Takte aus dem Repertoire, lädt deren Noten), `lieder.js` (allgemein bekannte Lieder, Auswahl und Klang aller Lieder), `spielen.js` (Klang), `arten.js` und `klopfen.js` (Bedienung), `runde.js` (Ablauf, Rückmeldung, Ergebnis), `namen.js` (Notennamen), `tippen.js` (Tippzeiten vergleichen) |
 | `js/gezielt.js` | „Heute üben“ und Pflege |
+| `js/auffrischen.js` | Wann ein geschafftes Thema wieder dran ist |
 | `js/abzeichen.js` | Abzeichen und ihre Bedingungen |
 | `js/speicher.js` | Fortschritt im Browser |
 | `js/klang.js`, `js/noten.js`, `js/musik.js` | Klang, Notenbild, Tonhöhen |
