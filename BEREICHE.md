@@ -6,7 +6,7 @@ Geteilt ist so, dass jeder Bereich für sich bewertet und geändert werden kann.
 
 | Nr. | Bereich | Was dazugehört | Worauf es ankommt | Bewertung |
 | --- | --- | --- | --- | --- |
-| 1 | Start und Konto | Anmelden, Konto anlegen mit Chor-Code, Passwort vergessen, Stimmwahl | Kommt ein Sänger ohne Hilfe hinein? Versteht er, wozu die App da ist? | offen |
+| 1 | Start und Konto | Anmelden, Konto anlegen mit Chor-Code, Passwort vergessen, Stimmwahl | Kommt ein Sänger ohne Hilfe hinein? Versteht er, wozu die App da ist? | bewertet am 25.12.2026, in Arbeit |
 | 2 | Garten | der gemalte Weg, Wachsen, Nebel, Stationen antippen, „Der ganze Weg als Liste“ | Gefällt er? Findet man die nächste Übung? Läuft er auf dem Handy flüssig? | offen |
 | 3 | Ablauf einer Übung | Erklärung, Aufgabe, Antworten, Tippen im Takt, Rückmeldung, Ergebnis, Hilfe nach zwei misslungenen Runden | Länge der Runde, Strenge, Ton der Texte, Genauigkeit beim Tippen | offen |
 | 4 | Übungen, Themen 1 bis 5: Das Notenblatt verstehen | Hoch und tief, Der Schlag, Der Takt, Das Chorblatt, Notennamen (61 Stationen) | Verständlich ohne Notenkenntnis? Musikalisch richtig? Klang, Tempo, Schwierigkeit | offen |
@@ -21,7 +21,7 @@ Geteilt ist so, dass jeder Bereich für sich bewertet und geändert werden kann.
 
 ## Was je Bereich noch aussteht (25.12.2026)
 
-- **1:** Hinweise zum Datenschutz gibt es in der App nicht, obwohl sie E-Mail-Adressen und den Fortschritt speichert. Vor der Einführung zu klären.
+- **1:** Bild des Login-Bildschirms, Passwort ändern und vergessen, Hinweis zum Startbildschirm. Der Datenschutztext ist ein Entwurf und mit der Gemeinde abzustimmen. Das Löschen eines echten Kontos ausprobieren.
 - **2:** Daniels Urteil zu Schildkröte, größeren Hütten und Holzbrücke. Der Garten ist auf keinem echten Handy geprüft.
 - **3:** Tippen im Takt mit Bluetooth-Kopfhörern, die den Ton verspätet ausgeben. „Im Schlag bleiben“ gleicht eine gleichmäßige Verspätung nur bis gut einem Viertel des Schlags aus (beim schnellsten Tempo etwa 0,15 Sekunden).
 - **4 bis 6:** Klang und Tempo hat Daniel erst bei wenigen Übungen beurteilt (italienische Wörter und Tempi von „Im Schlag bleiben“: „passt“). Die Liedbeispiele vom 23.12.2026 hat noch niemand gehört.

@@ -1250,10 +1250,6 @@ body.tastatur :is(.reiter, .weiter-leiste) {
 .start-titel {
   font-size: 2.7rem;
 }
-.start-text {
-  max-width: 32em;
-  font-size: 1.12rem;
-}
 .seite-start h2 {
   margin: 32px 0 0;
   font-size: 1.25rem;
@@ -2589,21 +2585,44 @@ a.themen-eintrag:hover {
   margin: 12px 0 0;
   text-align: center;
 }
-.seite-anmeldung .start-text {
-  margin-bottom: 0;
-}
 @media (max-width: 699px) {
   .seite-anmeldung .start-titel {
     font-size: 2.3rem;
-  }
-  .seite-anmeldung .start-text {
-    font-size: 1.05rem;
   }
   .anmelde-karte {
     margin-left: -6px;
     margin-right: -6px;
     padding: 12px 14px 14px;
   }
+}
+.feld small {
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--tinte-2);
+}
+.eingabe-huelle {
+  position: relative;
+}
+.eingabe-huelle .eingabe {
+  width: 100%;
+  padding-right: 108px;
+}
+.eingabe-knopf {
+  position: absolute;
+  inset: 2px 2px 2px auto;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font: 700 0.95rem/1 var(--schrift);
+  color: var(--moos);
+  cursor: pointer;
+}
+.daten-fuss {
+  margin: 14px 0 0;
+}
+.einstellung-gruppe .knopf + .unterzeile {
+  margin-top: 20px;
 }
 .anmelde-karte .formular-fehler:empty {
   display: none;

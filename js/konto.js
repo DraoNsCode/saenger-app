@@ -12,6 +12,7 @@ export const SAENGER_SCHLUESSEL = 'sb_publishable_10P0x9VvImgLCQgUmhaQAQ_JGJUQcH
 export const LIEDER_URL = 'https://ogajbvuvehudedkdhadx.supabase.co/functions/v1/saenger-lieder';
 
 const SPEICHER = 'choristen-app/konto';
+const BEKANNT = 'choristen-app/konto-bekannt'; // auf diesem Gerät war schon jemand angemeldet
 
 export class KontoFehler extends Error {
   constructor(art, status = 0) {
@@ -24,7 +25,7 @@ export class KontoFehler extends Error {
 export const MELDUNGEN = {
   invalid_credentials: 'E-Mail oder Passwort stimmen nicht.',
   code: 'Der Chor-Code stimmt nicht. Frag die Chorleitung danach.',
-  vorhanden: 'Für diese E-Mail gibt es schon ein Konto. Melde dich damit an.',
+  vorhanden: 'Für diese E-Mail gibt es schon ein Konto. Tippe oben auf „Anmelden“.',
   passwort: 'Das Passwort braucht mindestens 8 Zeichen.',
   email: 'Bitte gib eine gültige E-Mail-Adresse ein.',
   anmelden: 'Bitte melde dich an.',
@@ -50,6 +51,23 @@ function schreibe(s) {
     else localStorage.removeItem(SPEICHER);
   } catch (e) {
     /* Speicher gesperrt */
+  }
+}
+
+function setzeBekannt(an) {
+  try {
+    if (an) localStorage.setItem(BEKANNT, '1');
+    else localStorage.removeItem(BEKANNT);
+  } catch (e) {
+    /* Speicher gesperrt */
+  }
+}
+// War auf diesem Gerät schon jemand angemeldet? Danach richtet sich, womit die Anmeldung beginnt (js/views/anmeldung.js)
+export function kontoBekannt() {
+  try {
+    return localStorage.getItem(BEKANNT) === '1';
+  } catch (e) {
+    return false;
   }
 }
 
@@ -81,6 +99,7 @@ async function auth(pfad, body) {
 function merke(d) {
   const s = { token: d.access_token, erneuern: d.refresh_token, bis: Date.now() + (d.expires_in || 3600) * 1000, email: d.user?.email };
   schreibe(s);
+  setzeBekannt(true);
   return s;
 }
 
@@ -119,8 +138,22 @@ async function erneuere(s) {
   }
 }
 
+// Das eigene Konto samt Fortschritt endgültig löschen (Daniel, 25.12.2026; Quelle: supabase/saenger/konto-loeschen).
+// Danach ist man auf diesem Gerät abgemeldet. Klappt es nicht, bleibt alles, wie es war.
+export async function kontoLoeschen() {
+  const t = await token();
+  const { r, daten } = await anfrage(`${SAENGER_URL}/functions/v1/konto-loeschen`, {
+    method: 'POST',
+    headers: { apikey: SAENGER_SCHLUESSEL, Authorization: `Bearer ${t}` },
+  });
+  if (!r.ok) throw new KontoFehler(daten.fehler || 'fehler', r.status);
+  abmelden();
+  setzeBekannt(false);
+}
+
 export function abmelden() {
   const s = lese();
+  if (s) setzeBekannt(true); // auch für Konten von vor dem 25.12.2026
   schreibe(null);
   liederZwischenspeicher = null;
   klangSpeicher.clear();

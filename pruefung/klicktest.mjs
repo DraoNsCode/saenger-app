@@ -297,9 +297,25 @@ async function pruefeGeraet(browser, basis, geraet) {
 
   await schritt('anmeldung', async () => {
     await seite.goto(basis, { waitUntil: 'networkidle' });
-    await bild('anmeldung');
-    await seite.getByRole('tab', { name: 'Konto anlegen' }).click();
+    const melde = (text) => probleme.push(`${geraet.name}, ${wo}: ${text}`);
+    const gewaehlt = () => seite.locator('.anmelde-karte [role=tab][aria-selected=true]').textContent();
+    // Neues Gerät: zuerst „Konto anlegen“, Eingaben bleiben beim Wechsel, das Passwort lässt sich anzeigen (Daniel, 25.12.2026)
+    if ((await gewaehlt()) !== 'Konto anlegen') melde('Auf einem neuen Gerät beginnt es nicht mit „Konto anlegen“');
     await bild('anmeldung-konto-anlegen');
+    await seite.getByLabel('E-Mail').fill('probe@example.org');
+    const passwort = seite.locator('.eingabe-huelle input');
+    await passwort.fill('probe-wert');
+    await seite.getByRole('button', { name: 'Passwort anzeigen' }).click();
+    if ((await passwort.getAttribute('type')) !== 'text') melde('„Anzeigen“ zeigt das Passwort nicht');
+    await seite.getByRole('tab', { name: 'Anmelden' }).click();
+    if ((await seite.getByLabel('E-Mail').inputValue()) !== 'probe@example.org' || (await passwort.inputValue()) !== 'probe-wert') melde('Beim Wechsel gehen Eingaben verloren');
+    if ((await passwort.getAttribute('type')) !== 'password') melde('Nach dem Wechsel ist das Passwort noch zu sehen');
+    await bild('anmeldung');
+    await seite.getByRole('button', { name: 'Datenschutz' }).click();
+    await seite.waitForSelector('.hilfe-inhalt');
+    await bild('datenschutz', { ganz: false });
+    await seite.keyboard.press('Escape');
+    await seite.waitForTimeout(300);
     // Ein gespieltes Konto, damit der Test hinter die Anmeldung kommt
     await seite.evaluate(() => localStorage.setItem('choristen-app/konto', JSON.stringify({ token: 'probe', erneuern: 'probe', bis: Date.now() + 24 * 3600000, email: 'probe@example.org' })));
   });
@@ -672,6 +688,42 @@ async function pruefeGeraet(browser, basis, geraet) {
       await passtAufDenBildschirm(`nach einer falschen Antwort (${id})`);
       await bild(`deine-wahl-${id}`);
     }
+  });
+  // Konto löschen (Daniel, 25.12.2026): misslingt es, bleibt alles; gelingt es, ist das Gerät leer und beginnt mit „Konto anlegen“
+  await schritt('konto-loeschen', async () => {
+    const melde = (text) => probleme.push(`${geraet.name}, ${wo}: ${text}`);
+    const kopf = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' };
+    let klappt = false;
+    let aufrufe = 0;
+    await seite.route('**/functions/v1/konto-loeschen', (r) => {
+      if (r.request().method() === 'POST') aufrufe++;
+      return klappt || r.request().method() === 'OPTIONS' ? r.fulfill({ contentType: 'application/json', headers: kopf, body: '{"ok":true}' }) : r.abort();
+    });
+    const speicher = () => seite.evaluate(() => ({ konto: localStorage.getItem('choristen-app/konto'), stimme: JSON.parse(localStorage.getItem('choristen-app/v1')).stimme }));
+    const loesche = async (knopf) => {
+      await seite.getByRole('button', { name: 'Konto löschen' }).first().click();
+      await seite.waitForSelector('.blatt .warnung');
+      if (knopf === 'Konto löschen') await bild('konto-loeschen-frage', { ganz: false });
+      await seite.locator('.blatt .knopf', { hasText: knopf }).click();
+      await seite.waitForTimeout(400);
+    };
+    await geheZu('#/einstellungen');
+    await bild('deine-daten');
+    await loesche('Abbrechen');
+    if (aufrufe) melde('„Abbrechen“ löscht trotzdem');
+    // Ohne Netz meldet der Browser die abgebrochene Anfrage in der Konsole, das ist hier gewollt
+    const vorher = probleme.length;
+    await loesche('Konto löschen');
+    probleme.splice(vorher, probleme.length - vorher, ...probleme.slice(vorher).filter((p) => !/ERR_FAILED|Failed to load resource/.test(p)));
+    if (!(await speicher()).konto || !(await seite.locator('.blatt', { hasText: 'nicht gelöscht' }).count())) melde('Misslingt das Löschen, fehlt die Meldung oder das Konto');
+    await seite.keyboard.press('Escape');
+    await seite.waitForTimeout(300);
+    klappt = true;
+    await loesche('Konto löschen');
+    await seite.waitForSelector('.seite-anmeldung', { timeout: 3000 });
+    const danach = await speicher();
+    if (danach.konto || danach.stimme) melde('Nach dem Löschen ist noch etwas auf dem Gerät');
+    if ((await seite.locator('.anmelde-karte [role=tab][aria-selected=true]').textContent()) !== 'Konto anlegen') melde('Nach dem Löschen beginnt es nicht mit „Konto anlegen“');
   });
 
   await kontext.close();

@@ -1,7 +1,7 @@
 // Prüft die Hilfen für „Chorlieder üben“ ohne Netz: Suche in der Liste und Fehlermeldungen.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { filtere, meldung, KontoFehler, MELDUNGEN } from '../js/konto.js';
+import { filtere, meldung, KontoFehler, MELDUNGEN, kontoLoeschen, kontoBekannt, angemeldetAls } from '../js/konto.js';
 
 const LISTE = [
   { id: 1, sprache: 'D', kennung: 'D 47', nummer: 47, titel: 'Der Herr ist mein Hirte' },
@@ -34,4 +34,30 @@ test('Jede Fehlerart hat eine Meldung auf Deutsch', () => {
     assert.equal(meldung(new KontoFehler(art)), MELDUNGEN[art]);
   }
   assert.equal(meldung(new KontoFehler('unbekannt')), MELDUNGEN.fehler);
+});
+
+test('Konto löschen: nur mit Erfolg der Funktion ist das Konto vom Gerät weg', async () => {
+  const daten = new Map();
+  const alt = { fetch: globalThis.fetch, speicher: Object.getOwnPropertyDescriptor(globalThis, 'localStorage') };
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: (k) => daten.get(k) ?? null, setItem: (k, v) => daten.set(k, v), removeItem: (k) => daten.delete(k) } });
+  try {
+    daten.set('choristen-app/konto', JSON.stringify({ token: 't', erneuern: 'e', bis: Date.now() + 3600000, email: 'probe@example.org' }));
+    let status = 500;
+    const anfragen = [];
+    globalThis.fetch = async (url, o) => {
+      anfragen.push([url, o]);
+      return new Response(JSON.stringify(status === 200 ? { ok: true } : { fehler: 'intern' }), { status: url.includes('konto-loeschen') ? status : 200 });
+    };
+    await assert.rejects(kontoLoeschen(), KontoFehler);
+    assert.equal(angemeldetAls(), 'probe@example.org');
+    status = 200;
+    await kontoLoeschen();
+    assert.equal(angemeldetAls(), null);
+    assert.equal(kontoBekannt(), false, 'danach beginnt die Anmeldung mit „Konto anlegen“');
+    assert.equal(anfragen[0][1].headers.Authorization, 'Bearer t');
+  } finally {
+    globalThis.fetch = alt.fetch;
+    if (alt.speicher) Object.defineProperty(globalThis, 'localStorage', alt.speicher);
+    else delete globalThis.localStorage;
+  }
 });

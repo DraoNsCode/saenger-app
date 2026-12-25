@@ -1,10 +1,11 @@
-import { h, bestaetigen, seitenKopf } from '../ui.js';
+import { h, text, blatt, bestaetigen, seitenKopf } from '../ui.js';
 import { geheZu } from '../verlauf.js';
 import { STIMMEN, SCHLUESSEL_NAME } from '../musik.js';
 import { zustand, aendere, zuruecksetzen, leeren } from '../speicher.js';
 import { setzeLautstaerke, spieleFolge, audio } from '../klang.js';
-import { angemeldetAls, abmelden } from '../konto.js';
+import { angemeldetAls, abmelden, kontoLoeschen, meldung } from '../konto.js';
 import { sichern, stoppeAbgleich } from '../abgleich.js';
+import { datenschutzKnopf } from './datenschutz.js';
 
 export function stimmWahl(beiWahl) {
   const aktuell = zustand().stimme;
@@ -35,9 +36,8 @@ export function zeigeStart(wurzel, beiWahl) {
       'section',
       { class: 'seite seite-start' },
       h('h1', { class: 'start-titel' }, 'Sänger-App'),
-      h('p', { class: 'start-text' }, 'Noten lesen, Rhythmus und Gehör üben: ein paar Minuten, wann du willst. Der Garten zeigt dir, was als Nächstes kommt. Dazu findest du alle Chorlieder zum Ansehen und Anhören und Übungen für deine Stimme.'),
       h('h2', {}, 'Welche Stimme singst du?'),
-      h('p', { class: 'unterzeile' }, 'Die Übungen zeigen dir die Noten so, wie sie für deine Stimme geschrieben werden. Bei den Liedern kannst du deine Stimme lauter oder allein hören. Du kannst das später ändern: in der Leiste unter „Ich“.'),
+      h('p', { class: 'unterzeile' }, 'Du kannst das später ändern: in der Leiste unter „Ich“.'),
       stimmWahl((kurz) => {
         aendere((s) => (s.stimme = kurz));
         beiWahl();
@@ -136,16 +136,17 @@ export function zeigeEinstellungen(wurzel) {
         h('label', { class: 'schalter-zeile' }, h('input', { type: 'checkbox', checked: !!z.einstellungen.allesOffen, onchange: (e) => aendere((s) => (s.einstellungen.allesOffen = e.target.checked)) }), h('span', {}, 'Alle Stationen öffnen')),
         h('p', { class: 'unterzeile' }, 'Damit kannst du jede Übung gleich ansehen. Was du schaffst, zählt wie sonst.')
       ),
+      // Zwei Stufen (Daniel, 25.12.2026): nur der Fortschritt, oder das ganze Konto
       gruppe(
-        'Fortschritt',
-        h('p', { class: 'unterzeile' }, 'Dein Fortschritt wird auf diesem Gerät und in deinem Konto gespeichert.'),
+        'Deine Daten',
+        h('p', { class: 'unterzeile' }, text('**Fortschritt zurücksetzen:** Garten und Abzeichen beginnen von vorn. Dein Konto, deine Stimme und „Meine Lieder“ bleiben.')),
         h(
           'button',
           {
             class: 'knopf warnung-text',
             type: 'button',
             onclick: async () => {
-              const ja = await bestaetigen('Fortschritt und Abzeichen löschen, auf diesem Gerät und im Konto? Das lässt sich nicht rückgängig machen.', 'Löschen');
+              const ja = await bestaetigen('Garten und Abzeichen von vorn beginnen, auf allen deinen Geräten? Dein Konto bleibt. Das lässt sich nicht rückgängig machen.', 'Zurücksetzen');
               if (ja) {
                 zuruecksetzen();
                 sichern().catch(() => {});
@@ -154,7 +155,33 @@ export function zeigeEinstellungen(wurzel) {
             },
           },
           'Fortschritt zurücksetzen'
-        )
+        ),
+        h('p', { class: 'unterzeile' }, text('**Konto löschen:** Alles ist weg, auch deine E-Mail-Adresse.')),
+        h(
+          'button',
+          {
+            class: 'knopf warnung-text',
+            type: 'button',
+            onclick: async (ev) => {
+              const knopf = ev.currentTarget;
+              const ja = await bestaetigen(`Das Konto ${angemeldetAls()} endgültig löschen? Dein Fortschritt, deine Abzeichen und „Meine Lieder“ sind dann weg. Das lässt sich nicht rückgängig machen. Für ein neues Konto brauchst du wieder den Chor-Code.`, 'Konto löschen');
+              if (!ja) return;
+              knopf.disabled = true;
+              try {
+                await kontoLoeschen();
+              } catch (e) {
+                knopf.disabled = false;
+                blatt(h('div', { class: 'blatt-inhalt' }, h('p', { class: 'blatt-frage' }, 'Dein Konto wurde nicht gelöscht.'), h('p', {}, e?.art === 'anmelden' ? 'Melde dich ab und neu an, dann versuch es noch einmal.' : meldung(e))));
+                return;
+              }
+              stoppeAbgleich();
+              leeren();
+              geheZu('#/weg');
+            },
+          },
+          'Konto löschen'
+        ),
+        h('p', { class: 'daten-fuss' }, datenschutzKnopf())
       )
     )
   );

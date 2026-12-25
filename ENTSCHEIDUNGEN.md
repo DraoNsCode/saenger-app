@@ -772,3 +772,17 @@ Antwort auf Claudes Vorschlag, die neuen Themen neben dem heutigen Lernweg unter
 - **Claudes Wahl, Bild:** Anmelden, Stimmwahl und die Seitenleiste am PC zeigen die Obstwiese des neuen Gartens in voller Blüte mit dem Tor, zusammengesetzt aus den fertigen Teilen (`garten/bau/eingang.py`).
 - **Claudes Wahl, Anmelden und Stimmwahl:** Am Handy steht das Tor oben. Am PC und quer steht das Bild links über die ganze Höhe, rechts das Formular.
 - **Claudes Wahl, PC (ab 1180 Punkten):** Der Garten ist 580 statt 520 Punkte breit. Daneben steht fest das Thema, bei dem man gerade ist, mit seinen Stationen, darunter „Weiter“ oder „Zu mir“ und der Weg als Liste. „Besser singen“, „Wo hakt es?“ und die Übungen stehen in zwei Spalten. Noten und „Start“ bleiben beim Rollen stehen.
+
+## Bereich 1: Start und Konto (25.12.2026)
+
+Daniels Bewertung zu sechs Punkten von Claude (Bereiche: BEREICHE.md).
+
+- **Passwort anzeigen (Daniel):** „setze das um“. Im Passwortfeld steht „Anzeigen“, auch beim Anmelden.
+- **Registrierung und Anmeldung (Daniel):** „Den ganzen Prozess von Registrierung und Anmeldung musst du mir noch erklären und evtl. überarbeiten.“ Offen, damit auch „Passwort ändern“.
+- **Zuerst „Konto anlegen“ (Daniel):** „setze das um“. Auf einem Gerät, auf dem noch niemand angemeldet war, beginnt es mit „Konto anlegen“, sonst mit „Anmelden“. Was eingetippt ist, bleibt beim Wechsel stehen.
+- **Hinweis zum Startbildschirm auf dem iPhone (Daniel):** „Wie würdest du das umsetzen?“ Offen.
+- **Einleitungstext (Daniel):** „Ich denke, dass man den Text ganz weglassen kann“. Weg auf Anmeldung und Stimmwahl. Claudes Wahl: Was man zum Ausfüllen wissen muss, steht als kurze Zeile am Feld.
+- **Datenschutz und Konto löschen (Daniel):** „Setze das so um. Was würde bei Konto löschen passieren? Evtl. auch Konto zurücksetzen?“
+  - Claudes Wahl: Der Datenschutztext öffnet sich als Blatt von der Anmeldung und unter „Ich“. Er ist ein Entwurf und mit der Gemeinde nicht abgestimmt.
+  - Claudes Wahl: „Konto löschen“ entfernt E-Mail, Passwort, Fortschritt, Abzeichen und „Meine Lieder“ endgültig, danach beginnt die App wie auf einem neuen Gerät. Das Zurücksetzen gab es schon als „Fortschritt zurücksetzen“; beides steht jetzt unter „Deine Daten“ nebeneinander.
+- **Login-Bildschirm (Daniel):** „Ich würde an der optischen Umsetzung des Login-Bildschirms arbeiten. Ich finde das Gartenbild nicht gut, vor allem den kleinen Ausschnitt auf dem Handy.“ Claude hat vier Entwürfe gezeigt (`geruest/login/`): Rotkehlchen, Kirchenfenster, Kirchenraum, ohne Bild. Daniels Wahl steht aus.
