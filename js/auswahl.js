@@ -39,14 +39,16 @@ const kennung = (a) => a.kennung ?? [a.frage, a.hinweis, a.loesung, a.warum, a.z
 const antwort = (a, feste) => String(a.antwort ?? a.ziel ?? (feste ? a.frage : a.loesung) ?? '');
 
 // Liefert für jede Aufgabe der Runde einen Vorschlag, der zu den bisherigen passt.
+// vorab(i) würfelt zum Ansehen eine Aufgabe von irgendeinem Platz der Runde. Nur der erste Platz täuscht: Liegt dort
+// zu jeder Taktart ein Lied fest, sah „Der Auftakt“ aus wie zwei feste Aufgaben, und nichts wurde mehr ausgeglichen (26.12.2026)
 export function waehler(anzahlJeArt) {
   const arten = new Map();
-  return function naechste(art, erzeuge) {
+  return function naechste(art, erzeuge, vorab = erzeuge) {
     let m = arten.get(art);
     if (!m) {
       // Einmal vorab ansehen, welche Antworten es überhaupt gibt
       // 150 Vorschläge: Bei 7 gleich häufigen Antworten fehlt eine mit 60 etwa in jeder 1500. Runde (zufällig roter Test)
-      const probe = Array.from({ length: 150 }, erzeuge);
+      const probe = Array.from({ length: 150 }, (_, i) => vorab(i));
       const feste = new Set(probe.map((a) => a.loesung)).size === 1;
       const antworten = new Set(probe.map((a) => antwort(a, feste)));
       const verschiedene = new Set(probe.map(kennung));

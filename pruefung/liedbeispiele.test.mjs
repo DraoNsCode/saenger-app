@@ -117,19 +117,26 @@ test('„Dreier oder Vierer?“: sechs von acht sind Lieder, die meisten aus dem
   });
 });
 
-test('„Der Auftakt“: In jeder Runde kommen Lieder vor, keines zweimal', () => {
+// Wie viele Lieder in einer Runde vorkommen, ist gewürfelt: mit Repertoire meist fünf bis acht, ohne im Schnitt drei, selten keines.
+// Erst über 40 Runden ist die Summe verlässlich. Bei zehn war der Test ohne Fehler etwa in jedem 125. Lauf rot (26.12.2026)
+test('„Der Auftakt“: Mit Repertoire kommen in jeder Runde Lieder vor, keines zweimal, nichts zweimal hintereinander', () => {
+  const RUNDEN = 40;
   beides((mit) => {
     for (const stimme of ROLLEN) {
       let zahl = 0;
       let eigene = 0;
-      for (let r = 0; r < 10; r++) {
-        const alle = runde('auftakt', stimme).map((a) => a.hinweis || a.bild.zeile.takte.flat().map((n) => n.silbe).filter(Boolean).join(' ')).filter(Boolean);
+      for (let r = 0; r < RUNDEN; r++) {
+        const aufgaben = runde('auftakt', stimme);
+        // Die erfundenen Lieder haben oft dieselben Noten, auch die dürfen nicht nebeneinander stehen
+        aufgaben.forEach((a, i) => i && assert.notEqual(a.kennung, aufgaben[i - 1].kennung, `${stimme}: ${a.hinweis}`));
+        const alle = aufgaben.map((a) => a.hinweis || a.bild.zeile.takte.flat().map((n) => n.silbe).filter(Boolean).join(' ')).filter(Boolean);
         assert.equal(new Set(alle).size, alle.length, alle.join(' / '));
+        if (mit) assert.ok(alle.length >= 1, `${stimme}: Runde ohne Lied`);
         zahl += alle.length;
         eigene += alle.filter((x) => x.startsWith('Die Noten zeigen')).length;
       }
-      assert.ok(zahl >= 20, `${stimme}: nur ${zahl} Lieder in 10 Runden`);
-      assert.ok(mit ? eigene >= 10 : eigene === 0, `${stimme}: ${eigene} aus dem Repertoire`);
+      assert.ok(zahl >= 1.5 * RUNDEN, `${stimme}: nur ${zahl} Lieder in ${RUNDEN} Runden`);
+      assert.ok(mit ? eigene >= 4 * RUNDEN : eigene === 0, `${stimme}: ${eigene} aus dem Repertoire`);
     }
   });
 });

@@ -153,7 +153,8 @@ export function aufgabenGeber(plan, k, hilfe) {
     if (!speicher.has(station.id)) speicher.set(station.id, {});
     const um = { hilfe, nr: n, anzahl: zahl.get(station.id), runde: speicher.get(station.id) };
     const erzeuge = () => station.neu(k, um);
-    const a = station.tippen || station.reihe ? erzeuge() : waehle(station.id, erzeuge);
+    const vorab = (i) => station.neu(k, { ...um, nr: i % um.anzahl });
+    const a = station.tippen || station.reihe ? erzeuge() : waehle(station.id, erzeuge, vorab);
     if (!hilfe) return { ...a, tipp: null };
     return mitHilfe(a);
   };

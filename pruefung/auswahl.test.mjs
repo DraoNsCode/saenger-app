@@ -34,6 +34,20 @@ test('keine Antwort deutlich öfter, jede kommt vor, keine Aufgabe zweimal hinte
   }
 });
 
+// So war es beim „Auftakt“: Am ersten Platz der Runde gab es nur zwei Aufgaben, danach alle vier Antworten (26.12.2026)
+test('auch wenn der erste Platz der Runde kaum Auswahl hat, bleibt es ausgewogen', () => {
+  for (let lauf = 0; lauf < 200; lauf++) {
+    const naechste = waehler(new Map([['x', 8]]));
+    const platz = (nr) => () => {
+      const loesung = zufall(nr ? ['a', 'b', 'c', 'd'] : ['a', 'b']);
+      return { loesung, kennung: loesung + (nr ? zufall([1, 2]) : 1) };
+    };
+    const runde = Array.from({ length: 8 }, (_, nr) => naechste('x', platz(nr), (i) => platz(i % 8)()));
+    for (const x of 'abcd') assert.equal(runde.filter((a) => a.loesung === x).length, 2, runde.map((a) => a.loesung).join());
+    runde.forEach((a, i) => i && assert.notEqual(a.kennung, runde[i - 1].kennung));
+  }
+});
+
 test('Tenor im engen Tonraum ohne zweite Hilfslinie, sonst bleibt der Tonraum', () => {
   assert.equal(bereichPos('T', true)[1], 11);
   assert.equal(bereichPos('T')[1], 13);
