@@ -3700,45 +3700,34 @@ body.in-runde {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-/* Halb durchsichtige Kreise in einem Hauch der Bereichsfarbe, nur die aktuelle Übung hat einen Rahmen (Daniel, 23.12.2026).
-   Die Farben setzt js/views/garten.js je Bereich: --rahmen und --hauch */
+/* Scheiben in den Hauptfarben der App (Daniel, 25.12.2026: „Nutze zum Beispiel die jetzt neuen Hauptfarben grün und
+   orange“): grün = geschafft, orange mit durchsichtigem Hof = hier geht es weiter, klein und hell = später. Sie liegen flach
+   auf dem Weg, in derselben Schräge wie Beete und Brunnen (Daniel, 25.12.2026): rund gezeichnet, dann samt Rand und Hof
+   gestaucht. Der feine helle Rand hält sie auf Sand, Stein und am Abend sichtbar. */
 .garten-zeichen {
   flex: none;
-  box-sizing: border-box;
-  width: 9px;
-  height: 9px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  background: var(--hauch);
-  opacity: 0.3;
+  background: rgba(251, 244, 223, 0.65);
+  transform: scaleY(0.6);
 }
-.garten-station.offen .garten-zeichen { opacity: 0.5; }
+.garten-station.offen .garten-zeichen {
+  width: 15px;
+  height: 15px;
+  background: rgba(251, 244, 223, 0.8);
+}
 .garten-station.geschafft .garten-zeichen {
-  width: 14px;
-  height: 14px;
-  opacity: 0.38;
+  width: 18px;
+  height: 18px;
+  background: var(--moos);
+  box-shadow: 0 0 0 1.8px rgba(251, 244, 223, 0.65);
 }
-/* die aktuelle: Rahmen deckend, Füllung durchsichtig */
 .garten-station.jetzt .garten-zeichen {
-  position: relative;
-  width: 24px;
-  height: 24px;
-  background: none;
-  opacity: 1;
-}
-.garten-station.jetzt .garten-zeichen::before,
-.garten-station.jetzt .garten-zeichen::after {
-  content: '';
-  position: absolute;
-  border-radius: 50%;
-}
-.garten-station.jetzt .garten-zeichen::before {
-  inset: 1px; /* reicht etwas unter den Rahmen, sonst blitzt dazwischen der Weg durch */
-  background: var(--hauch);
-  opacity: 0.62;
-}
-.garten-station.jetzt .garten-zeichen::after {
-  inset: 0;
-  box-shadow: inset 0 0 0 1.5px var(--rahmen); /* kein border: Der Browser rundet 1.5px auf 1px ab */
+  width: 26px;
+  height: 26px;
+  background: var(--klang, #c4500f);
+  box-shadow: 0 0 0 2px #fbf4df, 0 0 0 10px rgba(251, 244, 223, 0.38);
 }
 .garten-schloss {
   color: #262b30;

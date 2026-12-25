@@ -28,10 +28,10 @@ const HILFE = {
   titel: 'Dein Garten',
   absaetze: [
     'Der Weg führt dich durch 14 Themen bis zur Kapelle. Die Kreise auf dem Weg sind die Stationen. An jeder Station übst du etwas.',
-    '**Großer Kreis mit farbigem Rand:** Hier geht es weiter. Tippe darauf.',
-    '**Mittlerer Kreis:** Geschafft. Dafür wächst in deinem Garten etwas Neues.',
-    '**Kleiner Kreis:** Kommt später dran.',
-    'Hast du eine Station geschafft, findest du dort oft noch freiwillige Übungen. Tippe dafür auf den Kreis. Auch für sie kommt jedes Mal etwas Kleines dazu.',
+    '**Orangefarbener Kreis:** Hier geht es weiter. Tippe darauf.',
+    '**Grüner Kreis:** Geschafft. Dafür wächst in deinem Garten etwas Neues.',
+    '**Kleiner heller Kreis:** Kommt später dran.',
+    'Hast du eine Station geschafft, findest du dort oft noch freiwillige Übungen. Tippe dafür auf den grünen Kreis. Auch für sie kommt jedes Mal etwas Kleines dazu.',
     'Im Nebel liegen die Themen, die noch kommen. Er zieht ab, wenn du die Themen davor geschafft hast.',
     'Steht eine Gießkanne auf dem Weg, kannst du dort etwas wiederholen, wenn du magst. Tippe darauf.',
   ],
@@ -148,7 +148,7 @@ export function zeigeGarten(wurzel) {
       liste.append(
         h(
           'li',
-          { style: `left:${prozent(st.x, BREITE)};top:${prozent(b.y + st.y, HOEHE)};--rahmen:${b.ton[0]};--hauch:${b.ton[1]}` },
+          { style: `left:${prozent(st.x, BREITE)};top:${prozent(b.y + st.y, HOEHE)}` },
           h(
             'button',
             { class: `garten-station ${art}`, type: 'button', 'aria-label': `${s.titel}, ${sagt}${giessen ? ', zum Wiederholen' : ''}`, onclick: () => stationBlatt(s) },

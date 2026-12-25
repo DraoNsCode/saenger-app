@@ -10,7 +10,8 @@ import sys
 import cv2
 import numpy as np
 from gesamt import ORDNER
-# TON: Farbe der Zeichen je Bereich, aus seinen Blüten, Früchten oder seinem Licht: Rahmen der aktuellen Übung, Füllung aller Kreise (fast weiß, 23.12.2026)
+# TON: Farbe der Zeichen je Bereich, aus seinen Blüten, Früchten oder seinem Licht: Rahmen der aktuellen Übung, Füllung aller Kreise (fast weiß, 23.12.2026).
+# Seit 25.12.2026 nur noch für das Kontrollbild hier: In der App sind alle Zeichen grün, orange und hell (css/app.css, .garten-zeichen)
 TON = {
  "obst": ("#d9638c", "#fce7e8"),  # Blütenrosa
  "hof": ("#c9482f", "#fce3d8"),  # Ziegelrot
@@ -39,7 +40,7 @@ PLATZ = {
  "hecken": [(403, 1586), (562, 1170), (454, 755), (531, 320)],
  "teich": [(318, 1530), (475, 1112), (668, 728), (518, 225)],
  "stein": [(411, 1607), (568, 1288), (454, 960), (594, 632), (559, 290)],
- "kreuzgang": [(440, 1535), (730, 1060), (540, 665), (520, 290)],
+ "kreuzgang": [(440, 1535), (752, 1060), (540, 665), (520, 290)],
  "wein": [(448, 1626), (568, 1260), (436, 896), (561, 549), (522, 335)],
  "abend": [(454, 1574), (526, 1150), (473, 738), (518, 300)]}
 

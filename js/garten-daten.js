@@ -9,7 +9,7 @@ export const OBEN_HOCH = 200; // Höhe des Streifens an der Oberkante (oben)
 export const OBEN_DECKT = 196; // darüber zeigt er die Grenze, darunter der Grund
 export const NEBEL = { decke: 'nebel/decke.webp?v=c87dabc6', rand: 'nebel/rand.webp?v=aa5c64d9', schwaden: 'nebel/schwaden.webp?v=bf7829ba' };
 export const BEREICHE = [
-  { thema: "hoch-tief", name: "Obstwiese im Frühling", farbe: '#b5cc74', ton: ['#d9638c', '#fce7e8'], y: 24048,
+  { thema: "hoch-tief", name: "Obstwiese im Frühling", farbe: '#b5cc74', y: 24048,
     grund: 'obst/grund.webp?v=94d48679', oben: 'obst/oben.webp?v=76ee2233',
     ebenen: [
       { wann: 'notenbild', bild: 'obst/drei.webp?v=92829076', lage: [559, 553, 465, 491], ding: [626, 621, 357, 406, 0, 660] },
@@ -28,7 +28,7 @@ export const BEREICHE = [
       { wann: 'gleiche-toene', bild: 'obst/klein8.webp?v=91fd0609', lage: [57, 1410, 124, 122], ding: [64, 1419, 94, 102] },
     ],
     stationen: [{ id: 'hoeher-tiefer', x: 437, y: 1650 }, { id: 'schritt-sprung', x: 493, y: 1318 }, { id: 'notenbild', x: 450, y: 986 }, { id: 'wo-sind-wir', x: 586, y: 670 }, { id: 'hoch-tief-gemischt', x: 533, y: 339 }] },
-  { thema: "schlag", name: "Klosterhof", farbe: '#cd7f62', ton: ['#c9482f', '#fce3d8'], y: 22325,
+  { thema: "schlag", name: "Klosterhof", farbe: '#cd7f62', y: 22325,
     grund: 'hof/grund.webp?v=dcd888a9', oben: 'hof/oben.webp?v=dee50859',
     ebenen: [
       { wann: 'rhythmus-hoeren', bild: 'hof/drei.webp?v=607a6307', lage: [582, 594, 442, 466], ding: [638, 664, 343, 326] },
@@ -47,7 +47,7 @@ export const BEREICHE = [
       { wann: 'rhythmus-lang', bild: 'hof/klein6.webp?v=827a870e', lage: [608, 1149, 118, 96], ding: [616, 1156, 88, 75] },
     ],
     stationen: [{ id: 'im-schlag', x: 474, y: 1735 }, { id: 'wie-lang', x: 538, y: 1376 }, { id: 'rhythmus-hoeren', x: 462, y: 1017 }, { id: 'rhythmus-klopfen', x: 570, y: 659 }, { id: 'schlag-gemischt', x: 513, y: 300 }] },
-  { thema: "takt", name: "Gemüsegarten", farbe: '#b88a56', ton: ['#d8412f', '#fcded5'], y: 20600,
+  { thema: "takt", name: "Gemüsegarten", farbe: '#b88a56', y: 20600,
     grund: 'gemuese/grund.webp?v=f5d56284', oben: 'gemuese/oben.webp?v=1a248883',
     ebenen: [
       { wann: 'auftakt', bild: 'gemuese/drei.webp?v=3d041392', lage: [519, 869, 505, 415], ding: [594, 916, 412, 301] },
@@ -65,7 +65,7 @@ export const BEREICHE = [
       { wann: 'einsatz-vier', bild: 'gemuese/klein7.webp?v=259ebb0f', lage: [82, 1731, 121, 87], ding: [93, 1744, 71, 60] },
     ],
     stationen: [{ id: 'dreier-vierer', x: 499, y: 1640 }, { id: 'welcher-schlag', x: 525, y: 1304 }, { id: 'auftakt', x: 522, y: 968 }, { id: 'einsatz', x: 506, y: 632 }, { id: 'takt-gemischt', x: 517, y: 295 }] },
-  { thema: "chorblatt", name: "Kräutergarten", farbe: '#bccabd', ton: ['#7d5cc4', '#eee6f2'], y: 18879,
+  { thema: "chorblatt", name: "Kräutergarten", farbe: '#bccabd', y: 18879,
     grund: 'kraeuter/grund.webp?v=85b11639', oben: 'kraeuter/oben.webp?v=2b6331c4',
     ebenen: [
       { wann: 'zeichen', bild: 'kraeuter/drei.webp?v=1e132090', lage: [57, 509, 365, 399], ding: [100, 566, 284, 296] },
@@ -83,7 +83,7 @@ export const BEREICHE = [
       { wann: 'charakter-woerter', bild: 'kraeuter/klein7.webp?v=9171e28f', lage: [112, 1716, 110, 97], ding: [118, 1728, 87, 71] },
     ],
     stationen: [{ id: 'chor-mitlesen', x: 525, y: 1610 }, { id: 'weg-durchs-lied', x: 530, y: 1230 }, { id: 'zeichen', x: 357, y: 875 }, { id: 'tempo-woerter', x: 470, y: 500 }, { id: 'chorblatt-gemischt', x: 518, y: 240 }] },
-  { thema: "notennamen", name: "Kornfeld", farbe: '#e9cf72', ton: ['#3f68c2', '#e2e8f1'], y: 17160,
+  { thema: "notennamen", name: "Kornfeld", farbe: '#e9cf72', y: 17160,
     grund: 'korn/grund.webp?v=4c76f7f2', oben: 'korn/oben.webp?v=acb998d6',
     ebenen: [
       { wann: 'notennamen-gemischt', bild: 'korn/tor.webp?v=8ddc9e07', lage: [235, 58, 659, 332], ding: [679, 214, 178, 130] },
@@ -100,7 +100,7 @@ export const BEREICHE = [
       { wann: 'anderer-schluessel', bild: 'korn/klein7.webp?v=a84663e6', lage: [661, 1731, 111, 115], ding: [669, 1773, 78, 64] },
     ],
     stationen: [{ id: 'naechster-name', x: 627, y: 1500 }, { id: 'notenname', x: 345, y: 1075 }, { id: 'ab-dem', x: 625, y: 655 }, { id: 'notennamen-gemischt', x: 519, y: 300 }] },
-  { thema: "achtel", name: "Lavendelgarten", farbe: '#c3b3d9', ton: ['#7c5fbb', '#ede6f0'], y: 15437,
+  { thema: "achtel", name: "Lavendelgarten", farbe: '#c3b3d9', y: 15437,
     grund: 'lavendel/grund.webp?v=473786d6', oben: 'lavendel/oben.webp?v=1538f11f',
     ebenen: [
       { wann: 'eins-und', bild: 'lavendel/eins.webp?v=746bda7e', lage: [0, 1095, 618, 511], ding: [45, 1201, 490, 364] },
@@ -116,7 +116,7 @@ export const BEREICHE = [
       { wann: 'bereich', bild: 'lavendel/bank.webp?v=8bdbfcee', lage: [28, 903, 296, 224], ding: [45, 918, 215, 159] },
     ],
     stationen: [{ id: 'eins-und', x: 562, y: 1574 }, { id: 'rhythmus-achtel', x: 486, y: 1162 }, { id: 'achtel-klopfen', x: 567, y: 754 }, { id: 'achtel-gemischt', x: 530, y: 290 }] },
-  { thema: "ziffern", name: "Sonnenblumen-Terrassen", farbe: '#a8552e', ton: ['#b5303a', '#fdf1d1'], y: 13724,
+  { thema: "ziffern", name: "Sonnenblumen-Terrassen", farbe: '#a8552e', y: 13724,
     grund: 'terrassen/grund.webp?v=293f36ce', oben: 'terrassen/oben.webp?v=0cafcd88',
     ebenen: [
       { wann: 'welche-ziffer', bild: 'terrassen/eins.webp?v=fd45cec3', lage: [0, 1277, 574, 503], ding: [15, 1325, 503, 368] },
@@ -132,7 +132,7 @@ export const BEREICHE = [
       { wann: 'bereich', bild: 'terrassen/vogelscheuche.webp?v=b067a6a6', lage: [703, 181, 321, 378], ding: [742, 205, 227, 257] },
     ],
     stationen: [{ id: 'welche-ziffer', x: 618, y: 1682 }, { id: 'ziffern-hoeren', x: 376, y: 1256 }, { id: 'stimmt-melodie', x: 358, y: 786 }, { id: 'ziffern-gemischt', x: 532, y: 300 }] },
-  { thema: "punkt-bogen", name: "Rosengarten", farbe: '#dfaa9c', ton: ['#d2546a', '#fbe6e3'], y: 12001,
+  { thema: "punkt-bogen", name: "Rosengarten", farbe: '#dfaa9c', y: 12001,
     grund: 'rosen/grund.webp?v=823b49c3', oben: 'rosen/oben.webp?v=15031c9a',
     ebenen: [
       { wann: 'gerade-punktiert', bild: 'rosen/eins.webp?v=9bbc84f2', lage: [511, 1236, 513, 574], ding: [645, 1299, 368, 389] },
@@ -145,7 +145,7 @@ export const BEREICHE = [
       { wann: 'bereich', bild: 'rosen/bogen.webp?v=1eea013e', lage: [300, 47, 382, 406], ding: [345, 64, 280, 300] },
     ],
     stationen: [{ id: 'gerade-punktiert', x: 356, y: 1560 }, { id: 'punktiert-klopfen', x: 530, y: 1130 }, { id: 'halten-binden', x: 427, y: 720 }, { id: 'punkt-bogen-gemischt', x: 486, y: 310 }] },
-  { thema: "kreuz-be", name: "Heckengarten", farbe: '#86ab5c', ton: ['#c55f86', '#fbeae9'], y: 10278,
+  { thema: "kreuz-be", name: "Heckengarten", farbe: '#86ab5c', y: 10278,
     grund: 'hecken/grund.webp?v=c30f9e40', oben: 'hecken/oben.webp?v=41dc1e19',
     ebenen: [
       { wann: 'ganzton-halbton', bild: 'hecken/kugel.webp?v=ec3a7420', lage: [569, 1294, 455, 466], ding: [634, 1357, 332, 299] },
@@ -161,7 +161,7 @@ export const BEREICHE = [
       { wann: 'bereich', bild: 'hecken/pavillon.webp?v=bc41a6a3', lage: [0, 134, 336, 638], ding: [-188, 165, 480, 500, 52] },
     ],
     stationen: [{ id: 'ganzton-halbton', x: 403, y: 1586 }, { id: 'note-jetzt', x: 562, y: 1170 }, { id: 'welche-noten', x: 454, y: 755 }, { id: 'kreuz-be-gemischt', x: 531, y: 320 }] },
-  { thema: "spruenge", name: "Seerosenteich", farbe: '#5fa8c0', ton: ['#2f8fb3', '#e5f2f1'], y: 8585,
+  { thema: "spruenge", name: "Seerosenteich", farbe: '#5fa8c0', y: 8585,
     grund: 'teich/grund.webp?v=3e3afc11', oben: 'teich/oben.webp?v=af6ec13b',
     ebenen: [
       { wann: 'wie-gross', bild: 'teich/eins.webp?v=53ce50e7', lage: [549, 1028, 475, 646], ding: [636, 1109, 394, 492] },
@@ -178,7 +178,7 @@ export const BEREICHE = [
       { wann: 'bereich', bild: 'teich/boot.webp?v=264eb8bc', lage: [18, 450, 369, 321], ding: [79, 511, 250, 189] },
     ],
     stationen: [{ id: 'wie-gross', x: 318, y: 1530 }, { id: 'ziffer-zu-ziffer', x: 475, y: 1112 }, { id: 'sprung-hoeren', x: 668, y: 728 }, { id: 'spruenge-gemischt', x: 518, y: 225 }] },
-  { thema: "schnell", name: "Steingarten am Bach", farbe: '#b7bcbb', ton: ['#2f78c8', '#e9f1f3'], y: 6862,
+  { thema: "schnell", name: "Steingarten am Bach", farbe: '#b7bcbb', y: 6862,
     grund: 'stein/grund.webp?v=7bc5bf6c', oben: 'stein/oben.webp?v=71e2ff57',
     ebenen: [
       { wann: 'zwei-schlaege', bild: 'stein/vier.webp?v=c218569c', lage: [0, 531, 420, 372], ding: [21, 564, 367, 272] },
@@ -195,7 +195,7 @@ export const BEREICHE = [
       { wann: 'bereich', bild: 'stein/bruecke.webp?v=bdfb56eb', lage: [693, 393, 331, 263], ding: [723, 410, 298, 220] },
     ],
     stationen: [{ id: 'zwei-drei-vier', x: 411, y: 1607 }, { id: 'lang-kurz', x: 568, y: 1288 }, { id: 'schlag-sechsachtel', x: 454, y: 960 }, { id: 'zwei-schlaege', x: 594, y: 632 }, { id: 'schnell-gemischt', x: 559, y: 290 }] },
-  { thema: "dreiklang", name: "Kreuzgang", farbe: '#8b8aa8', ton: ['#7f62bd', '#f0e9f2'], y: 5169,
+  { thema: "dreiklang", name: "Kreuzgang", farbe: '#8b8aa8', y: 5169,
     grund: 'kreuzgang/grund.webp?v=8dbf5316', oben: 'kreuzgang/oben.webp?v=251b7a72',
     ebenen: [
       { wann: 'dur-moll', bild: 'kreuzgang/eins.webp?v=194903a3', lage: [0, 823, 396, 621], ding: [-6, 898, 288, 506] },
@@ -211,8 +211,8 @@ export const BEREICHE = [
       { wann: 'einsatzton-summen', bild: 'kreuzgang/klein7.webp?v=97157d52', lage: [774, 211, 116, 104], ding: [780, 220, 61, 77] },
       { wann: 'bereich', bild: 'kreuzgang/glocke.webp?v=05efb826', lage: [660, 1423, 275, 355], ding: [695, 1431, 220, 306] },
     ],
-    stationen: [{ id: 'dur-moll', x: 440, y: 1535 }, { id: 'ziffern-moll', x: 730, y: 1060 }, { id: 'einsatzton', x: 540, y: 665 }, { id: 'dreiklang-gemischt', x: 520, y: 290 }] },
-  { thema: "stimme-chor", name: "Weinberg im Herbst", farbe: '#a9573a', ton: ['#8a3f9c', '#eedfea'], y: 3436,
+    stationen: [{ id: 'dur-moll', x: 440, y: 1535 }, { id: 'ziffern-moll', x: 752, y: 1060 }, { id: 'einsatzton', x: 540, y: 665 }, { id: 'dreiklang-gemischt', x: 520, y: 290 }] },
+  { thema: "stimme-chor", name: "Weinberg im Herbst", farbe: '#a9573a', y: 3436,
     grund: 'wein/grund.webp?v=ca0f61e7', oben: 'wein/oben.webp?v=5d08eaad',
     ebenen: [
       { wann: 'spannung', bild: 'wein/vier.webp?v=ef846be1', lage: [0, 377, 608, 361], ding: [2, 387, 483, 292] },
@@ -232,7 +232,7 @@ export const BEREICHE = [
       { wann: 'bereich', bild: 'wein/wagen.webp?v=ac965395', lage: [688, 450, 336, 288], ding: [779, 459, 196, 181] },
     ],
     stationen: [{ id: 'ton-behalten', x: 448, y: 1626 }, { id: 'woher-ton', x: 568, y: 1260 }, { id: 'stimme-hoeren', x: 436, y: 896 }, { id: 'spannung', x: 561, y: 549 }, { id: 'stimme-chor-gemischt', x: 522, y: 335 }] },
-  { thema: "neues-lied", name: "Abendgarten", farbe: '#4f6089', ton: ['#ffc95c', '#fff3d7'], y: 1723,
+  { thema: "neues-lied", name: "Abendgarten", farbe: '#4f6089', y: 1723,
     grund: 'abend/grund.webp?v=d2d926a2', oben: 'abend/oben.webp?v=201f8386',
     ebenen: [
       { wann: 'erst-schauen', bild: 'abend/eins.webp?v=77d76a96', lage: [599, 1191, 425, 519], ding: [668, 1264, 354, 340] },
@@ -248,7 +248,7 @@ export const BEREICHE = [
       { wann: 'letzten-ton-summen', bild: 'abend/klein6.webp?v=9adf5524', lage: [467, 481, 243, 172], ding: [535, 539, 106, 73] },
     ],
     stationen: [{ id: 'erst-schauen', x: 454, y: 1574 }, { id: 'erst-rhythmus', x: 526, y: 1150 }, { id: 'still-lesen', x: 473, y: 738 }, { id: 'neues-lied-gemischt', x: 518, y: 300 }] },
-  { thema: null, name: "Kapelle", farbe: '#f0b36a', ton: null, y: 0,
+  { thema: null, name: "Kapelle", farbe: '#f0b36a', y: 0,
     grund: 'kapelle/grund.webp?v=d0a18954', oben: null,
     ebenen: [
       { wann: 'weg', bild: 'kapelle/licht.webp?v=df292060', lage: [99, 367, 542, 774], ding: [80, 500, 560, 440] },

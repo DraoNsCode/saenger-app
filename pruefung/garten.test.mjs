@@ -18,7 +18,6 @@ const zuSehen = () => BEREICHE.flatMap((b) => b.ebenen.filter((e) => waechst(e.w
 test('ein Bereich je Thema in der Reihenfolge des Weges, am Ende die Kapelle', () => {
   assert.deepEqual(BEREICHE.map((b) => b.thema), [...THEMEN.map((t) => t.id), null]);
   for (const b of BEREICHE.slice(0, -1)) assert.deepEqual(b.stationen.map((s) => s.id), wegStationen(THEMEN.find((t) => t.id === b.thema)).map((s) => s.id), b.name);
-  for (const b of BEREICHE.slice(0, -1)) assert.match(b.ton.join(' '), /^#\w{6} #\w{6}$/, `${b.name}: Farbe der Zeichen fehlt`);
 });
 
 test('jede Station lässt genau ein Bild wachsen, jeder Bereich hat ein großes Stück', () => {
