@@ -206,7 +206,7 @@ export function kanal(wert = 1) {
 // - Obertöne nehmen gleichmäßig ab und enden weich. Viele fast gleich starke Obertöne klingen bei tiefen Tönen wie ein Schnarren.
 // - Die Teiltöne sind gegeneinander verschoben, damit sie sich nicht zu einer hohen Spitze addieren.
 // - Jede Tonhöhe ist für das Ohr ungefähr gleich laut.
-// Drei Klangfarben zum Vergleichen (geruest/klang.html), in der App gilt FARBE. neigung: wie schnell die Obertöne abnehmen.
+// In der App gilt FARBE. Daniel sucht statt dieser berechneten Töne einen ganz anderen Klang (geruest/klaenge.html). neigung: wie schnell die Obertöne abnehmen.
 // hoch: ab hier (Hz) enden sie. bleibt/fall: worauf und wie schnell (s) der Anschlag der eigenen Stimme zurückgeht.
 export const KLANGFARBEN = {
   weich: { pegel: 1, neigung: 1.25, hoch: 1300, an: 0.025, aus: 0.03, bleibt: 0.72, fall: 0.25 },
@@ -328,6 +328,25 @@ export function ton(m, start, dauer, { art = 'klavier', staerke = 0.55, ziel = n
 // Mehrere Töne zugleich
 export function akkord(liste, start, dauer, optionen) {
   liste.forEach((m) => ton(m, start, dauer, { staerke: 0.4, ...optionen }));
+}
+
+// Kirchenglocke für die Kapelle (js/views/kapelle.js): berechnet, keine Aufnahme. Teiltöne [Vielfaches, laut, Sekunden]:
+// Unterton, Prime, Mollterz, Quinte, Oktave und drei hohe, die nur beim Anschlag klingen.
+const GLOCKE = [[0.5, 0.5, 5], [1, 0.8, 3.6], [1.19, 0.55, 2.6], [1.5, 0.25, 1.8], [2, 0.7, 2], [2.52, 0.2, 1.1], [3.01, 0.22, 0.9], [4.1, 0.12, 0.5]];
+export function glocke(start, schlagton, staerke = 1) {
+  const c = audio();
+  for (const [mal, laut, lang] of GLOCKE) {
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.frequency.value = schlagton * mal;
+    g.gain.setValueAtTime(0, start);
+    g.gain.linearRampToValueAtTime(laut * staerke * 0.09, start + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + lang);
+    o.connect(g).connect(gruppe);
+    o.start(start);
+    o.stop(start + lang + 0.05);
+    merke(o);
+  }
 }
 
 export function klick(t, betont = false) {
