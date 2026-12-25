@@ -27,6 +27,12 @@ export const MELDUNGEN = {
   code: 'Der Chor-Code stimmt nicht. Frag die Chorleitung danach.',
   vorhanden: 'Für diese E-Mail gibt es schon ein Konto. Tippe oben auf „Anmelden“.',
   passwort: 'Das Passwort braucht mindestens 8 Zeichen.',
+  'passwort-alt': 'Das bisherige Passwort stimmt nicht.',
+  same_password: 'Das ist dein bisheriges Passwort. Wähl ein anderes.',
+  weak_password: 'Dieses Passwort ist zu leicht zu erraten. Wähl ein anderes.',
+  unbekannt: 'Zu dieser E-Mail gibt es kein Konto. Ist sie richtig geschrieben?',
+  eigenes: 'Das ist dein eigenes Konto. Nimm dafür „Passwort ändern“ unter „Konto“.',
+  verboten: 'Das darf nur die Chorleitung.',
   email: 'Bitte gib eine gültige E-Mail-Adresse ein.',
   anmelden: 'Bitte melde dich an.',
   'nicht-erreichbar': 'Die Lieder sind gerade nicht erreichbar. Versuch es später noch einmal.',
@@ -86,10 +92,10 @@ async function anfrage(url, optionen) {
   return { r, daten };
 }
 
-async function auth(pfad, body) {
+async function auth(pfad, body, { method = 'POST', kopf = {} } = {}) {
   const { r, daten } = await anfrage(`${SAENGER_URL}/auth/v1/${pfad}`, {
-    method: 'POST',
-    headers: { apikey: SAENGER_SCHLUESSEL, 'Content-Type': 'application/json' },
+    method,
+    headers: { apikey: SAENGER_SCHLUESSEL, 'Content-Type': 'application/json', ...kopf },
     body: JSON.stringify(body),
   });
   if (!r.ok) throw new KontoFehler(daten.error_code || 'fehler', r.status);
@@ -136,6 +142,44 @@ async function erneuere(s) {
     }
     throw e;
   }
+}
+
+// Das eigene Passwort ändern (Daniel, 25.12.2026). Zuerst neu anmelden: Das prüft das bisherige Passwort, und Supabase
+// verlangt nach langer Zeit sonst einen Code per Mail, die nie ankäme.
+export async function passwortAendern(alt, neu) {
+  const email = angemeldetAls();
+  if (!email) throw new KontoFehler('anmelden');
+  if (neu.length < 8) throw new KontoFehler('passwort');
+  let s;
+  try {
+    s = merke(await auth('token?grant_type=password', { email, password: alt }));
+  } catch (e) {
+    throw e.art === 'invalid_credentials' ? new KontoFehler('passwort-alt', e.status) : e;
+  }
+  await auth('user', { password: neu, current_password: alt }, { method: 'PUT', kopf: { Authorization: `Bearer ${s.token}` } });
+}
+
+// Darf dieses Konto anderen ein neues Passwort geben? (Tabelle leitung, supabase/saenger/leitung.sql.) Nur für den Knopf,
+// geprüft wird in der Funktion. Ohne Netz oder bei einem Fehler: nein.
+export async function istLeitung() {
+  try {
+    const t = await token();
+    const { r, daten } = await anfrage(`${SAENGER_URL}/rest/v1/leitung?select=user_id`, { headers: { apikey: SAENGER_SCHLUESSEL, Authorization: `Bearer ${t}` } });
+    return r.ok && Array.isArray(daten) && daten.length > 0;
+  } catch (e) {
+    return false;
+  }
+}
+
+// Einem Sänger ein neues Passwort geben (Daniel, 25.12.2026; Quelle: supabase/saenger/passwort-setzen)
+export async function passwortSetzen(email, passwort) {
+  const t = await token();
+  const { r, daten } = await anfrage(`${SAENGER_URL}/functions/v1/passwort-setzen`, {
+    method: 'POST',
+    headers: { apikey: SAENGER_SCHLUESSEL, 'Content-Type': 'application/json', Authorization: `Bearer ${t}` },
+    body: JSON.stringify({ email, passwort }),
+  });
+  if (!r.ok) throw new KontoFehler(daten.fehler || 'fehler', r.status);
 }
 
 // Das eigene Konto samt Fortschritt endgültig löschen (Daniel, 25.12.2026; Quelle: supabase/saenger/konto-loeschen).

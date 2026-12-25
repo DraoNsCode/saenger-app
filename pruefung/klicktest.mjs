@@ -268,6 +268,7 @@ async function pruefeGeraet(browser, basis, geraet) {
       : r.fulfill({ status: 201, headers: { 'Access-Control-Allow-Origin': '*' }, body: '' })
   );
   await seite.route('**/auth/v1/**', (r) => r.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{}' }));
+  await seite.route('**/rest/v1/leitung**', (r) => r.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '[]' }));
   // Klangfassungen: ausgedachte Noten (Dreiklänge in vier Stimmen mit Wiederholung), keine echten Lieder
   await seite.route('**/rest/v1/lieder_klang**', (r) =>
     r.fulfill({
@@ -311,6 +312,17 @@ async function pruefeGeraet(browser, basis, geraet) {
     if ((await seite.getByLabel('E-Mail').inputValue()) !== 'probe@example.org' || (await passwort.inputValue()) !== 'probe-wert') melde('Beim Wechsel gehen Eingaben verloren');
     if ((await passwort.getAttribute('type')) !== 'password') melde('Nach dem Wechsel ist das Passwort noch zu sehen');
     await bild('anmeldung');
+    // Am Handy und am PC ohne Scrollen, auch auf kleinen Geräten (Daniel, 25.12.2026)
+    const groesse = seite.viewportSize();
+    for (const [width, height] of geraet.name === 'handy' ? [[390, 664], [360, 640], [375, 553]] : [[1280, 640], [1920, 1080]]) {
+      await seite.setViewportSize({ width, height });
+      for (const reiter of ['Konto anlegen', 'Anmelden']) {
+        await seite.getByRole('tab', { name: reiter }).click();
+        const zuviel = await seite.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+        if (zuviel > 0) melde(`„${reiter}“ ist bei ${width} x ${height} um ${zuviel} Punkte zu hoch`);
+      }
+    }
+    await seite.setViewportSize(groesse);
     await seite.getByRole('button', { name: 'Datenschutz' }).click();
     await seite.waitForSelector('.hilfe-inhalt');
     await bild('datenschutz', { ganz: false });
@@ -688,6 +700,50 @@ async function pruefeGeraet(browser, basis, geraet) {
       await passtAufDenBildschirm(`nach einer falschen Antwort (${id})`);
       await bild(`deine-wahl-${id}`);
     }
+  });
+  // Passwörter (Daniel, 25.12.2026): das eigene ändern; einem Sänger ein neues geben nur mit Eintrag in der Tabelle leitung
+  await schritt('passwort', async () => {
+    const melde = (text) => probleme.push(`${geraet.name}, ${wo}: ${text}`);
+    const kopf = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': '*' };
+    await geheZu('#/ueben/lieder');
+    await geheZu('#/einstellungen');
+    const vergeben = seite.getByRole('button', { name: 'Neues Passwort vergeben' });
+    if (await vergeben.isVisible()) melde('Der Knopf der Chorleitung ist für alle zu sehen');
+    const gesendet = [];
+    await seite.route('**/auth/v1/**', (r) => {
+      if (r.request().method() !== 'OPTIONS') gesendet.push([r.request().method(), r.request().postDataJSON()]);
+      return r.fulfill({ contentType: 'application/json', headers: kopf, body: JSON.stringify({ access_token: 'probe', refresh_token: 'probe', expires_in: 86400, user: { email: 'probe@example.org' } }) });
+    });
+    await seite.getByRole('button', { name: 'Passwort ändern' }).click();
+    await seite.getByLabel('Bisheriges Passwort').fill('probe-alt-1');
+    await seite.locator('.blatt').getByLabel('Neues Passwort').fill('probe-neu-1');
+    await bild('passwort-aendern', { ganz: false });
+    await seite.locator('.blatt button[type=submit]').click();
+    await seite.waitForSelector('.blatt h2:has-text("Passwort geändert")', { timeout: 3000 });
+    const put = gesendet.find(([m]) => m === 'PUT');
+    if (gesendet[0]?.[1]?.password !== 'probe-alt-1' || put?.[1]?.password !== 'probe-neu-1') melde('Altes oder neues Passwort kommt nicht richtig an');
+    await seite.keyboard.press('Escape');
+    await seite.waitForTimeout(300);
+
+    await seite.route('**/rest/v1/leitung**', (r) => r.fulfill({ contentType: 'application/json', headers: kopf, body: '[{"user_id":"probe"}]' }));
+    let gesetzt = null;
+    await seite.route('**/functions/v1/passwort-setzen', (r) => {
+      if (r.request().method() === 'POST') gesetzt = r.request().postDataJSON();
+      return r.fulfill({ contentType: 'application/json', headers: kopf, body: '{"ok":true}' });
+    });
+    await geheZu('#/ueben/lieder');
+    await geheZu('#/einstellungen');
+    await vergeben.waitFor({ timeout: 3000 });
+    await bild('einstellungen-chorleitung');
+    await vergeben.click();
+    await seite.getByLabel('E-Mail des Sängers').fill('saenger@example.org');
+    await bild('passwort-setzen', { ganz: false });
+    await seite.locator('.blatt button[type=submit]').click();
+    await seite.waitForSelector('.passwort-neu', { timeout: 3000 });
+    if (!gesetzt?.passwort || (await seite.locator('.passwort-neu').textContent()) !== gesetzt.passwort) melde('Das gezeigte Passwort ist nicht das gesetzte');
+    await bild('passwort-gesetzt', { ganz: false });
+    await seite.keyboard.press('Escape');
+    await seite.waitForTimeout(300);
   });
   // Konto löschen (Daniel, 25.12.2026): misslingt es, bleibt alles; gelingt es, ist das Gerät leer und beginnt mit „Konto anlegen“
   await schritt('konto-loeschen', async () => {

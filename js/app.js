@@ -79,12 +79,13 @@ function reiterMarkieren(name) {
   });
 }
 
-// Gemaltes Bild: seit 10.12.2026 nur noch auf Anmelden und Start, als Titelbild der App (die Obstwiese, der Eingang
-// des Gartens; seit 23.12.2026 aus dem neuen Garten, garten/bau/eingang.py, gesetzt in css/app.css). Über den übrigen Seiten stand bis dahin ein Streifen je Ansicht; er hatte mit dem Inhalt nichts zu tun
+// Gemaltes Bild: seit 10.12.2026 nur noch auf Anmelden und Start, als Titelbild der App; seit 25.12.2026 das Rotkehlchen aus
+// dem App-Symbol (Daniel: „Nimm E“, bilder/, gesetzt in css/app.css). Die Leiste des Handys nimmt dort das Grün des Bilds an. Über den übrigen Seiten stand bis dahin ein Streifen je Ansicht; er hatte mit dem Inhalt nichts zu tun
 // und kostete ein Viertel des Bildschirms (Daniel: „Ja, alle fünf“, ENTSCHEIDUNGEN.md „Fünf Störungen“).
 function setzeStreifen(an) {
   if (an) delete document.documentElement.dataset.streifen;
   else document.documentElement.dataset.streifen = 'aus';
+  document.querySelector('meta[name=theme-color]').content = an ? '#2c4a31' : '#EEF0E5';
 }
 
 // ohneReiter: die Reiter unten ausblenden. Auf der Lied-Seite steht dort die Abspielleiste (08.12.2026, Claudes Wahl).

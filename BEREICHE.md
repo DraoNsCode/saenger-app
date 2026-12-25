@@ -21,7 +21,7 @@ Geteilt ist so, dass jeder Bereich für sich bewertet und geändert werden kann.
 
 ## Was je Bereich noch aussteht (25.12.2026)
 
-- **1:** Bild des Login-Bildschirms, Passwort ändern und vergessen, Hinweis zum Startbildschirm. Der Datenschutztext ist ein Entwurf und mit der Gemeinde abzustimmen. Das Löschen eines echten Kontos ausprobieren.
+- **1:** Hinweis zum Startbildschirm. Passwort ändern und vergeben mit einem zweiten Konto ausprobieren. Der Datenschutztext ist ein Entwurf und mit der Gemeinde abzustimmen. Das Löschen eines echten Kontos ausprobieren.
 - **2:** Daniels Urteil zu Schildkröte, größeren Hütten und Holzbrücke. Der Garten ist auf keinem echten Handy geprüft.
 - **3:** Tippen im Takt mit Bluetooth-Kopfhörern, die den Ton verspätet ausgeben. „Im Schlag bleiben“ gleicht eine gleichmäßige Verspätung nur bis gut einem Viertel des Schlags aus (beim schnellsten Tempo etwa 0,15 Sekunden).
 - **4 bis 6:** Klang und Tempo hat Daniel erst bei wenigen Übungen beurteilt (italienische Wörter und Tempi von „Im Schlag bleiben“: „passt“). Die Liedbeispiele vom 23.12.2026 hat noch niemand gehört.

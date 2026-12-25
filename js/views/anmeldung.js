@@ -5,15 +5,15 @@ import { anmelden, kontoAnlegen, kontoBekannt, meldung } from '../konto.js';
 import { datenschutzKnopf } from './datenschutz.js';
 
 let nr = 0;
-// hinweis: eine kurze Zeile unter der Beschriftung
-function feld(beschriftung, hinweis, attrs) {
+// hinweis: ein paar Worte rechts neben der Beschriftung
+export function feld(beschriftung, hinweis, attrs) {
   const id = `feld-${++nr}`;
   const eingabe = h('input', { class: 'eingabe', id, 'aria-describedby': hinweis ? `${id}-hinweis` : null, ...attrs });
   return { eingabe, el: h('div', { class: 'feld' }, h('label', { for: id }, beschriftung), hinweis ? h('small', { id: `${id}-hinweis` }, hinweis) : null, eingabe) };
 }
 
 // „Anzeigen“ im Passwortfeld (Daniel, 25.12.2026): Ein Tippfehler beim Anlegen sperrt sonst aus, denn eine E-Mail zum Zurücksetzen gibt es nicht
-function mitAnzeigen(f) {
+export function mitAnzeigen(f) {
   const knopf = h('button', { class: 'eingabe-knopf', type: 'button', 'aria-label': 'Passwort anzeigen' }, 'Anzeigen');
   const setze = (offen) => {
     f.eingabe.type = offen ? 'text' : 'password';
@@ -30,8 +30,8 @@ function mitAnzeigen(f) {
 // werte: was schon eingetippt ist, bleibt beim Wechsel zwischen beiden stehen (ebenso)
 export function zeigeAnmeldung(wurzel, angemeldet, modus = kontoBekannt() ? 'anmelden' : 'neu', werte = {}) {
   const neu = modus === 'neu';
-  const email = feld('E-Mail', neu ? 'Nur zum Anmelden, die App schickt dir keine E-Mails.' : null, { type: 'email', value: werte.email, autocomplete: 'email', required: true });
-  const passwort = mitAnzeigen(feld(neu ? 'Neues Passwort für die App' : 'Passwort', neu ? 'Mindestens 8 Zeichen. Nimm nicht das Passwort deiner E-Mail.' : null, {
+  const email = feld('E-Mail', neu ? 'du bekommst keine Mails' : null, { type: 'email', value: werte.email, autocomplete: 'email', required: true });
+  const passwort = mitAnzeigen(feld(neu ? 'Neues Passwort' : 'Passwort', neu ? 'mindestens 8 Zeichen' : null, {
     type: 'password',
     value: werte.passwort,
     autocapitalize: 'off',
@@ -41,7 +41,7 @@ export function zeigeAnmeldung(wurzel, angemeldet, modus = kontoBekannt() ? 'anm
     required: true,
     minlength: neu ? '8' : null,
   }));
-  const code = neu ? feld('Chor-Code', 'Den bekommst du von der Chorleitung.', { type: 'text', value: werte.code, autocomplete: 'off', autocapitalize: 'off', required: true }) : null;
+  const code = neu ? feld('Chor-Code', 'von der Chorleitung', { type: 'text', value: werte.code, autocomplete: 'off', autocapitalize: 'off', required: true }) : null;
   const fehler = h('p', { class: 'formular-fehler', role: 'alert' });
   const knopf = h('button', { class: 'knopf haupt breit', type: 'submit' }, neu ? 'Konto anlegen' : 'Anmelden');
 
@@ -70,7 +70,9 @@ export function zeigeAnmeldung(wurzel, angemeldet, modus = kontoBekannt() ? 'anm
     passwort.el,
     code ? code.el : null,
     fehler,
-    knopf
+    knopf,
+    // So hoch wie das Feld „Chor-Code“: Die Karte bleibt beim Wechsel gleich groß, nichts springt
+    neu ? null : h('p', { class: 'unterzeile anmelde-platz' }, 'Passwort vergessen?', h('br'), 'Wende dich an die Chorleitung.')
   );
 
   // Optik 10.12.2026 (Claudes Wahl): Umschalter und Formular auf einer Karte. Ohne Einleitungstext (Daniel, 25.12.2026)
@@ -97,7 +99,6 @@ export function zeigeAnmeldung(wurzel, angemeldet, modus = kontoBekannt() ? 'anm
         { class: 'anmelde-karte' },
         h('div', { class: 'umschalter umschalter-breit', role: 'tablist', 'aria-label': 'Anmelden oder Konto anlegen' }, teil('anmelden', 'Anmelden'), teil('neu', 'Konto anlegen')),
         formular,
-        neu ? null : h('p', { class: 'unterzeile anmelde-fuss' }, 'Passwort vergessen? Wende dich an die Chorleitung.'),
         h('p', { class: 'anmelde-fuss' }, datenschutzKnopf())
       )
     )

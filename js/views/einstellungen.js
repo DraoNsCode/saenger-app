@@ -3,9 +3,10 @@ import { geheZu } from '../verlauf.js';
 import { STIMMEN, SCHLUESSEL_NAME } from '../musik.js';
 import { zustand, aendere, zuruecksetzen, leeren } from '../speicher.js';
 import { setzeLautstaerke, spieleFolge, audio } from '../klang.js';
-import { angemeldetAls, abmelden, kontoLoeschen, meldung } from '../konto.js';
+import { angemeldetAls, abmelden, kontoLoeschen, istLeitung, meldung } from '../konto.js';
 import { sichern, stoppeAbgleich } from '../abgleich.js';
 import { datenschutzKnopf } from './datenschutz.js';
+import { zeigePasswortAendern, zeigePasswortSetzen } from './passwort.js';
 
 export function stimmWahl(beiWahl) {
   const aktuell = zustand().stimme;
@@ -34,14 +35,18 @@ export function zeigeStart(wurzel, beiWahl) {
   wurzel.replaceChildren(
     h(
       'section',
-      { class: 'seite seite-start' },
+      { class: 'seite seite-start seite-stimmwahl' },
       h('h1', { class: 'start-titel' }, 'Sänger-App'),
-      h('h2', {}, 'Welche Stimme singst du?'),
-      h('p', { class: 'unterzeile' }, 'Du kannst das später ändern: in der Leiste unter „Ich“.'),
-      stimmWahl((kurz) => {
-        aendere((s) => (s.stimme = kurz));
-        beiWahl();
-      })
+      h(
+        'div',
+        { class: 'anmelde-karte' },
+        h('h2', {}, 'Welche Stimme singst du?'),
+        h('p', { class: 'unterzeile' }, 'Du kannst das später ändern: in der Leiste unter „Ich“.'),
+        stimmWahl((kurz) => {
+          aendere((s) => (s.stimme = kurz));
+          beiWahl();
+        })
+      )
     )
   );
 }
@@ -64,6 +69,14 @@ export function zeigeEinstellungen(wurzel) {
   const neuZeichnen = () => zeigeEinstellungen(wurzel);
   // Reiter „Ich“; je Thema eine Karte (10.12.2026, Claudes Wahl)
   const gruppe = (titel, ...inhalt) => h('div', { class: 'einstellung-gruppe' }, h('h2', { class: 'abschnitt-titel' }, titel), ...inhalt);
+  // Nur für die Chorleitung (Daniel, 25.12.2026): erscheint, sobald das Netz es bestätigt
+  const chorleitung = gruppe(
+    'Für die Chorleitung',
+    h('p', { class: 'unterzeile' }, 'Hat jemand das Passwort vergessen? Hier vergibst du ein neues.'),
+    h('button', { class: 'knopf zweit', type: 'button', onclick: zeigePasswortSetzen }, 'Neues Passwort vergeben')
+  );
+  chorleitung.hidden = true;
+  istLeitung().then((ja) => (chorleitung.hidden = !ja));
   wurzel.replaceChildren(
     h(
       'section',
@@ -105,7 +118,7 @@ export function zeigeEinstellungen(wurzel) {
       gruppe(
         'Konto',
         h('p', { class: 'unterzeile' }, `Angemeldet als ${angemeldetAls()}. Dein Fortschritt wird in deinem Konto gespeichert.`),
-        h(
+        h('div', { class: 'konto-knoepfe' }, h('button', { class: 'knopf zweit', type: 'button', onclick: zeigePasswortAendern }, 'Passwort ändern'), h(
           'button',
           {
             class: 'knopf zweit',
@@ -128,8 +141,9 @@ export function zeigeEinstellungen(wurzel) {
             },
           },
           'Abmelden'
-        )
+        ))
       ),
+      chorleitung,
       // Nur solange Daniel die App prüft (Claudes Wahl, 17.12.2026). Vor der Einführung im Chor entfernen.
       gruppe(
         'Zum Ausprobieren',

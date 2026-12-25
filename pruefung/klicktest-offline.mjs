@@ -48,6 +48,7 @@ const LIEDER = [1, 2, 3].map((id) => ({ id, sprache: 'D', kennung: `D ${id}`, nu
 const antworte = (fn) => (r) => (netz ? fn(r) : r.abort('internetdisconnected'));
 await kontext.route('**/rest/v1/fortschritt**', antworte((r) => r.fulfill({ status: r.request().method() === 'GET' ? 200 : 201, contentType: 'application/json', headers: JSON_KOPF, body: r.request().method() === 'GET' ? '[]' : '' })));
 await kontext.route('**/auth/v1/**', antworte((r) => r.fulfill({ contentType: 'application/json', headers: JSON_KOPF, body: '{}' })));
+await kontext.route('**/rest/v1/leitung**', antworte((r) => r.fulfill({ contentType: 'application/json', headers: JSON_KOPF, body: '[]' })));
 await kontext.route('**/rest/v1/lieder_klang**', antworte((r) => r.fulfill({ contentType: 'application/json', headers: JSON_KOPF, body: JSON.stringify(r.request().url().includes('select=kennung') ? LIEDER.map((l) => ({ kennung: l.kennung, geprueft: false })) : [{ daten: KLANG, geprueft: false }]) })));
 await kontext.route('**/functions/v1/saenger-lieder', antworte((r) => r.fulfill({ contentType: 'application/json', headers: JSON_KOPF, body: JSON.stringify({ gueltigBis: Date.now() + 3 * 3600000, lieder: LIEDER }) })));
 await kontext.route('https://noten.beispiel.invalid/**', antworte((r) => r.fulfill({ contentType: 'application/pdf', headers: JSON_KOPF, body: testnotenPdf() })));

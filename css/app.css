@@ -1244,9 +1244,6 @@ body.tastatur :is(.reiter, .weiter-leiste) {
 /* Üben */
 
 /* Start und Einstellungen */
-.seite-start {
-  padding-top: 56px;
-}
 .start-titel {
   font-size: 2.7rem;
 }
@@ -1586,10 +1583,16 @@ body.tastatur :is(.reiter, .weiter-leiste) {
   margin-top: 8px;
 }
 .feld {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 3px 10px;
   font-weight: 700;
+}
+.feld > :is(.eingabe, .eingabe-huelle) {
+  grid-column: 1 / -1;
+  box-sizing: border-box;
+  width: 100%;
 }
 .eingabe {
   min-height: 48px;
@@ -1724,19 +1727,7 @@ h2, .abschnitt-titel, .runde-titel, .blatt-titel, .stimm-knopf strong {
 .weiter-leiste { background: linear-gradient(to top, var(--papier) 62%, rgba(238, 240, 229, 0)); }
 .weiter-leiste .knopf { box-shadow: 0 6px 18px rgba(38, 43, 30, 0.2); }
 
-/* Ein gemalter Streifen aus dem Garten über den Seiten (Bild je Ansicht: js/app.js setzt --grund) */
-.seite::before {
-  content: '';
-  display: block;
-  height: 132px;
-  margin: 0 -18px -12px;
-  background: url('../garten/streifen/eingang-klein.webp') center 5% / cover;
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
-  mask-image: linear-gradient(to bottom, #000 55%, transparent);
-}
 .seite .seiten-kopf, .seite-start .start-titel { padding-top: 0; }
-.seite-start { padding-top: 0; }
-html[data-streifen='aus'] .seite::before { display: none; }
 /* Nicht unter einem Rückweg oder Umschalter: Dort steht der Titel gleich darunter */
 html[data-streifen='aus'] .seite .seiten-kopf:not(.mit-zurueck, .titel-versteckt) { padding-top: 28px; }
 
@@ -2585,19 +2576,10 @@ a.themen-eintrag:hover {
   margin: 12px 0 0;
   text-align: center;
 }
-@media (max-width: 699px) {
-  .seite-anmeldung .start-titel {
-    font-size: 2.3rem;
-  }
-  .anmelde-karte {
-    margin-left: -6px;
-    margin-right: -6px;
-    padding: 12px 14px 14px;
-  }
-}
 .feld small {
   font-weight: 400;
-  font-size: 0.95rem;
+  font-size: 0.88rem;
+  text-align: right;
   color: var(--tinte-2);
 }
 .eingabe-huelle {
@@ -4810,53 +4792,140 @@ body.ohne-reiter #inhalt:has(.mit-leiste) {
    beispielsweise noch ein Bild des alten Gartens“. Umsetzung Claudes Wahl (ENTSCHEIDUNGEN.md „Menüleiste, Anmeldung, PC“).
    ===================================================================================================== */
 
-/* ---------- Anmelden und Stimmwahl: das Gartentor oben ---------- */
-.seite-start::before {
-  height: clamp(120px, 18dvh, 190px);
-  margin-bottom: -14px;
+/* ---------- Anmelden und Stimmwahl: das Rotkehlchen ----------
+   Daniel, 25.12.2026: „Nimm E“, am Handy ohne Scrollen, am PC das Formular in der Mitte (ENTSCHEIDUNGEN.md „Bereich 1“).
+   Alles passt auf einen Bildschirm: Abstände richten sich nach der Höhe. Entwürfe: geruest/login/. */
+body:has(#inhalt > .seite-start) {
+  background: #2f4530;
 }
-@media (min-width: 640px) {
-  .seite-start::before {
-    height: 26dvh;
-    margin-inline: calc(50% - 50vw);
-  }
-  .seite-start .anmelde-karte {
-    max-width: none;
-  }
+body.in-runde #inhalt:has(> .seite-start) {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+#inhalt > .seite-start {
+  --karte: 430px;
+  position: relative;
+  z-index: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 100dvh;
+  padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+}
+#inhalt > .seite-stimmwahl {
+  --karte: 330px;
+}
+.seite-start::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: max(150px, calc(100dvh - var(--karte)));
+  background: url('../bilder/login-handy.webp') 50% 32% / cover;
+  -webkit-mask-image: linear-gradient(#000 75%, transparent);
+  mask-image: linear-gradient(#000 75%, transparent);
 }
 .seite-start .start-titel {
-  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin: 0;
+  font-size: clamp(2rem, 5.4dvh, 2.9rem);
+  line-height: 1.1;
+  color: #f7e9bd;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
 }
-
-/* Breit oder quer: links der blühende Garten über die ganze Höhe, rechts das Formular */
-@media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) {
-  body.in-runde #inhalt:has(> .seite-start) {
-    display: grid;
-    align-items: center;
-    max-width: none;
-    min-height: 100dvh;
-    margin: 0 0 0 44vw;
-    padding: 32px clamp(24px, 4vw, 64px);
-  }
+.seite-start .anmelde-karte {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 400px;
+  margin: clamp(8px, 1.8dvh, 18px) 0 0;
+  padding: clamp(10px, 1.8dvh, 20px) 18px clamp(8px, 1.4dvh, 16px);
+  border: 0;
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+.seite-start .anmelde-karte h2 {
+  margin: 4px 0 2px;
+}
+.seite-stimmwahl .anmelde-karte {
+  padding-bottom: 18px;
+}
+.seite-start .umschalter-breit {
+  margin-bottom: clamp(6px, 1.4dvh, 14px);
+}
+.seite-start .umschalter-teil {
+  padding-inline: 6px;
+  white-space: nowrap;
+}
+.seite-start .formular {
+  gap: clamp(6px, 1.3dvh, 14px);
+  margin-top: 0;
+}
+.seite-start .eingabe {
+  min-height: 46px;
+}
+.seite-start .anmelde-platz {
+  display: grid;
+  place-content: center;
+  min-height: 76px;
+  margin: 0;
+  text-align: center;
+}
+.seite-start .anmelde-karte .anmelde-fuss {
+  margin-top: clamp(4px, 1dvh, 12px);
+  font-size: 0.92rem;
+}
+/* Quer und breit: der Vogel links, die Noten ziehen hinter dem Formular vorbei */
+@media (min-width: 760px) and (min-aspect-ratio: 1/1) {
   #inhalt > .seite-start {
-    width: 100%;
-    max-width: 540px;
-    margin-inline: auto;
+    justify-content: center;
   }
   .seite-start::before {
-    position: fixed;
-    top: 16px;
-    bottom: 16px;
-    left: 16px;
-    width: calc(44vw - 16px);
+    inset: 0;
     height: auto;
-    margin: 0;
-    border-radius: 24px;
-    background: url('../garten/streifen/eingang.webp') center top / cover;
-    box-shadow: 0 8px 30px rgba(38, 43, 30, 0.18);
+    background: url('../bilder/login-pc.webp') 0 100% / cover;
     -webkit-mask-image: none;
     mask-image: none;
   }
+  .seite-start .start-titel {
+    text-align: center;
+  }
+}
+@media (min-width: 1700px) and (min-height: 950px) {
+  .seite-start > * {
+    zoom: 1.2;
+  }
+}
+
+/* ---------- Blätter für Passwörter ---------- */
+.konto-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.passwort-blatt .knopf + .unterzeile {
+  margin-top: 14px;
+}
+.passwort-blatt .formular {
+  gap: 14px;
+}
+.passwort-blatt .formular-fehler:empty {
+  display: none;
+}
+.passwort-neu {
+  margin: 6px 0 14px;
+  padding: 14px;
+  border: 2px dashed var(--linie);
+  border-radius: 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  user-select: all;
+  -webkit-user-select: all;
 }
 
 /* ---------- PC ---------- */

@@ -34,6 +34,13 @@ Dieses Repository enthält die Sänger-App (bis 23.12.2026 „Choristen-App“) 
 - Gearbeitet wird auf `main`. `main` ist über GitHub Pages sofort live, Daniel testet dort parallel. Sänger nutzen die App noch nicht, nur Daniel hat Zugang (Daniel, 16.12.2026). Commits als Claude <noreply@anthropic.com>. Jeder Commit wird ohne Rückfrage direkt gepusht (Daniel, 26.11.2026), deshalb vorher `npm test`.
 - Mit Daniel entscheiden: Varianten deutlich verschieden zeigen, in echter Größe und im Zusammenhang. Sagt Daniel mehrmals „kann ich nicht entscheiden“, den Ansatz prüfen statt mit Annahmen weiterzumachen. Bei „nimm, was du für gut hältst“ eine Annahme eintragen, keine Entscheidung.
 
+## Gestaltung
+
+- Maßstab ist die zweite Runde zum Login-Bildschirm (Daniel, 25.12.2026: „Gehe mit dem selben Anspruch an zukünftige Design- und Optikfragen für die App ran“; Bilder: `geruest/login/uebersicht2-*.webp`). Die erste Runde fiel durch, weil sie nur das Bestehende abwandelte.
+- Vom Zweck der Seite her neu denken, nicht vom vorhandenen Aussehen. Mehrere wirklich verschiedene Richtungen, auch in Farbe und Bildsprache.
+- Handy und PC getrennt entwerfen. Der PC bekommt eine eigene Komposition, kein gestrecktes Handybild.
+- Am echten Bildschirm der App zeigen, in mehreren Größen (kleines Handy, Safari mit Leisten, Laptop, großer Monitor), und vor dem Zeigen selbst ansehen und nachbessern: abgeschnittene Dinge, Umbrüche, Lesbarkeit.
+
 ## Gartengrafik
 
 - Vor jeder Arbeit daran den Skill `garten-grafik` lesen: Stand, Werkzeuge, bewährte Eingaben und Fallen.

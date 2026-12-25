@@ -778,7 +778,7 @@ Antwort auf Claudes Vorschlag, die neuen Themen neben dem heutigen Lernweg unter
 Daniels Bewertung zu sechs Punkten von Claude (Bereiche: BEREICHE.md).
 
 - **Passwort anzeigen (Daniel):** „setze das um“. Im Passwortfeld steht „Anzeigen“, auch beim Anmelden.
-- **Registrierung und Anmeldung (Daniel):** „Den ganzen Prozess von Registrierung und Anmeldung musst du mir noch erklären und evtl. überarbeiten.“ Offen, damit auch „Passwort ändern“.
+- **Registrierung und Anmeldung (Daniel):** „Den ganzen Prozess von Registrierung und Anmeldung musst du mir noch erklären und evtl. überarbeiten.“ Erklärt am 25.12.2026; Passwörter siehe unten.
 - **Zuerst „Konto anlegen“ (Daniel):** „setze das um“. Auf einem Gerät, auf dem noch niemand angemeldet war, beginnt es mit „Konto anlegen“, sonst mit „Anmelden“. Was eingetippt ist, bleibt beim Wechsel stehen.
 - **Hinweis zum Startbildschirm auf dem iPhone (Daniel):** „Wie würdest du das umsetzen?“ Offen.
 - **Einleitungstext (Daniel):** „Ich denke, dass man den Text ganz weglassen kann“. Weg auf Anmeldung und Stimmwahl. Claudes Wahl: Was man zum Ausfüllen wissen muss, steht als kurze Zeile am Feld.
@@ -786,4 +786,7 @@ Daniels Bewertung zu sechs Punkten von Claude (Bereiche: BEREICHE.md).
   - Claudes Wahl: Der Datenschutztext öffnet sich als Blatt von der Anmeldung und unter „Ich“. Er ist ein Entwurf und mit der Gemeinde nicht abgestimmt.
   - Claudes Wahl: „Konto löschen“ entfernt E-Mail, Passwort, Fortschritt, Abzeichen und „Meine Lieder“ endgültig, danach beginnt die App wie auf einem neuen Gerät. Das Zurücksetzen gab es schon als „Fortschritt zurücksetzen“; beides steht jetzt unter „Deine Daten“ nebeneinander.
 - **Login-Bildschirm (Daniel):** „Ich würde an der optischen Umsetzung des Login-Bildschirms arbeiten. Ich finde das Gartenbild nicht gut, vor allem den kleinen Ausschnitt auf dem Handy.“ Claude hat vier Entwürfe gezeigt (`geruest/login/`): Rotkehlchen, Kirchenfenster, Kirchenraum, ohne Bild.
-- **Login-Bildschirm, zweite Runde (Daniel):** „Du hast dich zu sehr am bestehenden Design orientiert. Versuche auch etwas neues aus neutraler Perspektive. A ist für Handy in Ordnung, aber ohne das man scrollen muss. Für PC muss etwas PC-optimiertes her. Login-Feld in der Mitte“. Claude hat vier neue Entwürfe gezeigt (`geruest/login/varianten2.mjs`): E Rotkehlchen, F Chor, G Gesangbuch, H Morgensee. Daniels Wahl steht aus.
+- **Login-Bildschirm, zweite Runde (Daniel):** „Du hast dich zu sehr am bestehenden Design orientiert. Versuche auch etwas neues aus neutraler Perspektive. A ist für Handy in Ordnung, aber ohne das man scrollen muss. Für PC muss etwas PC-optimiertes her. Login-Feld in der Mitte“. Claude hat vier neue Entwürfe gezeigt (`geruest/login/varianten2.mjs`): E Rotkehlchen, F Chor, G Gesangbuch, H Morgensee.
+- **Login-Bildschirm gewählt (Daniel):** „Nimm E. Alle neuen Vorschläge sehen viel besser aus, als die bisherigen.“ Eingebaut auf Anmeldung und Stimmwahl, das Gartentor dort ist abgelöst.
+- **Anspruch an Gestaltung (Daniel):** „Gehe mit dem selben Anspruch an zukünftige Design- und Optikfragen für die App ran“. Was das für die Arbeit heißt, steht in CLAUDE.md, „Gestaltung“ (Claudes Zusammenfassung der zweiten Runde).
+- **Passwort vergessen und ändern (Daniel):** „ok“ zu Claudes Vorschlag. Unter „Ich“ ändert jeder sein eigenes Passwort. Wer in der Tabelle `leitung` steht (heute nur Daniels Konto), vergibt dort Sängern ein neues. Aufbau und Texte sind Claudes Wahl.
