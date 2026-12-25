@@ -2,7 +2,7 @@
 // Die Noten sind nicht öffentlich (ENTSCHEIDUNGEN.md, 26.11.2026), man sieht sie nur angemeldet. Eine eigene Anmeldung gibt
 // es hier nicht, die App läuft als Ganzes über Konten (27.11.2026). Mit den Zettel-Liedern aus der Dirigenten-App
 // (28.11.2026). Lieder der Woche: vorerst nicht (27.11.2026).
-// Aufbau (Claudes Wahl, 23.12.2026, ENTSCHEIDUNGEN.md „Lieder-Bereich“): oben „Zuletzt geöffnet“ als kleine Notenblätter,
+// Aufbau (Claudes Wahl, 23.12.2026, ENTSCHEIDUNGEN.md „Lieder-Bereich“): oben „Zuletzt geöffnet“ als schlichte Karten,
 // am PC auf der Bühne neben der Liste (25.12.2026), dann „Meine Lieder“, dann alle. Merken geht mit dem Stern gleich in der Liste.
 import { h, icon, seitenKopf, bogen } from '../ui.js';
 import { geheZu } from '../verlauf.js';
@@ -97,7 +97,7 @@ export function zeigeLieder(wurzel) {
     );
   };
   const karte = (l) =>
-    h('a', { class: 'lied-karte' + (l.zettel ? ' zettel' : '') + fern(l), href: `#/ueben/lied/${l.id}` }, h('span', { class: 'lied-titel' }, l.titel), h('span', { class: 'lied-noten-bild', 'aria-hidden': 'true' }), h('span', { class: 'lied-kennung' }, l.kennung));
+    h('a', { class: 'lied-karte' + (l.zettel ? ' zettel' : '') + fern(l), href: `#/ueben/lied/${l.id}` }, h('span', { class: 'lied-titel' }, l.titel), h('span', { class: 'lied-kennung' }, l.kennung));
 
   const fuelleEigene = () => {
     const finde = (kennungen) => kennungen.map((k) => alle.find((l) => l.kennung === k)).filter(Boolean);

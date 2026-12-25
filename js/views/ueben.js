@@ -121,14 +121,17 @@ function zeigeSingen(wurzel, teilId = '') {
     const alle = ablaufAuswahl(einsingen, nummerVon(einsingen), kurz);
     return minutenText(alle.reduce((s, x) => s + schrittMinuten(x), 0));
   };
-  // Zwei Klangknöpfe: am Abspielzeichen sieht man, dass man darauf drückt (Daniel, 25.12.2026)
-  const klang = (href, name, dauer) => h('a', { class: 'klang-knopf', href }, h('span', { class: 'klang-kreis' }, icon('abspielen', 22)), h('span', {}, h('strong', {}, name), h('small', {}, dauer)));
+  // Zwei runde Knöpfe mit der Dauer darin (Daniel, 25.12.2026: „Lass dann doch lieber die runden“)
+  const rund = (href, name, dauer) => {
+    const [zahl, einheit] = dauer.split(' ');
+    return h('a', { class: 'klang-knopf rund', href, 'aria-label': `${name}, ${dauer}` }, h('span', { class: 'klang-kreis' }, h('b', {}, zahl), h('small', {}, einheit)), h('span', {}, icon('abspielen', 13), name));
+  };
   const einsingenKarte = h(
     'div',
     { class: 'einsingen-karte' },
     h('h2', {}, einsingen.titel),
     h('p', {}, einsingen.kurz),
-    h('div', { class: 'einsingen-knoepfe' }, klang('#/ueben/ablauf/einsingen-kurz', 'Kurz', laenge(true)), klang('#/ueben/ablauf/einsingen', 'Ausführlich', laenge(false)))
+    h('div', { class: 'einsingen-knoepfe' }, rund('#/ueben/ablauf/einsingen-kurz', 'Kurz', laenge(true)), rund('#/ueben/ablauf/einsingen', 'Ausführlich', laenge(false)))
   );
   wurzel.replaceChildren(
     h(

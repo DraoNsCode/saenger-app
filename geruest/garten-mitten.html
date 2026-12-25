@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Steht jedes Ding in der Mitte?</title>
+<!-- Prüfseite (25.12.2026): jedes Gewachsene so, wie es auf der Ergebnisseite steht (js/garten-bild.js), mit Fadenkreuz.
+     ?teil=0 bis 2 zeigt je 60, ?ohne lässt das Kreuz weg. Falsche Mitten in garten/bau/mitte.py unter VON_HAND eintragen. -->
+<style>
+  body { margin: 0; background: #26392c; color: #f3e8cb; font: 12px sans-serif; display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; padding: 6px; }
+  figure { margin: 0; position: relative; }
+  canvas { display: block; width: 100%; -webkit-mask: url(../bilder/pinselrand.webp) center / 100% 100%; mask: url(../bilder/pinselrand.webp) center / 100% 100%; }
+  figure::before, figure::after { content: ''; position: absolute; z-index: 1; background: #f00; left: calc(50% - 8px); top: calc(50% - 8px - 7px); width: 16px; height: 1.5px; margin-top: 7px; }
+  figure::after { width: 1.5px; height: 16px; margin: 0 0 0 7px; }
+  .ohne figure::before, .ohne figure::after { display: none; }
+  figcaption { text-align: center; height: 14px; }
+</style>
+<script type="module">
+  import { BEREICHE } from '../js/garten-daten.js';
+  import { blickAuf, malteile, male } from '../js/garten-bild.js';
+  const q = new URLSearchParams(location.search);
+  document.body.classList.toggle('ohne', q.has('ohne'));
+  const alle = BEREICHE.flatMap((b, i) => b.ebenen.map((e, j) => ({ b, e, i, j })));
+  const teil = +(q.get('teil') ?? 0);
+  // Was vorher im Weg schon da ist: alles aus früheren Bereichen, im eigenen nur das Ding selbst
+  for (const { b, e, i } of alle.slice(teil * 60, teil * 60 + 60)) {
+    const c = document.createElement('canvas');
+    c.width = c.height = 260;
+    const f = document.createElement('figure');
+    f.innerHTML = `<figcaption>${e.bild.split('.')[0]}</figcaption>`;
+    f.prepend(c);
+    document.body.append(f);
+    const blick = blickAuf(e.ding);
+    male(c, await malteile(b, e, blick, (x, n) => x === e || BEREICHE.indexOf(n) < i), blick, e.ding);
+  }
+  document.title = 'fertig';
+</script>

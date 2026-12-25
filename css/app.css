@@ -58,11 +58,11 @@
   --zeile: #9fa78c;
   --gold: #97701f; /* Ocker, Fokusrahmen, 3,9 : 1 */
   --gold-tief: #8a6416;
-  --gruen: #4a7a2e;
-  --gruen-hell: #e5eed8;
+  --gruen: #34704a; /* wie in der App (css/form.css), kein zweites Grün (Daniel, 25.12.2026) */
+  --gruen-hell: #e2ebdc;
   --rot: #a3472f;
   --rot-hell: #f5e2d8;
-  --moos: #3f5a2a; /* Hauptknöpfe und gefüllte Flächen, Weiß darauf 7,8 : 1 */
+  --moos: #34563f; /* Hauptknöpfe und gefüllte Flächen, Weiß darauf 8 : 1 */
   --schatten: 0 1px 2px rgba(38, 43, 30, 0.08), 0 4px 14px rgba(38, 43, 30, 0.07);
   --rad: 14px;
   --schrift: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -208,7 +208,7 @@ a {
   color: #fff;
 }
 .knopf.haupt:hover {
-  background: #33491f;
+  background: #29452f;
 }
 .knopf.zweit {
   border-color: var(--linie);
@@ -1727,7 +1727,7 @@ h2, .abschnitt-titel, .runde-titel, .blatt-titel, .stimm-knopf strong {
 /* Hauptknöpfe und gefüllte Flächen in Moosgrün */
 .knopf.haupt, .chip.an, .tipp-flaeche.gedrueckt { background: var(--moos); }
 .chip.an { border-color: var(--moos); }
-.knopf.haupt:hover { background: #33491f; }
+.knopf.haupt:hover { background: #29452f; }
 .weiter-leiste { background: linear-gradient(to top, var(--papier) 62%, rgba(238, 240, 229, 0)); }
 .weiter-leiste .knopf { box-shadow: 0 6px 18px rgba(38, 43, 30, 0.2); }
 
@@ -1927,29 +1927,6 @@ body.ohne-reiter #inhalt {
 .reiter a[aria-current='page']::before {
   display: none;
 }
-/* Das Zeichen sitzt in einer Kapsel. Beim gewählten Reiter ist sie hellgrün und das Zeichen gefüllt. */
-.reiter-zeichen {
-  display: grid;
-  place-items: center;
-  width: 60px;
-  height: 34px;
-  border-radius: 17px;
-  transition: background-color 0.15s;
-}
-.reiter-zeichen svg {
-  grid-area: 1 / 1;
-}
-.reiter a[aria-current='page'] .reiter-zeichen {
-  background: var(--gruen-hell);
-}
-.reiter a:not([aria-current='page']):active .reiter-zeichen {
-  background: var(--hover);
-}
-.reiter a:not([aria-current='page']) svg:last-child,
-.reiter a[aria-current='page'] svg:first-child {
-  display: none;
-}
-
 /* ---------- Seitenleiste ab 1000 px ---------- */
 @media (min-width: 1000px) {
   :root {
@@ -2004,13 +1981,6 @@ body.ohne-reiter #inhalt {
   }
   .reiter a[aria-current='page'] {
     background: var(--gruen-hell);
-  }
-  .reiter-zeichen {
-    width: 28px;
-    height: 28px;
-  }
-  .reiter a:not([aria-current='page']):active .reiter-zeichen {
-    background: none;
   }
   /* Auf der Lied-Seite steht die Abspielleiste rechts neben den Noten, die Seitenleiste bleibt */
   body.ohne-reiter .reiter {
@@ -2295,7 +2265,7 @@ a.themen-eintrag:hover {
   padding: 18px 20px 20px;
   border: none;
   border-left: none;
-  background: linear-gradient(135deg, #4b6b31, var(--moos) 70%);
+  background: linear-gradient(135deg, #41684d, var(--moos) 70%);
   color: #fff;
   box-shadow: 0 8px 24px rgba(38, 43, 30, 0.18);
 }
@@ -4465,7 +4435,7 @@ body.ohne-reiter #inhalt:has(.mit-leiste) {
 .einsingen-karte {
   padding: 18px;
   border-radius: var(--rad);
-  background: linear-gradient(135deg, #4b6b31, var(--moos) 70%);
+  background: linear-gradient(135deg, #41684d, var(--moos) 70%);
   box-shadow: 0 6px 18px rgba(38, 43, 30, 0.16);
   color: #fff;
 }
@@ -5317,7 +5287,7 @@ body.in-runde #inhalt:has(> .seite-start) {
     font-size: clamp(1.8rem, 6.4dvh, 3.4rem);
     color: #f7e9bd;
   }
-  .vorstellung-fenster h1 img {
+  .vorstellung-fenster h1 svg {
     width: 1em;
     height: 1em;
   }

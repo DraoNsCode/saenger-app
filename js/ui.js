@@ -29,7 +29,9 @@ export function text(t) {
 }
 
 const SVG = {
-  // Die Reiter haben seit 25.12.2026 gemalte Bilder (bilder/menue-*.webp)
+  // Menü: einfache Linien (Daniel, 25.12.2026: „muss minimalistischer sein“), dazu „lieder“ und „ich“
+  garten: '<path d="M12 20.5v-8M12 12.5c0-5 3.1-8.1 8.6-8.1 0 5.3-3.2 8.1-8.6 8.1zM12 16.4c0-3.9-2.8-6.5-8.4-6.5 0 4.3 3 6.5 8.4 6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  singen: '<circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.8 9.4v.5M15.2 9.4v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><ellipse cx="12" cy="14.8" rx="2.1" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
   lieder: '<path d="M9.3 17V6.2l10-2.4v11M9.3 9.4l10-2.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6.7" cy="17.6" rx="2.7" ry="2.1" transform="rotate(-20 6.7 17.6)" fill="none" stroke="currentColor" stroke-width="1.7"/><ellipse cx="16.7" cy="15.4" rx="2.7" ry="2.1" transform="rotate(-20 16.7 15.4)" fill="none" stroke="currentColor" stroke-width="1.7"/>',
   ich: '<circle cx="12" cy="7.6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.6 20.4c.5-4 3.4-6.3 7.4-6.3s6.9 2.3 7.4 6.3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   weg: '<path d="M6 20c0-4 4-4 6-8s6-4 6-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><ellipse cx="6" cy="20" rx="2.6" ry="1.9" transform="rotate(-20 6 20)" fill="currentColor"/><ellipse cx="18" cy="4" rx="2.6" ry="1.9" transform="rotate(-20 18 4)" fill="none" stroke="currentColor" stroke-width="1.6"/>',

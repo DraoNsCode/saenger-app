@@ -64,11 +64,13 @@ const nebel = ['decke', 'rand', 'schwaden'].map((n) => `${n}: '${bild(`nebel/${n
 const zeile = (b) => `  { thema: ${JSON.stringify(b.thema)}, name: ${JSON.stringify(b.name)}, farbe: '${b.farbe}', ton: ${b.ton ? `['${b.ton.join("', '")}']` : null}, y: ${b.y},\n    grund: '${b.grund}', oben: ${b.oben ? `'${b.oben}'` : null},\n    ebenen: [\n${b.ebenen.map((e) => `      { wann: '${e.wann}', bild: '${e.bild}', lage: [${e.lage.join(', ')}], ding: [${e.ding.join(', ')}] },`).join('\n')}\n    ],\n    stationen: [${b.stationen.map((s) => `{ id: '${s.id}', x: ${s.x}, y: ${s.y} }`).join(', ')}] },`;
 writeFileSync(new URL('../../js/garten-daten.js', hier), `// Erzeugt von garten/bau/app.mjs, nicht von Hand ändern.
 // Alle Maße in Bildpunkten bei ${1024} Breite. y: Oberkante des Bereichs im ganzen Garten, darin zählen lage [x, y, Breite, Höhe] und stationen.
-// Reihenfolge wie der Weg: zuerst die Obstwiese (unten), zuletzt die Kapelle (oben). wann: siehe js/garten.js. ding: das Gewachsene selbst ohne die mitgemalte Wiese, für js/garten-bild.js.
+// Reihenfolge wie der Weg: zuerst die Obstwiese (unten), zuletzt die Kapelle (oben). wann: siehe js/garten.js. ding: das Gewachsene selbst ohne die mitgemalte Wiese, für js/garten-bild.js (dazu, wo nötig, Achse, Sicht und Grenze, siehe garten/bau/mitte.py).
 export const ORT = 'garten/bau/teile/';
 export const BREITE = 1024;
 export const HOEHE = ${y};
 export const BEREICH_HOCH = ${HOCH};
+export const OBEN_HOCH = 200; // Höhe des Streifens an der Oberkante (oben)
+export const OBEN_DECKT = 196; // darüber zeigt er die Grenze, darunter der Grund
 export const NEBEL = { ${nebel} };
 export const BEREICHE = [
 ${bereiche.map(zeile).join('\n')}

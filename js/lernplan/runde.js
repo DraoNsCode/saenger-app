@@ -207,9 +207,15 @@ export function starteStation(wurzel, opt) {
 
   // Passt die Seite nicht auf den Bildschirm, rückt sie zusammen. Reicht das nicht, wird zuletzt das Notenbild kleiner.
   function passeEin() {
-    rueckeZusammen();
-    // Bleibt für das Rotkehlchen kaum Platz, sitzt es lieber gar nicht da
     const l = buehne.querySelector('.lauscher');
+    seite.classList.remove('knopf-klein');
+    rueckeZusammen();
+    // Bleibt neben dem Rotkehlchen kein Platz für den großen Hörknopf, steht er klein unter der Frage
+    if (l?.offsetHeight > 0 && l.offsetHeight < 172 && window.matchMedia('(max-width: 999px)').matches) {
+      seite.classList.add('knopf-klein');
+      rueckeZusammen();
+    }
+    // Und bleibt für das Rotkehlchen selbst kaum Platz, sitzt es lieber gar nicht da
     l?.classList.toggle('zu-klein', l.offsetHeight > 0 && l.offsetHeight < 84);
   }
   function rueckeZusammen() {

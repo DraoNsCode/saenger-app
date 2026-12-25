@@ -17,7 +17,7 @@ Geteilt ist so, dass jeder Bereich für sich bewertet und geändert werden kann.
 | 9 | Lieder: Bedienung | Liste, Suche, „Meine Lieder“, Noten, Abspielleiste, Tempo, Stelle wiederholen | Lernt man damit eine Stimme schnell und ohne Umwege? | offen |
 | 10 | Lieder: Klang | die Klangfassungen aller 160 Lieder | Stimmen Töne, Ablauf und Tempo? Ist die eigene Stimme gut zu hören? | offen |
 | 11 | Singen | Einsingen kurz und ausführlich, „Nach dem Singen“, „Wo hakt es?“, 21 Übungen, „Nachlesen“ | Fachlich richtig? Passt die Lage je Stimme? Reicht die Zeit zum Atmen? | offen |
-| 12 | Rahmen und Geräte | Menüleiste, Farben und Schrift, Zurückgeste, „Ich“, ohne Internet, PC, iPhone | Wirkt alles wie aus einem Guss? Läuft es auf den Geräten der Sänger? | in Arbeit. Optik der ganzen App: „Sieht sehr gut aus, baue das so ein.“ (25.12.2026), eingebaut mit Daniels fünf Hinweisen ([OPTIK-APP.md](OPTIK-APP.md)) |
+| 12 | Rahmen und Geräte | Menüleiste, Farben und Schrift, Zurückgeste, „Ich“, ohne Internet, PC, iPhone | Wirkt alles wie aus einem Guss? Läuft es auf den Geräten der Sänger? | in Arbeit. Optik der ganzen App: „Sieht sehr gut aus, baue das so ein.“ (25.12.2026), eingebaut mit Daniels fünf Hinweisen, danach nach seiner dritten Rückmeldung überarbeitet ([OPTIK-APP.md](OPTIK-APP.md)) |
 
 ## Was je Bereich noch aussteht (25.12.2026)
 
@@ -29,7 +29,7 @@ Geteilt ist so, dass jeder Bereich für sich bewertet und geändert werden kann.
 - **9:** Auf einem echten Handy und mit echten Liedern nicht geprüft.
 - **10:** Claude hat alle Lieder mit den Noten verglichen, gehört hat sie noch niemand. Bei R 2, R 36 und ZD 3 stecken Annahmen von Claude darin (ENTSCHEIDUNGEN.md, „Alle Lieder prüfen“).
 - **11:** Klang, Lage und Texte hat Daniel noch nicht beurteilt.
-- **12:** Daniel sieht sich die zweite Runde von Richtung A an ([OPTIK-APP.md](OPTIK-APP.md), Vorschlag). iPhone, Ton und Benachrichtigung auf Android, Start im Flugmodus. Der Schalter „Alle Stationen öffnen“ kommt vor der Einführung weg.
+- **12:** Daniel sieht sich die überarbeitete Optik an ([OPTIK-APP.md](OPTIK-APP.md)). „Ich“, Zurückgeste, ohne Internet. iPhone, Ton und Benachrichtigung auf Android, Start im Flugmodus. Der Schalter „Alle Stationen öffnen“ kommt vor der Einführung weg.
 
 ## Reihenfolge
 

@@ -4,7 +4,7 @@ import { station, thema, danach } from './lernplan/plan.js';
 import { starteStation } from './lernplan/runde.js';
 import { themaFrei, naechsterVorschlag } from './gezielt.js';
 import { setzeLautstaerke, stopAlles, klangFreischalten } from './klang.js';
-import { blatt, h } from './ui.js';
+import { blatt, h, icon } from './ui.js';
 import { geheZu, starteVerlauf } from './verlauf.js';
 import { zeigeGarten } from './views/garten.js';
 import { zeigeListe } from './views/weg.js';
@@ -43,11 +43,12 @@ function rolle() {
   if (oben) requestAnimationFrame(() => location.hash === adresse && window.scrollTo({ top: oben }));
 }
 // Tippt man auf den Reiter, in dem man schon ist, geht es an den Anfang der Seite
-document.querySelectorAll('.reiter a').forEach((a) =>
+document.querySelectorAll('.reiter a').forEach((a) => {
+  a.prepend(icon(a.dataset.reiter, 26));
   a.addEventListener('click', () => {
     if (a.getAttribute('href') === location.hash && MERKT_STELLE.test(location.hash)) window.scrollTo({ top: 0, behavior: 'smooth' });
-  })
-);
+  });
+});
 
 // Solange die Tastatur offen ist, sind die Reiter weg (Daniel, 23.12.2026: „Wenn ich scrolle, während die Tastatur oben ist,
 // kommt die Menüleiste von unten in die Mitte des Bildes“). Die Tastatur verkleinert nur den sichtbaren Ausschnitt, nicht die
