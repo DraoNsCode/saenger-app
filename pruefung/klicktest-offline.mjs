@@ -46,7 +46,8 @@ const KLANG = {
 };
 const LIEDER = [1, 2, 3].map((id) => ({ id, sprache: 'D', kennung: `D ${id}`, nummer: id, titel: ['Erstes Probelied', 'Zweites Probelied', 'Drittes Probelied'][id - 1], kategorie: 'Probe', noten: `https://noten.beispiel.invalid/${id}.pdf?token=geheim` }));
 const antworte = (fn) => (r) => (netz ? fn(r) : r.abort('internetdisconnected'));
-await kontext.route('**/rest/v1/fortschritt**', antworte((r) => r.fulfill({ status: r.request().method() === 'GET' ? 200 : 201, contentType: 'application/json', headers: JSON_KOPF, body: r.request().method() === 'GET' ? '[]' : '' })));
+let gesichert = 0; // wie oft der Fortschritt im Konto ankam
+await kontext.route('**/rest/v1/fortschritt**', antworte((r) => (r.request().method() === 'POST' && gesichert++, r.fulfill({ status: r.request().method() === 'GET' ? 200 : 201, contentType: 'application/json', headers: JSON_KOPF, body: r.request().method() === 'GET' ? '[]' : '' }))));
 await kontext.route('**/auth/v1/**', antworte((r) => r.fulfill({ contentType: 'application/json', headers: JSON_KOPF, body: '{}' })));
 await kontext.route('**/rest/v1/leitung**', antworte((r) => r.fulfill({ contentType: 'application/json', headers: JSON_KOPF, body: '[]' })));
 await kontext.route('**/rest/v1/lieder_klang**', antworte((r) => r.fulfill({ contentType: 'application/json', headers: JSON_KOPF, body: JSON.stringify(r.request().url().includes('select=kennung') ? LIEDER.map((l) => ({ kennung: l.kennung, geprueft: false })) : [{ daten: KLANG, geprueft: false }]) })));
@@ -132,8 +133,11 @@ try {
   await bild('fremdes-lied-ohne-netz');
   await seite.evaluate(() => (location.hash = '#/ueben/lieder'));
   await seite.waitForSelector('.lieder-offline:not([hidden])', { timeout: 8000 });
+  const vorher = gesichert;
   await schalte(true);
   await seite.waitForSelector('.lieder-offline[hidden]', { state: 'attached', timeout: 12000 }).then(() => pruefe(true, 'Mit Netz ist die Liste von selbst wieder ganz da'), () => pruefe(false, 'Mit Netz ist die Liste von selbst wieder ganz da'));
+  for (let i = 0; i < 25 && gesichert === vorher; i++) await seite.waitForTimeout(200);
+  pruefe(gesichert > vorher, 'Was ohne Netz dazukam, landet von selbst im Konto');
 
   console.log('Neue Veröffentlichung');
   stand = new Date('2026-12-21T10:00:00Z');

@@ -1,6 +1,8 @@
 // Fortschritt im Konto (Baustein E; Daniel, 27.11.2026: „Die App an sich soll ja über Konten laufen“).
 // Der Browser bleibt der erste Speicher, damit die App auch ohne Netz und bei pausiertem Supabase-Projekt läuft.
-// Nach dem Anmelden, beim Start und kurz nach jeder Änderung gleicht die App mit ihrer Zeile in „fortschritt“ ab.
+// Nach dem Anmelden, beim Start, kurz nach jeder Änderung und wenn die App nach einer Pause wieder nach vorn kommt, gleicht sie
+// mit ihrer Zeile in „fortschritt“ ab. Immer erst holen und zusammenführen, dann schreiben: Bis 25.12.2026 schrieb sie nach einer
+// Änderung nur, und ein Gerät mit älterem Stand überschrieb im Konto, was ein anderes geschafft hatte.
 // Zusammengeführt wird so, dass nichts verloren geht, was auf einem der Geräte geschafft wurde (mische).
 // Aufbau: Claudes Wahl (Daniel, 27.11.2026: „Baue es so, wie es am sinnvollsten ist“).
 import { SAENGER_URL, SAENGER_SCHLUESSEL, token } from './konto.js';
@@ -20,11 +22,13 @@ function mischeStationen(a, b) {
     }
     const besser = (y.beste || 0) > (x.beste || 0) ? y : x;
     stationen[id] = { geschafft: !!(x.geschafft || y.geschafft), beste: besser.beste, gesamt: besser.gesamt, versuche: max(x.versuche, y.versuche) };
-    // Pflege (js/gezielt.js): der spätere Tag; ob es wackelt, sagt die spätere Runde, am selben Tag eine von beiden
+    // Pflege (js/gezielt.js): der spätere Tag; ob es wackelt, sagt die spätere Runde, am selben Tag
+    // der Stand mit mehr Versuchen, bei gleich vielen eine von beiden
     const zx = x.zuletzt || '';
     const zy = y.zuletzt || '';
     if (zx || zy) stationen[id].zuletzt = zx > zy ? zx : zy;
-    const wackelt = zx === zy ? !!(x.wackelt || y.wackelt) : !!(zx > zy ? x : y).wackelt;
+    const spaeter = zx !== zy ? (zx > zy ? x : y) : (x.versuche || 0) !== (y.versuche || 0) ? ((x.versuche || 0) > (y.versuche || 0) ? x : y) : null;
+    const wackelt = spaeter ? !!spaeter.wackelt : !!(x.wackelt || y.wackelt);
     if (wackelt) stationen[id].wackelt = true;
     // Misslungene Runden hintereinander zählen nur, solange die Station auf keinem Gerät geschafft ist
     const daneben = max(x.daneben, y.daneben);
@@ -124,57 +128,76 @@ async function senden(daten) {
   if (!r.ok) throw new Error(`senden ${r.status}`);
 }
 
+// Zwei Stände gleich? Ohne auf die Reihenfolge der Angaben zu achten, die Datenbank ordnet sie um
+export function gleich(a, b) {
+  const geordnet = (x) => JSON.stringify(x, (_, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([p], [q]) => (p < q ? -1 : 1))) : v));
+  return geordnet(a) === geordnet(b);
+}
+
+let sitzung = 0; // Abmelden macht ungültig, was gerade noch lädt
+let zuletzt = 0; // wann es zuletzt geklappt hat (ms)
+
 // Holen, zusammenführen, zurückschreiben. Gibt zurück, ob sich auf diesem Gerät etwas geändert hat.
 export async function abgleichen() {
-  const vorher = JSON.stringify(zustand());
+  const meine = sitzung;
   const imKonto = await laden();
-  const neu = mische(zustand(), imKonto);
+  if (meine !== sitzung) throw new Error('abgemeldet');
+  const vorher = zustand();
+  const neu = mische(vorher, imKonto);
+  const geaendert = !gleich(neu, vorher);
   ersetzeZustand(neu);
-  await senden(neu);
-  return JSON.stringify(neu) !== vorher;
+  if (!gleich(neu, imKonto)) await senden(neu);
+  zuletzt = Date.now();
+  return geaendert;
 }
 
-// Den Stand dieses Geräts ins Konto schreiben, ohne zusammenzuführen (nach „Fortschritt zurücksetzen“ und vor dem Abmelden)
-export async function sichern() {
-  await senden(zustand());
-}
-
+const PAUSE = 5 * 60000; // so alt darf der Stand sein, wenn die App wieder nach vorn kommt
 let zeitgeber = null;
-let ungesichert = false;
-// Sichern und merken, ob es geklappt hat; ohne Netz später noch einmal versuchen
-function sichernMitMerken() {
-  return sichern()
-    .then(() => (ungesichert = false))
-    .catch(() => (ungesichert = true));
+let ungesichert = false; // es gibt etwas zu holen oder zu schreiben, das noch nicht geklappt hat
+let beiNeuem = null;
+
+// Klappt es nicht, etwa ohne Internet, versucht es die App später noch einmal
+function versuche() {
+  clearTimeout(zeitgeber);
+  zeitgeber = null;
+  const meine = sitzung;
+  ungesichert = false; // was während des Abgleichs dazukommt, setzt es wieder
+  return abgleichen().then(
+    (geaendert) => geaendert && beiNeuem?.(),
+    () => {
+      if (meine === sitzung) ungesichert = true;
+    }
+  );
 }
-function spaeterSichern() {
+function spaeter() {
   ungesichert = true;
   clearTimeout(zeitgeber);
-  zeitgeber = setTimeout(sichernMitMerken, 3000);
+  zeitgeber = setTimeout(versuche, 3000);
 }
 
 let gestartet = false;
-export function starteAbgleich(beiNeuemStand) {
-  setzeBeiAenderung(spaeterSichern);
+// beiNeuemStand: wenn ein anderes Gerät etwas geändert hat. gleich: auch schon nach diesem ersten Abgleich
+export function starteAbgleich(beiNeuemStand, { gleich: sofort = true } = {}) {
+  setzeBeiAenderung(spaeter);
   if (!gestartet) {
     gestartet = true;
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden && ungesichert) {
-        clearTimeout(zeitgeber);
-        zeitgeber = null;
-        sichernMitMerken();
-      } else if (!document.hidden && ungesichert) sichernMitMerken();
+      if (ungesichert || (!document.hidden && beiNeuem && Date.now() - zuletzt > PAUSE)) versuche();
     });
-    window.addEventListener('online', () => ungesichert && sichernMitMerken());
+    window.addEventListener('online', () => ungesichert && versuche());
   }
-  return abgleichen()
-    .then((geaendert) => geaendert && beiNeuemStand && beiNeuemStand())
-    .catch(() => {});
+  beiNeuem = sofort ? beiNeuemStand : null;
+  const meine = sitzung;
+  return versuche().then(() => {
+    if (meine === sitzung) beiNeuem = beiNeuemStand;
+  });
 }
 
 export function stoppeAbgleich() {
+  sitzung++;
   clearTimeout(zeitgeber);
   zeitgeber = null;
   ungesichert = false;
+  beiNeuem = null;
   setzeBeiAenderung(null);
 }

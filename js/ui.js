@@ -1,4 +1,5 @@
 // Kleine Hilfen für die Oberfläche.
+import { blattOffen, blattZu } from './verlauf.js';
 
 export function h(tag, attrs = {}, ...kinder) {
   const el = document.createElement(tag);
@@ -92,6 +93,7 @@ export function blatt(inhalt, { beiSchliessen, kreuz = true } = {}) {
     if (huelle.classList.contains('zu')) return;
     huelle.classList.add('zu');
     setTimeout(() => huelle.remove(), 180);
+    blattZu(schliessen);
     document.removeEventListener('keydown', taste);
     if (beiSchliessen) beiSchliessen();
   };
@@ -109,6 +111,7 @@ export function blatt(inhalt, { beiSchliessen, kreuz = true } = {}) {
   flaeche.append(kopf, inhalt);
   huelle.appendChild(flaeche);
   document.body.appendChild(huelle);
+  blattOffen(schliessen); // die Zurückgeste schließt es
   requestAnimationFrame(() => huelle.classList.add('auf'));
   const erstes = inhalt.querySelector('button') || zuKnopf;
   if (erstes) setTimeout(() => erstes.focus({ preventScroll: true }), 50);

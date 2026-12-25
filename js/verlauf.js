@@ -33,9 +33,15 @@ export function rueckZiel(von, tiefe, eintrag) {
 
 let zeige = () => {};
 let jetzt = ''; // die gezeigte Adresse
-let ziel = null; // wohin es geht, während der Browser im Verlauf zurückgeht
+let unterwegs = null; // was geschieht, wenn der Browser im Verlauf angekommen ist, solange die App selbst darin geht
 
 const tiefe = () => history.state?.tiefe ?? null;
+const aufBlatt = () => !!history.state?.blatt;
+
+function gehe(schritte, dann = () => {}) {
+  unterwegs = dann;
+  history.go(schritte); // weiter in popstate
+}
 
 // Beim Öffnen der App steht nur eine Seite im Verlauf. Die Stufen darunter kommen beim ersten Tippen dazu: Einträge, die eine
 // Seite ohne Zutun des Nutzers anlegt, überspringt Chrome beim Zurückgehen.
@@ -45,29 +51,96 @@ function legeStufen() {
   jetzt = location.hash;
 }
 
+// Offene Blätter (Hilfe, Fragen, Fenster im Garten; js/ui.js): Die Zurückgeste schließt das oberste und lässt die Seite stehen
+// (Claudes Wahl, 25.12.2026; vorher verließ sie gleich die Seite, im Garten die App). Solange eines offen ist, liegt dafür ein
+// eigener Eintrag über der Seite: { tiefe, blatt: true }.
+const offen = [];
+function legeBlatt() {
+  if (tiefe() != null && !aufBlatt() && !unterwegs) history.pushState({ tiefe: tiefe(), blatt: true }, '', location.hash);
+}
+export function blattOffen(schliessen) {
+  offen.push(schliessen);
+  legeBlatt();
+}
+export function blattZu(schliessen) {
+  const i = offen.indexOf(schliessen);
+  if (i >= 0) offen.splice(i, 1);
+  // Erst danach aufräumen: Oft führt derselbe Tipp gleich auf eine andere Seite, sie nimmt dann den Platz des Eintrags ein
+  setTimeout(() => !offen.length && aufBlatt() && !unterwegs && gehe(-1));
+}
+// Die Seite wird neu gezeichnet, alle Blätter sind weg
+export function blaetterWeg() {
+  offen.length = 0;
+  blattZu(null);
+}
+
+// Eine Seite, die man nicht aus Versehen verlassen soll (die Runde, js/lernplan/runde.js). pruefe() liefert null, wenn man
+// gehen darf, sonst eine Frage, deren Antwort true oder false ist. Gilt nur für die Zurückgeste und bis zur nächsten Seite.
+let wache = null;
+export const bewache = (pruefe) => (wache = pruefe);
+
 // Alle Wechsel in der App laufen hierüber, auch Links (starteVerlauf)
 export function geheZu(adresse) {
-  if (ziel != null) {
-    ziel = adresse;
+  if (unterwegs) {
+    unterwegs = () => geheZu(adresse);
     return;
   }
   const da = tiefe();
+  const blatt = aufBlatt() ? 1 : 0;
   const s = stufen(adresse);
   const hin = s.length - 1;
-  if (da != null && hin < da) {
-    ziel = adresse;
-    history.go(hin - da); // weiter in popstate
+  const fertig = () => {
+    jetzt = adresse;
+    zeige();
+  };
+  if (da != null && hin < da + blatt) {
+    gehe(hin - da - blatt, () => {
+      history.replaceState({ tiefe: hin }, '', adresse);
+      fertig();
+    });
     return;
   }
   if (da == null || hin === da) history.replaceState(da == null ? null : { tiefe: da }, '', adresse);
-  else for (let i = da + 1; i <= hin; i++) history.pushState({ tiefe: i }, '', s[i]);
+  else for (let i = da + 1; i <= hin; i++) history[blatt && i === da + 1 ? 'replaceState' : 'pushState']({ tiefe: i }, '', s[i]);
+  fertig();
+}
+
+function zurueckOderVor() {
+  const da = tiefe();
+  if (da == null) return; // von Hand geänderte Adresse: hashchange
+  const hier = stufen(jetzt).length - 1;
+  if (offen.length && da <= hier) {
+    const schliesse = () => {
+      offen.at(-1)?.();
+      if (offen.length) legeBlatt(); // darunter liegt noch eines
+    };
+    if (da < hier) gehe(hier - da, schliesse);
+    else schliesse();
+    return;
+  }
+  // Vorwärts auf ein Blatt, das längst zu ist
+  if (aufBlatt()) {
+    gehe(-1, () => location.hash !== jetzt && zurueckOderVor());
+    return;
+  }
+  const adresse = da < hier ? rueckZiel(jetzt, da, location.hash) : location.hash;
+  const frage = da < hier && wache?.();
+  if (frage) {
+    gehe(hier - da, async () => (await frage()) && geheZu(adresse));
+    return;
+  }
+  if (adresse !== location.hash) history.replaceState({ tiefe: da }, '', adresse);
   jetzt = adresse;
   zeige();
 }
 
 export function starteVerlauf(zeigeSeite) {
-  zeige = zeigeSeite;
+  zeige = () => {
+    wache = null;
+    zeigeSeite();
+  };
   jetzt = location.hash;
+  if (aufBlatt()) gehe(-1); // neu geladen, während ein Blatt offen war
   document.addEventListener('click', legeStufen, true);
   document.addEventListener('click', (e) => {
     const link = e.target.closest?.('a[href^="#/"]');
@@ -77,17 +150,13 @@ export function starteVerlauf(zeigeSeite) {
     if (adresse !== jetzt) geheZu(adresse);
   });
   window.addEventListener('popstate', () => {
-    const da = tiefe();
-    if (da == null) return; // von Hand geänderte Adresse: hashchange
-    const zurueck = da < stufen(jetzt).length - 1;
-    const adresse = ziel ?? (zurueck ? rueckZiel(jetzt, da, location.hash) : location.hash);
-    ziel = null;
-    if (adresse !== location.hash) history.replaceState({ tiefe: da }, '', adresse);
-    jetzt = adresse;
-    zeige();
+    const dann = unterwegs;
+    unterwegs = null;
+    if (dann) dann();
+    else zurueckOderVor();
   });
   window.addEventListener('hashchange', () => {
-    if (location.hash === jetzt) return;
+    if (unterwegs || location.hash === jetzt) return;
     jetzt = location.hash;
     zeige();
   });

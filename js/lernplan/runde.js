@@ -5,6 +5,7 @@
 // Seit 25.12.2026 (Daniel: „baue das so ein“) liegt die Runde auf zwei Flächen: auf der dunklen Bühne Frage und Hörknopf mit
 // dem lauschenden Rotkehlchen, auf dem hellen Blatt Noten, Antworten und Rückmeldung. Aussehen: css/form.css.
 import { h, icon, text, blatt, bogen, bestaetigen } from '../ui.js';
+import { bewache } from '../verlauf.js';
 import { audio } from '../klang.js';
 import { zustand, aendere, ergebnisErfassen, stationStand, stationSichtbar } from '../speicher.js';
 import { neueAbzeichen } from '../abzeichen.js';
@@ -185,8 +186,11 @@ export function starteStation(wurzel, opt) {
   const seite = h('section', { class: 'runde lp-runde' }, h('header', { class: 'runde-kopf' }, schliessen, punkte, frage), ueber, body);
   wurzel.replaceChildren(seite);
 
+  const mittendrin = () => i > 0 && i < anzahl;
+  const frageBeenden = () => bestaetigen('Runde beenden? Diese Runde wird nicht gezählt.', 'Beenden', 'Weiter üben');
+  bewache(() => (mittendrin() ? frageBeenden : null)); // die Zurückgeste fragt wie das ✕ (Claudes Wahl, 25.12.2026)
   schliessen.addEventListener('click', async () => {
-    if (i > 0 && i < anzahl && !(await bestaetigen('Runde beenden? Diese Runde wird nicht gezählt.', 'Beenden', 'Weiter üben'))) return;
+    if (mittendrin() && !(await frageBeenden())) return;
     allesWeg();
     zurueck();
   });

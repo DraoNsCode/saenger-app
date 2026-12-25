@@ -4,7 +4,7 @@ import { STIMMEN, SCHLUESSEL_NAME } from '../musik.js';
 import { zustand, aendere, zuruecksetzen, leeren } from '../speicher.js';
 import { setzeLautstaerke, spieleFolge, audio } from '../klang.js';
 import { angemeldetAls, abmelden, kontoLoeschen, istLeitung, meldung } from '../konto.js';
-import { sichern, stoppeAbgleich } from '../abgleich.js';
+import { abgleichen, stoppeAbgleich } from '../abgleich.js';
 import { datenschutzKnopf } from './datenschutz.js';
 import { startbildschirmKnopf, schirm } from './willkommen.js';
 import { zeigePasswortAendern, zeigePasswortSetzen } from './passwort.js';
@@ -131,7 +131,7 @@ export function zeigeEinstellungen(wurzel) {
               onclick: async () => {
                 let gesichert = true;
                 try {
-                  await Promise.race([sichern(), new Promise((_, nein) => setTimeout(() => nein(new Error('Zeit')), 5000))]);
+                  await Promise.race([abgleichen(), new Promise((_, nein) => setTimeout(() => nein(new Error('Zeit')), 5000))]);
                 } catch (e) {
                   gesichert = false;
                 }
@@ -168,14 +168,13 @@ export function zeigeEinstellungen(wurzel) {
                 const ja = await bestaetigen('Garten und Abzeichen von vorn beginnen, auf allen deinen Geräten? Dein Konto bleibt. Das lässt sich nicht rückgängig machen.', 'Zurücksetzen');
                 if (ja) {
                   zuruecksetzen();
-                  sichern().catch(() => {});
                   geheZu('#/weg');
                 }
               },
             },
             'Fortschritt zurücksetzen'
           ),
-          h('p', { class: 'unterzeile' }, text('**Konto löschen:** Alles ist weg, auch deine E-Mail-Adresse.')),
+          h('p', { class: 'unterzeile' }, text('**Konto löschen:** Alles ist weg, auch deine E‑Mail‑Adresse.')),
           h(
             'button',
             {

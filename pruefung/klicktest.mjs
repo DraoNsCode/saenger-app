@@ -413,6 +413,8 @@ async function pruefeGeraet(browser, basis, geraet) {
     await seite.evaluate(() => history.back());
     await erwarte(hash, wann);
   };
+  const blaetter = async (soll, wann) =>
+    seite.waitForFunction((n) => document.querySelectorAll('.blatt-huelle:not(.zu)').length === n && !!history.state?.blatt === n > 0, soll, { timeout: 2000 }).catch(() => probleme.push(`${geraet.name}, ${wo}: ${wann}: nicht ${soll} Blätter offen`));
   if (dran('weg')) await schritt('zurueckgeste', async () => {
     const tippe = async (href) => {
       await seite.locator(`a[href="${href}"]:visible`).first().click({ timeout: 5000 });
@@ -435,6 +437,16 @@ async function pruefeGeraet(browser, basis, geraet) {
     await seite.waitForSelector('.umschalter');
     await zurueck('#/weg', 'Von „Singen“ zurück');
     await seite.waitForSelector('.seite-garten');
+    // Ist ein Blatt offen, schließt die Geste nur das Blatt (25.12.2026)
+    await tippe('#/ueben/lieder');
+    await seite.locator('.hilfe-knopf').click();
+    await blaetter(1, 'Hilfe');
+    await zurueck('#/ueben/lieder', 'Bei offener Hilfe zurück');
+    await blaetter(0, 'Bei offener Hilfe zurück');
+    await seite.locator('.hilfe-knopf').click();
+    await seite.locator('.blatt-zu').click();
+    await blaetter(0, 'Hilfe mit ✕ geschlossen');
+    await zurueck('#/weg', 'Nach geschlossener Hilfe zurück');
   });
 
   if (dran('weg')) for (const ansicht of ANSICHTEN) {
@@ -449,6 +461,36 @@ async function pruefeGeraet(browser, basis, geraet) {
   await schritt('klang-zu', async () => {
     const z = await seite.evaluate(async () => (await import('./js/klang.js')).klangZustand());
     if (z !== 'zu') probleme.push(`${geraet.name}, klang-zu: Der Klang ist offen („${z}“), obwohl noch kein Ton kam`);
+  });
+
+  if (dran('weg')) await schritt('zurueckgeste-runde', async () => {
+    await geheZu('#/weg');
+    await seite.waitForSelector('.seite-garten');
+    // Vom Blatt im Garten in die Station und zurück
+    await seite.locator('.garten-station.jetzt').click();
+    await blaetter(1, 'Station im Garten');
+    await seite.locator('.blatt a.knopf.haupt').click();
+    await seite.waitForSelector('.lp-runde');
+    await zurueck('#/weg', 'Aus der Station zurück');
+    await seite.waitForSelector('.seite-garten');
+    // Mitten in der Runde fragt die Geste wie das ✕, noch einmal zurück heißt „Weiter üben“
+    await seite.locator('.garten-station.jetzt').click();
+    const station = await seite.locator('.blatt a.knopf.haupt').getAttribute('href');
+    await seite.locator('.blatt a.knopf.haupt').click();
+    const erklaert = seite.locator('.lp-wissen-knoepfe .haupt');
+    await seite.waitForSelector('.lp-wissen, .runde-body .frage');
+    while (await erklaert.count()) await erklaert.click();
+    await loese(seite);
+    await seite.locator('.runde-fuss:not([hidden]) .knopf.haupt').click({ timeout: 60000 });
+    await zurueck(station, 'Mitten in der Runde zurück');
+    await blaetter(1, 'Mitten in der Runde zurück');
+    await bild('zurueck-in-der-runde', { ganz: false });
+    await zurueck(station, 'Bei der Frage zurück');
+    await blaetter(0, 'Bei der Frage zurück');
+    await zurueck(station, 'Noch einmal zurück');
+    await seite.locator('.blatt-huelle:not(.zu) .knopf.warnung').click();
+    await erwarte('#/weg', 'Runde beendet');
+    await seite.waitForSelector('.seite-garten');
   });
 
   if (dran('singen')) await pruefeSingen();

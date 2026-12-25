@@ -5,7 +5,7 @@ import { starteStation } from './lernplan/runde.js';
 import { themaFrei, naechsterVorschlag } from './gezielt.js';
 import { setzeLautstaerke, stopAlles, klangFreischalten } from './klang.js';
 import { blatt, h, icon } from './ui.js';
-import { geheZu, starteVerlauf } from './verlauf.js';
+import { geheZu, starteVerlauf, blaetterWeg } from './verlauf.js';
 import { zeigeGarten } from './views/garten.js';
 import { zeigeListe } from './views/weg.js';
 import { zeigeThemen, zeigeThema } from './views/themen.js';
@@ -114,6 +114,7 @@ function zeige() {
   aufraeumen = null;
   stopAlles();
   document.querySelectorAll('.blatt-huelle').forEach((b) => b.remove());
+  blaetterWeg();
   setzeStreifen(false);
 
   const teile = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
@@ -131,7 +132,7 @@ function zeige() {
     }
     zeigeAnmeldung(inhalt, async () => {
       ladeRepertoire();
-      await starteAbgleich();
+      await starteAbgleich(neuerStand, { gleich: false });
       setzeLautstaerke(zustand().einstellungen.lautstaerke);
       geheZu(startAdresse());
       holeAufsGeraet();
@@ -257,11 +258,13 @@ function zeige() {
 starteVerlauf(zeige);
 if (angemeldetAls()) ladeRepertoire(); // Lieder aus dem Repertoire für die Übungen, vor der ersten Seite
 zeige();
-// Beim Start mit dem Konto abgleichen; hat ein anderes Gerät etwas geändert, die Seite neu zeigen (nicht mitten in einer Runde)
+// Beim Start mit dem Konto abgleichen, später auch, wenn die App wieder nach vorn kommt (js/abgleich.js). Hat ein anderes Gerät
+// etwas geändert, die Seite neu zeigen, außer sie ist gerade in Gebrauch: Runde, Lied, Ablauf, offenes Blatt oder Eingabe.
+const inGebrauch = () =>
+  document.body.classList.contains('in-runde') || /^#\/ueben\/(?!lieder$|singen)/.test(location.hash) || !!document.querySelector('.blatt-huelle') || !!document.activeElement?.matches(FELD);
+const neuerStand = () => inGebrauch() || zeige();
 if (angemeldetAls()) {
-  starteAbgleich(() => {
-    if (!document.body.classList.contains('in-runde')) zeige();
-  });
+  starteAbgleich(neuerStand);
   // Lieder fürs Üben ohne Internet: erst wenn die App steht (js/lieder/geraet.js)
   setTimeout(holeAufsGeraet, 6000);
 }
