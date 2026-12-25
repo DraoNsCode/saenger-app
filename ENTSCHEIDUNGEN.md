@@ -846,3 +846,12 @@ Daniels Bewertung zu sechs Punkten von Claude (Bereiche: BEREICHE.md).
   - Die gemalte Kupferkanne steht am Weg neben der Station, auf der Themenseite und in „Heute üben“.
 - **Claudes Wahl:** Eine misslungene Auffrischung geht eine Stufe zurück. Wer früher übt, beginnt den Abstand neu, steigt aber nicht auf. Von mehreren Themen kommt das am längsten fällige zuerst. In der Themenliste steht „freiwillige mitgezählt“ nicht mehr, nur noch auf der Seite des Themas. An sieben Stationen steht die Kanne links, im Teich klein auf dem Trittstein.
 - **Texte:** Eine frische Sitzung hat sie aus Sicht einer Sängerin ohne Notenkenntnis gelesen. Daraufhin unter anderem „Diese Runde zuletzt vor 5 Wochen geübt“, „Thema auffrischen“ und „Auch wieder dran“.
+
+## Bereich 10: Klang der Lieder (25.12.2026)
+
+- **Auftrag (Daniel, 25.12.2026):** „Bereich 10“ als nächster Bereich seiner Reihenfolge. Alles Folgende ist Claudes Wahl.
+- **Behoben, eigene Stimme bei langen Tönen:** Bei „laut“ und „Nur“ klang sie wie ein Klavier aus und war nach gut einer Sekunde leiser als die anderen Stimmen. Jetzt bleibt sie bis zum Ende des Tons stehen. Gemessen nach 1,5 Sekunden: vorher 3 dB leiser bis 2 dB lauter als die anderen zusammen, jetzt 6 bis 9 dB lauter.
+- **Behoben, Bass am Handy:** Ein kleiner Lautsprecher gibt tiefe Grundtöne kaum wieder. Mit einem nachgebildeten Handylautsprecher war „Bass laut“ leiser als die anderen. Tiefe Töne der eigenen Stimme haben jetzt mehr Obertöne. Auf einem echten Handy ist das nicht geprüft.
+- **Behoben, gedruckte Tempi:** Bei D 100, R 36, R 41, R 42 und R 50 steht am Anfang eine Zahl, gespielt wurde mit 90. Jetzt gilt der Druck, in D 100 mit allen Wechseln. **Claudes Annahme:** Das „Allegro“ in D 100 (ab Takt 36) hat keine Zahl und läuft mit 116 wie die übrigen Chorteile.
+- „Più mosso“, „Largo“ und „rit.“ ohne Zahl werden weiter nicht gespielt.
+- Der Vorschlag zu den Tempowörtern der übrigen Lieder steht in UEBEN.md, „Vorschlag vom 25.12.2026: Tempo der Lieder“.

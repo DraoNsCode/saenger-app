@@ -20,7 +20,7 @@ export const REPERTOIRE = [
   { id: 'D 90', takt: '3/4', von: 0, takte: 4, auftakt: 1, dur: 10, tempo: 120 },
   { id: 'D 99', takt: '3/4', von: 0, takte: 4, auftakt: 0, dur: 8, tempo: 108 },
   { id: 'R 5', takt: '3/4', von: 0, takte: 4, auftakt: 1, dur: 8, tempo: 96 },
-  { id: 'R 42', takt: '3/4', von: 1, takte: 4, auftakt: 1, dur: 10, tempo: 88 },
+  { id: 'R 42', takt: '3/4', von: 1, takte: 4, auftakt: 1, dur: 10, tempo: 80 },
   { id: 'R 53', takt: '3/4', von: 0, takte: 5, auftakt: 1, dur: 8, tempo: 92 },
 
   // Vier Schläge

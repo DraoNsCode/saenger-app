@@ -198,7 +198,25 @@ export function kanal(wert = 1) {
   return g;
 }
 
-// Ein Ton. m = MIDI-Nummer, start in Sekunden (Audio-Zeit), dauer in Sekunden.
+// Die eigene Stimme bei den Chorliedern: angeschlagen wie ein Klavier, dann aber gehalten. Bis 25.12.2026 klang sie wie das
+// Klavier aus und war nach gut einer Sekunde leiser als die anderen Stimmen, obwohl „laut“ gewählt war.
+// Tiefe Töne bekommen mehr Obertöne: Ein Handylautsprecher gibt den Grundton eines Basses kaum wieder, zu hören sind dort
+// nur die Obertöne. Eine Schwingung je Tonhöhe, für jeden Klang (AudioContext) neu.
+const STIMME_HOCH = [1, 0.42, 0.24, 0.13, 0.07, 0.04, 0, 0, 0, 0];
+const STIMME_TIEF = [0.8, 0.6, 0.55, 0.55, 0.5, 0.42, 0.32, 0.24, 0.16, 0.1];
+const STIMME_BLEIBT = 0.7;
+let stimmWellen = null;
+function welleStimme(c, m) {
+  if (stimmWellen?.c !== c) stimmWellen = { c, je: new Map() };
+  if (!stimmWellen.je.has(m)) {
+    const tief = Math.min(1, Math.max(0, (62 - m) / 17)); // ab d1 abwärts, voll ab A
+    const sinus = new Float32Array([0, ...STIMME_HOCH.map((h, i) => h + (STIMME_TIEF[i] - h) * tief)]);
+    stimmWellen.je.set(m, c.createPeriodicWave(new Float32Array(sinus.length), sinus, { disableNormalization: true }));
+  }
+  return stimmWellen.je.get(m);
+}
+
+// Ein Ton. m = MIDI-Nummer, start in Sekunden (Audio-Zeit), dauer in Sekunden. art: 'klavier', 'stimme' oder 'orgel'
 export function ton(m, start, dauer, { art = 'klavier', staerke = 0.55, ziel = null } = {}) {
   const c = audio();
   const f = 440 * 2 ** ((m - 69) / 12);
@@ -210,7 +228,7 @@ export function ton(m, start, dauer, { art = 'klavier', staerke = 0.55, ziel = n
   huelle.gain.setValueAtTime(0, start);
   huelle.gain.linearRampToValueAtTime(spitze, start + anschlag);
   huelle.gain.setValueAtTime(spitze, Math.max(start + anschlag, start + dauer - 0.005));
-  huelle.gain.setTargetAtTime(0, start + dauer, art === 'orgel' ? 0.02 : 0.07);
+  huelle.gain.setTargetAtTime(0, start + dauer, art === 'klavier' ? 0.07 : 0.02);
 
   const los = rasterStart(start, f);
   const schwinger = () => {
@@ -225,6 +243,17 @@ export function ton(m, start, dauer, { art = 'klavier', staerke = 0.55, ziel = n
     o.setPeriodicWave(welleOrgel(c));
     o.frequency.value = f;
     o.connect(huelle);
+    return;
+  }
+  if (art === 'stimme') {
+    const o = schwinger();
+    o.setPeriodicWave(welleStimme(c, m));
+    o.frequency.value = f;
+    const g = c.createGain();
+    g.gain.setValueAtTime(1, start);
+    g.gain.setTargetAtTime(STIMME_BLEIBT, start + 0.01, 0.35);
+    o.connect(g);
+    g.connect(huelle);
     return;
   }
   // Klavier: Jeder Teilton klingt für sich ab. Die Teiltöne sind reine Vielfache, sonst reiben sie sich mit den anderen Stimmen

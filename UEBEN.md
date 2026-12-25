@@ -307,3 +307,22 @@ Noch offen:
 - ~~**Frage 5, Lieder ansehen**~~ (am 27.11.2026 so umgesetzt: zuerst alle PDFs zum Ansehen, Claudes Wahl)
 - ~~**Frage 9, Lieder der Woche auswählen**~~ (zurückgestellt am 27.11.2026, die Funktion bleibt vorerst draußen)
 - **Frage 10, Klavier, Solo, geteilte Stimmen:** Passt der Vorschlag oben unter „Die Noten: vom PDF zum Klang“? Wird erst beim Anhören (Stufe 2) gebraucht.
+
+## Vorschlag vom 25.12.2026: Tempo der Lieder
+
+Vorschlag von Claude, nicht entschieden. Rund 150 der 160 Lieder haben in der App kein eigenes Tempo und laufen mit 90 Vierteln je Minute. Bei 61 davon steht im Buch aber ein Wort, das die Geschwindigkeit nennt (gelesen am Anfang jedes Lieds, Wechsel mitten im Lied nicht).
+
+| Im Buch | Viertel je Minute | Lieder |
+|---|---|---|
+| Sehr langsam, Lento | 60 | D 7, D 69, D 73 |
+| Langsam, Getragen, Sostenuto, Медленно | 66 | D 10, D 11, D 13, D 18, D 28, D 54, R 2, R 4, R 11, R 29 |
+| Andante, Andantino, Ruhig, Etwas langsam, Tranquillo, Сдержанно | 76 | D 1, D 9, D 17, D 35, D 46, D 55, D 56, D 67, D 74, R 3, R 7, R 9, R 15, R 28, R 43, R 46, R 48 |
+| Moderato, Mäßig, Умеренно | 88 | D 19, D 23, D 87, R 6, R 20, R 27, R 31, R 33, R 35, R 39, R 53, R 54 |
+| Con moto, Bewegt, Beweglich, Mäßig schnell, Подвижно | 100 | D 34, D 42, D 43, D 51, D 79, D 88, D 99, R 10, R 16, R 24, R 49 |
+| Allegretto, Marschtempo | 108 | D 22, D 65, R 52 |
+| Allegro moderato, Lebhaft, Animato | 116 | D 31, D 92, D 94, R 34, ZD 1 |
+
+- 66 und 88 gelten schon in D 14 (Adagio) und D 71 (Moderato).
+- In 6/8, 9/8 und 12/8 zählt man punktierte Viertel. Dort würde Claude jedes Lied einzeln ansehen.
+- Wörter wie „Innig“, „Festlich“ oder „Maestoso“ nennen keine Geschwindigkeit, diese Lieder blieben bei 90.
+- Die Alternative: Daniel nennt das Tempo, in dem der Chor ein Lied wirklich singt. Das ist genauer als jedes Wort im Buch.

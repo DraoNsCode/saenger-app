@@ -152,8 +152,8 @@ function abspielTeil(lied, kf, geprueft, noten) {
     if (l.rolle === 'klavier') return { laut: mitKlavier && art !== 'nur' ? 0.55 : 0, art: 'klavier' };
     const meine = eigene().includes(i);
     if (art === 'alle' || !rolle) return { laut: 0.8, art: 'orgel' };
-    if (art === 'laut') return meine ? { laut: 1, art: 'klavier' } : { laut: 0.22, art: 'orgel' };
-    if (art === 'nur') return meine ? { laut: 1, art: 'klavier' } : { laut: 0, art: 'orgel' };
+    if (art === 'laut') return meine ? { laut: 1, art: 'stimme' } : { laut: 0.22, art: 'orgel' };
+    if (art === 'nur') return meine ? { laut: 1, art: 'stimme' } : { laut: 0, art: 'orgel' };
     return meine ? { laut: 0, art: 'orgel' } : { laut: 0.8, art: 'orgel' };
   };
 
