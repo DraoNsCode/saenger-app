@@ -23,7 +23,11 @@ export function datumText(iso) {
 
 // Ein Abzeichen als einzelnes Bild. stufe: 1 oder 2, ohne Angabe die erreichte
 export function abzeichenBild(a, stufe = Math.max(1, a.anzahl), leer = false) {
-  return h('span', { class: `abz-bild${leer ? ' leer' : ''}`, 'aria-hidden': 'true' }, h('img', { src: adresse(DING.get(a.id)[stufe - 1].bild), alt: '', loading: 'lazy', decoding: 'async' }));
+  const { bild, lage, ding } = DING.get(a.id)[stufe - 1];
+  // Am rechten Rand des Scheunenbilds (1024 breit) ist der Schatten abgeschnitten. Einzeln gezeigt läuft er weich aus.
+  const weich = lage[0] + lage[2] >= 1024 ? `linear-gradient(to right, #000 ${Math.round((100 * ding[2]) / lage[2])}%, transparent)` : null;
+  const style = weich && `-webkit-mask-image: ${weich}; mask-image: ${weich}`;
+  return h('span', { class: `abz-bild${leer ? ' leer' : ''}`, 'aria-hidden': 'true' }, h('img', { src: adresse(bild), alt: '', loading: 'lazy', decoding: 'async', style }));
 }
 
 const standText = (s) => `Bisher ${s.ist} von ${s.soll} ${s.einheit}`;

@@ -64,6 +64,13 @@
 .app .knopf.zweit:hover {
   border-color: var(--tinte);
 }
+/* „Zu mir“ schwebt auf dem Handy über dem Gartenbild und braucht einen Grund, sonst liest man es nicht */
+@media (max-width: 999px) {
+  .app .garten-leiste .knopf.zweit,
+  .app .garten-leiste .knopf.zweit:hover {
+    background: var(--blatt);
+  }
+}
 /* Hier klingt etwas: ein oranger Kreis (Daniel, 25.12.2026: „Lass dann doch lieber die runden“). Daneben steht, was er tut,
    beim großen Kreis (.rund und .hoert, unten) darunter. */
 .klang-knopf {

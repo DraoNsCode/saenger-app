@@ -135,3 +135,25 @@ Daniel hält am 19.11.2026 alle diese Möglichkeiten für vorstellbar. Welche di
 
 - Bisher nicht bearbeitet: nie gespielt; gespielt, aber nicht geschafft; freiwillige Station offen; Spätblüher neu sichtbar; lange nicht geübt; oft Fehler.
 - Schwierigkeit: nach dem Inhalt benannt; von der App an die Ergebnisse angepasst; schwerer erst frei, wenn leichter sitzt; für den Sänger gar nicht sichtbar.
+
+## Vorschlag vom 25.12.2026: weniger, dafür sinnvolle Erinnerungen
+
+Vorschlag von Claude, nicht entschieden und nicht umgesetzt.
+
+**Befund.** Heute wird jede der 48 Übungen nach 21 Tagen einzeln fällig, immer wieder. Nachgerechnet für ein Jahr (15 % der Runden misslingen, 30 % der Runden gehen ins Wiederholen, solange der Weg läuft):
+
+| Übt | Gießkannen gleichzeitig, heute | mit dem Vorschlag |
+|---|---|---|
+| dreimal die Woche, je 3 Runden | 20 bis 27 | 0 bis 1 |
+| zweimal die Woche, je 2 Runden | am Ende 36 bis 42 | 0 bis 4 |
+| einmal die Woche, 2 Runden | am Ende 45 | 0 bis 8 |
+
+Dazu bietet „Heute üben“ abwechselnd freiwillige Stationen an, obwohl schon viel zum Wiederholen ansteht.
+
+**Vorschlag.**
+- Fällig wird ein ganzes Thema, nicht jede Übung. Aufgefrischt wird mit einer Runde „Alles gemischt“.
+- Die Abstände wachsen nach jeder geschafften Runde: 4, 8, dann 16 Wochen. Klappt es nicht, kommt das Thema nach einer Woche wieder.
+- Was beim letzten Mal nicht geschafft war, bleibt je Übung und kommt zuerst.
+- „Heute üben“ bietet erst das Fällige an, freiwillige Stationen danach.
+- Die erste Auffrischung nach vier Wochen fällt mit der reichen Ernte in der Scheune zusammen.
+- Statt des kleinen weißen Kreises steht die gemalte Kupferkanne am Weg neben „Alles gemischt“ und in „Heute üben“.

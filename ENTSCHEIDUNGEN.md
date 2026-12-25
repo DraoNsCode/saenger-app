@@ -831,3 +831,9 @@ Daniels Bewertung zu sechs Punkten von Claude (Bereiche: BEREICHE.md).
 - **Behoben, Fortschritt auf zwei Geräten:** Nach einer Änderung schrieb die App ihren Stand ins Konto, ohne vorher nachzusehen. War ein anderes Gerät weiter, war das im Konto überschrieben. Jetzt holt sie immer erst, führt zusammen und schreibt dann. Was ohne Internet geübt wurde, kommt auch dann ins Konto, wenn die App dazwischen geschlossen war.
 - **Claudes Wahl:** Kommt die App nach mehr als fünf Minuten wieder nach vorn, holt sie den Stand aus dem Konto. Eine Runde, ein Lied oder ein offenes Fenster stört das nicht.
 - **Geprüft, ohne Befund:** 214 Seiten und Übungen ohne Internet geöffnet, nichts fehlt. „Ich“ in sechs Größen, dabei nur einen Umbruch in „E-Mail-Adresse“ behoben.
+
+## Bereich 7: Wiederholen (25.12.2026)
+
+- **Auftrag (Daniel, 25.12.2026):** „Bereich 7“ als nächster Bereich seiner Reihenfolge.
+- **Behoben:** „Zu mir“ hatte auf dem Handy keinen Grund und war über dem Gartenbild kaum zu lesen. Der Schatten des Kürbisses endete in der Liste der Themen mit einer geraden Kante.
+- **Nicht entschieden:** Wann und wie die App ans Wiederholen erinnert und wie die Gießkanne aussieht. Bewertung und Vorschlag: GEZIELT-UEBEN.md, „Vorschlag vom 25.12.2026“. Bis dahin gilt „Gezielt üben: Umsetzung“ (07.12.2026).
