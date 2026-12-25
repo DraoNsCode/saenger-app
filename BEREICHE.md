@@ -33,4 +33,4 @@ Geteilt ist so, dass jeder Bereich für sich bewertet und geändert werden kann.
 
 ## Reihenfolge
 
-Vorschlag: 3, 4, 5, 6, dann 9, 11, 2, 7, 8, 1, 12. Der Ablauf einer Übung zuerst, weil jede Änderung daran alle Themen betrifft. Start und Rahmen zuletzt, weil sich dort noch etwas ändert, wenn die anderen Bereiche feststehen. Bereich 10 läuft nebenher, etwa mit den Liedern, die gerade in der Probe dran sind.
+Daniel am 25.12.2026: „Mich würde in dieser Reihenfolge interessieren: 1,12,7,10“. Die übrigen Bereiche danach, Vorschlag von Claude: 3, 4, 5, 6, 9, 11, 2, 8. Der Ablauf einer Übung vor den Inhalten, weil jede Änderung daran alle Themen betrifft.
