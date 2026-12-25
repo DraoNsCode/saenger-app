@@ -198,37 +198,79 @@ export function kanal(wert = 1) {
   return g;
 }
 
-// Die eigene Stimme bei den Chorliedern: angeschlagen wie ein Klavier, dann aber gehalten. Bis 25.12.2026 klang sie wie das
-// Klavier aus und war nach gut einer Sekunde leiser als die anderen Stimmen, obwohl „laut“ gewählt war.
-// Tiefe Töne bekommen mehr Obertöne: Ein Handylautsprecher gibt den Grundton eines Basses kaum wieder, zu hören sind dort
-// nur die Obertöne. Eine Schwingung je Tonhöhe, für jeden Klang (AudioContext) neu.
-const STIMME_HOCH = [1, 0.42, 0.24, 0.13, 0.07, 0.04, 0, 0, 0, 0];
-const STIMME_TIEF = [0.8, 0.6, 0.55, 0.55, 0.5, 0.42, 0.32, 0.24, 0.16, 0.1];
-const STIMME_BLEIBT = 0.7;
-let stimmWellen = null;
-function welleStimme(c, m) {
-  if (stimmWellen?.c !== c) stimmWellen = { c, je: new Map() };
-  if (!stimmWellen.je.has(m)) {
-    const tief = Math.min(1, Math.max(0, (62 - m) / 17)); // ab d1 abwärts, voll ab A
-    const sinus = new Float32Array([0, ...STIMME_HOCH.map((h, i) => h + (STIMME_TIEF[i] - h) * tief)]);
-    stimmWellen.je.set(m, c.createPeriodicWave(new Float32Array(sinus.length), sinus, { disableNormalization: true }));
-  }
-  return stimmWellen.je.get(m);
+// Der Klang der Chorlieder: 'chor' für alle Stimmen, 'stimme' für die eigene bei „laut“ und „Nur“ (etwas heller, mit Anschlag).
+// Bis 26.12.2026 waren es Orgel und ein obertonreicher Klavierton. Daniel: „Bei höherer Lautstärke übersteuern die Stimmen
+// auf dem Handy und knarzen, vor allem bei Bass laut.“ Jetzt wird die Schwingung je Tonhöhe berechnet:
+// - Unter etwa 230 Hz wird sie schwächer. Ein Handylautsprecher kann das nicht abgeben, er scheppert nur. Den Ton erkennt
+//   das Ohr an den Obertönen.
+// - Obertöne nehmen gleichmäßig ab und enden weich. Viele fast gleich starke Obertöne klingen bei tiefen Tönen wie ein Schnarren.
+// - Die Teiltöne sind gegeneinander verschoben, damit sie sich nicht zu einer hohen Spitze addieren.
+// - Jede Tonhöhe ist für das Ohr ungefähr gleich laut.
+// Drei Klangfarben zum Vergleichen (geruest/klang.html), in der App gilt FARBE. neigung: wie schnell die Obertöne abnehmen.
+// hoch: ab hier (Hz) enden sie. bleibt/fall: worauf und wie schnell (s) der Anschlag der eigenen Stimme zurückgeht.
+export const KLANGFARBEN = {
+  weich: { pegel: 1, neigung: 1.25, hoch: 1300, an: 0.025, aus: 0.03, bleibt: 0.72, fall: 0.25 },
+  gesang: { pegel: 0.85, neigung: 0.9, hoch: 1500, an: 0.05, aus: 0.045, bleibt: 0.85, fall: 0.3, vokal: true, beben: 9 },
+  gezupft: { pegel: 1.45, neigung: 1.05, hoch: 1700, an: 0.006, aus: 0.05, bleibt: 0.4, fall: 0.45, alle: true },
+};
+const FARBE = 'weich';
+const TIEF = 230;
+
+// Was das Ohr von einer Frequenz mitbekommt (Bewertung A), 1 bei 1000 Hz
+function gehoer(f) {
+  const q = f * f;
+  return (1.2589 * 12194 ** 2 * q * q) / ((q + 20.6 ** 2) * Math.sqrt((q + 107.7 ** 2) * (q + 737.9 ** 2)) * (q + 12194 ** 2));
 }
 
-// Ein Ton. m = MIDI-Nummer, start in Sekunden (Audio-Zeit), dauer in Sekunden. art: 'klavier', 'stimme' oder 'orgel'
-export function ton(m, start, dauer, { art = 'klavier', staerke = 0.55, ziel = null } = {}) {
+// Teiltöne einer Tonhöhe: [Sinus-Anteil, Cosinus-Anteil] je Teilton
+export function teiltoene(m, eigen, farbe = FARBE) {
+  const k = KLANGFARBEN[farbe];
+  const f0 = 440 * 2 ** ((m - 69) / 12);
+  const hoch = k.hoch * (eigen ? 1.35 : 1);
+  const a = [];
+  for (let n = 1; n <= 16 && n * f0 < 5000; n++) {
+    const f = n * f0;
+    let w = n ** -k.neigung / Math.sqrt(1 + (TIEF / f) ** 4) / Math.sqrt(1 + (f / hoch) ** 4);
+    if (k.vokal) w *= 0.35 + Math.exp(-(((f - 620) / 260) ** 2)) + 0.6 * Math.exp(-(((f - 1080) / 220) ** 2)); // etwa ein offenes „o“
+    a.push(w);
+  }
+  const laut = Math.sqrt(a.reduce((s, w, i) => s + (w * gehoer((i + 1) * f0)) ** 2, 0));
+  // Ganz gleich laut hieße, tiefe Töne weit anzuheben. Deshalb nicht ganz.
+  const mass = (0.62 * k.pegel) / laut ** 0.88;
+  return a.map((w, i) => {
+    const phase = (-Math.PI * i * (i + 1)) / a.length;
+    return [w * mass * Math.cos(phase), w * mass * Math.sin(phase)];
+  });
+}
+
+// Eine Schwingung je Tonhöhe, für jeden Klang (AudioContext) neu
+let chorWellen = null;
+function welleChor(c, m, eigen, farbe) {
+  if (chorWellen?.c !== c) chorWellen = { c, je: new Map() };
+  const name = `${farbe} ${m} ${eigen}`;
+  if (!chorWellen.je.has(name)) {
+    const t = teiltoene(m, eigen, farbe);
+    const welle = c.createPeriodicWave(new Float32Array([0, ...t.map((x) => x[1])]), new Float32Array([0, ...t.map((x) => x[0])]), { disableNormalization: true });
+    chorWellen.je.set(name, welle);
+  }
+  return chorWellen.je.get(name);
+}
+
+// Ein Ton. m = MIDI-Nummer, start in Sekunden (Audio-Zeit), dauer in Sekunden. art: 'klavier', 'orgel',
+// 'chor' oder 'stimme' (Klang der Chorlieder, siehe KLANGFARBEN)
+export function ton(m, start, dauer, { art = 'klavier', staerke = 0.55, ziel = null, farbe = FARBE } = {}) {
   const c = audio();
   const f = 440 * 2 ** ((m - 69) / 12);
   const huelle = c.createGain();
   huelle.connect(ziel || gruppe);
   const spitze = staerke * 0.3;
-  const anschlag = art === 'orgel' ? 0.012 : 0.004;
+  const k = art === 'chor' || art === 'stimme' ? KLANGFARBEN[farbe] : null;
+  const anschlag = k ? Math.min(k.an, dauer / 3) : art === 'orgel' ? 0.012 : 0.004;
   huelle.gain.value = 0; // auch vor `start` still, die Schwingung läuft dort schon (rasterStart)
   huelle.gain.setValueAtTime(0, start);
   huelle.gain.linearRampToValueAtTime(spitze, start + anschlag);
   huelle.gain.setValueAtTime(spitze, Math.max(start + anschlag, start + dauer - 0.005));
-  huelle.gain.setTargetAtTime(0, start + dauer, art === 'klavier' ? 0.07 : 0.02);
+  huelle.gain.setTargetAtTime(0, start + dauer, k ? k.aus : art === 'klavier' ? 0.07 : 0.02);
 
   const los = rasterStart(start, f);
   const schwinger = () => {
@@ -245,15 +287,28 @@ export function ton(m, start, dauer, { art = 'klavier', staerke = 0.55, ziel = n
     o.connect(huelle);
     return;
   }
-  if (art === 'stimme') {
+  if (k) {
     const o = schwinger();
-    o.setPeriodicWave(welleStimme(c, m));
+    o.setPeriodicWave(welleChor(c, m, art === 'stimme', farbe));
     o.frequency.value = f;
-    const g = c.createGain();
-    g.gain.setValueAtTime(1, start);
-    g.gain.setTargetAtTime(STIMME_BLEIBT, start + 0.01, 0.35);
-    o.connect(g);
-    g.connect(huelle);
+    if (k.beben) {
+      const lfo = schwinger();
+      lfo.frequency.value = 5.2;
+      const hub = c.createGain(); // Cent
+      hub.gain.setValueAtTime(0, start);
+      hub.gain.setTargetAtTime(k.beben, start + 0.25, 0.2);
+      lfo.connect(hub);
+      hub.connect(o.detune);
+    }
+    if (art === 'stimme' || k.alle) {
+      const g = c.createGain();
+      g.gain.setValueAtTime(1, start);
+      g.gain.setTargetAtTime(k.bleibt, start + anschlag, k.fall);
+      o.connect(g);
+      g.connect(huelle);
+    } else {
+      o.connect(huelle);
+    }
     return;
   }
   // Klavier: Jeder Teilton klingt für sich ab. Die Teiltöne sind reine Vielfache, sonst reiben sie sich mit den anderen Stimmen

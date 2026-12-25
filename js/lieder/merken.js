@@ -32,8 +32,8 @@ export function setzeGemerkt(kennung, an) {
 }
 
 // ---------- Einstellungen je Lied (Claudes Wahl, 23.12.2026) ----------
-// { art, tempo, rolle, linie }: Ein neues Lied übt man langsam mit lauter eigener Stimme, ein bekanntes ohne sie.
-// Deshalb gilt jede Wahl nur für ihr Lied und steht beim nächsten Öffnen wieder da.
+// { art, tempo, rolle, linie }: Ein neues Lied hört man erst mit allen Stimmen, übt dann langsam die eigene und
+// singt ein bekanntes ohne sie. Deshalb gilt jede Wahl nur für ihr Lied und steht beim nächsten Öffnen wieder da.
 export const liedWahl = (kennung) => zustand().ueben?.wahl?.[kennung] || {};
 export function merkeWahl(kennung, wahl) {
   aendere((z) => {

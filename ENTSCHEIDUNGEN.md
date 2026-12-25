@@ -850,8 +850,17 @@ Daniels Bewertung zu sechs Punkten von Claude (Bereiche: BEREICHE.md).
 ## Bereich 10: Klang der Lieder (25.12.2026)
 
 - **Auftrag (Daniel, 25.12.2026):** „Bereich 10“ als nächster Bereich seiner Reihenfolge. Alles Folgende ist Claudes Wahl.
-- **Behoben, eigene Stimme bei langen Tönen:** Bei „laut“ und „Nur“ klang sie wie ein Klavier aus und war nach gut einer Sekunde leiser als die anderen Stimmen. Jetzt bleibt sie bis zum Ende des Tons stehen. Gemessen nach 1,5 Sekunden: vorher 3 dB leiser bis 2 dB lauter als die anderen zusammen, jetzt 6 bis 9 dB lauter.
-- **Behoben, Bass am Handy:** Ein kleiner Lautsprecher gibt tiefe Grundtöne kaum wieder. Mit einem nachgebildeten Handylautsprecher war „Bass laut“ leiser als die anderen. Tiefe Töne der eigenen Stimme haben jetzt mehr Obertöne. Auf einem echten Handy ist das nicht geprüft.
+- **Behoben, eigene Stimme bei langen Tönen:** Bei „laut“ und „Nur“ klang sie wie ein Klavier aus und war nach gut einer Sekunde leiser als die anderen Stimmen. Jetzt bleibt sie bis zum Ende des Tons stehen. Gemessen nach 1,5 Sekunden: vorher 3 dB leiser bis 2 dB lauter als die anderen zusammen, jetzt 6 bis 9 dB lauter. (Abstand am 26.12.2026 verringert.)
+- **Behoben, Bass am Handy:** Ein kleiner Lautsprecher gibt tiefe Grundtöne kaum wieder. Mit einem nachgebildeten Handylautsprecher war „Bass laut“ leiser als die anderen. Tiefe Töne der eigenen Stimme haben jetzt mehr Obertöne. Auf einem echten Handy ist das nicht geprüft. (Abgelöst am 26.12.2026: Es knarzte.)
 - **Behoben, gedruckte Tempi:** Bei D 100, R 36, R 41, R 42 und R 50 steht am Anfang eine Zahl, gespielt wurde mit 90. Jetzt gilt der Druck, in D 100 mit allen Wechseln. **Claudes Annahme:** Das „Allegro“ in D 100 (ab Takt 36) hat keine Zahl und läuft mit 116 wie die übrigen Chorteile.
-- „Più mosso“, „Largo“ und „rit.“ ohne Zahl werden weiter nicht gespielt.
+- „Più mosso“, „Largo“ und „rit.“ ohne Zahl werden weiter nicht gespielt. (Für die Wörter abgelöst am 26.12.2026, „rit.“ gilt weiter.)
 - Der Vorschlag zu den Tempowörtern der übrigen Lieder steht in UEBEN.md, „Vorschlag vom 25.12.2026: Tempo der Lieder“.
+
+## Lieder: Tempo nach dem Buch, „Alle Stimmen“ zuerst, neuer Ton (26.12.2026)
+
+- **Daniel, Tempo:** Von den Vorschlägen in UEBEN.md gewählt: „Wörter im Buch“, 61 Lieder bekommen ein Tempo nach dem gedruckten Wort.
+- **Claudes Wahl, Werte:** die Tabelle in UEBEN.md. 6/8, 9/8, 12/8 und 2/2 einzeln, weil man dort andere Schläge zählt. In 17 Liedern gelten auch die Wörter mitten im Lied („Più mosso“, „Lento“, „a tempo“). „rit.“ wird weiter nicht gespielt.
+- **Daniel, Voreinstellung:** „Mach für das Abspielen als Standardeinstellung, die als erstes geöffnet wird, Alle Stimmen und nicht eigene Stimme laut.“ Was man bei einem Lied schon gewählt hat, bleibt für dieses Lied gemerkt (Claudes Wahl, 23.12.2026).
+- **Daniel, Klang:** „Gefühlt ist jetzt die eigene Stimme, vor allem bei Bass laut zu laut“, „Bei höherer Lautstärke übersteuern die Stimmen auf dem Handy und knarzen, vor allem bei Bass laut. Vielleicht anderen Ton zum Abspielen ausprobieren.“ Der Klang vom 25.12.2026 ist damit abgelöst.
+- **Claudes Wahl, neuer Ton „weich“** für alle Stimmen (`js/klang.js`, `KLANGFARBEN`), vorläufig, bis Daniel ihn gehört hat. Weniger tiefer Ton, weichere Obertöne, die eigene Stimme näher an den anderen. Dass das Knarzen vom Lautsprecher kommt, ist eine Annahme: In der App selbst übersteuerte nichts.
+- **Vorschlag zum Vergleichen:** drei Töne (weich, gesungen, angeschlagen) unter `geruest/klang.html`.

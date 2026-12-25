@@ -537,6 +537,8 @@ async function pruefeGeraet(browser, basis, geraet) {
     if (geraet.name === 'handy' && (await seite.locator('.reiter').isVisible())) melde('Die Reiter unten sind auf der Lied-Seite noch zu sehen');
     if (!(await ort()).startsWith('Tippe in die Noten')) melde('Der Hinweis zum Antippen der Noten fehlt');
     await bild('ueben-lied', { ganz: false });
+    // Beim ersten Öffnen eines Lieds hört man alle Stimmen (Daniel, 26.12.2026)
+    if ((await seite.locator('.lied-art[data-art="alle"]').getAttribute('aria-pressed')) !== 'true') melde('Beim ersten Öffnen ist nicht „Alle Stimmen“ gewählt');
     await start.click();
     await seite.locator('.lied-art[data-art="ohne"]').click();
     if ((await seite.locator('.lied-art[data-art="ohne"]').getAttribute('aria-pressed')) !== 'true') melde('Umschalten während des Spielens geht nicht');

@@ -128,7 +128,7 @@ function abspielTeil(lied, kf, geprueft, noten) {
   const wahl = liedWahl(lied.kennung);
   let rolle = [wahl.rolle, eigeneStimme, vorhanden[0]].find((r) => vorhanden.includes(r)) || null;
   let teilLinie = linien[wahl.linie]?.rolle === rolle ? wahl.linie : null; // bei geteilter Stimme: eine Linie oder null für beide
-  let art = ARTEN.some((a) => a.id === wahl.art) ? wahl.art : 'laut';
+  let art = ARTEN.some((a) => a.id === wahl.art) ? wahl.art : 'alle'; // zuerst alle Stimmen (Daniel, 26.12.2026)
   let tempo = wahl.tempo >= 0.5 && wahl.tempo <= 1.5 ? wahl.tempo : 1;
   let mitKlavier = wahl.klavier ?? true;
   const merke = (w) => merkeWahl(lied.kennung, w);
@@ -151,10 +151,10 @@ function abspielTeil(lied, kf, geprueft, noten) {
     const l = linien[i];
     if (l.rolle === 'klavier') return { laut: mitKlavier && art !== 'nur' ? 0.55 : 0, art: 'klavier' };
     const meine = eigene().includes(i);
-    if (art === 'alle' || !rolle) return { laut: 0.8, art: 'orgel' };
-    if (art === 'laut') return meine ? { laut: 1, art: 'stimme' } : { laut: 0.22, art: 'orgel' };
-    if (art === 'nur') return meine ? { laut: 1, art: 'stimme' } : { laut: 0, art: 'orgel' };
-    return meine ? { laut: 0, art: 'orgel' } : { laut: 0.8, art: 'orgel' };
+    if (art === 'alle' || !rolle) return { laut: 0.62, art: 'chor' };
+    if (art === 'laut') return meine ? { laut: 1, art: 'stimme' } : { laut: 0.26, art: 'chor' };
+    if (art === 'nur') return meine ? { laut: 1, art: 'stimme' } : { laut: 0, art: 'chor' };
+    return meine ? { laut: 0, art: 'chor' } : { laut: 0.62, art: 'chor' };
   };
 
   // ---------- Bedienelemente ----------
@@ -286,8 +286,8 @@ function abspielTeil(lied, kf, geprueft, noten) {
     const c = audio();
     const t = c.currentTime + 0.1;
     stopAlles();
-    if (e.akkord.length) akkord(e.akkord, t, 1.4, { art: 'orgel', staerke: 0.35 });
-    toene.forEach((m, i) => ton(m, t + 1.6 * (i + 1), 1.4, { art: 'klavier', staerke: 0.6 }));
+    if (e.akkord.length) akkord(e.akkord, t, 1.4, { art: 'chor', staerke: 0.24 });
+    toene.forEach((m, i) => ton(m, t + 1.6 * (i + 1), 1.4, { art: 'stimme', staerke: 0.45 }));
     zeigeOrt(!rolle ? 'So klingt es ab hier' : !toene.length ? `${ROLLEN_NAME[rolle]} singt hier nicht` : `Erst alle, dann ${toene.length > 1 ? 'die Töne' : 'der Ton'} für ${ROLLEN_NAME[rolle]}`);
   };
   strahl.oninput = () => {
@@ -395,7 +395,7 @@ function abspielTeil(lied, kf, geprueft, noten) {
     if ('linie' in w) teilLinie = w.linie;
     if ('art' in w) art = w.art;
     // Die eigene Stimme steht in den Einstellungen und wird hier nicht festgehalten
-    merke({ art, rolle: rolle === eigeneStimme ? null : rolle, linie: teilLinie });
+    merke({ ...('art' in w && { art }), rolle: rolle === eigeneStimme ? null : rolle, linie: teilLinie });
     zeichneWahl();
     if (spieler) spieler.mische();
   };

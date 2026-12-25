@@ -1,7 +1,7 @@
 // Chorlieder anhören: aus der Klangfassung (js/lieder/musicxml.js) einen Zeitplan in Sekunden machen.
 // Rein rechnerisch, ohne Klang, damit die Prüfung ohne Browser läuft.
 
-const STANDARD_TEMPO = 90; // Viertel pro Minute, wenn die Noten keine Zahl angeben (Claudes Wahl)
+const STANDARD_TEMPO = 90; // Viertel pro Minute, wenn im Buch weder Zahl noch Tempowort steht (Claudes Wahl)
 const EPS = 1e-6;
 
 // Stellen im Ablauf zum Auswählen: [{ pos, takt, text }]. Kommt ein Takt mehrmals vor, steht das dabei.
