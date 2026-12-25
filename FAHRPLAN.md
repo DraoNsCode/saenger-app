@@ -103,7 +103,7 @@ Daniel bewertet die App Bereich für Bereich, Aufteilung in [BEREICHE.md](BEREIC
 - **Konto löschen (25.12.2026):** unter „Ich“, „Deine Daten“. Die Funktion `konto-loeschen` (Quelle `supabase/saenger/konto-loeschen/index.ts`) löscht nur das Konto, dessen Zugangstoken mitkommt. Der Fortschritt in der Datenbank geht dabei mit.
 - **Passwort vergessen (25.12.2026):** Daniel vergibt unter „Ich“, „Für die Chorleitung“ ein neues (Funktion `passwort-setzen`). Das darf nur, wer in der Tabelle `leitung` steht (`supabase/saenger/leitung.sql`), eingetragen wird im SQL-Editor. Mails gehen ohne eigenen Maildienst nur an Adressen des eigenen Supabase-Teams (https://supabase.com/docs/guides/auth/auth-smtp).
 - **Passwort ändern (25.12.2026):** unter „Ich“, „Konto“, mit dem bisherigen Passwort (`passwortAendern` in `js/konto.js`).
-- **Offene Einstellung (Befund 25.12.2026):** „Allow new users to sign up“ ist im Projekt an. Die App braucht das nicht, weil `konto-anlegen` die Konten mit dem geheimen Schlüssel anlegt. Vorschlag: ausschalten (Authentication, Sign In / Providers), danach ein Konto mit Chor-Code anlegen und so prüfen.
+- **Registrierung an der App vorbei (25.12.2026):** „Allow new users to sign up“ ist aus (von Daniel umgestellt). `konto-anlegen` legt trotzdem Konten an, danach mit einem echten Konto geprüft.
 - **Lieder:** Die Funktion `saenger-lieder` im Projekt der Dirigenten-App gibt angemeldeten Sängern die Liste und befristete Links auf die PDFs (UEBEN.md, „Privat“). Bereitgestellt am 27.11.2026, nachdem Daniel die Wahl Claude überlassen hat.
 - **Fortschritt:** Tabelle `fortschritt`, eine Zeile je Konto, jeder liest und ändert nur die eigene (`js/abgleich.js`).
 - **Quelltexte** der Funktionen: `supabase/` im Repository.
