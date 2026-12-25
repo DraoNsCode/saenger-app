@@ -145,7 +145,7 @@ function zeige() {
   if (!zustand().stimme) {
     seite('', '', true);
     setzeStreifen(true);
-    // Nach der Stimmwahl die Einführung (Daniel, 25.12.2026). Die Stimme fehlt nur bei einem neuen Konto, also kommt sie einmal.
+    // Nach der Stimmwahl die Vorstellung der App (Daniel, 25.12.2026). Die Stimme fehlt nur bei einem neuen Konto, also kommt sie einmal.
     zeigeStart(inhalt, () => {
       if (hinweisNachStimmwahl()) zeigeStartbildschirm(inhalt, () => geheZu('#/willkommen'));
       else geheZu('#/willkommen');
@@ -160,7 +160,7 @@ function zeige() {
     case 'willkommen':
       seite('Willkommen', '', true);
       setzeStreifen(true);
-      zeigeWillkommen(inhalt);
+      aufraeumen = zeigeWillkommen(inhalt, () => geheZu(startAdresse()));
       break;
     case 'weg':
       seite('Garten', 'garten');

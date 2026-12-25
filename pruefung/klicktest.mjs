@@ -361,7 +361,7 @@ async function pruefeGeraet(browser, basis, geraet) {
       await android.evaluate(() => window.dispatchEvent(Object.assign(new Event('beforeinstallprompt'), { prompt: async () => (window.gefragt = true), userChoice: Promise.resolve({ outcome: 'accepted' }) })));
       await android.locator('.stimm-knopf').first().click();
       await android.getByRole('button', { name: 'Auf den Startbildschirm legen' }).click();
-      await android.waitForSelector('.seite-willkommen');
+      await android.waitForSelector('.seite-vorstellung');
       if (!(await android.evaluate(() => window.gefragt))) melde('Der Knopf fragt nicht nach dem Installieren');
       await android.evaluate(() => (location.hash = '#/einstellungen'));
       await android.waitForSelector('.seite-einstellungen');
@@ -377,20 +377,31 @@ async function pruefeGeraet(browser, basis, geraet) {
     await seite.evaluate(() => (location.hash = '#/weg'));
     await seite.waitForTimeout(150);
     await seite.locator('.stimm-knopf', { hasText: geraet.stimme }).click();
-    // Danach die Einführung (Daniel, 25.12.2026): eine Frage mit drei Antworten, ohne Scrollen und ohne abgeschnittenen Text
-    await seite.waitForSelector('.seite-willkommen', { timeout: 3000 });
-    await bild('willkommen');
+    // Danach die Vorstellung der App in drei Fenstern (Daniel, 25.12.2026), ohne Scrollen
+    const fenster = async (titel) => {
+      await seite.waitForSelector(`.vorstellung-fenster.da h1:has-text("${titel}")`, { timeout: 3000 });
+      await seite.waitForTimeout(1300); // die Schritte kommen nacheinander
+    };
     const groesse = seite.viewportSize();
-    for (const [width, height] of geraet.name === 'handy' ? [[390, 664], [360, 640], [375, 553]] : [[1280, 640], [1920, 1080]]) {
-      await seite.setViewportSize({ width, height });
-      const zuviel = await seite.evaluate(() => Math.max(document.documentElement.scrollHeight - innerHeight, ...[...document.querySelectorAll('.anfang-text')].map((t) => t.scrollHeight - t.parentElement.clientHeight)));
-      if (zuviel > 0) probleme.push(`${geraet.name}, ${wo}: Die Einführung passt bei ${width} x ${height} nicht (${zuviel} Punkte)`);
+    for (const titel of ['Üben', 'Lieder', 'Singen']) {
+      await fenster(titel);
+      await bild(`vorstellung-${titel}`);
+      for (const [width, height] of geraet.name === 'handy' ? [[390, 664], [360, 640], [375, 553]] : [[1280, 640], [1920, 1080]]) {
+        await seite.setViewportSize({ width, height });
+        const zuviel = await seite.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+        if (zuviel > 0) probleme.push(`${geraet.name}, ${wo}: Die Vorstellung passt bei ${width} x ${height} nicht (${zuviel} Punkte)`);
+      }
+      await seite.setViewportSize(groesse);
+      if (titel !== 'Singen') await seite.getByRole('button', { name: 'Weiter' }).click();
     }
-    await seite.setViewportSize(groesse);
-    await seite.locator('.anfang-karte', { hasText: 'Lieder' }).click();
-    await seite.waitForFunction(() => location.hash === '#/ueben/lieder', null, { timeout: 3000 });
+    await seite.getByRole('button', { name: 'Zurück' }).click();
+    await fenster('Lieder');
+    await seite.keyboard.press('ArrowRight');
+    await fenster('Singen');
+    await seite.getByRole('button', { name: 'Los geht’s' }).click();
+    await seite.waitForSelector('.seite-garten', { timeout: 3000 });
     await seite.evaluate(() => (location.hash = '#/willkommen'));
-    await seite.locator('.anfang-karte', { hasText: 'Üben' }).click();
+    await seite.getByRole('button', { name: 'Überspringen' }).click();
     await seite.waitForSelector('.seite-garten', { timeout: 3000 });
   });
 

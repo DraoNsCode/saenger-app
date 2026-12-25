@@ -1,37 +1,137 @@
-// Die ersten Schritte (Daniel, 25.12.2026: „den Startbildschirm-Hinweis und ein kurzes Onboarding“). Aufbau, Texte und Bilder
-// sind Claudes Wahl: kein Rundgang zum Durchtippen, sondern eine Frage, deren Antworten zugleich zeigen, was die App kann.
+// Die ersten Schritte (Daniel, 25.12.2026): der Hinweis zum Startbildschirm und „eine kurze, einfache Vorstellung der App in drei
+// Fenstern hintereinander, ein Fenster pro Funktion“. Aufbau, Texte und Bilder sind Claudes Wahl.
+import { zustand } from '../speicher.js';
 import { h, icon, blatt } from '../ui.js';
 import { geraet, kannInstallieren, installiere, merkeStartbildschirm, startbildschirmOffen } from '../startbildschirm.js';
 
-// ---------- Womit möchtest du anfangen? ----------
-const BEREICHE = [
-  { id: 'ueben', zeichen: 'garten', href: '#/weg', titel: 'Üben', text: 'Noten und Rhythmus lernen. Dabei wächst dein Garten.' },
-  { id: 'lieder', zeichen: 'lieder', href: '#/ueben/lieder', titel: 'Lieder', text: 'Chorlieder anhören und deine Stimme mitsingen.' },
-  { id: 'singen', zeichen: 'singen', href: '#/ueben/singen', titel: 'Singen', text: 'Dich einsingen und Rat finden, wenn es beim Singen hakt.' },
+// ---------- Vorstellung: drei Fenster hintereinander, eines je Funktion ----------
+// Jedes Fenster erklärt das Prinzip in drei Schritten mit kleinen Bildern (Daniel, 25.12.2026: „in einigen Schritten das
+// Prinzip erklären mit kleinen Bildchen“). Üben zeigt denselben Baum der Obstwiese kahl und in Blüte.
+const foto = (name) => h('img', { src: new URL(`../../bilder/${name}.webp`, import.meta.url).href, alt: '' });
+
+// Kleine Zeichnungen, der echten Ansicht nachgebaut. Alles in 240 x 200, damit Schrift und Formen mit dem Bild wachsen.
+const zeichnung = (inhalt) => {
+  const el = h('span', { class: 'mini' });
+  el.innerHTML = `<svg viewBox="0 0 240 200" aria-hidden="true"><rect class="m-grund" width="240" height="200"/>${inhalt}</svg>`;
+  return el;
+};
+const linien = (y, x1 = 20, x2 = 220) => [0, 1, 2, 3, 4].map((i) => `<path class="m-linie" d="M${x1} ${y + i * 10}H${x2}"/>`).join('');
+const note = (x, y, klasse = '') => `<g class="m-note ${klasse}"><ellipse cx="${x}" cy="${y}" rx="7.5" ry="5.6" transform="rotate(-20 ${x} ${y})"/><path d="M${x + 6.5} ${y - 2}V${y - 36}"/></g>`;
+const zeile = (y, hoch, text, klasse = '') => `<rect class="m-feld ${klasse}" x="16" y="${y}" width="208" height="${hoch}" rx="10"/><text class="m-text ${klasse}" x="120" y="${y + hoch / 2 + 6.5}" text-anchor="middle">${text}</text>`;
+const haken = (x, y) => `<path class="m-haken" d="M${x} ${y}l6 6 11-13"/>`;
+
+const uebung = () =>
+  zeichnung(
+    `<text class="m-text schmal" x="230" y="25" text-anchor="end">Wie ist der zweite Ton?</text>` +
+      `<rect class="m-feld" x="16" y="36" width="208" height="68" rx="10"/>${linien(52, 28, 212)}${note(88, 92)}${note(152, 77)}` +
+      `<rect class="m-feld gut" x="16" y="112" width="208" height="36" rx="10"/><text class="m-text gut" x="120" y="137" text-anchor="middle">Höher</text>${haken(190, 130)}` +
+      `<rect class="m-feld" x="16" y="155" width="208" height="36" rx="10"/><text class="m-text" x="120" y="180" text-anchor="middle">Tiefer</text>`
+  );
+const hoerwahl = (name) =>
+  zeichnung(
+    [['Alle Stimmen', false], [`${name} laut`, true], [`Nur ${name}`, false], [`Ohne ${name}`, false]]
+      .map(([text, an], i) => zeile(12 + i * 45, 40, text, an ? 'an' : ''))
+      .join('')
+  );
+const mitlaufen = () =>
+  zeichnung(
+    `<rect class="m-blatt" width="240" height="200"/><rect class="m-stelle" x="92" y="14" width="66" height="78" rx="6"/>` +
+      [34, 134].map((y) => `${linien(y)}<path class="m-strich" d="M20 ${y}v40M92 ${y}v40M158 ${y}v40M220 ${y}v40"/>`).join('') +
+      [[40, 64], [68, 54], [110, 49], [138, 59], [176, 54], [202, 64], [40, 159], [68, 154], [110, 164], [138, 169], [176, 159], [202, 164]].map(([x, y]) => note(x, y)).join('')
+  );
+const hakt = () => zeichnung(zeile(14, 50, 'Hohe Töne werden eng', 'schmal') + zeile(75, 50, 'Mir geht die Luft aus', 'schmal an') + zeile(136, 50, 'Meine Stimme kippt um', 'schmal'));
+const rat = () =>
+  zeichnung(
+    `<rect class="m-feld" x="16" y="14" width="208" height="172" rx="10"/><text class="m-titel" x="32" y="46">Das hilft gleich</text>` +
+      [70, 98].map((y, i) => `${haken(32, y)}<path class="m-zeile" d="M62 ${y}H${i ? 176 : 204}"/>`).join('') +
+      `<rect class="m-feld gut" x="30" y="124" width="180" height="46" rx="9"/><path class="m-pfeil" d="M46 136v22l18-11z"/><text class="m-text gut" x="76" y="153">Übung</text>`
+  );
+
+const NAME = { S: 'Sopran', A: 'Alt', T: 'Tenor', B: 'Bass' };
+const fenster = (name) => [
+  {
+    zeichen: 'garten',
+    titel: 'Üben',
+    schritte: [
+      [foto('anfang-garten-leer'), 'Du fängst in einem leeren Garten an.'],
+      [uebung(), 'Du machst kurze Übungen zu Noten und Rhythmus.'],
+      [foto('anfang-garten-voll'), 'Mit jeder geschafften Übung füllt sich der Garten mit Leben.'],
+    ],
+  },
+  {
+    zeichen: 'lieder',
+    titel: 'Lieder',
+    schritte: [
+      [foto('anfang-lieder'), 'Du suchst dir ein Chorlied aus.'],
+      [hoerwahl(name), `Du wählst, was du hörst. Zum Beispiel den ${name} lauter als die anderen Stimmen.`],
+      [mitlaufen(), 'Du singst mit. In den Noten siehst du, wo das Lied gerade ist.'],
+    ],
+  },
+  {
+    zeichen: 'singen',
+    titel: 'Singen',
+    schritte: [
+      [foto('anfang-singen'), 'Du singst dich zu Hause ein, Schritt für Schritt.'],
+      [hakt(), 'Oder hakt beim Singen etwas? Dann tippst du an, was es ist.'],
+      [rat(), 'Du bekommst Rat und passende Übungen.'],
+    ],
+  },
 ];
 
-export function zeigeWillkommen(wurzel) {
-  const wo = matchMedia('(min-width: 1000px)').matches ? 'links' : 'unten';
-  wurzel.replaceChildren(
+export function zeigeWillkommen(wurzel, fertig) {
+  let nr = 0;
+  const FENSTER = fenster(NAME[zustand().stimme] || 'Sopran');
+  const letztes = FENSTER.length - 1;
+  const inhalte = FENSTER.map((f) =>
     h(
-      'section',
-      { class: 'seite seite-start seite-willkommen' },
-      h('h1', { class: 'start-titel' }, 'Womit möchtest du anfangen?'),
-      h(
-        'div',
-        { class: 'anfang' },
-        ...BEREICHE.map((b) =>
-          h(
-            'a',
-            { class: 'anfang-karte', href: b.href },
-            h('img', { src: new URL(`../../bilder/anfang-${b.id}.webp`, import.meta.url).href, alt: '', width: 880, height: 660 }),
-            h('span', { class: 'anfang-text' }, h('strong', {}, icon(b.zeichen, 24), b.titel), h('span', {}, b.text))
-          )
-        )
-      ),
-      h('p', { class: 'anfang-fuss' }, `Alles findest du auch ${wo} in der Leiste.`)
+      'div',
+      { class: 'vorstellung-fenster' },
+      h('h1', {}, icon(f.zeichen, 30), f.titel),
+      h('ol', {}, ...f.schritte.map(([bild, text]) => h('li', {}, h('span', { class: 'vorstellung-bild', 'aria-hidden': 'true' }, bild), h('p', {}, text))))
     )
   );
+  const punkte = FENSTER.map(() => h('span', {}));
+  const weiter = h('button', { class: 'knopf haupt breit', type: 'button', onclick: () => (nr === letztes ? fertig() : zeige(nr + 1)) });
+  const zurueck = h('button', { class: 'text-knopf', type: 'button', onclick: () => zeige(nr - 1) }, 'Zurück');
+  const ueberspringen = h('button', { class: 'text-knopf', type: 'button', onclick: fertig }, 'Überspringen');
+  const stand = h('div', { class: 'vorstellung-punkte', role: 'img' }, ...punkte);
+
+  function zeige(n) {
+    nr = Math.max(0, Math.min(letztes, n));
+    [inhalte, punkte].forEach((reihe) => reihe.forEach((el, i) => el.classList.toggle('da', i === nr)));
+    // Alle drei Fenster liegen übereinander, damit die Karte gleich hoch bleibt und der Knopf nicht springt
+    inhalte.forEach((el, i) => el.setAttribute('aria-hidden', i === nr ? 'false' : 'true'));
+    stand.setAttribute('aria-label', `Fenster ${nr + 1} von ${FENSTER.length}`);
+    weiter.textContent = nr === letztes ? 'Los geht’s' : 'Weiter';
+    zurueck.style.visibility = nr ? '' : 'hidden';
+    ueberspringen.style.visibility = nr === letztes ? 'hidden' : '';
+  }
+
+  // Auch mit dem Finger wischen und am PC mit den Pfeiltasten
+  let ab = null;
+  const seite = h(
+    'section',
+    {
+      class: 'seite seite-start seite-vorstellung',
+      ontouchstart: (e) => (ab = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null),
+      ontouchend: (e) => {
+        if (!ab) return;
+        const x = e.changedTouches[0].clientX - ab[0];
+        const y = e.changedTouches[0].clientY - ab[1];
+        ab = null;
+        if (Math.abs(x) > 50 && Math.abs(x) > 2 * Math.abs(y)) zeige(nr + (x < 0 ? 1 : -1));
+      },
+    },
+    h('div', { class: 'vorstellung-karte' }, h('div', { class: 'vorstellung-inhalt', 'aria-live': 'polite' }, ...inhalte), h('div', { class: 'vorstellung-fuss' }, weiter, zurueck, stand, ueberspringen))
+  );
+  const taste = (e) => {
+    if (e.key === 'ArrowRight') zeige(nr + 1);
+    else if (e.key === 'ArrowLeft') zeige(nr - 1);
+  };
+  document.addEventListener('keydown', taste);
+  zeige(0);
+  wurzel.replaceChildren(seite);
+  return () => document.removeEventListener('keydown', taste);
 }
 
 // ---------- Startbildschirm ----------

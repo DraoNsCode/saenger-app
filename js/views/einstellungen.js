@@ -199,7 +199,7 @@ export function zeigeEinstellungen(wurzel) {
           },
           'Konto löschen'
         ),
-        h('p', { class: 'daten-fuss' }, datenschutzKnopf(), h('a', { class: 'text-knopf', href: '#/willkommen' }, 'Einführung ansehen'))
+        h('p', { class: 'daten-fuss' }, datenschutzKnopf(), h('a', { class: 'text-knopf', href: '#/willkommen' }, 'Vorstellung der App ansehen'))
       )
     )
   );

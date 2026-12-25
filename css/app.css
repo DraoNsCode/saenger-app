@@ -4904,7 +4904,7 @@ body.in-runde #inhalt:has(> .seite-start) {
 }
 
 /* ---------- Die ersten Schritte (js/views/willkommen.js) ----------
-   Dieselbe Farbwelt wie die Anmeldung. Am Handy drei breite Karten untereinander, am PC drei Bilder nebeneinander. */
+   Dieselbe Farbwelt wie die Anmeldung. Vorstellung am Handy mit den Schritten untereinander, am PC nebeneinander. */
 #inhalt > .seite-startbildschirm {
   --karte: 480px;
 }
@@ -4965,117 +4965,345 @@ body.in-runde #inhalt:has(> .seite-start) {
   background: #fff;
   vertical-align: middle;
 }
-#inhalt > .seite-willkommen {
+/* Vorstellung in drei Fenstern, jedes mit drei Schritten. Handy: Bild und Text je Zeile. --bild: Höhe der kleinen Bilder */
+#inhalt > .seite-vorstellung {
   max-width: none;
   justify-content: center;
-  gap: clamp(8px, 1.8dvh, 18px);
+  padding: 12px;
 }
-.seite-willkommen::before {
+.seite-vorstellung::before {
   inset: 0;
   height: auto;
-  background: radial-gradient(120% 80% at 30% 10%, #48633f, #2c4a31 45%, #21351f);
+  background: radial-gradient(120% 70% at 50% 25%, #3d5a3c, #2c4a31 50%, #21351f);
   -webkit-mask-image: none;
   mask-image: none;
 }
-.seite-willkommen .start-titel {
-  max-width: 460px;
-  text-align: center;
-  text-wrap: balance;
-}
-/* Kleine Handys und Safari mit Leisten: der Titel in einer Zeile, damit die Karten Platz haben */
-@media (max-width: 759px) and (max-height: 700px) {
-  .seite-willkommen .start-titel {
-    font-size: min(2rem, 7.4vw);
-    white-space: nowrap;
-  }
-}
-.anfang {
-  display: grid;
-  gap: clamp(8px, 1.6dvh, 16px);
+.vorstellung-karte {
+  --bild: clamp(84px, min(32vw, (100dvh - 236px) / 3), 150px);
+  position: relative;
+  box-sizing: border-box;
   width: 100%;
   max-width: 460px;
-}
-.anfang-karte {
-  display: grid;
-  grid-template-columns: 44% 1fr;
-  height: clamp(130px, 23dvh, 176px);
-  overflow: hidden;
-  border-radius: 20px;
+  padding: clamp(12px, 2.2dvh, 22px) 18px 4px;
+  border-radius: 22px;
   background: var(--blatt);
-  color: var(--tinte);
-  text-decoration: none;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
-  transition: transform 0.15s;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
 }
-.anfang-karte:active {
-  transform: scale(0.985);
+.vorstellung-inhalt {
+  display: grid;
 }
-.anfang-karte img {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  object-fit: cover;
+.vorstellung-fenster {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s;
 }
-.anfang-text {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
-  padding: 8px 14px 8px 16px;
-  line-height: 1.32;
+.vorstellung-fenster.da {
+  visibility: visible;
+  opacity: 1;
 }
-.anfang-text strong {
+.vorstellung-fenster h1 {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font: 600 1.55rem/1.1 var(--titel);
+  gap: 10px;
+  margin: 0 0 clamp(8px, 1.6dvh, 16px);
+  padding: 0;
+  font: 600 1.9rem/1.1 var(--titel);
   color: var(--moos);
 }
-.anfang-fuss {
+.vorstellung-fenster ol {
+  display: grid;
+  gap: clamp(8px, 1.6dvh, 16px);
   margin: 0;
-  color: #f1ead0;
-  font-size: 0.95rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: schritt;
+}
+.vorstellung-fenster li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 16px;
+  counter-increment: schritt;
+}
+.vorstellung-fenster p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.vorstellung-bild {
+  position: relative;
+  height: var(--bild);
+  aspect-ratio: 6 / 5;
+}
+.vorstellung-bild::after {
+  content: counter(schritt);
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--blatt);
+  border-radius: 50%;
+  background: var(--moos);
+  color: #fff;
+  font: 700 0.95rem/26px var(--schrift);
   text-align: center;
 }
-@media (max-width: 380px) and (max-height: 700px) {
-  .anfang-karte {
-    grid-template-columns: 40% 1fr;
-    height: clamp(136px, 24dvh, 160px);
+.vorstellung-bild img,
+.vorstellung-bild .mini {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  object-fit: cover;
+  overflow: hidden;
+}
+.vorstellung-bild .mini {
+  border: 1px solid var(--linie);
+}
+.mini svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.m-grund {
+  fill: var(--papier);
+}
+.m-blatt {
+  fill: #fff;
+}
+.m-feld {
+  fill: var(--blatt);
+  stroke: var(--linie);
+  stroke-width: 2;
+}
+.m-feld.gut {
+  fill: var(--gruen-hell);
+  stroke: var(--gruen);
+}
+.m-feld.an {
+  fill: var(--moos);
+  stroke: var(--moos);
+}
+.m-text {
+  fill: var(--tinte);
+  font: 700 22px var(--schrift);
+}
+.m-text.schmal {
+  font-size: 16.5px;
+}
+.m-text.gut {
+  fill: #35591f;
+}
+.m-text.an {
+  fill: #fff;
+}
+.m-titel {
+  fill: var(--tinte);
+  font: 600 25px var(--titel);
+}
+.m-linie {
+  stroke: #8b9285;
+  stroke-width: 1.5;
+}
+.m-strich {
+  stroke: #15233f;
+  stroke-width: 1.8;
+}
+.m-note {
+  fill: #15233f;
+  stroke: #15233f;
+  stroke-width: 2.2;
+}
+.m-stelle {
+  fill: #cfdec4;
+}
+.m-haken {
+  fill: none;
+  stroke: var(--gruen);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.m-zeile {
+  stroke: #b9c0a8;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.m-pfeil {
+  fill: #35591f;
+}
+.vorstellung-fuss {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-top: clamp(10px, 2dvh, 20px);
+}
+.vorstellung-fuss .knopf {
+  grid-column: 1 / -1;
+}
+.vorstellung-fuss .text-knopf {
+  justify-self: start;
+  min-height: 44px;
+}
+.vorstellung-fuss .text-knopf:last-child {
+  justify-self: end;
+}
+.vorstellung-punkte {
+  display: flex;
+  gap: 9px;
+}
+.vorstellung-punkte span {
+  width: 9px;
+  height: 9px;
+  border-radius: 5px;
+  background: var(--linie);
+  transition: width 0.3s, background 0.3s;
+}
+.vorstellung-punkte .da {
+  width: 24px;
+  background: var(--moos);
+}
+/* Die Schritte kommen nacheinander */
+@media (prefers-reduced-motion: no-preference) {
+  .vorstellung-fenster.da li {
+    animation: vorstellung-schritt 0.5s both;
   }
-  .anfang-text {
-    padding: 6px 10px 6px 14px;
-    font-size: 0.97rem;
+  .vorstellung-fenster.da li:nth-child(2) {
+    animation-delay: 0.35s;
+  }
+  .vorstellung-fenster.da li:nth-child(3) {
+    animation-delay: 0.7s;
   }
 }
+@keyframes vorstellung-schritt {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+/* Tablet hochkant */
+@media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .vorstellung-karte {
+    --bild: clamp(150px, 21dvh, 230px);
+    max-width: 620px;
+    padding: 32px 36px 14px;
+  }
+  .vorstellung-fenster h1 {
+    font-size: 2.6rem;
+  }
+  .vorstellung-fenster li {
+    gap: 28px;
+  }
+  .vorstellung-fenster p {
+    font-size: 1.4rem;
+  }
+}
+/* Quer und breit: die drei Schritte als Bilderfolge nebeneinander, direkt auf dem dunklen Grund */
 @media (min-width: 760px) and (min-aspect-ratio: 1/1) {
-  #inhalt > .seite-willkommen {
-    gap: clamp(14px, 3.6dvh, 40px);
-  }
-  .seite-willkommen .start-titel {
+  .vorstellung-karte {
+    --bild: clamp(120px, 100dvh - 380px, 290px);
+    width: auto;
     max-width: none;
-    font-size: clamp(2rem, 6dvh, 3.4rem);
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    color: #f6f1dd;
   }
-  .anfang {
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(14px, 2vw, 28px);
-    max-width: min(1160px, 160dvh);
+  .vorstellung-fenster h1 {
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: clamp(10px, 4dvh, 36px);
+    font-size: clamp(2rem, 6.5dvh, 3.4rem);
+    color: #f7e9bd;
   }
-  .anfang-karte {
-    grid-template: auto 1fr / 1fr;
-    height: auto;
+  .vorstellung-fenster h1 svg {
+    width: 1em;
+    height: 1em;
   }
-  .anfang-karte img {
-    height: auto;
-    aspect-ratio: 4 / 3;
+  .vorstellung-fenster ol {
+    grid-template-columns: repeat(3, calc(var(--bild) * 1.2));
+    justify-content: center;
+    gap: clamp(20px, 3vw, 44px);
   }
-  .anfang-text {
-    justify-content: flex-start;
-    gap: 8px;
-    padding: 18px 20px 22px;
-    font-size: 1.08rem;
+  .vorstellung-fenster li {
+    display: block;
   }
-  .anfang-karte:hover {
-    transform: translateY(-5px);
+  .vorstellung-bild {
+    display: block;
+  }
+  .vorstellung-bild::after {
+    top: -12px;
+    left: -12px;
+    width: 34px;
+    height: 34px;
+    border-color: #2c4a31;
+    background: #f7e9bd;
+    color: #263f29;
+    font-size: 1.15rem;
+    line-height: 34px;
+  }
+  .vorstellung-bild img,
+  .vorstellung-bild .mini {
+    border: 0;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  }
+  .vorstellung-fenster p {
+    margin-top: clamp(8px, 2dvh, 18px);
+    font-size: clamp(1rem, 2.4dvh, 1.2rem);
+    line-height: 1.4;
+  }
+  .vorstellung-fuss {
+    width: 360px;
+    margin: clamp(10px, 4dvh, 36px) auto 0;
+  }
+  .vorstellung-karte .knopf.haupt {
+    background: #f7e9bd;
+    color: #263f29;
+  }
+  .vorstellung-karte .knopf.haupt:hover {
+    background: #fff6d6;
+  }
+  .vorstellung-karte .text-knopf {
+    color: #e6e2cb;
+  }
+  .vorstellung-punkte span {
+    background: rgba(247, 233, 189, 0.35);
+  }
+  .vorstellung-punkte .da {
+    background: #f7e9bd;
+  }
+}
+/* Großer Monitor. .seite-start vergrößert dort zusätzlich auf das 1,2-Fache */
+@media (min-width: 1700px) and (min-height: 950px) {
+  .vorstellung-karte {
+    --bild: 340px;
+  }
+  .vorstellung-fenster p {
+    font-size: 1.3rem;
+  }
+}
+/* Handy quer: alle Knöpfe in einer Zeile */
+@media (min-width: 640px) and (max-height: 480px) {
+  .vorstellung-karte {
+    --bild: clamp(100px, 100dvh - 260px, 150px);
+  }
+  .vorstellung-fenster ol {
+    grid-template-columns: repeat(3, minmax(0, 230px));
+  }
+  .vorstellung-fuss {
+    grid-template-columns: 90px 1fr 60px 110px;
+    gap: 14px;
+    width: 560px;
+  }
+  .vorstellung-fuss .knopf {
+    grid-column: 2;
+  }
+  .vorstellung-fuss .text-knopf:not(:last-child) {
+    grid-area: 1 / 1;
   }
 }
 
