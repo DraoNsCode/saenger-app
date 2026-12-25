@@ -332,6 +332,44 @@ async function pruefeGeraet(browser, basis, geraet) {
     await seite.evaluate(() => localStorage.setItem('choristen-app/konto', JSON.stringify({ token: 'probe', erneuern: 'probe', bis: Date.now() + 24 * 3600000, email: 'probe@example.org' })));
   });
 
+  // Startbildschirm (Daniel, 25.12.2026): auf dem iPhone vor dem Anmelden, nur einmal; auf Android nach der Stimmwahl mit Knopf
+  if (geraet.name === 'handy' && !SAFARI) {
+    await schritt('startbildschirm', async () => {
+      const melde = (text) => probleme.push(`${geraet.name}, ${wo}: ${text}`);
+      const anderes = async (userAgent) => {
+        const k = await browser.newContext({ viewport: { width: 375, height: 553 }, hasTouch: true, userAgent, serviceWorkers: 'block' });
+        const s = await k.newPage();
+        s.setDefaultTimeout(5000);
+        await s.route(/supabase\.co/, (r) => r.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' }, body: '[]' }));
+        return [k, s];
+      };
+      const [k1, iphone] = await anderes('Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1');
+      await iphone.goto(basis);
+      await iphone.waitForSelector('.schritte');
+      if (await iphone.evaluate(() => document.documentElement.scrollHeight > innerHeight)) melde('Der Hinweis passt auf einem kleinen iPhone nicht auf den Bildschirm');
+      await iphone.getByRole('button', { name: 'Ohne Home-Bildschirm weiter' }).click();
+      await iphone.waitForSelector('.seite-anmeldung');
+      await iphone.reload();
+      await iphone.waitForSelector('.seite-start');
+      if (await iphone.locator('.schritte').count()) melde('Der Hinweis kommt nach dem Wegtippen wieder');
+      await k1.close();
+
+      const [k2, android] = await anderes('Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36');
+      await android.addInitScript(() => localStorage.setItem('choristen-app/konto', JSON.stringify({ token: 'probe', erneuern: 'probe', bis: Date.now() + 24 * 3600000, email: 'probe@example.org' })));
+      await android.goto(basis);
+      await android.waitForSelector('.stimm-knopf');
+      await android.evaluate(() => window.dispatchEvent(Object.assign(new Event('beforeinstallprompt'), { prompt: async () => (window.gefragt = true), userChoice: Promise.resolve({ outcome: 'accepted' }) })));
+      await android.locator('.stimm-knopf').first().click();
+      await android.getByRole('button', { name: 'Auf den Startbildschirm legen' }).click();
+      await android.waitForSelector('.seite-willkommen');
+      if (!(await android.evaluate(() => window.gefragt))) melde('Der Knopf fragt nicht nach dem Installieren');
+      await android.evaluate(() => (location.hash = '#/einstellungen'));
+      await android.waitForSelector('.seite-einstellungen');
+      if (await android.getByText('App auf dem Startbildschirm').count()) melde('Unter „Ich“ steht der Hinweis noch, obwohl die App installiert ist');
+      await k2.close();
+    });
+  }
+
   await schritt('start', async () => {
     await seite.goto(basis, { waitUntil: 'networkidle' });
     await bild('start');
@@ -339,6 +377,20 @@ async function pruefeGeraet(browser, basis, geraet) {
     await seite.evaluate(() => (location.hash = '#/weg'));
     await seite.waitForTimeout(150);
     await seite.locator('.stimm-knopf', { hasText: geraet.stimme }).click();
+    // Danach die Einführung (Daniel, 25.12.2026): eine Frage mit drei Antworten, ohne Scrollen und ohne abgeschnittenen Text
+    await seite.waitForSelector('.seite-willkommen', { timeout: 3000 });
+    await bild('willkommen');
+    const groesse = seite.viewportSize();
+    for (const [width, height] of geraet.name === 'handy' ? [[390, 664], [360, 640], [375, 553]] : [[1280, 640], [1920, 1080]]) {
+      await seite.setViewportSize({ width, height });
+      const zuviel = await seite.evaluate(() => Math.max(document.documentElement.scrollHeight - innerHeight, ...[...document.querySelectorAll('.anfang-text')].map((t) => t.scrollHeight - t.parentElement.clientHeight)));
+      if (zuviel > 0) probleme.push(`${geraet.name}, ${wo}: Die Einführung passt bei ${width} x ${height} nicht (${zuviel} Punkte)`);
+    }
+    await seite.setViewportSize(groesse);
+    await seite.locator('.anfang-karte', { hasText: 'Lieder' }).click();
+    await seite.waitForFunction(() => location.hash === '#/ueben/lieder', null, { timeout: 3000 });
+    await seite.evaluate(() => (location.hash = '#/willkommen'));
+    await seite.locator('.anfang-karte', { hasText: 'Üben' }).click();
     await seite.waitForSelector('.seite-garten', { timeout: 3000 });
   });
 

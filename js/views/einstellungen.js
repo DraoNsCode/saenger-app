@@ -6,6 +6,7 @@ import { setzeLautstaerke, spieleFolge, audio } from '../klang.js';
 import { angemeldetAls, abmelden, kontoLoeschen, istLeitung, meldung } from '../konto.js';
 import { sichern, stoppeAbgleich } from '../abgleich.js';
 import { datenschutzKnopf } from './datenschutz.js';
+import { startbildschirmKnopf, schirm } from './willkommen.js';
 import { zeigePasswortAendern, zeigePasswortSetzen } from './passwort.js';
 
 export function stimmWahl(beiWahl) {
@@ -77,6 +78,7 @@ export function zeigeEinstellungen(wurzel) {
   );
   chorleitung.hidden = true;
   istLeitung().then((ja) => (chorleitung.hidden = !ja));
+  const startbildschirm = startbildschirmKnopf(neuZeichnen);
   wurzel.replaceChildren(
     h(
       'section',
@@ -114,6 +116,8 @@ export function zeigeEinstellungen(wurzel) {
           )
         )
       ),
+      // Verschwindet, sobald die App vom Startbildschirm läuft (Daniel, 25.12.2026)
+      startbildschirm ? gruppe(`App auf dem ${schirm()}`, h('p', { class: 'unterzeile' }, 'Dann öffnest du sie wie jede andere App.'), startbildschirm) : null,
       // Die Frage nach dem Trinkhalm ist seit 10.12.2026 weg (Daniel: „unnötig“, ENTSCHEIDUNGEN.md „Kein Trinkhalm in den Einstellungen“)
       gruppe(
         'Konto',
@@ -195,7 +199,7 @@ export function zeigeEinstellungen(wurzel) {
           },
           'Konto löschen'
         ),
-        h('p', { class: 'daten-fuss' }, datenschutzKnopf())
+        h('p', { class: 'daten-fuss' }, datenschutzKnopf(), h('a', { class: 'text-knopf', href: '#/willkommen' }, 'Einführung ansehen'))
       )
     )
   );

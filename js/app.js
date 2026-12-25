@@ -13,6 +13,8 @@ import { zeigeScheune } from './views/scheune.js';
 import { zeigeUeben, seitenTitel } from './views/ueben.js';
 import { zeigeEinstellungen, zeigeStart } from './views/einstellungen.js';
 import { zeigeAnmeldung } from './views/anmeldung.js';
+import { zeigeWillkommen, zeigeStartbildschirm } from './views/willkommen.js';
+import { hinweisVorAnmeldung, hinweisNachStimmwahl } from './startbildschirm.js';
 import { angemeldetAls, holeAufsGeraet } from './konto.js';
 import { vergissLieder } from './lieder/geraet.js';
 import { starteVorrat } from './vorrat.js';
@@ -126,6 +128,10 @@ function zeige() {
     vergissLieder();
     seite('Anmelden', '', true);
     setzeStreifen(true);
+    if (hinweisVorAnmeldung()) {
+      zeigeStartbildschirm(inhalt, zeige);
+      return;
+    }
     zeigeAnmeldung(inhalt, async () => {
       ladeRepertoire();
       await starteAbgleich();
@@ -139,7 +145,11 @@ function zeige() {
   if (!zustand().stimme) {
     seite('', '', true);
     setzeStreifen(true);
-    zeigeStart(inhalt, () => geheZu(startAdresse()));
+    // Nach der Stimmwahl die Einführung (Daniel, 25.12.2026). Die Stimme fehlt nur bei einem neuen Konto, also kommt sie einmal.
+    zeigeStart(inhalt, () => {
+      if (hinweisNachStimmwahl()) zeigeStartbildschirm(inhalt, () => geheZu('#/willkommen'));
+      else geheZu('#/willkommen');
+    });
     return;
   }
 
@@ -147,6 +157,11 @@ function zeige() {
     case undefined:
       geheZu(startAdresse());
       return;
+    case 'willkommen':
+      seite('Willkommen', '', true);
+      setzeStreifen(true);
+      zeigeWillkommen(inhalt);
+      break;
     case 'weg':
       seite('Garten', 'garten');
       aufraeumen = zeigeGarten(inhalt);

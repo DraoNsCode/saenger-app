@@ -64,6 +64,12 @@ const SVG = {
   oeffnen: '<path d="M10 5.5H6.5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V14M13.5 4.5h6v6M19 5l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   // Pflege-Zeichen (Baustein J): eine Übung zum Wiederholen
   giesskanne: '<path d="M5 10h9.5v9a1.2 1.2 0 0 1-1.2 1.2H6.2A1.2 1.2 0 0 1 5 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 11.8H3.9a1.6 1.6 0 0 0-1.6 1.6v1.8a1.6 1.6 0 0 0 1.6 1.6H5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14.5 17.5l5.2-6.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18.2 9.6l3.2 2.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M21.6 7.6v.01M19.6 6.4v.01M22.8 9.9v.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  // Zeichen aus den Menüs von Safari und Chrome (js/views/willkommen.js)
+  teilen: '<path d="M8.5 9.5H7a1.6 1.6 0 0 0-1.6 1.6v7.8A1.6 1.6 0 0 0 7 20.5h10a1.6 1.6 0 0 0 1.6-1.6v-7.8A1.6 1.6 0 0 0 17 9.5h-1.5M12 15V3.5M8.5 6.8L12 3.4l3.5 3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  dazu: '<rect x="4" y="4" width="16" height="16" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8.2v7.6M8.2 12h7.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  punkte: '<circle cx="5.5" cy="12" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/><circle cx="18.5" cy="12" r="1.9" fill="currentColor"/>',
+  punkteHoch: '<circle cx="12" cy="5.5" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/><circle cx="12" cy="18.5" r="1.9" fill="currentColor"/>',
+  seitenmenue: '<path d="M4 6.5h16M4 12h16M4 17.5h10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
   schloss: '<rect x="5.5" y="10.5" width="13" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
 };
 

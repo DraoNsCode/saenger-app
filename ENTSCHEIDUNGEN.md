@@ -780,7 +780,7 @@ Daniels Bewertung zu sechs Punkten von Claude (Bereiche: BEREICHE.md).
 - **Passwort anzeigen (Daniel):** „setze das um“. Im Passwortfeld steht „Anzeigen“, auch beim Anmelden.
 - **Registrierung und Anmeldung (Daniel):** „Den ganzen Prozess von Registrierung und Anmeldung musst du mir noch erklären und evtl. überarbeiten.“ Erklärt am 25.12.2026; Passwörter siehe unten.
 - **Zuerst „Konto anlegen“ (Daniel):** „setze das um“. Auf einem Gerät, auf dem noch niemand angemeldet war, beginnt es mit „Konto anlegen“, sonst mit „Anmelden“. Was eingetippt ist, bleibt beim Wechsel stehen.
-- **Hinweis zum Startbildschirm auf dem iPhone (Daniel):** „Wie würdest du das umsetzen?“ Offen.
+- **Hinweis zum Startbildschirm auf dem iPhone (Daniel):** „Wie würdest du das umsetzen?“ Entschieden am selben Tag, siehe unten.
 - **Einleitungstext (Daniel):** „Ich denke, dass man den Text ganz weglassen kann“. Weg auf Anmeldung und Stimmwahl. Claudes Wahl: Was man zum Ausfüllen wissen muss, steht als kurze Zeile am Feld.
 - **Datenschutz und Konto löschen (Daniel):** „Setze das so um. Was würde bei Konto löschen passieren? Evtl. auch Konto zurücksetzen?“
   - Claudes Wahl: Der Datenschutztext öffnet sich als Blatt von der Anmeldung und unter „Ich“. Er ist ein Entwurf und mit der Gemeinde nicht abgestimmt.
@@ -790,3 +790,6 @@ Daniels Bewertung zu sechs Punkten von Claude (Bereiche: BEREICHE.md).
 - **Login-Bildschirm gewählt (Daniel):** „Nimm E. Alle neuen Vorschläge sehen viel besser aus, als die bisherigen.“ Eingebaut auf Anmeldung und Stimmwahl, das Gartentor dort ist abgelöst.
 - **Anspruch an Gestaltung (Daniel):** „Gehe mit dem selben Anspruch an zukünftige Design- und Optikfragen für die App ran“. Was das für die Arbeit heißt, steht in CLAUDE.md, „Gestaltung“ (Claudes Zusammenfassung der zweiten Runde).
 - **Passwort vergessen und ändern (Daniel):** „ok“ zu Claudes Vorschlag. Unter „Ich“ ändert jeder sein eigenes Passwort. Wer in der Tabelle `leitung` steht (heute nur Daniels Konto), vergibt dort Sängern ein neues. Aufbau und Texte sind Claudes Wahl.
+- **Startbildschirm und Einführung (Daniel):** „Setze jetzt den Starbildschirm-Hinweis und ein kurzes Onboarding für die App um“.
+  - Claudes Wahl zum Startbildschirm: Auf dem iPhone kommt der Hinweis mit den Schritten vor dem Anmelden, weil Safari und die App auf dem Home-Bildschirm getrennte Speicher haben. Auf Android kommt nach der Stimmwahl ein Knopf, wenn der Browser das Installieren anbietet. Beides nur einmal je Gerät, danach unter „Ich“, bis die App installiert ist.
+  - Claudes Wahl zur Einführung: ein einziger Bildschirm nach der Stimmwahl, „Womit möchtest du anfangen?“. Drei Karten zeigen Üben, Lieder und Singen und führen gleich dorthin. Kein Rundgang zum Durchtippen. Noch einmal ansehen: „Ich“, „Einführung ansehen“.

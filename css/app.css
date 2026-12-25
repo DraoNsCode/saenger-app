@@ -2601,6 +2601,9 @@ a.themen-eintrag:hover {
   cursor: pointer;
 }
 .daten-fuss {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
   margin: 14px 0 0;
 }
 .einstellung-gruppe .knopf + .unterzeile {
@@ -4897,6 +4900,182 @@ body.in-runde #inhalt:has(> .seite-start) {
 @media (min-width: 1700px) and (min-height: 950px) {
   .seite-start > * {
     zoom: 1.2;
+  }
+}
+
+/* ---------- Die ersten Schritte (js/views/willkommen.js) ----------
+   Dieselbe Farbwelt wie die Anmeldung. Am Handy drei breite Karten untereinander, am PC drei Bilder nebeneinander. */
+#inhalt > .seite-startbildschirm {
+  --karte: 480px;
+}
+#inhalt > .seite-startbildschirm.mit-knopf {
+  --karte: 320px;
+}
+.seite-startbildschirm .anmelde-karte {
+  padding-bottom: 14px;
+}
+.seite-startbildschirm p.schirm-spaeter {
+  margin: clamp(6px, 1.2dvh, 12px) 0 0;
+  font-size: 0.92rem;
+  text-align: center;
+}
+.seite-startbildschirm .knopf + .knopf {
+  margin-top: 10px;
+}
+.seite-startbildschirm .unterzeile {
+  margin: 0 0 clamp(8px, 1.6dvh, 16px);
+}
+.schritte {
+  display: grid;
+  gap: clamp(7px, 1.4dvh, 14px);
+  margin: 0 0 clamp(10px, 2dvh, 20px);
+  padding: 0;
+  list-style: none;
+  counter-reset: schritt;
+}
+.schritte li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  line-height: 1.4;
+  counter-increment: schritt;
+}
+.schritte li::before {
+  content: counter(schritt);
+  display: grid;
+  place-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--moos);
+  color: #fff;
+  font-weight: 700;
+}
+.schritte li > span {
+  padding-top: 2px;
+}
+.taste {
+  display: inline-grid;
+  place-content: center;
+  width: 30px;
+  height: 26px;
+  margin: -3px 0;
+  border: 1px solid var(--linie);
+  border-radius: 7px;
+  background: #fff;
+  vertical-align: middle;
+}
+#inhalt > .seite-willkommen {
+  max-width: none;
+  justify-content: center;
+  gap: clamp(8px, 1.8dvh, 18px);
+}
+.seite-willkommen::before {
+  inset: 0;
+  height: auto;
+  background: radial-gradient(120% 80% at 30% 10%, #48633f, #2c4a31 45%, #21351f);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.seite-willkommen .start-titel {
+  max-width: 460px;
+  text-align: center;
+  text-wrap: balance;
+}
+/* Kleine Handys und Safari mit Leisten: der Titel in einer Zeile, damit die Karten Platz haben */
+@media (max-width: 759px) and (max-height: 700px) {
+  .seite-willkommen .start-titel {
+    font-size: min(2rem, 7.4vw);
+    white-space: nowrap;
+  }
+}
+.anfang {
+  display: grid;
+  gap: clamp(8px, 1.6dvh, 16px);
+  width: 100%;
+  max-width: 460px;
+}
+.anfang-karte {
+  display: grid;
+  grid-template-columns: 44% 1fr;
+  height: clamp(130px, 23dvh, 176px);
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--blatt);
+  color: var(--tinte);
+  text-decoration: none;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s;
+}
+.anfang-karte:active {
+  transform: scale(0.985);
+}
+.anfang-karte img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+.anfang-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 14px 8px 16px;
+  line-height: 1.32;
+}
+.anfang-text strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 1.55rem/1.1 var(--titel);
+  color: var(--moos);
+}
+.anfang-fuss {
+  margin: 0;
+  color: #f1ead0;
+  font-size: 0.95rem;
+  text-align: center;
+}
+@media (max-width: 380px) and (max-height: 700px) {
+  .anfang-karte {
+    grid-template-columns: 40% 1fr;
+    height: clamp(136px, 24dvh, 160px);
+  }
+  .anfang-text {
+    padding: 6px 10px 6px 14px;
+    font-size: 0.97rem;
+  }
+}
+@media (min-width: 760px) and (min-aspect-ratio: 1/1) {
+  #inhalt > .seite-willkommen {
+    gap: clamp(14px, 3.6dvh, 40px);
+  }
+  .seite-willkommen .start-titel {
+    max-width: none;
+    font-size: clamp(2rem, 6dvh, 3.4rem);
+  }
+  .anfang {
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(14px, 2vw, 28px);
+    max-width: min(1160px, 160dvh);
+  }
+  .anfang-karte {
+    grid-template: auto 1fr / 1fr;
+    height: auto;
+  }
+  .anfang-karte img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .anfang-text {
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 18px 20px 22px;
+    font-size: 1.08rem;
+  }
+  .anfang-karte:hover {
+    transform: translateY(-5px);
   }
 }
 
