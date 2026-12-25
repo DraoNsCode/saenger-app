@@ -6,6 +6,11 @@
 <meta name="robots" content="noindex">
 <title>Drei Töne für die Lieder</title>
 <!-- Vergleich für Daniel (26.12.2026): dieselbe Tonfolge in drei Klangfarben. Vorschlag, keine Entscheidung. Spielt über den Code der App. -->
+<script type="importmap">
+  { "imports": { "../js/klang.js": "../js/klang.js?ton=2", "../js/lieder/abspielen.js": "../js/lieder/abspielen.js?ton=2" } }
+</script>
+<!-- Die Zahl hinter ?ton= bei jeder Änderung am Klang erhöhen. Sonst gibt der Service Worker (sw.js) hier den Klangcode der
+     zuletzt gestarteten App heraus. So klangen am 26.12.2026 alle drei Töne gleich, nämlich alt. -->
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #f6f1e6; color: #2f3a2c; font: 17px/1.45 system-ui, sans-serif; }
@@ -33,14 +38,15 @@
   <div class="reihe zwei" id="arten"></div>
   <button type="button" id="start">Anhören</button>
   <p class="klein" style="margin-top:14px">Stell das Handy so laut, wie es vorher geknarzt hat.</p>
+  <p class="klein" id="stand"></p>
 </main>
 <script type="module">
-  import { klangFreischalten } from '../js/klang.js';
+  import { klangFreischalten, KLANGFARBEN } from '../js/klang.js';
   import { spieleLied } from '../js/lieder/abspielen.js';
   const FARBEN = [
     ['weich', 'A · Weich', 'Ruhig, ähnlich einer Flötenorgel. So klingt die App jetzt.'],
-    ['gesang', 'B · Gesungen', 'Wie ein Chor auf „o“, mit leichtem Beben. Am wenigsten tiefer Ton.'],
-    ['gezupft', 'C · Angeschlagen', 'Jeder Ton setzt deutlich ein und wird dann leiser.'],
+    ['gesang', 'B · Gesungen', 'Setzt sanft ein und bebt leicht, etwa wie ein Chor auf „o“. Am wenigsten tiefer Ton.'],
+    ['gezupft', 'C · Angeschlagen', 'Heller, setzt hart ein und verklingt schnell, etwa wie ein Klavier.'],
   ];
   const ARTEN = [['alle', 'Alle Stimmen'], ['B', 'Bass laut'], ['T', 'Tenor laut'], ['A', 'Alt laut'], ['S', 'Sopran laut'], ['nurB', 'Nur Bass']];
   // Eigene Tonfolge, kein Lied aus dem Buch. [Ton, Viertel]
@@ -85,6 +91,7 @@
   knoepfe('farben', FARBEN, (id) => (farbe = id), () => farbe);
   knoepfe('arten', ARTEN, (id) => (art = id), () => art);
   klangFreischalten();
+  document.getElementById('stand').textContent = `Stand 2: ${Object.keys(KLANGFARBEN).length} Töne geladen`;
 </script>
 </body>
 </html>

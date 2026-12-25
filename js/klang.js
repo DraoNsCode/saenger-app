@@ -210,8 +210,8 @@ export function kanal(wert = 1) {
 // hoch: ab hier (Hz) enden sie. bleibt/fall: worauf und wie schnell (s) der Anschlag der eigenen Stimme zurückgeht.
 export const KLANGFARBEN = {
   weich: { pegel: 1, neigung: 1.25, hoch: 1300, an: 0.025, aus: 0.03, bleibt: 0.72, fall: 0.25 },
-  gesang: { pegel: 0.85, neigung: 0.9, hoch: 1500, an: 0.05, aus: 0.045, bleibt: 0.85, fall: 0.3, vokal: true, beben: 9 },
-  gezupft: { pegel: 1.45, neigung: 1.05, hoch: 1700, an: 0.006, aus: 0.05, bleibt: 0.4, fall: 0.45, alle: true },
+  gesang: { pegel: 0.85, neigung: 0.7, hoch: 1500, an: 0.09, aus: 0.06, bleibt: 0.9, fall: 0.3, vokal: true, beben: 22 },
+  gezupft: { pegel: 1.5, neigung: 0.95, hoch: 2400, an: 0.004, aus: 0.07, bleibt: 0.1, fall: 0.4, alle: true },
 };
 const FARBE = 'weich';
 const TIEF = 230;
@@ -231,7 +231,7 @@ export function teiltoene(m, eigen, farbe = FARBE) {
   for (let n = 1; n <= 16 && n * f0 < 5000; n++) {
     const f = n * f0;
     let w = n ** -k.neigung / Math.sqrt(1 + (TIEF / f) ** 4) / Math.sqrt(1 + (f / hoch) ** 4);
-    if (k.vokal) w *= 0.35 + Math.exp(-(((f - 620) / 260) ** 2)) + 0.6 * Math.exp(-(((f - 1080) / 220) ** 2)); // etwa ein offenes „o“
+    if (k.vokal) w *= 0.12 + Math.exp(-(((f - 620) / 260) ** 2)) + 0.6 * Math.exp(-(((f - 1080) / 220) ** 2)); // etwa ein offenes „o“
     a.push(w);
   }
   const laut = Math.sqrt(a.reduce((s, w, i) => s + (w * gehoer((i + 1) * f0)) ** 2, 0));
@@ -296,7 +296,7 @@ export function ton(m, start, dauer, { art = 'klavier', staerke = 0.55, ziel = n
       lfo.frequency.value = 5.2;
       const hub = c.createGain(); // Cent
       hub.gain.setValueAtTime(0, start);
-      hub.gain.setTargetAtTime(k.beben, start + 0.25, 0.2);
+      hub.gain.setTargetAtTime(k.beben, start + 0.15, 0.15);
       lfo.connect(hub);
       hub.connect(o.detune);
     }
