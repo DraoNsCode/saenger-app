@@ -44,7 +44,7 @@ export async function starteVorrat() {
     await new Promise((ok) => (document.readyState === 'complete' ? ok() : window.addEventListener('load', ok, { once: true })));
     await new Promise((ok) => setTimeout(ok, 2500));
     const geladen = performance.getEntriesByType('resource').map((r) => r.name.split('#')[0]).filter((u) => u.startsWith(WURZEL));
-    const extra = ['manifest.webmanifest', 'icon-48.png', 'icon-180.png', 'icon-192.png', 'garten/streifen/eingang-klein.webp', 'bilder/login-handy.webp', 'bilder/login-pc.webp', 'bilder/anfang-garten-leer.webp', 'bilder/anfang-garten-voll.webp', 'bilder/anfang-lieder.webp', 'bilder/anfang-singen.webp'];
+    const extra = ['manifest.webmanifest', 'icon-48.png', 'icon-180.png', 'icon-192.png', 'garten/streifen/eingang-klein.webp', 'bilder/login-handy.webp', 'bilder/login-pc.webp', 'bilder/anfang-ueben.webp', 'bilder/anfang-garten-leer.webp', 'bilder/anfang-garten-voll.webp', 'bilder/anfang-lieder.webp', 'bilder/anfang-singen.webp'];
     const voll = (liste) => liste.map((d) => WURZEL + d);
     dienst.postMessage({
       art: 'vorrat',
