@@ -11,7 +11,7 @@ import { RICHTUNGEN } from './richtungen.mjs';
 
 const [, , ZIEL, WELCHE = '0abc', GROESSEN = 'handy,pc', NUR = ''] = process.argv;
 const MASSE = { handy: [390, 844], klein: [375, 553], safari: [390, 664], laptop: [1280, 640], pc: [1440, 810], gross: [1920, 1080], tablet: [820, 1180] };
-const ANSICHTEN = ['lieder', 'lied', 'singen', 'uebung', 'themen', 'einstellungen', 'hoeren', 'aufgabe', 'ergebnis', 'garten'].filter((x) => !NUR || NUR.split(',').includes(x));
+const ANSICHTEN = ['lieder', 'lied', 'singen', 'uebung', 'themen', 'einstellungen', 'hoeren', 'aufgabe', 'wissen', 'antwort', 'falsch', 'garten', 'scheune', 'ergebnis', 'freiwillig'].filter((x) => !NUR || NUR.split(',').includes(x));
 const KOPF = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' };
 const TITEL = ['Morgenlied', 'Du bist mein Licht', 'Am stillen Wasser', 'Dank für diesen Tag', 'Friede sei mit dir', 'Der Herr ist nah', 'Wie ein Baum am Bach', 'Singt ein neues Lied', 'Bleib bei uns am Abend', 'Hoffnung trägt', 'Komm, du heller Stern', 'Alle Lande loben', 'Weit wie der Himmel', 'Abendlied'];
 const ART = ['Lob', 'Trost', 'Gebet', 'Dank'];
@@ -41,20 +41,24 @@ async function lauf([r, g]) {
   const R = RICHTUNGEN[r];
   if (R) await s.addInitScript(({ css, js }) => { addEventListener('DOMContentLoaded', () => { const e = document.createElement('style'); e.textContent = css; document.head.append(e); new Function(js)(); }); }, { css: R.css, js: R.js || '' });
   const ids = wegStationen().map((x) => x.id);
-  const WEGE = { garten: '#/weg', lieder: '#/ueben/lieder', lied: '#/ueben/lied/2', singen: '#/ueben/singen', themen: '#/themen', einstellungen: '#/einstellungen', uebung: '#/ueben/uebung/sirene', aufgabe: `#/station/${ids[1]}`, hoeren: `#/station/${ids[0]}`, ergebnis: `#/station/${ids[1]}` };
+  const WEGE = { garten: '#/weg', lieder: '#/ueben/lieder', lied: '#/ueben/lied/2', singen: '#/ueben/singen', themen: '#/themen', einstellungen: '#/einstellungen', uebung: '#/ueben/uebung/sirene', aufgabe: `#/station/${ids[1]}`, hoeren: `#/station/${ids[0]}`, ergebnis: `#/station/${ids[1]}`, freiwillig: '#/station/nur-ein-schritt', wissen: `#/station/${ids[8]}`, antwort: `#/station/${ids[1]}`, falsch: `#/station/${ids[0]}`, scheune: '#/scheune' };
   await s.goto(basis);
   for (const a of ANSICHTEN) {
-    await s.evaluate((x) => (location.hash = x), WEGE[a]);
+    if (a === 'ergebnis') { await s.evaluate((x) => { const k = 'choristen-app/v1', z = JSON.parse(localStorage.getItem(k)); delete z.plan.stationen[x]; localStorage.setItem(k, JSON.stringify(z)); }, ids[1]); await s.reload(); await s.waitForTimeout(400); }
+    await s.evaluate((x) => { delete document.body.dataset.ansicht; if (location.hash === x) location.hash = '#/weg'; return new Promise((f) => setTimeout(() => { location.hash = x; f(); }, 60)); }, WEGE[a]);
     await s.waitForTimeout(500);
-    if (['aufgabe', 'hoeren', 'ergebnis'].includes(a)) {
-      for (let i = 0; i < 6 && (await s.locator('.lp-wissen-knoepfe .haupt').count()); i++) { await s.locator('.lp-wissen-knoepfe .haupt').click(); await s.waitForTimeout(150); }
-      if (a === 'ergebnis') for (let i = 0; i < 12 && !(await s.locator('.ergebnis').count()); i++) {
+    if (['aufgabe', 'hoeren', 'antwort', 'falsch', 'ergebnis', 'freiwillig'].includes(a)) {
+      for (let i = 0; i < 6 && (await s.locator('.lp-wissen-knoepfe .haupt').count()); i++) { await s.locator('.lp-wissen-knoepfe .haupt').evaluate((e) => e.click()); await s.waitForTimeout(150); }
+      if (a === 'antwort') await loese(s);
+      if (a === 'falsch') { const i = await s.evaluate(() => window.aufgabe.optionen.findIndex((o) => o.wert !== window.aufgabe.loesung)); await s.locator('.runde-body .option').nth(i).click(); }
+      if (['ergebnis', 'freiwillig'].includes(a)) for (let i = 0; i < 12 && !(await s.locator('.ergebnis').count()); i++) {
         await loese(s);
         await s.locator('.runde-fuss:not([hidden]) .knopf.haupt').click({ timeout: 4000 });
         await s.waitForTimeout(80);
       }
     }
     await s.evaluate((x) => { document.body.dataset.ansicht = x; dispatchEvent(new Event('optik')); }, a);
+    if (a === 'garten' && r === 'd') { await s.waitForTimeout(300); await s.evaluate(() => { dispatchEvent(new Event('scroll')); }); await s.locator('.garten-leiste .knopf:visible', { hasText: 'Zu mir' }).click({ timeout: 800 }).catch(() => {}); await s.waitForTimeout(900); }
     await s.waitForLoadState('networkidle').catch(() => {});
     await s.waitForTimeout(700);
     await s.screenshot({ path: `${ZIEL}/${a}-${g}-${r}.png` });
@@ -64,5 +68,5 @@ async function lauf([r, g]) {
   }
   await k.close();
 }
-for (let i = 0; i < laeufe.length; i += 4) await Promise.all(laeufe.slice(i, i + 4).map((x) => lauf(x).catch((e) => console.log(x.join(' '), e.message.split('\n')[0]))));
+for (let i = 0; i < laeufe.length; i += 4) await Promise.all(laeufe.slice(i, i + 4).map((x) => lauf(x).catch((e) => console.log(x.join(' '), e.message.split('\n').filter((z) => !/waiting|attempting|retry/.test(z)).slice(0, 9).join(' | ')))));
 await b.close(); srv.close();

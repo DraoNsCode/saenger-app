@@ -29,7 +29,7 @@ Geteilt ist so, dass jeder Bereich für sich bewertet und geändert werden kann.
 - **9:** Auf einem echten Handy und mit echten Liedern nicht geprüft.
 - **10:** Claude hat alle Lieder mit den Noten verglichen, gehört hat sie noch niemand. Bei R 2, R 36 und ZD 3 stecken Annahmen von Claude darin (ENTSCHEIDUNGEN.md, „Alle Lieder prüfen“).
 - **11:** Klang, Lage und Texte hat Daniel noch nicht beurteilt.
-- **12:** Daniel wählt eine Richtung für die Optik der ganzen App ([OPTIK-APP.md](OPTIK-APP.md), Vorschlag). iPhone, Ton und Benachrichtigung auf Android, Start im Flugmodus. Der Schalter „Alle Stationen öffnen“ kommt vor der Einführung weg.
+- **12:** Daniel sieht sich die zweite Runde von Richtung A an ([OPTIK-APP.md](OPTIK-APP.md), Vorschlag). iPhone, Ton und Benachrichtigung auf Android, Start im Flugmodus. Der Schalter „Alle Stationen öffnen“ kommt vor der Einführung weg.
 
 ## Reihenfolge
 

@@ -1,4 +1,5 @@
 // Drei Richtungen für die Optik der ganzen App (Vorschlag von Claude, 25.12.2026, nicht entschieden). Gezeigt mit aufnehmen.mjs.
+import { A2 } from './a2.mjs';
 const b = (n) => `url('/geruest/optik/${n}.webp')`;
 const v = (n) => `url('/bilder/anfang-${n}.webp')`;
 const PC = '@media (min-width: 1000px)';
@@ -267,4 +268,4 @@ const C = `${GEMEINSAM}
   }
 `;
 
-export const RICHTUNGEN = { a: { css: A, js: UMBAU }, b: { css: B, js: UMBAU }, c: { css: C, js: UMBAU } };
+export const RICHTUNGEN = { a: { css: A, js: UMBAU }, b: { css: B, js: UMBAU }, c: { css: C, js: UMBAU }, d: A2 };

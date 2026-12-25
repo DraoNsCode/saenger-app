@@ -1,6 +1,37 @@
 # Optik der ganzen App (Vorschlag)
 
-**Vorschlag von Claude, 25.12.2026.** Erster Teil von Bereich 12 ([BEREICHE.md](BEREICHE.md)). Daniels Auftrag: „Anmeldebildschirm usw. sieht jetzt sehr gut aus, viel besser als vorher. Jetzt prüfe mit ähnlichem Ansatz und Maßstab die Optik der ganzen App.“ Entschieden ist nichts, an der App ist nichts geändert.
+**Vorschlag von Claude, 25.12.2026.** Erster Teil von Bereich 12 ([BEREICHE.md](BEREICHE.md)). Daniels Auftrag: „Anmeldebildschirm usw. sieht jetzt sehr gut aus, viel besser als vorher. Jetzt prüfe mit ähnlichem Ansatz und Maßstab die Optik der ganzen App.“ An der App ist nichts geändert.
+
+**Stand:** Daniel zur ersten Runde: „A sieht gut aus. Ich würde mir aber an einigen Stellen mehr Ruhe wünschen.“ Daraus ist die zweite Runde entstanden, sie steht zuerst. Ob A so eingebaut wird, ist offen.
+
+## Zweite Runde: A mit eigenen Formen und mehr Ruhe
+
+Bilder: [Handy](geruest/optik/a2-handy.webp), [PC](geruest/optik/a2-pc.webp), [Vergleich mit der ersten Runde](geruest/optik/a2-vergleich.webp).
+
+Daniels Hinweise und was daraus wurde:
+
+| Hinweis (Daniel, 25.12.2026) | Zweite Runde |
+| --- | --- |
+| „kaum Formen u.ä., sondern nur Farben und Füllungen geändert“ | Eigene Formen, jede mit einer festen Bedeutung (unten). Die Kästen sind weg. |
+| Der freigeschaltete Gegenstand fehlt in der Geschafft-Ansicht | Er steht wieder dort, in einem Torbogen mit Blick in den Garten. |
+| „an einigen Stellen mehr Ruhe“ | Einfarbig dunkler Grund statt gemalter Flächen, ein Blatt je Seite, ein Bild je Seite, Orange nur für Klang und als kleiner Strich. |
+| „Das Bild vom Rotkehlchen mit offenen Flügeln sieht etwas komisch aus.“ | Es ist überall weg. |
+
+**Formen:**
+
+- **Orangefarbener Kreis:** Hier klingt etwas. Hören, Start, Einsingen.
+- **Torbogen:** Blick in den Garten auf das, was gerade gewachsen ist.
+- **Zeile mit Linie:** Auswahl oder Liste, ohne Kasten. Bei Antworten steht ein Ring davor, der zu Haken oder Kreuz wird.
+- **Bühne und Blatt:** Dunkel ist, worum es gerade geht. Auf dem hellen Blatt mit gewölbter Kante handelt man. Am Handy kommt es von unten, am PC von rechts.
+- **Pille:** Weiter. Eine je Seite.
+- **Große Ziffern:** Liednummer, Minuten, Ergebnis, wie auf einer Liedtafel.
+- **Reiter:** Wörter mit einem kurzen Strich, ohne Kapsel.
+
+**Warum der Gegenstand fehlte:** Seit 07.12.2026 zeigte das Ergebnis das Beet der Station. Beim Einbau des neuen Lernwegs (16.12.2026) ist das weggefallen und nicht zurückgekommen. Es fehlt also auch in der App, nicht nur im Entwurf. Dort sieht man das Neue erst, wenn man in den Garten geht.
+
+**Noch offen:** Die Runde ist in sieben Größen aufgenommen, auf echten Geräten ist nichts geprüft. Nicht entworfen sind die Abläufe beim Einsingen, das Klopfen, Dialoge und Hilfefenster. Die Überschrift „Neu in deinem Garten“ ist neu und noch nicht von einem Außenstehenden gelesen. Vor dem Einbau Kontraste und Ladezeit messen.
+
+# Erste Runde
 
 Bilder: [Handy](geruest/optik/uebersicht-handy.webp), [PC](geruest/optik/uebersicht-pc.webp), [Richtung A, weitere Ansichten](geruest/optik/richtung-a.webp). Es sind Aufnahmen der echten App mit erfundenen Liedern, darüber liegt nur das Aussehen der Richtung.
 
