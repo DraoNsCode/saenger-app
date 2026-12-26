@@ -315,23 +315,32 @@ export function akkord(liste, start, dauer, optionen) {
   liste.forEach((m) => ton(m, start, dauer, { staerke: 0.4, ...optionen }));
 }
 
-// Kirchenglocke für die Kapelle (js/views/kapelle.js): berechnet, keine Aufnahme. Teiltöne [Vielfaches, laut, Sekunden]:
-// Unterton, Prime, Mollterz, Quinte, Oktave und drei hohe, die nur beim Anschlag klingen.
-const GLOCKE = [[0.5, 0.5, 5], [1, 0.8, 3.6], [1.19, 0.55, 2.6], [1.5, 0.25, 1.8], [2, 0.7, 2], [2.52, 0.2, 1.1], [3.01, 0.22, 0.9], [4.1, 0.12, 0.5]];
-export function glocke(start, schlagton, staerke = 1) {
+// Eine Musikdatei holen, für die Feier am Ziel (js/views/kapelle.js). Sonst entsteht aller Klang ohne Dateien.
+export async function ladeMusik(adresse) {
+  const r = await fetch(adresse);
+  if (!r.ok) throw new Error(`Musik ${r.status}`);
+  return audio().decodeAudioData(await r.arrayBuffer());
+}
+// Spielt sie ab und gibt zurück, womit man sie ausblendet (Sekunden). Darf hier noch nichts klingen, etwa wenn die Seite frisch
+// geladen und noch nicht berührt ist, bleibt es still: null. Sonst begänne sie irgendwann mitten in etwas anderem.
+export async function spieleMusik(puffer, staerke = 0.7) {
   const c = audio();
-  for (const [mal, laut, lang] of GLOCKE) {
-    const o = c.createOscillator();
-    const g = c.createGain();
-    o.frequency.value = schlagton * mal;
-    g.gain.setValueAtTime(0, start);
-    g.gain.linearRampToValueAtTime(laut * staerke * 0.09, start + 0.006);
-    g.gain.exponentialRampToValueAtTime(0.0001, start + lang);
-    o.connect(g).connect(gruppe);
-    o.start(start);
-    o.stop(start + lang + 0.05);
-    merke(o);
-  }
+  if (c.state !== 'running') await Promise.race([c.resume().catch(() => {}), new Promise((ok) => setTimeout(ok, 500))]);
+  if (c.state !== 'running') return null;
+  const regler = kanal(staerke);
+  const quelle = c.createBufferSource();
+  quelle.buffer = puffer;
+  quelle.connect(regler);
+  quelle.start();
+  merke(quelle);
+  return (sekunden = 1.2) => {
+    regler.gain.setTargetAtTime(0, c.currentTime, sekunden / 4);
+    try {
+      quelle.stop(c.currentTime + sekunden * 1.5);
+    } catch (e) {
+      /* schon zu Ende */
+    }
+  };
 }
 
 export function klick(t, betont = false) {

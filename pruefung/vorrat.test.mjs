@@ -34,3 +34,10 @@ test('Alle Bilder von Garten und Scheune sind da und tragen ihre Fassung in der 
     assert.equal(ohne, null, `${datei}: ohne Fassung ${ohne}`);
   }
 });
+
+test('Die Musik zur Feier ist da, und der Service Worker legt sie aufs Gerät', () => {
+  assert.ok(lies('klang/feier.mp3').length > 200000);
+  assert.match(lies('js/vorrat.js').toString(), /'klang\/feier\.mp3'/);
+  const muster = lies('sw.js').toString().match(/if \((\/\^\(js\|css\).*?)\.test\(pfad\)\) return CODE/)[1];
+  assert.ok(new RegExp(muster.slice(1, -1)).test('klang/feier.mp3'));
+});

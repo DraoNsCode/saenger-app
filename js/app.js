@@ -184,14 +184,14 @@ function zeige() {
       seite('Scheune', 'garten');
       aufraeumen = zeigeScheune(inhalt);
       break;
-    // Am Ziel (Daniel, 26.12.2026): #/kapelle feiert den ganzen Weg, #/kapelle/lied führt gleich zum Schlusslied
+    // Am Ziel (Daniel, 26.12.2026): die Feier, wenn der ganze Weg geschafft ist
     case 'kapelle':
       if (!bereichOffen(null)) {
         geheZu('#/weg');
         return;
       }
       seite('Die Kapelle', 'garten', true);
-      aufraeumen = zeigeKapelle(inhalt, { gleichLied: a === 'lied' });
+      aufraeumen = zeigeKapelle(inhalt);
       break;
     // Bis 23.12.2026 „Fundstücke“ im Reiter „Ich“
     case 'abzeichen':

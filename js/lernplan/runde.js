@@ -12,7 +12,7 @@ import { neueAbzeichen } from '../abzeichen.js';
 import { abzeichenBild } from '../views/scheune.js';
 import { waehler, mischPlan } from '../auswahl.js';
 import { gartenBild, gewachsenes } from '../garten-bild.js';
-import { feierOffen } from '../garten.js';
+import { feierOffen, feierNeues } from '../garten.js';
 import { zeigeArt, mitHilfe, notenKarte, klavier, hoerKnopf } from './arten.js';
 import { spiele, halt } from './spielen.js';
 import { thema, pflichtStationen, freieZu, aufgabenZahl, noetigeRichtige, HILFE_AB } from './plan.js';
@@ -301,6 +301,12 @@ export function starteStation(wurzel, opt) {
     const standVorher = gewachsenes();
     const { geschafft, neu } = ergebnisErfassen({ station: station.id, richtig, gesamt: anzahl });
     const abzeichen = neueAbzeichen({ stunde: new Date().getHours(), station: station.id, geschafft, danebenVorher });
+    // Das war die letzte Station: Die Feier läuft von selbst an, ohne Ergebnisseite davor (Daniel, 26.12.2026, js/views/kapelle.js)
+    if (neu && !station.freiwillig && feierOffen()) {
+      feierNeues.splice(0, Infinity, ...abzeichen.map(({ abzeichen: a, nr }) => (nr === 2 ? `${a.name} (reiche Ernte)` : a.name)));
+      geheZu('#/kapelle');
+      return;
+    }
     const stand = stationStand(station.id);
     const hilfeAnbieten = !geschafft && !station.freiwillig && !stand.geschafft && stand.daneben >= HILFE_AB;
     const nochmal = (mit) => () => starteStation(wurzel, { ...opt, hilfe: mit });
@@ -320,9 +326,9 @@ export function starteStation(wurzel, opt) {
       else satz += ' Versuch es gleich noch einmal.';
     }
     const knoepfe = [];
-    // Alle 14 Themen geschafft: von hier geht es zur Feier (Daniel, 26.12.2026, js/views/kapelle.js)
+    // Wer die Feier verlassen hat, bevor sie zu Ende war, kommt von jeder geschafften Runde aus wieder hin
     const zurKapelle = geschafft && feierOffen();
-    if (zurKapelle) satz = neu && !station.freiwillig ? 'Das war die letzte Station. Alle 14 Themen sind geschafft. Jetzt liegt nur noch die Kapelle vor dir.' : `${satz} Die Kapelle am Ende des Weges wartet auf dich.`;
+    if (zurKapelle) satz += ' An der Kapelle wartet noch deine Feier.';
     const naechste = zurKapelle ? { text: 'Zur Kapelle', los: () => geheZu('#/kapelle') } : geschafft && weiter ? weiter() : null;
     if (hilfeAnbieten) {
       knoepfe.push(h('button', { class: 'knopf haupt', type: 'button', onclick: nochmal(true) }, 'Mit Hilfe üben'));

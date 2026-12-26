@@ -27,3 +27,5 @@ export function bereichOffen(themaId) {
 // Alle 14 Themen sind geschafft, die Feier in der Kapelle (js/views/kapelle.js) steht noch aus. Bis dahin bleibt die Kapelle im
 // Garten im Nebel, damit sie erst dort aufleuchtet (Claudes Wahl, 26.12.2026).
 export const feierOffen = () => !naechsteStation() && !zustand().gesehen.kapelle;
+// Namen der Abzeichen aus der letzten Runde. Sie hat keine Ergebnisseite, das Fenster am Ende der Feier nennt sie.
+export const feierNeues = [];
