@@ -867,3 +867,15 @@ Daniels Bewertung zu sechs Punkten von Claude (Bereiche: BEREICHE.md).
 - **Gehört und nicht gewählt:** Aufnahmen statt berechneter Töne (Chor mit Flügel für die eigene Stimme, Chor, Flügel, Kirchenorgel, Streicher). Die Vergleichsseite steht in Commit `986ff13`.
 - **Daniel, entschieden:** „Ich würde tatsächlich den alten Klang in der App lassen. Es war schon ganz gut so. Mische ihn nach deinem Ermessen gut ab und lass es so“. Es bleibt der berechnete Ton, den die App seit dem 26.12.2026 hat (so versteht Claude „den alten Klang in der App“).
 - **Claudes Wahl, Mischung** (`js/lieder/mischung.js`): an zwölf echten Liedern gemessen. Die eigene Stimme ist bei „laut“ meist 3 bis 6 dB lauter als alles andere zusammen. Je mehr Linien ein Lied hat, desto leiser wird jede. Behoben: In den zehn Liedern mit Klavier war das Klavier bei „laut“ lauter als die eigene Stimme und übersteuerte an vollen Stellen.
+
+## Am Ziel: die Kapelle feiern (26.12.2026)
+
+- **Auftrag (Daniel, 26.12.2026):** „Wenn man alle Pflichtübungen besteht, schaltet man die Kapelle frei und hat das Spiel quasi durchgespielt. Das wird aber nicht gefeiert. Mache Vorschläge, wie man das besser umsetzen kann.“
+- **Entschieden (Daniel, 26.12.2026):** Von drei Richtungen (`geruest/ziel.html`) „A, dann B“: erst der leuchtende Weg, dann das Schlusslied. Der Innenraum der Kapelle ist dafür neu gemalt.
+- **Claudes Wahl, der Weg leuchtet:** Nach der letzten Pflichtstation führt „Zur Kapelle“ auf eine eigene Seite. Dort gehen die Laternen im Abendgarten an, die Ansicht geht den Weg hinauf, der Nebel zieht ab, in der Kapelle geht Licht an, zwei Glocken läuten. Man kann es überspringen. Wer am Gerät Bewegungen abgeschaltet hat, sieht gleich das Ziel.
+- **Claudes Wahl, das Schlusslied:** Durch die offene Tür geht es in die Kapelle. Dort steht ein ganzes Lied aus dem Chorliederbuch mit seinen Noten. Nach „Mitsingen“ klingt erst der Chor, dann der eigene Anfangston, dann das Lied, die eigene Stimme lauter. Das Lied beginnt nicht von selbst.
+- **Claudes Annahme, bis Daniel ein anderes nennt:** Schlusslied ist D 92. Es gilt als erlernt, ist ein Loblied, vierstimmig, eine Seite, rund 40 Sekunden, und alle Takte sind mit dem Buch verglichen.
+- **Claudes Wahl, im Garten:** Bis man in der Kapelle war, bleibt sie im Nebel, und „Zur Kapelle“ steht dort, wo sonst „Heute üben“ steht. Danach liegt vor ihrer Tür ein Zeichen: Von dort kann man das Lied wieder singen und den Weg noch einmal leuchten sehen. Dort steht auch, was noch kommt (Kletterrosen und Tauben nach allen freiwilligen Übungen).
+- **Claudes Wahl, zum Ausprobieren:** Mit „Alle Stationen öffnen“ ist die Kapelle offen, ohne dass sie als besucht zählt.
+- **Texte:** Eine frische Sitzung hat sie aus Sicht einer Sängerin ohne Notenkenntnis gelesen. Daraufhin sagt die Kapelle genau, was nach „Mitsingen“ kommt und welche Stimme lauter ist, und nennt die Zahl der freiwilligen Übungen, die noch fehlen.
+- **Nicht gehört:** Glocken und Schlusslied hat noch niemand angehört.

@@ -5,13 +5,14 @@
 // Seit 25.12.2026 (Daniel: „baue das so ein“) liegt die Runde auf zwei Flächen: auf der dunklen Bühne Frage und Hörknopf mit
 // dem lauschenden Rotkehlchen, auf dem hellen Blatt Noten, Antworten und Rückmeldung. Aussehen: css/form.css.
 import { h, icon, text, blatt, bogen, bestaetigen } from '../ui.js';
-import { bewache } from '../verlauf.js';
+import { bewache, geheZu } from '../verlauf.js';
 import { audio } from '../klang.js';
 import { zustand, aendere, ergebnisErfassen, stationStand, stationSichtbar } from '../speicher.js';
 import { neueAbzeichen } from '../abzeichen.js';
 import { abzeichenBild } from '../views/scheune.js';
 import { waehler, mischPlan } from '../auswahl.js';
 import { gartenBild, gewachsenes } from '../garten-bild.js';
+import { feierOffen } from '../garten.js';
 import { zeigeArt, mitHilfe, notenKarte, klavier, hoerKnopf } from './arten.js';
 import { spiele, halt } from './spielen.js';
 import { thema, pflichtStationen, freieZu, aufgabenZahl, noetigeRichtige, HILFE_AB } from './plan.js';
@@ -319,7 +320,10 @@ export function starteStation(wurzel, opt) {
       else satz += ' Versuch es gleich noch einmal.';
     }
     const knoepfe = [];
-    const naechste = geschafft && weiter ? weiter() : null;
+    // Alle 14 Themen geschafft: von hier geht es zur Feier (Daniel, 26.12.2026, js/views/kapelle.js)
+    const zurKapelle = geschafft && feierOffen();
+    if (zurKapelle) satz = neu && !station.freiwillig ? 'Das war die letzte Station. Alle 14 Themen sind geschafft. Jetzt liegt nur noch die Kapelle vor dir.' : `${satz} Die Kapelle am Ende des Weges wartet auf dich.`;
+    const naechste = zurKapelle ? { text: 'Zur Kapelle', los: () => geheZu('#/kapelle') } : geschafft && weiter ? weiter() : null;
     if (hilfeAnbieten) {
       knoepfe.push(h('button', { class: 'knopf haupt', type: 'button', onclick: nochmal(true) }, 'Mit Hilfe üben'));
       knoepfe.push(h('button', { class: 'knopf zweit', type: 'button', onclick: nochmal(false) }, 'Noch einmal ohne Hilfe'));
@@ -331,6 +335,8 @@ export function starteStation(wurzel, opt) {
     // Was in der Runde gewachsen ist, steht gleich hier (Daniel, 25.12.2026)
     const bild = geschafft ? gartenBild(station.id, standVorher) : null;
     seite.classList.add('am-ende');
+    const neues = abzeichen.length ? abzeichenEl(abzeichen) : null;
+    const spalte = h('div', { class: 'knopfspalte' }, ...knoepfe);
     seite.replaceChildren(
       h('div', { class: 'ergebnis-buehne' }, bild ? bild.el : lauscher()),
       h(
@@ -339,8 +345,8 @@ export function starteStation(wurzel, opt) {
         h('p', { class: 'ergebnis-ueber' }, bild?.neu ? 'Neu in deinem Garten' : station.titel),
         h('h1', { class: 'ergebnis-zahl' }, selbst === anzahl ? `${anzahl} von ${anzahl}` : `${richtig} von ${anzahl}`),
         h('p', { class: 'ergebnis-satz' }, satz),
-        abzeichen.length ? abzeichenEl(abzeichen) : null,
-        h('div', { class: 'knopfspalte' }, ...knoepfe),
+        // Der Weg zur Kapelle steht vor den Abzeichen, sonst läge er am Handy unter dem Rand
+        ...(zurKapelle ? [spalte, neues] : [neues, spalte]),
         fehler.length ? rueckblickEl(fehler, !geschafft) : null
       )
     );

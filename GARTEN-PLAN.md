@@ -417,7 +417,7 @@ Es dämmert. Alles ist dunkelblau, nur die Blüten leuchten. Boden: dunkles Aben
 
 ### Ziel: Kapelle
 
-Sie steht am Ende vor dem Abendhimmel. **Am Anfang:** Die Fenster sind dunkel, die Tür ist zu. **Pflicht:** Sind alle 14 Bereiche geschafft, leuchten die Fenster, die Tür steht offen, und die Glocke läutet. **Freiwillig:** Sind auch alle 93 freiwilligen Übungen geschafft, blühen Kletterrosen rund um die Tür, und weiße Tauben sitzen auf dem Dach.
+Sie steht am Ende vor dem Abendhimmel. **Am Anfang:** Die Fenster sind dunkel, die Tür ist zu. **Pflicht:** Sind alle 14 Bereiche geschafft, leuchten die Fenster, die Tür steht offen, und die Glocke läutet (seit 26.12.2026 als eigene Feier, `js/views/kapelle.js`). **Freiwillig:** Sind auch alle 93 freiwilligen Übungen geschafft, blühen Kletterrosen rund um die Tür, und weiße Tauben sitzen auf dem Dach.
 <!-- Liste: Ende -->
 
 ## 6. Wie es nach Daniels Wahl weitergeht

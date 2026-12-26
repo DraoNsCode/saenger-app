@@ -9,7 +9,7 @@ globalThis.localStorage ??= { getItem: (k) => speicher.get(k) ?? null, setItem: 
 
 const { THEMEN, wegStationen, alleStationen } = await import('../js/lernplan/plan.js');
 const { aendere } = await import('../js/speicher.js');
-const { waechst, bereichOffen } = await import('../js/garten.js');
+const { waechst, bereichOffen, feierOffen } = await import('../js/garten.js');
 const { ORT, BREITE, HOEHE, BEREICH_HOCH, NEBEL, BEREICHE } = await import('../js/garten-daten.js');
 
 const geschafft = (ids) => aendere((z) => (z.plan.stationen = Object.fromEntries(ids.map((id) => [id, { geschafft: true, beste: 8, gesamt: 8, versuche: 1 }]))));
@@ -88,4 +88,16 @@ test('Nebel liegt über allem hinter dem eigenen Thema, die Kapelle öffnet sich
   aendere((z) => (z.einstellungen.allesOffen = true));
   assert.equal(offen().length, BEREICHE.length);
   aendere((z) => (z.einstellungen.allesOffen = false));
+});
+
+test('die Feier steht aus, bis man nach der letzten Station in der Kapelle war', () => {
+  const alle = wegStationen().map((s) => s.id);
+  aendere((z) => (z.gesehen = {}));
+  geschafft(alle.slice(0, -1));
+  assert.ok(!feierOffen());
+  geschafft(alle);
+  assert.ok(feierOffen());
+  aendere((z) => (z.gesehen.kapelle = true));
+  assert.ok(!feierOffen());
+  aendere((z) => (z.gesehen = {}));
 });

@@ -2,7 +2,7 @@
 // Nach einer Pflichtstation blüht ihr Beet, jede freiwillige bringt ein kleines Bild dazu, und ist im Thema alles
 // geschafft, kommt ein großes Stück (Daniel, 17.12.2026, ENTSCHEIDUNGEN.md, „Freiwilliges im Garten“).
 import { THEMEN, thema, alleStationen } from './lernplan/plan.js';
-import { stationGeschafft, themaGeschafft, naechsteStation, allesOffen } from './speicher.js';
+import { zustand, stationGeschafft, themaGeschafft, naechsteStation, allesOffen } from './speicher.js';
 
 // Spätblüher zählen für das große Stück nicht: Sie erscheinen erst Themen später (Claudes Wahl, GARTEN-PLAN.md, Abschnitt 5).
 const bereichFertig = (t) => themaGeschafft(t.id) && t.stationen.every((s) => s.ab || stationGeschafft(s.id));
@@ -23,3 +23,7 @@ export function bereichOffen(themaId) {
   if (!n || allesOffen()) return true;
   return !!themaId && THEMEN.indexOf(thema(themaId)) <= THEMEN.indexOf(thema(n.themaId));
 }
+
+// Alle 14 Themen sind geschafft, die Feier in der Kapelle (js/views/kapelle.js) steht noch aus. Bis dahin bleibt die Kapelle im
+// Garten im Nebel, damit sie erst dort aufleuchtet (Claudes Wahl, 26.12.2026).
+export const feierOffen = () => !naechsteStation() && !zustand().gesehen.kapelle;

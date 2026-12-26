@@ -89,7 +89,9 @@ export function male(flaeche, teile, [x0, y0, sicht], [, , , , achse, , ab = 0] 
 // vorher: was schon da war. Liefert { el, neu } oder null, wenn die Station nichts in den Garten bringt.
 export function gartenBild(stationId, vorher) {
   const alle = alleEbenen();
-  const neue = alle.filter(({ b, e }) => !vorher.has(e.bild) && waechst(e.wann, b.thema));
+  // Nach der letzten Pflichtstation öffnet sich auch die Kapelle. Das verrät dieses Bild nicht, dafür gibt es die Feier (js/views/kapelle.js).
+  const kapelleNeu = alle.some(({ b, e }) => e.wann === 'weg' && !vorher.has(e.bild) && waechst(e.wann, b.thema));
+  const neue = alle.filter(({ b, e }) => !vorher.has(e.bild) && waechst(e.wann, b.thema) && !(kapelleNeu && !b.thema));
   const rang = (e) => (GROSS.indexOf(e.wann) + 1 || (e.wann === stationId ? 8 : 9));
   const { b, e } = neue.sort((p, q) => rang(p.e) - rang(q.e))[0] || alle.find((x) => x.e.wann === stationId && vorher.has(x.e.bild)) || {};
   if (!e) return null;

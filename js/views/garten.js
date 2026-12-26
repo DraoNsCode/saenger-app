@@ -5,11 +5,12 @@
 // Daniels Regeln (25.11. und 10.12.2026, ENTSCHEIDUNGEN.md): „Zu mir“ nur nach dem Wegscrollen, „Weiter“ nur im eigenen
 // Bereich, kein Gartenplan. Die Themen als Liste stehen unter #/liste (js/views/weg.js).
 import { h, icon, kanne, blatt, hilfeBlatt, uebenUmschalter } from '../ui.js';
-import { THEMEN, thema, station, wegStationen } from '../lernplan/plan.js';
-import { stationGeschafft, stationOffen, naechsteStation, wegFortschritt, themaGeschafft } from '../speicher.js';
+import { THEMEN, thema, station, wegStationen, alleStationen } from '../lernplan/plan.js';
+import { stationGeschafft, stationOffen, naechsteStation, wegFortschritt, themaGeschafft, allesOffen } from '../speicher.js';
 import { naechsterVorschlag } from '../gezielt.js';
-import { waechst, bereichOffen } from '../garten.js';
+import { waechst, bereichOffen, feierOffen } from '../garten.js';
 import { ORT, BREITE, HOEHE, BEREICH_HOCH, OBEN_HOCH, OBEN_DECKT, NEBEL, BEREICHE } from '../garten-daten.js';
+import { geheZu } from '../verlauf.js';
 import { stationBlatt, themaNummer, pflegeIn, wegStation, KANNE_HILFE } from './weg.js';
 
 const adresse = (bild) => new URL(`../../${ORT}${bild}`, import.meta.url).href;
@@ -29,6 +30,12 @@ const NEBEL_UEBER = 150; // so weit reicht er über die Mauer oder Hecke des off
 // Augen auf, und der Nebel über einem neuen Bereich zieht ab.
 let gesehen = null;
 
+// Nach der Feier in der Kapelle (js/views/kapelle.js) ist sie im Garten einfach da: Nebel und Licht kommen nicht ein zweites Mal
+export function kapelleGezeigt() {
+  if (gesehen) gesehen = { bilder: new Set([...gesehen.bilder, ...BEREICHE.at(-1).ebenen.map((e) => e.bild)]), grenze: 0 };
+}
+const TUER_VOR = { x: 556, y: 1000 }; // auf dem Weg vor der Tür der Kapelle
+
 const HILFE = {
   titel: 'Dein Garten',
   absaetze: [
@@ -44,6 +51,7 @@ const HILFE = {
 
 const NOCH_NEBEL = 'Hier liegt noch Nebel. Er zieht ab, wenn du die Themen davor geschafft hast.';
 const NOCH_NEBEL_KAPELLE = 'Hier liegt noch Nebel. Er zieht ab, wenn du alle 14 Themen geschafft hast.';
+const KAPELLE_WARTET = 'Alle 14 Themen sind geschafft, der Weg zur Kapelle ist frei. Gehst du hin, zieht der Nebel ab.';
 const zurListe = () => h('p', { class: 'garten-zur-liste' }, h('a', { class: 'text-knopf', href: '#/liste' }, 'Der ganze Weg als Liste'));
 
 // Ein Thema mit allen Stationen, im Blatt und am PC neben dem Garten. vorher: vor dem Öffnen einer Station aufrufen
@@ -83,7 +91,31 @@ function nebelBlatt(b) {
   );
 }
 
+// Die Kapelle, wenn sie offen ist: noch einmal feiern oder singen (Claudes Wahl, 26.12.2026)
+function wasNochKommt() {
+  const offen = alleStationen().filter((s) => !stationGeschafft(s.id)).length;
+  if (!offen) return 'Auch alle freiwilligen Übungen sind geschafft. Schöner kann der Garten nicht werden.';
+  return `${offen === 1 ? 'Noch eine freiwillige Übung' : `Noch ${offen} freiwillige Übungen`}, dann blühen hier Kletterrosen, und Tauben kommen dazu. Du findest sie, wenn du im Garten auf einen grünen Kreis tippst.`;
+}
+const kapelleTeile = (vorher = null, art = 'haupt') => [
+  h('p', { class: 'blatt-ueber' }, 'Am Ende des Weges'),
+  h('h2', { class: 'blatt-titel' }, 'Die Kapelle'),
+  naechsteStation() ? h('p', {}, 'Hier endet der Weg.') : h('p', {}, 'Du hast alle 14 Themen geschafft.'),
+  naechsteStation() ? null : h('p', {}, wasNochKommt()),
+  h(
+    'div',
+    { class: 'knopfreihe kapelle-knoepfe' },
+    h('a', { class: `knopf ${art}`, href: '#/kapelle/lied', onclick: vorher }, 'Das Schlusslied singen'),
+    h('a', { class: 'knopf text', href: '#/kapelle', onclick: vorher }, 'Den Weg noch einmal leuchten sehen')
+  ),
+];
+function kapelleBlatt() {
+  const zu = blatt(h('div', { class: 'blatt-inhalt' }, ...kapelleTeile(() => zu())));
+}
+
 export function zeigeGarten(wurzel) {
+  const feier = feierOffen();
+  const offen = (themaId) => bereichOffen(themaId) && (!!themaId || !feier || allesOffen());
   const naechste = naechsteStation();
   const f = wegFortschritt();
   const weg = naechste ? null : naechsterVorschlag();
@@ -101,7 +133,7 @@ export function zeigeGarten(wurzel) {
       b.oben ? h('img', { class: 'garten-oben', 'data-src': adresse(b.oben), alt: '', style: `height:${prozent(OBEN_HOCH, BEREICH_HOCH)}` }) : null,
     ];
     for (const e of b.ebenen) {
-      if (!waechst(e.wann, b.thema)) continue;
+      if (!waechst(e.wann, b.thema) || !offen(b.thema)) continue;
       const [x, y, breit, hoch] = e.lage;
       const wo = `left:${prozent(x, BREITE)};top:${prozent(y, BEREICH_HOCH)};width:${prozent(breit, BREITE)};height:${prozent(hoch, BEREICH_HOCH)}`;
       jetztDa.add(e.bild);
@@ -119,7 +151,7 @@ export function zeigeGarten(wurzel) {
   }
 
   // ---------- Nebel über allem, was noch nicht offen ist ----------
-  const grenze = BEREICHE.find((b, i) => !bereichOffen(BEREICHE[i + 1]?.thema ?? null))?.y ?? 0;
+  const grenze = BEREICHE.find((b, i) => i + 1 < BEREICHE.length && !offen(BEREICHE[i + 1].thema))?.y ?? 0;
   const nebel = (von, bis, klasse = '') =>
     h(
       'div',
@@ -136,14 +168,24 @@ export function zeigeGarten(wurzel) {
   // ---------- Stationen, in der Reihenfolge des Weges (auch für Tastatur und Vorlesehilfen) ----------
   const liste = h('ol', { class: 'garten-stationen' });
   for (const b of BEREICHE) {
-    if (!bereichOffen(b.thema)) {
+    if (!b.thema && bereichOffen(null)) {
+      const los = feier ? () => geheZu('#/kapelle') : kapelleBlatt;
+      liste.append(
+        h(
+          'li',
+          { style: `left:${prozent(TUER_VOR.x, BREITE)};top:${prozent(b.y + TUER_VOR.y, HOEHE)}` },
+          h('button', { class: `garten-station garten-kapelle ${feier ? 'jetzt' : 'geschafft'}`, type: 'button', 'aria-label': `Die Kapelle, ${feier ? 'als Nächstes' : 'offen'}`, onclick: los }, h('span', { class: 'garten-zeichen' }))
+        )
+      );
+      continue;
+    }
+    if (!offen(b.thema)) {
       const name = b.thema ? `Thema ${THEMEN.indexOf(thema(b.thema)) + 1}: ${thema(b.thema).titel}` : 'Die Kapelle';
       liste.append(
         h('li', { style: `left:50%;top:${prozent(b.y + BEREICH_HOCH / 2, HOEHE)}` }, h('button', { class: 'garten-schloss', type: 'button', 'aria-label': `${name}, noch verschlossen`, onclick: () => nebelBlatt(b) }, icon('schloss', 28)))
       );
       continue;
     }
-    if (!b.thema) continue;
     const pflege = pflegeIn(thema(b.thema));
     for (const st of b.stationen) {
       const s = station(st.id);
@@ -172,12 +214,12 @@ export function zeigeGarten(wurzel) {
   const tafel = h('div', { class: 'garten-tafel' });
   const zeigeTafel = (b, t) => {
     if (t && bereichOffen(t.id)) return tafel.replaceChildren(...themaTeile(t));
-    const kapelleOffen = !t && bereichOffen(null);
+    if (!t && offen(null)) return tafel.replaceChildren(...kapelleTeile(null, 'zweit').filter(Boolean));
     tafel.replaceChildren(
       h('p', { class: 'blatt-ueber' }, t ? `Thema ${THEMEN.indexOf(t) + 1}` : 'Am Ende des Weges'),
       h('h2', { class: 'blatt-titel' }, t ? t.titel : 'Die Kapelle'),
       t ? h('p', {}, t.ziel) : h('p', {}, `Insgesamt ${f.geschafft} von ${f.gesamt} Stationen geschafft`),
-      ...(kapelleOffen ? [] : [h('p', { class: 'blatt-hinweis' }, t ? NOCH_NEBEL : NOCH_NEBEL_KAPELLE)])
+      h('p', { class: 'blatt-hinweis' }, t ? NOCH_NEBEL : feier ? KAPELLE_WARTET : NOCH_NEBEL_KAPELLE)
     );
   };
   let gezeigt = null;
@@ -187,17 +229,18 @@ export function zeigeGarten(wurzel) {
     const t = b.thema && thema(b.thema);
     zeigeTafel(b, t);
     if (!t) {
-      ort.replaceChildren(h('div', { class: 'garten-ort-text' }, h('strong', {}, naechste ? 'Das Ziel: die Kapelle' : 'Am Ziel: die Kapelle'), h('span', {}, `Insgesamt ${f.geschafft} von ${f.gesamt} Stationen geschafft`)));
+      const text = h('span', { class: 'garten-ort-text' }, h('strong', {}, naechste || feier ? 'Das Ziel: die Kapelle' : 'Am Ziel: die Kapelle'), h('span', {}, feier ? 'Alle Stationen geschafft, der Weg ist frei' : `Insgesamt ${f.geschafft} von ${f.gesamt} Stationen geschafft`));
+      ort.replaceChildren(offen(null) ? h('button', { class: 'garten-ort-knopf', type: 'button', onclick: kapelleBlatt }, text, h('span', { class: 'garten-ort-pfeil', 'aria-hidden': 'true' }, icon('weiter', 18))) : h('div', { class: 'garten-ort-text' }, ...text.childNodes));
       return;
     }
     const stand = wegFortschritt(t);
-    const offen = bereichOffen(t.id);
+    const frei = bereichOffen(t.id);
     ort.replaceChildren(
       h(
         'button',
-        { class: 'garten-ort-knopf', type: 'button', onclick: () => (offen ? themaBlatt(t) : nebelBlatt(b)) },
+        { class: 'garten-ort-knopf', type: 'button', onclick: () => (frei ? themaBlatt(t) : nebelBlatt(b)) },
         themaNummer(t, themaGeschafft(t.id) ? 'geschafft' : naechste?.themaId === t.id ? 'jetzt' : 'zu'),
-        h('span', { class: 'garten-ort-text' }, h('strong', {}, t.titel), h('span', {}, offen ? `${stand.geschafft} von ${stand.gesamt} Stationen geschafft` : 'Noch im Nebel')),
+        h('span', { class: 'garten-ort-text' }, h('strong', {}, t.titel), h('span', {}, frei ? `${stand.geschafft} von ${stand.gesamt} Stationen geschafft` : 'Noch im Nebel')),
         h('span', { class: 'garten-ort-pfeil', 'aria-hidden': 'true' }, icon('weiter', 18))
       )
     );
@@ -206,7 +249,7 @@ export function zeigeGarten(wurzel) {
   // ---------- Knöpfe unten ----------
   const zuMir = h('button', { class: 'knopf zweit', type: 'button', hidden: true, onclick: () => springe(true) }, 'Zu mir');
   const weiter = naechste ? h('a', { class: 'knopf haupt', href: `#/station/${naechste.id}`, hidden: true }, `Weiter: ${naechste.titel}`) : null;
-  const heute = weg ? h('a', { class: 'knopf haupt', href: `#/heute/${weg.station.id}` }, 'Heute üben') : null;
+  const heute = feier ? h('a', { class: 'knopf haupt', href: '#/kapelle' }, 'Zur Kapelle') : weg ? h('a', { class: 'knopf haupt', href: `#/heute/${weg.station.id}` }, 'Heute üben') : null;
   const leiste = h('div', { class: 'weiter-leiste garten-leiste', hidden: !heute }, zuMir, weiter, heute);
 
   const kopf = h('header', { class: 'garten-kopf' }, h('h1', { class: 'sr' }, 'Dein Garten'), uebenUmschalter('garten'), ort, h('button', { class: 'hilfe-knopf', type: 'button', 'aria-label': 'Kurz erklärt: Dein Garten', onclick: () => hilfeBlatt(HILFE) }, icon('hilfe', 22)));

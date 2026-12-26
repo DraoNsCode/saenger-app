@@ -19,6 +19,7 @@ import { chromium, webkit } from 'playwright-core';
 import { THEMEN, wegStationen, pflichtStationen, freieZu } from '../js/lernplan/plan.js';
 import { UEBUNGEN as SB_UEBUNGEN, ERKLAERUNGEN as SB_ERKLAERUNGEN, RAT as SB_RAT } from '../js/ueben/stimmbildung.js';
 import { testnotenPdf } from './testnoten.mjs';
+import { SCHLUSSLIED } from '../js/views/kapelle.js';
 import { WURZEL, starteServer, findeBrowser, eingeblendet, stummerKlang } from './browser.mjs';
 import { loese, merkeAufgabe } from './loesen.mjs';
 
@@ -291,6 +292,7 @@ async function pruefeGeraet(browser, basis, geraet) {
           { id: 2, sprache: 'D', kennung: 'D 47', nummer: 47, titel: 'Ein Lied mit einem sehr langen Titel, der umbrechen muss', kategorie: 'Trost', noten: NOTEN },
           { id: 3, sprache: 'R', kennung: 'R 3', nummer: 3, titel: 'Отче наш', kategorie: 'Gebet', noten: null },
           { id: 4, sprache: 'D', kennung: 'ZD 2', nummer: 2, titel: 'Ein Zettel-Lied', kategorie: null, noten: NOTEN, zettel: true },
+          { id: 5, sprache: 'D', kennung: SCHLUSSLIED, nummer: Number(SCHLUSSLIED.split(' ')[1]), titel: 'Ein Loblied zur Probe', kategorie: 'Lob', noten: NOTEN },
         ],
       }),
     })
@@ -693,6 +695,9 @@ async function pruefeGeraet(browser, basis, geraet) {
         for (const [id, st] of Object.entries(mehr)) z.plan.stationen[id] = { ...z.plan.stationen[id], ...st };
         Object.assign(z, zusatz);
         localStorage.setItem('choristen-app/v1', JSON.stringify(z));
+        // Bis zum Neuladen darf die alte Seite nichts mehr speichern: Der Abgleich drei Sekunden nach einer Runde schrieb sonst
+        // manchmal ihren alten Stand darüber
+        Storage.prototype.setItem = () => {};
       },
       { ids, mehr, zusatz }
     );
@@ -739,6 +744,39 @@ async function pruefeGeraet(browser, basis, geraet) {
     await bild('themen-eins-frei');
     await geheZu('#/scheune');
     await bild('scheune-eins');
+  });
+
+  // Am Ziel (Daniel, 26.12.2026): Nach der letzten Station geht es zur Kapelle, dort leuchtet der Weg, dann das Schlusslied
+  await schritt('kapelle', async () => {
+    const melde = (text) => probleme.push(`${geraet.name}, ${wo}: ${text}`);
+    await setze(wegStationen().map((s) => s.id), {}, { gesehen: {} });
+    await geheZu('#/weg');
+    if (await seite.locator('.garten-leiste', { hasText: 'Heute üben' }).count()) melde('Vor der Feier steht schon „Heute üben“ da');
+    await bild('kapelle-wartet', { ganz: false });
+    await seite.locator('.garten-leiste .knopf', { hasText: 'Zur Kapelle' }).click();
+    await seite.waitForSelector('.kap-szene.da');
+    await seite.waitForTimeout(3500);
+    await bild('kapelle-weg', { ganz: false });
+    await seite.getByRole('button', { name: 'Überspringen' }).click();
+    await seite.waitForSelector('.kap-karte.an');
+    await seite.waitForTimeout(1400);
+    await bild('kapelle-ziel', { ganz: false });
+    const knoepfe = await seite.locator('.kap-karte .knopf').evaluateAll((l) => l.every((k) => k.getBoundingClientRect().bottom <= innerHeight && k.getBoundingClientRect().width > 80));
+    if (!knoepfe) melde('Die Knöpfe am Ziel sind nicht ganz zu sehen');
+    await seite.getByRole('button', { name: 'In die Kapelle' }).click();
+    await seite.getByRole('button', { name: 'Mitsingen' }).click();
+    await seite.waitForSelector('.kap-noten .lied-takt', { timeout: 15000 });
+    await bild('kapelle-lied', { ganz: false });
+    await seite.getByRole('button', { name: 'Noch einmal singen' }).waitFor({ timeout: 30000 });
+    await bild('kapelle-ende', { ganz: false });
+    await seite.getByRole('button', { name: 'Zum Garten' }).click();
+    await seite.locator('.garten-leiste', { hasText: 'Heute üben' }).waitFor();
+    if (await seite.locator('.garten-nebel').count()) melde('Nach der Feier liegt noch Nebel über der Kapelle');
+    await seite.locator('.garten-kapelle').click();
+    await seite.locator('.blatt-inhalt', { hasText: 'Das Schlusslied singen' }).waitFor();
+    await bild('kapelle-blatt', { ganz: false });
+    await seite.keyboard.press('Escape');
+    await seite.waitForTimeout(300);
   });
 
   // Gezielt üben (Baustein J): alle Themen geschafft, dazu Pflege (eine Station mit Fehler, Thema 1 zum Auffrischen),

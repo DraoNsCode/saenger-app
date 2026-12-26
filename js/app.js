@@ -10,6 +10,8 @@ import { zeigeGarten } from './views/garten.js';
 import { zeigeListe } from './views/weg.js';
 import { zeigeThemen, zeigeThema } from './views/themen.js';
 import { zeigeScheune } from './views/scheune.js';
+import { zeigeKapelle } from './views/kapelle.js';
+import { bereichOffen } from './garten.js';
 import { zeigeUeben, seitenTitel } from './views/ueben.js';
 import { zeigeEinstellungen, zeigeStart } from './views/einstellungen.js';
 import { zeigeAnmeldung } from './views/anmeldung.js';
@@ -181,6 +183,15 @@ function zeige() {
     case 'scheune':
       seite('Scheune', 'garten');
       aufraeumen = zeigeScheune(inhalt);
+      break;
+    // Am Ziel (Daniel, 26.12.2026): #/kapelle feiert den ganzen Weg, #/kapelle/lied führt gleich zum Schlusslied
+    case 'kapelle':
+      if (!bereichOffen(null)) {
+        geheZu('#/weg');
+        return;
+      }
+      seite('Die Kapelle', 'garten', true);
+      aufraeumen = zeigeKapelle(inhalt, { gleichLied: a === 'lied' });
       break;
     // Bis 23.12.2026 „Fundstücke“ im Reiter „Ich“
     case 'abzeichen':

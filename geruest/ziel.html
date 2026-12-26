@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Am Ziel: drei Richtungen</title>
+<!-- Vorschlag von Claude (26.12.2026) auf Daniels Hinweis „Das wird aber nicht gefeiert“. Keine Entscheidung, nichts davon ist in der App. -->
+<style>
+  @font-face { font-family: 'EB Garamond'; src: url('../fonts/eb-garamond-latin-600-normal.woff2') format('woff2'); font-weight: 600; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #ece7d8; color: #262b1e; font: 17px/1.45 system-ui, sans-serif; }
+  main { max-width: 1320px; margin: 0 auto; padding: 28px 20px 48px; }
+  h1, h2 { font-family: 'EB Garamond', serif; font-weight: 600; line-height: 1.15; margin: 0; }
+  h1 { font-size: 2.1rem; } h2 { font-size: 1.6rem; }
+  p { margin: 6px 0 12px; max-width: 62ch; }
+  .reihe { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(390px, 100%), 1fr)); gap: 30px; margin-top: 24px; justify-items: center; }
+  section { width: 100%; max-width: 390px; }
+  iframe { display: block; width: 390px; height: 844px; border: 0; border-radius: 26px; background: #26392c; }
+  .links { display: flex; gap: 18px; margin: 0 0 14px; }
+  a { color: #34563f; }
+  @media (max-width: 480px) { iframe { display: none; } section { max-width: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Am Ziel: drei Richtungen</h1>
+  <p>Jede beginnt nach der letzten Pflichtstation. Tippe auf „Zur Kapelle“, mit Ton. Zahlen, Name und Lied sind Beispiele.</p>
+  <div class="reihe">
+    <section><h2>A. Der Weg leuchtet</h2><p>Die Laternen gehen an, der Nebel reißt auf, die Glocken läuten.</p><p class="links"><a href="ziel/buehne.html?v=a">Ganzer Bildschirm</a></p><iframe src="ziel/buehne.html?v=a" title="Richtung A" allow="autoplay"></iframe></section>
+    <section><h2>B. Das Schlusslied</h2><p>Du gehst in die Kapelle hinein und singst mit dem Chor ein ganzes Lied. Der Innenraum ist noch nicht gemalt, hier steht nur warmes Licht.</p><p class="links"><a href="ziel/buehne.html?v=b">Ganzer Bildschirm</a></p><iframe src="ziel/buehne.html?v=b" title="Richtung B" allow="autoplay"></iframe></section>
+    <section><h2>C. Der Rückblick</h2><p>Noch einmal durch den ganzen Garten, von der ersten Station an, am Ende eine Urkunde.</p><p class="links"><a href="ziel/buehne.html?v=c">Ganzer Bildschirm</a></p><iframe src="ziel/buehne.html?v=c" title="Richtung C" allow="autoplay"></iframe></section>
+  </div>
+</main>
+</body>
+</html>

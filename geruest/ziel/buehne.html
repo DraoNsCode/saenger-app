@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Am Ziel: Probe</title>
+<!-- Vorschlag von Claude (26.12.2026), keine Entscheidung und nicht in der App: drei Richtungen, wie das Erreichen der Kapelle
+     gefeiert werden könnte. ?v=a (Der Weg leuchtet), ?v=b (Das Schlusslied), ?v=c (Der Rückblick). &ende=1 zeigt gleich den Schluss.
+     Bilder: die des Gartens (js/garten-daten.js). Zahlen, Datum und Lied sind Beispiele. Übersicht: ../ziel.html -->
+<style>
+  @font-face { font-family: 'Atkinson Hyperlegible'; src: url('../../fonts/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2'); font-weight: 400; }
+  @font-face { font-family: 'Atkinson Hyperlegible'; src: url('../../fonts/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+  @font-face { font-family: 'EB Garamond'; src: url('../../fonts/eb-garamond-latin-600-normal.woff2') format('woff2'); font-weight: 600; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: #26392c; color: #262b1e; font: 17px/1.45 'Atkinson Hyperlegible', system-ui, sans-serif; }
+  .sicht { position: fixed; inset: 0; overflow: hidden; --w: 100vw; }
+  .welt { position: absolute; left: 0; top: 0; width: var(--w); container-type: inline-size; will-change: transform; }
+  .bereich, .bereich img, .nebel, .nebel div { position: absolute; }
+  .grund, .oben { left: 0; top: 0; width: 100%; }
+  .grund { height: 100%; }
+  .laternen { -webkit-mask: linear-gradient(to top, #000 45%, transparent 55%) 0 0 / 100% 220% no-repeat; mask: linear-gradient(to top, #000 45%, transparent 55%) 0 0 / 100% 220% no-repeat; }
+  .laternen.an { -webkit-mask-position: 0 100%; mask-position: 0 100%; transition: -webkit-mask-position 6.5s linear, mask-position 6.5s linear; }
+  .licht { opacity: 0; transition: opacity 2.4s ease; }
+  .licht.an { opacity: 1; }
+  .nebel { left: 0; right: 0; overflow: hidden; transition: opacity 3.2s ease; }
+  .nebel.weg { opacity: 0; }
+  .nebel .decke { left: 0; right: 0; top: 0; bottom: 100cqw; background: 0 100% / 100cqw 200cqw repeat-y; }
+  .nebel .rand { left: 0; right: 0; bottom: 0; height: 100cqw; background: 0 0 / 100% 100% no-repeat; }
+  .warm { position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, #ffdf9a, #e79a45 45%, #6b3a1e 100%); opacity: 0; transition: opacity 1.6s ease; pointer-events: none; }
+  .warm.an { opacity: 1; }
+  .ruf { position: absolute; left: 0; width: var(--w); top: max(22px, env(safe-area-inset-top)); padding: 0 24px; text-align: center; color: #fff8e4; font: 600 2.1rem/1.1 'EB Garamond', serif; text-shadow: 0 2px 18px rgba(20, 26, 50, .75), 0 1px 3px rgba(20, 26, 50, .6); opacity: 0; transition: opacity 1s ease; pointer-events: none; }
+  .ruf.an { opacity: 1; }
+  .ruf small { display: block; font: 400 1.02rem/1.35 'Atkinson Hyperlegible', sans-serif; margin-top: 6px; }
+  .karte { position: absolute; left: 0; right: 0; bottom: 0; background: #faf6ea; border-radius: 50% 50% 0 0 / 34px 34px 0 0; padding: 38px 26px max(22px, env(safe-area-inset-bottom)); text-align: center; transform: translateY(105%); transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+  .karte.an { transform: none; }
+  .karte h1 { font: 600 1.85rem/1.12 'EB Garamond', serif; text-wrap: balance; }
+  .karte .ueber { color: #34563f; font: 600 1.2rem/1.2 'EB Garamond', serif; margin-bottom: 4px; }
+  .karte p { margin-top: 10px; text-wrap: pretty; }
+  .knopf { display: block; width: 100%; max-width: 340px; margin: 18px auto 0; padding: 14px 18px; border: 0; border-radius: 99px; background: #26392c; color: #fff; font-family: inherit; font-size: 1.05rem; font-weight: 700; line-height: 1.2; cursor: pointer; }
+  .leise { background: none; color: #262b1e; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; margin-top: 4px; padding: 10px; }
+  .zu { position: absolute; right: 14px; bottom: max(16px, env(safe-area-inset-bottom)); border: 0; border-radius: 99px; padding: 11px 18px; background: rgba(38, 57, 44, .82); color: #fff8e4; font: inherit; cursor: pointer; }
+  [hidden] { display: none !important; }
+  .noten { background: #fffdf6; border-radius: 14px; margin: 14px auto 0; padding: 8px 6px 2px; max-width: 560px; }
+  .nur-pc { display: none; }
+  .ruf.rechts { left: 26vw; width: 74vw; }
+  .zahlen { display: flex; justify-content: center; gap: 22px; margin-top: 14px; }
+  .zahlen b { display: block; font: 600 1.8rem/1 'EB Garamond', serif; color: #34704a; }
+  .zahlen span { font-size: .92rem; }
+  .urkunde { border: 2px solid #c9a35a; outline: 1px solid #c9a35a; outline-offset: -8px; background: #fffdf6; border-radius: 6px; padding: 20px 20px 18px; max-width: 400px; margin: 0 auto; }
+  .urkunde .name { display: inline-block; min-width: 200px; border-bottom: 1px solid #9fa78c; font: 600 1.4rem/1.3 'EB Garamond', serif; margin-top: 8px; }
+  @media (min-width: 900px) {
+    .sicht { --w: min(60vw, 124vh); }
+    .karte { left: calc(var(--w) - 46px); top: 0; bottom: 0; border-radius: 46px 0 0 46px / 50% 0 0 50%; padding: 40px 56px 40px 84px; display: flex; flex-direction: column; justify-content: center; }
+    .karte h1 { font-size: 2.5rem; }
+    /* Am PC steht das Blatt die ganze Zeit neben dem Garten, was es während der Fahrt zu sagen gibt, steht darin */
+    .karte { transform: none; }
+    .ruf, .ruf.rechts { left: calc(var(--w) + 20px); width: calc(100vw - var(--w) - 20px); top: 40%; z-index: 1; color: #262b1e; text-shadow: none; font-size: 2.6rem; }
+    .nur-pc { display: block; }
+    .zu { right: 24px; bottom: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition-duration: .01s !important; } }
+</style>
+</head>
+<body>
+<div class="sicht"><div class="welt"></div><div class="warm"></div><div class="ruf" aria-live="polite"></div><div class="karte"></div><button class="zu" type="button" hidden>Überspringen</button></div>
+<script src="../../vendor/abcjs-basic-min.js"></script>
+<script type="module">
+import { ORT, BREITE, HOEHE, BEREICH_HOCH, OBEN_HOCH, OBEN_DECKT, NEBEL, BEREICHE } from '../../js/garten-daten.js';
+import { THEMEN } from '../../js/lernplan/plan.js';
+import { ton, akkord, audio, klangFreischalten, stopAlles } from '../../js/klang.js';
+
+const wahl = new URLSearchParams(location.search);
+const V = wahl.get('v') || 'a';
+const $ = (x) => document.querySelector(x);
+const welt = $('.welt'), ruf = $('.ruf'), karte = $('.karte'), zu = $('.zu'), warm = $('.warm');
+const pz = (v, ganz) => `${(v / ganz) * 100}%`;
+const mach = (klasse, stil, eltern, art = 'div') => { const e = document.createElement(art); e.className = klasse; Object.assign(e.style, stil); eltern.append(e); return e; };
+const bild = (datei, klasse, stil, eltern) => { const e = mach(klasse, stil, eltern, 'img'); e.alt = ''; e.src = `../../${ORT}${datei}`; return e; };
+
+// ---------- Der Garten: Pflicht und etwa die Hälfte des Freiwilligen gewachsen ----------
+const TIEF = V === 'c' ? HOEHE : 1723 + BEREICH_HOCH;
+welt.style.aspectRatio = `${BREITE} / ${TIEF}`;
+const pflicht = new Set(BEREICHE.flatMap((b) => b.stationen.map((s) => s.id)));
+let laternen, licht;
+for (const b of (V === 'c' ? BEREICHE : BEREICHE.slice(-2)).slice().reverse()) {
+  const el = mach('bereich', { left: 0, width: '100%', top: pz(b.y, TIEF), height: pz(BEREICH_HOCH, TIEF) }, welt);
+  bild(b.grund, 'grund', b.oben ? { clipPath: `inset(${pz(OBEN_DECKT, BEREICH_HOCH)} 0 0 0)` } : {}, el);
+  if (b.oben) bild(b.oben, 'oben', { height: pz(OBEN_HOCH, BEREICH_HOCH) }, el);
+  b.ebenen.forEach((e, i) => {
+    const istLicht = e.wann === 'weg', istLaterne = e.wann === 'neues-lied-gemischt';
+    if (!istLicht && !pflicht.has(e.wann) && (e.wann === 'ganz' || e.wann === 'bereich' || i % 2)) return;
+    const [x, y, w, t] = e.lage;
+    const img = bild(e.bild, istLicht ? 'licht' : istLaterne ? 'laternen' : '', { left: pz(x, BREITE), top: pz(y, BEREICH_HOCH), width: pz(w, BREITE), height: pz(t, BEREICH_HOCH) }, el);
+    if (istLicht) licht = img;
+    if (istLaterne) laternen = img;
+  });
+}
+const nebel = mach('nebel', { top: 0, height: pz(1723 + 150, TIEF) }, welt);
+for (const t of ['decke', 'rand']) mach(t, { backgroundImage: `url("../../${ORT}${NEBEL[t]}")` }, nebel);
+
+// ---------- Kamera: oben = Bildpunkt im Garten, der am oberen Rand steht ----------
+let oben = 0;
+const faktor = () => welt.offsetWidth / BREITE;
+const stelle = (y) => { oben = y; welt.style.transform = `translateY(${-y * faktor()}px)`; };
+const hoehe = () => innerHeight / faktor();
+const AM_ZIEL = () => (innerWidth >= 900 ? 90 : 0);
+const VORHER = () => 1723 + 300 - hoehe() * (innerWidth >= 900 ? 0.5 : 0.28);
+addEventListener('resize', () => stelle(oben));
+const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let abbruch = false;
+const warte = (ms) => new Promise((ok) => { const ab = performance.now(); const f = () => (abbruch || performance.now() - ab >= ms ? ok() : requestAnimationFrame(f)); f(); });
+function fahre(nach, ms, beiSchritt) {
+  const von = oben, ab = performance.now();
+  if (ruhig) { stelle(nach); return Promise.resolve(); }
+  return new Promise((ok) => {
+    const f = () => {
+      if (abbruch) return ok();
+      const p = Math.min(1, (performance.now() - ab) / ms);
+      stelle(von + (nach - von) * (p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2));
+      beiSchritt?.();
+      p < 1 ? requestAnimationFrame(f) : ok();
+    };
+    f();
+  });
+}
+
+// ---------- Glocke: Teiltöne einer Kirchenglocke (Unterton, Prime, Terz, Quinte, Oktave), berechnet, keine Aufnahme ----------
+function glocke(start, schlagton, staerke = 1) {
+  const c = audio();
+  [[0.5, 0.5, 5], [1, 0.8, 3.6], [1.19, 0.55, 2.6], [1.5, 0.25, 1.8], [2, 0.7, 2], [2.52, 0.2, 1.1], [3.01, 0.22, 0.9], [4.1, 0.12, 0.5]].forEach(([mal, laut, lang]) => {
+    const o = c.createOscillator(), g = c.createGain();
+    o.frequency.value = schlagton * mal;
+    g.gain.setValueAtTime(0, start);
+    g.gain.linearRampToValueAtTime(laut * staerke * 0.09, start + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + lang);
+    o.connect(g).connect(c.destination);
+    o.start(start); o.stop(start + lang + 0.1);
+    laeutet.push(g);
+  });
+}
+const laeutet = [];
+function laeuten(schlaege = 9) {
+  const t = audio().currentTime + 0.1;
+  for (let i = 0; i < schlaege; i++) glocke(t + i * 0.95, i % 2 ? 392 : 329.6, 1 - 0.75 * Math.max(0, (i - schlaege + 4) / 4));
+}
+
+// ---------- Schluss ----------
+function zeigeKarte(html) { karte.innerHTML = html; karte.classList.add('an'); karte.querySelector('[data-nochmal]')?.addEventListener('click', () => location.replace(location.search.replace('&ende=1', ''))); }
+const NOCHMAL = '<button class="knopf leise" type="button" data-nochmal>Noch einmal ansehen</button>';
+const SCHLUSS = {
+  a: `<p class="ueber nur-pc">Du bist am Ziel</p><h1>Du hast den ganzen Weg geschafft.</h1><p>Du kannst jetzt deine Stimme mitlesen, deinen Ton finden und ein neues Lied selbst vorbereiten.</p><button class="knopf" type="button">Ein Chorlied üben</button>${NOCHMAL}`,
+  b: `<p class="ueber" style="margin-top:0">Das Schlusslied</p><h1>Großer Gott, wir loben dich</h1><div class="noten"></div><p>Deine Stimme ist lauter. Sing mit!</p><button class="knopf" type="button" data-lied>Noch einmal singen</button><button class="knopf leise" type="button" data-nochmal>In den Garten</button>`,
+  c: `<div class="urkunde"><p class="ueber" style="margin-top:0">Der ganze Weg</p><div class="name">Maria</div><p>hat alle 14 Themen geschafft und kann ein neues Chorlied selbst vorbereiten.</p><div class="zahlen"><div><b>62</b><span>Stationen</span></div><div><b>48</b><span>Übungstage</span></div><div><b>21</b><span>Wochen</span></div></div></div><button class="knopf" type="button">Urkunde als Bild sichern</button>${NOCHMAL}`,
+};
+const LIED = 'X:1\nM:3/4\nL:1/4\nK:F\nF2F|FEF|GAG|F3|\nw:Gro-ßer|Gott,_ wir|lo-_ben|dich;\nA2A|AGF|cBA|AGz|]\nw:Herr, wir|prei-_sen|dei-_ne|Stär-ke.';
+const MELODIE = [[65, 2], [65, 1], [65, 1], [64, 1], [65, 1], [67, 1], [69, 1], [67, 1], [65, 3], [69, 2], [69, 1], [69, 1], [67, 1], [65, 1], [72, 1], [70, 1], [69, 1], [69, 1], [67, 1], [null, 1]];
+const AKKORDE = [[41, 57, 60], [41, 57, 60], [48, 58, 64], [41, 57, 60], [41, 60, 65], [41, 57, 60], [45, 60, 65], [48, 58, 64]];
+function singe() {
+  stopAlles();
+  const s = 60 / 100;
+  let t = audio().currentTime + 0.3;
+  AKKORDE.forEach((x, i) => akkord(x, t + i * 3 * s, 2.9 * s, { art: 'chor', staerke: 0.3 }));
+  for (const [m, l] of MELODIE) { if (m) ton(m, t, l * s * 0.95, { art: 'stimme', staerke: 0.6 }); t += l * s; }
+}
+function schluss() {
+  zu.hidden = true;
+  stelle(AM_ZIEL());
+  nebel.classList.add('weg'); laternen.classList.add('an'); licht.classList.add('an');
+  if (V === 'a') { ruf.innerHTML = 'Du bist am Ziel'; ruf.classList.add('rechts'); ruf.classList.toggle('an', innerWidth < 900); }
+  else ruf.classList.remove('an');
+  if (V === 'b') warm.classList.add('an');
+  zeigeKarte(SCHLUSS[V]);
+  if (V === 'b') {
+    ABCJS.renderAbc(karte.querySelector('.noten'), LIED, { responsive: 'resize', staffwidth: 340, scale: 1, paddingtop: 4, paddingbottom: 4, add_classes: true });
+    karte.querySelector('[data-lied]').addEventListener('click', singe);
+  }
+}
+
+// ---------- Ablauf ----------
+async function los() {
+  klangFreischalten();
+  karte.classList.remove('an');
+  if (innerWidth >= 900) karte.innerHTML = '';
+  zu.hidden = false;
+  if (V === 'c') {
+    ruf.innerHTML = 'Hier hat es angefangen<small>vor 21 Wochen</small>';
+    ruf.classList.add('an');
+    await fahre(HOEHE - hoehe(), 10);
+    await warte(2200);
+    let zuletzt = null;
+    await fahre(AM_ZIEL(), 17000, () => {
+      const b = BEREICHE.find((x) => x.y <= oben + hoehe() * 0.4);
+      if (b === zuletzt || !b) return;
+      zuletzt = b;
+      const n = THEMEN.findIndex((t) => t.id === b.thema);
+      ruf.innerHTML = n < 0 ? '' : `${THEMEN[n].titel}<small>Thema ${n + 1}</small>`;
+      if (n >= 12) { nebel.classList.add('weg'); laternen.classList.add('an'); }
+    });
+    licht.classList.add('an');
+    if (!abbruch) laeuten(6);
+    await warte(2600);
+    return schluss();
+  }
+  // Die Laternen gehen von unten nach oben an, die Ansicht geht mit, dann reißt der Nebel auf
+  await fahre(1723 + BEREICH_HOCH - hoehe(), 1600);
+  laternen.classList.add('an');
+  await warte(900);
+  setTimeout(() => nebel.classList.add('weg'), abbruch ? 0 : 3200);
+  await fahre(AM_ZIEL(), 6800);
+  licht.classList.add('an');
+  if (!abbruch) laeuten(V === 'b' ? 5 : 9);
+  await warte(V === 'b' ? 2600 : 2200);
+  if (V === 'b') {
+    // In die offene Tür hinein, sie steht bei (505, 850)
+    const f = faktor();
+    welt.style.transformOrigin = `${505 * f}px ${850 * f}px`;
+    welt.style.transition = 'transform 3s ease-in';
+    welt.style.transform = `translateY(${-oben * f}px) scale(5)`;
+    await warte(1500);
+    warm.classList.add('an');
+    await warte(1500);
+    welt.style.transition = '';
+  }
+  schluss();
+  if (V === 'b' && !abbruch) singe();
+}
+zu.addEventListener('click', () => { abbruch = true; laeutet.forEach((g) => { g.gain.cancelScheduledValues(0); g.gain.value = 0; }); });
+
+stelle(VORHER());
+if (wahl.has('ende')) schluss();
+else {
+  zeigeKarte('<p class="ueber" style="margin-top:0">8 von 8</p><h1>Das war die letzte Station.</h1><p>Alle 14 Themen sind geschafft. Vor dir liegt nur noch die Kapelle.</p><button class="knopf" type="button" data-los>Zur Kapelle</button>');
+  karte.querySelector('[data-los]').addEventListener('click', los);
+}
+</script>
+</body>
+</html>
