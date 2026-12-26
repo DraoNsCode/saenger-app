@@ -5030,9 +5030,11 @@ body.in-runde #inhalt:has(> .seite-start) {
   list-style: none;
   counter-reset: schritt;
 }
+/* Die Bildspalte hat eine feste Breite. Mit auto war sie auf einem iPhone viel zu breit und quetschte den Text
+   nach rechts (Rückmeldung eines Sängers, 26.12.2026) */
 .vorstellung-fenster li {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: calc(var(--bild) * 1.2) minmax(0, 1fr);
   align-items: center;
   gap: 16px;
   counter-increment: schritt;
@@ -5056,8 +5058,8 @@ body.in-runde #inhalt:has(> .seite-start) {
 }
 .vorstellung-bild {
   position: relative;
+  width: calc(var(--bild) * 1.2);
   height: var(--bild);
-  aspect-ratio: 6 / 5;
 }
 .vorstellung-bild::after {
   content: counter(schritt);
