@@ -5,7 +5,7 @@
 // drei Teile (Wo hakt es?, Übungen, Nachlesen). In einer Übung stehen die Noten oben, die Bedienung unten.
 // Seit 25.12.2026 steht das Einsingen auf der dunklen Bühne, alles andere auf dem Blatt (css/form.css).
 import { h, icon, seitenKopf, bogen, abschnitt, text } from '../ui.js';
-import { zustand, aendere, merkeBereich } from '../speicher.js';
+import { zustand, aendere } from '../speicher.js';
 import { zeichne, notenElemente, entmarkiere } from '../noten.js';
 import { sichtbarAb, stopAlles } from '../klang.js';
 import { STIMMEN } from '../musik.js';
@@ -443,7 +443,6 @@ function zeigeAblauf(wurzel, { a, kurz }) {
       aendere((s) => {
         s.ueben = s.ueben || { ablauf: {} };
         s.ueben.ablauf[a.id] = nummerVon(a) + 1;
-        merkeBereich(s, 'singen');
       });
     }
     window.scrollTo({ top: 0 });

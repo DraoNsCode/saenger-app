@@ -1,6 +1,6 @@
 // Was sich die App zu den Chorliedern merkt, im Übe-Zustand und damit im Konto (js/speicher.js, js/abgleich.js).
 // Ohne Oberfläche, damit die Prüfung ohne Browser läuft.
-import { zustand, aendere, merkeBereich } from '../speicher.js';
+import { zustand, aendere } from '../speicher.js';
 
 const ueben = (z) => (z.ueben = z.ueben || { ablauf: {} });
 
@@ -11,7 +11,6 @@ export function merkeGeoeffnet(kennung) {
   aendere((z) => {
     const u = ueben(z);
     u.lieder = [kennung, ...(u.lieder || []).filter((k) => k !== kennung)].slice(0, ZULETZT_GEMERKT);
-    merkeBereich(z, 'lieder');
   });
 }
 

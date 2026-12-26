@@ -400,10 +400,10 @@ async function pruefeGeraet(browser, basis, geraet) {
     await seite.keyboard.press('ArrowRight');
     await fenster('Singen');
     await seite.getByRole('button', { name: 'Los geht’s' }).click();
-    await seite.waitForSelector('.seite-garten', { timeout: 3000 });
+    await seite.waitForSelector('.lieder-filter', { timeout: 3000 }); // die App beginnt bei den Liedern (Daniel, 26.12.2026)
     await seite.evaluate(() => (location.hash = '#/willkommen'));
     await seite.getByRole('button', { name: 'Überspringen' }).click();
-    await seite.waitForSelector('.seite-garten', { timeout: 3000 });
+    await seite.waitForSelector('.lieder-filter', { timeout: 3000 });
   });
 
   // Die Zurückgeste führt nur zur Hauptansicht, nicht durch alle geöffneten Seiten (Daniel, 23.12.2026, js/verlauf.js)
@@ -422,6 +422,7 @@ async function pruefeGeraet(browser, basis, geraet) {
       await erwarte(href, `Tippen auf ${href}`);
     };
     // Mehrere Seiten im Reiter „Üben“, dann ein Schritt zurück: Garten
+    await tippe('#/weg');
     await tippe('#/themen');
     await tippe('#/scheune');
     await tippe('#/themen');
@@ -529,9 +530,24 @@ async function pruefeGeraet(browser, basis, geraet) {
     const ort = () => seite.locator('.lied-ort').textContent();
     const start = seite.locator('.lied-start');
     const seiteNr = () => seite.locator('.lied-seiten-text').textContent();
+    // Ein Lied beginnt auf Seite 1 (Daniel, 26.12.2026), auch wenn der Browser beim Laden von selbst auf die letzte springt
+    await seite.evaluate(() => {
+      window.gesprungen = false;
+      const o = new MutationObserver(() => {
+        const b = document.querySelector('.lied-blaetter');
+        if (!b || b.querySelectorAll('canvas').length < 2) return; // vorher ist nichts zu verschieben
+        o.disconnect();
+        b.scrollLeft = b.scrollWidth;
+        window.gesprungen = b.scrollLeft > 0;
+      });
+      o.observe(document.body, { childList: true, subtree: true });
+    });
     await geheZu('#/ueben/lied/1');
     await seite.waitForSelector('.lied-leiste');
     await seite.waitForSelector('.lied-noten-status[hidden]', { state: 'attached' });
+    if (!(await seite.evaluate(() => window.gesprungen))) melde('Der Sprung beim Laden ließ sich nicht nachstellen');
+    await seite.waitForTimeout(200);
+    if ((await seiteNr()) !== 'Seite 1 von 2' || (await seite.locator('.lied-blaetter').evaluate((b) => b.scrollLeft))) melde(`Ein Lied beginnt nicht auf der ersten Seite: ${await seiteNr()}`);
     const zahl = await seite.locator('.lied-blaetter canvas').count();
     if (zahl !== 2) melde(`Das Noten-PDF hat zwei Seiten, gezeigt werden ${zahl}`);
     // Auf dem Handy steht die Abspielleiste statt der Reiter unten; am PC bleibt die Seitenleiste (10.12.2026)
@@ -659,7 +675,7 @@ async function pruefeGeraet(browser, basis, geraet) {
     if (!(await seite.locator('.lieder-liste:not(.meine) .lied').count())) melde('Nach „Alle Lieder zeigen“ bleibt die Liste leer');
     await seite.goto('about:blank');
     await seite.goto(basis, { waitUntil: 'networkidle' });
-    if ((await seite.evaluate(() => location.hash)) !== '#/ueben/lieder') melde('Nach einem Lied öffnet sich die App nicht bei den Liedern');
+    if ((await seite.evaluate(() => location.hash)) !== '#/ueben/lieder') melde('Die App öffnet sich nicht bei den Liedern');
     // Zurückgeste, wenn die App bei den Liedern aufgeht: Lied, Chorlieder, Garten
     await seite.locator('.lieder-liste .lied').first().click({ timeout: 5000 });
     await seite.waitForSelector('.lied-leiste');

@@ -17,7 +17,7 @@ function leer() {
     gesehen: {}, // was schon einmal aufgeleuchtet hat (neue Abzeichen)
     einstellungen: { lautstaerke: 0.8 }, // dazu allesOffen: zum Ausprobieren alle Stationen frei (js/views/einstellungen.js)
     // Übe-Teil: ablauf: wie oft jeder Ablauf gestartet wurde (für die Auswahl reihum), lieder: zuletzt geöffnete Lieder,
-    // gemerkt: „Meine Lieder“, Kennung -> { an, am } (js/views/lieder.js), zuletzt: wo zuletzt geübt wurde (startAdresse)
+    // gemerkt: „Meine Lieder“, Kennung -> { an, am } (js/views/lieder.js). zuletzt aus älteren Ständen liest niemand mehr.
     ueben: { ablauf: {} },
     // Lernweg (js/lernplan/): stationen: id -> { geschafft, beste, gesamt, versuche, zuletzt, daneben, wackelt, stufe },
     // gesehen: Erklärungen, die schon gezeigt wurden, runden: Thema -> geschaffte Runden.
@@ -99,14 +99,8 @@ export function zuruecksetzen() {
   speichere();
 }
 
-// Die App öffnet sich dort, wo man zuletzt geübt hat (Claudes Wahl, 23.12.2026): am Anfang im Garten, später, wenn man vor
-// allem Lieder lernt, bei den Liedern. Es zählt, was man getan hat (Runde, Lied, Ablauf), nicht, wo man nur geschaut hat.
-const START = { weg: '#/weg', lieder: '#/ueben/lieder', singen: '#/ueben/singen' };
-export const startAdresse = () => START[z.ueben?.zuletzt] || START.weg;
-export function merkeBereich(s, bereich) {
-  s.ueben = s.ueben || { ablauf: {} };
-  s.ueben.zuletzt = bereich;
-}
+// Die App öffnet sich immer bei den Liedern (Daniel, 26.12.2026), nicht mehr dort, wo man zuletzt geübt hat
+export const START = '#/ueben/lieder';
 
 export function heute() {
   const d = new Date();
@@ -123,7 +117,6 @@ export function ergebnisErfassen({ station: id, richtig, gesamt }) {
   aendere((s) => {
     const tag = heute();
     if (!s.tage.includes(tag)) s.tage.push(tag);
-    merkeBereich(s, 'weg');
     if (richtig === gesamt) s.fehlerfrei += 1;
     if (geschafft) {
       const themaId = station(id).themaId;

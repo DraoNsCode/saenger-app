@@ -1,5 +1,5 @@
 // Einstieg und Navigation (Hash-Adressen, damit GitHub Pages ohne Server-Regeln reicht)
-import { zustand, stationOffen, stationGeschafft, naechsteStation, allesOffen, startAdresse } from './speicher.js';
+import { zustand, stationOffen, stationGeschafft, naechsteStation, allesOffen, START } from './speicher.js';
 import { station, thema, danach } from './lernplan/plan.js';
 import { starteStation } from './lernplan/runde.js';
 import { themaFrei, naechsterVorschlag } from './gezielt.js';
@@ -136,7 +136,7 @@ function zeige() {
       ladeRepertoire();
       await starteAbgleich(neuerStand, { gleich: false });
       setzeLautstaerke(zustand().einstellungen.lautstaerke);
-      geheZu(startAdresse());
+      geheZu(START);
       holeAufsGeraet();
     });
     return;
@@ -155,12 +155,12 @@ function zeige() {
 
   switch (name) {
     case undefined:
-      geheZu(startAdresse());
+      geheZu(START);
       return;
     case 'willkommen':
       seite('Willkommen', '', true);
       setzeStreifen(true);
-      aufraeumen = zeigeWillkommen(inhalt, () => geheZu(startAdresse()));
+      aufraeumen = zeigeWillkommen(inhalt, () => geheZu(START));
       break;
     case 'weg':
       seite('Garten', 'garten');

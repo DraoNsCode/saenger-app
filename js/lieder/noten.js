@@ -9,6 +9,7 @@
 // Mitlaufender Takt (Daniel, 08.12.2026, ENTSCHEIDUNGEN.md): Der Takt, der gerade klingt, ist hellgrün hinterlegt.
 // Wechselt das Abspielen auf eine andere Seite, zeigt die Ansicht diese Seite; dazwischen blättert man frei.
 // Der klingende Takt bleibt im Bild, solange man die Noten nicht selbst weggeschoben hat (23.12.2026, Claudes Wahl).
+// Ein Lied beginnt immer auf Seite 1 (Daniel, 26.12.2026): Solange es lädt, zählt nur Blättern von Hand, siehe haelt.
 // Antippen eines Takts startet dort. Die Lage der Takte steht in der Klangfassung (takte[].r, js/lieder/plan.js).
 import { h, icon } from '../ui.js';
 import { hatLage, taktAn } from './plan.js';
@@ -111,6 +112,11 @@ export function notenAnsicht({ url, laden }, { titel = 'Noten', untenFrei = () =
   let spaeter = null;
   let ruhig = null;
   let ziel = null; // Seite, zu der gerade geblättert wird
+  // Solange das Lied lädt, verändert sich der Wischbereich Seite für Seite. Springt der Browser dabei von selbst auf eine
+  // andere Seite, geht es zurück. Sobald man die Noten berührt oder die App selbst blättert, gilt das nicht mehr.
+  let haelt = true;
+  const loslassen = () => (haelt = false);
+  for (const art of ['pointerdown', 'touchstart', 'wheel']) blaetter.addEventListener(art, loslassen, { passive: true });
 
   // Breite einer Seite: die volle Breite, außer die ganze Seite passt auf den Bildschirm und bleibt dabei groß genug.
   // Auf dem Handy hochkant immer die volle Breite (dort ist die Breite knapper als die Höhe).
@@ -149,6 +155,7 @@ export function notenAnsicht({ url, laden }, { titel = 'Noten', untenFrei = () =
   // Blättern: mit den Pfeilen, den Pfeiltasten oder durch Wischen (Einrasten per CSS, scroll-snap)
   const geheZuSeite = (i) => {
     if (i < 0 || i >= seiten.length) return;
+    loslassen();
     ziel = i === aktuell ? null : i;
     blaetter.scrollTo({ left: i * blaetter.clientWidth, behavior: 'smooth' });
   };
@@ -166,6 +173,10 @@ export function notenAnsicht({ url, laden }, { titel = 'Noten', untenFrei = () =
     'scroll',
     () => {
       const i = Math.min(seiten.length - 1, Math.max(0, Math.round(blaetter.scrollLeft / Math.max(1, blaetter.clientWidth))));
+      if (haelt && i !== aktuell) {
+        blaetter.scrollLeft = aktuell * blaetter.clientWidth;
+        return;
+      }
       if (i !== aktuell) {
         aktuell = i;
         zeigeSeite();
@@ -376,12 +387,12 @@ export function notenAnsicht({ url, laden }, { titel = 'Noten', untenFrei = () =
       if (weg) return;
       const bild = h('div', { class: 'lied-bild' });
       const blatt = h('div', { class: 'lied-blatt' }, bild);
-      blaetter.appendChild(blatt);
       const s = { seite, rahmen: await rahmenVon(seite), blatt, bild, canvas: null, aufgabe: null };
       bild.addEventListener('click', (e) => antippen(s, n - 1, e));
       seiten.push(s);
     }
     if (weg) return;
+    blaetter.replaceChildren(...seiten.map((s) => s.blatt)); // alle auf einmal, erst wenn jede bekannt ist
     blaettern.hidden = seiten.length < 2;
     zeigeSeite();
     zeigeMarke();
@@ -389,6 +400,7 @@ export function notenAnsicht({ url, laden }, { titel = 'Noten', untenFrei = () =
     await zeichneAlle();
     if (weg) return;
     status.hidden = true;
+    setTimeout(loslassen, 500); // bis das letzte Bild in der Seite steht
     if (markiert != null) markiere(markiert); // das Abspielen lief schon, bevor die Noten da waren
   })().catch(fehler);
 
