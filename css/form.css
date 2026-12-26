@@ -2116,6 +2116,63 @@
   height: 100cqw;
   background: 0 0 / 100% 100% no-repeat;
 }
+/* Durch die offene Tür: Ihr Licht füllt das Bild, dann steht man drinnen */
+.kap-warm {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, #ffdf9a, #e79a45 45%, #6b3a1e 100%);
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.kap-warm.an {
+  opacity: 1;
+}
+.kap-innen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 1.4s ease-out;
+}
+.kap-innen.da {
+  opacity: 1;
+}
+.kap-raum {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1024px;
+  height: 1536px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.kap-raum img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.kap-flamme {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  margin: -210px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 214, 120, 0.5), rgba(255, 190, 90, 0.18) 45%, transparent);
+  mix-blend-mode: screen;
+  animation: kap-flackern 3.1s ease-in-out infinite;
+}
+.kap-flamme:last-child {
+  animation-duration: 3.9s;
+  animation-delay: -1.7s;
+}
+@keyframes kap-flackern {
+  0%, 100% { opacity: 0.45; transform: scale(0.96); }
+  22% { opacity: 0.8; transform: scale(1.02); }
+  38% { opacity: 0.55; transform: scale(0.98); }
+  61% { opacity: 1; transform: scale(1.05); }
+  80% { opacity: 0.6; transform: scale(1); }
+}
 .kap-ruf {
   position: absolute;
   left: 0;
@@ -2172,9 +2229,6 @@
   margin: 0 0 4px;
   font: 600 1.2rem/1.2 var(--titel);
   color: var(--moos);
-}
-.kap-karte .kap-ueber {
-  display: none; /* am Handy steht es oben am Himmel */
 }
 .kap-karte .knopf {
   display: block;
@@ -2243,9 +2297,6 @@
   }
   .kap-karte p:not(.kap-ueber) {
     font-size: clamp(1.1rem, 1.15vw, 1.35rem);
-  }
-  .kap-karte .kap-ueber {
-    display: block;
   }
   .kap-karte .knopf.haupt {
     margin-top: 28px;

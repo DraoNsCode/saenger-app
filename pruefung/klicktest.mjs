@@ -767,7 +767,13 @@ async function pruefeGeraet(browser, basis, geraet) {
     await bild('kapelle-weg', { ganz: false });
     // Einmal ganz ansehen, einmal überspringen
     if (!geraet.ganzeRunden) await seite.getByRole('button', { name: 'Überspringen' }).click();
-    await seite.waitForSelector('.kap-karte.an', { timeout: 30000 });
+    await seite.waitForSelector('.kap-innen.da', { timeout: 35000 });
+    if (geraet.ganzeRunden) {
+      await seite.waitForTimeout(2500);
+      await bild('kapelle-innen', { ganz: false });
+    }
+    await seite.waitForSelector('.kap-karte.an', { timeout: 15000 });
+    if (!(await seite.locator('.kap-raum img').evaluate((b) => b.complete && b.naturalWidth > 0))) melde('Das Bild vom Inneren der Kapelle fehlt');
     await seite.waitForTimeout(1400);
     await bild('kapelle-ziel', { ganz: false });
     if (!(await seite.locator('.kap-karte', { hasText: 'In allen Themen gibt es noch weitere Übungen' }).count())) melde('Der Hinweis auf weitere Übungen fehlt');

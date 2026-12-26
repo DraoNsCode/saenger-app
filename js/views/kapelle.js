@@ -1,7 +1,7 @@
 // Am Ziel: die Feier, wenn alle 14 Themen geschafft sind (Daniel, 26.12.2026, ENTSCHEIDUNGEN.md, „Am Ziel“).
 // Nach der letzten Pflichtstation läuft sie von selbst an (js/lernplan/runde.js): Im Abendgarten gehen die Laternen an, die Ansicht
-// geht den Weg hinauf, der Nebel zieht ab, in der Kapelle geht Licht an, dazu festliche Musik. Am Ende steht ein Fenster: alle
-// Themen geschafft, und in den Themen gibt es weitere Übungen.
+// geht den Weg hinauf, der Nebel zieht ab, in der Kapelle geht Licht an, dann geht es durch die offene Tür hinein, dazu festliche
+// Musik. Drinnen steht am Ende ein Fenster: alle Themen geschafft, und in den Themen gibt es weitere Übungen.
 // Adresse: #/kapelle. Aussehen: css/form.css, „Am Ziel“. Musik: klang/feier.mp3 (klang/bau/feier.py). Einzelheiten sind Claudes Wahl.
 import { h } from '../ui.js';
 import { ORT, BREITE, BEREICH_HOCH, OBEN_HOCH, OBEN_DECKT, NEBEL, BEREICHE } from '../garten-daten.js';
@@ -16,9 +16,10 @@ import { kapelleGezeigt } from './garten.js';
 const MUSIK = new URL('../../klang/feier.mp3', import.meta.url).href;
 // Wann was geschieht, in Sekunden der Musik (120 Schläge in der Minute): Bei 1 setzt der Choral ein, bei 13 seine zweite Zeile,
 // bei 20 kommt er zur Ruhe, danach folgt das Nachspiel bis etwa 38.
-const ZEIT = { laternen: 1, hinauf: 2.6, nebel: 11, licht: 20, fenster: 23 };
+const ZEIT = { laternen: 1, hinauf: 2.6, nebel: 11, licht: 20, tuer: 22.2, drinnen: 24, fenster: 30 };
 
 const adresse = (bild) => new URL(`../../${ORT}${bild}`, import.meta.url).href;
+const INNEN = new URL('../../bilder/kapelle-innen.webp', import.meta.url).href;
 const pz = (v, ganz) => `${((v / ganz) * 100).toFixed(4)}%`;
 const amPc = () => window.matchMedia('(min-width: 1000px)').matches;
 const ruhig = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -64,6 +65,18 @@ function malWelt() {
   return { welt, laternen, licht, nebel };
 }
 
+// ---------- In der Kapelle ----------
+const INNEN_BREIT = 1024;
+const INNEN_HOCH = 1536;
+const KERZEN = [[405, 792], [603, 792]];
+const ALTAR = [390, 1100]; // vom runden Fenster bis zum Fuß des Altars, das soll über dem Fenster der App zu sehen sein
+function malInnen() {
+  const bild = h('img', { src: INNEN, alt: '' });
+  const flammen = KERZEN.map(([x, y]) => h('span', { class: 'kap-flamme', style: `left:${pz(x, INNEN_BREIT)};top:${pz(y, INNEN_HOCH)}` }));
+  const raum = h('div', { class: 'kap-raum' }, bild, ...flammen);
+  return { innen: h('div', { class: 'kap-innen' }, raum), raum };
+}
+
 // Was es nach dem Weg noch gibt
 function weitereUebungen() {
   const offen = alleStationen().filter((s) => s.freiwillig && !stationGeschafft(s.id));
@@ -77,10 +90,12 @@ const aufzaehlung = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} und ${l
 
 export function zeigeKapelle(wurzel) {
   const { welt, laternen, licht, nebel } = malWelt();
+  const { innen, raum } = malInnen();
+  const warm = h('div', { class: 'kap-warm' });
   const ruf = h('div', { class: 'kap-ruf', 'aria-live': 'polite' });
   const karte = h('div', { class: 'kap-karte' });
   const zu = h('button', { class: 'kap-zu', type: 'button' }, 'Überspringen');
-  const szene = h('section', { class: 'kap-szene', 'aria-label': 'Der Weg zur Kapelle' }, h('h1', { class: 'sr' }, 'Der Weg zur Kapelle'), h('div', { class: 'kap-blick' }, welt), karte, ruf, zu);
+  const szene = h('section', { class: 'kap-szene', 'aria-label': 'Der Weg zur Kapelle' }, h('h1', { class: 'sr' }, 'Der Weg zur Kapelle'), h('div', { class: 'kap-blick' }, welt, warm, innen), karte, ruf, zu);
   wurzel.replaceChildren(szene);
   const ausScheune = feierNeues.splice(0);
 
@@ -95,7 +110,26 @@ export function zeigeKapelle(wurzel) {
   };
   const hoehe = () => szene.clientHeight / faktor();
   const AM_ZIEL = () => (amPc() ? 90 : 0);
-  const beiGroesse = () => stelle(oben);
+  // Der Innenraum füllt die Fläche. nah: wie weit man schon auf den Altar zugegangen ist. Steht am Handy das Fenster darunter, liegt
+  // der Altar in der Mitte dessen, was frei bleibt.
+  let nah = 1;
+  let unten = 0;
+  const stelleRaum = (dauer = 0) => {
+    const b = innen.clientWidth;
+    const hoch = innen.clientHeight;
+    const frei = hoch - unten;
+    const voll = Math.max(b / INNEN_BREIT, hoch / INNEN_HOCH);
+    const m = unten ? Math.max(b / INNEN_BREIT, Math.min(voll * 1.06, frei / (ALTAR[1] - ALTAR[0]))) : voll * nah;
+    const y = Math.min(0, Math.max(frei - INNEN_HOCH * m, frei / 2 - ((ALTAR[0] + ALTAR[1]) / 2) * m));
+    raum.style.transition = dauer && !ruhig() ? `transform ${dauer}s ${unten ? 'ease' : 'ease-out'}` : 'none';
+    raum.style.transform = `translate(${b / 2 - (INNEN_BREIT / 2) * m}px, ${y}px) scale(${m})`;
+  };
+  let drinnen = false;
+  const beiGroesse = () => {
+    if (!drinnen) return stelle(oben);
+    if (unten) unten = karte.offsetHeight - 24;
+    stelleRaum();
+  };
   window.addEventListener('resize', beiGroesse);
 
   // Alles richtet sich nach der Zeit seit dem ersten Ton
@@ -127,14 +161,33 @@ export function zeigeKapelle(wurzel) {
     kapelleGezeigt();
   };
 
+  const hinein = () => {
+    drinnen = true;
+    stelleRaum();
+    innen.classList.add('da');
+    if (!amPc()) ruf.classList.remove('an');
+  };
+  // Auf die offene Tür zu, bis ihr Licht alles füllt
+  const durchDieTuer = async () => {
+    const f = faktor();
+    welt.style.transformOrigin = `${TUER[0] * f}px ${TUER[1] * f}px`;
+    welt.style.transition = 'transform 2.4s ease-in';
+    welt.style.transform = `translateY(${-oben * f}px) scale(5)`;
+    if (!amPc()) ruf.classList.remove('an');
+    await bis(ZEIT.tuer + 0.9);
+    warm.classList.add('an');
+    await bis(ZEIT.drinnen);
+    if (weg || abbruch) return;
+    hinein();
+    void raum.offsetWidth; // erst hinstellen, dann losgehen
+    nah = amPc() ? 1.14 : 1.06; // am Handy bleibt das Rotkehlchen ganz im Bild
+    stelleRaum(ZEIT.fenster - ZEIT.drinnen + 1);
+  };
+
   const fenster = () => {
     zu.hidden = true;
-    stelle(AM_ZIEL());
-    laternen.classList.add('an');
-    nebel.classList.add('weg');
-    licht.classList.add('an');
-    ruf.replaceChildren('Du bist am Ziel');
-    ruf.classList.add('am-ziel', 'an');
+    if (!drinnen) hinein();
+    ruf.classList.remove('an');
     besucht();
     const ueben = h('button', { class: 'knopf haupt', type: 'button', onclick: () => geheZu('#/themen') }, 'Weitere Übungen ansehen');
     karte.replaceChildren(
@@ -147,11 +200,9 @@ export function zeigeKapelle(wurzel) {
     );
     karte.classList.add('an');
     wachHalten(false);
-    // Auf kleinen Handys rückt das Bild nach oben, damit das Fenster die offene Tür nicht verdeckt
-    const verdeckt = amPc() ? 0 : TUER[1] + 140 - (szene.clientHeight - karte.offsetHeight + 20) / faktor();
-    if (verdeckt > 0) {
-      welt.style.transition = ruhig() ? '' : 'transform 0.9s ease';
-      stelle(verdeckt);
+    if (!amPc()) {
+      unten = karte.offsetHeight - 24;
+      stelleRaum(0.9);
     }
     ueben.focus({ preventScroll: true });
   };
@@ -161,7 +212,7 @@ export function zeigeKapelle(wurzel) {
     stelle(ABEND.y + 300 - hoehe() * (amPc() ? 0.5 : 0.28));
     let puffer = null;
     const musik = ladeMusik(MUSIK).then((p) => (puffer = p));
-    await Promise.race([Promise.allSettled([musik, ...[...welt.querySelectorAll('img')].map((i) => i.decode())]), new Promise((ok) => setTimeout(ok, 4000))]);
+    await Promise.race([Promise.allSettled([musik, ...[...szene.querySelectorAll('img')].map((i) => i.decode())]), new Promise((ok) => setTimeout(ok, 4000))]);
     if (weg) return;
     if (puffer && !abbruch) leiser = await spieleMusik(puffer).catch(() => null);
     if (weg) return leiser?.();
@@ -184,6 +235,8 @@ export function zeigeKapelle(wurzel) {
       licht.classList.add('an');
       ruf.replaceChildren('Du bist am Ziel');
       ruf.classList.add('am-ziel', 'an');
+      await bis(ZEIT.tuer);
+      if (!weg && !abbruch) await durchDieTuer();
       await bis(ZEIT.fenster);
     }
     if (!weg) fenster();
