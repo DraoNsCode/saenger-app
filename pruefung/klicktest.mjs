@@ -400,10 +400,10 @@ async function pruefeGeraet(browser, basis, geraet) {
     await seite.keyboard.press('ArrowRight');
     await fenster('Singen');
     await seite.getByRole('button', { name: 'Los geht’s' }).click();
-    await seite.waitForSelector('.lieder-filter', { timeout: 3000 }); // die App beginnt bei den Liedern (Daniel, 26.12.2026)
+    await seite.waitForSelector('.seite-garten', { timeout: 3000 }); // nach dem Anmelden einmal der Garten (Daniel, 26.12.2026)
     await seite.evaluate(() => (location.hash = '#/willkommen'));
     await seite.getByRole('button', { name: 'Überspringen' }).click();
-    await seite.waitForSelector('.lieder-filter', { timeout: 3000 });
+    await seite.waitForSelector('.seite-garten', { timeout: 3000 });
   });
 
   // Die Zurückgeste führt nur zur Hauptansicht, nicht durch alle geöffneten Seiten (Daniel, 23.12.2026, js/verlauf.js)

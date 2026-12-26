@@ -99,7 +99,8 @@ export function zuruecksetzen() {
   speichere();
 }
 
-// Die App öffnet sich immer bei den Liedern (Daniel, 26.12.2026), nicht mehr dort, wo man zuletzt geübt hat
+// Die App öffnet sich immer bei den Liedern (Daniel, 26.12.2026), nicht mehr dort, wo man zuletzt geübt hat.
+// Nur direkt nach dem Anmelden und nach der Vorstellung zeigt sie einmal den Garten (js/app.js)
 export const START = '#/ueben/lieder';
 
 export function heute() {

@@ -5,7 +5,7 @@ import { starteStation } from './lernplan/runde.js';
 import { themaFrei, naechsterVorschlag } from './gezielt.js';
 import { setzeLautstaerke, stopAlles, klangFreischalten } from './klang.js';
 import { blatt, h, icon } from './ui.js';
-import { geheZu, starteVerlauf, blaetterWeg } from './verlauf.js';
+import { geheZu, starteVerlauf, blaetterWeg, GARTEN } from './verlauf.js';
 import { zeigeGarten } from './views/garten.js';
 import { zeigeListe } from './views/weg.js';
 import { zeigeThemen, zeigeThema } from './views/themen.js';
@@ -136,7 +136,7 @@ function zeige() {
       ladeRepertoire();
       await starteAbgleich(neuerStand, { gleich: false });
       setzeLautstaerke(zustand().einstellungen.lautstaerke);
-      geheZu(START);
+      geheZu(GARTEN); // einmal nach dem Anmelden der Garten, sonst START (Daniel, 26.12.2026)
       holeAufsGeraet();
     });
     return;
@@ -160,7 +160,7 @@ function zeige() {
     case 'willkommen':
       seite('Willkommen', '', true);
       setzeStreifen(true);
-      aufraeumen = zeigeWillkommen(inhalt, () => geheZu(START));
+      aufraeumen = zeigeWillkommen(inhalt, () => geheZu(GARTEN));
       break;
     case 'weg':
       seite('Garten', 'garten');
