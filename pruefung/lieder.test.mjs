@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { klangfassung, xmlBaum, ablauf } from '../js/lieder/musicxml.js';
-import { plane, stellen, einsatz, hatLage, taktAn, stelleFuer } from '../js/lieder/plan.js';
+import { plane, stellen, einsatz, hatLage, taktAn, stelleFuer, stelleBei, sprungUm } from '../js/lieder/plan.js';
 import { inhaltsRahmen } from '../js/lieder/noten.js';
 
 // Bausteine für MusicXML. Teilung: 2 je Viertel.
@@ -240,4 +240,20 @@ test('Antippen: Stelle im Ablauf bei Wiederholungen', () => {
   assert.equal(stelleFuer(kf, 0, 5), 2);
   assert.equal(stelleFuer(kf, 3, 0), 5);
   assert.equal(stelleFuer(kf, 7), -1);
+});
+
+test('Player des Geräts: Zeitstrahl und 10 Sekunden vor oder zurück landen am Taktanfang', () => {
+  // Fünf Takte zu 3 Sekunden
+  const plan = { takte: [0, 3, 6, 9, 12].map((zeit) => ({ zeit, ende: zeit + 3 })) };
+  assert.equal(stelleBei(plan, 0), 0);
+  assert.equal(stelleBei(plan, 7), 2);
+  assert.equal(stelleBei(plan, 99), 4);
+  assert.equal(sprungUm(plan, 4, -10), 0);
+  assert.equal(sprungUm(plan, 3, -1), 2, 'mindestens einen Takt zurück');
+  assert.equal(sprungUm(plan, 1, 1), 2, 'mindestens einen Takt vor');
+  assert.equal(sprungUm(plan, 0, -10), 0);
+  assert.equal(sprungUm(plan, 4, 10), 4);
+  // Übt man eine Stelle, bleibt man darin
+  assert.equal(sprungUm(plan, 3, -10, { von: 2, bis: 3 }), 2);
+  assert.equal(stelleBei(plan, 99, { von: 2, bis: 3 }), 3);
 });

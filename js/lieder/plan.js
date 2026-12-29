@@ -92,6 +92,19 @@ export function plane(kf, { von = 0, bis = null } = {}) {
   return { takte, noten, ende: takte.length ? takte[takte.length - 1].ende : 0 };
 }
 
+// Für den Player des Geräts (js/player.js): Welche Stelle im Ablauf klingt bei dieser Sekunde? Gesprungen wird immer an einen
+// Taktanfang. plan ist das ganze Lied, erlaubt sind die Stellen von `von` bis `bis`.
+export function stelleBei(plan, sekunde, { von = 0, bis = plan.takte.length - 1 } = {}) {
+  let k = von;
+  while (k < bis && plan.takte[k + 1].zeit <= sekunde + 0.01) k++;
+  return k;
+}
+// Um einige Sekunden vor oder zurück, mindestens einen Takt weit
+export function sprungUm(plan, aktuell, um, { von = 0, bis = plan.takte.length - 1 } = {}) {
+  const ziel = stelleBei(plan, plan.takte[aktuell].zeit + um, { von, bis });
+  return Math.min(bis, Math.max(von, um < 0 ? Math.min(ziel, aktuell - 1) : Math.max(ziel, aktuell + 1)));
+}
+
 // Einsatzton: der Klang am Anfang des Ausschnitts und der erste eigene Ton.
 // linien: Indizes der eigenen Linien. Ergebnis: { akkord: [MIDI], eigener: MIDI | null }
 export function einsatz(plan, eigene, mitsingend) {

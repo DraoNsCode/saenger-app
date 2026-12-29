@@ -58,9 +58,16 @@ function ruheAb() {
   clearTimeout(ruheZeitgeber);
   ruheZeitgeber = ctx ? setTimeout(ruhen, RUHE_MS) : null;
 }
+// Solange ein Lied oder eine Übung läuft (js/player.js), bleibt der Klang auch in einer langen Pause offen
+let offenHalten = false;
+export function haltOffen(an) {
+  if (an === offenHalten) return; // sonst begänne die Ruhe von vorn
+  offenHalten = an;
+  ruheAb();
+}
 function ruhen() {
   if (!ctx) return;
-  if (laufend.size) return ruheAb();
+  if (laufend.size || offenHalten) return ruheAb();
   if (IOS) {
     if (ctx.state === 'running') ctx.suspend().catch(() => {});
   } else {
@@ -85,7 +92,7 @@ export function klangFreischalten() {
     if (!ctx) return;
     if (document.hidden) {
       if (!laufend.size) ruhen();
-    } else if (laufend.size && ctx.state !== 'running') {
+    } else if ((laufend.size || offenHalten) && ctx.state !== 'running') {
       ctx.resume().catch(() => {});
     }
   });

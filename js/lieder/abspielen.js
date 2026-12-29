@@ -4,6 +4,8 @@
 import { audio, ausblenden, kanal, ton } from '../klang.js';
 
 const VORAUS = 1.2; // Sekunden
+// Bei dunklem Bildschirm oder in einer anderen App weckt der Browser die Seite nur noch etwa einmal je Sekunde
+const VORAUS_HINTERGRUND = 5;
 const TAKT_MS = 60;
 
 const STAERKE = { chor: 0.42, stimme: 0.45, klavier: 0.5 };
@@ -19,7 +21,7 @@ export function spieleLied(plan, { linien, mischung, tempoFaktor = 1, schleife =
   let aus = false;
 
   const planen = () => {
-    const bis = c.currentTime + VORAUS;
+    const bis = c.currentTime + (document.hidden ? VORAUS_HINTERGRUND : VORAUS);
     while (naechste < plan.noten.length) {
       const n = plan.noten[naechste];
       const start = anfang + n.zeit / tempoFaktor;
@@ -62,12 +64,14 @@ export function spieleLied(plan, { linien, mischung, tempoFaktor = 1, schleife =
   };
 
   const zeitgeber = setInterval(schritt, TAKT_MS);
+  document.addEventListener('visibilitychange', schritt); // beim Weggehen gleich weit genug vorausplanen
   schritt();
 
   function stopp() {
     if (aus) return;
     aus = true;
     clearInterval(zeitgeber);
+    document.removeEventListener('visibilitychange', schritt);
     regler.forEach(ausblenden);
   }
 

@@ -68,6 +68,20 @@ async function pruefeGeraet(browser, basis, geraet) {
   await mkdir(ordner, { recursive: true });
   const kontext = await browser.newContext({ viewport: geraet.viewport, deviceScaleFactor: 2, hasTouch: geraet.name === 'handy' });
   const seite = await kontext.newPage();
+  // Die Tasten des Players (js/player.js) drückt sonst das Gerät. Der Test merkt sich, was hinter ihnen liegt.
+  await seite.addInitScript(() => {
+    if (!navigator.mediaSession) return;
+    window.playerTasten = {};
+    const setze = navigator.mediaSession.setActionHandler.bind(navigator.mediaSession);
+    navigator.mediaSession.setActionHandler = (name, tu) => {
+      setze(name, tu);
+      window.playerTasten[name] = tu;
+    };
+    const Echt = window.Audio;
+    window.Audio = function (...x) {
+      return (window.playerAnker = new Echt(...x));
+    };
+  });
   let wo = 'Start';
   let nr = 0;
 
@@ -620,9 +634,47 @@ async function pruefeGeraet(browser, basis, geraet) {
     await geheZu('#/ueben/lied/1');
     await seite.waitForSelector('.lied-leiste');
     if ((await seite.locator('.lied-tempo b').textContent()) !== '90 %') melde('Das Tempo des Lieds ist nicht gemerkt');
+    // Der Player des Geräts (Daniel, 29.12.2026): nie mit der Adresse der Seite, Tasten wirken auf das Lied (js/player.js)
+    const player = () =>
+      seite.evaluate(async () => {
+        const m = navigator.mediaSession;
+        return { titel: m?.metadata?.title, was: m?.metadata?.artist, zustand: m?.playbackState, ...(await import('./js/player.js')).playerStand() };
+      });
+    const druecke = (name, mehr = {}) => seite.evaluate(([n, x]) => window.playerTasten[n]?.({ action: n, ...x }), [name, mehr]);
+    const steht = async (was, soll) => {
+      await seite.waitForTimeout(300);
+      const p = await player();
+      for (const [k, v] of Object.entries(soll)) if (p[k] !== v) melde(`Player, ${was}: ${k} ist „${p[k]}“ statt „${v}“`);
+    };
+    if (await seite.evaluate(() => !!window.playerTasten && typeof MediaMetadata !== 'undefined')) {
+      const titel = await seite.locator('.lied-kopf h1').textContent();
+      await steht('vor dem Start', { titel, was: 'Sänger-App', da: false });
+      await start.click();
+      await steht('läuft', { titel, was: `Ohne ${geraet.stimme} · 90 %`, zustand: 'playing', laeuft: true, ...(!SAFARI && { anker: true }) });
+      await druecke('seekto', { seekTime: 7 }); // je Takt 1,67 Sekunden: der fünfte im Ablauf
+      await seite.waitForTimeout(200);
+      if ((await ort()) !== 'Takt 3') melde(`Player: Der Zeitstrahl springt zu „${await ort()}“ statt zu Takt 3`);
+      await druecke('pause');
+      await steht('Pause', { zustand: 'paused', laeuft: false, anker: false, da: true });
+      if (await seite.locator('.lied-start.laeuft').count()) melde('Player: Nach „Pause“ läuft das Lied weiter');
+      await druecke('play');
+      await steht('Weiter', { zustand: 'playing', laeuft: true });
+      if (!(await ort()).startsWith('Takt 3')) melde(`Player: „Weiter“ geht bei „${await ort()}“ los statt bei Takt 3`);
+      await druecke('previoustrack');
+      await seite.waitForTimeout(200);
+      if ((await ort()) !== 'Takt 1') melde(`Player: Zurück an den Anfang führt zu „${await ort()}“`);
+      // Hält das Gerät die Tonspur an (Anruf, andere App), hält auch das Lied an
+      if (!SAFARI) {
+        await seite.evaluate(() => window.playerAnker.pause());
+        await steht('Anruf', { zustand: 'paused', laeuft: false });
+        if (await seite.locator('.lied-start.laeuft').count()) melde('Player: Bei einem Anruf läuft das Lied weiter');
+      }
+      await start.click();
+    }
     // Ein Lied ohne Klang: Hinweis und Noten
     await geheZu('#/ueben/lied/2');
     await seite.waitForSelector('.lied-blaetter canvas');
+    await steht('nach dem Verlassen des Lieds', { da: false, laeuft: false, anker: false });
     await bild('ueben-lied-ohne-klang');
     // Zurück zur Liste: das Lied steht jetzt unter „Zuletzt geöffnet“
     await geheZu('#/ueben/lieder');

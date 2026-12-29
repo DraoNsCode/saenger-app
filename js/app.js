@@ -4,6 +4,7 @@ import { station, thema, danach } from './lernplan/plan.js';
 import { starteStation } from './lernplan/runde.js';
 import { themaFrei, naechsterVorschlag } from './gezielt.js';
 import { setzeLautstaerke, stopAlles, klangFreischalten } from './klang.js';
+import { playerName } from './player.js';
 import { blatt, h, icon } from './ui.js';
 import { geheZu, starteVerlauf, blaetterWeg, GARTEN } from './verlauf.js';
 import { zeigeGarten } from './views/garten.js';
@@ -92,6 +93,7 @@ function setzeStreifen(an) {
 // ohneReiter: die Reiter unten ausblenden. Auf der Lied-Seite steht dort die Abspielleiste (08.12.2026, Claudes Wahl).
 function seite(titel, reiter, inRunde = false, ohneReiter = false) {
   document.title = titel ? `${titel} – Sänger-App` : 'Sänger-App';
+  playerName(titel);
   document.body.classList.toggle('in-runde', inRunde);
   document.body.classList.toggle('ohne-reiter', ohneReiter);
   reiterMarkieren(reiter);

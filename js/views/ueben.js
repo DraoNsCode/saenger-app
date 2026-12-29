@@ -12,6 +12,7 @@ import { STIMMEN } from '../musik.js';
 import { lieder } from '../konto.js';
 import { zuletztGeoeffnet } from '../lieder/merken.js';
 import { wachHalten } from '../lieder/wach.js';
+import { zeigePlayer, playerPause, playerWeg } from '../player.js';
 import { GRUPPEN, BEGLEITUNG, UEBUNGEN, ERKLAERUNGEN, RAT, ABLAEUFE } from '../ueben/stimmbildung.js';
 import { starte, plane, dauer, notierterTon, abcFuerStimme, visuelleVerschiebung } from '../ueben/spieler.js';
 import { zeigeLieder } from './lieder.js';
@@ -297,6 +298,7 @@ function uebungsInhalt(u, { variante = null, beiWahl = null, ablauf = null } = {
     lauf.style.width = '0';
     setzeStatus(meldung);
     zeigeKnoepfe();
+    playerPause();
   }
 
   // Erst tun, wenn der Ton dazu wirklich zu hören ist
@@ -330,6 +332,8 @@ function uebungsInhalt(u, { variante = null, beiWahl = null, ablauf = null } = {
       },
     });
     zeigeKnoepfe();
+    // Im Player des Geräts: ohne Zeitstrahl, weil „Noch mal“ und „Nicht höher“ die Länge ändern
+    zeigePlayer({ titel: u.titel, was: v?.name, spiele: () => los(), pause: () => aufhoeren('Gestoppt.') });
   }
 
   // ---- Seite: Wozu, Varianten, Noten, Leiste, dann der Text ----
@@ -378,6 +382,7 @@ function uebungsInhalt(u, { variante = null, beiWahl = null, ablauf = null } = {
     el,
     aufraeumen: () => {
       aufhoeren();
+      playerWeg();
       wachHalten(false);
     },
   };

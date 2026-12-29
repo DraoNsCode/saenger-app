@@ -9,12 +9,13 @@ import { h, icon, blatt } from '../ui.js';
 import { zustand } from '../speicher.js';
 import { stopAlles, audio, ton, akkord } from '../klang.js';
 import { lieder, klang, noten as notenLaden, meldung } from '../konto.js';
-import { plane, stellen, einsatz, hatLage, stelleFuer, stelleAus } from '../lieder/plan.js';
+import { plane, stellen, einsatz, hatLage, stelleFuer, stelleAus, stelleBei, sprungUm } from '../lieder/plan.js';
 import { spieleLied } from '../lieder/abspielen.js';
 import { notenAnsicht } from '../lieder/noten.js';
 import { merkeGeoeffnet, liedWahl, merkeWahl } from '../lieder/merken.js';
 import { mischungFuer } from '../lieder/mischung.js';
 import { wachHalten } from '../lieder/wach.js';
+import { playerName, playerText, zeigePlayer, playerPause, playerWeg } from '../player.js';
 import { sternKnopf, fehlerBehandeln } from './lieder.js';
 
 const zurueckZurListe = () => h('a', { class: 'lied-zurueck', href: '#/ueben/lieder', 'aria-label': 'Zurück zu den Chorliedern' }, icon('zurueck', 26));
@@ -205,6 +206,38 @@ function abspielTeil(lied, kf, geprueft, noten) {
     if (!zieht) zeigeStrahl(spieler ? aktuell : anfang);
   };
 
+  // ---------- Player des Geräts (js/player.js) ----------
+  playerName(lied.titel);
+  // Übt man eine Stelle, zeigt der Zeitstrahl dort nur sie
+  const spanne = () => ({ von: stelle?.von ?? 0, bis: stelle?.bis ?? letzte });
+  const sekundeAn = (pos) => (ganz.takte[pos].zeit - ganz.takte[spanne().von].zeit) / tempo;
+  // Zweite Zeile, etwa „Bass laut · Takt 5 bis Takt 8 · 80 %“
+  const wasLaeuft = () => {
+    const hoert = rolle ? ARTEN.find((a) => a.id === art).zeilen(ROLLEN_NAME[rolle]).join(' ') : 'Alle Stimmen';
+    const [a, b] = [kurz(spanne().von), kurz(spanne().bis)];
+    return [hoert, stelle && (a === b ? a : `${a} bis ${b}`), tempo !== 1 && `${Math.round(tempo * 100)} %`].filter(Boolean).join(' · ');
+  };
+  const imPlayer = () => {
+    const { von, bis } = spanne();
+    zeigePlayer({
+      titel: lied.titel,
+      was: wasLaeuft(),
+      dauer: (ganz.takte[bis].ende - ganz.takte[von].zeit) / tempo,
+      stelle: sekundeAn(aktuell),
+      spiele: () => starten(weiterAb ?? anfang),
+      pause: () => stopp(),
+      springe: (zu, um) => springe(zu == null ? sprungUm(ganz, spieler ? aktuell : (weiterAb ?? anfang), um * tempo, spanne()) : stelleBei(ganz, ganz.takte[spanne().von].zeit + zu * tempo, spanne())),
+      anfang: () => springe(spanne().von),
+    });
+  };
+  const springe = (pos) => {
+    if (spieler) return starten(pos);
+    aktuell = pos;
+    weiterAb = pos !== anfang ? pos : null;
+    zeigeStand();
+    playerPause(sekundeAn(pos));
+  };
+
   // ---------- Abspielen ----------
   const beende = () => {
     if (spieler) spieler.stopp();
@@ -217,6 +250,7 @@ function abspielTeil(lied, kf, geprueft, noten) {
     weiterAb = aktuell !== anfang ? aktuell : null;
     beende();
     zeigeStand();
+    playerPause(sekundeAn(aktuell));
   };
   const starten = (ab = anfang) => {
     if (spieler) spieler.stopp();
@@ -234,13 +268,18 @@ function abspielTeil(lied, kf, geprueft, noten) {
           aktuell = e.takt.pos;
           zeigeStand();
           if (noten) noten.markiere(e.takt.takt);
+        } else if (e.art === 'neu') {
+          aktuell = stelle.von;
+          imPlayer();
         } else if (e.art === 'ende') {
           if (stelle) return starten(stelle.von); // mitten in der Stelle begonnen: danach läuft sie ganz
           beende();
           zeigeStand('Zu Ende');
+          playerPause(sekundeAn(anfang));
         }
       },
     });
+    imPlayer();
     zeigeStand();
   };
   // Umstellen, während es spielt: an derselben Stelle weiter
@@ -391,6 +430,7 @@ function abspielTeil(lied, kf, geprueft, noten) {
     merke({ ...('art' in w && { art }), rolle: rolle === eigeneStimme ? null : rolle, linie: teilLinie });
     zeichneWahl();
     if (spieler) spieler.mische();
+    playerText(wasLaeuft());
   };
   const zeichneWahl = () => {
     const name = ROLLEN_NAME[rolle];
@@ -479,6 +519,7 @@ function abspielTeil(lied, kf, geprueft, noten) {
     aufraeumen: () => {
       document.removeEventListener('keydown', taste);
       beende();
+      playerWeg();
     },
   };
 }
