@@ -76,6 +76,12 @@ async function pruefeGeraet(browser, basis, geraet) {
     navigator.mediaSession.setActionHandler = (name, tu) => {
       setze(name, tu);
       window.playerTasten[name] = tu;
+      window.playerAnmeldungen = (window.playerAnmeldungen || 0) + 1;
+    };
+    const zeit = navigator.mediaSession.setPositionState?.bind(navigator.mediaSession);
+    navigator.mediaSession.setPositionState = (z) => {
+      zeit?.(z);
+      window.playerZeit = z;
     };
     const Echt = window.Audio;
     window.Audio = function (...x) {
@@ -651,9 +657,16 @@ async function pruefeGeraet(browser, basis, geraet) {
       await steht('vor dem Start', { titel, was: 'Sänger-App', da: false });
       await start.click();
       await steht('läuft', { titel, was: `Ohne ${geraet.stimme} · 90 %`, zustand: 'playing', laeuft: true, ...(!SAFARI && { anker: true }) });
+      await seite.evaluate(() => (window.vorSprung = [navigator.mediaSession.metadata, window.playerAnmeldungen]));
       await druecke('seekto', { seekTime: 7 }); // je Takt 1,67 Sekunden: der fünfte im Ablauf
       await seite.waitForTimeout(200);
       if ((await ort()) !== 'Takt 3') melde(`Player: Der Zeitstrahl springt zu „${await ort()}“ statt zu Takt 3`);
+      // Beim Springen ändert sich nur die Zeit, sonst zählt das iPhone wieder ab null (Daniel, 29.12.2026)
+      for (const taste of ['seekbackward', 'seekforward']) await druecke(taste, { seekOffset: 1 });
+      await seite.waitForTimeout(100);
+      const sprung = await seite.evaluate(() => ({ gleich: window.vorSprung[0] === navigator.mediaSession.metadata && window.vorSprung[1] === window.playerAnmeldungen, zeit: window.playerZeit?.position }));
+      if (!sprung.gleich) melde('Player: Beim Springen werden Titel oder Tasten neu gemeldet');
+      if (Math.abs(sprung.zeit - 4 * (1.5 / 0.9)) > 0.1) melde(`Player: Nach dem Springen steht die Zeit auf ${sprung.zeit}`);
       await druecke('pause');
       await steht('Pause', { zustand: 'paused', laeuft: false, anker: false, da: true });
       if (await seite.locator('.lied-start.laeuft').count()) melde('Player: Nach „Pause“ läuft das Lied weiter');

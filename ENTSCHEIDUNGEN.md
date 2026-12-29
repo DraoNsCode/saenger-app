@@ -898,4 +898,5 @@ Daniels Bewertung zu sechs Punkten von Claude (Bereiche: BEREICHE.md).
 - **Claudes Wahl, Bedienung am Gerät:** Anhalten und Weiter, bei Liedern auch der Zeitstrahl und 10 Sekunden zurück oder vor, wo das Gerät es anbietet auch „Zum Anfang“. Ein Lied geht immer am Anfang eines Takts weiter. Übt man eine Stelle, zeigt der Zeitstrahl nur sie. Bei einem Anruf oder wenn eine andere App spielt, hält das Lied an, und „Weiter ab Takt …“ steht da.
 - **Claudes Wahl, wann der Player verschwindet:** 10 Sekunden nach „Stopp“ in der App, beim Verlassen des Lieds sofort. Hat man am Gerät angehalten, bleibt er, bis man in die App zurückkommt.
 - **Claudes Wahl, Technik:** Neben dem Lied läuft eine stille Tonspur. Ohne sie kommen die Tasten des Geräts nicht bei der App an. Bei dunklem Bildschirm plant das Lied 5 statt 1,2 Sekunden voraus, damit es nicht stockt.
-- **Offen:** Geprüft in Chrome am PC, auf keinem Handy. Daniel prüft am Handy.
+- **Am Handy (Daniel, 29.12.2026):** „Sieht gut aus, auch der Name“. Nach dem Springen begann die Zeitanzeige manchmal bei null, „obwohl das Lied normal weiterspielt. Aber das ist nicht so schlimm“.
+- **Claudes Wahl, Behebung:** Beim Springen meldet die App nur noch die neue Zeit, nicht mehr Titel, Bild und Tasten. Die Ursache ist aus dem Quelltext von Safari geschlossen und nicht am iPhone nachgestellt. Daniel prüft am Handy.

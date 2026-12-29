@@ -24,9 +24,18 @@ let anker = null;
 let stille = null; // Adresse der stillen Tonspur
 let restZeit = null;
 
+// Titel und Bild werden nur einmal angelegt, danach ändern sich nur die Zeilen, die wirklich anders sind. Mit jeder neuen
+// Angabe lädt Safari das Bild neu und wechselt solange die Kennung des Stücks. Das iPhone zählt dann vermutlich wieder ab
+// null (Daniel, 29.12.2026: Die Anzeige „geht bspw. von null los, obwohl das Lied normal weiterspielt“).
 function beschrifte(titel, was = null) {
   if (!medien || typeof MediaMetadata === 'undefined') return;
   try {
+    const da = medien.metadata;
+    if (da) {
+      const neu = { title: titel, artist: was || APP, album: was ? APP : '' };
+      for (const [k, wert] of Object.entries(neu)) if (da[k] !== wert) da[k] = wert;
+      return;
+    }
     const bild = new URL('../icon-maskable-512.png', import.meta.url).href; // ohne runde Ecken, die macht das Gerät
     medien.metadata = new MediaMetadata({ title: titel, artist: was || APP, album: was ? APP : '', artwork: [{ src: bild, sizes: '512x512', type: 'image/png' }] });
   } catch (e) {
@@ -79,7 +88,11 @@ function ankern() {
   }
 }
 
+// Auch die Tasten nur anmelden, wenn sich etwas ändert: Jede Anmeldung lässt das Gerät die Anzeige neu aufbauen
+const belegt = {};
 function taste(name, tu) {
+  if (!!belegt[name] === !!tu) return;
+  belegt[name] = tu;
   try {
     medien?.setActionHandler(name, tu);
   } catch (e) {
@@ -110,6 +123,7 @@ export function zeigePlayer(inhalt) {
   if (medien) medien.playbackState = 'playing';
   zeigeZeit();
 
+  // Die Tasten fragen immer nach dem, was gerade läuft (aktiv)
   const { springe, anfang } = inhalt;
   taste('play', () => !laeuft && aktiv?.spiele());
   taste('pause', () => laeuft && halteAn());
@@ -117,10 +131,10 @@ export function zeigePlayer(inhalt) {
     if (laeuft) halteAn();
     playerWeg();
   });
-  taste('seekto', springe ? (e) => springe(e.seekTime) : null);
-  taste('seekbackward', springe ? (e) => springe(null, -(e.seekOffset || 10)) : null);
-  taste('seekforward', springe ? (e) => springe(null, e.seekOffset || 10) : null);
-  taste('previoustrack', anfang || null);
+  taste('seekto', springe ? (e) => aktiv?.springe?.(e.seekTime) : null);
+  taste('seekbackward', springe ? (e) => aktiv?.springe?.(null, -(e.seekOffset || 10)) : null);
+  taste('seekforward', springe ? (e) => aktiv?.springe?.(null, e.seekOffset || 10) : null);
+  taste('previoustrack', anfang ? () => aktiv?.anfang?.() : null);
 }
 
 // Nur die zweite Zeile ändern, etwa wenn man eine andere Stimme hört
